@@ -427,6 +427,13 @@
 .token-mark--accepted-deviation { --mark: var(--mtrl-sys-color-secondary); }
 .token-mark--not-implemented { --mark: var(--mtrl-sys-color-tertiary); }
 .token-mark--retired-in-m3 { --mark: var(--mtrl-sys-color-on-surface-variant); background: transparent; }
+/* Keep each summary count on one line at desktop and phone widths without overflowing narrow cards. */
+.matrix-impl-card .matrix-impl-media { padding-inline: 16px; }
+.matrix-impl-media > m-progress { inset-inline-end: 16px; }
+.matrix-impl-card .matrix-card__meta { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: flex-start; }
+.matrix-impl-card .matrix-card__meta li { flex: 1 1 100%; }
+.matrix-impl-card .matrix-card__meta li.matrix-card__col { flex: 0 0 auto; display: grid; gap: 2px; }
+.matrix-impl-card .matrix-card__meta li.matrix-card__col > span { white-space: nowrap; }
 @media (max-width: 700px) {
   .matrix-summary:has(.matrix-impl-card) { grid-template-columns: minmax(0, 1fr); }
 }

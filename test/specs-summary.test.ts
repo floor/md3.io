@@ -30,10 +30,11 @@ describe('Specs summary conformance', () => {
     expect(html).toContain('1 not applicable to material, outside its coverage');
     expect(html).not.toContain('<div class="matrix-card__figure">28</div>');
   });
-  test('zero-value Compose and Flutter cards have no ring', () => {
+  test('zero-value Compose and Flutter cards have no ring and state why from the export', () => {
     const html = summary(tokens, undefined, true);
     expect(html.match(/Not compared yet/g)).toHaveLength(2);
     expect(html.match(/<m-progress\b/g)).toHaveLength(1);
+    expect(html.match(/The export carries no values for this component\./g)).toHaveLength(2);
     expect(html).not.toContain('No values declared');
   });
   test('a release is printed only if supplied, with the export generation date', () => {
