@@ -22,10 +22,11 @@
 //    FETCH_HEAD to equal MATERIAL_RC_VERIFY_HEAD (or --head), reads bun.lock at that exact
 //    commit, and exits 0 only if npm's dist.integrity equals the registry-form lock entry.
 import { createHash } from 'node:crypto';
-import { copyFileSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, renameSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import { basename, join, resolve } from 'node:path';
 import { syncMaterialData } from './bump-material';
+import { cleanupCandidatePath } from './cleanup-material-rc';
 
 const scriptRoot = resolve(import.meta.dir, '..');
 const VERSION_RE = /^\d+\.\d+\.\d+(-[\w.]+)?$/;
@@ -326,13 +327,7 @@ function runCapture(cmd: string[], cwd: string, options: { env?: Record<string, 
   return { exitCode: proc.exitCode, stdout, stderr };
 }
 
-function trashIfExists(path: string): void {
-  if (!existsSync(path) && !lstatSync(path, { throwIfNoEntry: false })) return;
-  const res = Bun.spawnSync(['trash', path], { stdout: 'pipe', stderr: 'pipe' });
-  if (res.exitCode !== 0) {
-    throw new Error(`failed to trash ${path}: ${res.stderr.toString().trim()}`);
-  }
-}
+const trashIfExists = cleanupCandidatePath;
 
 export async function fetchAndStageTarball(source: string, unpackRoot: string, operations: {
   fetch?: typeof fetch;
@@ -517,7 +512,7 @@ function runRemoteGates(options: {
   const remoteScript = [
     'set -euo pipefail',
     `src_tgz="$HOME/worktrees/.bundles/${remoteName}"`,
-    'cleanup_tgz() { if [ -e "$src_tgz" ]; then trash "$src_tgz"; fi; }',
+    'cleanup_tgz() { bun scripts/cleanup-material-rc.ts "$src_tgz" || true; }',
     'trap cleanup_tgz EXIT',
     `bun scripts/install-material-rc.ts "$src_tgz" ${shellQuote(options.version)} ${shellQuote(options.integrity)}`,
     'bun run build',
