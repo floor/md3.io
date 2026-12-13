@@ -169,6 +169,8 @@ export async function checkInputTargets(browser: Browser, base: string, output: 
       const searchDialog = page.getByRole('dialog', { name: 'Search the site' });
       const nav = page.getByRole('navigation', { name: 'Primary navigation', exact: true });
       await goto('/');
+      // Wait until the search trigger is visible and stable through its upgrade before measuring it.
+      await search.click({ trial: true });
       await checkTargets(search, `${width}px search trigger`);
       await checkTargets(theme, `${width}px theme trigger`);
       await checkTargets(mode, `${width}px mode trigger`);
