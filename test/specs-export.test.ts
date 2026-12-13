@@ -12,13 +12,19 @@ const read = (file: string) => JSON.parse(readFileSync(new URL(file, dir), 'utf8
 describe('the material d58114507 owned-keys token export', () => {
   test('vendors the complete supplied snapshot unchanged', () => {
     const files = readdirSync(dir).filter(name => name.endsWith('.json')).sort();
-    expect(files).toHaveLength(38);
+    expect(files).toHaveLength(39);
     const family = files.filter(name => name.endsWith('-family.json'));
     expect(family).toHaveLength(37);
-    expect(files).toContain('totals.json');
+    const hash = createHash('sha256');
+    for (const file of family) hash.update(readFileSync(new URL(file, dir)));
+    expect(hash.digest('hex')).toBe('d8ee182d846c7948e573376f025f03752e5d84c6a8fb8d6bbd1cd0dc5a358d41');
     expect(files).not.toContain('select-family.json');
     expect(files).not.toContain('bottom-app-bar-family.json');
     expect(files).not.toContain('buttons-family-all.json');
+    const { head, tokens } = validateTokenExport(fileURLToPath(dir));
+    expect(head.material).toEqual({ branch: 'next', commit: 'd58114507f9648d52416395b7ba9d412519e09a8' });
+    expect(head.files.map(file => file.name).sort()).toEqual(files.filter(name => name !== 'head.json'));
+    expect(tokens).toBe(4933);
     const totals = read('totals.json');
     expect(totals.material.commit).toBe('d58114507f9648d52416395b7ba9d412519e09a8');
     expect(totals.totals).toEqual({
