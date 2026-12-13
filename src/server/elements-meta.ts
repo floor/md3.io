@@ -101,6 +101,7 @@ const keys: Record<string, Record<string, ConfigKey>> = {
     dismissible: { attribute: ['no-close-on-scrim-click', 'no-close-on-escape'], values: { false: true }, ignore: [true] },
   },
   'app-bar': {
+    titleAlign: { attribute: 'headline-align' },
     compressible: { attribute: 'no-compress', values: { false: true }, ignore: [true] },
     scrollable: { attribute: 'no-scroll', values: { false: true }, ignore: [true] },
     scrolled: { call: { method: 'setScrollState' }, ignore: [false] },
@@ -199,6 +200,7 @@ const slotted: Record<string, Slotted[]> = {
     { from: 'buttons', element: 'button', slot: 'actions', after: true },
   ],
   'app-bar': [
+    { from: 'image', element: 'img', native: true, slot: 'image', attributes: { src: 'src', alt: 'alt', width: 'width', height: 'height' } },
     { from: 'leading', element: 'icon-button', slot: 'leading', add: 'addLeadingElement' },
     { from: 'actions', element: 'icon-button', slot: 'trailing', add: 'addTrailingElement' },
     { from: 'trailingButton', element: 'button', slot: 'trailing', add: 'addTrailingElement' },

@@ -110,7 +110,7 @@ const phoneTop = (type: string, follow = false, scrolled = false) => {
     + `</div></div></div></div>`;
 };
 // The variants, as M3's figure: each bar alone, at its own height, stacked and numbered.
-const variantBar = (type: string, insetLayout?: string) => `<div class="property-bar property-bar--${type}">` + m('app-bar', { type, headline: 'Headline', 'no-scroll': true, ...(insetLayout ? { 'inset-layout': insetLayout } : {}) },
+const variantBar = (type: string, insetLayout?: string, subtitle?: string, titleAlign?: string) => `<div class="property-bar property-bar--${type}">` + m('app-bar', { type, headline: 'Headline', 'no-scroll': true, 'inset-layout': insetLayout, subtitle, 'headline-align': titleAlign },
   m('icon-button', { slot: 'leading', icon: symbols.arrowBack, 'aria-label': 'Back' }) + m('icon-button', { slot: 'trailing', icon: symbols.search, 'aria-label': 'Search' })
   + m('icon-button', { slot: 'trailing', icon: symbols.heart, 'aria-label': 'Favorite' })) + '</div>';
 // The medium bar's anatomy, as M3's figure: container, leading button, trailing icons, headline.
@@ -776,7 +776,7 @@ document.body.append(screen);
   'shop-side-sheet': (slug, settings, options) => ({ config: { content: SIDE_SHEET_CODE }, markup: `${shopPage(settings.modal ? '' : String(options.position ?? 'end'))}${settings.modal ? scrim : ''}${sheetElement(slug, options, filters())}` }),
   // An app bar alone, as M3's variants figure; and in a phone over a library, following its scrolling.
   // Each adds its buttons to the code, with their icons (the JSON cannot hold icon markup).
-  'app-bar-variant': (_, settings) => ({ markup: variantBar(String(settings.type), settings.insetLayout as string | undefined),
+  'app-bar-variant': (_, settings, options) => ({ markup: variantBar(String(settings.type), settings.insetLayout as string | undefined, options.subtitle as string | undefined, options.titleAlign as string | undefined),
     config: { leading: { icon: symbols.arrowBack, ariaLabel: 'Back' }, actions: [{ icon: symbols.search, ariaLabel: 'Search' }, { icon: symbols.heart, ariaLabel: 'Favorite' }] } }),
   'app-bar-phone': (_, settings) => ({ markup: phoneTop(String(settings.type), settings.follow === true, settings.scrolled === true),
     config: { leading: { icon: symbols.menu, ariaLabel: 'Open navigation' }, actions: [{ icon: symbols.heart, ariaLabel: 'Favorite' }] } }),
@@ -933,7 +933,7 @@ const PROPERTIES: Partial<Record<string, PropertySection[]>> = {
 // A component at a glance, as m3.material.io's component pages open: a few points in our own
 // words, from the component's document (docs/components/<slug>.md), beside the component in a
 // phone screen.
-export interface ExpressiveNote { points: string; stage?: string; caption: string; kind?: string; advice?: string }
+export interface ExpressiveNote { points: string; stage?: string; caption: string; kind?: string; advice?: string; endNote?: string }
 // A music app, scrollable inside the phone: one list per destination of the bar, the current one
 // shown; choosing a destination shows its list (src/client/catalog/navigation-bar.ts).
 const destinationsOfPhone = [{ value: 'home', label: 'Home', icon: symbols.home }, { value: 'music', label: 'Music', icon: symbols.libraryMusic }, { value: 'podcasts', label: 'Podcasts', icon: symbols.podcasts }];
@@ -1170,12 +1170,13 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
   },
   'app-bar': {
     points: '<ul><li>The current screen\'s title, a navigation button and its most important actions, at the top.</li>'
-      + '<li>Four types: small and centre-aligned on one row; medium and large, with the headline on a second row.</li>'
-      + '<li>As the page scrolls, the bar takes its scrolled colour and a level of elevation, and a medium or large bar compresses to the small one.</li>'
+      + '<li>Small and centre-aligned bars use one row. Medium and large bars have a second row for the title.</li>'
+      + '<li>Medium flexible and large flexible add a subtitle, centred text and an optional image above the title.</li>'
+      + '<li>As the page scrolls, the bar takes its scrolled colour and a level of elevation. Medium, large and flexible bars can compress to one row.</li>'
       + '<li>It follows the window\'s scrolling, or an element\'s, named by <code>scroll-target</code>.</li></ul>',
     stage: phoneTop('large', true), caption: 'A large app bar over a library: scroll the list to compress it.', kind: 'app-bar',
-    // M3's app bars page, read 2026-11-26: medium flexible and large flexible replace medium and large, no longer recommended.
-    advice: 'M3 Expressive no longer recommends the medium and large app bars: medium flexible and large flexible app bars replace them. material does not have the flexible bars yet; the medium and large ones here are the baseline bars. <a class="text-link" href="https://m3.material.io/components/app-bars/overview">M3\'s note</a>',
+    // M3's app bars page, read 2026-12-13: medium flexible and large flexible replace medium and large.
+    endNote: 'M3 Expressive recommends medium flexible and large flexible app bars over the baseline medium and large variants. material has shipped both since 3.17.0. <a class="text-link" href="https://m3.material.io/components/app-bars/overview#0d652c97-f778-4d07-819b-58386137aa32">M3\'s note</a>',
   },
   carousel: {
     points: '<ul><li>A collection to browse rather than read in full: photos, artwork, featured entries.</li>'
@@ -1243,12 +1244,12 @@ const expressiveNote = (slug: string): string => {
 // and the bugs we know of, each one sentence; an entry goes when its fix ships. Each was found on
 // 2026-11-26 against material 3.16.4 (the M3 points from the component's M3 page, read that day).
 const KNOWN_ISSUES: Partial<Record<string, { missing?: string[]; bugs?: string[] }>> = {
+  // Checked against material 3.19.0-next.1 on 2026-12-13.
   'app-bar': { missing: [
     'The search app bar, with a search field and elements inside and outside it.',
-    'A subtitle under the headline.',
-    'The medium flexible and large flexible app bars, which replace the medium and large ones in M3 Expressive.',
-    'An image or a logo in place of the headline.',
-    'Leading or centred text on every app bar: only the one-row bar can be centred today.',
+    'Dedicated trailing insets for filled, tonal or wide icon buttons.',
+    'Hiding the bar or making its container transparent on scroll.',
+    'A method to replace the image after creation and getters for subtitle text, bar type and scroll state.',
   ] },
   list: { missing: [
     'Items with a primary action and secondary actions of their own, such as a bookmark or a menu button.',
@@ -1452,5 +1453,7 @@ export function propertyOverview(slug: string, links: { playground: string; deve
   }).join('');
   const note = expressiveNote(slug);
   const issues = knownIssues(slug);
-  return { html: withDays(`<div class="property-sections">${note}${html}${issues}</div>`), toc: [...sections.map(section => ({ id: `property-${section.key}`, title: section.title })), ...(issues ? [{ id: 'property-known-issues', title: 'Known issues' }] : [])] };
+  const endNote = NOTES[slug]?.endNote;
+  const end = endNote ? `<p role="note">${endNote}</p>` : '';
+  return { html: withDays(`<div class="property-sections">${note}${html}${issues}${end}</div>`), toc: [...sections.map(section => ({ id: `property-${section.key}`, title: section.title })), ...(issues ? [{ id: 'property-known-issues', title: 'Known issues' }] : [])] };
 }
