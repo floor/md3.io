@@ -109,7 +109,7 @@ next.md3.io serves the site's `next` branch on material@next when it is a prerel
 - The preview uses a separate clone of `next`. Each update resets it to `origin/next`, so never edit that clone by hand.
 - nginx uses `next.md3.io.conf` and a separate TLS certificate, renewed with the others.
 - The repository owner runs `ops/next-preview-root.sh` for setup and `ops/next-preview-root-undo.sh` for undo, each once as root using a single command that verifies the script's SHA-256 at the reviewed merge commit before executing it.
-- `scripts/deploy.sh` deploys production only; next.md3.io updates itself.
+- The preview updater manages the standalone clone until its first release switch. Once its live path becomes a release symlink, the updater defers to release switching.
 
 md3.io runs on **floor-vps** behind Cloudflare: nginx (`deploy/nginx/md3.io.conf`) proxies to the `md3.io` PM2 process (`ecosystem.production.config.cjs`, port 4300). After the approved main commit is pushed, the operator runs `bash scripts/deploy.sh`. `DEPLOY_HOST` defaults to `admin@46.226.104.226`; `DEPLOY_DIR` defaults to `/home/floor`, containing the `md3.io` checkout. `DRY_RUN=1 bash scripts/deploy.sh` prints the exact remote script without opening SSH. The access log appends `rt=` (request time) and `urt=` (upstream time) to the combined fields; a change to `deploy/nginx/md3.io.conf` is applied on the server with `nginx -t` and then a reload.
 
@@ -118,6 +118,16 @@ Before any fetch or reset, deploy requires an active `pm2-admin.service`, a live
 After preflight, deploy records the previous commit, resets the checkout to `origin/main`, moves aside any legacy symlinked `node_modules/material`, installs from `bun.lock`, builds, and rechecks that `md3.io` is still running immediately before reloading it once. A process that stopped during the build is refused. It then checks that the same systemd-owned daemon remains and the site answers HTTP 200. There is no missing-process start fallback. **Do not run PM2 by hand to recover a stopped unit**: a hand-started daemon prevents the systemd unit from starting correctly.
 
 A failure after reset can leave the running process reading changed files, even when no reload occurred. The script reports the previous commit and an exact `git -C … reset --hard …` command to restore the checkout; it does not roll back automatically. The operator must inspect `pm2-admin`, restore the intended commit, reinstall and rebuild, and arrange any recovery reload through the verified systemd-owned daemon.
+
+### Pre-built releases
+
+- `bash scripts/deploy.sh prebuild <full-sha>` installs and builds an isolated checkout. For a release candidate, set `MATERIAL_TARBALL` to an absolute path on the deployment host. The tarball must match the registry lock's SHA-512. Only the disposable installer sees a local file locator.
+- `bash scripts/deploy.sh switch <full-sha>` requires a pre-built release at the current tip of `main`. On the first switch the existing checkout and the new symlink exchange names atomically on Linux. Subsequent switches atomically replace the symlink. The PM2 app keeps its existing directory and command.
+- Switch verifies that the reloaded app runs in the release directory and serves both `/` and `/components/button/`. On failure it restores the prior pointer and attempts to reload it. On success it records `PREVIOUS` and keeps three release directories, including the active and previous releases. Older releases move to recoverable `.trash` inside the release directory.
+- `bash scripts/deploy.sh rollback` activates `PREVIOUS`, including the original checkout after the first switch. It uses the same reload and health checks.
+- Set `DEPLOY_SITE=next` for the preview app, its own release directory, and the `next` branch. With no arguments after conversion, deploy prebuilds and switches to the selected branch tip. Use `DRY_RUN=1` to see the remote script.
+
+The Material published workflow runs from `main` for a publication dispatch or a manual dispatch. It verifies the current npm tag and the exact PR lock, requires the four gates and a cross-lab approval at that head, then permits a pinned merge whose tree matches the gated tree. Stable releases target `main` and previews target `next`. Activation reuses a pre-built candidate when its tree matches the merge commit. Cache purge is optional and uses the configured zone ID for the site that just switched.
 
 The Date picker playground requires mtrl PR #182 or newer. It uses the selective Date picker stylesheet and the native calendar/input modes, with configurable date limits and modal confirmation by default. The preview and copied example use the component API directly.
 

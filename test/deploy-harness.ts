@@ -89,6 +89,7 @@ if [ "$1" = --bun ]; then
   exec "$@"
 fi
 if [ "\${DEPLOY_FAIL_BUILD:-}" = 1 ] && [ "$1" = run ] && [ "$2" = build ]; then exit 1; fi
+if [ "\${DEPLOY_FIXTURE_RELEASE:-}" = 1 ] && [ "$1" = run ] && [ "$2" = build ]; then mkdir -p dist node_modules; fi
 exit 0
 `,
     { mode: 0o755 },
@@ -115,7 +116,13 @@ exit 99
 `,
     { mode: 0o755 },
   );
-  writeFileSync(join(bin, 'curl'), '#!/bin/sh\necho 200\n', { mode: 0o755 });
+  writeFileSync(join(bin, 'curl'), `#!/bin/sh
+if [ -n "\${DEPLOY_BAD_RELEASE:-}" ] && [ "$(git -C "$DEPLOY_FIXTURE_LIVE" rev-parse HEAD)" = "$DEPLOY_BAD_RELEASE" ]; then
+  echo 503
+else
+  echo 200
+fi
+`, { mode: 0o755 });
   writeFileSync(join(bin, 'ssh'), '#!/bin/sh\necho SSH_INVOKED >&2\nexit 97\n', { mode: 0o755 });
   writeFileSync(join(bin, 'seq'), '#!/bin/sh\nif [ "$DEPLOY_FAIL_SEQ" = 1 ]; then exit 1; fi\nexec "$DEPLOY_REAL_SEQ" "$@"\n', { mode: 0o755 });
   writeFileSync(join(bin, 'systemctl'), `#!/bin/sh
@@ -156,18 +163,20 @@ export type DeployOptions = {
   missingRuntime?: boolean; missingPM2?: boolean; loseDaemon?: boolean;
   pm2PidAfterBuild?: string | number; missingCheckout?: boolean; failSeq?: boolean;
   changeDaemonBeforeRecheck?: boolean;
+  args?: string[]; site?: 'next'; exerciseRelease?: boolean; badRelease?: string;
 };
 export function runRemote(fixture: DeployFixture, options: DeployOptions = {}): RemoteRun {
   const path = `${fixture.bin}:${process.env.PATH ?? ''}`;
   const dryEnv: Record<string, string | undefined> = {
     ...process.env,
     DRY_RUN: '1',
+    DEPLOY_SITE: options.site ?? 'stable',
     DEPLOY_DIR: options.missingCheckout ? join(fixture.root, 'missing') : fixture.dir,
     PATH: path,
     GIT_TERMINAL_PROMPT: '0',
   };
   delete dryEnv.DEPLOY_HOST;
-  const dry = spawnSync('bash', ['./scripts/deploy.sh'], { cwd: repoRoot, encoding: 'utf8', env: dryEnv, timeout: 15000 });
+  const dry = spawnSync('bash', ['./scripts/deploy.sh', ...(options.args ?? [])], { cwd: repoRoot, encoding: 'utf8', env: dryEnv, timeout: 15000 });
   const dryOut = dry.stdout ?? '';
   const dryErr = dry.stderr ?? '';
   if ((dry.status ?? 1) !== 0 || !dryOut.includes('\nset -euo pipefail\n')) {
@@ -180,7 +189,16 @@ export function runRemote(fixture: DeployFixture, options: DeployOptions = {}): 
     .replaceAll('export PATH="$HOME/.bun/bin:$PATH"', '')
     .replaceAll('/home/admin/.bun/bin/bun', options.missingRuntime ? join(fixture.bin, 'absent-bun') : fixture.runtime)
     .replaceAll('/home/admin/.local/share/fnm/node-versions/v18.17.1/installation/lib/node_modules/pm2/bin/pm2', options.missingPM2 ? join(fixture.bin, 'absent-pm2') : fixture.pm2)
-    .replaceAll('/home/admin/.pm2', fixture.pm2Home);
+    .replaceAll('/home/admin/.pm2', fixture.pm2Home)
+    .replace('origin=https://github.com/floor/md3.io.git', `origin='${join(fixture.root, 'md3.io.git')}'`)
+    .replaceAll('flock -x 9', process.platform === 'linux' ? 'flock -x 9' : ': # flock is Linux-only')
+    .replace('live="$site_dir/$app"', `live="$site_dir/$app"
+${options.exerciseRelease ? `# PM2 is simulated, so resolve release identity through the live path.
+readlink() {
+  case "$1" in /proc/*/cwd) (cd "$live" && pwd -P) ;; *) command readlink "$@" ;; esac
+}
+sleep() { :; }
+` : ''}`);
   const run = spawnSync('bash', ['-s'], {
     cwd: repoRoot,
     input: remote,
@@ -190,6 +208,9 @@ export function runRemote(fixture: DeployFixture, options: DeployOptions = {}): 
       ...process.env,
       PATH: path,
       DEPLOY_STUB_LOG: fixture.stubLog,
+      DEPLOY_FIXTURE_RELEASE: options.exerciseRelease ? '1' : '0',
+      DEPLOY_FIXTURE_LIVE: fixture.site,
+      DEPLOY_BAD_RELEASE: options.badRelease ?? '',
       DEPLOY_FAIL_BUILD: options.failBuild ? '1' : '0',
       DEPLOY_PM2_PID: String(options.pm2Pid ?? 4242),
       DEPLOY_STUB_PM2_RUNTIME: '',
