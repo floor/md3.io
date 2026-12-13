@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { handleRequest } from '../server';
 import { materialSizes } from '../src/server/material-sizes';
+import { loadHeapBudgets } from '../src/server/material-heap-budgets';
 import { componentSlugs } from '../src/shared/components';
 import { isHiddenComponent } from '../src/shared/visibility';
 
@@ -30,7 +31,13 @@ describe('bundle size', () => {
   });
   test('the Performance table uses its nearest heading as a focusable region name', async () => {
     const html = await page('/develop/performance/');
-    expect(html).toContain('<div class="md-table" tabindex="0" role="region" aria-label="Memory per component"><table>');
+    const memoryTable = '<div class="md-table" tabindex="0" role="region" aria-label="Memory per component"><table>';
+    if (loadHeapBudgets(version)) {
+      expect(html).toContain(memoryTable);
+    } else {
+      expect(html).not.toContain(memoryTable);
+      expect(html).toContain('The per-component results will appear here with the release’s measurement file.');
+    }
   });
   test('the home figures are the table\'s, and link to the guide', async () => {
     const html = await page('/');
