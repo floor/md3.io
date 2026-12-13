@@ -335,6 +335,7 @@ function trashIfExists(path: string): void {
 }
 
 export async function fetchAndStageTarball(source: string, unpackRoot: string, operations: {
+  fetch?: typeof fetch;
   rename?: typeof renameSync;
 } = {}) {
   const classified = classifyTarballSource(source);
@@ -344,7 +345,8 @@ export async function fetchAndStageTarball(source: string, unpackRoot: string, o
   try {
     let bytes: Uint8Array;
     if (classified.kind === 'https') {
-      const response = await fetch(classified.url);
+      // Refuse redirects, including HTTPS-to-HTTP downgrades, before reading any candidate bytes.
+      const response = await (operations.fetch ?? fetch)(classified.url, { redirect: 'manual' });
       if (!response.ok) throw new Error(`fetch tarball failed: HTTP ${response.status}`);
       bytes = new Uint8Array(await response.arrayBuffer());
     } else {

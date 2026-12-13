@@ -105,3 +105,17 @@ test('failed restoration retains the backup and identifies its recovery path', a
   }
 });
 
+test('candidate downloads refuse redirects, including HTTPS downgrades', async () => {
+  for (const location of ['http://insecure.invalid/candidate.tgz', 'https://redirect.invalid/candidate.tgz']) {
+    let calls = 0;
+    const fetcher = (async (_input: unknown, init?: RequestInit) => {
+      calls++;
+      expect(init?.redirect).toBe('manual');
+      return new Response(null, { status: 302, headers: { Location: location } });
+    }) as typeof fetch;
+    const root = scratch();
+    await expect(fetchAndStageTarball('https://candidate.invalid/material.tgz', root, { fetch: fetcher })).rejects.toThrow('HTTP 302');
+    expect(calls).toBe(1);
+    expect(existsSync(join(root, '999.0.0'))).toBe(false);
+  }
+});
