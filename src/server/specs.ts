@@ -227,11 +227,12 @@ export const implementationCards = (matrix: Matrix, rows: Row[], count: Coverage
         m('progress', { variant: 'circular', shape: 'wavy', 'show-label': true, size: 48, value: share, max: 100, 'aria-label': `${label}: ${share}% conform, ${n(conforming)} of ${n(t.total)} M3 tokens match or have an accepted deviation` })] as const;
     };
     const sets = tokenSets(m3.tokens).length;
+    const reference = materialTally();
     const ours = covered('measured', materialTally(), 'material against Material Design 3');
     // Compose counts the same M3 tokens as material, each once (the owner, 2026-12-10), so the two figures compare.
     const theirs = covered('declared', tokenCoverage(uniqueApplicable(m3.tokens), 'compose'), 'Compose Material 3 against Material Design 3');
     return `<div class="matrix-summary">`
-      + card('Material Design 3', '', new Set(m3.tokens.map(t => t.key)).size.toLocaleString('en'), 'tokens', [`${sets} token ${sets === 1 ? 'set' : 'sets'}`, `M3 spec updated ${date(m3.read)}`])
+      + card('Material Design 3', '', reference.total.toLocaleString('en'), 'tokens', [`${sets} token ${sets === 1 ? 'set' : 'sets'}`, `M3 spec updated ${date(m3.read)}`, ...(reference.notApplicable ? [`${reference.notApplicable.toLocaleString('en')} not applicable to material, outside its coverage`] : [])])
       // A release name only when the export explicitly supplies one; otherwise keep its measured commit.
       + card(`material ${escape((m3.provenance?.materialVersion || m3.measured?.version || matrix.material).replace(/^([0-9a-f]{7})[0-9a-f]{33}$/, '$1'))}`, `Measured ${date(m3.provenance?.generatedAt?.slice(0, 10) ?? m3.measured?.date ?? matrix.measured)}`, ...ours)
       + card(`Compose Material 3 ${escape(matrix.references.compose.version)}`, `Released ${date(matrix.references.compose.date)}`, ...theirs)

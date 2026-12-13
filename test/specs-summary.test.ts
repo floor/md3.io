@@ -22,6 +22,14 @@ describe('Specs summary conformance', () => {
     expect(html).toContain('2 token sets');
     expect(html).toContain('M3 spec updated');
   });
+  test('reference and implementation figures share the applicable total, with exclusions stated', () => {
+    const rows = [...tokens, token('not-applicable', 28)];
+    const html = summary(rows);
+    expect(html).toContain('<div class="matrix-card__figure">27</div>');
+    expect(html).toContain('6 <span>of 27</span>');
+    expect(html).toContain('1 not applicable to material, outside its coverage');
+    expect(html).not.toContain('<div class="matrix-card__figure">28</div>');
+  });
   test('zero-value Compose and Flutter cards have no ring', () => {
     const html = summary(tokens, undefined, true);
     expect(html.match(/Not compared yet/g)).toHaveLength(2);
