@@ -22,7 +22,7 @@
 //    FETCH_HEAD to equal MATERIAL_RC_VERIFY_HEAD (or --head), reads bun.lock at that exact
 //    commit, and exits 0 only if npm's dist.integrity equals the registry-form lock entry.
 import { createHash } from 'node:crypto';
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, renameSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import { basename, join, resolve } from 'node:path';
 import { syncMaterialData } from './bump-material';
