@@ -132,6 +132,19 @@ describe('in-memory HTML cache', () => {
     expect(isCacheableHtmlResponse(new Response('<p>x</p>', { headers: { 'Content-Type': 'text/html', 'Cache-Control': 'no-store' } }))).toBe(false);
   });
 
+  test('an in-flight render cannot repopulate an invalidated cache', async () => {
+    delete process.env.MD3_LIVE_RELOAD_PORT;
+    const cache = new HtmlCache();
+    const handle = createRequestHandler(null, { cache });
+    const request = new Request('http://localhost/components/button/');
+    const pending = handle(request);
+    cache.clear();
+    expect((await pending).status).toBe(200);
+    expect(cache.size).toBe(0);
+    expect((await handle(request)).status).toBe(200);
+    expect(cache.size).toBe(1);
+  });
+
   test('evicts the least recently used entry when exceeding maxBytes', () => {
     const cache = new HtmlCache(10);
     cache.set('/a/', { status: 200, headers: [], body: new Uint8Array(5) });

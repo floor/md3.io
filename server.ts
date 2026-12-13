@@ -33,7 +33,7 @@ import { withFigures } from './src/server/accessibility-figures';
 import { accessibilitySpec } from './src/server/accessibility';
 import { HEADER_SCOPE, frameworkChipsRow, linkedStylesheets, materialPanel, panelMarkup, renderStyles, frameworkLogo } from './src/server/playground-panel';
 import { renderElement } from 'material/ssr';
-import { offeredReleases, releaseVersion, watchReleases } from './src/server/releases';
+import { offeredReleases, refreshReleases, releaseVersion, watchReleases } from './src/server/releases';
 import { searchSite } from './src/server/search';
 import { componentSize, treeShaking } from './src/server/sizes';
 import { LAB_SEEDS, LAB_VARIANTS, LAB_SAMPLES, LAB_ROLE_GROUPS } from './src/shared/colour-lab';
@@ -747,6 +747,7 @@ export const createRequestHandler = (
   const htmlCache = options?.cache ?? new HtmlCache();
   return async (request: Request): Promise<Response> => {
     const isHead = request.method === 'HEAD';
+    const generation = htmlCache.generation;
     const key = process.env.MD3_LIVE_RELOAD_PORT ? null : htmlCacheKey(request);
     if (key) {
       const hit = htmlCache.get(key);
@@ -760,15 +761,18 @@ export const createRequestHandler = (
     if (key && isCacheableHtmlResponse(rendered)) {
       const body = new Uint8Array(await rendered.arrayBuffer());
       const entry = { status: rendered.status, headers: [...rendered.headers.entries()], body };
-      htmlCache.set(key, entry);
+      // A render started before an invalidation can finish after the cache was cleared.
+      if (htmlCache.generation === generation) htmlCache.set(key, entry);
       return htmlCache.response(entry, isHead);
     }
     return isHead && key ? new Response(null, { status: rendered.status, headers: rendered.headers }) : rendered;
   };
 };
-export const handleRequest = createRequestHandler(previewMetadata);
+const processHtmlCache = new HtmlCache();
+export const handleRequest = createRequestHandler(previewMetadata, { cache: processHtmlCache });
 if (import.meta.main) {
+  await refreshReleases();
   const server = Bun.serve({ port: Number(process.env.PORT || 4300), hostname: process.env.HOST || '127.0.0.1', fetch: handleRequest });
-  watchReleases();
+  watchReleases(() => processHtmlCache.clear());
   console.log(`md3.io ready at ${server.url}`);
 }
