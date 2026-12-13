@@ -1,5 +1,5 @@
 {
-  "material": "3.19.0-next.0",
+  "material": "3.19.0-next.1",
   "measured": "2026-12-13",
   "gzip": 9,
   "core": {
@@ -16,7 +16,7 @@
       "element": {
         "alone": 21751,
         "lazy": 8193,
-        "added": 8843
+        "added": 8836
       }
     },
     "icon-button": {
@@ -333,14 +333,14 @@
     },
     "carousel": {
       "factory": {
-        "alone": 26837,
+        "alone": 26834,
         "lazy": 0,
-        "added": 18902
+        "added": 18900
       },
       "element": {
-        "alone": 33286,
+        "alone": 33282,
         "lazy": 0,
-        "added": 20152
+        "added": 20145
       }
     },
     "divider": {

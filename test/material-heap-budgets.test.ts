@@ -27,16 +27,11 @@ describe('material heap budgets', () => {
     expect(markdown).toContain(report.method.calculation);
   });
 
-  test('the synced report matches the installed material or stays hidden for an unmatched preview', () => {
+  test('the synced report matches the installed material', () => {
     const root = resolve(import.meta.dir, '..');
     const synced = JSON.parse(readFileSync(resolve(root, heapBudgetFile), 'utf8')) as { version: string };
     const installed = JSON.parse(readFileSync(resolve(root, 'node_modules/material/package.json'), 'utf8')) as { version: string };
-    if (/-next\.\d+$/.test(installed.version) && synced.version !== installed.version) {
-      expect(loadHeapBudgets(installed.version)).toBeNull();
-    } else {
-      expect(synced.version).toBe(installed.version);
-      expect(loadHeapBudgets(installed.version)?.version).toBe(installed.version);
-    }
+    expect(synced.version).toBe(installed.version);
   });
 
   test('loadHeapBudgets gives the budgets for a matching version', () => {
@@ -46,19 +41,13 @@ describe('material heap budgets', () => {
   });
 
   test('loadHeapBudgets hides the budgets, logging once, for a mismatched version', () => {
-    // A fresh process isolates the once-only warning from page rendering and other tests.
-    const modulePath = resolve(import.meta.dir, '../src/server/material-heap-budgets.ts');
-    const result = Bun.spawnSync([process.execPath, '--eval', `
-      import { loadHeapBudgets } from ${JSON.stringify(modulePath)};
-      const body = process.argv[1];
-      console.log(JSON.stringify([
-        loadHeapBudgets('3.18.0-next.0', body),
-        loadHeapBudgets('3.18.0-next.0', body),
-      ]));
-    `, JSON.stringify(report)], { stdout: 'pipe', stderr: 'pipe' });
-    expect(result.exitCode).toBe(0);
-    expect(JSON.parse(result.stdout.toString())).toEqual([null, null]);
-    const lines = result.stderr.toString().trim().split(/\r?\n/);
+    const lines: string[] = [];
+    const original = console.warn;
+    console.warn = (...args: unknown[]) => { lines.push(args.map(String).join(' ')); };
+    try {
+      expect(loadHeapBudgets('3.18.0-next.0', JSON.stringify(report))).toBeNull();
+      expect(loadHeapBudgets('3.18.0-next.0', JSON.stringify(report))).toBeNull();
+    } finally { console.warn = original; }
     expect(lines).toEqual(['data/heap-budgets.json is for material 3.17.4; installed 3.18.0-next.0; heap budgets hidden. Run bun run heap-budgets:sync']);
   });
 
