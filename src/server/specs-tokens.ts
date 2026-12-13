@@ -8,6 +8,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { symbols } from '../shared/icons';
 import { idOf, validateHead, type LiveHead } from './specs-live';
+import { readExportSummary } from './specs-export';
 import { referenceProse } from './specs-references';
 
 export interface Implementation { value: unknown; status: string; method?: string; reason?: string; issue?: string }
@@ -21,7 +22,7 @@ export interface Token {
 export type Roles = Map<string, { name: string; light: string }>;
 /** A colour role as a key, however it is spelled: md.sys.color.surface-container-low, SurfaceContainerLow, ColorSchemeKeyTokens.Primary. */
 const roleKey = (role: string) => role.replace(/^md\.sys\.color\./, '').split('.').at(-1)!.replace(/[-_]/g, '').toLowerCase();
-export interface ExportProvenance { materialVersion?: string | null; generatedAt?: string }
+export interface ExportProvenance { commit?: string; materialVersion?: string | null; generatedAt?: string }
 interface Export { material?: { version?: string | null }; generatedAt?: string; schema: number; activeTokens?: number; source?: string; family?: string; tokens: Token[] }
 
 const defaultRoot = resolve(import.meta.dir, '../..');
@@ -43,6 +44,9 @@ const folder = (): string | null => {
   const kept = keptDir();
   return named && existsSync(named) ? named : existsSync(kept) ? kept : null;
 };
+
+/** The active export folder (live, .specs-tokens, or kept data/specs/m3-tokens). */
+export const exportFolder = (): string | null => folder();
 
 let cachedHead: { path: string; stamp: string; head: LiveHead } | null = null;
 /** Live export metadata from head.json, only when live mode is active on the dev server. */
@@ -76,6 +80,7 @@ export function liveTotals(): import('./specs-live').LiveHeadCounts | null {
     if (!t || keys.some(k => !Number.isInteger(t[k]) || t[k] < 0)) return null;
     return { denominator: t.denominator, measured: t.measured, match: t.match, candidate: t.candidate, differs: t.differs, notYetMeasured: t.notYetMeasured,
       notMeasurable: t.notMeasurable, notImplemented: t.notImplemented, notApplicable: Number.isInteger(t.excludedNotApplicable) ? t.excludedNotApplicable : 0,
+      noValue: Number.isInteger(t.excludedNoValue) ? t.excludedNoValue : 0,
       acceptedDeviation: Number.isInteger(t.acceptedDeviation) ? t.acceptedDeviation : 0 };
   } catch {
     return null;
@@ -151,16 +156,25 @@ export function componentTokens(id: string): { tokens: Token[]; read: string; so
   if (!tokens.length) return null;
   const read = tokens.map(t => t.read).sort().at(-1) ?? '';
   const head = liveHead();
-  if (head?.material.version !== undefined) provenance = { materialVersion: head.material.version, generatedAt: head.generatedAt };
-  else {
-    // Kept exports carry the same optional provenance as live ones; missing fields keep the measured-commit path.
+  if (head) {
+    provenance = { commit: head.material.commit, materialVersion: head.material.version, generatedAt: head.generatedAt };
+  } else {
+    // Kept exports carry the same provenance in head.json; never skip head.json when material.version is absent.
     const path = resolve(dir, 'head.json');
     if (existsSync(path)) {
       try {
-        const head = validateHead(JSON.parse(readFileSync(path, 'utf8')));
-        if (head.material.version !== undefined) provenance = { materialVersion: head.material.version, generatedAt: head.generatedAt };
-      } catch { /* An invalid head never supplies a release name. */ }
+        const keptHead = validateHead(JSON.parse(readFileSync(path, 'utf8')));
+        provenance = { commit: keptHead.material.commit, materialVersion: keptHead.material.version, generatedAt: keptHead.generatedAt };
+      } catch { /* An invalid head never supplies provenance. */ }
     }
+  }
+  const summary = readExportSummary(dir);
+  if (summary?.meta.commit) {
+    provenance = {
+      commit: summary.meta.commit,
+      materialVersion: summary.meta.version !== undefined ? summary.meta.version : provenance.materialVersion,
+      generatedAt: summary.meta.generatedAt ?? provenance.generatedAt,
+    };
   }
   return { tokens, read, source, roles, unmapped, measured, provenance };
 }
