@@ -1,0 +1,278 @@
+import { describe, expect, test } from 'bun:test';
+import { createHash } from 'node:crypto';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { resolve } from 'node:path';
+import { specsComponent, specsCoverage, specsIndex, specsList } from '../src/server/specs';
+import { setSpecsRoot } from '../src/server/specs-tokens';
+
+const sha256 = (text: string) => createHash('sha256').update(text).digest('hex');
+
+const COMMIT = '7871893d1a4dd41de4831028448b9c6de36b22a8';
+const SHORT = COMMIT.slice(0, 7);
+const COMMIT_LINK = `<a class="text-link" href="https://github.com/floor/material/commit/${COMMIT}">${SHORT}</a>`;
+
+/** Build a self-contained export folder with shared keys across button & split-button,
+ *  a material=no-value + compose=has-value tabs key, and a scroll-fields owner absent from 3.17.2.json. */
+function makeFixtureExport(dir: string, overrides?: { totals?: Record<string, unknown>; compose?: Record<string, unknown> }) {
+  mkdirSync(dir, { recursive: true });
+  const tok = (key: string, component: string, matStatus: string, cmpStatus = 'no-value') => ({
+    key, component, set: { group: 'common', name: null, component }, stateGroup: 'enabled', toggle: 'none',
+    kind: 'dimension', value: '16dp', read: '2026-12-13',
+    implementations: {
+      material: { value: matStatus === 'match' || matStatus === 'drift-candidate' || matStatus === 'differs' ? '16px' : null, status: matStatus },
+      compose: { value: cmpStatus === 'match' || cmpStatus === 'has-value' ? '16dp' : null, status: cmpStatus },
+    },
+  });
+
+  // Deliberately reproduce all 4 historical mismatch shapes:
+  // - shared candidate key (button + split-button)
+  // - shared not-applicable key (button=match, split-button=not-applicable)
+  // - tabs key with material=no-value and compose=has-value
+  // - scroll-fields owner not present in 3.17.2.json
+  const files: Record<string, unknown> = {
+    'buttons-family.json': {
+      schema: 3, family: 'buttons', read: '2026-12-13',
+      measured: { material: { version: 'd'.repeat(40), date: '2026-12-01' } },
+      tokens: [
+        tok('md.comp.button.shared.match', 'button', 'match', 'match'),
+        tok('md.comp.button.shared.cand', 'button', 'drift-candidate', 'has-value'),
+        tok('md.comp.button.only.na', 'button', 'not-applicable', 'no-value'),
+      ],
+    },
+    'split-button-family.json': {
+      schema: 3, family: 'split-button', read: '2026-12-13',
+      measured: { material: { version: 'd'.repeat(40), date: '2026-12-01' } },
+      tokens: [
+        tok('md.comp.button.shared.match', 'split-button', 'not-applicable', 'no-value'),
+        tok('md.comp.button.shared.cand', 'split-button', 'drift-candidate', 'no-value'),
+      ],
+    },
+    'tabs-family.json': {
+      schema: 3, family: 'tabs', read: '2026-12-13',
+      measured: { material: { version: 'd'.repeat(40), date: '2026-12-01' } },
+      tokens: [
+        tok('md.comp.tabs.mat-novalue-cmp-declared', 'tabs', 'no-value', 'has-value'),
+        tok('md.comp.tabs.diff', 'tabs', 'differs', 'match'),
+      ],
+    },
+    'scroll-fields-family.json': {
+      schema: 3, family: 'scroll-fields', read: '2026-12-13',
+      measured: { material: { version: 'd'.repeat(40), date: '2026-12-01' } },
+      tokens: [
+        tok('md.comp.scroll-field.height', 'scroll-fields', 'not-implemented', 'no-value'),
+      ],
+    },
+  };
+
+  // Distinct canary totals in totals.json prove pages read totals.json verbatim instead of recomputing.
+  const totalsDoc = {
+    schema: 1,
+    note: 'unique md.comp.* token keys across the per-family files',
+    material: { commit: COMMIT, branch: 'next' },
+    generatedAt: '2026-12-13T14:26:52Z',
+    totals: {
+      match: 3667, candidate: 281, differs: 12, notYetMeasured: 0, notMeasurable: 87,
+      notImplemented: 409, acceptedDeviation: 32, measured: 3960, denominator: 4488,
+      excludedNotApplicable: 142, excludedNoValue: 51,
+      ...overrides?.totals,
+    },
+    compose: {
+      version: '1.5.0', date: '2026-11-18',
+      match: 833, differs: 38, declared: 354, candidate: 0, notYetMeasured: 0,
+      notMeasurable: 0, notImplemented: 0, acceptedDeviation: 0, notApplicable: 0,
+      noValue: 3263, valued: 1225, denominator: 4488,
+      ...overrides?.compose,
+    },
+  };
+
+  const written: { name: string; sha256: string }[] = [];
+  for (const [name, content] of Object.entries({ ...files, 'totals.json': totalsDoc })) {
+    const text = JSON.stringify(content);
+    writeFileSync(resolve(dir, name), text);
+    written.push({ name, sha256: sha256(text) });
+  }
+  const head = {
+    schema: 2,
+    material: { commit: COMMIT, branch: 'next' },
+    generatedAt: '2026-12-13T14:26:52Z',
+    m3Snapshot: 'conformance/m3-tokens-all-components-2026-12-07.json',
+    counts: {
+      denominator: 4488, measured: 3960, match: 3667, candidate: 281, differs: 12,
+      notYetMeasured: 0, notMeasurable: 87, notImplemented: 409, acceptedDeviation: 32,
+      notApplicable: 142, noValue: 51, total: 4681,
+    },
+    files: written,
+  };
+  writeFileSync(resolve(dir, 'head.json'), JSON.stringify(head));
+}
+
+describe('every Specs page reads one export and agrees on all shared figures', () => {
+  test('Overview, Coverage, Matrix and Component Specs tabs share totals.json figures and linked commit/date', () => {
+    const root = mkdtempSync(resolve(tmpdir(), 'specs-one-export-'));
+    try {
+      makeFixtureExport(resolve(root, 'data/specs/m3-tokens'));
+      setSpecsRoot(root);
+
+      const sections = [
+        { id: 'actions', name: 'Actions', items: [{ slug: 'button' }, { slug: 'split-button' }] },
+        { id: 'navigation', name: 'Navigation', items: [{ slug: 'tabs' }] },
+      ];
+      const overview = specsIndex(sections).html;
+      const coverage = specsCoverage().html;
+      const matrix = specsList().html;
+      const buttonTab = specsComponent('button')!.html;
+
+      // 1. Every page shows the exact same linked commit and export/measurement dates (never unlabeled export-as-measured).
+      for (const page of [overview, coverage, matrix, buttonTab]) {
+        expect(page).toContain(COMMIT_LINK);
+        expect(page).toContain('Exported 13 December 2026 · measured 1 December 2026');
+        expect(page).not.toContain('Measured 13 December 2026');
+        expect(page).not.toContain('ddddddd');
+      }
+
+      // 2. Overview, Coverage, and Matrix all read headline token counts verbatim from totals.json.
+      for (const page of [overview, coverage]) {
+        expect(page).toContain('<div class="matrix-card__figure">4,488</div>');
+        expect(page).toContain('3,699 <span>of 4,488</span>');
+        expect(page).toContain('3,960 measured');
+        expect(page).not.toContain('3,960 declared');
+        expect(page).toContain('3,667 match');
+        expect(page).toContain('281 unconfirmed');
+        expect(page).toContain('12 differ');
+        expect(page).toContain('87 not measurable');
+        expect(page).toContain('409 not implemented');
+        expect(page).toContain('32 accepted');
+        expect(page).toContain('142 not applicable');
+        expect(page).toContain('51 no value');
+        // Compose headline from totals.json.compose
+        expect(page).toContain('833 <span>of 4,488</span>');
+        expect(page).toContain('1,225 declared');
+        expect(page).toContain('354 not compared');
+      }
+
+      // 3. Matrix shows the exact same totals.json token figures in its masthead, and labels its table/chips "rows".
+      expect(matrix).toContain('4,488 tokens');
+      expect(matrix).toContain('3,667 match');
+      expect(matrix).toContain('281 unconfirmed');
+      expect(matrix).toContain('142 not applicable');
+      expect(matrix).toContain('51 no value');
+      expect(matrix).toContain('354 not compared');
+      expect(matrix).toContain('of 8 component rows shown');
+      expect(matrix).not.toContain('of 8 tokens shown');
+      expect(matrix).toContain('Not applicable (2 rows)');
+      expect(matrix).toContain('Not yet confirmed (2 rows)');
+      expect(matrix).toContain('Not compared (2 rows)');
+
+      // 4. Overview grid includes scroll-fields (absent from 3.17.2.json) and shows applicable counts matching Coverage.
+      expect(overview).toContain('Scroll fields');
+      expect(coverage).toContain('Scroll fields');
+      // Button has 3 raw rows (1 not-applicable) -> 2 applicable M3 tokens on BOTH Overview and Coverage.
+      expect(overview).toContain('<p>2 M3 tokens</p>');
+      expect(coverage).toContain('<span class="component-coverage__total">2</span>');
+    } finally {
+      setSpecsRoot();
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  test('live mode reads totals.json including excludedNoValue without dropping it to zero', () => {
+    const root = mkdtempSync(resolve(tmpdir(), 'specs-one-export-live-'));
+    const prevPort = process.env.MD3_LIVE_RELOAD_PORT;
+    const prevLive = process.env.MD3IO_SPECS_LIVE;
+    try {
+      makeFixtureExport(resolve(root, '.specs-live/current'), { totals: { excludedNoValue: 51 } });
+      process.env.MD3_LIVE_RELOAD_PORT = '4399';
+      process.env.MD3IO_SPECS_LIVE = '1';
+      setSpecsRoot(root);
+
+      const overview = specsIndex([]).html;
+      const coverage = specsCoverage().html;
+      const matrix = specsList().html;
+
+      for (const page of [overview, coverage, matrix]) {
+        expect(page).toContain('51 no value');
+        expect(page).toContain(COMMIT_LINK);
+        expect(page).toContain('Exported 13 December 2026 · measured 1 December 2026');
+      }
+    } finally {
+      setSpecsRoot();
+      if (prevPort === undefined) delete process.env.MD3_LIVE_RELOAD_PORT; else process.env.MD3_LIVE_RELOAD_PORT = prevPort;
+      if (prevLive === undefined) delete process.env.MD3IO_SPECS_LIVE; else process.env.MD3IO_SPECS_LIVE = prevLive;
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  test('committed data/specs/m3-tokens: every headline label on Overview, Coverage and Matrix matches totals.json', () => {
+    const dir = resolve(import.meta.dir, '../data/specs/m3-tokens');
+    const totalsJson = JSON.parse(readFileSync(resolve(dir, 'totals.json'), 'utf8')) as {
+      totals: Record<string, number>;
+      compose?: Record<string, number>;
+    };
+    const headJson = JSON.parse(readFileSync(resolve(dir, 'head.json'), 'utf8')) as {
+      material: { commit: string };
+      generatedAt: string;
+    };
+    const t = totalsJson.totals;
+
+    const overview = specsIndex([]).html;
+    const coverage = specsCoverage().html;
+    const matrix = specsList().html;
+    const buttonTab = specsComponent('button')!.html;
+
+    const num = (match: RegExpMatchArray | null, label: string, page: string) => {
+      if (!match?.[1]) throw new Error(`Missing "${label}" on ${page}`);
+      return Number(match[1].replaceAll(',', ''));
+    };
+
+    const readHeadline = (html: string, pageName: string, isMatrix = false) => {
+      const text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+      return {
+        tokens: num(text.match(/(?:^|\s)([\d,]+)\s+tokens\b/), 'tokens', pageName),
+        match: num(text.match(/([\d,]+)\s+match\b/), 'match', pageName),
+        differ: num(text.match(/([\d,]+)\s+differ\b/), 'differ', pageName),
+        unconfirmed: num(text.match(/([\d,]+)\s+unconfirmed\b/), 'unconfirmed', pageName),
+        notMeasurable: num(text.match(/([\d,]+)\s+not measurable\b/), 'not measurable', pageName),
+        notImplemented: num(text.match(/([\d,]+)\s+not implemented\b/), 'not implemented', pageName),
+        accepted: num(text.match(/([\d,]+)\s+accepted\b/), 'accepted', pageName),
+        notApplicable: num(text.match(/([\d,]+)\s+not applicable\b/), 'not applicable', pageName),
+        noValue: num(text.match(/([\d,]+)\s+no value\b/), 'no value', pageName),
+        ...(isMatrix && !totalsJson.compose ? {} : { composeNotCompared: num(text.match(/([\d,]+)\s+not compared\b/), 'Compose not compared', pageName) }),
+      };
+    };
+
+    const expected = {
+      tokens: t.denominator,
+      match: t.match,
+      differ: t.differs,
+      unconfirmed: t.candidate,
+      notMeasurable: t.notMeasurable,
+      notImplemented: t.notImplemented,
+      accepted: t.acceptedDeviation,
+      notApplicable: t.excludedNotApplicable,
+      noValue: t.excludedNoValue,
+    };
+
+    const ov = readHeadline(overview, 'Overview');
+    const cov = readHeadline(coverage, 'Coverage');
+    const mat = readHeadline(matrix, 'Matrix', true);
+
+    expect(ov).toMatchObject(expected);
+    expect(cov).toMatchObject(expected);
+    expect(mat).toMatchObject(expected);
+    expect(ov.composeNotCompared).toBe(cov.composeNotCompared);
+    if (totalsJson.compose) {
+      expect(ov.composeNotCompared).toBe(totalsJson.compose.declared);
+      expect(mat.composeNotCompared).toBe(totalsJson.compose.declared);
+    }
+
+    // All four pages carry the exact same linked commit and export/measurement dates from the committed export.
+    const commitLink = `https://github.com/floor/material/commit/${headJson.material.commit}`;
+    const shortSha = headJson.material.commit.slice(0, 7);
+    for (const html of [overview, coverage, matrix, buttonTab]) {
+      expect(html).toContain(commitLink);
+      expect(html).toContain(`>${shortSha}<`);
+      expect(html).toContain('Exported 10 December 2026 · measured 9 December 2026');
+    }
+  });
+});

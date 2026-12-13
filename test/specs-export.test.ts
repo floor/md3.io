@@ -52,7 +52,7 @@ describe('the material v3.18.0 token export', () => {
     expect(figures.reduce((n, f) => n + f.material.total, 0)).toBe(4590);
     const html = specsIndex([]).html;
     expect(html).toContain('3,689 <span>of 4,488</span>');
-    expect(html).toContain('3,960 declared');
+    expect(html).toContain('3,960 measured');
     for (const text of ['3,657 match', '12 differ', '291 unconfirmed', '87 not measurable', '142 not applicable', '51 no value', '32 accepted', '409 not implemented']) expect(html).toContain(text);
     const coverage = specsCoverage().html;
     expect(coverage).toContain('of 37 components shown');
