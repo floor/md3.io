@@ -431,10 +431,10 @@ const measured = (t: Token) => ['match', 'differs', 'candidate'].includes(implem
 export function tokenTable(componentName: string, tokens: Token[], m: (tag: string, attrs: Record<string, string | number | boolean | undefined>, children?: string) => string, title: string, roles: Roles = new Map(), unmapped: Unmapped[] = []): string {
   const sets = tokenSets(tokens);
   const options = sets.map(set => m('select-option', { value: set }, escape(`${componentName} - ${setLabel(set)}`))).join('');
-  const count = tokens.filter(measured).length;
+  const firstCount = tokens.filter(t => t.set === sets[0] && measured(t)).length;
   const header = `<div class="matrix-header" role="search"><div class="matrix-toolbar token-toolbar">${title ? `<div class="sr-only">${escape(title)}</div>` : ''}${m('select', { variant: 'outlined', density: 'compact', label: 'Token set', value: sets[0], class: 'token-set' }, options)}`
-    // Only the tokens material measures: its coverage at a glance (the owner, 2026-12-06).
-    + m('button', { variant: 'outlined', toggle: true, icon: symbols.straighten, class: 'token-measured', 'aria-label': `Only the tokens material measures (${count})`, title: `Only the tokens material measures (${count})` }, String(count))
+    // Only the tokens material measures in the selected set.
+    + m('button', { variant: 'outlined', toggle: true, icon: symbols.straighten, class: 'token-measured', 'aria-label': `Only the tokens material measures in this set (${firstCount})`, title: `Only the tokens material measures in this set (${firstCount})` }, `${firstCount} measured`)
     + m('search', { placeholder: 'Search tokens', 'aria-label': 'Search tokens', 'no-expand-on-focus': true, class: 'token-search' })
     + m('icon-button', { icon: symbols.unfoldMore, 'aria-label': 'Open every group', 'aria-pressed': 'false', class: 'token-unfold', 'data-icon-open': symbols.unfoldLess, 'data-icon-closed': symbols.unfoldMore }) + `</div></div>`;
   const colhead = tokenColumns();
@@ -442,7 +442,7 @@ export function tokenTable(componentName: string, tokens: Token[], m: (tag: stri
     const mine = tokens.filter(t => t.set === set);
     const shared = new Set(mine.map(t => t.key.replace(/^md\.comp\./, '').split('.')[0])).size === 1;
     const groups = [...new Set(mine.map(t => t.stateGroup))].sort((a, b) => (STATE_ORDER.indexOf(a) + 99) % 99 - (STATE_ORDER.indexOf(b) + 99) % 99);
-    return `<section class="token-set-body" data-set="${escape(set)}"${index ? ' hidden' : ''}>` + groups.map((group, g) => {
+    return `<section class="token-set-body" data-set="${escape(set)}" data-measured-count="${mine.filter(measured).length}"${index ? ' hidden' : ''}>` + groups.map((group, g) => {
       const rows = mine.filter(t => t.stateGroup === group).sort((a, b) => KINDS.indexOf(kindOf(a)) - KINDS.indexOf(kindOf(b)) || (a.order ?? 0) - (b.order ?? 0) || a.key.localeCompare(b.key));
       const several = new Set(rows.map(kindOf)).size > 1;
       const row = (t: Token, i: number) => (several && (i === 0 || kindOf(rows[i - 1]!) !== kindOf(t)) ? `<li class="token-kind">${kindOf(t)}</li>` : '')
