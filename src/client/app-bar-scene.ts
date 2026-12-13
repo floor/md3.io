@@ -8,7 +8,7 @@ import createIconButton from 'material/components/icon-button';
 import createList from 'material/components/list';
 import { createAppBar } from 'material/components/top-app-bar';
 import { components, type ComponentState } from '../shared/components';
-import { appBarContent } from '../shared/content/app-bar';
+import { appBarContent, appBarImage } from '../shared/content/app-bar';
 import { symbols } from '../shared/icons';
 
 type Destroyable = { destroy(): void };
@@ -25,7 +25,11 @@ export function createAppBarScene(
   state: ComponentState,
   message: (text: string) => void,
 ): { element: HTMLElement; destroy: () => void } {
-  const control = createAppBar(components['app-bar'].config(state));
+  const image = appBarImage(state);
+  const control = createAppBar({
+    ...components['app-bar'].config(state),
+    ...(image ? { image: Object.assign(document.createElement('img'), image) } : {}),
+  });
   const content = appBarContent(state);
   const owned: Destroyable[] = [control];
   const destroy = () => { for (let i = owned.length - 1; i >= 0; i--) owned[i]!.destroy(); };
