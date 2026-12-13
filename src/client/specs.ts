@@ -169,9 +169,21 @@ registerPage('specs', (content, life) => {
   const tokenTable = page.querySelector<HTMLElement>('.token-table');
   if (tokenTable) {
     const sets = [...tokenTable.querySelectorAll<HTMLElement>('.token-set-body')];
+    const filter = tokenTable.querySelector<HTMLElement & { text?: string }>('.token-measured');
+    const syncMeasuredToggle = () => {
+      const count = sets.find(set => !set.hidden)?.dataset.measuredCount;
+      if (!filter || count === undefined) return;
+      const text = `${count} measured`;
+      const label = `Only the tokens material measures in this set (${count})`;
+      filter.textContent = text;
+      if ('text' in filter) filter.text = text;
+      filter.setAttribute('aria-label', label);
+      filter.setAttribute('title', label);
+    };
     life.events(tokenTable.querySelector('.token-set'))?.addEventListener('change', event => {
       const value = (event as CustomEvent<{ value?: string }>).detail?.value ?? (event.target as HTMLElement & { value?: string }).value;
       for (const set of sets) set.hidden = set.dataset.set !== value;
+      syncMeasuredToggle();
     });
     // Open or close every folder of the set shown (the owner, 2026-12-06).
     const unfold = tokenTable.querySelector<HTMLElement>('.token-unfold');
@@ -184,7 +196,6 @@ registerPage('specs', (content, life) => {
     });
     // The search and the filter for the tokens material measures, together; either opens every folder while it filters.
     let query = '';
-    const filter = tokenTable.querySelector<HTMLElement>('.token-measured');
     let only = false;
     const empty = tokenTable.querySelector<HTMLElement>('.token-empty');
     // The folders' own state before a filter opened them all, put back when the filter clears.
