@@ -44,7 +44,7 @@ describe('Specs summary conformance', () => {
     expect(summary(tokens, { materialVersion: null })).toContain(`material ${link}`);
     const html = summary(tokens, { materialVersion: '3.18.2', generatedAt: '2026-12-13T04:30:00Z' });
     expect(html).toContain('material 3.18.2');
-    expect(html).toContain(`Measured 13 December 2026 · ${link}`);
+    expect(html).toContain(`Exported 13 December 2026 · measured 9 December 2026 · ${link}`);
   });
   test('retirement is explicit, excludes the token, and has its own visible status and legend', () => {
     const row = { ...token('not-implemented', 28), retiredInM3: true, page: 'https://m3.material.io/components/carousel/specs' };
