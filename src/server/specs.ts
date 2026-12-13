@@ -185,10 +185,10 @@ export const implementationCards = (matrix: Matrix, rows: Row[], count: Coverage
   // Each card as the components overview's (the owner, 2026-12-06): its media on top (the figure, what it counts, its
   // facts, and the share ring), then its name and date in the card's body.
   const card = (name: string, date: string, figure: string, caption: string, facts: string[], progress = '') => m('card', { variant: 'filled', class: `component-card matrix-component-card matrix-impl-card${figure === 'Not compared yet' ? ' matrix-impl-card--uncompared' : ''}` },
-    `<div slot="media" class="catalog-visual matrix-impl-media"><div class="matrix-card__numbers">`
+    `<div class="matrix-impl-layout"><div class="catalog-visual matrix-impl-media"><div class="matrix-card__numbers">`
     + `<div class="matrix-card__figure">${figure}</div>${caption ? `<div class="matrix-card__caption">${caption}</div>` : ''}`
     + (facts.length ? `<ul class="matrix-card__meta">${facts.map(line => line.startsWith('<span>') ? `<li class="matrix-card__col">${line}</li>` : `<li>${line}</li>`).join('')}</ul>` : '') + `</div>${progress}</div>`
-    + `<div class="component-card__body"><h3>${name}</h3>${date ? `<p>${date}</p>` : ''}</div>`);
+    + `<div class="component-card__body"><h3>${name}</h3>${date ? `<p>${date}</p>` : ''}</div></div>`);
   const meter = (percent: number, label: string) => m('progress', { variant: 'circular', shape: 'wavy', 'show-label': true, size: 48, value: percent, max: 100, 'aria-label': `${label}: ${percent}% match` });
   const score = (ref: Ref) => { const t = tally(rows, ref); const measured = t.match + t.drift; return { ...t, measured, percent: measured ? Math.round((t.match / measured) * 100) : 100 }; };
   const spec = score('spec'), compose = score('compose');

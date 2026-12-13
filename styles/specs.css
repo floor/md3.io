@@ -430,3 +430,15 @@
 @media (max-width: 700px) {
   .matrix-summary:has(.matrix-impl-card) { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Keep the media and footer in one light-DOM layout, so the media stretches with its card.
+   Two headline lines and one date line reserve the same footer space on a desktop row. */
+.matrix-impl-layout { display: flex; flex-direction: column; height: 100%; }
+@media (min-width: 701px) {
+  .matrix-impl-layout > .matrix-impl-media { flex: 1; }
+  .matrix-impl-layout > .component-card__body { flex: none; height: auto; min-height: 124px; }
+}
+@media (max-width: 700px) {
+  .matrix-impl-layout { height: auto; }
+  .matrix-impl-layout > .component-card__body { height: auto; }
+}
