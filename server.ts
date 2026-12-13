@@ -18,6 +18,7 @@ import { components, componentDeprecations, componentIcons, componentSlugs, isCo
 import { addons, addonSlugs, addonsPublic, isAddon, playgroundHref } from './src/shared/addons';
 import { componentSpecsPublic, isHiddenComponent, isHiddenPath, playgroundPublic, scaffoldPublic, stylesPublic, specsPublic } from './src/shared/visibility';
 import { specsComponent, specsCoverage, specsCoverageRows, specsIndex, specsList, specsRows, specsSummary, specsVersions, loadMatrix } from './src/server/specs';
+import { isComposeShown } from './src/server/specs-tokens';
 import { idOf } from './src/server/specs-live';
 import { renderNavigationTabs } from './src/client/components/navigation-tabs/render';
 import { componentDirectory } from './src/server/component-directory';
@@ -389,7 +390,10 @@ const specsTabs: { id: SpecsTab; label: string; icon: string; href: string }[] =
 ];
 function specsHeader(current: SpecsTab): string {
   const tabs = renderNavigationTabs('Specs pages', specsTabs.map(tab => ({ href: tab.href, label: tab.label, icon: icon(tab.icon), current: tab.id === current })));
-  return `<header class="page-hero component-hero specs-hero"><div class="page-hero__text"><h1>Specs</h1><p>How material follows ${escapeHtml(guidelinesFullName)} and ${escapeHtml(composeFullName)}, component by component and property by property.</p></div>`
+  const heroText = isComposeShown()
+    ? `How material follows ${escapeHtml(guidelinesFullName)} and ${escapeHtml(composeFullName)}, component by component and property by property.`
+    : `How material follows ${escapeHtml(guidelinesFullName)}, component by component and token by token.`;
+  return `<header class="page-hero component-hero specs-hero"><div class="page-hero__text"><h1>Specs</h1><p>${heroText}</p></div>`
     + `<div class="component-hero__visual"><div class="page-hero__art" aria-hidden="true" data-seed="specs"></div></div></header>`
     + tabs;
 }
@@ -669,9 +673,9 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
   // on the Components page's layout, and each component's matrix on the component pages' layout.
   // Conformance was renamed Specs (the owner, 2026-11-26): the old addresses answer 301 to the new ones.
   else if (path.startsWith('/conformance/') || /^\/components\/[a-z-]+\/conformance\/$/.test(path)) response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: path.replace(/\/conformance\//, '/specs/') + url.search } });
-  else if (path === '/specs/') response = page(path, 'Specs — material', 'How closely the material library follows the Material 3 guidelines and Compose Material 3, component by component.', 'specs', { specs: specsIndex(playgroundDirectory.sections), header: specsHeader('overview') });
-  else if (path === '/specs/coverage/') response = page(path, 'Specs coverage — material', 'Every Compose Material 3 component token, and whether the material library\'s specs matrix measures it.', 'specs', { specs: specsCoverage(), header: specsHeader('coverage') });
-  else if (path === '/specs/matrix/') response = page(path, 'Specs matrix — material', 'Compare Material Design 3 tokens and component specs across material and Compose Material 3, grouped by component.', 'specs', { specs: specsList(), header: specsHeader('matrix') });
+  else if (path === '/specs/') response = page(path, 'Specs — material', isComposeShown() ? 'How closely the material library follows the Material 3 guidelines and Compose Material 3, component by component.' : 'How closely the material library follows the Material 3 guidelines, component by component.', 'specs', { specs: specsIndex(playgroundDirectory.sections), header: specsHeader('overview') });
+  else if (path === '/specs/coverage/') response = page(path, 'Specs coverage — material', isComposeShown() ? 'Every Compose Material 3 component token, and whether the material library\'s specs matrix measures it.' : 'How many of each component\'s Material 3 tokens the material library measures.', 'specs', { specs: specsCoverage(), header: specsHeader('coverage') });
+  else if (path === '/specs/matrix/') response = page(path, 'Specs matrix — material', isComposeShown() ? 'Compare Material Design 3 tokens and component specs across material and Compose Material 3, grouped by component.' : 'Every Material Design 3 token and its value in material, grouped by component.', 'specs', { specs: specsList(), header: specsHeader('matrix') });
   // The list's pages, for vlist's data plugin; hidden with the page until the owner approves it.
   // The specs API (hidden with the pages until the owner approves them). ?version=<material version>, default the
   // latest vendored release; a version's answer never changes, so it is cached for good.
@@ -694,7 +698,7 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
     const slug = path.split('/')[2]!;
     const detail = specsComponent(slug)!;
     const name = componentName(slug);
-    response = page(path, `${name}: specs — material`, `${name}: how the material library follows the Material 3 guidelines and Compose Material 3, property by property.`, 'component-tab', {
+    response = page(path, `${name}: specs — material`, isComposeShown() ? `${name}: how the material library follows the Material 3 guidelines and Compose Material 3, property by property.` : `${name}: how the material library follows the Material 3 guidelines, token by token.`, 'component-tab', {
       slug, componentHeader: componentHeader(slug, 'specs'), frameworksRow: '', html: detail.html, toc: detail.toc, specs: true,
     });
   }

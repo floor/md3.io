@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { handleRequest } from '../server';
 import { componentTokenCoverage } from '../src/server/specs';
-import { tokenCoverage, type Token } from '../src/server/specs-tokens';
+import { isComposeShown, tokenCoverage, type Token } from '../src/server/specs-tokens';
 
 const get = (path: string) => handleRequest(new Request(`http://localhost${path}`));
 
@@ -34,7 +34,8 @@ describe('specs coverage', () => {
     for (const figure of figures) {
       if (figure.href) expect(html).toContain(`href="${figure.href}"`);
       else expect(html).toContain(`<span>${figure.name}</span>`);
-      for (const id of ['material', 'compose'] as const) {
+      const impls = isComposeShown() ? (['material', 'compose'] as const) : (['material'] as const);
+      for (const id of impls) {
         const counts = figure[id];
         expect(counts.valued).toBe(figure.own.tokens.filter(t => ['match', 'measured', 'has-value', 'differs', 'has-value-different', 'drift-candidate'].includes(t.implementations?.[id]?.status ?? '')).length);
         expect(html).toContain(`${counts.valued} of ${counts.total} ${id === 'material' ? 'measured' : 'declared'}`);
