@@ -2,86 +2,49 @@
  "schema": 4,
  "family": "carousel",
  "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
- "snapshot": "conformance/m3-tokens-all-components-2026-12-07.json",
- "read": "2026-12-09",
+ "snapshot": "conformance/m3-tokens-all-components-2026-12-08.json",
+ "read": "2026-12-13",
  "page": "https://m3.material.io/components/carousel/specs",
  "activeTokens": 27,
- "materialRef": "v3.18.0",
+ "materialRef": "d58114507",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "d5682b8d5bf06248624c16d6a054533e272f5803",
-   "date": "2026-12-09"
+   "version": "d58114507f9648d52416395b7ba9d412519e09a8",
+   "date": "2026-12-13"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
  "tokens": [
   {
-   "key": "md.comp.carousel-item.focus.indicator.outline.offset",
+   "key": "md.comp.carousel-item.container.color",
    "component": "carousel",
    "set": {
     "group": "common",
     "name": null,
     "component": "carousel"
    },
-   "stateGroup": "focused",
+   "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "dimension",
+   "kind": "colour",
    "position": {
     "set": null,
     "orderInSet": 0,
-    "stateOrder": 2
+    "stateOrder": 0
    },
-   "value": "md.sys.state.focus-indicator.outer-offset",
+   "value": "md.sys.color.surface",
    "resolvedValue": null,
-   "colour": null,
+   "colour": {
+    "role": "md.sys.color.surface",
+    "light": "#FEF7FF",
+    "dark": "#141218"
+   },
    "shape": null,
    "page": "https://m3.material.io/components/carousel/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0px",
-     "resolved": null,
-     "status": "drift-candidate",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.carousel-item.focus.indicator.thickness",
-   "component": "carousel",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "carousel"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": null,
-    "orderInSet": 1,
-    "stateOrder": 2
-   },
-   "value": "md.sys.state.focus-indicator.thickness",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/carousel/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "3px",
+     "value": "Surface",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -99,52 +62,7 @@
    }
   },
   {
-   "key": "md.comp.carousel-item.focus.indicator.color",
-   "component": "carousel",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "carousel"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 2,
-    "stateOrder": 2
-   },
-   "value": "md.sys.color.secondary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.secondary",
-    "light": "#625B71",
-    "dark": "#CCC2DC"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/carousel/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "transparent",
-     "resolved": null,
-     "status": "drift-candidate",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.carousel-item.container.surface-tint-layer.color",
+   "key": "md.comp.carousel-item.container.elevation",
    "component": "carousel",
    "set": {
     "group": "common",
@@ -153,60 +71,13 @@
    },
    "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "colour",
+   "kind": "elevation",
    "position": {
     "set": null,
-    "orderInSet": 3,
+    "orderInSet": 1,
     "stateOrder": 0
    },
-   "value": "md.sys.color.surface-tint",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.surface-tint",
-    "light": null,
-    "dark": null
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/carousel/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "accepted-deviation",
-     "method": "declared",
-     "reason": "Accepted deviation: M3 replaced the surface-tint overlay with the surface-container roles, which the library paints directly, so no separate tint layer is painted.",
-     "issue": "floor/material#1239"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.carousel-item.with-outline.disabled.outline.opacity",
-   "component": "carousel",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "carousel"
-   },
-   "stateGroup": "disabled",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": null,
-    "orderInSet": 4,
-    "stateOrder": 4
-   },
-   "value": "0.12",
+   "value": "md.sys.elevation.level0",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -214,332 +85,8 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1148"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.carousel-item.with-outline.disabled.outline.color",
-   "component": "carousel",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "carousel"
-   },
-   "stateGroup": "disabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 5,
-    "stateOrder": 4
-   },
-   "value": "md.sys.color.outline",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.outline",
-    "light": "#79747E",
-    "dark": "#938F99"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/carousel/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1148"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.carousel-item.with-outline.pressed.outline.color",
-   "component": "carousel",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "carousel"
-   },
-   "stateGroup": "pressed",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 6,
-    "stateOrder": 3
-   },
-   "value": "md.sys.color.outline",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.outline",
-    "light": "#79747E",
-    "dark": "#938F99"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/carousel/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1148"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.carousel-item.with-outline.focus.outline.color",
-   "component": "carousel",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "carousel"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 7,
-    "stateOrder": 2
-   },
-   "value": "md.sys.color.on-surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/carousel/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1148"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.carousel-item.with-outline.outline.color",
-   "component": "carousel",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "carousel"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 8,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.outline",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.outline",
-    "light": "#79747E",
-    "dark": "#938F99"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/carousel/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1148"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.carousel-item.with-outline.outline.width",
-   "component": "carousel",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "carousel"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": null,
-    "orderInSet": 9,
-    "stateOrder": 0
-   },
-   "value": null,
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/carousel/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1148"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.carousel-item.with-outline.hover.outline.color",
-   "component": "carousel",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "carousel"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 10,
-    "stateOrder": 1
-   },
-   "value": "md.sys.color.outline",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.outline",
-    "light": "#79747E",
-    "dark": "#938F99"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/carousel/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1148"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.carousel-item.container.shape",
-   "component": "carousel",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "carousel"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "shape",
-   "position": {
-    "set": null,
-    "orderInSet": 11,
-    "stateOrder": 0
-   },
-   "value": "md.sys.shape.corner.extra-large",
-   "resolvedValue": "28px",
-   "colour": null,
-   "shape": {
-    "corner": "CornerExtraLarge",
-    "size": null
-   },
-   "page": "https://m3.material.io/components/carousel/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "CornerExtraLarge",
-     "resolved": "28px",
      "status": "match",
      "method": "measured"
     },
@@ -568,7 +115,7 @@
    "kind": "elevation",
    "position": {
     "set": null,
-    "orderInSet": 12,
+    "orderInSet": 2,
     "stateOrder": 0
    },
    "value": "md.sys.color.shadow",
@@ -603,7 +150,7 @@
    }
   },
   {
-   "key": "md.comp.carousel-item.container.elevation",
+   "key": "md.comp.carousel-item.container.shape",
    "component": "carousel",
    "set": {
     "group": "common",
@@ -612,11 +159,235 @@
    },
    "stateGroup": "enabled",
    "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": null,
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.extra-large",
+   "resolvedValue": "28px",
+   "colour": null,
+   "shape": {
+    "corner": "CornerExtraLarge",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/carousel/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "CornerExtraLarge",
+     "resolved": "28px",
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.carousel-item.container.surface-tint-layer.color",
+   "component": "carousel",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "carousel"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 4,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.surface-tint",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.surface-tint",
+    "light": null,
+    "dark": null
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/carousel/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "accepted-deviation",
+     "method": "declared",
+     "reason": "Accepted deviation: M3 replaced the surface-tint overlay with the surface-container roles, which the library paints directly, so no separate tint layer is painted.",
+     "issue": "floor/material#1239"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.carousel-item.disabled.container.color",
+   "component": "carousel",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "carousel"
+   },
+   "stateGroup": "disabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 5,
+    "stateOrder": 4
+   },
+   "value": "md.sys.color.surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.surface",
+    "light": "#FEF7FF",
+    "dark": "#141218"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/carousel/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1147"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.carousel-item.disabled.container.elevation",
+   "component": "carousel",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "carousel"
+   },
+   "stateGroup": "disabled",
+   "toggle": "none",
    "kind": "elevation",
    "position": {
     "set": null,
-    "orderInSet": 13,
-    "stateOrder": 0
+    "orderInSet": 6,
+    "stateOrder": 4
+   },
+   "value": "md.sys.elevation.level0",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/carousel/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1147"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.carousel-item.disabled.container.opacity",
+   "component": "carousel",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "carousel"
+   },
+   "stateGroup": "disabled",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 7,
+    "stateOrder": 4
+   },
+   "value": "0.38",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/carousel/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1147"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.carousel-item.focus.container.elevation",
+   "component": "carousel",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "carousel"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": null,
+    "orderInSet": 8,
+    "stateOrder": 2
    },
    "value": "md.sys.elevation.level0",
    "resolvedValue": null,
@@ -644,36 +415,249 @@
    }
   },
   {
-   "key": "md.comp.carousel-item.container.color",
+   "key": "md.comp.carousel-item.focus.indicator.color",
    "component": "carousel",
    "set": {
     "group": "common",
     "name": null,
     "component": "carousel"
    },
-   "stateGroup": "enabled",
+   "stateGroup": "focused",
    "toggle": "none",
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 14,
-    "stateOrder": 0
+    "orderInSet": 9,
+    "stateOrder": 2
    },
-   "value": "md.sys.color.surface",
+   "value": "md.sys.color.secondary",
    "resolvedValue": null,
    "colour": {
-    "role": "md.sys.color.surface",
-    "light": "#FEF7FF",
-    "dark": "#141218"
+    "role": "md.sys.color.secondary",
+    "light": "#625B71",
+    "dark": "#CCC2DC"
    },
    "shape": null,
    "page": "https://m3.material.io/components/carousel/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SurfaceContainer",
+     "value": "transparent",
      "resolved": null,
      "status": "drift-candidate",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.carousel-item.focus.indicator.outline.offset",
+   "component": "carousel",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "carousel"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 10,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus-indicator.outer-offset",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/carousel/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "2px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.carousel-item.focus.indicator.thickness",
+   "component": "carousel",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "carousel"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 11,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus-indicator.thickness",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/carousel/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "3px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.carousel-item.focus.state-layer.color",
+   "component": "carousel",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "carousel"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 12,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/carousel/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1146"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.carousel-item.focus.state-layer.opacity",
+   "component": "carousel",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "carousel"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 13,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/carousel/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1146"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.carousel-item.hover.container.elevation",
+   "component": "carousel",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "carousel"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": null,
+    "orderInSet": 14,
+    "stateOrder": 1
+   },
+   "value": "md.sys.elevation.level1",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/carousel/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level1",
+     "resolved": null,
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -779,22 +763,22 @@
    }
   },
   {
-   "key": "md.comp.carousel-item.hover.container.elevation",
+   "key": "md.comp.carousel-item.pressed.container.elevation",
    "component": "carousel",
    "set": {
     "group": "common",
     "name": null,
     "component": "carousel"
    },
-   "stateGroup": "hovered",
+   "stateGroup": "pressed",
    "toggle": "none",
    "kind": "elevation",
    "position": {
     "set": null,
     "orderInSet": 17,
-    "stateOrder": 1
+    "stateOrder": 3
    },
-   "value": "md.sys.elevation.level1",
+   "value": "md.sys.elevation.level0",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -804,7 +788,7 @@
     "material": {
      "value": "Level0",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -820,20 +804,20 @@
    }
   },
   {
-   "key": "md.comp.carousel-item.focus.state-layer.color",
+   "key": "md.comp.carousel-item.pressed.state-layer.color",
    "component": "carousel",
    "set": {
     "group": "common",
     "name": null,
     "component": "carousel"
    },
-   "stateGroup": "focused",
+   "stateGroup": "pressed",
    "toggle": "none",
    "kind": "colour",
    "position": {
     "set": null,
     "orderInSet": 18,
-    "stateOrder": 2
+    "stateOrder": 3
    },
    "value": "md.sys.color.on-surface",
    "resolvedValue": null,
@@ -867,90 +851,6 @@
    }
   },
   {
-   "key": "md.comp.carousel-item.focus.state-layer.opacity",
-   "component": "carousel",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "carousel"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": null,
-    "orderInSet": 19,
-    "stateOrder": 2
-   },
-   "value": "md.sys.state.focus.state-layer-opacity",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/carousel/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1146"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.carousel-item.focus.container.elevation",
-   "component": "carousel",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "carousel"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "elevation",
-   "position": {
-    "set": null,
-    "orderInSet": 20,
-    "stateOrder": 2
-   },
-   "value": "md.sys.elevation.level0",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/carousel/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Level0",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
    "key": "md.comp.carousel-item.pressed.state-layer.opacity",
    "component": "carousel",
    "set": {
@@ -963,7 +863,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 21,
+    "orderInSet": 19,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -994,20 +894,110 @@
    }
   },
   {
-   "key": "md.comp.carousel-item.pressed.state-layer.color",
+   "key": "md.comp.carousel-item.with-outline.disabled.outline.color",
    "component": "carousel",
    "set": {
     "group": "common",
     "name": null,
     "component": "carousel"
    },
-   "stateGroup": "pressed",
+   "stateGroup": "disabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 20,
+    "stateOrder": 4
+   },
+   "value": "md.sys.color.outline",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.outline",
+    "light": "#79747E",
+    "dark": "#938F99"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/carousel/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1148"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.carousel-item.with-outline.disabled.outline.opacity",
+   "component": "carousel",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "carousel"
+   },
+   "stateGroup": "disabled",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 21,
+    "stateOrder": 4
+   },
+   "value": "0.12",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/carousel/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1148"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.carousel-item.with-outline.focus.outline.color",
+   "component": "carousel",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "carousel"
+   },
+   "stateGroup": "focused",
    "toggle": "none",
    "kind": "colour",
    "position": {
     "set": null,
     "orderInSet": 22,
-    "stateOrder": 3
+    "stateOrder": 2
    },
    "value": "md.sys.color.on-surface",
    "resolvedValue": null,
@@ -1026,7 +1016,7 @@
      "status": "not-implemented",
      "method": "declared",
      "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1146"
+     "issue": "floor/material#1148"
     },
     "compose": {
      "value": null,
@@ -1041,7 +1031,144 @@
    }
   },
   {
-   "key": "md.comp.carousel-item.pressed.container.elevation",
+   "key": "md.comp.carousel-item.with-outline.hover.outline.color",
+   "component": "carousel",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "carousel"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 23,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.outline",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.outline",
+    "light": "#79747E",
+    "dark": "#938F99"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/carousel/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1148"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.carousel-item.with-outline.outline.color",
+   "component": "carousel",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "carousel"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 24,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.outline",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.outline",
+    "light": "#79747E",
+    "dark": "#938F99"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/carousel/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1148"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.carousel-item.with-outline.outline.width",
+   "component": "carousel",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "carousel"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 25,
+    "stateOrder": 0
+   },
+   "value": null,
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/carousel/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1148"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.carousel-item.with-outline.pressed.outline.color",
    "component": "carousel",
    "set": {
     "group": "common",
@@ -1050,102 +1177,18 @@
    },
    "stateGroup": "pressed",
    "toggle": "none",
-   "kind": "elevation",
-   "position": {
-    "set": null,
-    "orderInSet": 23,
-    "stateOrder": 3
-   },
-   "value": "md.sys.elevation.level0",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/carousel/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Level0",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.carousel-item.disabled.container.elevation",
-   "component": "carousel",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "carousel"
-   },
-   "stateGroup": "disabled",
-   "toggle": "none",
-   "kind": "elevation",
-   "position": {
-    "set": null,
-    "orderInSet": 24,
-    "stateOrder": 4
-   },
-   "value": "md.sys.elevation.level0",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/carousel/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1147"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.carousel-item.disabled.container.color",
-   "component": "carousel",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "carousel"
-   },
-   "stateGroup": "disabled",
-   "toggle": "none",
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 25,
-    "stateOrder": 4
+    "orderInSet": 26,
+    "stateOrder": 3
    },
-   "value": "md.sys.color.surface",
+   "value": "md.sys.color.outline",
    "resolvedValue": null,
    "colour": {
-    "role": "md.sys.color.surface",
-    "light": "#FEF7FF",
-    "dark": "#141218"
+    "role": "md.sys.color.outline",
+    "light": "#79747E",
+    "dark": "#938F99"
    },
    "shape": null,
    "page": "https://m3.material.io/components/carousel/specs",
@@ -1157,50 +1200,7 @@
      "status": "not-implemented",
      "method": "declared",
      "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1147"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.carousel-item.disabled.container.opacity",
-   "component": "carousel",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "carousel"
-   },
-   "stateGroup": "disabled",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": null,
-    "orderInSet": 26,
-    "stateOrder": 4
-   },
-   "value": "0.38",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/carousel/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1147"
+     "issue": "floor/material#1148"
     },
     "compose": {
      "value": null,
@@ -1291,7 +1291,7 @@
   {
    "row": "carousel/item-gap/multi-browse/rest",
    "property": "Inter-item gap",
-   "materialValue": "8px",
+   "materialValue": "8.01px",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
@@ -1347,5 +1347,19 @@
    "sum": true,
    "note": "mappedDirect + mappedByPointer + unmapped == composeTokensTotal"
   }
- }
+ },
+ "counts": {
+  "match": 8,
+  "candidate": 1,
+  "differs": 0,
+  "notYetMeasured": 0,
+  "notMeasurable": 0,
+  "notImplemented": 17,
+  "acceptedDeviation": 1,
+  "measured": 9,
+  "denominator": 27,
+  "excludedNotApplicable": 0,
+  "excludedNoValue": 0
+ },
+ "sharedKeys": 0
 }

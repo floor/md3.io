@@ -37,7 +37,7 @@ describe('specs coverage', () => {
       const impls = isComposeShown() ? (['material', 'compose'] as const) : (['material'] as const);
       for (const id of impls) {
         const counts = figure[id];
-        expect(counts.valued).toBe(figure.own.tokens.filter(t => ['match', 'measured', 'has-value', 'differs', 'has-value-different', 'drift-candidate'].includes(t.implementations?.[id]?.status ?? '')).length);
+        expect(counts.valued).toBe(figure.owned.filter(t => ['match', 'measured', 'has-value', 'differs', 'has-value-different', 'drift-candidate'].includes(t.implementations?.[id]?.status ?? '')).length);
         expect(html).toContain(`${counts.valued} of ${counts.total} ${id === 'material' ? 'measured' : 'declared'}`);
       }
     }

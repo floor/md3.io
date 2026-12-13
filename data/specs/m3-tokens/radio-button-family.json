@@ -2,35 +2,35 @@
  "schema": 4,
  "family": "radio-button",
  "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
- "snapshot": "conformance/m3-tokens-all-components-2026-12-07.json",
- "read": "2026-12-09",
+ "snapshot": "conformance/m3-tokens-all-components-2026-12-08.json",
+ "read": "2026-12-13",
  "page": "https://m3.material.io/components/radio-button/specs",
  "activeTokens": 26,
- "materialRef": "v3.18.0",
+ "materialRef": "d58114507",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "d5682b8d5bf06248624c16d6a054533e272f5803",
-   "date": "2026-12-09"
+   "version": "d58114507f9648d52416395b7ba9d412519e09a8",
+   "date": "2026-12-13"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
  "tokens": [
   {
-   "key": "md.comp.radio-button.unselected.focus.icon.color",
+   "key": "md.comp.radio-button.disabled.selected.icon.color",
    "component": "radio-button",
    "set": {
     "group": "common",
     "name": null,
     "component": "radio-button"
    },
-   "stateGroup": "focused",
-   "toggle": "unselected",
+   "stateGroup": "disabled",
+   "toggle": "selected",
    "kind": "colour",
    "position": {
     "set": null,
     "orderInSet": 0,
-    "stateOrder": 2
+    "stateOrder": 4
    },
    "value": "md.sys.color.on-surface",
    "resolvedValue": null,
@@ -62,22 +62,22 @@
    }
   },
   {
-   "key": "md.comp.radio-button.unselected.focus.state-layer.opacity",
+   "key": "md.comp.radio-button.disabled.selected.icon.opacity",
    "component": "radio-button",
    "set": {
     "group": "common",
     "name": null,
     "component": "radio-button"
    },
-   "stateGroup": "focused",
-   "toggle": "unselected",
+   "stateGroup": "disabled",
+   "toggle": "selected",
    "kind": "number",
    "position": {
     "set": null,
     "orderInSet": 1,
-    "stateOrder": 2
+    "stateOrder": 4
    },
-   "value": "md.sys.state.focus.state-layer-opacity",
+   "value": "0.38",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -85,14 +85,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0.1",
+     "value": "0.38",
      "resolved": null,
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": null,
-     "status": "no-value",
+     "value": "RadioButtonTokens.DisabledSelectedIconOpacity",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -103,20 +103,20 @@
    }
   },
   {
-   "key": "md.comp.radio-button.unselected.focus.state-layer.color",
+   "key": "md.comp.radio-button.disabled.unselected.icon.color",
    "component": "radio-button",
    "set": {
     "group": "common",
     "name": null,
     "component": "radio-button"
    },
-   "stateGroup": "focused",
+   "stateGroup": "disabled",
    "toggle": "unselected",
    "kind": "colour",
    "position": {
     "set": null,
     "orderInSet": 2,
-    "stateOrder": 2
+    "stateOrder": 4
    },
    "value": "md.sys.color.on-surface",
    "resolvedValue": null,
@@ -136,8 +136,90 @@
      "method": "measured"
     },
     "compose": {
+     "value": "OnSurface",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
      "value": null,
      "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.radio-button.disabled.unselected.icon.opacity",
+   "component": "radio-button",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "radio-button"
+   },
+   "stateGroup": "disabled",
+   "toggle": "unselected",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 3,
+    "stateOrder": 4
+   },
+   "value": "0.38",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/radio-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.38",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "RadioButtonTokens.DisabledUnselectedIconOpacity",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.radio-button.icon.size",
+   "component": "radio-button",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "radio-button"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 4,
+    "stateOrder": 0
+   },
+   "value": "20dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/radio-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "20px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "20.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -149,92 +231,6 @@
   },
   {
    "key": "md.comp.radio-button.selected.focus.icon.color",
-   "component": "radio-button",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "radio-button"
-   },
-   "stateGroup": "focused",
-   "toggle": "selected",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 3,
-    "stateOrder": 2
-   },
-   "value": "md.sys.color.primary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.primary",
-    "light": "#6750A4",
-    "dark": "#D0BCFF"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/radio-button/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Primary",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "Primary",
-     "status": "match",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.radio-button.selected.focus.state-layer.opacity",
-   "component": "radio-button",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "radio-button"
-   },
-   "stateGroup": "focused",
-   "toggle": "selected",
-   "kind": "number",
-   "position": {
-    "set": null,
-    "orderInSet": 4,
-    "stateOrder": 2
-   },
-   "value": "md.sys.state.focus.state-layer-opacity",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/radio-button/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0.1",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.radio-button.selected.focus.state-layer.color",
    "component": "radio-button",
    "set": {
     "group": "common",
@@ -267,8 +263,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": null,
-     "status": "no-value",
+     "value": "Primary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -279,41 +275,41 @@
    }
   },
   {
-   "key": "md.comp.radio-button.unselected.hover.icon.color",
+   "key": "md.comp.radio-button.selected.focus.state-layer.color",
    "component": "radio-button",
    "set": {
     "group": "common",
     "name": null,
     "component": "radio-button"
    },
-   "stateGroup": "hovered",
-   "toggle": "unselected",
+   "stateGroup": "focused",
+   "toggle": "selected",
    "kind": "colour",
    "position": {
     "set": null,
     "orderInSet": 6,
-    "stateOrder": 1
+    "stateOrder": 2
    },
-   "value": "md.sys.color.on-surface",
+   "value": "md.sys.color.primary",
    "resolvedValue": null,
    "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
    },
    "shape": null,
    "page": "https://m3.material.io/components/radio-button/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurface",
+     "value": "Primary",
      "resolved": null,
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "OnSurface",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -324,22 +320,22 @@
    }
   },
   {
-   "key": "md.comp.radio-button.unselected.hover.state-layer.opacity",
+   "key": "md.comp.radio-button.selected.focus.state-layer.opacity",
    "component": "radio-button",
    "set": {
     "group": "common",
     "name": null,
     "component": "radio-button"
    },
-   "stateGroup": "hovered",
-   "toggle": "unselected",
+   "stateGroup": "focused",
+   "toggle": "selected",
    "kind": "number",
    "position": {
     "set": null,
     "orderInSet": 7,
-    "stateOrder": 1
+    "stateOrder": 2
    },
-   "value": "md.sys.state.hover.state-layer-opacity",
+   "value": "md.sys.state.focus.state-layer-opacity",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -347,52 +343,7 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0.08",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.radio-button.unselected.hover.state-layer.color",
-   "component": "radio-button",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "radio-button"
-   },
-   "stateGroup": "hovered",
-   "toggle": "unselected",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 8,
-    "stateOrder": 1
-   },
-   "value": "md.sys.color.on-surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/radio-button/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSurface",
+     "value": "0.1",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -411,6 +362,51 @@
   },
   {
    "key": "md.comp.radio-button.selected.hover.icon.color",
+   "component": "radio-button",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "radio-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 8,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/radio-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Primary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "Primary",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.radio-button.selected.hover.state-layer.color",
    "component": "radio-button",
    "set": {
     "group": "common",
@@ -443,8 +439,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "Primary",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -496,20 +492,20 @@
    }
   },
   {
-   "key": "md.comp.radio-button.selected.hover.state-layer.color",
+   "key": "md.comp.radio-button.selected.icon.color",
    "component": "radio-button",
    "set": {
     "group": "common",
     "name": null,
     "component": "radio-button"
    },
-   "stateGroup": "hovered",
+   "stateGroup": "enabled",
    "toggle": "selected",
    "kind": "colour",
    "position": {
     "set": null,
     "orderInSet": 11,
-    "stateOrder": 1
+    "stateOrder": 0
    },
    "value": "md.sys.color.primary",
    "resolvedValue": null,
@@ -524,6 +520,137 @@
    "implementations": {
     "material": {
      "value": "Primary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "Primary",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.radio-button.selected.pressed.icon.color",
+   "component": "radio-button",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "radio-button"
+   },
+   "stateGroup": "pressed",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 12,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/radio-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Primary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "Primary",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.radio-button.selected.pressed.state-layer.color",
+   "component": "radio-button",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "radio-button"
+   },
+   "stateGroup": "pressed",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 13,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/radio-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurface",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.radio-button.selected.pressed.state-layer.opacity",
+   "component": "radio-button",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "radio-button"
+   },
+   "stateGroup": "pressed",
+   "toggle": "selected",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 14,
+    "stateOrder": 3
+   },
+   "value": "md.sys.state.pressed.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/radio-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.1",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -553,7 +680,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 12,
+    "orderInSet": 15,
     "stateOrder": 0
    },
    "value": "40dp",
@@ -582,22 +709,112 @@
    }
   },
   {
-   "key": "md.comp.radio-button.icon.size",
+   "key": "md.comp.radio-button.unselected.focus.icon.color",
    "component": "radio-button",
    "set": {
     "group": "common",
     "name": null,
     "component": "radio-button"
    },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
+   "stateGroup": "focused",
+   "toggle": "unselected",
+   "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 13,
-    "stateOrder": 0
+    "orderInSet": 16,
+    "stateOrder": 2
    },
-   "value": "20dp",
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/radio-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurface",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "OnSurface",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.radio-button.unselected.focus.state-layer.color",
+   "component": "radio-button",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "radio-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "unselected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 17,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/radio-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurface",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.radio-button.unselected.focus.state-layer.opacity",
+   "component": "radio-button",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "radio-button"
+   },
+   "stateGroup": "focused",
+   "toggle": "unselected",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 18,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus.state-layer-opacity",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -605,14 +822,145 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "20px",
+     "value": "0.1",
      "resolved": null,
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "20.0dp",
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.radio-button.unselected.hover.icon.color",
+   "component": "radio-button",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "radio-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "unselected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 19,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/radio-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurface",
+     "resolved": null,
      "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "OnSurface",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.radio-button.unselected.hover.state-layer.color",
+   "component": "radio-button",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "radio-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "unselected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 20,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/radio-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurface",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.radio-button.unselected.hover.state-layer.opacity",
+   "component": "radio-button",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "radio-button"
+   },
+   "stateGroup": "hovered",
+   "toggle": "unselected",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 21,
+    "stateOrder": 1
+   },
+   "value": "md.sys.state.hover.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/radio-button/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.08",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -635,7 +983,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 14,
+    "orderInSet": 22,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface-variant",
@@ -668,51 +1016,6 @@
    }
   },
   {
-   "key": "md.comp.radio-button.selected.icon.color",
-   "component": "radio-button",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "radio-button"
-   },
-   "stateGroup": "enabled",
-   "toggle": "selected",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 15,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.primary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.primary",
-    "light": "#6750A4",
-    "dark": "#D0BCFF"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/radio-button/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Primary",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "Primary",
-     "status": "match",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
    "key": "md.comp.radio-button.unselected.pressed.icon.color",
    "component": "radio-button",
    "set": {
@@ -725,7 +1028,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 16,
+    "orderInSet": 23,
     "stateOrder": 3
    },
    "value": "md.sys.color.on-surface",
@@ -758,47 +1061,6 @@
    }
   },
   {
-   "key": "md.comp.radio-button.unselected.pressed.state-layer.opacity",
-   "component": "radio-button",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "radio-button"
-   },
-   "stateGroup": "pressed",
-   "toggle": "unselected",
-   "kind": "number",
-   "position": {
-    "set": null,
-    "orderInSet": 17,
-    "stateOrder": 3
-   },
-   "value": "md.sys.state.pressed.state-layer-opacity",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/radio-button/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0.1",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
    "key": "md.comp.radio-button.unselected.pressed.state-layer.color",
    "component": "radio-button",
    "set": {
@@ -811,7 +1073,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 18,
+    "orderInSet": 24,
     "stateOrder": 3
    },
    "value": "md.sys.color.primary",
@@ -844,7 +1106,7 @@
    }
   },
   {
-   "key": "md.comp.radio-button.selected.pressed.icon.color",
+   "key": "md.comp.radio-button.unselected.pressed.state-layer.opacity",
    "component": "radio-button",
    "set": {
     "group": "common",
@@ -852,56 +1114,11 @@
     "component": "radio-button"
    },
    "stateGroup": "pressed",
-   "toggle": "selected",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 19,
-    "stateOrder": 3
-   },
-   "value": "md.sys.color.primary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.primary",
-    "light": "#6750A4",
-    "dark": "#D0BCFF"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/radio-button/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Primary",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "Primary",
-     "status": "match",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.radio-button.selected.pressed.state-layer.opacity",
-   "component": "radio-button",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "radio-button"
-   },
-   "stateGroup": "pressed",
-   "toggle": "selected",
+   "toggle": "unselected",
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 20,
+    "orderInSet": 25,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -920,223 +1137,6 @@
     "compose": {
      "value": null,
      "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.radio-button.selected.pressed.state-layer.color",
-   "component": "radio-button",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "radio-button"
-   },
-   "stateGroup": "pressed",
-   "toggle": "selected",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 21,
-    "stateOrder": 3
-   },
-   "value": "md.sys.color.on-surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/radio-button/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSurface",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.radio-button.disabled.unselected.icon.opacity",
-   "component": "radio-button",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "radio-button"
-   },
-   "stateGroup": "disabled",
-   "toggle": "unselected",
-   "kind": "number",
-   "position": {
-    "set": null,
-    "orderInSet": 22,
-    "stateOrder": 4
-   },
-   "value": "0.38",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/radio-button/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0.38",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "RadioButtonTokens.DisabledUnselectedIconOpacity",
-     "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.radio-button.disabled.unselected.icon.color",
-   "component": "radio-button",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "radio-button"
-   },
-   "stateGroup": "disabled",
-   "toggle": "unselected",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 23,
-    "stateOrder": 4
-   },
-   "value": "md.sys.color.on-surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/radio-button/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSurface",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "OnSurface",
-     "status": "match",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.radio-button.disabled.selected.icon.opacity",
-   "component": "radio-button",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "radio-button"
-   },
-   "stateGroup": "disabled",
-   "toggle": "selected",
-   "kind": "number",
-   "position": {
-    "set": null,
-    "orderInSet": 24,
-    "stateOrder": 4
-   },
-   "value": "0.38",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/radio-button/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0.38",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "RadioButtonTokens.DisabledSelectedIconOpacity",
-     "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.radio-button.disabled.selected.icon.color",
-   "component": "radio-button",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "radio-button"
-   },
-   "stateGroup": "disabled",
-   "toggle": "selected",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 25,
-    "stateOrder": 4
-   },
-   "value": "md.sys.color.on-surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/radio-button/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSurface",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "OnSurface",
-     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1177,5 +1177,19 @@
    "sum": true,
    "note": "mappedDirect + mappedByPointer + unmapped == composeTokensTotal"
   }
- }
+ },
+ "counts": {
+  "match": 25,
+  "candidate": 1,
+  "differs": 0,
+  "notYetMeasured": 0,
+  "notMeasurable": 0,
+  "notImplemented": 0,
+  "acceptedDeviation": 0,
+  "measured": 26,
+  "denominator": 26,
+  "excludedNotApplicable": 0,
+  "excludedNoValue": 0
+ },
+ "sharedKeys": 0
 }

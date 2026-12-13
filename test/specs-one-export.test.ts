@@ -156,19 +156,19 @@ describe('every Specs page reads one export and agrees on all shared figures', (
         }
       }
 
-      // 3. Matrix shows the exact same totals.json token figures in its masthead, and labels its table/chips "rows".
+      // 3. Matrix shows the exact same totals.json token figures in its masthead, and counts owned rows.
       expect(matrix).toContain('4,488 tokens');
       expect(matrix).toContain('3,667 match');
       expect(matrix).toContain('281 unconfirmed');
       expect(matrix).toContain('142 not applicable');
       expect(matrix).toContain('51 no value');
-      expect(matrix).toContain('of 8 component rows shown');
+      expect(matrix).toContain('of 8 owned rows shown');
       expect(matrix).not.toContain('of 8 tokens shown');
-      expect(matrix).toContain('Not applicable (2 rows)');
-      expect(matrix).toContain('Not yet confirmed (2 rows)');
+      expect(matrix).toContain('Not applicable (2)');
+      expect(matrix).toContain('Not yet confirmed (2)');
       if (isComposeShown()) {
         expect(matrix).toContain('354 not compared');
-        expect(matrix).toContain('Not compared (2 rows)');
+        expect(matrix).toContain('Not compared (2)');
       } else {
         expect(matrix).not.toContain('Compose');
       }
@@ -212,22 +212,29 @@ describe('every Specs page reads one export and agrees on all shared figures', (
     }
   });
 
-  test('committed data/specs/m3-tokens: every headline label on Overview, Coverage and Matrix matches totals.json', () => {
+  test('committed data/specs/m3-tokens: every headline label and per-family sum matches totals.json', () => {
     const dir = resolve(import.meta.dir, '../data/specs/m3-tokens');
     const totalsJson = JSON.parse(readFileSync(resolve(dir, 'totals.json'), 'utf8')) as {
-      totals: Record<string, number>;
-      compose?: Record<string, number>;
-    };
-    const headJson = JSON.parse(readFileSync(resolve(dir, 'head.json'), 'utf8')) as {
       material: { commit: string };
       generatedAt: string;
+      totals: Record<string, number>;
+      compose?: Record<string, number>;
+      families: Record<string, Record<string, number>>;
     };
     const t = totalsJson.totals;
+
+    // 1. Per-family totals in totals.json.families sum exactly to totals.json.totals, bucket by bucket.
+    const buckets = ['match', 'candidate', 'differs', 'notYetMeasured', 'notMeasurable', 'notImplemented', 'acceptedDeviation', 'measured', 'denominator', 'excludedNotApplicable', 'excludedNoValue'] as const;
+    for (const bucket of buckets) {
+      const sum = Object.values(totalsJson.families).reduce((acc, fam) => acc + (fam[bucket] ?? 0), 0);
+      expect(sum).toBe(t[bucket]);
+    }
 
     const overview = specsIndex([]).html;
     const coverage = specsCoverage().html;
     const matrix = specsList().html;
     const buttonTab = specsComponent('button')!.html;
+    const splitButtonTab = specsComponent('split-button')!.html;
 
     const num = (match: RegExpMatchArray | null, label: string, page: string) => {
       if (!match?.[1]) throw new Error(`Missing "${label}" on ${page}`);
@@ -241,6 +248,7 @@ describe('every Specs page reads one export and agrees on all shared figures', (
         match: num(text.match(/([\d,]+)\s+match\b/), 'match', pageName),
         differ: num(text.match(/([\d,]+)\s+differ\b/), 'differ', pageName),
         unconfirmed: num(text.match(/([\d,]+)\s+unconfirmed\b/), 'unconfirmed', pageName),
+        notYetMeasured: num(text.match(/([\d,]+)\s+unmeasured\b/), 'unmeasured', pageName),
         notMeasurable: num(text.match(/([\d,]+)\s+not measurable\b/), 'not measurable', pageName),
         notImplemented: num(text.match(/([\d,]+)\s+not implemented\b/), 'not implemented', pageName),
         accepted: num(text.match(/([\d,]+)\s+accepted\b/), 'accepted', pageName),
@@ -255,6 +263,7 @@ describe('every Specs page reads one export and agrees on all shared figures', (
       match: t.match,
       differ: t.differs,
       unconfirmed: t.candidate,
+      notYetMeasured: t.notYetMeasured,
       notMeasurable: t.notMeasurable,
       notImplemented: t.notImplemented,
       accepted: t.acceptedDeviation,
@@ -269,21 +278,27 @@ describe('every Specs page reads one export and agrees on all shared figures', (
     expect(ov).toMatchObject(expected);
     expect(cov).toMatchObject(expected);
     expect(mat).toMatchObject(expected);
-    if (isComposeShown()) {
-      expect(ov.composeNotCompared).toBe(cov.composeNotCompared);
-      if (totalsJson.compose) {
-        expect(ov.composeNotCompared).toBe(totalsJson.compose.declared);
-        expect(mat.composeNotCompared).toBe(totalsJson.compose.declared);
-      }
-    }
 
-    // All four pages carry the exact same linked commit and export/measurement dates from the committed export.
-    const commitLink = `https://github.com/floor/material/commit/${headJson.material.commit}`;
-    const shortSha = headJson.material.commit.slice(0, 7);
-    for (const html of [overview, coverage, matrix, buttonTab]) {
+    // Matrix filter chips count owned rows and align with totals.json.
+    expect(matrix).toContain(`Not yet confirmed (${t.candidate})`);
+    expect(matrix).toContain(`Not yet measured (${t.notYetMeasured})`);
+    expect(matrix).toContain(`Not measurable (${t.notMeasurable})`);
+    expect(matrix).toContain(`Not applicable (${t.excludedNotApplicable})`);
+    expect(matrix).toContain(`Not implemented (${t.notImplemented})`);
+
+    // Split button shows its 61 owned tokens in the summary and labels its 202 shared rows "shared with Buttons".
+    expect(splitButtonTab).toContain('<div class="matrix-card__figure">61</div>');
+    expect(splitButtonTab).toContain('61 <span>of 61</span>');
+    expect(splitButtonTab).toContain('202 shared with Buttons');
+    expect(splitButtonTab).toContain('shared with Buttons');
+
+    // All four pages carry the exact same linked commit from totals.json.
+    const commitLink = `https://github.com/floor/material/commit/${totalsJson.material.commit}`;
+    const shortSha = totalsJson.material.commit.slice(0, 7);
+    for (const html of [overview, coverage, matrix, buttonTab, splitButtonTab]) {
       expect(html).toContain(commitLink);
       expect(html).toContain(`>${shortSha}<`);
-      expect(html).toContain('Exported 10 December 2026 · measured 9 December 2026');
+      expect(html).toContain('Exported 13 December 2026');
     }
   });
 

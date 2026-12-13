@@ -4,7 +4,7 @@
 // can disagree on a shared label.
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { validateHead } from './specs-live';
+import { idOf, validateHead } from './specs-live';
 import { exportFolder } from './specs-tokens';
 
 const FULL_SHA_RE = /^[0-9a-f]{40}$/i;
@@ -53,6 +53,7 @@ export interface ExportMeta {
 export interface ExportSummary {
   material: ExportMaterialTotals;
   compose?: ExportComposeTotals;
+  families?: Record<string, ExportMaterialTotals>;
   meta: ExportMeta;
 }
 
@@ -103,6 +104,17 @@ function parseComposeTotals(raw: unknown): ExportComposeTotals | undefined {
   };
 }
 
+function parseFamilies(raw: unknown): Record<string, ExportMaterialTotals> | undefined {
+  if (!isRecord(raw)) return undefined;
+  const families: Record<string, ExportMaterialTotals> = {};
+  for (const [key, value] of Object.entries(raw)) {
+    const parsed = parseMaterialTotals(value);
+    if (!parsed) return undefined;
+    families[idOf(key)] = parsed;
+  }
+  return Object.keys(families).length ? families : undefined;
+}
+
 function parseHeadMeta(dir: string): ExportMeta {
   const headPath = resolve(dir, 'head.json');
   if (!existsSync(headPath)) return {};
@@ -142,6 +154,7 @@ export function readExportSummary(dir: string): ExportSummary | null {
     const material = parseMaterialTotals(raw.totals);
     if (!material) { cached = { key, value: null }; return null; }
     const compose = parseComposeTotals(raw.compose);
+    const families = parseFamilies(raw.families);
     const headMeta = parseHeadMeta(dir);
     const rawMat = isRecord(raw.material) ? raw.material : undefined;
     const commit = typeof rawMat?.commit === 'string' && FULL_SHA_RE.test(rawMat.commit) ? rawMat.commit : headMeta.commit;
@@ -154,6 +167,7 @@ export function readExportSummary(dir: string): ExportSummary | null {
     const value: ExportSummary = {
       material,
       compose,
+      families,
       meta: { commit, branch, version, generatedAt, date, commitUrl: commitUrlOf(commit) },
     };
     cached = { key, value };
