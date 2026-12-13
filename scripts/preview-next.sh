@@ -25,6 +25,13 @@ if [[ ! "$dir" =~ ^/[A-Za-z0-9._/-]+$ ]] || [[ "$dir" =~ (^|/)\.\.(/|$) ]]; then
 fi
 # Once switched to a managed release, only deploy.sh should change what serves.
 if [[ -L "$dir" ]]; then
+  parent=$(cd "$(dirname "$dir")" && pwd -P) || fail 'cannot resolve preview release parent.'
+  release_root="$parent/md3.io-next-releases"
+  target=$(readlink "$dir") || fail 'cannot read the preview symlink.'
+  rev=${target##*/}
+  [[ "${dir##*/}" = md3.io-next && "$rev" =~ ^[0-9a-f]{40}$ && "$target" = "$release_root/$rev"
+     && -d "$target" && ! -L "$target" && ! -L "$release_root"
+     && -f "$release_root/.$rev.ready" && ! -L "$release_root/.$rev.ready" ]] || fail 'preview symlink is not a managed release.'
   echo 'skip: preview is managed by release switching'
   exit 0
 fi
