@@ -933,7 +933,7 @@ const PROPERTIES: Partial<Record<string, PropertySection[]>> = {
 // A component at a glance, as m3.material.io's component pages open: a few points in our own
 // words, from the component's document (docs/components/<slug>.md), beside the component in a
 // phone screen.
-export interface ExpressiveNote { points: string; stage?: string; caption: string; kind?: string; advice?: string }
+export interface ExpressiveNote { points: string; stage?: string; caption: string; kind?: string; advice?: string; endNote?: string }
 // A music app, scrollable inside the phone: one list per destination of the bar, the current one
 // shown; choosing a destination shows its list (src/client/catalog/navigation-bar.ts).
 const destinationsOfPhone = [{ value: 'home', label: 'Home', icon: symbols.home }, { value: 'music', label: 'Music', icon: symbols.libraryMusic }, { value: 'podcasts', label: 'Podcasts', icon: symbols.podcasts }];
@@ -1176,7 +1176,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>It follows the window\'s scrolling, or an element\'s, named by <code>scroll-target</code>.</li></ul>',
     stage: phoneTop('large', true), caption: 'A large app bar over a library: scroll the list to compress it.', kind: 'app-bar',
     // M3's app bars page, read 2026-12-13: medium flexible and large flexible replace medium and large.
-    advice: 'material includes medium flexible and large flexible app bars as of 3.17.0. The plain medium and large variants are the baseline bars that M3 Expressive no longer recommends. <a class="text-link" href="https://m3.material.io/components/app-bars/overview#0d652c97-f778-4d07-819b-58386137aa32">M3\'s note</a>',
+    endNote: 'M3 Expressive recommends medium flexible and large flexible app bars over the baseline medium and large variants. material has shipped both since 3.17.0. <a class="text-link" href="https://m3.material.io/components/app-bars/overview#0d652c97-f778-4d07-819b-58386137aa32">M3\'s note</a>',
   },
   carousel: {
     points: '<ul><li>A collection to browse rather than read in full: photos, artwork, featured entries.</li>'
@@ -1453,5 +1453,7 @@ export function propertyOverview(slug: string, links: { playground: string; deve
   }).join('');
   const note = expressiveNote(slug);
   const issues = knownIssues(slug);
-  return { html: withDays(`<div class="property-sections">${note}${html}${issues}</div>`), toc: [...sections.map(section => ({ id: `property-${section.key}`, title: section.title })), ...(issues ? [{ id: 'property-known-issues', title: 'Known issues' }] : [])] };
+  const endNote = NOTES[slug]?.endNote;
+  const end = endNote ? `<p role="note">${endNote}</p>` : '';
+  return { html: withDays(`<div class="property-sections">${note}${html}${issues}${end}</div>`), toc: [...sections.map(section => ({ id: `property-${section.key}`, title: section.title })), ...(issues ? [{ id: 'property-known-issues', title: 'Known issues' }] : [])] };
 }
