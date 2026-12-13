@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { cell, componentTokens, statusOf, tokenLegend, type Token } from '../src/server/specs-tokens';
+import { cell, componentTokens, implementationStatus, statusOf, tokenLegend, tokenOwners, tokenSets, tokenTable, type Token } from '../src/server/specs-tokens';
 import { specsComponent } from '../src/server/specs';
 
 describe('accepted deviation tokens', () => {
@@ -72,5 +72,39 @@ describe('Specs token tables', () => {
     // Rows group by what they set inside a state, and the key drops the component the page names.
     expect(html).toContain('<li class="token-kind">Colour</li>');
     expect(html).toContain('<span class="token-row__key">container.color</span>');
+  });
+
+  test('every component tab: folder counts sum to each set total and measured toggle labels and matches the active set', () => {
+    const m = (tag: string, attrs: Record<string, string | number | boolean | undefined>, children = '') =>
+      `<m-${tag}${Object.entries(attrs).map(([k, v]) => v === true ? ` ${k}` : v === false || v === undefined ? '' : ` ${k}="${String(v)}"`).join('')}>${children}</m-${tag}>`;
+
+    for (const id of tokenOwners()) {
+      const own = componentTokens(id)!;
+      const html = tokenTable(id, own.tokens, m, '', own.roles, own.unmapped);
+      const sets = tokenSets(own.tokens);
+      const isMeasured = (t: Token) => ['match', 'differs', 'candidate'].includes(implementationStatus(t, 'material'));
+
+      // Toolbar toggle shows "<N> measured" (never a bare number) matching the first (selected) set.
+      const firstSetMeasured = own.tokens.filter(t => t.set === sets[0] && isMeasured(t)).length;
+      const toggleMatch = html.match(/class="token-measured"[^>]*>([^<]+)<\/m-button>/);
+      expect(toggleMatch?.[1]).toBe(`${firstSetMeasured} measured`);
+
+      // Each rendered set section's folder counts sum to the set's token count, and data-measured-count matches its measured rows.
+      const sections = [...html.matchAll(/<section class="token-set-body" data-set="([^"]+)" data-measured-count="(\d+)"[^>]*>([\s\S]*?)<\/section>/g)];
+      expect(sections).toHaveLength(sets.length);
+      for (const [, setName, measuredAttr, body] of sections) {
+        const setTokens = own.tokens.filter(t => t.set === setName);
+        const expectedMeasured = setTokens.filter(isMeasured).length;
+        expect(Number(measuredAttr)).toBe(expectedMeasured);
+        const folderCounts = [...body!.matchAll(/<span class="token-group__count">(\d+)<\/span>/g)].map(match => Number(match[1]));
+        expect(folderCounts.reduce((a, b) => a + b, 0)).toBe(setTokens.length);
+        const measuredRows = (body!.match(/ data-measured\b/g) ?? []).length;
+        expect(measuredRows).toBe(expectedMeasured);
+      }
+    }
+
+    // Spot-check Badge: Common has 13 rows and 12 measured -> toolbar says "12 measured" beside "Enabled" 13.
+    const badgeHtml = specsComponent('badge')!.html;
+    expect(badgeHtml).toContain('>12 measured<');
   });
 });
