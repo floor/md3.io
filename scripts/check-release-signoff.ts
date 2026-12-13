@@ -46,8 +46,8 @@ function finalLab(lines: string[], markdown: boolean): string | undefined {
 }
 
 const names = ['typecheck', 'test test/', 'docs:check', 'test:browser'] as const;
-const gateLine = /^\s*[-*] ?`bun (?:run )?(typecheck|test test\/?|docs:check|test:browser)`\s*:\s*(.+)$/i;
-const receiptHead = /^(?:Run|Gates|Checks) on `?([0-9a-f]{8,40})`?:$/i;
+const gateLine = /^\s*[-*] ?`bun (?:run )?(build|typecheck|test test\/?|docs:check|test:browser)`\s*:\s*(.+)$/i;
+const receiptHead = /^(?:Run|(?:Four )?Gates|Checks) on `?([0-9a-f]{8,40})`?:$/i;
 const verdictLine = /^(APPROVE|CHANGES)(?: requested)? on `?([a-f0-9]{8,40})`?\.?$/i;
 const negative = /(?:\b[1-9]\d*\s+(?:fail(?:ure)?s?|failed|errors?|skipped)\b|\b(?:fail(?:ed|ure)?|red|not (?:run|clean|pass(?:ed)?)|pending|skip(?:ped)?|exit\s+[1-9]\d*)\b)/gi;
 
@@ -75,7 +75,7 @@ function hasFourGates(body: string, matchesHead: (token: string) => boolean): bo
     if (recorded.has(name)) return false;
     recorded.set(name, successful(gate[2]!));
   }
-  return names.every(name => recorded.get(name) === true);
+  return recorded.get('build') !== false && names.every(name => recorded.get(name) === true);
 }
 
 export type ReviewComment = {

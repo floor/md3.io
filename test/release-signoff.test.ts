@@ -22,6 +22,11 @@ const signed = {
 test('accepts a pinned four-gate receipt and a trusted cross-lab review', () => {
   expect(() => requireSignoff(signed)).not.toThrow();
 });
+test('accepts the candidate receipt with its build line before the four gates', () => {
+  const withBuild = body.replace('- `bun run typecheck`', '- `bun run build`: clean\n- `bun run typecheck`');
+  expect(() => requireSignoff({ ...signed, body: withBuild })).not.toThrow();
+  expect(() => requireSignoff({ ...signed, body: withBuild.replace('build`: clean', 'build`: exit 1') })).toThrow('four passing gates');
+});
 test('refuses missing, stale, red, or quoted gates', () => {
   for (const receipt of [
     body.replace(short, 'bbbbbbbb'),
