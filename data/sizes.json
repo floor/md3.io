@@ -1,5 +1,5 @@
 {
-  "material": "3.19.0-next.4",
+  "material": "3.19.0-next.5",
   "measured": "2026-12-13",
   "gzip": 9,
   "core": {
@@ -213,14 +213,14 @@
     },
     "timepicker": {
       "factory": {
-        "alone": 39389,
+        "alone": 39757,
         "lazy": 0,
-        "added": 30656
+        "added": 31056
       },
       "element": {
-        "alone": 45136,
+        "alone": 45510,
         "lazy": 0,
-        "added": 31849
+        "added": 32241
       }
     },
     "navigation-rail": {
@@ -333,14 +333,14 @@
     },
     "carousel": {
       "factory": {
-        "alone": 28865,
+        "alone": 29269,
         "lazy": 0,
-        "added": 20905
+        "added": 21339
       },
       "element": {
-        "alone": 35260,
+        "alone": 35653,
         "lazy": 0,
-        "added": 22200
+        "added": 22586
       }
     },
     "divider": {
