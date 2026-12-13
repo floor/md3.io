@@ -191,7 +191,7 @@ export function runRemote(fixture: DeployFixture, options: DeployOptions = {}): 
     .replaceAll('/home/admin/.local/share/fnm/node-versions/v18.17.1/installation/lib/node_modules/pm2/bin/pm2', options.missingPM2 ? join(fixture.bin, 'absent-pm2') : fixture.pm2)
     .replaceAll('/home/admin/.pm2', fixture.pm2Home)
     .replace('origin=https://github.com/floor/md3.io.git', `origin='${join(fixture.root, 'md3.io.git')}'`)
-    .replace('flock -x 9', ': # test uses an isolated fixture')
+    .replaceAll('flock -x 9', process.platform === 'linux' ? 'flock -x 9' : ': # flock is Linux-only')
     .replace('live="$site_dir/$app"', `live="$site_dir/$app"
 ${options.exerciseRelease ? `# PM2 is simulated, so resolve release identity through the live path.
 readlink() {

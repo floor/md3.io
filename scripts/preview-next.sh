@@ -8,13 +8,15 @@ set -euo pipefail
 
 # Bash parses this entire block before executing it: reset may replace this file.
 {
+fail() { echo "Preview failed: $*" >&2; exit 1; }
 # Keep this lock outside the checkout so reset cannot replace its inode.
 # Dry runs only read state and must not create even a lock file.
 if [[ "${DRY_RUN:-}" != 1 ]]; then
-  exec 9>/home/floor/.md3io-next-preview.lock
+  preview_lock=/home/floor/.md3io-next-preview.lock
+  [[ ! -L "$preview_lock" ]] || fail 'preview update lock must not be a symlink.'
+  exec 9<>"$preview_lock"
   flock -n 9 || { echo 'skip: another preview update is running'; exit 0; }
 fi
-fail() { echo "Preview failed: $*" >&2; exit 1; }
 script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
 source "$script_dir/preview-rollback.sh"
 phase=directory

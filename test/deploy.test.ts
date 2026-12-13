@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, readdirSync, readlinkSync, symlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, readlinkSync, symlinkSync, utimesSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, test } from 'bun:test';
 import { createDeployFixture, readStubLog, revision, runRemote, trashFixture, type DeployOptions } from './deploy-harness';
@@ -96,6 +96,7 @@ describe('deploy script', () => {
       expect(log).not.toContain('pm2 start');
       expect(result.stderr).toContain(`Refusing deploy: ${refusal}`);
       if (index < 8) expect(log).not.toContain('pm2 ');
+      expect(existsSync(join(fixture.dir, 'md3.io-releases'))).toBe(false);
     } finally { trashFixture(fixture); }
   });
 
@@ -131,6 +132,7 @@ describe('deploy script', () => {
       expect(result.status).not.toBe(0);
       expect(result.stderr).toContain(`Refusing deploy: checkout is missing or inaccessible: ${fixture.root}/missing/md3.io`);
       expect(result.stderr).not.toContain('DEPLOY FAILED AFTER CHECKOUT UPDATE');
+      expect(existsSync(join(fixture.root, 'missing'))).toBe(false);
       expect(readStubLog(fixture)).not.toContain('git ');
       expect(readStubLog(fixture)).not.toContain('pm2 reload');
       expect(revision(fixture.site)).toBe(fixture.siteLocal);
@@ -237,6 +239,21 @@ describe('pre-built deployments', () => {
     } finally { trashFixture(fixture); }
   });
 
+  test('refuses to follow a preview lock symlink or change its target', () => {
+    const fixture = createDeployFixture();
+    try {
+      const target = join(fixture.root, 'protected');
+      writeFileSync(target, 'preserve this file\n');
+      symlinkSync(target, join(fixture.dir, '.md3io-next-preview.lock'));
+      const result = runRemote(fixture, { args: ['rollback'], site: 'next' });
+      expect(result.status).toBe(1);
+      expect(result.stderr).toContain('preview update lock must not be a symlink');
+      expect(readFileSync(target, 'utf8')).toBe('preserve this file\n');
+      expect(existsSync(join(fixture.dir, 'md3.io-next-releases'))).toBe(false);
+      expect(readStubLog(fixture)).not.toContain('pm2 ');
+    } finally { trashFixture(fixture); }
+  });
+
   test.skipIf(process.platform !== 'linux')('builds next to the live clone, restores a failed switch, then switches and rolls back', () => {
     const fixture = createDeployFixture();
     try {
@@ -254,11 +271,29 @@ describe('pre-built deployments', () => {
       expect(failed.stderr).toContain(`Restoring ${fixture.siteLocal}`);
       expect(revision(fixture.site)).toBe(fixture.siteLocal);
       expect(existsSync(join(releases, 'PREVIOUS'))).toBe(false);
+      expect(existsSync(join(releases, `.${fixture.siteLocal}.ready`))).toBe(false);
+      const older = ['a'.repeat(40), 'b'.repeat(40), 'c'.repeat(40)];
+      expect(older).not.toContain(fixture.siteLocal);
+      expect(older).not.toContain(fixture.siteOrigin);
+      for (const [index, sha] of older.entries()) {
+        const path = join(releases, sha);
+        mkdirSync(path);
+        writeFileSync(join(releases, `.${sha}.ready`), 'built\n');
+        utimesSync(path, index + 1, index + 1);
+      }
       const switched = deploy(['switch', fixture.siteOrigin]);
       expect(switched.stderr).toBe('');
       expect(switched.status).toBe(0);
       expect(readlinkSync(fixture.site)).toBe(join(releases, fixture.siteOrigin));
       expect(readFileSync(join(releases, 'PREVIOUS'), 'utf8').trim()).toBe(fixture.siteLocal);
+      for (const sha of older.slice(0, -1)) {
+        expect(existsSync(join(releases, sha))).toBe(false);
+        expect(existsSync(join(releases, `.${sha}.ready`))).toBe(false);
+      }
+      for (const sha of [fixture.siteOrigin, fixture.siteLocal, older[2]!]) {
+        expect(existsSync(join(releases, sha))).toBe(true);
+        expect(existsSync(join(releases, `.${sha}.ready`))).toBe(true);
+      }
       const rolledBack = deploy(['rollback']);
       expect(rolledBack.stderr).toBe('');
       expect(rolledBack.status).toBe(0);

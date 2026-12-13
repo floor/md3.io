@@ -26,11 +26,14 @@ ready() {
   esac
 }
 trash_release() {
-  local path=$1 discard
+  local path=$1 marker=${2:-} discard
   [[ ! -L "$releases/.trash" ]] || return 1
   mkdir -p -- "$releases/.trash" || return 1
   discard=$(mktemp -d "$releases/.trash/discard.XXXXXX") || return 1
-  mv -T -- "$path" "$discard/release"
+  mv -T -- "$path" "$discard/release" || return 1
+  if [[ -f "$marker" || -L "$marker" ]]; then
+    mv -T -- "$marker" "$discard/ready"
+  fi
 }
 install_candidate() {
   local dir=$1
@@ -158,12 +161,12 @@ keep_three() {
     if ((retained < 3)); then
       retained=$((retained + 1))
     else
-      trash_release "$path" || { echo "Could not move $rev to release trash." >&2; return 0; }
+      trash_release "$path" "$releases/.$rev.ready" || { echo "Could not move $rev and its marker to release trash." >&2; return 0; }
     fi
   done < <(find "$releases" -maxdepth 1 -type d -printf '%T@ %p\n' | sort -rn | cut -d ' ' -f2-)
 }
 activate() (
-  local rev=$1 reason=$2 tip old old_path bootstrap=0 destination="$releases/$1"
+  local rev=$1 reason=$2 tip old old_path bootstrap=0 bootstrap_marker= destination="$releases/$1"
   if [[ "$reason" = switch ]]; then
     tip=$(remote_tip) || fail "cannot read origin/$branch."
     [[ "$rev" = "$tip" ]] || fail "requested release is not origin/$branch."
@@ -205,10 +208,12 @@ activate() (
         echo 'Could not restore the old live path.' >&2
       fi
     fi
-    trash_release "$stage" || true
     if [[ "$bootstrap" = 1 && -L "$old_path" && "$(readlink "$old_path")" = "$destination" ]]; then
-      unlink "$old_path"
+      unlink "$old_path" || echo 'Could not remove the temporary rollback link.' >&2
     fi
+    # If recovery left a real rollback checkout, keep its marker with it.
+    if [[ -d "$old_path" && ! -L "$old_path" ]]; then bootstrap_marker=; fi
+    trash_release "$stage" "$bootstrap_marker" || echo 'Could not move the temporary switch state to release trash.' >&2
     exit "$status"
   }
   trap recover EXIT
@@ -218,8 +223,9 @@ activate() (
     [[ "$rev" = "$tip" ]] || fail "origin/$branch moved before activation."
   fi
   if [[ "$bootstrap" = 1 ]]; then
+    bootstrap_marker="$releases/.$old.ready"
     printf 'previous\n' > "$stage/previous-ready"
-    mv -Tf -- "$stage/previous-ready" "$releases/.$old.ready"
+    mv -Tf -- "$stage/previous-ready" "$bootstrap_marker"
     ln -s -- "$destination" "$old_path"
     exchange_paths "$live" "$old_path"
   else
@@ -236,19 +242,29 @@ activate() (
 )
 
 [[ -x "$bun" ]] || fail "Bun runtime is not executable: $bun"
+# Stable activation and the in-place fallback share a read-only lock on the
+# existing parent. The fallback can check PM2 and the checkout without writes.
+if [[ "$app" = md3.io ]]; then
+  [[ -d "$site_dir" ]] || fail "checkout is missing or inaccessible: $live"
+  exec 9<"$site_dir"
+  flock -x 9
+  if [[ "$mode" = legacy && ! -L "$live" ]]; then
+    legacy_deploy
+  fi
+elif [[ "$mode" != prebuild ]]; then
+  # The preview updater uses this lock for its in-place changes. Acquire it
+  # before activation and never open a symlink.
+  preview_lock="$site_dir/.md3io-next-preview.lock"
+  [[ ! -L "$preview_lock" ]] || fail 'preview update lock must not be a symlink.'
+  exec 8<>"$preview_lock"
+  flock -x 8
+fi
 [[ ! -L "$releases" ]] || fail 'release directory must not be a symlink.'
 mkdir -p -- "$releases"
-[[ ! -L "$releases/.deploy.lock" ]] || fail 'release lock must not be a symlink.'
-exec 9>"$releases/.deploy.lock"
-flock -x 9
-if [[ "$mode" = legacy && "$app" = md3.io && ! -L "$live" ]]; then
-  legacy_deploy
-fi
-if [[ "$app" = md3.io-next && "$mode" != prebuild ]]; then
-  # Serialize the first switch with the preview updater. After activation its
-  # next pass sees the release symlink and leaves it alone.
-  exec 8>"$site_dir/.md3io-next-preview.lock"
-  flock -x 8
+if [[ "$app" = md3.io-next ]]; then
+  [[ ! -L "$releases/.deploy.lock" ]] || fail 'release lock must not be a symlink.'
+  exec 9<>"$releases/.deploy.lock"
+  flock -x 9
 fi
 case "$mode" in
   prebuild) prebuild "$sha" ;;
