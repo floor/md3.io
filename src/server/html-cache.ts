@@ -40,6 +40,7 @@ export function isCacheableHtmlResponse(response: Response): boolean {
 export class HtmlCache {
   private readonly store = new Map<string, HtmlCacheEntry>();
   private totalBytes = 0;
+  private clearCount = 0;
 
   constructor(private readonly maxBytes = HTML_CACHE_MAX_BYTES) {}
 
@@ -49,6 +50,10 @@ export class HtmlCache {
 
   get bytes(): number {
     return this.totalBytes;
+  }
+
+  get generation(): number {
+    return this.clearCount;
   }
 
   get(key: string): HtmlCacheEntry | undefined {
@@ -88,5 +93,6 @@ export class HtmlCache {
   clear(): void {
     this.store.clear();
     this.totalBytes = 0;
+    this.clearCount += 1;
   }
 }
