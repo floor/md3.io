@@ -22,6 +22,11 @@ bun run test:browser
 
 The browser check uses Playwright Chromium and writes screenshots to `analysis/browser/`. It runs `scripts/check-tabs-batches.ts`, which starts one `check-tabs` process per `CHECK_TABS_BATCH` components (a whole number from 1, otherwise 6) and waits for that process to exit before the next; `CHECK_TABS_ONLY_BATCH` runs a single batch by its index, counting from 1. Install its browser once with `bunx playwright install chromium` if needed. To serve a built site, run `bun start`.
 
+### Material bumps
+
+- `bun run bump:material [version]` installs a published `material` release from npm, resyncs sizes, heap budgets and the theme generator fixture, and runs the bump checks.
+- `bun run material:rc <tarball: https URL | path> [--base main|next] [--commit <sha>] [--agent "<model> · <role>"] [--no-local] [--no-gates]` prepares the final bump commit from a release candidate tarball before npm publish (snapshotting and validating the archive, unpacking it for local preview on ports 4300 and 4301, writing `bun.lock` with the tarball's sha512 integrity, syncing data, opening a draft PR, and running the four gates). `MATERIAL_RC_VERIFY_HEAD=<sha> bun run material:rc --verify <version>` fails closed and checks that npm's published `dist.integrity` matches the registry-form `bun.lock` at that exact fetched head on `chore/material-<version>`.
+
 `bun run docs:check` (part of `test:browser`) checks the code in `docs/components/*.md` against material, and against material-addons (a devDependency) for form and colorpicker: every JavaScript and TypeScript block type-checks and runs in Chromium, each documented event handler receives the fields it reads, and every `.mtrl-…` class a block names exists. `scripts/check-docs.ts` explains the fence annotations, and `scripts/check-docs/prelude.ts` declares what the examples take from the app. `CHECK_DOCS_PAGES` is how many Chromium pages that behaviour check opens at once: a whole number from 1 to 6, otherwise 2.
 
 Client-side navigation progressively enhances the complete server pages. `src/client/client-navigation.ts` uses the Navigation API or click/popstate fallback to fetch HTML, wait for stylesheets, update page metadata, and swap content while preserving the header, primary navigation and section drawer. Reloads, direct links and JavaScript-off visits use the same server HTML. Links with `data-full-load`, external destinations, downloads and different layout shells use browser navigation.
@@ -104,7 +109,7 @@ next.md3.io serves the site's `next` branch on material@next when it is a prerel
 - The preview uses a separate clone of `next`. Each update resets it to `origin/next`, so never edit that clone by hand.
 - nginx uses `next.md3.io.conf` and a separate TLS certificate, renewed with the others.
 - The repository owner runs `ops/next-preview-root.sh` for setup and `ops/next-preview-root-undo.sh` for undo, each once as root using a single command that verifies the script's SHA-256 at the reviewed merge commit before executing it.
-- `scripts/deploy.sh` deploys production only; next.md3.io updates itself.
+- The preview updater manages the standalone clone until its first release switch. Once its live path becomes a release symlink, the updater defers to release switching.
 
 md3.io runs on **floor-vps** behind Cloudflare: nginx (`deploy/nginx/md3.io.conf`) proxies to the `md3.io` PM2 process (`ecosystem.production.config.cjs`, port 4300). After the approved main commit is pushed, the operator runs `bash scripts/deploy.sh`. `DEPLOY_HOST` defaults to `admin@46.226.104.226`; `DEPLOY_DIR` defaults to `/home/floor`, containing the `md3.io` checkout. `DRY_RUN=1 bash scripts/deploy.sh` prints the exact remote script without opening SSH. The access log appends `rt=` (request time) and `urt=` (upstream time) to the combined fields; a change to `deploy/nginx/md3.io.conf` is applied on the server with `nginx -t` and then a reload.
 
@@ -113,6 +118,16 @@ Before any fetch or reset, deploy requires an active `pm2-admin.service`, a live
 After preflight, deploy records the previous commit, resets the checkout to `origin/main`, moves aside any legacy symlinked `node_modules/material`, installs from `bun.lock`, builds, and rechecks that `md3.io` is still running immediately before reloading it once. A process that stopped during the build is refused. It then checks that the same systemd-owned daemon remains and the site answers HTTP 200. There is no missing-process start fallback. **Do not run PM2 by hand to recover a stopped unit**: a hand-started daemon prevents the systemd unit from starting correctly.
 
 A failure after reset can leave the running process reading changed files, even when no reload occurred. The script reports the previous commit and an exact `git -C … reset --hard …` command to restore the checkout; it does not roll back automatically. The operator must inspect `pm2-admin`, restore the intended commit, reinstall and rebuild, and arrange any recovery reload through the verified systemd-owned daemon.
+
+### Pre-built releases
+
+- `bash scripts/deploy.sh prebuild <full-sha>` installs and builds an isolated checkout. For a release candidate, set `MATERIAL_TARBALL` to an absolute path on the deployment host. The tarball must match the registry lock's SHA-512. Only the disposable installer sees a local file locator.
+- `bash scripts/deploy.sh switch <full-sha>` requires a pre-built release at the current tip of `main`. On the first switch the existing checkout and the new symlink exchange names atomically on Linux. Subsequent switches atomically replace the symlink. The PM2 app keeps its existing directory and command.
+- Switch verifies that the reloaded app runs in the release directory and serves both `/` and `/components/button/`. On failure it restores the prior pointer and attempts to reload it. On success it records `PREVIOUS` and keeps three release directories, including the active and previous releases. Older releases move to recoverable `.trash` inside the release directory.
+- `bash scripts/deploy.sh rollback` activates `PREVIOUS`, including the original checkout after the first switch. It uses the same reload and health checks.
+- Set `DEPLOY_SITE=next` for the preview app, its own release directory, and the `next` branch. With no arguments after conversion, deploy prebuilds and switches to the selected branch tip. Use `DRY_RUN=1` to see the remote script.
+
+The Material published workflow runs from `main` for a publication dispatch or a manual dispatch. It verifies the current npm tag and the exact PR lock, requires the four gates and a cross-lab approval at that head, then permits a pinned merge whose tree matches the gated tree. Stable releases target `main` and previews target `next`. Activation reuses a pre-built candidate when its tree matches the merge commit. Cache purge is optional and uses the configured zone ID for the site that just switched.
 
 The Date picker playground requires mtrl PR #182 or newer. It uses the selective Date picker stylesheet and the native calendar/input modes, with configurable date limits and modal confirmation by default. The preview and copied example use the component API directly.
 

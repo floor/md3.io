@@ -16,7 +16,7 @@ import { buildIndex, queryRows, buildTokenIndex, queryTokens } from './specs-db'
 import { serverRender } from './server-render';
 import { guidelinesFullName, composeFullName, referenceProse } from './specs-references';
 import type { LiveHeadCounts } from './specs-live';
-import { componentTokens, liveTotals, exportFingerprint, hasValues, liveHead, statusOf, tokenTable, tokenOwners, tokenCells, tokenColumns, tokenLegend, tokenTableLegend, tokenFolderLabel, tokenCoverage, uniqueApplicable, excludedKeys, dot, hasCandidates, hasTokenStatus, implementationStatus, kindOf, tokenName, type Token } from './specs-tokens';
+import { componentTokens, liveTotals, exportFingerprint, hasValues, liveHead, statusOf, tokenTable, tokenOwners, tokenCells, tokenColumns, tokenLegend, tokenTableLegend, tokenFolderLabel, tokenCoverage, uniqueApplicable, excludedKeys, dot, hasCandidates, hasTokenStatus, implementationStatus, kindOf, tokenName, tokenSets, type ExportProvenance, type Token } from './specs-tokens';
 import { specsPublic } from '../shared/visibility';
 
 type Status = 'match' | 'drift' | 'no-value';
@@ -181,14 +181,14 @@ const summaryCards = (rows: Row[], coverage = '') => `${coverage}<div class="mat
 const FLUTTER_VERSION = '3.50.2';
 const FLUTTER_SHOWN = false;
 
-const implementationCards = (matrix: Matrix, rows: Row[], count: CoverageCount | null, m3?: { count: number; read: string; tokens: Token[]; measured: { version: string; date: string } | null; headline?: LiveHeadCounts | null }, flutter = false) => {
+export const implementationCards = (matrix: Matrix, rows: Row[], count: CoverageCount | null, m3?: { count: number; read: string; tokens: Token[]; measured: { version: string; date: string } | null; headline?: LiveHeadCounts | null; provenance?: ExportProvenance }, flutter = false) => {
   // Each card as the components overview's (the owner, 2026-12-06): its media on top (the figure, what it counts, its
   // facts, and the share ring), then its name and date in the card's body.
-  const card = (name: string, date: string, figure: string, caption: string, facts: string[], progress = '') => m('card', { variant: 'filled', class: 'component-card matrix-component-card matrix-impl-card' },
-    `<div slot="media" class="catalog-visual matrix-impl-media"><div class="matrix-card__numbers">`
+  const card = (name: string, date: string, figure: string, caption: string, facts: string[], progress = '') => m('card', { variant: 'filled', class: `component-card matrix-component-card matrix-impl-card${figure === 'Not compared yet' ? ' matrix-impl-card--uncompared' : ''}` },
+    `<div class="matrix-impl-layout"><div class="catalog-visual matrix-impl-media"><div class="matrix-card__numbers">`
     + `<div class="matrix-card__figure">${figure}</div>${caption ? `<div class="matrix-card__caption">${caption}</div>` : ''}`
     + (facts.length ? `<ul class="matrix-card__meta">${facts.map(line => line.startsWith('<span>') ? `<li class="matrix-card__col">${line}</li>` : `<li>${line}</li>`).join('')}</ul>` : '') + `</div>${progress}</div>`
-    + `<div class="component-card__body"><h3>${name}</h3><p>${date}</p></div>`);
+    + `<div class="component-card__body"><h3>${name}</h3>${date ? `<p>${date}</p>` : ''}</div></div>`);
   const meter = (percent: number, label: string) => m('progress', { variant: 'circular', shape: 'wavy', 'show-label': true, size: 48, value: percent, max: 100, 'aria-label': `${label}: ${percent}% match` });
   const score = (ref: Ref) => { const t = tally(rows, ref); const measured = t.match + t.drift; return { ...t, measured, percent: measured ? Math.round((t.match / measured) * 100) : 100 }; };
   const spec = score('spec'), compose = score('compose');
@@ -208,10 +208,11 @@ const implementationCards = (matrix: Matrix, rows: Row[], count: CoverageCount |
         notApplicable: head.notApplicable, acceptedDeviation, notImplemented: head.notImplemented, valued: head.measured, accounted: head.measured + acceptedDeviation,
         total: head.denominator, share: head.denominator ? Math.round(100 * head.measured / head.denominator) : 0 };
     };
-    // Coverage leads (the owner, 2026-12-06): the figure and the ring count the M3 tokens measured or declared, and the
-    // match comes second, so "1 of 1 match" never reads as full conformance.
-    const covered = (verb: 'measured' | 'declared', t: ReturnType<typeof tallyOf>, label: string) => {
-      const share = t.share;
+    // Conformance leads (the owner, 2026-12-13, component Specs summary): matches plus accepted deviations
+    // over applicable M3 tokens; measured/declared coverage remains a separate secondary count.
+    const covered = (verb: 'measured' | 'declared', t: ReturnType<typeof tallyOf>, label: string): readonly [string, string, string[], string] => {
+      const conforming = t.match + t.acceptedDeviation;
+      const share = t.total ? Math.round(100 * conforming / t.total) : 0;
       const off = 'differ';
       const n = (x: number) => x.toLocaleString('en');
       // Two short columns (the owner, 2026-12-09): what was measured, then what was not, one count per line, so the
@@ -219,19 +220,21 @@ const implementationCards = (matrix: Matrix, rows: Row[], count: CoverageCount |
       const column = (parts: (string | false)[]) => parts.filter(Boolean).map(part => `<span>${part}</span>`).join('');
       const valuedCol = column([`${n(t.match)} match`, `${n(t.differs)} ${off}`, t.declared > 0 && `${n(t.declared)} not compared`, t.candidate > 0 && `${dot('candidate')} ${n(t.candidate)} unconfirmed`]);
       const otherCol = column([t.notYetMeasured > 0 && `${n(t.notYetMeasured)} un${verb}`, t.notMeasurable > 0 && `${n(t.notMeasurable)} not measurable`,
-        t.notApplicable > 0 && `${n(t.notApplicable)} not applicable`, t.noValue > 0 && `${n(t.noValue)} no value`, t.acceptedDeviation > 0 && `${n(t.acceptedDeviation)} accepted`, t.notImplemented > 0 && `${n(t.notImplemented)} not implemented`]);
-      const facts = [t.valued ? valuedCol : `No values ${verb}.`, ...(otherCol ? [otherCol] : [])];
-      return [`${n(t.valued)} <span>of ${n(t.total)}</span>`, '', facts,
-        m('progress', { variant: 'circular', shape: 'wavy', 'show-label': true, size: 48, value: share, max: 100, 'aria-label': `${label}: ${share}% of M3 tokens ${verb}` })] as const;
+        t.retiredInM3 > 0 && `${n(t.retiredInM3)} retired in M3`, t.notApplicable > 0 && `${n(t.notApplicable)} not applicable`, t.noValue > 0 && `${n(t.noValue)} no value`, t.acceptedDeviation > 0 && `${n(t.acceptedDeviation)} accepted`, t.notImplemented > 0 && `${n(t.notImplemented)} not implemented`]);
+      const facts = [...(t.valued ? [valuedCol] : []), ...(otherCol ? [otherCol] : [])];
+      if (!t.valued) return ['Not compared yet', '', facts, ''] as const;
+      return [`${n(conforming)} <span>of ${n(t.total)}</span>`, `${n(t.valued)} declared`, facts,
+        m('progress', { variant: 'circular', shape: 'wavy', 'show-label': true, size: 48, value: share, max: 100, 'aria-label': `${label}: ${share}% conform, ${n(conforming)} of ${n(t.total)} M3 tokens match or have an accepted deviation` })] as const;
     };
-    const nApplicable = (count: number) => count.toLocaleString('en');
+    const sets = tokenSets(m3.tokens).length;
+    const reference = materialTally();
     const ours = covered('measured', materialTally(), 'material against Material Design 3');
     // Compose counts the same M3 tokens as material, each once (the owner, 2026-12-10), so the two figures compare.
     const theirs = covered('declared', tokenCoverage(uniqueApplicable(m3.tokens), 'compose'), 'Compose Material 3 against Material Design 3');
     return `<div class="matrix-summary">`
-      + card('Material Design 3', `Updated ${date(m3.read)}`, materialTally().total.toLocaleString('en'), 'tokens', materialTally().notApplicable ? [`${nApplicable(materialTally().notApplicable)} not applicable to material, outside its coverage`] : [])
-      // The release and date the export measured, when it says; the matrix's until then.
-      + card(`material ${escape((m3.measured?.version ?? matrix.material).replace(/^([0-9a-f]{7})[0-9a-f]{33}$/, '$1'))}`, `Measured ${date(m3.measured?.date ?? matrix.measured)}`, ...ours)
+      + card('Material Design 3', '', reference.total.toLocaleString('en'), 'tokens', [`${sets} token ${sets === 1 ? 'set' : 'sets'}`, `M3 spec updated ${date(m3.read)}`, ...(reference.notApplicable ? [`${reference.notApplicable.toLocaleString('en')} not applicable to material, outside its coverage`] : [])])
+      // A release name only when the export explicitly supplies one; otherwise keep its measured commit.
+      + card(`material ${escape((m3.provenance?.materialVersion || m3.measured?.version || matrix.material).replace(/^([0-9a-f]{7})[0-9a-f]{33}$/, '$1'))}`, `Measured ${date(m3.provenance?.generatedAt?.slice(0, 10) ?? m3.measured?.date ?? matrix.measured)}`, ...ours)
       + card(`Compose Material 3 ${escape(matrix.references.compose.version)}`, `Released ${date(matrix.references.compose.date)}`, ...theirs)
       + (flutter ? card(`Flutter ${FLUTTER_VERSION}`, 'Its Material 3 defaults', ...covered('declared', tallyOf('flutter'), 'Flutter against Material Design 3')) : '')
       + `</div>`;
@@ -304,7 +307,8 @@ function overviewTokenData(figures: ReturnType<typeof componentTokenCoverage>) {
     if (own.read > read) read = own.read;
     if (own.measured && (!measured || own.measured.date > measured.date)) measured = own.measured;
   }
-  return { count: tokenCoverage(tokens, 'material').total, read, tokens, measured };
+  const provenance = figures.map(f => f.own.provenance).sort((a, b) => (b.generatedAt ?? '').localeCompare(a.generatedAt ?? ''))[0];
+  return { count: tokenCoverage(tokens, 'material').total, read, tokens, measured, provenance };
 }
 
 export function specsIndex(sections: { id: string; name: string; items: { slug: string }[] }[]): { html: string } {
@@ -315,7 +319,7 @@ export function specsIndex(sections: { id: string; name: string; items: { slug: 
   const figures = componentTokenCoverage();
   const byComponent = new Map(figures.map(figure => [figure.id, figure]));
   const m3Of = new Map(figures.map(figure => [figure.id, figure.own]));
-  const { count, read, tokens: allTokens, measured } = overviewTokenData(figures);
+  const { count, read, tokens: allTokens, measured, provenance } = overviewTokenData(figures);
   const RANK = (s: string) => ['match', 'declared', 'differs', 'candidate'].indexOf(s) + 1 || 5;
   // A component's stage: material measured and Compose declared, out of its M3 tokens, a mark per token.
   const m3Stage = (figure: ReturnType<typeof componentTokenCoverage>[number]) => `<div slot="media" class="matrix-stage">${([['material', 'material', 'measured', 'differ'], ['compose', 'Compose Material 3', 'declared', 'differ']] as const).map(([id, label, verb, off]) => {
@@ -359,7 +363,7 @@ export function specsIndex(sections: { id: string; name: string; items: { slug: 
   }).join('');
   const stripTokens = sections.flatMap(section => section.items.flatMap(item => byComponent.get(item.slug)?.own.tokens ?? []));
   const head = allTokens.length
-    ? implementationCards(matrix, rows, null, { count, read, tokens: allTokens, measured, headline: liveTotals() }) + M3_LEGEND(stripTokens)
+    ? implementationCards(matrix, rows, null, { count, read, tokens: allTokens, measured, provenance, headline: liveTotals() }) + M3_LEGEND(stripTokens)
     : facts(matrix, rows, matrix.components.length) + summaryCards(rows, coverageLine(loadCoverage(matrix.material), loadCoverage(matrix.material)?.totals ?? null, 'matrix-coverage')) + LEGEND;
   return { html: `<div class="matrix-index">${liveBanner()}${head}${caution(matrix)}${grid}</div>` };
 }
@@ -378,7 +382,7 @@ export function specsComponent(id: string): { html: string; name: string; toc: {
   const flutter = !!m3 && hasValues(m3.tokens, 'flutter') && FLUTTER_SHOWN;
   const lede = !m3 ? `The ${escape(component.name.toLowerCase())} in ${escape(guidelinesFullName)}, the reference, and in two of its implementations: material, for the web, and ${escape(composeFullName)}. Property by property: each value, and whether it matches.`
     : flutter ? `The ${escape(component.name.toLowerCase())}'s tokens in ${escape(guidelinesFullName)}, the reference, and in three of its implementations: material, for the web; ${escape(composeFullName)}; and Flutter's Material 3. Token by token: each value, and whether it matches.`
-    : `The ${escape(component.name.toLowerCase())}'s tokens in ${escape(guidelinesFullName)}, the reference, and in two of its implementations: material, for the web, and ${escape(composeFullName)}. Flutter's Material 3 has no values for it here yet. Token by token: each value, and whether it matches.`;
+    : `The ${escape(component.name.toLowerCase())}'s tokens in ${escape(guidelinesFullName)}, the reference, and in two of its implementations: material, for the web, and ${escape(composeFullName)}. Token by token: each value, and whether it matches.`;
   // The token list's own heading after the cards, as M3's "Tokens & specs" (the owner, 2026-12-06).
   // The marks' legend sits just before the list (the owner, 2026-12-11).
   const tokensHeading = `<header class="matrix-masthead matrix-masthead--tokens"><h2 id="${escape(component.id)}-title">Tokens &amp; specs</h2>`
@@ -418,7 +422,7 @@ export function specsComponent(id: string): { html: string; name: string; toc: {
   return { name: component.name, toc: [{ id: `${component.id}-title`, title: m3 ? 'Tokens & specs' : 'Tokens' }], // Rendered as the script leaves it (the owner, 2026-12-04: nothing builds after load): rows closed, the controls
     // shown, its material elements drawn (server-render.ts); the script only listens. Without scripts, the noscript
     // style opens every row and hides the controls.
-    html: serverRender(`<noscript><style>.matrix--scripted .matrix-row .matrix-detail { display: grid; } .matrix--scripted :is(.matrix-controls, .matrix-row__toggle, .matrix-filters-toggle, .matrix-search, .matrix-filters) { display: none; }</style></noscript><div class="matrix matrix--scripted" data-refs="${REFS.join(' ')}">${liveBanner()}${masthead}${implementationCards(matrix, rows, componentCoverage(loadCoverage(matrix.material), component.id), m3 ? { count: tokenCoverage(m3.tokens, 'material').total, read: m3.read, tokens: m3.tokens, measured: m3.measured } : undefined, flutter)}${caution(matrix)}${m3 ? tokensHeading : ''}<div class="matrix-panel">${m3 ? `<section class="token-section" aria-labelledby="${escape(component.id)}-title">${tokenTable(component.name, m3.tokens, m, '', m3.roles, m3.unmapped)}</section>` : sections}</div></div>`, ['m-progress', 'm-select', 'm-select-option', 'm-button']) };
+    html: serverRender(`<noscript><style>.matrix--scripted .matrix-row .matrix-detail { display: grid; } .matrix--scripted :is(.matrix-controls, .matrix-row__toggle, .matrix-filters-toggle, .matrix-search, .matrix-filters) { display: none; }</style></noscript><div class="matrix matrix--scripted" data-refs="${REFS.join(' ')}">${liveBanner()}${masthead}${implementationCards(matrix, rows, componentCoverage(loadCoverage(matrix.material), component.id), m3 ? { count: tokenCoverage(m3.tokens, 'material').total, read: m3.read, tokens: m3.tokens, measured: m3.measured, provenance: m3.provenance } : undefined, flutter)}${caution(matrix)}${m3 ? tokensHeading : ''}<div class="matrix-panel">${m3 ? `<section class="token-section" aria-labelledby="${escape(component.id)}-title">${tokenTable(component.name, m3.tokens, m, '', m3.roles, m3.unmapped)}</section>` : sections}</div></div>`, ['m-progress', 'm-select', 'm-select-option', 'm-button']) };
 }
 
 // ---------------------------------------------------------------------------------------------------------------

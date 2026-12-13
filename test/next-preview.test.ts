@@ -1,5 +1,5 @@
 import { describe, test, expect } from 'bun:test';
-import { readFileSync, mkdtempSync, symlinkSync } from 'node:fs';
+import { readFileSync, mkdirSync, mkdtempSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { previewDecision } from '../src/server/preview-version';
@@ -23,6 +23,23 @@ describe('preview update decision', () => {
       expect(out).not.toContain('git reset');
       expect(error).toContain('Preview failed:');
     }
+  });
+  test('the in-place updater leaves a managed preview release alone', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'md3-preview-release-'));
+    const sha = 'a'.repeat(40);
+    const releases = join(dir, 'md3.io-next-releases');
+    const target = join(releases, sha);
+    const live = join(dir, 'md3.io-next');
+    mkdirSync(target, { recursive: true });
+    writeFileSync(join(releases, `.${sha}.ready`), 'built\n');
+    symlinkSync(target, live);
+    const child = Bun.spawn(['bash', 'scripts/preview-next.sh'], {
+      env: { ...process.env, DRY_RUN: '1', PREVIEW_DIR: live }, stdout: 'pipe', stderr: 'pipe',
+    });
+    const [code, out, error] = await Promise.all([child.exited, new Response(child.stdout).text(), new Response(child.stderr).text()]);
+    expect(code).toBe(0);
+    expect(error).toBe('');
+    expect(out.trim()).toBe('skip: preview is managed by release switching');
   });
   test('proper SemVer prerelease ordering and invalid registry text', () => {
     const sha = 'b'.repeat(40);

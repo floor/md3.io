@@ -7,6 +7,8 @@
 # running process can read the newly changed files even without a reload.
 #
 # Override the host with DEPLOY_HOST, the directory with DEPLOY_DIR.
+# DEPLOY_SITE=next selects next.md3.io for release modes.
+# MATERIAL_TARBALL is an absolute path on the deployment host (prebuild only).
 # DRY_RUN=1 prints the remote script and does not open ssh.
 set -euo pipefail
 
@@ -20,6 +22,29 @@ dir="${DEPLOY_DIR:-/home/floor}"
 if [[ ! "$dir" =~ ^/[A-Za-z0-9._/-]+$ ]] || [[ "$dir" =~ (^|/)\.\.(/|$) ]]; then
   echo "Refusing to deploy: directory must be an absolute path of [A-Za-z0-9._/-] with no .. segment." >&2
   exit 1
+fi
+
+mode=${1:-legacy}
+sha=${2:-}
+tarball=${MATERIAL_TARBALL:-}
+case "$mode:$#" in
+  legacy:0|rollback:1|prebuild:2|switch:2) ;;
+  *) echo 'Usage: deploy.sh [prebuild <sha> | switch <sha> | rollback]' >&2; exit 1 ;;
+esac
+if [[ "$mode" = prebuild || "$mode" = switch ]]; then
+  [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || { echo 'A full Git commit SHA is required.' >&2; exit 1; }
+fi
+case "${DEPLOY_SITE:-stable}" in
+  stable) app=md3.io; branch=main; port=4300 ;;
+  next) app=md3.io-next; branch=next; port=4301 ;;
+  *) echo 'DEPLOY_SITE must be stable or next.' >&2; exit 1 ;;
+esac
+[[ "$host" =~ ^[A-Za-z0-9_][A-Za-z0-9_.@:-]*$ ]] || { echo 'Invalid deploy host.' >&2; exit 1; }
+if [[ -n "$tarball" ]]; then
+  if [[ "$mode" != prebuild || ! "$tarball" =~ ^/[A-Za-z0-9._/-]+$ || "$tarball" =~ (^|/)\.\.(/|$) ]]; then
+    echo 'MATERIAL_TARBALL must be an absolute tarball path for prebuild.' >&2
+    exit 1
+  fi
 fi
 
 # One remote script. The directory value above is written into it once: a dry
@@ -38,6 +63,13 @@ bun='/home/admin/.bun/bin/bun'
 pm2_cli='/home/admin/.local/share/fnm/node-versions/v18.17.1/installation/lib/node_modules/pm2/bin/pm2'
 export PM2_HOME='/home/admin/.pm2'
 expected_daemon_pid=
+mode='@@MODE@@'
+sha='@@SHA@@'
+site_dir='@@DIR@@'
+app='@@APP@@'
+branch='@@BRANCH@@'
+port='@@PORT@@'
+tarball='@@TARBALL@@'
 fail() { echo "Refusing deploy: $*" >&2; exit 1; }
 
 guard_daemon() {
@@ -72,10 +104,15 @@ require_running_app() {
   done <<<"$app_pids"
 }
 
+require_pm2() {
+  [[ -f "$pm2_cli" && -x "$pm2_cli" ]] || fail "PM2 executable is missing: $pm2_cli"
+  guard_daemon
+  expected_daemon_pid=$daemon_pid
+}
+
+legacy_deploy() {
 [[ -x "$bun" ]] || fail "Bun runtime is not executable: $bun"
-[[ -f "$pm2_cli" && -x "$pm2_cli" ]] || fail "PM2 executable is missing: $pm2_cli"
-guard_daemon
-expected_daemon_pid=$daemon_pid
+require_pm2
 require_running_app
 
 echo "md3.io:"
@@ -123,8 +160,17 @@ for attempt in $(seq 1 30); do
 done
 echo "md3.io did not answer 200 on port 4300 (last: $code)." >&2
 exit 1
+}
 REMOTE
+script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
+remote+=$(cat "$script_dir/deploy-release.sh")
 remote=${remote//@@DIR@@/$dir}
+remote=${remote//@@MODE@@/$mode}
+remote=${remote//@@SHA@@/$sha}
+remote=${remote//@@APP@@/$app}
+remote=${remote//@@BRANCH@@/$branch}
+remote=${remote//@@PORT@@/$port}
+remote=${remote//@@TARBALL@@/$tarball}
 
 if [ "${DRY_RUN:-}" = 1 ]; then
   echo "host: $host"
