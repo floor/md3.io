@@ -1,23 +1,36 @@
 import { mkdir, cp, writeFile, readdir, readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { realpathSync } from 'node:fs';
+import { existsSync, realpathSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
-import { choiceSheet } from './theme-chooser-sheets';
-import { themeChoices } from '../src/shared/theme-choice';
-import { bundleCss, stylesheetBundles } from '../src/server/css';
 
-const root = resolve(import.meta.dir, '..');
+const args = process.argv.slice(2);
+const materialOnly = args.includes('--material-only');
+const rootFlagIndex = args.indexOf('--root');
+const scriptRoot = resolve(import.meta.dir, '..');
+const root = rootFlagIndex >= 0 && args[rootFlagIndex + 1] ? resolve(args[rootFlagIndex + 1]!) : scriptRoot;
+const { choiceSheet } = await import(resolve(root, 'scripts/theme-chooser-sheets.ts')) as typeof import('./theme-chooser-sheets');
+const { themeChoices } = await import(resolve(root, 'src/shared/theme-choice.ts')) as typeof import('../src/shared/theme-choice');
+const { bundleCss, stylesheetBundles } = await import(resolve(root, 'src/server/css.ts')) as typeof import('../src/server/css');
 const outdir = resolve(root, 'dist');
 await mkdir(outdir, { recursive: true });
 // Build content-hashed local AVIF/WebP/JPEG photos before bundling client scripts
 // so catalog and preview bundles can import the generated photo maps.
-const photos = Bun.spawnSync(['bun', resolve(root, 'scripts/build-photos.ts')], { stdout: 'inherit', stderr: 'inherit' });
-if (photos.exitCode !== 0) process.exit(1);
+const hasPhotoMaps = existsSync(resolve(outdir, 'photo-catalog-map.json')) && existsSync(resolve(outdir, 'photo-preview-map.json'));
+if (!materialOnly || !hasPhotoMaps) {
+  const photos = Bun.spawnSync(['bun', resolve(root, 'scripts/build-photos.ts')], { cwd: root, stdout: 'inherit', stderr: 'inherit' });
+  if (photos.exitCode !== 0) process.exit(1);
+}
 const options = { outdir, naming: { entry: '[name].[ext]', chunk: 'chunk-[hash].[ext]' }, target: 'browser', splitting: true, minify: true, sourcemap: 'external' } as const;
 // A single lifecycle registry is shared even by independently bundled page entries.
 // Keeping the catalog and material-panel groups separate avoids pulling their full
 // component tables into other pages' initial chunks.
-for (const names of [['page-lifecycle'], ['site', 'playground', 'preview', 'styles', 'styles-frame', 'theme-app', 'colour-lab', 'specs'], ['playground-material'], ['catalog']]) {
+const groups = [
+  ...(!materialOnly || !existsSync(resolve(outdir, 'page-lifecycle.js')) ? [['page-lifecycle']] : []),
+  ['site', 'playground', 'preview', 'styles', 'styles-frame', 'theme-app', 'colour-lab', 'specs'],
+  ['playground-material'],
+  ['catalog'],
+];
+for (const names of groups) {
   const result = await Bun.build({ ...options,
     entrypoints: names.map(name => resolve(root, `src/client/${name}.ts`)),
     plugins: [{ name: 'page-lifecycle', setup(build) {
@@ -39,8 +52,10 @@ await cp(resolve(mtrlDist, 'themes'), resolve(outdir, 'material/themes'), { recu
 for (const choice of themeChoices.filter(c => c.color !== 'purple')) await writeFile(resolve(outdir, 'material/themes', `${choice.theme}.css`), choiceSheet(choice));
 // material-addons' light-DOM styles are that package's one stylesheet; an example frame
 // using an addons component links it (server.ts's addonsStylesheet).
-await mkdir(resolve(outdir, 'material-addons'), { recursive: true });
-await cp(resolve(root, 'node_modules/material-addons/dist/styles.css'), resolve(outdir, 'material-addons/styles.css'));
+if (!materialOnly || !existsSync(resolve(outdir, 'material-addons/styles.css'))) {
+  await mkdir(resolve(outdir, 'material-addons'), { recursive: true });
+  await cp(resolve(root, 'node_modules/material-addons/dist/styles.css'), resolve(outdir, 'material-addons/styles.css'));
+}
 // The elements' pre-upgrade rules, for the components overview's cards.
 await cp(resolve(mtrlDist, 'elements/preupgrade.css'), resolve(outdir, 'material/elements/preupgrade.css'));
 // The elements' shadow-root stylesheets, for material/ssr's link mode: one shared,
@@ -59,11 +74,14 @@ await writeFile(resolve(outdir, 'element-css/base.json'), JSON.stringify({ base:
 // One minified stylesheet per page type (dist/css/<page>.css), in the link order
 // the pages used to request. See stylesheetBundles.
 const cssDir = resolve(outdir, 'css');
-await mkdir(cssDir, { recursive: true });
-await Promise.all((Object.keys(stylesheetBundles) as (keyof typeof stylesheetBundles)[]).map(async name => {
-  await writeFile(resolve(cssDir, `${name}.css`), bundleCss(name));
-}));
+const bundleNames = Object.keys(stylesheetBundles) as (keyof typeof stylesheetBundles)[];
+if (!materialOnly || bundleNames.some(name => !existsSync(resolve(cssDir, `${name}.css`)))) {
+  await mkdir(cssDir, { recursive: true });
+  await Promise.all(bundleNames.map(async name => {
+    await writeFile(resolve(cssDir, `${name}.css`), bundleCss(name));
+  }));
+}
 // Hashed names for every asset the HTML links, and the manifest the server reads.
-const manifest = Bun.spawnSync(['bun', resolve(root, 'scripts/write-asset-manifest.ts')], { stdout: 'inherit', stderr: 'inherit' });
+const manifest = Bun.spawnSync(['bun', resolve(scriptRoot, 'scripts/write-asset-manifest.ts'), '--root', root], { cwd: root, stdout: 'inherit', stderr: 'inherit' });
 if (manifest.exitCode !== 0) process.exit(1);
-console.log('Built site, component playgrounds, and Material preview assets.');
+console.log(materialOnly ? 'Rebuilt Material client bundles and preview assets.' : 'Built site, component playgrounds, and Material preview assets.');

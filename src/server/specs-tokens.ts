@@ -14,14 +14,15 @@ export interface Implementation { value: unknown; status: string; method?: strin
 export interface Token {
   key: string; components: string[]; set: string; stateGroup: string; toggle: string; kind: string; value: unknown;
   read: string; page?: string; colour?: { role: string; light: string; dark: string }; shape?: { corner: string };
-  resolved?: unknown; order?: number;
+  resolved?: unknown; order?: number; retiredInM3?: boolean;
   implementations: Record<string, Implementation>;
 }
 /** Every M3 colour role the exports name, by key → its M3 name (surface-container-low) and baseline light hex (the fallback). */
 export type Roles = Map<string, { name: string; light: string }>;
 /** A colour role as a key, however it is spelled: md.sys.color.surface-container-low, SurfaceContainerLow, ColorSchemeKeyTokens.Primary. */
 const roleKey = (role: string) => role.replace(/^md\.sys\.color\./, '').split('.').at(-1)!.replace(/[-_]/g, '').toLowerCase();
-interface Export { schema: number; activeTokens?: number; source?: string; family?: string; tokens: Token[] }
+export interface ExportProvenance { materialVersion?: string | null; generatedAt?: string }
+interface Export { material?: { version?: string | null }; generatedAt?: string; schema: number; activeTokens?: number; source?: string; family?: string; tokens: Token[] }
 
 const defaultRoot = resolve(import.meta.dir, '../..');
 let specsRoot = defaultRoot;
@@ -115,7 +116,7 @@ const exportFiles = (dir: string) => readdirSync(dir).filter(f => f.endsWith('.j
 /** A measurement of material's with no M3 token (a behaviour, a touch target): shown on its own, never dropped. */
 export interface Unmapped { row: string; property: string; materialValue: unknown; reason?: string }
 
-export function componentTokens(id: string): { tokens: Token[]; read: string; source: string; roles: Roles; unmapped: Unmapped[]; measured: { version: string; date: string } | null } | null {
+export function componentTokens(id: string): { tokens: Token[]; read: string; source: string; roles: Roles; unmapped: Unmapped[]; measured: { version: string; date: string } | null; provenance: ExportProvenance } | null {
   const dir = folder();
   if (!dir) return null;
   const tokens: Token[] = [];
@@ -123,6 +124,7 @@ export function componentTokens(id: string): { tokens: Token[]; read: string; so
   const seen = new Set<string>();
   const unmapped: Unmapped[] = [];
   let source = '';
+  let provenance: ExportProvenance = {};
   let measured: { version: string; date: string } | null = null;
   for (const name of exportFiles(dir)) {
     const data = readExport(resolve(dir, name));
@@ -138,6 +140,9 @@ export function componentTokens(id: string): { tokens: Token[]; read: string; so
     const mine = all.filter(t => t.components.includes(id) && !seen.has(t.key) && seen.add(t.key));
     if (mine.length) {
       tokens.push(...mine); source ||= data.source ?? '';
+      if (data.generatedAt && (!provenance.generatedAt || data.generatedAt > provenance.generatedAt)) {
+        provenance = { materialVersion: data.material?.version, generatedAt: data.generatedAt };
+      }
       // The latest measurement among the files this page reads.
       const m = data.measured?.material;
       if (m?.date && m.version && (!measured || m.date > measured.date)) measured = { version: m.version, date: m.date };
@@ -145,7 +150,19 @@ export function componentTokens(id: string): { tokens: Token[]; read: string; so
   }
   if (!tokens.length) return null;
   const read = tokens.map(t => t.read).sort().at(-1) ?? '';
-  return { tokens, read, source, roles, unmapped, measured };
+  const head = liveHead();
+  if (head?.material.version !== undefined) provenance = { materialVersion: head.material.version, generatedAt: head.generatedAt };
+  else {
+    // Kept exports carry the same optional provenance as live ones; missing fields keep the measured-commit path.
+    const path = resolve(dir, 'head.json');
+    if (existsSync(path)) {
+      try {
+        const head = validateHead(JSON.parse(readFileSync(path, 'utf8')));
+        if (head.material.version !== undefined) provenance = { materialVersion: head.material.version, generatedAt: head.generatedAt };
+      } catch { /* An invalid head never supplies a release name. */ }
+    }
+  }
+  return { tokens, read, source, roles, unmapped, measured, provenance };
 }
 
 /** Every owner named by an export, including components absent from the older property matrix. */
@@ -226,6 +243,7 @@ export const kindOf = (token: Token): typeof KINDS[number] => {
   return 'Other';
 };
 const STATE_ORDER = ['enabled', 'disabled', 'hovered', 'focused', 'pressed', 'dragged', 'selected'];
+export const tokenSets = (tokens: Token[]) => [...new Set(tokens.map(t => t.set))].sort((a, b) => SET_ORDER(a) - SET_ORDER(b) || a.localeCompare(b));
 const SET_ORDER = (set: string) => set === 'common' ? 0 : set.startsWith('colour') ? 1 : 2;
 const CORNER: Record<string, string> = { none: '0', 'extra-small': '4px', small: '8px', medium: '12px', large: '16px', 'large-increased': '20px', 'extra-large': '28px', 'extra-large-increased': '32px', 'extra-extra-large': '48px', full: '999px' };
 
@@ -297,12 +315,13 @@ export const statusOf = (status: string) => {
   if (status === 'not-implemented') return 'not-implemented';
   return status === 'not-applicable' ? 'not-applicable' : 'no-value';
 };
-const STATUS_LABEL: Record<string, string> = { match: 'Matches M3', declared: 'Declared, not compared', differs: 'Differs from M3', candidate: 'Generated, not yet confirmed', 'no-value': 'No value', 'not-applicable': 'Not applicable', 'not-yet-measured': 'Not yet measured', 'not-measurable': 'Not measurable', 'accepted-deviation': 'Accepted deviation', 'not-implemented': 'Not implemented' };
+const STATUS_LABEL: Record<string, string> = { match: 'Matches M3', declared: 'Declared, not compared', differs: 'Differs from M3', candidate: 'Generated, not yet confirmed', 'no-value': 'No value', 'not-applicable': 'Not applicable', 'not-yet-measured': 'Not yet measured', 'not-measurable': 'Not measurable', 'accepted-deviation': 'Accepted deviation', 'not-implemented': 'Not implemented', 'retired-in-m3': 'Retired in M3' };
 
 /** A material token with no status has not been measured yet; an explicit 'no-value' has no M3 value to measure and
  *  sits outside the denominator, like not-applicable (Atlas, 2026-12-10: the README identity). Other implementations'
  *  no-value means not declared, and stays in. */
 export const implementationStatus = (token: Token, id: string) => {
+  if (token.retiredInM3 === true) return 'retired-in-m3';
   const raw = token.implementations?.[id]?.status;
   const status = statusOf(raw ?? '');
   return id === 'material' && status === 'no-value' && raw !== 'no-value' ? 'not-yet-measured' : status;
@@ -320,18 +339,19 @@ export function tokenCoverage(tokens: Token[], id: string) {
   const notYetMeasured = statuses.filter(s => s === 'not-yet-measured').length;
   const notMeasurable = statuses.filter(s => s === 'not-measurable').length;
   const notApplicable = statuses.filter(s => s === 'not-applicable').length;
+  const retiredInM3 = statuses.filter(s => s === 'retired-in-m3').length;
   const acceptedDeviation = statuses.filter(s => s === 'accepted-deviation').length;
   const notImplemented = statuses.filter(s => s === 'not-implemented').length;
   // Only material's explicit no-value leaves the denominator (see implementationStatus).
   const noValue = id === 'material' ? statuses.filter(s => s === 'no-value').length : 0;
-  const valued = match + differs + candidate + declared, rawTotal = tokens.length, total = rawTotal - notApplicable - noValue;
-  return { statuses, match, differs, declared, candidate, notYetMeasured, notMeasurable, notApplicable, noValue, acceptedDeviation, notImplemented, valued, accounted: valued + acceptedDeviation, total, rawTotal, share: total ? Math.round(100 * valued / total) : 0,
+  const valued = match + differs + candidate + declared, rawTotal = tokens.length, total = rawTotal - notApplicable - noValue - retiredInM3;
+  return { statuses, match, differs, declared, candidate, notYetMeasured, notMeasurable, notApplicable, noValue, retiredInM3, acceptedDeviation, notImplemented, valued, accounted: valued + acceptedDeviation, total, rawTotal, share: total ? Math.round(100 * valued / total) : 0,
     state: valued === 0 ? 'none' : valued === total ? 'full' : 'partial' };
 }
 
 /** One token per M3 key, as material's headline counts them (Atlas, 2026-12-09): a key leaves when material marks every
  *  row of it not applicable or without an M3 value; of its rows, one where this implementation applies stands for it. */
-const OUTSIDE = ['not-applicable', 'no-value'];
+const OUTSIDE = ['not-applicable', 'no-value', 'retired-in-m3'];
 const byKey = (tokens: Token[]) => {
   const keys = new Map<string, Token[]>();
   for (const token of tokens) keys.set(token.key, [...(keys.get(token.key) ?? []), token]);
@@ -345,18 +365,19 @@ export function uniqueApplicable(tokens: Token[], id = 'compose'): Token[] {
 export function excludedKeys(tokens: Token[]) {
   const outside = byKey(tokens).map(rows => rows.map(t => implementationStatus(t, 'material'))).filter(statuses => statuses.every(s => OUTSIDE.includes(s)));
   const noValue = outside.filter(statuses => statuses.every(s => s === 'no-value')).length;
-  return { notApplicable: outside.length - noValue, noValue };
+  const retiredInM3 = outside.filter(statuses => statuses.every(s => s === 'retired-in-m3')).length;
+  return { notApplicable: outside.length - noValue - retiredInM3, noValue, retiredInM3 };
 }
 
 /** Whether an implementation has a value (matching M3 or not) for any of these tokens. */
-export const hasValues = (tokens: Token[], id: string) => tokens.some(t => ['match', 'declared', 'differs', 'candidate'].includes(statusOf(t.implementations?.[id]?.status ?? '')));
+export const hasValues = (tokens: Token[], id: string) => tokens.some(t => ['match', 'declared', 'differs', 'candidate'].includes(implementationStatus(t, id)));
 
 const DOT: Record<string, string> = { match: 'match', declared: 'declared', differs: 'drift', candidate: 'candidate', 'not-yet-measured': 'not-yet-measured', 'not-measurable': 'not-measurable', 'no-value': 'no-value', 'not-applicable': 'not-applicable', 'accepted-deviation': 'accepted-deviation', 'not-implemented': 'not-implemented' };
 export const dot = (status: string, label = '') => `<span class="status-dot status-dot--${DOT[status]}"${label ? ` role="img" aria-label="${escape(label)}" title="${escape(label)}"` : ' aria-hidden="true"'}></span>`;
 /** A token's status as an icon in a circle (the owner, 2026-12-08): a check for a match (its value is M3's, shown once
  *  in M3's column), a cross for a difference, a clock for a value not measured yet, a dash for none; the rings
  *  (generated, not measurable, not applicable) keep their outline. */
-const MARK: Record<string, string> = { match: symbols.check, declared: symbols.check, differs: symbols.close, candidate: symbols.close, 'not-yet-measured': symbols.schedule, 'no-value': symbols.remove, 'not-measurable': symbols.visibilityOff, 'not-applicable': '' };
+const MARK: Record<string, string> = { match: symbols.check, declared: symbols.check, differs: symbols.close, candidate: symbols.close, 'not-yet-measured': symbols.schedule, 'no-value': symbols.remove, 'not-measurable': symbols.visibilityOff, 'not-applicable': '', 'accepted-deviation': symbols.checkBox, 'not-implemented': symbols.code, 'retired-in-m3': symbols.archive };
 const mark = (status: string, label = '') => `<span class="token-mark token-mark--${status}"${label ? ` role="img" aria-label="${escape(label)}"` : ' aria-hidden="true"'}>${MARK[status] ?? ''}</span>`;
 
 // An implementation's value: a colour as the same swatch as M3's, in the scheme shown, its role on hover (the owner,
@@ -371,11 +392,12 @@ export const cell = (token: Token, id: string, label: string, roles: Roles) => {
   const impl = token.implementations?.[id] ?? { value: null, status: 'no-value' };
   const status = implementationStatus(token, id);
   const said = `${label}: ${STATUS_LABEL[status]}`;
+  if (status === 'retired-in-m3') return `<span class="token-impl token-impl--retired-in-m3" data-col="${id}">${mark(status, said)}<span class="token-impl__value">Retired in M3</span></span>`;
   if (status === 'accepted-deviation') {
     // The exporter's reason often repeats the label ("Accepted deviation: …"); the cell already shows it above.
     const reason = impl.reason?.replace(/^accepted deviation:\s*/i, '');
     const detail = `${reason ? escape(referenceProse(reason)) : STATUS_LABEL[status]}${issueLink(impl.issue)}`;
-    return `<span class="token-impl token-impl--accepted-deviation" data-col="${id}"><span class="token-impl__value" title="${escape(said)}">${escape(STATUS_LABEL[status])}</span>${dot(status, said)}<span class="token-impl__detail">${detail}</span></span>`;
+    return `<span class="token-impl token-impl--accepted-deviation" data-col="${id}"><span class="token-impl__value" title="${escape(said)}">${escape(STATUS_LABEL[status])}</span>${mark(status, said)}<span class="token-impl__detail">${detail}</span></span>`;
   }
   // A match repeats M3's value, and the states without a value have nothing to show: the mark alone, the value on hover.
   if (!['differs', 'candidate', 'declared'].includes(status)) return `<span class="token-impl token-impl--${status}" data-col="${id}" title="${escape(status === 'match' ? `${short(impl.value)} · ${said}` : said)}">${mark(status, said)}</span>`;
@@ -397,17 +419,17 @@ export const tokenCells = (token: Token, roles: Roles, shared = false): string =
   `<span class="token-row__name">${escape(tokenName(token, shared))}<span class="token-row__key">${escape(shared ? token.key.replace(/^md\.comp\.[^.]+\./, '') : token.key)}</span></span>`
   + kindCell(token) + visual(token) + IMPLEMENTATIONS.map(([id, label]) => cell(token, id, label, roles)).join('');
 export const tokenColumns = () => `<div class="token-colhead" aria-hidden="true"><span>Token</span><span class="token-colhead__kind">Kind</span><span>Material Design 3</span>${IMPLEMENTATIONS.map(([id, label]) => `<span data-col="${id}">${label}</span>`).join('')}</div>`;
-const conditionalStatuses = ['declared', 'candidate', 'not-yet-measured', 'not-measurable', 'not-applicable', 'accepted-deviation', 'not-implemented'] as const;
+const conditionalStatuses = ['declared', 'candidate', 'not-yet-measured', 'not-measurable', 'not-applicable', 'accepted-deviation', 'not-implemented', 'retired-in-m3'] as const;
 export const tokenStatuses = (token: Token) => [...new Set(['material', 'compose'].map(id => implementationStatus(token, id)))];
 export const hasTokenStatus = (tokens: Token[], status: string) => tokens.some(t => tokenStatuses(t).includes(status as ReturnType<typeof implementationStatus>));
 export const hasCandidates = (tokens: Token[]) => hasTokenStatus(tokens, 'candidate');
 export const tokenLegend = (tokens: Token[] = [], shown = tokens) => `<ul class="token-legend" aria-label="Legend">${(['match', 'differs', 'no-value'] as const).map(s => `<li>${mark(s)}${STATUS_LABEL[s]}</li>`).join('')}${conditionalStatuses.filter(s => hasTokenStatus(tokens, s)).map(s => `<li data-status-legend="${s}"${s === 'candidate' ? ' data-candidate-legend' : ''}${hasTokenStatus(shown, s) ? '' : ' hidden'}>${mark(s)}${STATUS_LABEL[s]}</li>`).join('')}</ul>`;
 
-const measured = (t: Token) => ['match', 'differs', 'candidate'].includes(statusOf(t.implementations?.material?.status ?? ''));
+const measured = (t: Token) => ['match', 'differs', 'candidate'].includes(implementationStatus(t, 'material'));
 
 /** The token table: a set menu, the folders by state, a row per token. Rendered whole; the client shows one set. */
 export function tokenTable(componentName: string, tokens: Token[], m: (tag: string, attrs: Record<string, string | number | boolean | undefined>, children?: string) => string, title: string, roles: Roles = new Map(), unmapped: Unmapped[] = []): string {
-  const sets = [...new Set(tokens.map(t => t.set))].sort((a, b) => SET_ORDER(a) - SET_ORDER(b) || a.localeCompare(b));
+  const sets = tokenSets(tokens);
   const options = sets.map(set => m('select-option', { value: set }, escape(`${componentName} - ${setLabel(set)}`))).join('');
   const count = tokens.filter(measured).length;
   const header = `<div class="matrix-header" role="search"><div class="matrix-toolbar token-toolbar">${title ? `<div class="sr-only">${escape(title)}</div>` : ''}${m('select', { variant: 'outlined', density: 'compact', label: 'Token set', value: sets[0], class: 'token-set' }, options)}`
@@ -437,6 +459,6 @@ export function tokenTable(componentName: string, tokens: Token[], m: (tag: stri
 
 /** The marks' legend for the token table, shown just before it (the owner, 2026-12-11); the first set is the one shown. */
 export const tokenTableLegend = (tokens: Token[]) => {
-  const first = [...new Set(tokens.map(t => t.set))].sort((a, b) => SET_ORDER(a) - SET_ORDER(b) || a.localeCompare(b))[0];
+  const first = tokenSets(tokens)[0];
   return tokenLegend(tokens, tokens.filter(t => t.set === first));
 };
