@@ -213,8 +213,9 @@ export function normalizeComponentState(slug: ComponentSlug, input: unknown): Co
   }
   if (slug === 'slider') {
     state.range = state.variant === 'range';
-    // Inset icons are for standard sliders at M, L and XL (m3.material.io guidelines).
-    state.insetIconAllowed = state.variant === 'standard' && ['M', 'L', 'XL'].includes(String(state.size));
+    state.sliderExpressive = state.presentation !== 'baseline';
+    // Inset icons are for Expressive standard sliders at M, L and XL.
+    state.insetIconAllowed = state.sliderExpressive && state.variant === 'standard' && ['M', 'L', 'XL'].includes(String(state.size));
     const step = Number(state.step);
     state.value = String(Math.round(Number(state.value) / step) * step);
     state.secondValue = String(Math.max(Number(state.value), Math.round(Number(state.secondValue) / step) * step));
