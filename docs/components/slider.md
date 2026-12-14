@@ -1,6 +1,6 @@
 ---
 created: 2026-09-21
-updated: 2026-11-05
+updated: 2026-12-14
 status: published
 ---
 
@@ -36,6 +36,14 @@ slider:
   step: 1
   ticks: true
   value: 6
+```
+
+### Baseline volume
+
+Choose `variant="baseline"` for the Baseline presentation. The Size control applies to Expressive sliders.
+
+```html
+<m-slider variant="baseline" aria-label="Volume" min="0" max="100" value="40" step="10" ticks show-value></m-slider>
 ```
 
 ### A range
