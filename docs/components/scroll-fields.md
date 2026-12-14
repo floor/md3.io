@@ -164,9 +164,10 @@ const html = renderElement('m-scroll-field', {
 | `size` | `'small' \| 'medium' \| 'large' \| 'auto'` | `'auto'` | Width preset |
 | `sizing` | `'hug' \| 'fill' \| 'fixed'` | `'hug'` | Width sizing mode |
 | `mode` | `'scroll' \| 'input'` | `'scroll'` | Interaction mode |
-| `allow-text-input` | `boolean` | `true` | Allow switching to text-input mode |
 | `disabled` | `boolean` | `false` | Disables the field |
 | `error` | `string` | — | Error state and supporting message |
+
+To disable direct text input, use the `textInput: false` option on `createScrollField`.
 
 ### Events
 
