@@ -1241,102 +1241,53 @@ const expressiveNote = (slug: string): string => {
 };
 
 // Known issues, at the end of a component's Overview: what M3 recommends that material does not do yet,
-// and the bugs we know of, each one sentence; an entry goes when its fix ships. Each was found on
-// 2026-11-26 against material 3.16.4 (the M3 points from the component's M3 page, read that day), except:
-// - app-bar: checked against material 3.19.0-next.1 on 2026-12-13.
-// - select: checked against material 3.18.6 and 3.19.0-next.5 on 2026-12-14 (Chromium and WebKit; no known deviation).
-//   https://m3.material.io/components/text-fields/specs (read 2026-12-14): md.comp.{filled,outlined}-select.text-field.focus.trailing-icon.color = md.sys.color.primary,
+// and the bugs we know of, each one sentence; an entry goes when its fix ships. All lists below were
+// checked against material 3.18.6 and 3.19.0-next.5 on 2026-12-14 (source, package exports, and
+// Chromium/WebKit probes). Components absent here have no tracked known issue on those releases.
+// - select: https://m3.material.io/components/text-fields/specs (read 2026-12-14):
+//   md.comp.{filled,outlined}-select.text-field.focus.trailing-icon.color = md.sys.color.primary,
 //   md.comp.{filled,outlined}-select.menu.list-item.container.height = 48dp.
 const KNOWN_ISSUES: Partial<Record<string, { missing?: string[]; bugs?: string[] }>> = {
-  // Checked against material 3.19.0-next.1 on 2026-12-13.
+  // Checked against material 3.18.6 and 3.19.0-next.5 on 2026-12-14.
   'app-bar': { missing: [
     'The search app bar, with a search field and elements inside and outside it.',
     'Dedicated trailing insets for filled, tonal or wide icon buttons.',
     'Hiding the bar or making its container transparent on scroll.',
     'A method to replace the image after creation and getters for subtitle text, bar type and scroll state.',
   ] },
+  // Checked against material 3.18.6 and 3.19.0-next.5 on 2026-12-14.
   list: { missing: [
     'Items with a primary action and secondary actions of their own, such as a bookmark or a menu button.',
     'Expanding and collapsing an item to show the items under it.',
     'Swiping an item to reveal more actions.',
   ] },
-  // The button family, from material's specs matrix (checked 2026-11-26 against material 3.16.5:
-  // m3.material.io read that day, Compose Material 3 tokens 41.1.19 and 1.4.0). "Newest tokens" marks a
-  // value Google changed in its newest tokens, not yet in a released version.
-  button: { bugs: [
-    'At density −3 a small button stays 32px tall, where M3\'s density scale gives 28dp (−4dp per step); levels 0 to −2 match.',
-  ] },
+  // Button family (checked against material 3.18.6 and 3.19.0-next.5 on 2026-12-14).
   'icon-button': { bugs: [
     'At density −3 a small icon button stays 32px tall, where M3\'s density scale gives 28dp.',
-    'The keyboard focus ring is 2px wide, where M3\'s focus ring is 3dp (colour and offset match).',
   ] },
-  'button-group': { missing: ['A variant, size or width per button: every button takes the group\'s, so a wide filled action between tonal icons, as in M3\'s figures, is not possible.'], bugs: ['The group follows its buttons\' height at every density level, so at −3 it inherits the small button\'s 32px floor (M3: 28dp).'] },
-  'segmented-button': { missing: [
-    'An icon-only segment of the web component cannot be named: <code>&lt;m-segment&gt;</code> has no <code>aria-label</code>. <a href="https://github.com/floor/material/issues/832">#832</a>',
-    'Svelte has no <code>Segment</code> component; its code writes <code>&lt;m-segment&gt;</code>. <a href="https://github.com/floor/material/issues/833">#833</a>',
-  ] },
-  'split-button': { missing: ['Density: the split button keeps its height at every density level.'], bugs: [
-    'A selected split button shows no state layer on its trailing half, where M3 applies one without changing the colour.',
-    'At rest, the inner corners at sizes M, L and XL are 4dp rounder than M3: 8, 12 and 16px instead of 4, 8 and 12dp.',
-    'At sizes XS and S the 48px touch area is shifted upward, so a press just below the button misses.',
-  ] },
-  fab: { bugs: [
-    'The keyboard focus ring is 2px in the outline colour, where M3\'s is 3dp in the secondary colour.',
-    'The large FAB\'s icon is 32px, where M3\'s newest tokens give 36dp (the released tokens say 32).',
-  ] },
-  'extended-fab': { bugs: [
-    'The keyboard focus ring is 2px in the outline colour, where M3\'s is 3dp in the secondary colour.',
-    'The large size\'s icon is 32px, where M3\'s newest tokens give 36dp (newest tokens only).',
-    'At sizes M and L the space between icon and label is 16 and 20px, where M3\'s newest tokens give 12 and 16dp (newest tokens only).',
-  ] },
-  'fab-menu': { bugs: ['Menu items keep no shadow on hover, focus and press, where M3\'s newest tokens raise them to level 4 on hover and level 3 on focus and press (newest tokens only).'] },
-  // Selection and input, and the menu, from material's specs matrix (checked 2026-11-26 against
-  // material 3.16.5; m3.material.io read that day, Compose Material 3 tokens 41.1.19 and 1.4.0). Checkbox,
-  // chips, slider, and select (re-checked 2026-12-14 against material 3.18.6 and 3.19.0-next.5): no known deviation.
-  switch: { bugs: ['A disabled, unselected switch fills its track with the on-surface colour at 12%, where M3 uses surface-container-highest at 12%.'] },
-  radios: { bugs: ['With the ripple turned off (<code>ripple: false</code>), the radio button loses its keyboard focus ring and focus layer, where M3 keeps them.'] },
-  'text-field': { bugs: ['The focus ring on a trailing action button, such as clear, is 2px wide, where M3\'s focus ring is 3dp.'] },
-  menu: { missing: ['An inline or static display: only one menu can be open on a page at a time, always in the top layer, so a page cannot show several menus open side by side (this page shows each in place, never opened).'],
-    bugs: [
-      'In the vibrant colour style, a leading icon keeps its resting colour on hover, focus and press, where M3\'s newest tokens switch it to tertiary; Compose itself does not apply this yet.',
-      'A menu placed in a scrolling container with the <code>container</code> option chooses its side from the window, not the container, so the container can cut it off and focusing an item can scroll the menu over its button; a fix is in progress. Menus without <code>container</code> are not affected.',
-    ] },
-  // M3's side sheet figure (the owner's reference, 2026-11-26): a back icon in the header, for a region within the sheet.
-  // Confirmed by material's side-sheet table (2026-11-26, Chromium and WebKit).
+  'button-group': { missing: ['A variant, size or width per button: every button takes the group\'s, so a wide filled action between tonal icons, as in M3\'s figures, is not possible.'] },
+  // Menu (checked against material 3.18.6 and 3.19.0-next.5 on 2026-12-14).
+  menu: { missing: ['An inline or static display: only one menu can be open on a page at a time, so a page cannot show several menus open side by side (this page shows each in place, never opened).'] },
+  // Side sheet (checked against material 3.18.6 and 3.19.0-next.5 on 2026-12-14).
   'side-sheet': { missing: ['A back icon in the header, to go back from another region within the sheet.', 'The detached variant, with 16dp corners all round, apart from the window\'s edge.', 'A built-in row of actions at the bottom of the sheet.'] },
-  // Surfaces, from material's specs matrix (checked 2026-11-26 against material 3.16.6; m3.material.io
-  // read that day, Compose Material 3 tokens 41.1.19 and 1.4.0). Divider: no known deviation.
+  // Surfaces (checked against material 3.18.6 and 3.19.0-next.5 on 2026-12-14).
   tooltip: { missing: ['A rich tooltip\'s subhead and its one or two buttons; planned for the next minor release.'], bugs: [
-    'A plain tooltip hides about 0.1s after the pointer leaves its trigger, where the M3 guidelines keep it for 1.5s.',
-    'Two tooltips can be visible at once (one from keyboard focus, one from the pointer), where M3 shows one at a time.',
     'Tooltips keep their 150ms fade when the system asks for reduced motion.',
   ] },
   'bottom-sheet': { bugs: [
     'At full height the sheet reaches the top of the window, where the M3 website keeps 56dp of clearance (72dp on compact windows).',
-    'On a window just over 640px wide the sheet keeps 30px on each side, where the M3 website asks for at least 56dp.',
-    'Without its drag handle the sheet keeps no space at its top: the headline, or the content, touches the top edge.',
   ] },
   // https://m3.material.io/components/dialogs/specs (read 2026-12-05): every full-screen figure has Save in the header.
+  // Checked against material 3.18.6 and 3.19.0-next.5 on 2026-12-14.
   dialog: { missing: ['A full-screen dialog\'s Save in its header, after the close icon and the headline, as M3\'s figures show: material puts the actions in a bottom bar. <a href="https://github.com/floor/material/issues/981">#981</a>'] },
-  // https://m3.material.io/components/time-pickers/specs and /overview (read 2026-11-30): the expressive update is of
-  // Oct 2026; "Baseline time pickers are no longer recommended".
+  // https://m3.material.io/components/time-pickers/specs ("Baseline time pickers are no longer recommended")
+  // and https://m3.material.io/components/time-pickers/overview (Oct 2026 update adding scroll and updating
+  // input and dial), both read 2026-12-14; scroll mode and its input are expressive in material 3.18.6 and 3.19.0-next.5.
   timepicker: { missing: [
-    'The expressive input and dial time pickers. material draws the baseline ones, which M3 no longer recommends since its October 2026 update.',
-  ], bugs: [
-    'With seconds shown, the dialog stays 328px wide while its fields need 400px, so the hour is cut at the left.',
-    // Measured against https://m3.material.io/components/time-pickers/accessibility in three browsers (filed 2026-12-03).
-    'On the scroll fields, the rows beside the selection are under 48px tall. <a href="https://github.com/floor/material/issues/822">#822</a>',
-    'Inline, the PM button and the mode toggle are under 48px. <a href="https://github.com/floor/material/issues/823">#823</a>',
-    'In the dialogs, the AM and PM buttons are under 48px tall. <a href="https://github.com/floor/material/issues/824">#824</a>',
-    'On the dial, a tap inside a number can select the number beside it. <a href="https://github.com/floor/material/issues/825">#825</a>',
-    'On the dial, the arrows and Tab can focus a disabled hour. <a href="https://github.com/floor/material/issues/826">#826</a>',
-    'In keyboard entry, Left and Right do not move between the hour and the minute. <a href="https://github.com/floor/material/issues/827">#827</a>',
-    'On a scroll field, Space does nothing. <a href="https://github.com/floor/material/issues/828">#828</a>',
-    'A scroll field announces its full range, not the one the time limits allow. <a href="https://github.com/floor/material/issues/829">#829</a>',
-    'On the dial, the keyboard cannot pick the minutes between the marks. <a href="https://github.com/floor/material/issues/830">#830</a>',
+    'The expressive dial time picker: material draws the baseline dial, which M3 no longer recommends since its October 2026 update (scroll mode and its input are already expressive).',
   ] },
-  progress: { missing: ['The web component <code>&lt;m-progress&gt;</code> cannot hide the stop indicator; the JavaScript factory can, with <code>showStopIndicator: false</code>.'] },
-  'navigation-drawer': { missing: ['M3 Expressive recommends the expanded navigation rail in its place; the drawer stays available.'], bugs: ['The headline shrinks and its text is cut when the destinations are taller than the drawer.'] },
+  // Checked against material 3.18.6 and 3.19.0-next.5 on 2026-12-14.
+  'navigation-drawer': { missing: ['M3 Expressive recommends the expanded navigation rail in its place; the drawer stays available.'] },
 };
 const knownIssues = (slug: string): string => {
   const issues = KNOWN_ISSUES[slug];
