@@ -164,8 +164,8 @@ try {
   // and a light one: text on a role fill is that role's on-pair (white on a dark
   // theme's light primary was 1.7:1). Covers the Styles toggles (checked and
   // not), the primary buttons, and every surface the primary-container fill
-  // paints — the search dialog's active result, blockquotes, the Colour Lab's
-  // checked segments — plus the accent-glow wash behind the Styles "Aa".
+  // paints, including blockquotes and the Colour Lab's checked segments.
+  // Also cover the Workbench's controls and the search dialog's active result.
   for (const [theme, mode] of [['blue-baseline', 'dark'], ['baseline', 'dark'], ['green-baseline', 'dark'], ['green-baseline', 'light']] as const) {
     const themedContext = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     await themedContext.addInitScript(([t, m]) => {
@@ -173,34 +173,59 @@ try {
       localStorage.setItem('md3-site-mode', m!);
     }, [theme, mode]);
     const themedPage = await themedContext.newPage();
-    for (const route of ['styles/', 'styles/color-lab/', 'components/menu/develop/', '']) {
+    // The Workbench renders the filled samples; the Styles index only links to them.
+    for (const route of ['styles/workbench/', 'styles/color-lab/', 'components/menu/develop/', '']) {
       await themedPage.goto(`${base}${route}`);
       await themedPage.waitForTimeout(400);
       if (route.endsWith('/develop/')) {
-        // The search dialog's active result is an accent-dim surface too.
+        // Wait for the search result and its real selected state before measuring it.
         await themedPage.locator('#search-trigger').click();
-        await themedPage.locator('#search-dialog').getByRole('combobox').fill('button');
-        await themedPage.locator('#search-dialog').getByRole('option').first().waitFor();
+        const dialog = themedPage.locator('#search-dialog');
+        const resultsUrl = new URL('/api/search?q=button', base).href;
+        const results = themedPage.waitForResponse(response => response.url() === resultsUrl && response.ok());
+        await dialog.getByRole('combobox').fill('button');
+        await results;
+        await dialog.getByRole('option', { name: /Buttons/ }).first().waitFor();
         await themedPage.keyboard.press('ArrowDown');
-        await themedPage.waitForTimeout(200);
+        await dialog.getByRole('option', { selected: true }).waitFor();
       }
       const rows = await themedPage.evaluate(() => {
+        // The selected search result uses color-mix(), whose computed channels need sRGB conversion.
+        const sample = document.createElement('canvas');
+        sample.width = sample.height = 1;
+        const pixel = sample.getContext('2d', { willReadFrequently: true })!;
+        const color = (css: string) => {
+          pixel.clearRect(0, 0, 1, 1);
+          pixel.fillStyle = css;
+          pixel.fillRect(0, 0, 1, 1);
+          return pixel.getImageData(0, 0, 1, 1).data;
+        };
         const luminance = (rgb: string) => {
-          const [r, g, b] = rgb.match(/[\d.]+/g)!.slice(0, 3).map(part => {
-            const value = Number(part) / 255;
+          const [r, g, b] = Array.from(color(rgb).slice(0, 3), part => {
+            const value = part / 255;
             return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
           });
           return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+        };
+        const paintedParent = (node: Element): Element | null => {
+          const root = node.getRootNode();
+          return node.assignedSlot ?? node.parentElement ?? (root instanceof ShadowRoot ? root.host : null);
+        };
+        const decorative = (element: Element): boolean => {
+          for (let node: Element | null = element; node; node = paintedParent(node)) {
+            if (node.getAttribute('aria-hidden') === 'true') return true;
+          }
+          return false;
         };
         const backgroundOf = (element: Element): string => {
           // Alpha backgrounds (the accent-glow wash) composite over what is under them.
           const composite = (node: Element | null): [number, number, number] => {
             if (!node) return [255, 255, 255];
-            const parts = getComputedStyle(node).backgroundColor.match(/[\d.]+/g)?.map(Number) ?? [];
-            const alpha = parts[3] ?? 1;
+            const parts = color(getComputedStyle(node).backgroundColor);
+            const alpha = parts[3]! / 255;
             if (alpha >= 1) return [parts[0]!, parts[1]!, parts[2]!];
-            if (alpha <= 0) return composite(node.parentElement);
-            const under = composite(node.parentElement);
+            if (alpha <= 0) return composite(paintedParent(node));
+            const under = composite(paintedParent(node));
             return [0, 1, 2].map(i => Math.round(parts[i]! * alpha + under[i]! * (1 - alpha))) as [number, number, number];
           };
           return `rgb(${composite(element).join(', ')})`;
@@ -215,17 +240,19 @@ try {
         };
         const container = roleColor('--mtrl-sys-color-primary-container');
         // The filled controls named above, every surface painted with the
-        // primary-container fill (search's active result, blockquotes, the lab's
-        // checked segments), and the text inside those surfaces.
+        // primary-container fill, and the text inside those surfaces.
         const tinted = [...document.querySelectorAll<HTMLElement>('*')].filter(element => getComputedStyle(element).backgroundColor === container);
         const inside = tinted.flatMap(element => [element, ...element.querySelectorAll<HTMLElement>('*')]);
-        const candidates = [...new Set([...document.querySelectorAll<HTMLElement>('.choice input + span, .hero__actions .mtrl-button__text, .styles-card__visual--type span'), ...inside])];
-        return candidates.filter(element => element.getBoundingClientRect().width > 0
+        const selected = document.querySelector('#search-dialog[open] #search-place')?.shadowRoot?.querySelector('[role="option"][aria-selected="true"]');
+        const selectedText = selected ? [selected, ...selected.querySelectorAll('*')] : [];
+        const controls = document.querySelectorAll('.choice input + span, .hero__actions .mtrl-button__text, .styles-page .ui-btn');
+        const candidates = [...new Set([...controls, ...inside, ...selectedText])];
+        return candidates.filter(element => !decorative(element) && element.getBoundingClientRect().width > 0
           && ([...element.childNodes].some(node => node.nodeType === Node.TEXT_NODE && node.textContent?.trim()) || element instanceof SVGElement)).map(element => {
           const style = getComputedStyle(element);
           const ratio = (Math.max(luminance(style.color), luminance(backgroundOf(element))) + 0.05) / (Math.min(luminance(style.color), luminance(backgroundOf(element))) + 0.05);
           const large = parseFloat(style.fontSize) >= 24 || (parseFloat(style.fontSize) >= 18.66 && Number(style.fontWeight) >= 700);
-          return { text: element.textContent?.trim().slice(0, 24), ratio, large, iconOnly: !element.textContent?.trim(), who: `${element.tagName.toLowerCase()}.${element.className}` };
+          return { text: element.textContent?.trim().slice(0, 24), ratio, large, iconOnly: !element.textContent?.trim(), who: `${element.tagName.toLowerCase()}.${element.getAttribute('class') ?? ''}` };
         });
       });
       assert(rows.length >= 1, `${theme}/${mode} ${route || 'home'}: no filled controls found for the contrast check`);
