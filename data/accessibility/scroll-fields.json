@@ -174,7 +174,7 @@
         "part": "Container",
         "role": "spinbutton",
         "name": "Its `label` (or `aria-label`)",
-        "state": "`aria-valuemin`, `aria-valuemax`, and `aria-valuenow` (numeric value for numeric lists, 0-based index for string lists), `aria-valuetext` = formatted value, `aria-disabled`, `aria-invalid`"
+        "state": "`aria-valuemin`, `aria-valuemax`, and `aria-valuenow` (numeric value for numeric lists, 1-based position `1…items.length` for string lists), `aria-valuetext` = formatted value, `aria-disabled`, `aria-invalid`"
       },
       {
         "part": "Direct input (when active)",
@@ -228,6 +228,6 @@
     ]
   },
   "issues": [
-    "For string-only lists (including zero-padded strings like `\"00\"`–`\"59\"`), `aria-valuenow` reports the zero-based item index while `aria-valuetext` reports the string."
+    "For string-only lists (including zero-padded strings like `\"00\"`–`\"59\"`), `aria-valuenow` reports the one-based item position (`1…items.length`) while `aria-valuetext` reports the string."
   ]
 }
