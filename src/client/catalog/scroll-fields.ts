@@ -8,13 +8,42 @@ export interface ScrollFieldModeHost {
   setAttribute(name: string, value: string): void;
 }
 
-/** Toggle a scroll field using its live mode property so self-transitions (e.g. Escape) stay in sync. */
-export function toggleScrollFieldMode(field: ScrollFieldModeHost): 'scroll' | 'input' {
-  const current = field.mode ?? field.getAttribute('mode') ?? 'scroll';
+function readScrollFieldMode(field: ScrollFieldModeHost): string {
+  return field.mode ?? field.getAttribute('mode') ?? 'scroll';
+}
+
+/** Prefer the live mode so self-transitions (e.g. Escape) stay in sync. */
+export function toggleScrollFieldMode(field: ScrollFieldModeHost, current = readScrollFieldMode(field)): 'scroll' | 'input' {
   const next: 'scroll' | 'input' = current === 'input' ? 'scroll' : 'input';
   field.mode = next;
   field.setAttribute('mode', next);
   return next;
+}
+
+export function wireScrollFieldModeToggle(
+  field: ScrollFieldModeHost & EventTarget,
+  button: Pick<HTMLElement, 'setAttribute'> & EventTarget,
+): void {
+  const sync = (mode: string) => {
+    if (field.getAttribute('mode') !== mode) field.setAttribute('mode', mode);
+    button.setAttribute('aria-pressed', String(mode === 'input'));
+  };
+  field.addEventListener('mode', (event: Event) => {
+    const detailMode = (event as CustomEvent<{ mode?: string }>).detail?.mode;
+    sync(detailMode ?? field.mode ?? 'scroll');
+  });
+  // The press can blur the field and switch it back to scroll before click.
+  let modeAtPress: string | undefined;
+  button.addEventListener('pointerdown', event => {
+    const pointer = event as PointerEvent;
+    if (pointer.isPrimary && pointer.button === 0) modeAtPress = readScrollFieldMode(field);
+  });
+  button.addEventListener('pointercancel', () => { modeAtPress = undefined; });
+  button.addEventListener('click', event => {
+    const mode = (event as MouseEvent).detail > 0 ? modeAtPress : undefined;
+    modeAtPress = undefined;
+    sync(toggleScrollFieldMode(field, mode));
+  });
 }
 
 export const define = (visual?: Element): void => {
@@ -32,16 +61,6 @@ export const define = (visual?: Element): void => {
     const field = pair.querySelector('m-scroll-field') as (HTMLElement & ScrollFieldModeHost) | null;
     if (!button || !field || button.dataset.wired) continue;
     button.dataset.wired = 'true';
-    const sync = (mode: string) => {
-      if (field.getAttribute('mode') !== mode) field.setAttribute('mode', mode);
-      button.setAttribute('aria-pressed', String(mode === 'input'));
-    };
-    field.addEventListener('mode', (event: Event) => {
-      const detailMode = (event as CustomEvent<{ mode?: string }>).detail?.mode;
-      sync(detailMode ?? field.mode ?? 'scroll');
-    });
-    button.addEventListener('click', () => {
-      sync(toggleScrollFieldMode(field));
-    });
+    wireScrollFieldModeToggle(field, button);
   }
 };

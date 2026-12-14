@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { componentCode, initialComponentState } from '../src/shared/components';
-import { toggleScrollFieldMode } from '../src/client/catalog/scroll-fields';
+import { toggleScrollFieldMode, wireScrollFieldModeToggle } from '../src/client/catalog/scroll-fields';
 
 describe('scroll-fields generated code', () => {
   test('imports createScrollField from its published opt-in module', async () => {
@@ -40,5 +40,50 @@ describe('scroll-fields generated code', () => {
     expect(toggleScrollFieldMode(field)).toBe('input');
     expect(field.mode).toBe('input');
     expect(attrs.get('mode')).toBe('input');
+  });
+});
+
+describe('scroll field keyboard-input toggle', () => {
+  function pair() {
+    const fieldAttributes = new Map<string, string>([['mode', 'input']]);
+    const buttonAttributes = new Map<string, string>([['aria-pressed', 'true']]);
+    const field = Object.assign(new EventTarget(), {
+      mode: 'input',
+      getAttribute: (name: string) => fieldAttributes.get(name) ?? null,
+      setAttribute: (name: string, value: string) => { fieldAttributes.set(name, value); },
+    });
+    const button = Object.assign(new EventTarget(), {
+      setAttribute: (name: string, value: string) => { buttonAttributes.set(name, value); },
+    });
+    wireScrollFieldModeToggle(field, button);
+    const pressPointer = () => button.dispatchEvent(Object.assign(new Event('pointerdown'), { isPrimary: true, button: 0 }));
+    const blurField = () => {
+      field.mode = 'scroll';
+      field.dispatchEvent(new CustomEvent('mode', { detail: { mode: 'scroll' } }));
+    };
+    const activate = (detail: number) => button.dispatchEvent(Object.assign(new Event('click'), { detail }));
+    return { field, buttonAttributes, pressPointer, blurField, activate };
+  }
+
+  test('keeps input closed if the pointer press blurs the field before click', () => {
+    const { field, buttonAttributes, pressPointer, blurField, activate } = pair();
+    pressPointer();
+    blurField();
+    activate(1);
+    expect(field.mode).toBe('scroll');
+    expect(field.getAttribute('mode')).toBe('scroll');
+    expect(buttonAttributes.get('aria-pressed')).toBe('false');
+  });
+
+  test('keyboard activation reads the live mode instead of a previous pointer press', () => {
+    const { field, buttonAttributes, pressPointer, blurField, activate } = pair();
+    pressPointer();
+    blurField();
+    activate(0);
+    expect(field.mode).toBe('input');
+    expect(buttonAttributes.get('aria-pressed')).toBe('true');
+    activate(0);
+    expect(field.mode).toBe('scroll');
+    expect(buttonAttributes.get('aria-pressed')).toBe('false');
   });
 });
