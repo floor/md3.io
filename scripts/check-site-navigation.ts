@@ -569,6 +569,43 @@ try {
     const nested = await drawer.evaluate(node => [...node.shadowRoot!.querySelectorAll('*')].filter(element => element.scrollHeight > element.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(element).overflowY)).length);
     assert.equal(nested, 0, `${path}: no scroller inside the drawer competes with the pane`);
   }
+  // Section drawer expand-all / collapse-all: opens every group, collapses all except the current page's group.
+  for (const mode of ['light', 'dark'] as const) {
+    const expandCtx = await browser.newContext({ viewport: { width: 1600, height: 900 }, colorScheme: mode, reducedMotion: 'reduce' });
+    try {
+      const expandPage = await expandCtx.newPage();
+      await expandPage.goto(url('/components/button/'));
+      const railDrawer = expandPage.locator('.site-rail-drawer');
+      const expandBtn = railDrawer.locator('.site-drawer__expand-all');
+      await expandBtn.waitFor();
+      assert.equal(await expandBtn.getAttribute('aria-label'), 'Expand all', `${mode}: drawer starts with Expand all`);
+      const clip = (await railDrawer.boundingBox())!;
+      await expandPage.screenshot({ path: `${output}/drawer-expand-${mode}-before.png`, clip: { x: clip.x, y: clip.y, width: clip.width, height: Math.min(clip.height, 360) } });
+
+      await expandBtn.click();
+      await expandPage.waitForFunction(() => {
+        const drawer = document.querySelector('.site-rail-drawer m-drawer.site-drawer');
+        const groups = Array.from(drawer?.children ?? []).filter(c => c.localName === 'm-drawer-item' && c.querySelector(':scope > m-drawer-item'));
+        return groups.length > 0 && groups.every(g => g.hasAttribute('expanded'));
+      });
+      assert.equal(await expandBtn.getAttribute('aria-label'), 'Collapse all', `${mode}: Expand all switches button to Collapse all`);
+      await expandPage.screenshot({ path: `${output}/drawer-expand-${mode}-after.png`, clip: { x: clip.x, y: clip.y, width: clip.width, height: Math.min(clip.height, 360) } });
+
+      await expandBtn.click();
+      await expandPage.waitForFunction(() => {
+        const drawer = document.querySelector('.site-rail-drawer m-drawer.site-drawer');
+        const groups = Array.from(drawer?.children ?? []).filter(c => c.localName === 'm-drawer-item' && c.querySelector(':scope > m-drawer-item'));
+        const open = groups.filter(g => g.hasAttribute('expanded')).map(g => g.getAttribute('value'));
+        return open.length === 1 && open[0] === 'buttons';
+      });
+      assert.equal(await expandBtn.getAttribute('aria-label'), 'Expand all', `${mode}: Collapse all keeps only the current group open and switches button back to Expand all`);
+
+      // A section without groups shows no expand-all button.
+      await expandPage.goto(url('/styles/theming/'));
+      await expandPage.locator('.site-rail-drawer m-drawer.site-drawer').waitFor();
+      assert.equal(await expandPage.locator('.site-rail-drawer .site-drawer__expand-all').count(), 0, `${mode}: Styles drawer has no expand-all button`);
+    } finally { await expandCtx.close(); }
+  }
   await hosted.unrouteAll({ behavior: 'ignoreErrors' });
   for (const width of [1440, 390]) for (const mode of ['light', 'dark'] as const) {
     const profile = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: mode, reducedMotion: 'reduce' });
