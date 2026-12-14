@@ -1242,7 +1242,11 @@ const expressiveNote = (slug: string): string => {
 
 // Known issues, at the end of a component's Overview: what M3 recommends that material does not do yet,
 // and the bugs we know of, each one sentence; an entry goes when its fix ships. Each was found on
-// 2026-11-26 against material 3.16.4 (the M3 points from the component's M3 page, read that day).
+// 2026-11-26 against material 3.16.4 (the M3 points from the component's M3 page, read that day), except:
+// - app-bar: checked against material 3.19.0-next.1 on 2026-12-13.
+// - select: checked against material 3.18.6 and 3.19.0-next.5 on 2026-12-14 (Chromium and WebKit; no known deviation).
+//   https://m3.material.io/components/text-fields/specs (read 2026-12-14): md.comp.{filled,outlined}-select.text-field.focus.trailing-icon.color = md.sys.color.primary,
+//   md.comp.{filled,outlined}-select.menu.list-item.container.height = 48dp.
 const KNOWN_ISSUES: Partial<Record<string, { missing?: string[]; bugs?: string[] }>> = {
   // Checked against material 3.19.0-next.1 on 2026-12-13.
   'app-bar': { missing: [
@@ -1288,15 +1292,10 @@ const KNOWN_ISSUES: Partial<Record<string, { missing?: string[]; bugs?: string[]
   'fab-menu': { bugs: ['Menu items keep no shadow on hover, focus and press, where M3\'s newest tokens raise them to level 4 on hover and level 3 on focus and press (newest tokens only).'] },
   // Selection and input, and the menu, from material's specs matrix (checked 2026-11-26 against
   // material 3.16.5; m3.material.io read that day, Compose Material 3 tokens 41.1.19 and 1.4.0). Checkbox,
-  // chips and slider: no known deviation.
+  // chips, slider, and select (re-checked 2026-12-14 against material 3.18.6 and 3.19.0-next.5): no known deviation.
   switch: { bugs: ['A disabled, unselected switch fills its track with the on-surface colour at 12%, where M3 uses surface-container-highest at 12%.'] },
   radios: { bugs: ['With the ripple turned off (<code>ripple: false</code>), the radio button loses its keyboard focus ring and focus layer, where M3 keeps them.'] },
   'text-field': { bugs: ['The focus ring on a trailing action button, such as clear, is 2px wide, where M3\'s focus ring is 3dp.'] },
-  select: { bugs: [
-    'When the field sits near the bottom of the window, the popup opens above it, but the selected option can be scrolled out of view; a fix is in review.',
-    'Options are 48px tall when the popup opens in the top layer and 44px when it opens inline, where M3 uses one height.',
-    'The trailing arrow turns primary when the field has focus, where M3 keeps it on-surface-variant, or error when the field is in error.',
-  ] },
   menu: { missing: ['An inline or static display: only one menu can be open on a page at a time, always in the top layer, so a page cannot show several menus open side by side (this page shows each in place, never opened).'],
     bugs: [
       'In the vibrant colour style, a leading icon keeps its resting colour on hover, focus and press, where M3\'s newest tokens switch it to tertiary; Compose itself does not apply this yet.',
