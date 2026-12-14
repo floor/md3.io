@@ -14,6 +14,7 @@ const POINTER_ROLE = ['button', 'checkbox', 'combobox', 'link', 'menuitem', 'men
 const controls = (figure: HTMLElement, focus: boolean) => {
   const found = inside(figure).filter(node => {
     if (node.matches(':disabled') || node.shadowRoot?.delegatesFocus) return false;
+    if (getComputedStyle(node).display === 'none') return false;
     if (!focus && node.getAttribute('aria-disabled') === 'true') return false;
     if (figure.dataset.marksMeasure) return node.matches(figure.dataset.marksMeasure);
     return focus ? node.matches(`${NATIVE_CONTROL}, [tabindex]`) && node.tabIndex >= 0 && !skipped(node)
