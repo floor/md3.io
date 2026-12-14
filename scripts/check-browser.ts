@@ -1,5 +1,6 @@
 import { resolveTheme, THEME_COLORS, THEME_STYLES } from '../src/shared/theme-choice';
 import { chromium } from 'playwright';
+import sharp from 'sharp';
 import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { handleRequest } from '../server';
@@ -26,6 +27,55 @@ try {
   await page.screenshot({ animations: 'disabled', path: `${output}/home-desktop.png`, fullPage: true });
   await page.getByRole('link', { name: 'Explore components' }).click();
   await page.waitForURL(url => url.pathname === '/components/');
+
+  const cornerContext = await browser.newContext({
+    viewport: { width: 1440, height: 900 }, colorScheme: 'dark', deviceScaleFactor: 2, reducedMotion: 'reduce',
+  });
+  try {
+    const carousel = await cornerContext.newPage();
+    await carousel.goto(new URL('/components/carousel/', base).href);
+    await carousel.evaluate(() => document.fonts.ready.then(() => undefined));
+    const hero = carousel.locator('.component-hero__visual');
+    await hero.locator('.page-hero__waves').waitFor();
+    const box = await hero.boundingBox();
+    assert(box, 'The Carousel hero has no visible art tile');
+    const radius = await hero.evaluate(node => parseFloat(getComputedStyle(node).borderBottomLeftRadius));
+    assert(radius > 0, 'The Carousel hero has no rounded bottom-left corner');
+    const clip = {
+      x: Math.floor(box.x) - 6, y: Math.floor(box.y + box.height - radius) - 6,
+      width: Math.ceil(radius) + 12, height: Math.ceil(radius) + 12,
+    };
+    const screenshot = await carousel.screenshot({ clip, scale: 'device', animations: 'disabled' });
+    const { data, info } = await sharp(screenshot).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+    const centerX = (box.x + radius - clip.x) * 2;
+    const centerY = (box.y + box.height - radius - clip.y) * 2;
+    const weights = [0.2126, 0.7152, 0.0722];
+    const luminance = (x: number, y: number) => weights.reduce((sum, weight, channel) => {
+      const value = data[(y * info.width + x) * info.channels + channel]! / 255;
+      const linear = value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+      return sum + weight * linear;
+    }, 0);
+    let edgePixels = 0, brightPixels = 0;
+    for (let y = 0; y < info.height; y++) {
+      for (let x = 0; x < info.width; x++) {
+        const dx = x + 0.5 - centerX, dy = y + 0.5 - centerY;
+        const distance = Math.hypot(dx, dy);
+        if (dx >= 0 || dy <= 0 || Math.abs(distance - radius * 2) > 0.75) continue;
+        // Sample just inside the wave and just outside it on the page, along the same radius.
+        const adjacent = (offset: number) => {
+          const scale = (radius * 2 + offset) / distance;
+          return luminance(Math.floor(centerX + dx * scale), Math.floor(centerY + dy * scale));
+        };
+        edgePixels++;
+        // Allow subpixel colour rounding while rejecting a visible fringe.
+        if (luminance(x, y) - Math.max(adjacent(-4), adjacent(4)) >= 0.005) brightPixels++;
+      }
+    }
+    assert(edgePixels > 0 && brightPixels === 0, `Carousel hero: ${brightPixels}/${edgePixels} edge pixels are visibly brighter than both adjacent fills`);
+  } finally {
+    await cornerContext.close();
+  }
+
   await page.goto(new URL('/components/button/playground/', base).href);
   const preview = page.frameLocator('#preview');
   const button = preview.getByRole('button', { name: 'Button', exact: true });
