@@ -1,4 +1,4 @@
-<!-- material 3.19.0-next.5, copied from https://raw.githubusercontent.com/floor/material/cf2138117a639c152e594aa5e50d607057f32ebe/SIZES.md -->
+<!-- material 3.19.0-next.13, copied from https://raw.githubusercontent.com/floor/material/6b734c9e46102ec518ca5f80584fcbe02ba1266f/SIZES.md -->
 # Component sizes
 
 Measured by `bun run size` (scripts/size.ts). Each row imports only that
