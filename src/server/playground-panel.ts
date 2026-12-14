@@ -160,14 +160,14 @@ export function materialControl(control: Control, slug: string, initial: Record<
     const options = control.options!.map(value => `<m-select-option value="${escape(value)}"${value !== 'none' && componentIcons[value] ? ` icon="${escape(componentIcons[value]!)}"` : ''}>${escape(iconName(value))}</m-select-option>`).join('');
     return row(control,
       rowLabel(`control-${control.key}`, control.label)
-      + renderElement('m-select', { ...enabledWhen, ...ariaName(control.label), variant: 'outlined', density: 'compact', name: control.key, id: `control-${control.key}`, value: String(control.initial) }, options, renderStyles),
+      + renderElement('m-select', { ...enabledWhen, ...ariaName(control.label), variant: 'outlined', density: 'compact', 'menu-density': '0', name: control.key, id: `control-${control.key}`, value: String(control.initial) }, options, renderStyles),
       ' control-row');
   }
   if (control.kind === 'select') {
     const options = control.options?.map(value => declaration('select-option', value, optionLabel(control, value))).join('') ?? '';
     return row(control,
       rowLabel(`control-${control.key}`, control.label)
-      + renderElement('m-select', { ...enabledWhen, ...ariaName(control.label), variant: 'outlined', density: 'compact', name: control.key, id: `control-${control.key}`, value: String(control.initial) }, options, renderStyles),
+      + renderElement('m-select', { ...enabledWhen, ...ariaName(control.label), variant: 'outlined', density: 'compact', 'menu-density': '0', name: control.key, id: `control-${control.key}`, value: String(control.initial) }, options, renderStyles),
       ' control-row');
   }
   if (control.kind === 'range') {
@@ -237,7 +237,7 @@ export function materialPanel(component: ComponentDefinition, slug: string, them
   // Default is the way back to the starting options, also on the pages that have no
   // named scenarios (divider, badge, progress, loading indicator).
   const scenario = rowLabel('scenario', 'Scenario')
-    + renderElement('m-select', { variant: 'outlined', density: 'compact', 'aria-label': 'Scenario', id: 'scenario', value: 'default' },
+    + renderElement('m-select', { variant: 'outlined', density: 'compact', 'menu-density': '0', 'aria-label': 'Scenario', id: 'scenario', value: 'default' },
       declaration('select-option', 'default', 'Default') + component.scenarios.map(scenario => declaration('select-option', scenario.id, scenario.name)).join('') + declaration('select-option', 'custom', 'Custom'), renderStyles);
   // Each section's controls: an element's markup, or the control for the native partial.
   const sections = [...new Set(component.controls.map(control => control.section))].map(section => ({

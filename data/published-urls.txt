@@ -24,6 +24,7 @@
 /components/navigation-rail/
 /components/progress/
 /components/radios/
+/components/scroll-fields/
 /components/search/
 /components/select/
 /components/side-sheet/
@@ -151,6 +152,7 @@
 /docs/components/navigation-drawer/
 /components/datepicker/develop/
 /components/fab-menu/develop/
+/components/scroll-fields/develop/
 /components/search/develop/
 /components/fab/develop/
 /components/side-sheet/develop/

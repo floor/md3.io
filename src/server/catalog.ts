@@ -93,6 +93,7 @@ const visuals: Record<ComponentSlug, string> = {
     ['Lisbon', 'Kyoto', 'Valparaíso'].map(place => m('search-suggestion', { label: place, icon: symbols.schedule })).join('')),
   datepicker: `<${SURFACES.datepicker}></${SURFACES.datepicker}>`,
   timepicker: `<${SURFACES.timepicker}></${SURFACES.timepicker}>`,
+  'scroll-fields': m('scroll-field', { label: 'Minute', values: JSON.stringify(Array.from({ length: 60 }, (_, i) => String(i).padStart(2, '0'))), value: '15', size: 'small', loop: true }),
   // Navigation
   'navigation-rail': m('navigation-rail', { value: 'inbox', 'no-toggle': true, 'aria-label': 'Mail navigation' },
     destinations.map(item => m('navigation-rail-item', { value: item.value, icon: item.icon, ...(item.value === 'inbox' ? { badge: 8 } : {}) }, item.label)).join('')),

@@ -60,8 +60,7 @@ describe('the material d58114507 owned-keys token export', () => {
     for (const text of ['3,687 match', '18 differ', '256 unconfirmed', '49 unmeasured', '87 not measurable', '142 not applicable', '51 no value', '32 accepted', '409 not implemented']) expect(html).toContain(text);
     const coverage = specsCoverage().html;
     expect(coverage).toContain('of 37 components shown');
-    expect(coverage).toContain('<span>Scroll fields</span>');
-    expect(coverage).not.toContain('href="/components/scroll-fields/specs/"');
+    expect(coverage).toContain('<a href="/components/scroll-fields/specs/">Scroll fields</a>');
   });
 });
 
