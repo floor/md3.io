@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'bun:test';
-import { components, initialComponentState, normalizeComponentState } from '../src/shared/components';
+import { componentCode, components, elementConfig, initialComponentState, normalizeComponentState } from '../src/shared/components';
+import { frameworkCode } from '../src/shared/frameworks';
+import { elementMeta } from '../src/server/elements-meta';
 import { symbols } from '../src/shared/icons';
 
 const scenario = (id: string) => {
@@ -20,6 +22,16 @@ describe('fab scenarios', () => {
     expect(config.variant).toBe('primary-container');
     expect(config.position).toBeUndefined();
     expect(config.ariaLabel).toBe('Create new item');
+  });
+
+  test('Small baseline uses the native size in factory and element code', () => {
+    const state = normalizeComponentState('fab', { ...initialComponentState('fab'), ...scenario('small-baseline').options });
+    expect(components.fab.config(state)).toMatchObject({
+      icon: symbols.add, ariaLabel: 'Add', size: 'small', variant: 'primary-container', position: 'bottom-right',
+    });
+    expect(componentCode('fab', state)).toContain('size: "small"');
+    const html = frameworkCode('html', elementMeta('fab')!, elementConfig('fab', state), { theme: 'baseline', mode: 'light' });
+    expect(html).toMatch(/<m-fab [^>]+size="small"/);
   });
 
   test('compose is a medium pencil at the lower right of an inbox', () => {

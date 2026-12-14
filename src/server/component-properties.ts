@@ -1359,14 +1359,14 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
   fab: {
     points: '<ul><li>The screen\'s most important action, always within reach.</li>'
       + '<li>Placed at the end of the screen, above the content.</li>'
-      + '<li>A container colour, or the colour itself, in three sizes.</li>'
+      + '<li>A container colour, or the colour itself, in Expressive and baseline sizes.</li>'
       + '<li>An icon alone: give it an <code>aria-label</code>.</li></ul>',
     caption: 'A notes app: the FAB adds a note.', kind: 'fab',
   },
   'extended-fab': {
     points: '<ul><li>The screen\'s most important action, with its name beside the icon.</li>'
       + '<li>Clearer than a FAB when the icon alone could be read two ways.</li>'
-      + '<li>Three sizes; the icon before the label or after it.</li>'
+      + '<li>Expressive and baseline sizes; the icon before the label or after it.</li>'
       + '<li>A container colour, or the colour itself.</li></ul>',
     caption: 'A mail app: Compose, named so it cannot be mistaken.', kind: 'extended-fab',
   },

@@ -1,5 +1,5 @@
 {
-  "material": "3.19.0-next.20",
+  "material": "3.19.0-next.22",
   "measured": "2026-12-14",
   "gzip": 9,
   "core": {
@@ -40,7 +40,7 @@
       "element": {
         "alone": 30102,
         "lazy": 13880,
-        "added": 17434
+        "added": 17437
       }
     },
     "split-button": {
@@ -69,38 +69,38 @@
     },
     "fab": {
       "factory": {
-        "alone": 10910,
+        "alone": 10930,
         "lazy": 0,
-        "added": 1830
+        "added": 1850
       },
       "element": {
-        "alone": 16678,
+        "alone": 16700,
         "lazy": 0,
-        "added": 2277
+        "added": 2298
       }
     },
     "fab-menu": {
       "factory": {
-        "alone": 22919,
+        "alone": 22929,
         "lazy": 13802,
-        "added": 14310
+        "added": 14320
       },
       "element": {
-        "alone": 28846,
+        "alone": 28858,
         "lazy": 13790,
-        "added": 15577
+        "added": 15589
       }
     },
     "extended-fab": {
       "factory": {
-        "alone": 12138,
+        "alone": 12184,
         "lazy": 0,
-        "added": 2843
+        "added": 2888
       },
       "element": {
-        "alone": 18026,
+        "alone": 18076,
         "lazy": 0,
-        "added": 3513
+        "added": 3575
       }
     },
     "checkbox": {
@@ -112,7 +112,7 @@
       "element": {
         "alone": 17760,
         "lazy": 0,
-        "added": 3627
+        "added": 3626
       }
     },
     "switch": {
@@ -136,7 +136,7 @@
       "element": {
         "alone": 17464,
         "lazy": 0,
-        "added": 4159
+        "added": 4151
       }
     },
     "chips": {
@@ -182,7 +182,7 @@
         "added": 18083
       },
       "element": {
-        "alone": 32791,
+        "alone": 32794,
         "lazy": 14519,
         "added": 19702
       }
@@ -218,7 +218,7 @@
         "added": 30986
       },
       "element": {
-        "alone": 45428,
+        "alone": 45427,
         "lazy": 0,
         "added": 32180
       }
@@ -314,7 +314,7 @@
         "added": 12723
       },
       "element": {
-        "alone": 27872,
+        "alone": 27874,
         "lazy": 11977,
         "added": 14718
       }
@@ -328,7 +328,7 @@
       "element": {
         "alone": 23208,
         "lazy": 11603,
-        "added": 11114
+        "added": 11112
       }
     },
     "list": {
@@ -446,7 +446,7 @@
         "added": 13721
       },
       "element": {
-        "alone": 28506,
+        "alone": 28511,
         "lazy": 11804,
         "added": 15552
       }
