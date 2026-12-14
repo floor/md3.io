@@ -228,9 +228,6 @@
     ]
   },
   "issues": [
-    "For string-only lists (including zero-padded strings like `\"00\"`–`\"59\"`), `aria-valuenow` reports the zero-based item index while `aria-valuetext` reports the string.",
-    "The `<input>` in text input mode defaults to `inputmode=\"text\"` even for numeric value lists unless `input-mode=\"numeric\"` is explicitly set.",
-    "Setting `mode=\"input\"` as the initial attribute renders the input blank at rest until toggled.",
-    "The `<label>` element is not linked via `aria-labelledby`; the `spinbutton` gets its accessible name from `aria-label` instead."
+    "For string-only lists (including zero-padded strings like `\"00\"`–`\"59\"`), `aria-valuenow` reports the zero-based item index while `aria-valuetext` reports the string."
   ]
 }

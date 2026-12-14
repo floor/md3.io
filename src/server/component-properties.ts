@@ -1522,13 +1522,8 @@ const KNOWN_ISSUES: Partial<Record<string, { missing?: string[]; bugs?: string[]
   // Checked against m3.material.io/components/scroll-fields/* (read 2026-12-14) on material 3.19.0-next.13.
   'scroll-fields': {
     missing: [
-      'Inline string autocomplete while typing in text-input mode (matches on commit only).',
+      'Inline ghost-text completion while typing in text-input mode (prefix typing already updates the live match before Enter).',
       'Medium preset uses 120 dp (matching M3 specs), whereas M3 guidelines list 144 dp.',
-    ],
-    bugs: [
-      'Initial <code>mode="input"</code> renders empty at rest until toggled.',
-      'The error active-label selector is inverted (<code>[data-selected]&gt;.mtrl-scroll-field--error</code>), so scroll-mode active text does not take the error colour.',
-      '<code>&lt;m-scroll-field&gt;</code> coerces a numeric string <code>value="15"</code> to number <code>15</code>, missing string <code>"15"</code> in zero-padded string lists.',
     ],
   },
 };
