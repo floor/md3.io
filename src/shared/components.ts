@@ -60,7 +60,7 @@ import { sliderComponent } from './content/slider';
 import { switchComponent } from './content/switch';
 import { textFieldComponent, trailingBehaviour, type TrailingBehaviour } from './content/text-field';
 import { timePickerComponent } from './content/timepicker';
-import { scrollFieldsComponent } from './content/scroll-fields';
+import { scrollFieldFormatCode, scrollFieldsComponent } from './content/scroll-fields';
 import { drawerActiveOptions, navigationDrawerComponent } from './content/navigation-drawer';
 import { menuComponent, menuSelectedId } from './content/menu';
 import { navigationRailComponent, railActiveOptions, railHeaderForm } from './content/navigation-rail';
@@ -398,11 +398,15 @@ function buildComponentCode(slug: ComponentSlug, state: ComponentState): string 
   const component = components[slug];
   // A filter chip's trailing menu needs its handler, which JSON cannot carry.
   const trailing = trailingHandler(slug, state);
+  const scrollFormat = slug === 'scroll-fields' ? scrollFieldFormatCode(state) : undefined;
   const config = JSON.stringify(component.config(state), null, 2).replace(/^(\s*)"([a-zA-Z]+)":/gm, '$1$2:')
     .replace(/^(\s*)trailingMenu: true/gm, '$1trailingMenu: true,\n$1onTrailingClick: (chip) => openMenu(chip)')
     // Same for a labelled trailing button: its handler follows the label it belongs to.
     .replace(/^(\s*)trailingIconLabel: "[^"]*",$/m, (line: string, indent: string) =>
-      trailing ? `${line}\n${trailing.code.split('\n').map(part => indent + part).join('\n')}` : line);
+      trailing ? `${line}\n${trailing.code.split('\n').map(part => indent + part).join('\n')}` : line)
+    // Preserve the scroll-field preset formatter, which JSON.stringify drops.
+    .replace(/^(\s*)value: [^,\n]+,$/m, (line: string, indent: string) =>
+      scrollFormat ? `${line}\n${indent}format: ${scrollFormat},` : line);
   const chipsSetup = slug === 'chips'
     ? `${state.filterType && state.trailingMenu ? "// Anchor a material menu to chip.trailingAction here.\nfunction openMenu(chip) { console.log('Open the menu for', chip.getLabel()); }\n" : ''}` +
       `${state.draggable ? 'chips.getChips().forEach(chip => { chip.element.draggable = true; });\n' : ''}`

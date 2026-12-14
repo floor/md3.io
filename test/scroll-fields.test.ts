@@ -9,4 +9,16 @@ describe('scroll-fields generated code', () => {
     const mod = await import('material/components/scroll-field');
     expect(typeof mod.createScrollField).toBe('function');
   });
+
+  test('preserves the preset format function for numbers, decimals and stepped presets', () => {
+    const base = initialComponentState('scroll-fields');
+    expect(componentCode('scroll-fields', { ...base, valuesSet: 'numbers' }))
+      .toContain("format: (v) => String(v).padStart(2, '0'),");
+    expect(componentCode('scroll-fields', { ...base, valuesSet: 'decimals' }))
+      .toContain('format: (v) => Number(v).toFixed(1),');
+    expect(componentCode('scroll-fields', { ...base, valuesSet: 'steps' }))
+      .toContain("format: (v) => Number(v).toLocaleString('en'),");
+    expect(componentCode('scroll-fields', { ...base, valuesSet: 'strings' }))
+      .not.toContain('format:');
+  });
 });

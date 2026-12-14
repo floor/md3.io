@@ -6,23 +6,30 @@ const VALUE_SETS = {
     values: Array.from({ length: 60 }, (_, i) => i),
     value: 15,
     format: (v: number | string) => String(v).padStart(2, '0'),
+    formatCode: "(v) => String(v).padStart(2, '0')",
   },
   decimals: {
     values: Array.from({ length: 101 }, (_, i) => Number((i * 0.1).toFixed(1))),
     value: 2.5,
     format: (v: number | string) => Number(v).toFixed(1),
+    formatCode: '(v) => Number(v).toFixed(1)',
   },
   strings: {
     values: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
     value: 'M',
     format: (v: number | string) => String(v),
+    formatCode: undefined,
   },
   steps: {
     values: Array.from({ length: 40 }, (_, i) => (i + 1) * 50),
     value: 450,
     format: (v: number | string) => Number(v).toLocaleString('en'),
+    formatCode: "(v) => Number(v).toLocaleString('en')",
   },
 } as const;
+
+export const scrollFieldFormatCode = (state: ComponentState): string | undefined =>
+  VALUE_SETS[pick(state, 'valuesSet', ['numbers', 'decimals', 'strings', 'steps'], 'numbers')].formatCode;
 
 export const scrollFieldsComponent = {
   group: 'Selection & input',
