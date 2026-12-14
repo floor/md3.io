@@ -829,6 +829,8 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 /* Sliders at a phone's width; a vertical one as tall. */
 .property-slider { width: 320px; max-width: 100%; }
 .property-slider > * { display: block; width: 100%; }
+/* Leave room for the Baseline value indicator above its thumb in the comparison. */
+.property-section[aria-labelledby="property-presentation"] .catalog-visual--slider .playground__set--stack { gap: 48px; }
 .property-slider--vertical { width: auto; height: 240px; }
 .property-slider--vertical > * { height: 100%; width: auto; }
 .property-scene--settings > m-slider { display: block; width: 100%; }
