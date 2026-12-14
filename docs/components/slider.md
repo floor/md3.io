@@ -42,8 +42,22 @@ slider:
 
 Choose `variant="baseline"` for the Baseline presentation. The Size control applies to Expressive sliders.
 
-```html
-<m-slider variant="baseline" aria-label="Volume" min="0" max="100" value="40" step="10" ticks show-value></m-slider>
+<div class="catalog-visual catalog-visual--slider property-stage">
+  <div class="property-slider">
+    <m-slider variant="baseline" aria-label="Volume" min="0" max="100" value="40" step="10" ticks show-value></m-slider>
+  </div>
+</div>
+
+```example
+slider:
+  variant: baseline
+  label: Volume
+  min: 0
+  max: 100
+  value: 40
+  step: 10
+  ticks: true
+  showValue: true
 ```
 
 ### A range
