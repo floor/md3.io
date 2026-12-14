@@ -1,6 +1,6 @@
 {
-  "material": "3.18.6",
-  "measured": "2026-12-13",
+  "material": "3.18.7",
+  "measured": "2026-12-14",
   "gzip": 9,
   "core": {
     "factory": 17336,
@@ -16,7 +16,7 @@
       "element": {
         "alone": 21728,
         "lazy": 8193,
-        "added": 8844
+        "added": 8842
       }
     },
     "icon-button": {
@@ -165,9 +165,9 @@
     },
     "text-field": {
       "factory": {
-        "alone": 17198,
+        "alone": 17199,
         "lazy": 0,
-        "added": 7993
+        "added": 7994
       },
       "element": {
         "alone": 24485,
@@ -182,7 +182,7 @@
         "added": 17708
       },
       "element": {
-        "alone": 32532,
+        "alone": 32531,
         "lazy": 14475,
         "added": 19457
       }
@@ -213,9 +213,9 @@
     },
     "timepicker": {
       "factory": {
-        "alone": 30886,
+        "alone": 30887,
         "lazy": 0,
-        "added": 22268
+        "added": 22269
       },
       "element": {
         "alone": 36828,
@@ -333,14 +333,14 @@
     },
     "carousel": {
       "factory": {
-        "alone": 27435,
+        "alone": 27589,
         "lazy": 0,
-        "added": 19488
+        "added": 19682
       },
       "element": {
-        "alone": 33897,
+        "alone": 34066,
         "lazy": 0,
-        "added": 20787
+        "added": 20963
       }
     },
     "divider": {
