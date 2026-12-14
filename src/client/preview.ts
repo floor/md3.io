@@ -41,6 +41,7 @@ import createSelect from 'material/components/select';
 import { createSearchScene } from './search-scene';
 import createDatePicker from 'material/components/datepicker';
 import createTimePicker from 'material/components/timepicker';
+import { createScrollFieldScene } from './scroll-field-scene';
 import { createChips, type ChipComponent } from 'material/components/chips';
 import createCheckbox from 'material/components/checkbox';
 import 'material/elements/css/button';
@@ -1126,6 +1127,7 @@ function create(state: ComponentState) {
       return control;
     }
     case 'extended-fab': return createExtendedFabScene(state, clicked, message);
+    case 'scroll-fields': return createScrollFieldScene(state, message);
   }
 }
 const fingerprint = ({ theme, mode, contrast, ...state }: ComponentState) => JSON.stringify(state);

@@ -223,6 +223,18 @@
         "added": 32232
       }
     },
+    "scroll-fields": {
+      "factory": {
+        "alone": 15984,
+        "lazy": 0,
+        "added": 12349
+      },
+      "element": {
+        "alone": 22326,
+        "lazy": 0,
+        "added": 12869
+      }
+    },
     "navigation-rail": {
       "factory": {
         "alone": 13812,

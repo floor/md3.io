@@ -60,6 +60,7 @@ import { sliderComponent } from './content/slider';
 import { switchComponent } from './content/switch';
 import { textFieldComponent, trailingBehaviour, type TrailingBehaviour } from './content/text-field';
 import { timePickerComponent } from './content/timepicker';
+import { scrollFieldsComponent } from './content/scroll-fields';
 import { drawerActiveOptions, navigationDrawerComponent } from './content/navigation-drawer';
 import { menuComponent, menuSelectedId } from './content/menu';
 import { navigationRailComponent, railActiveOptions, railHeaderForm } from './content/navigation-rail';
@@ -115,6 +116,7 @@ const materialComponents = {
   search: searchComponent,
   datepicker: datepickerComponent,
   timepicker: timePickerComponent,
+  'scroll-fields': scrollFieldsComponent,
   'navigation-rail': navigationRailComponent,
   'navigation-bar': navigationBarComponent,
   'navigation-drawer': navigationDrawerComponent,

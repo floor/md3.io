@@ -19,6 +19,7 @@ import type { LiveHeadCounts } from './specs-live';
 import { componentTokens, liveTotals, exportFingerprint, hasValues, liveHead, statusOf, tokenTable, tokenOwners, tokenCells, tokenColumns, tokenLegend, tokenTableLegend, tokenFolderLabel, tokenCoverage, uniqueApplicable, excludedKeys, dot, hasCandidates, hasTokenStatus, implementationStatus, kindOf, tokenName, tokenSets, isComposeShown, ownerLabel, type ExportProvenance, type Token } from './specs-tokens';
 import { exportSummary, shortCommit, type ExportMaterialTotals, type ExportSummary } from './specs-export';
 import { specsPublic } from '../shared/visibility';
+import { components, isComponent } from '../shared/components';
 
 type Status = 'match' | 'drift' | 'no-value';
 /** The two references material is measured against (schema v1, revised 2026-11-26): the M3 specification on
@@ -380,8 +381,8 @@ export function componentTokenCoverage() {
   return tokenOwners().flatMap(id => {
     const own = componentTokens(id);
     if (!own) return [];
-    const name = names.get(id) ?? id.charAt(0).toUpperCase() + id.slice(1).replaceAll('-', ' ');
-    const href = names.has(id) ? `/components/${id}/specs/` : null;
+    const name = names.get(id) ?? (isComponent(id) ? components[id].name : id.charAt(0).toUpperCase() + id.slice(1).replaceAll('-', ' '));
+    const href = names.has(id) || isComponent(id) ? `/components/${id}/specs/` : null;
     const owned = own.tokens.filter(t => !t.shared);
     const family = summary?.families?.[id];
     const material = family ? familyCoverage(family, owned) : tokenCoverage(owned, 'material');
@@ -483,13 +484,14 @@ export function specsIndex(sections: { id: string; name: string; items: { slug: 
 /** One component's properties: its scores, the controls, and its rows. */
 export function specsComponent(id: string): { html: string; name: string; toc: { id: string; title: string }[] } | null {
   const matrix = load();
-  const component = matrix.components.find(c => c.id === id);
+  const m3 = componentTokens(id);
+  const component = matrix.components.find(c => c.id === id)
+    ?? (m3 && isComponent(id) ? { id, name: components[id].name, properties: [] } : null);
   if (!component) return null;
   const rows = component.properties;
   const aspects = [...new Set(rows.map(row => row.aspect))];
 
   // The M3 token tables, local only behind a flag (specs-tokens.ts); the matrix rows otherwise.
-  const m3 = componentTokens(component.id);
   const showCompose = isComposeShown();
   const refs = visibleRefs();
   // Flutter stays off the page for now (the owner, 2026-12-06): no card, no column.
@@ -619,8 +621,8 @@ function createTokenMatrix() {
   const owners = new Map(tokenOwners().map(id => [id, componentTokens(id)!] as const).filter(([, value]) => !!value));
   if (!owners.size) return null;
   const names = new Map(load().components.map(c => [c.id, c.name]));
-  const pages = new Map([...owners.keys()].map(id => [id, names.has(id) ? `/components/${id}/specs/` : null]));
-  for (const id of owners.keys()) if (!names.has(id)) names.set(id, id.charAt(0).toUpperCase() + id.slice(1).replaceAll('-', ' '));
+  const pages = new Map([...owners.keys()].map(id => [id, names.has(id) || isComponent(id) ? `/components/${id}/specs/` : null]));
+  for (const id of owners.keys()) if (!names.has(id)) names.set(id, isComponent(id) ? components[id].name : id.charAt(0).toUpperCase() + id.slice(1).replaceAll('-', ' '));
   const entries = [...owners].flatMap(([component, own]) => own.tokens.map(token => ({ component, token })));
   return { owners, names, pages, entries, db: buildTokenIndex(entries) };
 }

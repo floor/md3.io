@@ -1,0 +1,236 @@
+{
+  "component": "scroll-fields",
+  "element": "m-scroll-field",
+  "figure": {
+    "label": "keyboard",
+    "name": "scroll field's keyboard",
+    "content": {
+      "template": "scroll-field",
+      "label": "Minutes",
+      "values": [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55],
+      "value": 15,
+      "size": "small",
+      "loop": true
+    }
+  },
+  "parts": {
+    "field": {
+      "role": "spinbutton",
+      "name": "Minutes"
+    },
+    "input": {
+      "role": "textbox",
+      "name": "Minutes",
+      "reach": {
+        "from": "field",
+        "press": ["Enter"]
+      }
+    }
+  },
+  "keyboard": {
+    "text": "The scroll field is a single Tab stop. Focus it, then step through values with the arrow keys, Page Up/Page Down, Home/End, or press Enter or Space to switch to direct text input. Reference: [M3 scroll fields accessibility](https://m3.material.io/components/scroll-fields/accessibility) (read 2026-12-14).",
+    "rows": [
+      {
+        "on": "Scroll field",
+        "keys": ["Down", "Up"],
+        "does": "Selects the next value below (`Down`) or previous value above (`Up`) in the wheel and emits `change`. Note that this follows the visual wheel direction (M3's guidance) rather than WAI-ARIA's numeric spinbutton convention where Up increments.",
+        "checks": [
+          {
+            "from": "field",
+            "press": ["ArrowDown"],
+            "focus": "field",
+            "event": "change",
+            "states": [
+              { "part": "field", "of": "aria-valuenow", "is": "20" },
+              { "part": "field", "of": "aria-valuetext", "is": "20" }
+            ]
+          },
+          {
+            "from": "field",
+            "press": ["ArrowUp"],
+            "focus": "field",
+            "event": "change",
+            "states": [
+              { "part": "field", "of": "aria-valuenow", "is": "10" },
+              { "part": "field", "of": "aria-valuetext", "is": "10" }
+            ]
+          }
+        ]
+      },
+      {
+        "on": "Scroll field",
+        "keys": ["Home", "End"],
+        "does": "Jumps to the first or last value in the list and emits `change`.",
+        "checks": [
+          {
+            "from": "field",
+            "press": ["Home"],
+            "focus": "field",
+            "event": "change",
+            "states": [
+              { "part": "field", "of": "aria-valuenow", "is": "0" },
+              { "part": "field", "of": "aria-valuetext", "is": "0" }
+            ]
+          },
+          {
+            "from": "field",
+            "press": ["End"],
+            "focus": "field",
+            "event": "change",
+            "states": [
+              { "part": "field", "of": "aria-valuenow", "is": "55" },
+              { "part": "field", "of": "aria-valuetext", "is": "55" }
+            ]
+          }
+        ]
+      },
+      {
+        "on": "Scroll field",
+        "keys": ["PageDown", "PageUp"],
+        "does": "Jumps ten items forward (`PageDown`) or backward (`PageUp`) in the list and emits `change`.",
+        "checks": [
+          {
+            "from": "field",
+            "press": ["PageDown"],
+            "focus": "field",
+            "event": "change",
+            "states": [
+              { "part": "field", "of": "aria-valuenow", "is": "5" },
+              { "part": "field", "of": "aria-valuetext", "is": "5" }
+            ]
+          },
+          {
+            "from": "field",
+            "press": ["PageUp"],
+            "focus": "field",
+            "event": "change",
+            "states": [
+              { "part": "field", "of": "aria-valuenow", "is": "25" },
+              { "part": "field", "of": "aria-valuetext", "is": "25" }
+            ]
+          }
+        ]
+      },
+      {
+        "on": "Scroll field",
+        "keys": ["Enter", "Space"],
+        "does": "Activates direct text input mode and moves focus to the embedded text box.",
+        "checks": [
+          {
+            "from": "field",
+            "press": ["Enter"],
+            "focus": "input"
+          },
+          {
+            "from": "field",
+            "press": ["Space"],
+            "focus": "input"
+          }
+        ]
+      },
+      {
+        "on": "Text input",
+        "keys": ["Escape"],
+        "does": "Cancels text input without changing the committed value and returns focus to the scroll field.",
+        "checks": [
+          {
+            "from": "input",
+            "press": ["Escape"],
+            "focus": "field",
+            "states": [
+              { "part": "field", "of": "aria-valuetext", "is": "15" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "focus": {
+    "text": "The scroll field container is a single Tab stop (`tabindex=\"0\"`). Its focus ring is 3px solid, drawn 2px outside the container.",
+    "ring": {
+      "part": "field",
+      "width": "3px",
+      "offset": "2px"
+    },
+    "figures": [
+      {
+        "name": "Left to right",
+        "dir": "ltr",
+        "set": {},
+        "stops": 1
+      },
+      {
+        "name": "Right to left",
+        "dir": "rtl",
+        "set": {},
+        "stops": 1
+      }
+    ]
+  },
+  "readers": {
+    "text": "What the browser tells assistive technology of the example above. The visual wheel items carry `aria-hidden=\"true\"` on the list container so screen readers announce the single `spinbutton` rather than duplicate wheel items.",
+    "rows": [
+      {
+        "part": "Container",
+        "role": "spinbutton",
+        "name": "Its `label` (or `aria-label`)",
+        "state": "`aria-valuemin`, `aria-valuemax`, and `aria-valuenow` (numeric value for numeric lists, 0-based index for string lists), `aria-valuetext` = formatted value, `aria-disabled`, `aria-invalid`"
+      },
+      {
+        "part": "Direct input (when active)",
+        "role": "textbox",
+        "name": "Its `label` (or `aria-label`)",
+        "state": "Current value text; replaces wheel interaction until `Enter` commits or `Escape` cancels"
+      }
+    ],
+    "trees": [
+      {
+        "name": "scroll mode tree",
+        "root": "field",
+        "tree": "- spinbutton \"Minutes\""
+      },
+      {
+        "name": "input mode tree",
+        "root": "field",
+        "after": "input",
+        "tree": "- spinbutton \"Minutes\":\n  - textbox \"Minutes\": \"15\""
+      }
+    ]
+  },
+  "targets": {
+    "text": "M3 specifies at least 48 × 48 dp for the field and each tappable inactive value. The container measures well above 48 × 48 px, and each visible item row is 95 × 95 px in the small size.",
+    "least": 48,
+    "figures": [
+      {
+        "name": "Small scroll field",
+        "set": { "size": "small" },
+        "stops": 4
+      },
+      {
+        "name": "Medium scroll field",
+        "set": { "size": "medium" },
+        "stops": 4
+      }
+    ]
+  },
+  "display": {
+    "points": [
+      "**High contrast:** container border, focus ring, and active value use system/M3 color tokens (`outline`, `primary`, `on-surface`) and remain legible in forced-colors mode.",
+      "**Reduced motion:** scroll snapping settles without animated momentum when `prefers-reduced-motion: reduce` is set."
+    ]
+  },
+  "app": {
+    "text": "Always supply a descriptive `label` (or `aria-label` when the label is omitted visually) and pair standalone scroll fields with a nearby keyboard-toggle icon button so touch and mouse users can also switch to direct text input.",
+    "points": [
+      "Provide both swipe/scroll and text input (M3 [scroll fields accessibility](https://m3.material.io/components/scroll-fields/accessibility), read 2026-12-14).",
+      "Keep consecutive numeric lists compact or use stepped intervals rather than 5+ digit ranges.",
+      "Do not nest a `<m-scroll-field>` inside another interactive control."
+    ]
+  },
+  "issues": [
+    "For string-only lists (including zero-padded strings like `\"00\"`–`\"59\"`), `aria-valuenow` reports the zero-based item index while `aria-valuetext` reports the string.",
+    "The `<input>` in text input mode defaults to `inputmode=\"text\"` even for numeric value lists unless `input-mode=\"numeric\"` is explicitly set.",
+    "Setting `mode=\"input\"` as the initial attribute renders the input blank at rest until toggled.",
+    "The `<label>` element is not linked via `aria-labelledby`; the `spinbutton` gets its accessible name from `aria-label` instead."
+  ]
+}

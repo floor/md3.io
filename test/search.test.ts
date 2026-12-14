@@ -58,7 +58,7 @@ describe('site search', () => {
     expect(searchSite('primary container').find(result => result.section === 'Styles')?.url).toBe('/styles/color/');
   });
   test('a singular or plural name finds that component first', () => {
-    expect(componentSlugs).toHaveLength(38);
+    expect(componentSlugs).toHaveLength(39);
     for (const slug of componentSlugs.filter(slug => !isHiddenComponent(slug))) {
       for (const query of nameForms(componentRegistry[slug].name)) {
         expect(searchSite(query)[0]?.url, query).toBe(`/components/${slug}/`);
