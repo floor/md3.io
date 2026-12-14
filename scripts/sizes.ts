@@ -44,8 +44,8 @@ function imports(slug: string, flavour: Flavour, id: string): string {
   const moduleSlug = slug === "app-bar" ? "top-app-bar" : slug === "navigation-drawer" ? "drawer" : slug === "scroll-fields" ? "scroll-field" : slug;
   if (flavour === "element") {
     const define = `define${pascal(moduleSlug)}`;
-    // An opt-in or preview element (segmented-button, scroll-fields) is outside material/elements: its own entry.
-    const from = optInFactories[slug] || slug === "scroll-fields" ? `material/components/${moduleSlug}/element` : "material/elements";
+    // An opt-in element (segmented-button, scroll-fields) is outside material/elements: its own entry.
+    const from = optInFactories[slug] ? `material/components/${moduleSlug}/element` : "material/elements";
     return `import "material/elements/css/${moduleSlug}";\nimport { ${define} as ${id} } from "${from}";\n${id}();\n`;
   }
   const index = readFileSync(resolve(mtrl, "dist/components", moduleSlug, "index.js"), "utf8");
