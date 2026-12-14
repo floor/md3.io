@@ -1,5 +1,6 @@
 import { resolveTheme, THEME_COLORS, THEME_STYLES } from '../src/shared/theme-choice';
 import { chromium } from 'playwright';
+import sharp from 'sharp';
 import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { handleRequest } from '../server';
@@ -26,6 +27,55 @@ try {
   await page.screenshot({ animations: 'disabled', path: `${output}/home-desktop.png`, fullPage: true });
   await page.getByRole('link', { name: 'Explore components' }).click();
   await page.waitForURL(url => url.pathname === '/components/');
+
+  const cornerContext = await browser.newContext({
+    viewport: { width: 1440, height: 900 }, colorScheme: 'dark', deviceScaleFactor: 2, reducedMotion: 'reduce',
+  });
+  try {
+    const carousel = await cornerContext.newPage();
+    await carousel.goto(new URL('/components/carousel/', base).href);
+    await carousel.evaluate(() => document.fonts.ready.then(() => undefined));
+    const hero = carousel.locator('.component-hero__visual');
+    await hero.locator('.page-hero__waves').waitFor();
+    const box = await hero.boundingBox();
+    assert(box, 'The Carousel hero has no visible art tile');
+    const radius = await hero.evaluate(node => parseFloat(getComputedStyle(node).borderBottomLeftRadius));
+    assert(radius > 0, 'The Carousel hero has no rounded bottom-left corner');
+    const clip = {
+      x: Math.floor(box.x) - 6, y: Math.floor(box.y + box.height - radius) - 6,
+      width: Math.ceil(radius) + 12, height: Math.ceil(radius) + 12,
+    };
+    const screenshot = await carousel.screenshot({ clip, scale: 'device', animations: 'disabled' });
+    const { data, info } = await sharp(screenshot).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+    const centerX = (box.x + radius - clip.x) * 2;
+    const centerY = (box.y + box.height - radius - clip.y) * 2;
+    const weights = [0.2126, 0.7152, 0.0722];
+    const luminance = (x: number, y: number) => weights.reduce((sum, weight, channel) => {
+      const value = data[(y * info.width + x) * info.channels + channel]! / 255;
+      const linear = value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+      return sum + weight * linear;
+    }, 0);
+    let edgePixels = 0, brightPixels = 0;
+    for (let y = 0; y < info.height; y++) {
+      for (let x = 0; x < info.width; x++) {
+        const dx = x + 0.5 - centerX, dy = y + 0.5 - centerY;
+        const distance = Math.hypot(dx, dy);
+        if (dx >= 0 || dy <= 0 || Math.abs(distance - radius * 2) > 0.75) continue;
+        // Sample just inside the wave and just outside it on the page, along the same radius.
+        const adjacent = (offset: number) => {
+          const scale = (radius * 2 + offset) / distance;
+          return luminance(Math.floor(centerX + dx * scale), Math.floor(centerY + dy * scale));
+        };
+        edgePixels++;
+        // Allow subpixel colour rounding while rejecting a visible fringe.
+        if (luminance(x, y) - Math.max(adjacent(-4), adjacent(4)) >= 0.005) brightPixels++;
+      }
+    }
+    assert(edgePixels > 0 && brightPixels === 0, `Carousel hero: ${brightPixels}/${edgePixels} edge pixels are visibly brighter than both adjacent fills`);
+  } finally {
+    await cornerContext.close();
+  }
+
   await page.goto(new URL('/components/button/playground/', base).href);
   const preview = page.frameLocator('#preview');
   const button = preview.getByRole('button', { name: 'Button', exact: true });
@@ -164,8 +214,8 @@ try {
   // and a light one: text on a role fill is that role's on-pair (white on a dark
   // theme's light primary was 1.7:1). Covers the Styles toggles (checked and
   // not), the primary buttons, and every surface the primary-container fill
-  // paints — the search dialog's active result, blockquotes, the Colour Lab's
-  // checked segments — plus the accent-glow wash behind the Styles "Aa".
+  // paints, including blockquotes and the Colour Lab's checked segments.
+  // Also cover the Workbench's controls and the search dialog's active result.
   for (const [theme, mode] of [['blue-baseline', 'dark'], ['baseline', 'dark'], ['green-baseline', 'dark'], ['green-baseline', 'light']] as const) {
     const themedContext = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     await themedContext.addInitScript(([t, m]) => {
@@ -173,34 +223,59 @@ try {
       localStorage.setItem('md3-site-mode', m!);
     }, [theme, mode]);
     const themedPage = await themedContext.newPage();
-    for (const route of ['styles/', 'styles/color-lab/', 'components/menu/develop/', '']) {
+    // The Workbench renders the filled samples; the Styles index only links to them.
+    for (const route of ['styles/workbench/', 'styles/color-lab/', 'components/menu/develop/', '']) {
       await themedPage.goto(`${base}${route}`);
       await themedPage.waitForTimeout(400);
       if (route.endsWith('/develop/')) {
-        // The search dialog's active result is an accent-dim surface too.
+        // Wait for the search result and its real selected state before measuring it.
         await themedPage.locator('#search-trigger').click();
-        await themedPage.locator('#search-dialog').getByRole('combobox').fill('button');
-        await themedPage.locator('#search-dialog').getByRole('option').first().waitFor();
+        const dialog = themedPage.locator('#search-dialog');
+        const resultsUrl = new URL('/api/search?q=button', base).href;
+        const results = themedPage.waitForResponse(response => response.url() === resultsUrl && response.ok());
+        await dialog.getByRole('combobox').fill('button');
+        await results;
+        await dialog.getByRole('option', { name: /Buttons/ }).first().waitFor();
         await themedPage.keyboard.press('ArrowDown');
-        await themedPage.waitForTimeout(200);
+        await dialog.getByRole('option', { selected: true }).waitFor();
       }
       const rows = await themedPage.evaluate(() => {
+        // The selected search result uses color-mix(), whose computed channels need sRGB conversion.
+        const sample = document.createElement('canvas');
+        sample.width = sample.height = 1;
+        const pixel = sample.getContext('2d', { willReadFrequently: true })!;
+        const color = (css: string) => {
+          pixel.clearRect(0, 0, 1, 1);
+          pixel.fillStyle = css;
+          pixel.fillRect(0, 0, 1, 1);
+          return pixel.getImageData(0, 0, 1, 1).data;
+        };
         const luminance = (rgb: string) => {
-          const [r, g, b] = rgb.match(/[\d.]+/g)!.slice(0, 3).map(part => {
-            const value = Number(part) / 255;
+          const [r, g, b] = Array.from(color(rgb).slice(0, 3), part => {
+            const value = part / 255;
             return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
           });
           return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+        };
+        const paintedParent = (node: Element): Element | null => {
+          const root = node.getRootNode();
+          return node.assignedSlot ?? node.parentElement ?? (root instanceof ShadowRoot ? root.host : null);
+        };
+        const decorative = (element: Element): boolean => {
+          for (let node: Element | null = element; node; node = paintedParent(node)) {
+            if (node.getAttribute('aria-hidden') === 'true') return true;
+          }
+          return false;
         };
         const backgroundOf = (element: Element): string => {
           // Alpha backgrounds (the accent-glow wash) composite over what is under them.
           const composite = (node: Element | null): [number, number, number] => {
             if (!node) return [255, 255, 255];
-            const parts = getComputedStyle(node).backgroundColor.match(/[\d.]+/g)?.map(Number) ?? [];
-            const alpha = parts[3] ?? 1;
+            const parts = color(getComputedStyle(node).backgroundColor);
+            const alpha = parts[3]! / 255;
             if (alpha >= 1) return [parts[0]!, parts[1]!, parts[2]!];
-            if (alpha <= 0) return composite(node.parentElement);
-            const under = composite(node.parentElement);
+            if (alpha <= 0) return composite(paintedParent(node));
+            const under = composite(paintedParent(node));
             return [0, 1, 2].map(i => Math.round(parts[i]! * alpha + under[i]! * (1 - alpha))) as [number, number, number];
           };
           return `rgb(${composite(element).join(', ')})`;
@@ -215,17 +290,19 @@ try {
         };
         const container = roleColor('--mtrl-sys-color-primary-container');
         // The filled controls named above, every surface painted with the
-        // primary-container fill (search's active result, blockquotes, the lab's
-        // checked segments), and the text inside those surfaces.
+        // primary-container fill, and the text inside those surfaces.
         const tinted = [...document.querySelectorAll<HTMLElement>('*')].filter(element => getComputedStyle(element).backgroundColor === container);
         const inside = tinted.flatMap(element => [element, ...element.querySelectorAll<HTMLElement>('*')]);
-        const candidates = [...new Set([...document.querySelectorAll<HTMLElement>('.choice input + span, .hero__actions .mtrl-button__text, .styles-card__visual--type span'), ...inside])];
-        return candidates.filter(element => element.getBoundingClientRect().width > 0
+        const selected = document.querySelector('#search-dialog[open] #search-place')?.shadowRoot?.querySelector('[role="option"][aria-selected="true"]');
+        const selectedText = selected ? [selected, ...selected.querySelectorAll('*')] : [];
+        const controls = document.querySelectorAll('.choice input + span, .hero__actions .mtrl-button__text, .styles-page .ui-btn');
+        const candidates = [...new Set([...controls, ...inside, ...selectedText])];
+        return candidates.filter(element => !decorative(element) && element.getBoundingClientRect().width > 0
           && ([...element.childNodes].some(node => node.nodeType === Node.TEXT_NODE && node.textContent?.trim()) || element instanceof SVGElement)).map(element => {
           const style = getComputedStyle(element);
           const ratio = (Math.max(luminance(style.color), luminance(backgroundOf(element))) + 0.05) / (Math.min(luminance(style.color), luminance(backgroundOf(element))) + 0.05);
           const large = parseFloat(style.fontSize) >= 24 || (parseFloat(style.fontSize) >= 18.66 && Number(style.fontWeight) >= 700);
-          return { text: element.textContent?.trim().slice(0, 24), ratio, large, iconOnly: !element.textContent?.trim(), who: `${element.tagName.toLowerCase()}.${element.className}` };
+          return { text: element.textContent?.trim().slice(0, 24), ratio, large, iconOnly: !element.textContent?.trim(), who: `${element.tagName.toLowerCase()}.${element.getAttribute('class') ?? ''}` };
         });
       });
       assert(rows.length >= 1, `${theme}/${mode} ${route || 'home'}: no filled controls found for the contrast check`);
