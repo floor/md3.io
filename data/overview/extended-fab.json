@@ -150,7 +150,7 @@
     {
       "key": "size",
       "title": "Size",
-      "text": "Small, medium or large: the height, the icon, the spacing and the label's type style.",
+      "text": "Expressive comes in small, medium and large. Baseline uses its own label style and spacing.",
       "layout": "stage",
       "set": true,
       "values": [
@@ -179,6 +179,16 @@
             "icon": "edit",
             "text": "Compose",
             "size": "large"
+          }
+        },
+        {
+          "label": "baseline",
+          "name": "Baseline",
+          "content": {
+            "template": "element",
+            "icon": "edit",
+            "text": "Compose",
+            "size": "baseline"
           }
         }
       ]
