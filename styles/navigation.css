@@ -197,6 +197,13 @@ body {
 
 /* The section pane owns sizing and scrolling. The element draws the rows; the
    `dense` attribute gives material's compact drawer (36dp rows, 48dp targets). */
+.site-drawer__header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-inline: 12px 4px;
+    min-height: 40px;
+}
 .site-drawer {
     --mtrl-drawer-child-indent: 12px;
     /* A section's rows stand in from its title (the owner, 2026-11-29). */

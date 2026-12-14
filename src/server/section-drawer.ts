@@ -1,4 +1,5 @@
 import { renderElement } from 'material/ssr';
+import { symbols } from '../shared/icons';
 import { renderStyles } from './playground-panel';
 
 type Link = { name: string; href: string; badge?: string };
@@ -9,6 +10,28 @@ const escape = (value: string) => value.replace(/[&<>"]/g, char => ({ '&': '&amp
 
 export const componentDrawerEntries = (entries: readonly (Link | Family)[]): readonly Entry[] =>
   [{ name: 'Components overview', href: '/components/' }, ...entries];
+
+export const drawerHasGroups = (entries: readonly Entry[]): boolean =>
+  entries.some(entry => 'items' in entry);
+
+/** Server-rendered expand-all / collapse-all header bar for drawers that hold family groups. */
+export function drawerExpandHeader(allExpanded: boolean, buttonId = 'site-drawer-expand-all'): string {
+  const label = allExpanded ? 'Collapse all' : 'Expand all';
+  const icon = allExpanded ? symbols.unfoldLess : symbols.unfoldMore;
+  const button = renderElement('m-icon-button', {
+    id: buttonId,
+    class: 'site-drawer__expand-all',
+    variant: 'standard',
+    'aria-label': label,
+    icon,
+  }, '', renderStyles);
+  const tooltip = renderElement('m-tooltip', {
+    for: buttonId,
+    text: label,
+    position: 'bottom',
+  }, '', renderStyles);
+  return `<div class="site-drawer__header">${button}${tooltip}</div>`;
+}
 
 /** A drawer's declaration children: links, families and section headings. */
 export function drawerItems(entries: readonly Entry[], path = ''): string {
@@ -28,12 +51,16 @@ export function drawerItems(entries: readonly Entry[], path = ''): string {
 
 /** The element uses the standard drawer when its modal attribute is absent. */
 export function renderSectionDrawer(path: string, label: string, entries: readonly Entry[]): string {
+  const groups = entries.filter((entry): entry is Family => 'items' in entry);
+  const allExpanded = groups.length > 0 && groups.every(entry =>
+    entry.expanded || entry.href === path || entry.items.some(item => item.href === path));
+  const header = groups.length > 0 ? drawerExpandHeader(allExpanded) : '';
   const items = drawerItems(entries, path);
   const markup = renderElement('m-drawer', { class: 'site-drawer', open: true, dense: true, value: path, 'aria-label': label }, items, renderStyles);
   // The element builds fresh interactive rows on upgrade. Native links and buttons
   // already tab in document order. CSS hides closed groups before upgrade and
   // exposes every link when scripting is unavailable.
-  return markup
+  return header + markup
     .replaceAll(/ data-(?:nav-index|parent-id)="[^"]*"| tabindex="0"/g, '')
     .replaceAll('<div part="ripple" class="mtrl-ripple"></div>', '')
     .replaceAll('part="group-items" inert=""', 'part="group-items"')

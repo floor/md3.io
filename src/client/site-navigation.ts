@@ -1,4 +1,6 @@
 import type { PageLifecycle } from './page-lifecycle';
+import { drawerGroups, wireDrawerExpandAll } from './drawer-expand';
+import { symbols } from '../shared/icons';
 const bar = document.querySelector<HTMLElement>('#site-primary-bar');
 const rail = document.querySelector<HTMLElement>('#site-primary-rail');
 const dialog = document.querySelector<HTMLDialogElement>('#site-nav-dialog');
@@ -114,6 +116,28 @@ function initRailDrawer(rail: HTMLElement, life: PageLifecycle) {
       drawer.replaceChildren(rows.content);
       drawerPanel.dataset.section = href;
       drawerPanel.scrollTop = 0;
+    }
+    const existingHeader = drawerPanel.querySelector<HTMLElement>('.site-drawer__header');
+    if (drawerGroups(drawer).length > 0) {
+      if (!existingHeader) {
+        const header = document.createElement('div');
+        header.className = 'site-drawer__header';
+        const btn = document.createElement('m-icon-button');
+        btn.id = 'site-rail-drawer-expand-all';
+        btn.className = 'site-drawer__expand-all';
+        btn.setAttribute('variant', 'standard');
+        btn.setAttribute('aria-label', 'Expand all');
+        btn.setAttribute('icon', symbols.unfoldMore);
+        const tip = document.createElement('m-tooltip');
+        tip.setAttribute('for', btn.id);
+        tip.setAttribute('text', 'Expand all');
+        tip.setAttribute('position', 'bottom');
+        header.append(btn, tip);
+        drawer.before(header);
+      }
+      wireDrawerExpandAll(drawerPanel);
+    } else {
+      existingHeader?.remove();
     }
     // The row this page belongs to: its own, or the closest one above it (a component's
     // Develop tab marks the component).
@@ -415,5 +439,8 @@ export function initSiteNavigation(content: HTMLElement, life: PageLifecycle) {
     };
     life.events(expanded).addEventListener('change', syncIndex);
     syncIndex();
+  }
+  for (const header of document.querySelectorAll<HTMLElement>('.site-drawer__header')) {
+    wireDrawerExpandAll(header.parentElement);
   }
 }
