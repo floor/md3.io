@@ -36,13 +36,22 @@ describe('the example fence', () => {
     expect(() => exampleCode(parseExample('button:\n  text: Go\n  on click: go(event)\n'))).toThrow("click event has no detail");
     expect(() => exampleCode(parseExample('slider:\n  action reset:\n    set value: 0\n'))).toThrow('set value needs the first value');
   });
-  test('a component without an element renders in Vanilla only, with a note', () => {
+  test('a factory-only add-on omits unavailable framework tabs and imports', async () => {
     const { element, code: rendered } = exampleCode(parseExample('form:\n  class: signup\n'));
     expect(element).toBe(false);
     expect(Object.keys(rendered)).toEqual(['vanilla']);
     const html = renderExample('form:\n  class: signup\n');
-    expect(html.match(/class="framework-note"/g)).toHaveLength(5);
-    expect(html).toContain('The form uses the material-addons factory.');
+    expect(html.match(/class="doc-example__panel"/g)).toHaveLength(1);
+    expect(html).toContain('data-framework="vanilla"');
+    expect(html).not.toContain('class="framework-note"');
+    const page = await (await handleRequest(new Request('http://localhost/addons/form/develop/'))).text();
+    expect(page).toContain('<m-chip value="vanilla"');
+    for (const framework of ['html', 'react', 'vue', 'svelte', 'solid']) {
+      expect(html).not.toContain(`data-framework="${framework}"`);
+      expect(page).not.toContain(`<m-chip value="${framework}"`);
+      expect(page).not.toContain(`material-addons/${framework}`);
+    }
+    expect(page).not.toContain('material-addons/elements/form');
     expect(rendered.vanilla).toBe("import { createForm } from 'material-addons';\n\nconst form = createForm({ class: 'signup' });\ndocument.body.append(form.element);\n");
     expect(code('colorpicker:\n  value: red\n', 'vanilla')).toContain("import { createColorPicker } from 'material-addons';\n\nconst picker = createColorPicker({ value: 'red' });");
   });
