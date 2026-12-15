@@ -6,11 +6,11 @@
  "read": "2026-12-13",
  "page": "https://m3.material.io/components/extended-fab/specs",
  "activeTokens": 298,
- "materialRef": "d58114507",
+ "materialRef": "v3.19.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "d58114507f9648d52416395b7ba9d412519e09a8",
+   "version": "81d113e8d03522b8d5450deb2b4858e430fec1ae",
    "date": "2026-12-13"
   }
  },
@@ -1638,9 +1638,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "8px",
+     "value": "12px",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1720,9 +1720,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "TitleMedium",
+     "value": "14px",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -3515,9 +3515,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnPrimary",
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3687,9 +3687,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnPrimary",
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3732,9 +3732,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnPrimary",
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4076,9 +4076,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnPrimary",
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4121,9 +4121,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnPrimary",
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4166,9 +4166,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnPrimary",
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4596,14 +4596,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "TitleMedium",
+     "value": "Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
-     "value": "LabelLarge",
-     "status": "differs",
+     "value": "ExtendedFabPrimaryTokens.LabelTextFont",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -4637,9 +4637,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "24px",
+     "value": "20px",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4678,9 +4678,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "16px",
+     "value": "14px",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4719,9 +4719,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0.15px",
+     "value": "0.1px",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -6357,9 +6357,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSecondary",
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -6529,9 +6529,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSecondary",
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -6574,9 +6574,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSecondary",
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -6918,9 +6918,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSecondary",
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -6963,9 +6963,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSecondary",
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -7008,9 +7008,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSecondary",
+     "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -7440,7 +7440,7 @@
     "material": {
      "value": "Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -7479,9 +7479,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "24px",
+     "value": "20px",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -7520,9 +7520,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "16px",
+     "value": "14px",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -7561,9 +7561,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0.15px",
+     "value": "0.1px",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -11190,9 +11190,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnTertiary",
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -11362,9 +11362,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnTertiary",
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -11407,9 +11407,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnTertiary",
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -11751,9 +11751,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnTertiary",
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -11796,9 +11796,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnTertiary",
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -11841,9 +11841,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnTertiary",
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -12273,7 +12273,7 @@
     "material": {
      "value": "Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -12312,9 +12312,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "24px",
+     "value": "20px",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -12353,9 +12353,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "16px",
+     "value": "14px",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -12394,9 +12394,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0.15px",
+     "value": "0.1px",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -12899,9 +12899,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "16px",
+     "value": "20px",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -12926,8 +12926,8 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 224,
-  "mappedRows": 223,
+  "rowsWithMaterialValue": 225,
+  "mappedRows": 224,
   "unmappedRows": 1,
   "materialTokens": 223,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
@@ -12943,9 +12943,9 @@
   }
  },
  "counts": {
-  "match": 190,
-  "candidate": 33,
-  "differs": 0,
+  "match": 219,
+  "candidate": 0,
+  "differs": 4,
   "notYetMeasured": 0,
   "notMeasurable": 0,
   "notImplemented": 70,

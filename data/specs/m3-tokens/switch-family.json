@@ -6,11 +6,11 @@
  "read": "2026-12-13",
  "page": "https://m3.material.io/components/switch/specs",
  "activeTokens": 78,
- "materialRef": "d58114507",
+ "materialRef": "v3.19.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "d58114507f9648d52416395b7ba9d412519e09a8",
+   "version": "81d113e8d03522b8d5450deb2b4858e430fec1ae",
    "date": "2026-12-13"
   }
  },
@@ -769,9 +769,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Level0",
+     "value": "Level1",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -812,7 +812,7 @@
     "material": {
      "value": "16px / 24px",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -855,12 +855,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "#000000",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "The switch handle does not paint a shadow.",
-     "issue": "floor/material#1393"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -944,7 +942,7 @@
     "material": {
      "value": "16px / 24px",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -1114,9 +1112,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnPrimaryContainer",
+     "value": "Primary",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1462,9 +1460,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnPrimaryContainer",
+     "value": "Primary",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1638,9 +1636,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnPrimaryContainer",
+     "value": "Primary",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1769,9 +1767,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnPrimaryContainer",
+     "value": "Primary",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3396,10 +3394,10 @@
  ],
  "measuredUnmappedRows": [],
  "check": {
-  "rowsWithMaterialValue": 79,
-  "mappedRows": 79,
+  "rowsWithMaterialValue": 80,
+  "mappedRows": 80,
   "unmappedRows": 0,
-  "materialTokens": 77,
+  "materialTokens": 78,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {
@@ -3427,14 +3425,14 @@
   }
  ],
  "counts": {
-  "match": 70,
-  "candidate": 7,
-  "differs": 0,
+  "match": 76,
+  "candidate": 0,
+  "differs": 2,
   "notYetMeasured": 0,
   "notMeasurable": 0,
-  "notImplemented": 1,
+  "notImplemented": 0,
   "acceptedDeviation": 0,
-  "measured": 77,
+  "measured": 78,
   "denominator": 78,
   "excludedNotApplicable": 0,
   "excludedNoValue": 0

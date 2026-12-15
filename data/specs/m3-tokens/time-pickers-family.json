@@ -6,11 +6,11 @@
  "read": "2026-12-13",
  "page": "https://m3.material.io/components/time-pickers/specs",
  "activeTokens": 230,
- "materialRef": "d58114507",
+ "materialRef": "v3.19.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "d58114507f9648d52416395b7ba9d412519e09a8",
+   "version": "81d113e8d03522b8d5450deb2b4858e430fec1ae",
    "date": "2026-12-13"
   }
  },

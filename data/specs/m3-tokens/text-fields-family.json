@@ -6,11 +6,11 @@
  "read": "2026-12-13",
  "page": "https://m3.material.io/components/text-fields/specs",
  "activeTokens": 639,
- "materialRef": "d58114507",
+ "materialRef": "v3.19.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "d58114507f9648d52416395b7ba9d412519e09a8",
+   "version": "81d113e8d03522b8d5450deb2b4858e430fec1ae",
    "date": "2026-12-13"
   }
  },
@@ -2735,10 +2735,12 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "2px",
+     "value": null,
      "resolved": null,
-     "status": "match",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1306"
     },
     "compose": {
      "value": "FilledAutocompleteTokens.TextFieldFocusActiveIndicatorHeight",
@@ -3776,9 +3778,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "21.33px",
+     "value": "24px",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3817,9 +3819,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "21.33px",
+     "value": "16px",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3858,9 +3860,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "16px",
+     "value": "12px",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4109,10 +4111,12 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "24px",
+     "value": null,
      "resolved": null,
-     "status": "drift-candidate",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1306"
     },
     "compose": {
      "value": "FilledAutocompleteTokens.TextFieldLeadingIconSize",
@@ -11063,14 +11067,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "2px",
+     "value": "3px",
      "resolved": null,
-     "status": "match",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
      "value": "2.0dp",
-     "status": "match",
+     "status": "differs",
      "method": "declared"
     },
     "flutter": {
@@ -11104,9 +11108,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "2px",
+     "value": "3px",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -12279,9 +12283,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "21.33px",
+     "value": "24px",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -12320,9 +12324,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "21.33px",
+     "value": "16px",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -12361,9 +12365,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "16px",
+     "value": "12px",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -13883,10 +13887,12 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "transparent",
+     "value": null,
      "resolved": null,
-     "status": "drift-candidate",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1306"
     },
     "compose": {
      "value": "OutlinedAutocompleteTokens.TextFieldContainerColor",
@@ -15065,10 +15071,12 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "transparent",
+     "value": null,
      "resolved": null,
-     "status": "drift-candidate",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1306"
     },
     "compose": {
      "value": null,
@@ -15106,10 +15114,12 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0",
+     "value": null,
      "resolved": null,
-     "status": "drift-candidate",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1306"
     },
     "compose": {
      "value": null,
@@ -15687,10 +15697,12 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "2px",
+     "value": null,
      "resolved": null,
-     "status": "match",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1306"
     },
     "compose": {
      "value": "OutlinedAutocompleteTokens.TextFieldFocusOutlineWidth",
@@ -15867,10 +15879,12 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurface",
+     "value": null,
      "resolved": null,
-     "status": "drift-candidate",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1306"
     },
     "compose": {
      "value": null,
@@ -16043,10 +16057,12 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "transparent",
+     "value": null,
      "resolved": null,
-     "status": "drift-candidate",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1306"
     },
     "compose": {
      "value": null,
@@ -16084,10 +16100,12 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0",
+     "value": null,
      "resolved": null,
-     "status": "drift-candidate",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1306"
     },
     "compose": {
      "value": null,
@@ -16634,9 +16652,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "18px",
+     "value": "16px",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -19617,9 +19635,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "transparent",
+     "value": "OnSurface",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -19658,9 +19676,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0",
+     "value": "0.08",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -20601,9 +20619,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "transparent",
+     "value": "OnSurface",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -20642,9 +20660,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0",
+     "value": "0.08",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -23622,9 +23640,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "2px",
+     "value": "3px",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -23843,9 +23861,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "2px",
+     "value": "3px",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -24838,9 +24856,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "18px",
+     "value": "16px",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -25637,11 +25655,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -25679,11 +25696,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "56px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"container.min-height\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -25714,7 +25730,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.medium",
-   "resolvedValue": null,
+   "resolvedValue": "4px",
    "colour": null,
    "shape": {
     "corner": "CornerMedium",
@@ -25724,11 +25740,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\"}"
+     "value": "CornerExtraSmall",
+     "resolved": "4px",
+     "status": "differs",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -25766,11 +25781,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"disabled\",\"partGroup\":\"active-indicator\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -25808,11 +25822,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.04",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"disabled\"}"
+     "status": "differs",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -25850,11 +25863,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"disabled\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -25892,11 +25904,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"disabled\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -25934,11 +25945,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"disabled\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -25976,11 +25986,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"disabled\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -26018,11 +26027,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"disabled\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -26064,11 +26072,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Error",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"error.caret.color\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -26110,11 +26117,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SurfaceContainerHighest",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"error.container.color\""
+     "status": "differs",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -26156,11 +26162,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Error",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"error.container.outline\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -26202,11 +26207,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"error.input-text.color\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -26248,11 +26252,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"error.input-text.placeholder.color\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -26294,11 +26297,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Error",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"error.label-text.color\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -26340,11 +26342,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"error.leading-icon.color\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -26386,11 +26387,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Filled hover paints the state layer as a CSS gradient on the input. Outlined hover paints no state layer; those rows are hand-measured."
+     "status": "differs",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -26432,11 +26432,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Error",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"error.supporting-text.color\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -26478,11 +26477,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Error",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"error.trailing-icon.color\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -26526,7 +26524,7 @@
     "material": {
      "value": "SurfaceContainerHighest",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -26569,11 +26567,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -26611,11 +26608,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "-3px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -26653,11 +26649,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "3px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"focus-visible\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -26695,11 +26690,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Filled hover paints the state layer as a CSS gradient on the input. Outlined hover paints no state layer; those rows are hand-measured."
+     "status": "differs",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -26737,11 +26731,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "4px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"gap.container-supporting-text\""
+     "status": "differs",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -26779,11 +26772,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"gap.horizontal\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -26821,11 +26813,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Filled hover paints the state layer as a CSS gradient on the input. Outlined hover paints no state layer; those rows are hand-measured."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -26867,11 +26858,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -26913,11 +26903,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"input-text.placeholder.color\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -26959,11 +26948,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"input-text.prefix.color\""
+     "status": "differs",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -27005,11 +26993,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"input-text.suffix.color\""
+     "status": "differs",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -27047,11 +27034,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "BodyLarge",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -27093,11 +27079,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -27135,11 +27120,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "12px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\"}"
+     "status": "differs",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -27177,11 +27161,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "BodyLarge",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"label-text.without-placeholder.type\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -27223,11 +27206,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -27265,11 +27247,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -27311,11 +27292,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Outline",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\"}"
+     "status": "differs",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -27353,11 +27333,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "1px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -27395,11 +27374,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -27437,11 +27415,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "8px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -27483,11 +27460,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "Filled hover paints the state layer as a CSS gradient on the input. Outlined hover paints no state layer; those rows are hand-measured."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -27529,11 +27505,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -27571,11 +27546,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"supporting-text.gap.horizontal\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -27613,11 +27587,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"supporting-text.padding.horizontal\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -27655,11 +27628,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "BodySmall",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\"}"
+     "status": "differs",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -27701,11 +27673,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -27743,11 +27714,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no matching fixture case for {\"state\":\"rest\"}"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -27785,11 +27755,10 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "not-yet-measured",
-     "method": "measured",
-     "reason": "no property rule for \"with-input-text.padding.vertical\""
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -27945,10 +27914,10 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 359,
-  "mappedRows": 336,
+  "rowsWithMaterialValue": 399,
+  "mappedRows": 376,
   "unmappedRows": 23,
-  "materialTokens": 524,
+  "materialTokens": 564,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {
@@ -28564,14 +28533,14 @@
   }
  ],
  "counts": {
-  "match": 480,
-  "candidate": 43,
-  "differs": 1,
-  "notYetMeasured": 49,
+  "match": 530,
+  "candidate": 21,
+  "differs": 13,
+  "notYetMeasured": 0,
   "notMeasurable": 0,
-  "notImplemented": 56,
+  "notImplemented": 65,
   "acceptedDeviation": 4,
-  "measured": 524,
+  "measured": 564,
   "denominator": 633,
   "excludedNotApplicable": 0,
   "excludedNoValue": 6

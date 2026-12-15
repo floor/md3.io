@@ -6,11 +6,11 @@
  "read": "2026-12-13",
  "page": "https://m3.material.io/components/chips/specs",
  "activeTokens": 392,
- "materialRef": "d58114507",
+ "materialRef": "v3.19.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "d58114507f9648d52416395b7ba9d412519e09a8",
+   "version": "81d113e8d03522b8d5450deb2b4858e430fec1ae",
    "date": "2026-12-13"
   }
  },
@@ -3073,9 +3073,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "-1px",
+     "value": "2px",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3239,7 +3239,7 @@
     "material": {
      "value": "8px",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -3321,7 +3321,7 @@
     "material": {
      "value": "Level0",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -3518,7 +3518,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": "8px",
+   "resolvedValue": "9999px",
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -3528,9 +3528,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "CornerSmall",
-     "resolved": "8px",
-     "status": "drift-candidate",
+     "value": "CornerFull",
+     "resolved": "9999px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3612,7 +3612,7 @@
     "material": {
      "value": "14px",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -3776,9 +3776,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0px",
+     "value": "6px",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4166,7 +4166,7 @@
     "material": {
      "value": "0.12",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -4722,7 +4722,7 @@
     "material": {
      "value": "CornerSmall",
      "resolved": "8px",
-     "status": "drift-candidate",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -4808,7 +4808,7 @@
     "material": {
      "value": "0.12",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -5021,7 +5021,7 @@
     "material": {
      "value": "Primary",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -5192,7 +5192,7 @@
     "material": {
      "value": "CornerSmall",
      "resolved": "8px",
-     "status": "drift-candidate",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -8721,7 +8721,7 @@
     "material": {
      "value": "Primary",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -8766,7 +8766,7 @@
     "material": {
      "value": "Primary",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -8811,7 +8811,7 @@
     "material": {
      "value": "Primary",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -8856,7 +8856,7 @@
     "material": {
      "value": "Primary",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -8901,7 +8901,7 @@
     "material": {
      "value": "Primary",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -11473,10 +11473,11 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OutlineVariant",
+     "value": null,
      "resolved": null,
-     "status": "drift-candidate",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "Common token (Outline) disagrees with the per-state unselected outline token (md.comp.input-chip.unselected.outline.color = OutlineVariant, matching Compose InputChipTokens.UnselectedOutlineColor; #1286)."
     },
     "compose": {
      "value": null,
@@ -13302,10 +13303,11 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Primary",
+     "value": null,
      "resolved": null,
-     "status": "drift-candidate",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "The no-toggle reference is OnSurfaceVariant. Both explicit toggle references specify Primary for this interaction."
     },
     "compose": {
      "value": null,
@@ -13347,10 +13349,11 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Primary",
+     "value": null,
      "resolved": null,
-     "status": "drift-candidate",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "The no-toggle reference is OnSurfaceVariant. Both explicit toggle references specify Primary for this interaction."
     },
     "compose": {
      "value": null,
@@ -13478,10 +13481,11 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Primary",
+     "value": null,
      "resolved": null,
-     "status": "drift-candidate",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "The no-toggle reference is OnSurfaceVariant. Both explicit toggle references specify Primary for this interaction."
     },
     "compose": {
      "value": null,
@@ -14059,10 +14063,11 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Primary",
+     "value": null,
      "resolved": null,
-     "status": "drift-candidate",
-     "method": "measured"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "The no-toggle reference is OnSurfaceVariant. Both explicit dragged toggle references specify Primary."
     },
     "compose": {
      "value": null,
@@ -17003,10 +17008,10 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 526,
-  "mappedRows": 516,
+  "rowsWithMaterialValue": 521,
+  "mappedRows": 511,
   "unmappedRows": 10,
-  "materialTokens": 379,
+  "materialTokens": 374,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {
@@ -17442,14 +17447,14 @@
   }
  ],
  "counts": {
-  "match": 349,
-  "candidate": 21,
-  "differs": 9,
+  "match": 352,
+  "candidate": 0,
+  "differs": 22,
   "notYetMeasured": 0,
-  "notMeasurable": 10,
+  "notMeasurable": 15,
   "notImplemented": 0,
   "acceptedDeviation": 3,
-  "measured": 379,
+  "measured": 374,
   "denominator": 392,
   "excludedNotApplicable": 0,
   "excludedNoValue": 0
