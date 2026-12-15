@@ -1,4 +1,4 @@
-import { materialSha, readMaterialState } from '../../scripts/material-next-ref';
+import { materialSha, readMaterialRecord, readPreviewState, replacePreviewState } from '../../scripts/material-next-ref';
 
 /** Strict SemVer: reject registry text before it becomes an install argument. */
 export const semver = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*)(?:\.(?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*))*))?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/;
@@ -20,14 +20,48 @@ export function previewSourceDecision(commit: string, site: string, recorded = '
   return recorded !== pair && recorded !== `${pair}\n`;
 }
 
+const failurePattern = /^([0-9a-f]{40})\t(material-source)\t([0-9]{1,22})\n(?![\s\S])/;
+function parseSourceFailure(text: string) {
+  const match = failurePattern.exec(text);
+  if (!match) throw new Error('Invalid material failure marker.');
+  return { sha: match[1]!, phase: match[2]!, dispatchMtime: BigInt(match[3]!) };
+}
+
+function readSourceFailure(file: string) {
+  const state = readPreviewState(file, 96);
+  if (state) return parseSourceFailure(state.contents);
+}
+
+export function writeSourceFailure(file: string, sha: string, phase: string, dispatchMtime: string): void {
+  const contents = `${sha}\t${phase}\t${dispatchMtime}\n`;
+  parseSourceFailure(contents);
+  replacePreviewState(file, contents, readSourceFailure);
+}
+
+function sourceDecision(file: string, failureFile: string, site: string, recorded?: string): string {
+  const input = readMaterialRecord(file);
+  if (!input) return 'npm';
+  const build = previewSourceDecision(input.sha, site, recorded);
+  const failure = readSourceFailure(failureFile);
+  // Compare with the dispatch that was attempted. A dispatch arriving during a
+  // failed build is already newer even if it arrived before the marker was written.
+  const reason = failure?.sha === input.sha && input.mtimeNs <= failure.dispatchMtime ? failure.phase : '';
+  return [build && !reason ? 'build' : 'skip', input.sha, input.mtimeNs, reason].join('\t');
+}
+
 if (import.meta.main) {
   try {
-    if (process.argv[2] === 'source') {
-      const [, , , file, site, record] = process.argv;
-      if (!file || !site) throw new Error('Expected the material state file and md3.io SHA.');
-      const sha = readMaterialState(file);
-      if (sha) console.log([previewSourceDecision(sha, site, record) ? 'build' : 'skip', sha].join('\t'));
-      else console.log('npm');
+    const [mode, file, ...args] = process.argv.slice(2);
+    if (mode === 'source') {
+      const [failure, site, record] = args;
+      if (!file || !failure || !site) throw new Error('Expected both material state files and the md3.io SHA.');
+      console.log(sourceDecision(file, failure, site, record));
+      process.exit(0);
+    }
+    if (mode === 'source-failed') {
+      const [sha, phase, dispatchMtime] = args;
+      if (!file || !sha || !phase || !dispatchMtime) throw new Error('Expected failure file, material SHA, phase and dispatch mtime.');
+      writeSourceFailure(file, sha, phase, dispatchMtime);
       process.exit(0);
     }
     const result = previewDecision(process.argv[2] ?? '', process.argv[3] ?? '', process.argv[4] ?? '', process.argv[5]);

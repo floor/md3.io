@@ -56,21 +56,26 @@ else
 fi
 material_state=/home/floor/.md3io-next-material
 material_cache=/home/floor/.md3io-next-material-cache
+material_failure=/home/floor/.md3io-next-material-failure
 phase=decision
 recorded=
 [[ ! -f .preview-version ]] || recorded=$(cat .preview-version)
 remote_next=$(git ls-remote --exit-code origin refs/heads/next) || fail 'cannot read origin/next.'
 next_sha=${remote_next%%$'\t'*}
-source_decision=$("$runtime" "$script_dir/../src/server/preview-version.ts" source "$material_state" "$next_sha" "$recorded") || fail 'source decision failed.'
+source_decision=$("$runtime" "$script_dir/../src/server/preview-version.ts" source "$material_state" "$material_failure" "$next_sha" "$recorded") || fail 'source decision failed.'
 material_commit=
 if [[ "$source_decision" != npm ]]; then
-  IFS=$'\t' read -r action material_commit <<<"$source_decision"
+  IFS=$'\t' read -r action material_commit dispatch_mtime failed_phase <<<"$source_decision"
   tag=source
   version=$material_commit
   material_key=$material_commit
   install_plan="build or reuse material-$material_commit.tgz; install it with bun add --ignore-scripts"
   check_plan='verify bun.lock, the tarball SHA-512 and the installed material commit'
-  echo "$action: material source $material_commit (md3.io next $next_sha)"
+  if [[ -n "$failed_phase" ]]; then
+    echo "skip: material $material_commit failed ($failed_phase); waiting for a new dispatch or a manual run"
+  else
+    echo "$action: material source $material_commit (md3.io next $next_sha)"
+  fi
 else
   phase=registry
   if [[ "${DRY_RUN:-}" = 1 ]]; then
@@ -186,6 +191,10 @@ finish_preview() {
   trap - EXIT
   if [[ -n "$probe_pid" ]]; then kill "$probe_pid" 2>/dev/null || true; wait "$probe_pid" 2>/dev/null || true; fi
   if [[ $result != 0 && $complete != 1 ]]; then
+    if [[ "$phase" = material-source ]]; then
+      "$bun" "$script_dir/../src/server/preview-version.ts" source-failed "$material_failure" "$material_commit" "$phase" "$dispatch_mtime" ||
+        echo 'Could not record the failed material source build.' >&2
+    fi
     if preview_recover_failure "$result" "$phase" "$built_sha" "$version" "$dir" "$backup" "$previous_commit" "$previous_marker" "$promoted"; then recovered=1; fi
   fi
   if [[ -n "$stage" && ( $complete = 1 || $recovered = 1 || $promoted = 0 ) ]]; then
