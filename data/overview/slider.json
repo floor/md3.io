@@ -67,8 +67,8 @@
   },
   "groups": [
     {
-      "key": "presentation",
-      "title": "Presentation",
+      "key": "variant",
+      "title": "Variant",
       "text": "Expressive offers several track sizes. Baseline uses a thin track and a circular handle at a fixed size.",
       "layout": "stage",
       "set": true,
