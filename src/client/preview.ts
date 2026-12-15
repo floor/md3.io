@@ -1,3 +1,4 @@
+import { createDateTimePicker } from 'material-addons/components/date-time-picker';
 import { createTimeText } from 'material-addons/components/time-text';
 import './carousel-engine';
 import { applyTheme } from './theme-sheets';
@@ -172,6 +173,7 @@ function create(state: ComponentState) {
   const message = (value: string) => { if (instance === generation) report(value); };
   const sync = (values: ComponentState) => { if (instance === generation) syncValues(values); };
   switch (slug) {
+    case 'date-time-picker': return createDateTimePicker({ ...components['date-time-picker'].config(state), onChange: value => message(value ? `Selected ${value}` : 'Date and time incomplete') });
     case 'time-text': return createTimeText(components['time-text'].config(state));
     case 'avatar': return createAvatar(components.avatar.config(state));
     case 'colorpicker': return createColorPicker(components.colorpicker.config(state));
