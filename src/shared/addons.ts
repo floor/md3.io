@@ -1,3 +1,6 @@
+import { durationPickerComponent } from './content/duration-picker';
+import { dateTimePickerComponent } from './content/date-time-picker';
+import { timeTextComponent } from './content/time-text';
 import { colorpickerComponent } from './content/colorpicker';
 import { expansionPanelComponent } from './content/expansion-panel';
 import { formComponent } from './content/form';
@@ -21,6 +24,9 @@ export const addons = {
   'page-indicator': pageIndicatorComponent,
   'transfer-list': transferListComponent,
   'avatar-group': avatarGroupComponent,
+  'duration-picker': durationPickerComponent,
+  'date-time-picker': dateTimePickerComponent,
+  'time-text': timeTextComponent,
   avatar: avatarComponent,
   colorpicker: colorpickerComponent,
   'expansion-panel': expansionPanelComponent,

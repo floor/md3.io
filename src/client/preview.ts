@@ -1,3 +1,6 @@
+import { createDurationPicker } from 'material-addons/components/duration-picker';
+import { createDateTimePicker } from 'material-addons/components/date-time-picker';
+import { createTimeText } from 'material-addons/components/time-text';
 import './carousel-engine';
 import { applyTheme } from './theme-sheets';
 import { createPreviewCard } from 'material-addons/components/preview-card';
@@ -208,6 +211,9 @@ function create(state: ComponentState) {
       return transfer;
     }
     case 'avatar-group': return createAvatarGroup(components['avatar-group'].config(state));
+    case 'duration-picker': return createDurationPicker({ ...components['duration-picker'].config(state), onChange: value => message(value === null ? 'Duration incomplete' : `Duration: ${value} seconds`) });
+    case 'date-time-picker': return createDateTimePicker({ ...components['date-time-picker'].config(state), onChange: value => message(value ? `Selected ${value}` : 'Date and time incomplete') });
+    case 'time-text': return createTimeText(components['time-text'].config(state));
     case 'avatar': return createAvatar(components.avatar.config(state));
     case 'colorpicker': return createColorPicker(components.colorpicker.config(state));
     case 'expansion-panel': return createExpansionPanel({ ...components['expansion-panel'].config(state), onChange: ({ open }) => message(open ? 'Panel expanded' : 'Panel collapsed') });
