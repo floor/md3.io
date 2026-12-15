@@ -2,491 +2,20 @@
  "schema": 4,
  "family": "side-sheets",
  "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
- "snapshot": "conformance/m3-tokens-all-components-2026-12-07.json",
- "read": "2026-12-09",
+ "snapshot": "conformance/m3-tokens-all-components-2026-12-08.json",
+ "read": "2026-12-13",
  "page": "https://m3.material.io/components/side-sheets/specs",
  "activeTokens": 31,
- "materialRef": "v3.18.0",
+ "materialRef": "v3.19.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "d5682b8d5bf06248624c16d6a054533e272f5803",
-   "date": "2026-12-09"
+   "version": "81d113e8d03522b8d5450deb2b4858e430fec1ae",
+   "date": "2026-12-13"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
  "tokens": [
-  {
-   "key": "md.comp.sheet.side.docked.focus.indicator.outline.offset",
-   "component": "side-sheets",
-   "set": {
-    "group": "colour",
-    "name": "side",
-    "component": "side-sheets"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "side",
-    "orderInSet": 0,
-    "stateOrder": 2
-   },
-   "value": "md.sys.state.focus-indicator.outer-offset",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/side-sheets/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "2px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.sheet.side.docked.focus.indicator.thickness",
-   "component": "side-sheets",
-   "set": {
-    "group": "colour",
-    "name": "side",
-    "component": "side-sheets"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "side",
-    "orderInSet": 1,
-    "stateOrder": 2
-   },
-   "value": "md.sys.state.focus-indicator.thickness",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/side-sheets/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "3px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.sheet.side.docked.focus.indicator.color",
-   "component": "side-sheets",
-   "set": {
-    "group": "colour",
-    "name": "side",
-    "component": "side-sheets"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "side",
-    "orderInSet": 2,
-    "stateOrder": 2
-   },
-   "value": "md.sys.color.secondary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.secondary",
-    "light": "#625B71",
-    "dark": "#CCC2DC"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/side-sheets/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Secondary",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.sheet.side.docked.container.width",
-   "component": "side-sheets",
-   "set": {
-    "group": "colour",
-    "name": "side",
-    "component": "side-sheets"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "side",
-    "orderInSet": 3,
-    "stateOrder": 0
-   },
-   "value": "256dp",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/side-sheets/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "256px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.sheet.side.docked.container.height",
-   "component": "side-sheets",
-   "set": {
-    "group": "colour",
-    "name": "side",
-    "component": "side-sheets"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "side",
-    "orderInSet": 4,
-    "stateOrder": 0
-   },
-   "value": "100%",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/side-sheets/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "100%",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.sheet.side.docked.standard.container.color",
-   "component": "side-sheets",
-   "set": {
-    "group": "colour",
-    "name": "side",
-    "component": "side-sheets"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "side",
-    "orderInSet": 5,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.surface",
-    "light": "#FEF7FF",
-    "dark": "#141218"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/side-sheets/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Surface",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.sheet.side.docked.standard.container.elevation",
-   "component": "side-sheets",
-   "set": {
-    "group": "colour",
-    "name": "side",
-    "component": "side-sheets"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "elevation",
-   "position": {
-    "set": "side",
-    "orderInSet": 6,
-    "stateOrder": 0
-   },
-   "value": "md.sys.elevation.level0",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/side-sheets/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Level0",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.sheet.side.docked.modal.container.shape",
-   "component": "side-sheets",
-   "set": {
-    "group": "colour",
-    "name": "side",
-    "component": "side-sheets"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "shape",
-   "position": {
-    "set": "side",
-    "orderInSet": 7,
-    "stateOrder": 0
-   },
-   "value": "md.sys.shape.corner.large.start",
-   "resolvedValue": "16px",
-   "colour": null,
-   "shape": {
-    "corner": "CornerLargeStart",
-    "size": null
-   },
-   "page": "https://m3.material.io/components/side-sheets/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "CornerLarge",
-     "resolved": "16px",
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.sheet.side.docked.modal.container.elevation",
-   "component": "side-sheets",
-   "set": {
-    "group": "colour",
-    "name": "side",
-    "component": "side-sheets"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "elevation",
-   "position": {
-    "set": "side",
-    "orderInSet": 8,
-    "stateOrder": 0
-   },
-   "value": "md.sys.elevation.level1",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/side-sheets/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Level1",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.sheet.side.docked.container.surface-tint-layer.color",
-   "component": "side-sheets",
-   "set": {
-    "group": "colour",
-    "name": "side",
-    "component": "side-sheets"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "side",
-    "orderInSet": 9,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.surface-tint",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.surface-tint",
-    "light": null,
-    "dark": null
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/side-sheets/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "accepted-deviation",
-     "method": "declared",
-     "reason": "Accepted deviation: M3 replaced the surface-tint overlay with the surface-container roles, which the library paints directly, so no separate tint layer is painted.",
-     "issue": "floor/material#1239"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.sheet.side.docked.container.shape",
-   "component": "side-sheets",
-   "set": {
-    "group": "colour",
-    "name": "side",
-    "component": "side-sheets"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "shape",
-   "position": {
-    "set": "side",
-    "orderInSet": 10,
-    "stateOrder": 0
-   },
-   "value": "md.sys.shape.corner.none",
-   "resolvedValue": "0px",
-   "colour": null,
-   "shape": {
-    "corner": "CornerNone",
-    "size": null
-   },
-   "page": "https://m3.material.io/components/side-sheets/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0px",
-     "resolved": "0px",
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
   {
    "key": "md.comp.sheet.side.detached.container.shape",
    "component": "side-sheets",
@@ -500,7 +29,7 @@
    "kind": "shape",
    "position": {
     "set": "side",
-    "orderInSet": 11,
+    "orderInSet": 0,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.large",
@@ -534,227 +63,6 @@
    }
   },
   {
-   "key": "md.comp.sheet.side.docked.modal.container.color",
-   "component": "side-sheets",
-   "set": {
-    "group": "colour",
-    "name": "side",
-    "component": "side-sheets"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "side",
-    "orderInSet": 12,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.surface-container-low",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.surface-container-low",
-    "light": "#F7F2FA",
-    "dark": "#1D1B20"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/side-sheets/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "SurfaceContainerLow",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.sheet.side.docked.container.color",
-   "component": "side-sheets",
-   "set": {
-    "group": "colour",
-    "name": "side",
-    "component": "side-sheets"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "side",
-    "orderInSet": 13,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.surface",
-    "light": "#FEF7FF",
-    "dark": "#141218"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/side-sheets/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Surface",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.sheet.side.docked.action.pressed.label-text.color",
-   "component": "side-sheets",
-   "set": {
-    "group": "colour",
-    "name": "side",
-    "component": "side-sheets"
-   },
-   "stateGroup": "pressed",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "side",
-    "orderInSet": 14,
-    "stateOrder": 3
-   },
-   "value": "md.sys.color.primary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.primary",
-    "light": "#6750A4",
-    "dark": "#D0BCFF"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/side-sheets/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Primary",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.sheet.side.docked.action.pressed.state-layer.opacity",
-   "component": "side-sheets",
-   "set": {
-    "group": "colour",
-    "name": "side",
-    "component": "side-sheets"
-   },
-   "stateGroup": "pressed",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": "side",
-    "orderInSet": 15,
-    "stateOrder": 3
-   },
-   "value": "md.sys.state.pressed.state-layer-opacity",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/side-sheets/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0.1",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.sheet.side.docked.action.pressed.state-layer.color",
-   "component": "side-sheets",
-   "set": {
-    "group": "colour",
-    "name": "side",
-    "component": "side-sheets"
-   },
-   "stateGroup": "pressed",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "side",
-    "orderInSet": 16,
-    "stateOrder": 3
-   },
-   "value": "md.sys.color.primary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.primary",
-    "light": "#6750A4",
-    "dark": "#D0BCFF"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/side-sheets/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Primary",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
    "key": "md.comp.sheet.side.docked.action.focus.label-text.color",
    "component": "side-sheets",
    "set": {
@@ -767,7 +75,52 @@
    "kind": "colour",
    "position": {
     "set": "side",
-    "orderInSet": 17,
+    "orderInSet": 1,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/side-sheets/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Primary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.sheet.side.docked.action.focus.state-layer.color",
+   "component": "side-sheets",
+   "set": {
+    "group": "colour",
+    "name": "side",
+    "component": "side-sheets"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "side",
+    "orderInSet": 2,
     "stateOrder": 2
    },
    "value": "md.sys.color.primary",
@@ -812,7 +165,7 @@
    "kind": "number",
    "position": {
     "set": "side",
-    "orderInSet": 18,
+    "orderInSet": 3,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -841,20 +194,20 @@
    }
   },
   {
-   "key": "md.comp.sheet.side.docked.action.focus.state-layer.color",
+   "key": "md.comp.sheet.side.docked.action.hover.label-text.color",
    "component": "side-sheets",
    "set": {
     "group": "colour",
     "name": "side",
     "component": "side-sheets"
    },
-   "stateGroup": "focused",
+   "stateGroup": "hovered",
    "toggle": "none",
    "kind": "colour",
    "position": {
     "set": "side",
-    "orderInSet": 19,
-    "stateOrder": 2
+    "orderInSet": 4,
+    "stateOrder": 1
    },
    "value": "md.sys.color.primary",
    "resolvedValue": null,
@@ -886,7 +239,7 @@
    }
   },
   {
-   "key": "md.comp.sheet.side.docked.action.hover.label-text.color",
+   "key": "md.comp.sheet.side.docked.action.hover.state-layer.color",
    "component": "side-sheets",
    "set": {
     "group": "colour",
@@ -898,7 +251,7 @@
    "kind": "colour",
    "position": {
     "set": "side",
-    "orderInSet": 20,
+    "orderInSet": 5,
     "stateOrder": 1
    },
    "value": "md.sys.color.primary",
@@ -943,7 +296,7 @@
    "kind": "number",
    "position": {
     "set": "side",
-    "orderInSet": 21,
+    "orderInSet": 6,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -972,20 +325,20 @@
    }
   },
   {
-   "key": "md.comp.sheet.side.docked.action.hover.state-layer.color",
+   "key": "md.comp.sheet.side.docked.action.pressed.label-text.color",
    "component": "side-sheets",
    "set": {
     "group": "colour",
     "name": "side",
     "component": "side-sheets"
    },
-   "stateGroup": "hovered",
+   "stateGroup": "pressed",
    "toggle": "none",
    "kind": "colour",
    "position": {
     "set": "side",
-    "orderInSet": 22,
-    "stateOrder": 1
+    "orderInSet": 7,
+    "stateOrder": 3
    },
    "value": "md.sys.color.primary",
    "resolvedValue": null,
@@ -1017,6 +370,310 @@
    }
   },
   {
+   "key": "md.comp.sheet.side.docked.action.pressed.state-layer.color",
+   "component": "side-sheets",
+   "set": {
+    "group": "colour",
+    "name": "side",
+    "component": "side-sheets"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "side",
+    "orderInSet": 8,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/side-sheets/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Primary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.sheet.side.docked.action.pressed.state-layer.opacity",
+   "component": "side-sheets",
+   "set": {
+    "group": "colour",
+    "name": "side",
+    "component": "side-sheets"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "side",
+    "orderInSet": 9,
+    "stateOrder": 3
+   },
+   "value": "md.sys.state.pressed.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/side-sheets/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.1",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.sheet.side.docked.container.color",
+   "component": "side-sheets",
+   "set": {
+    "group": "colour",
+    "name": "side",
+    "component": "side-sheets"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "side",
+    "orderInSet": 10,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.surface",
+    "light": "#FEF7FF",
+    "dark": "#141218"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/side-sheets/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Surface",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.sheet.side.docked.container.height",
+   "component": "side-sheets",
+   "set": {
+    "group": "colour",
+    "name": "side",
+    "component": "side-sheets"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "side",
+    "orderInSet": 11,
+    "stateOrder": 0
+   },
+   "value": "100%",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/side-sheets/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "100%",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.sheet.side.docked.container.shape",
+   "component": "side-sheets",
+   "set": {
+    "group": "colour",
+    "name": "side",
+    "component": "side-sheets"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "side",
+    "orderInSet": 12,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.none",
+   "resolvedValue": "0px",
+   "colour": null,
+   "shape": {
+    "corner": "CornerNone",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/side-sheets/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0px",
+     "resolved": "0px",
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.sheet.side.docked.container.surface-tint-layer.color",
+   "component": "side-sheets",
+   "set": {
+    "group": "colour",
+    "name": "side",
+    "component": "side-sheets"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "side",
+    "orderInSet": 13,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.surface-tint",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.surface-tint",
+    "light": null,
+    "dark": null
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/side-sheets/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "accepted-deviation",
+     "method": "declared",
+     "reason": "Accepted deviation: M3 replaced the surface-tint overlay with the surface-container roles, which the library paints directly, so no separate tint layer is painted.",
+     "issue": "floor/material#1239"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.sheet.side.docked.container.width",
+   "component": "side-sheets",
+   "set": {
+    "group": "colour",
+    "name": "side",
+    "component": "side-sheets"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "side",
+    "orderInSet": 14,
+    "stateOrder": 0
+   },
+   "value": "256dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/side-sheets/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "256px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
    "key": "md.comp.sheet.side.docked.divider.color",
    "component": "side-sheets",
    "set": {
@@ -1029,7 +686,7 @@
    "kind": "colour",
    "position": {
     "set": "side",
-    "orderInSet": 23,
+    "orderInSet": 15,
     "stateOrder": 0
    },
    "value": "md.sys.color.outline",
@@ -1050,6 +707,342 @@
      "method": "declared",
      "reason": "The docked side sheet does not paint a divider.",
      "issue": "floor/material#1379"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.sheet.side.docked.focus.indicator.color",
+   "component": "side-sheets",
+   "set": {
+    "group": "colour",
+    "name": "side",
+    "component": "side-sheets"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "side",
+    "orderInSet": 16,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.secondary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.secondary",
+    "light": "#625B71",
+    "dark": "#CCC2DC"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/side-sheets/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Secondary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.sheet.side.docked.focus.indicator.outline.offset",
+   "component": "side-sheets",
+   "set": {
+    "group": "colour",
+    "name": "side",
+    "component": "side-sheets"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "side",
+    "orderInSet": 17,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus-indicator.outer-offset",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/side-sheets/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "2px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.sheet.side.docked.focus.indicator.thickness",
+   "component": "side-sheets",
+   "set": {
+    "group": "colour",
+    "name": "side",
+    "component": "side-sheets"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "side",
+    "orderInSet": 18,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus-indicator.thickness",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/side-sheets/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "3px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.sheet.side.docked.headline.color",
+   "component": "side-sheets",
+   "set": {
+    "group": "colour",
+    "name": "side",
+    "component": "side-sheets"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "side",
+    "orderInSet": 19,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-surface-variant",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface-variant",
+    "light": "#49454F",
+    "dark": "#CAC4D0"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/side-sheets/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurfaceVariant",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.sheet.side.docked.headline.font",
+   "component": "side-sheets",
+   "set": {
+    "group": "colour",
+    "name": "side",
+    "component": "side-sheets"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "side",
+    "orderInSet": 20,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.title-large.font",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/side-sheets/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "TitleLarge",
+     "resolved": null,
+     "status": "drift-candidate",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.sheet.side.docked.headline.line-height",
+   "component": "side-sheets",
+   "set": {
+    "group": "colour",
+    "name": "side",
+    "component": "side-sheets"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "side",
+    "orderInSet": 21,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.title-large.line-height",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/side-sheets/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "28px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.sheet.side.docked.headline.size",
+   "component": "side-sheets",
+   "set": {
+    "group": "colour",
+    "name": "side",
+    "component": "side-sheets"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "side",
+    "orderInSet": 22,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.title-large.size",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/side-sheets/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "22px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.sheet.side.docked.headline.tracking",
+   "component": "side-sheets",
+   "set": {
+    "group": "colour",
+    "name": "side",
+    "component": "side-sheets"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "side",
+    "orderInSet": 23,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.title-large.tracking",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/side-sheets/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1106,47 +1099,6 @@
    }
   },
   {
-   "key": "md.comp.sheet.side.docked.headline.font",
-   "component": "side-sheets",
-   "set": {
-    "group": "colour",
-    "name": "side",
-    "component": "side-sheets"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "side",
-    "orderInSet": 25,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.title-large.font",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/side-sheets/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "TitleLarge",
-     "resolved": null,
-     "status": "drift-candidate",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
    "key": "md.comp.sheet.side.docked.headline.weight",
    "component": "side-sheets",
    "set": {
@@ -1159,7 +1111,7 @@
    "kind": "typography",
    "position": {
     "set": "side",
-    "orderInSet": 26,
+    "orderInSet": 25,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.title-large.weight",
@@ -1188,130 +1140,7 @@
    }
   },
   {
-   "key": "md.comp.sheet.side.docked.headline.size",
-   "component": "side-sheets",
-   "set": {
-    "group": "colour",
-    "name": "side",
-    "component": "side-sheets"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "side",
-    "orderInSet": 27,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.title-large.size",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/side-sheets/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "22px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.sheet.side.docked.headline.line-height",
-   "component": "side-sheets",
-   "set": {
-    "group": "colour",
-    "name": "side",
-    "component": "side-sheets"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "side",
-    "orderInSet": 28,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.title-large.line-height",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/side-sheets/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "28px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.sheet.side.docked.headline.tracking",
-   "component": "side-sheets",
-   "set": {
-    "group": "colour",
-    "name": "side",
-    "component": "side-sheets"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "side",
-    "orderInSet": 29,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.title-large.tracking",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/side-sheets/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.sheet.side.docked.headline.color",
+   "key": "md.comp.sheet.side.docked.modal.container.color",
    "component": "side-sheets",
    "set": {
     "group": "colour",
@@ -1323,22 +1152,193 @@
    "kind": "colour",
    "position": {
     "set": "side",
-    "orderInSet": 30,
+    "orderInSet": 26,
     "stateOrder": 0
    },
-   "value": "md.sys.color.on-surface-variant",
+   "value": "md.sys.color.surface-container-low",
    "resolvedValue": null,
    "colour": {
-    "role": "md.sys.color.on-surface-variant",
-    "light": "#49454F",
-    "dark": "#CAC4D0"
+    "role": "md.sys.color.surface-container-low",
+    "light": "#F7F2FA",
+    "dark": "#1D1B20"
    },
    "shape": null,
    "page": "https://m3.material.io/components/side-sheets/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurfaceVariant",
+     "value": "SurfaceContainerLow",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.sheet.side.docked.modal.container.elevation",
+   "component": "side-sheets",
+   "set": {
+    "group": "colour",
+    "name": "side",
+    "component": "side-sheets"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "side",
+    "orderInSet": 27,
+    "stateOrder": 0
+   },
+   "value": "md.sys.elevation.level1",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/side-sheets/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level1",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.sheet.side.docked.modal.container.shape",
+   "component": "side-sheets",
+   "set": {
+    "group": "colour",
+    "name": "side",
+    "component": "side-sheets"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "side",
+    "orderInSet": 28,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.large.start",
+   "resolvedValue": "16px",
+   "colour": null,
+   "shape": {
+    "corner": "CornerLargeStart",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/side-sheets/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "CornerLarge",
+     "resolved": "16px",
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.sheet.side.docked.standard.container.color",
+   "component": "side-sheets",
+   "set": {
+    "group": "colour",
+    "name": "side",
+    "component": "side-sheets"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "side",
+    "orderInSet": 29,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.surface",
+    "light": "#FEF7FF",
+    "dark": "#141218"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/side-sheets/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Surface",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.sheet.side.docked.standard.container.elevation",
+   "component": "side-sheets",
+   "set": {
+    "group": "colour",
+    "name": "side",
+    "component": "side-sheets"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "side",
+    "orderInSet": 30,
+    "stateOrder": 0
+   },
+   "value": "md.sys.elevation.level0",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/side-sheets/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level0",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -1434,5 +1434,19 @@
    "sum": true,
    "note": "mappedDirect + mappedByPointer + unmapped == composeTokensTotal"
   }
- }
+ },
+ "counts": {
+  "match": 26,
+  "candidate": 1,
+  "differs": 0,
+  "notYetMeasured": 0,
+  "notMeasurable": 0,
+  "notImplemented": 2,
+  "acceptedDeviation": 1,
+  "measured": 27,
+  "denominator": 30,
+  "excludedNotApplicable": 0,
+  "excludedNoValue": 1
+ },
+ "sharedKeys": 0
 }

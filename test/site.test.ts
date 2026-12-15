@@ -372,8 +372,8 @@ describe('split button scenarios', () => {
 
 describe('fab scenario', () => {
   test('compose is a pencil, and the default stays the add icon', () => {
-    expect(components.fab.scenarios.map(item => item.id)).toEqual(['compose', 'create', 'add']);
-    const scenario = components.fab.scenarios[0]!;
+    expect(components.fab.scenarios.map(item => item.id)).toEqual(['small-baseline', 'compose', 'create', 'add']);
+    const scenario = components.fab.scenarios.find(item => item.id === 'compose')!;
     const state = normalizeComponentState('fab', { ...initialComponentState('fab'), ...scenario.options });
     expect(components.fab.config(initialComponentState('fab')).icon).toBe(symbols.add);
     expect(components.fab.config(state).icon).toBe(symbols.edit);
@@ -396,7 +396,7 @@ describe('extended fab scenarios', () => {
     expect(config.variant).toBe('primary-container');
   });
   test('each figure is the pill, and Save draft has no icon', () => {
-    expect(components['extended-fab'].scenarios.map(item => item.id)).toEqual(['compose', 'check-out', 'publish', 'new-task', 'find-flights', 'save-draft', 'add-to-basket']);
+    expect(components['extended-fab'].scenarios.map(item => item.id)).toEqual(['baseline', 'compose', 'check-out', 'publish', 'new-task', 'find-flights', 'save-draft', 'add-to-basket']);
     expect(apply('compose').variant).toBe('tertiary-container');
     expect(apply('compose').icon).toBe(symbols.edit);
     expect(apply('check-out').text).toBe('Check out');

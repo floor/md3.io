@@ -10,6 +10,12 @@ import { type ComponentState, type Scenario, bool, choose, disabled, fabPosition
  */
 const extendedFabScenarios: readonly Scenario[] = [
   {
+    id: 'baseline', name: 'Baseline', source: 'https://m3.material.io/components/extended-fab/specs',
+    // Read 2026-12-14: Expressive recommends the small Extended FAB.
+    description: 'A 56 dp baseline Extended FAB with LabelLarge. Material 3 recommends the small Extended FAB in Expressive.',
+    options: { text: 'Create', icon: 'add', size: 'baseline', variant: 'primary-container' },
+  },
+  {
     id: 'compose', name: 'Compose', source: 'https://m3.material.io/components/extended-fab/guidelines',
     description: 'A wide Compose button with a pencil, for starting a message.',
     options: { text: 'Compose', icon: 'edit', variant: 'tertiary-container' },
@@ -62,7 +68,10 @@ export const extendedFabComponent = {
   previewStyles: ['card', 'chips'],
   scenarios: extendedFabScenarios,
   controls: [
-    ...section('Appearance', [toneControl, choose('size', 'Size', ['small', 'medium', 'large'], 'small'),
+    ...section('Appearance', [toneControl, {
+      ...choose('size', 'Size', ['small', 'medium', 'large', 'baseline'], 'small'),
+      labels: { baseline: 'Baseline' },
+    },
       choose('width', 'Width', ['fixed', 'fluid'], 'fixed'), position, toggle('lowered', 'Lowered elevation')]),
     ...section('Content', [sceneControl, icon(['add', 'edit', 'heart', 'download', 'send', 'shoppingCart', 'arrowUpward', 'flight', 'none'], 'edit'), text('text', 'Text', 'Compose'), choose('iconPosition', 'Icon position', ['start', 'end'], 'start')]),
     ...section('Behavior', [toggle('collapsed', 'Collapsed'), disabled]),
@@ -70,7 +79,7 @@ export const extendedFabComponent = {
   config: (state: ComponentState): ExtendedFabConfig => {
     const icon = iconMarkup(state);
     return {
-      variant: string(state, 'variant'), size: pick(state, 'size', ['small', 'medium', 'large'], 'small'), ...(icon ? { icon } : {}),
+      variant: string(state, 'variant'), size: pick(state, 'size', ['small', 'medium', 'large', 'baseline'], 'small'), ...(icon ? { icon } : {}),
       text: string(state, 'text'), ariaLabel: string(state, 'text').trim() || 'Compose', disabled: bool(state, 'disabled'),
       iconPosition: pick(state, 'iconPosition', ['start', 'end'], 'start'), width: pick(state, 'width', ['fixed', 'fluid'], 'fixed'), ...fabPosition(state),
     };

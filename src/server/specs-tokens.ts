@@ -15,7 +15,7 @@ export interface Implementation { value: unknown; status: string; method?: strin
 export interface Token {
   key: string; components: string[]; set: string; stateGroup: string; toggle: string; kind: string; value: unknown;
   read: string; page?: string; colour?: { role: string; light: string; dark: string }; shape?: { corner: string };
-  resolved?: unknown; order?: number; retiredInM3?: boolean;
+  resolved?: unknown; order?: number; retiredInM3?: boolean; shared?: boolean; owner?: string;
   implementations: Record<string, Implementation>;
 }
 /** Every M3 colour role the exports name, by key → its M3 name (surface-container-low) and baseline light hex (the fallback). */
@@ -435,9 +435,12 @@ export const cell = (token: Token, id: string, label: string, roles: Roles) => {
 /** Shared folder label: the caller supplies plain text or a component link. */
 export const tokenFolderLabel = (labelHtml: string, count: number): string => `<span class="token-group__icon" aria-hidden="true">${symbols.folder}</span><span class="token-group__name">${labelHtml}</span><span class="token-group__count">${count}</span>`;
 
+/** Display name for a shared token's canonical owner family (e.g. "buttons" -> "Buttons"). */
+export const ownerLabel = (owner: string): string => owner.split('-').map(capital).join(' ');
+
 /** Shared cell contents for both a component table and the virtual Matrix. */
 export const tokenCells = (token: Token, roles: Roles, shared = false): string =>
-  `<span class="token-row__name">${escape(tokenName(token, shared))}<span class="token-row__key">${escape(shared ? token.key.replace(/^md\.comp\.[^.]+\./, '') : token.key)}</span></span>`
+  `<span class="token-row__name">${escape(tokenName(token, shared))}<span class="token-row__key">${escape(shared ? token.key.replace(/^md\.comp\.[^.]+\./, '') : token.key)}</span>${token.shared && token.owner ? `<span class="token-row__shared">shared with ${escape(ownerLabel(token.owner))}</span>` : ''}</span>`
   + kindCell(token) + visual(token) + visibleImplementations().map(([id, label]) => cell(token, id, label, roles)).join('');
 export const tokenColumns = () => `<div class="token-colhead" aria-hidden="true"><span>Token</span><span class="token-colhead__kind">Kind</span><span>Material Design 3</span>${visibleImplementations().map(([id, label]) => `<span data-col="${id}">${label}</span>`).join('')}</div>`;
 const conditionalStatuses = ['declared', 'candidate', 'not-yet-measured', 'not-measurable', 'not-applicable', 'accepted-deviation', 'not-implemented', 'retired-in-m3'] as const;
@@ -467,7 +470,7 @@ export function tokenTable(componentName: string, tokens: Token[], m: (tag: stri
       const rows = mine.filter(t => t.stateGroup === group).sort((a, b) => KINDS.indexOf(kindOf(a)) - KINDS.indexOf(kindOf(b)) || (a.order ?? 0) - (b.order ?? 0) || a.key.localeCompare(b.key));
       const several = new Set(rows.map(kindOf)).size > 1;
       const row = (t: Token, i: number) => (several && (i === 0 || kindOf(rows[i - 1]!) !== kindOf(t)) ? `<li class="token-kind">${kindOf(t)}</li>` : '')
-        + `<li class="token-row" data-text="${escape(`${tokenName(t, shared)} ${t.key}`.toLowerCase())}"${measured(t) ? ' data-measured' : ''}${hasCandidates([t]) ? ' data-candidate' : ''} data-token-statuses="${tokenStatuses(t).join(' ')}">${tokenCells(t, roles, shared)}</li>`;
+        + `<li class="token-row" data-text="${escape(`${tokenName(t, shared)} ${t.key}`.toLowerCase())}"${measured(t) ? ' data-measured' : ''}${t.shared ? ' data-shared' : ''}${hasCandidates([t]) ? ' data-candidate' : ''} data-token-statuses="${tokenStatuses(t).join(' ')}">${tokenCells(t, roles, shared)}</li>`;
       return `<details class="token-group"${g === 0 ? ' open' : ''}><summary>${tokenFolderLabel(escape(capital(group)), rows.length)}${symbols.expandMore}</summary>`
         + `<ul class="token-rows">${rows.map(row).join('')}</ul></details>`;
     }).join('') + `</section>`;

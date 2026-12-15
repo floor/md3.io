@@ -14,8 +14,8 @@ import { type ComponentState, type Scenario, bool, choose, disabled, fabPosition
  * screens." "In expanded breakpoints, consider placing the FAB in the upper left
  * corner, like in the navigation rail."
  *
- * "The small FAB is no longer recommended." The library's FabSize is "default" |
- * "medium" | "large", so there is no small scenario.
+ * https://m3.material.io/components/floating-action-button/specs (read 2026-12-14) lists
+ * the baseline small FAB as available and recommends a larger size in Expressive.
  *
  * Colour: the inbox pencil is the primary container (the soft container the email
  * figures use). The expressive update "Added tone color styles: Primary Secondary
@@ -25,6 +25,11 @@ import { type ComponentState, type Scenario, bool, choose, disabled, fabPosition
  * separate job on the page, so they stay on the Color control.
  */
 const fabScenarios: readonly Scenario[] = [
+  {
+    id: 'small-baseline', name: 'Small (baseline)', source: 'https://m3.material.io/components/floating-action-button/specs',
+    description: 'A 40 dp baseline small FAB. Material 3 recommends a larger size in Expressive.',
+    options: { icon: 'add', ariaLabel: 'Add', size: 'small', variant: 'primary-container', position: 'bottom-right' },
+  },
   {
     id: 'compose', name: 'Compose', source: 'https://m3.material.io/components/floating-action-button/guidelines',
     description: 'A medium pencil for starting a message, the size for most windows, at the lower right of an inbox.',
@@ -51,7 +56,10 @@ export const fabComponent = {
   previewStyles: ['card', 'list'],
   scenarios: fabScenarios,
   controls: [
-    ...section('Appearance', [toneControl, choose('size', 'Size', ['default', 'medium', 'large'], 'default', 'select'),
+    ...section('Appearance', [toneControl, {
+      ...choose('size', 'Size', ['default', 'medium', 'large', 'small'], 'default', 'select'),
+      labels: { small: 'Small (baseline)' },
+    },
       position, toggle('lowered', 'Lowered elevation')]),
     ...section('Content', [icon(['add', 'edit', 'heart', 'download', 'send'], 'add'), text('ariaLabel', 'Accessible label', 'Create new item')]),
     ...section('Behavior', [disabled]),

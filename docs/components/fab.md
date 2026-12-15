@@ -29,8 +29,7 @@ fab:
 `variant` is one of the container styles `primary-container` (the default),
 `secondary-container` and `tertiary-container`, or the tone styles `primary`, `secondary` and
 `tertiary`; each takes its color and the matching `on-` color from the theme. `size` is
-`default`, `medium` or `large`, and the icon grows with it, so one SVG serves every size.
-`small` and `surface` are deprecated.
+`default`, `medium` or `large` in Expressive, and the icon grows with the container. `surface` is deprecated.
 
 ```example
 fab:
@@ -38,6 +37,22 @@ fab:
   ariaLabel: Edit
   variant: tertiary
   size: large
+```
+
+### Small baseline FAB
+
+Choose `size: 'small'` for the 40 dp baseline FAB. [Material 3 recommends a larger size in Expressive](https://m3.material.io/components/floating-action-button/specs).
+
+<div class="catalog-visual catalog-visual--fab property-stage">
+  <m-fab size="small" variant="primary-container" aria-label="Add" icon="&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 -960 960 960&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M440-440H240q-17 0-28.5-11.5T200-480q0-17 11.5-28.5T240-520h200v-200q0-17 11.5-28.5T480-760q17 0 28.5 11.5T520-720v200h200q17 0 28.5 11.5T760-480q0 17-11.5 28.5T720-440H520v200q0 17-11.5 28.5T480-200q-17 0-28.5-11.5T440-240v-200Z&quot;/&gt;&lt;/svg&gt;"></m-fab>
+</div>
+
+```example
+fab:
+  size: small
+  variant: primary-container
+  icon: addIcon
+  ariaLabel: Add
 ```
 
 ### In a corner
@@ -69,7 +84,7 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 | `icon` | `string` | `undefined` | Icon as an HTML string, usually an SVG |
 | `ariaLabel` | `string` | required | Accessible name |
 | `variant` | `'primary-container' \| 'secondary-container' \| 'tertiary-container' \| 'primary' \| 'secondary' \| 'tertiary'` | `'primary-container'` | Color style |
-| `size` | `'default' \| 'medium' \| 'large'` | `'default'` | Container, icon and corner |
+| `size` | `'default' \| 'medium' \| 'large' \| 'small'` | `'default'` | Container, icon and corner |
 | `position` | `'top-right' \| 'top-left' \| 'bottom-right' \| 'bottom-left'` | `undefined` | Fixes the FAB to a corner of the viewport |
 | `disabled` | `boolean` | `false` | Creates it disabled |
 | `iconSize` | `string` | `undefined` | Adds an `mtrl-icon--<value>` class to the icon, for your own CSS; the stylesheet has no rules for it |
@@ -140,7 +155,7 @@ From the Compose M3 token files named in the last column.
 | Container, default | 56dp | `FabBaselineTokens` |
 | Container, medium | 80dp | `FabMediumTokens` |
 | Container, large | 96dp | `FabLargeTokens` |
-| Container, small (deprecated) | 40dp | `FabSmallTokens` |
+| Container, small (baseline) | 40dp | `FabSmallTokens` |
 | Corner, default | 16dp (`large`) | `FabBaselineTokens` |
 | Corner, medium | 20dp (`large-increased`) | Android `fab_tokens.xml` |
 | Corner, large | 28dp (`extra-large`) | `FabLargeTokens` |

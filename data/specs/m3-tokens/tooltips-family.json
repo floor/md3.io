@@ -2,22 +2,22 @@
  "schema": 4,
  "family": "tooltips",
  "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
- "snapshot": "conformance/m3-tokens-all-components-2026-12-07.json",
- "read": "2026-12-09",
+ "snapshot": "conformance/m3-tokens-all-components-2026-12-08.json",
+ "read": "2026-12-13",
  "page": "https://m3.material.io/components/tooltips/specs",
  "activeTokens": 51,
- "materialRef": "v3.18.0",
+ "materialRef": "v3.19.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "d5682b8d5bf06248624c16d6a054533e272f5803",
-   "date": "2026-12-09"
+   "version": "81d113e8d03522b8d5450deb2b4858e430fec1ae",
+   "date": "2026-12-13"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
  "tokens": [
   {
-   "key": "md.comp.plain-tooltip.supporting-text.type",
+   "key": "md.comp.plain-tooltip.container.color",
    "component": "tooltips",
    "set": {
     "group": "colour",
@@ -26,28 +26,32 @@
    },
    "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "typography",
+   "kind": "colour",
    "position": {
     "set": "plain",
     "orderInSet": 0,
     "stateOrder": 0
    },
-   "value": "md.sys.typescale.title-medium",
+   "value": "md.sys.color.inverse-surface",
    "resolvedValue": null,
-   "colour": null,
+   "colour": {
+    "role": "md.sys.color.inverse-surface",
+    "light": "#322F35",
+    "dark": "#E6E0E9"
+   },
    "shape": null,
    "page": "https://m3.material.io/components/tooltips/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "BodySmall",
+     "value": "InverseSurface",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": null,
-     "status": "no-value",
+     "value": "InverseSurface",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -58,7 +62,7 @@
    }
   },
   {
-   "key": "md.comp.plain-tooltip.padding.horizontal",
+   "key": "md.comp.plain-tooltip.container.shape",
    "component": "tooltips",
    "set": {
     "group": "colour",
@@ -67,69 +71,31 @@
    },
    "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "dimension",
+   "kind": "shape",
    "position": {
     "set": "plain",
     "orderInSet": 1,
     "stateOrder": 0
    },
-   "value": "md.sys.measurement.space300",
-   "resolvedValue": null,
+   "value": "md.sys.shape.corner.medium",
+   "resolvedValue": "4px",
    "colour": null,
-   "shape": null,
+   "shape": {
+    "corner": "CornerMedium",
+    "size": null
+   },
    "page": "https://m3.material.io/components/tooltips/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "8px",
-     "resolved": null,
+     "value": "CornerExtraSmall",
+     "resolved": "4px",
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.plain-tooltip.padding.vertical",
-   "component": "tooltips",
-   "set": {
-    "group": "colour",
-    "name": "plain",
-    "component": "tooltips"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "plain",
-    "orderInSet": 2,
-    "stateOrder": 0
-   },
-   "value": "md.sys.measurement.space150",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/tooltips/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "4px",
-     "resolved": null,
+     "value": "CornerExtraSmall",
      "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -152,7 +118,7 @@
    "kind": "dimension",
    "position": {
     "set": "plain",
-    "orderInSet": 3,
+    "orderInSet": 2,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space200",
@@ -193,7 +159,7 @@
    "kind": "dimension",
    "position": {
     "set": "plain",
-    "orderInSet": 4,
+    "orderInSet": 3,
     "stateOrder": 0
    },
    "value": "96dp",
@@ -234,7 +200,7 @@
    "kind": "dimension",
    "position": {
     "set": "plain",
-    "orderInSet": 5,
+    "orderInSet": 4,
     "stateOrder": 0
    },
    "value": "444dp",
@@ -275,7 +241,7 @@
    "kind": "dimension",
    "position": {
     "set": "plain",
-    "orderInSet": 6,
+    "orderInSet": 5,
     "stateOrder": 0
    },
    "value": "48dp",
@@ -316,7 +282,7 @@
    "kind": "dimension",
    "position": {
     "set": "plain",
-    "orderInSet": 7,
+    "orderInSet": 6,
     "stateOrder": 0
    },
    "value": "48dp",
@@ -345,89 +311,7 @@
    }
   },
   {
-   "key": "md.comp.plain-tooltip.supporting-text.tracking",
-   "component": "tooltips",
-   "set": {
-    "group": "colour",
-    "name": "plain",
-    "component": "tooltips"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "plain",
-    "orderInSet": 8,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.body-small.tracking",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/tooltips/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0.4px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.plain-tooltip.supporting-text.weight",
-   "component": "tooltips",
-   "set": {
-    "group": "colour",
-    "name": "plain",
-    "component": "tooltips"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "plain",
-    "orderInSet": 9,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.body-small.weight",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/tooltips/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "400",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.plain-tooltip.supporting-text.size",
+   "key": "md.comp.plain-tooltip.padding.horizontal",
    "component": "tooltips",
    "set": {
     "group": "colour",
@@ -439,10 +323,10 @@
    "kind": "dimension",
    "position": {
     "set": "plain",
-    "orderInSet": 10,
+    "orderInSet": 7,
     "stateOrder": 0
    },
-   "value": "md.sys.typescale.body-small.size",
+   "value": "md.sys.measurement.space300",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -450,7 +334,7 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "12px",
+     "value": "8px",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -458,6 +342,133 @@
     "compose": {
      "value": null,
      "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.plain-tooltip.padding.vertical",
+   "component": "tooltips",
+   "set": {
+    "group": "colour",
+    "name": "plain",
+    "component": "tooltips"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "plain",
+    "orderInSet": 8,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space150",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/tooltips/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "4px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.plain-tooltip.supporting-text.color",
+   "component": "tooltips",
+   "set": {
+    "group": "colour",
+    "name": "plain",
+    "component": "tooltips"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "plain",
+    "orderInSet": 9,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.inverse-on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.inverse-on-surface",
+    "light": "#F5EFF7",
+    "dark": "#322F35"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/tooltips/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "InverseOnSurface",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "PlainTooltipTokens.SupportingTextColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.plain-tooltip.supporting-text.font",
+   "component": "tooltips",
+   "set": {
+    "group": "colour",
+    "name": "plain",
+    "component": "tooltips"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "plain",
+    "orderInSet": 10,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.body-small.font",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/tooltips/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "BodySmall",
+     "resolved": null,
+     "status": "drift-candidate",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "PlainTooltipTokens.SupportingTextFont",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -509,7 +520,48 @@
    }
   },
   {
-   "key": "md.comp.plain-tooltip.supporting-text.font",
+   "key": "md.comp.plain-tooltip.supporting-text.size",
+   "component": "tooltips",
+   "set": {
+    "group": "colour",
+    "name": "plain",
+    "component": "tooltips"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "plain",
+    "orderInSet": 12,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.body-small.size",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/tooltips/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "12px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.plain-tooltip.supporting-text.tracking",
    "component": "tooltips",
    "set": {
     "group": "colour",
@@ -521,10 +573,51 @@
    "kind": "typography",
    "position": {
     "set": "plain",
-    "orderInSet": 12,
+    "orderInSet": 13,
     "stateOrder": 0
    },
-   "value": "md.sys.typescale.body-small.font",
+   "value": "md.sys.typescale.body-small.tracking",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/tooltips/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.4px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.plain-tooltip.supporting-text.type",
+   "component": "tooltips",
+   "set": {
+    "group": "colour",
+    "name": "plain",
+    "component": "tooltips"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "plain",
+    "orderInSet": 14,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.title-medium",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -538,8 +631,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "PlainTooltipTokens.SupportingTextFont",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -550,7 +643,7 @@
    }
   },
   {
-   "key": "md.comp.plain-tooltip.supporting-text.color",
+   "key": "md.comp.plain-tooltip.supporting-text.weight",
    "component": "tooltips",
    "set": {
     "group": "colour",
@@ -559,31 +652,74 @@
    },
    "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "colour",
+   "kind": "typography",
    "position": {
     "set": "plain",
-    "orderInSet": 13,
+    "orderInSet": 15,
     "stateOrder": 0
    },
-   "value": "md.sys.color.inverse-on-surface",
+   "value": "md.sys.typescale.body-small.weight",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/tooltips/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "400",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.rich-tooltip.action.focus.label-text.color",
+   "component": "tooltips",
+   "set": {
+    "group": "colour",
+    "name": "rich",
+    "component": "tooltips"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "rich",
+    "orderInSet": 16,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.primary",
    "resolvedValue": null,
    "colour": {
-    "role": "md.sys.color.inverse-on-surface",
-    "light": "#F5EFF7",
-    "dark": "#322F35"
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
    },
    "shape": null,
    "page": "https://m3.material.io/components/tooltips/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "InverseOnSurface",
+     "value": null,
      "resolved": null,
-     "status": "match",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1159"
     },
     "compose": {
-     "value": "PlainTooltipTokens.SupportingTextColor",
+     "value": "RichTooltipTokens.ActionFocusLabelTextColor",
      "status": "has-value",
      "method": "declared"
     },
@@ -595,22 +731,69 @@
    }
   },
   {
-   "key": "md.comp.rich-tooltip.action.hover.state-layer.opacity",
+   "key": "md.comp.rich-tooltip.action.focus.state-layer.color",
    "component": "tooltips",
    "set": {
     "group": "colour",
     "name": "rich",
     "component": "tooltips"
    },
-   "stateGroup": "hovered",
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "rich",
+    "orderInSet": 17,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/tooltips/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1159"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.rich-tooltip.action.focus.state-layer.opacity",
+   "component": "tooltips",
+   "set": {
+    "group": "colour",
+    "name": "rich",
+    "component": "tooltips"
+   },
+   "stateGroup": "focused",
    "toggle": "none",
    "kind": "number",
    "position": {
     "set": "rich",
-    "orderInSet": 14,
-    "stateOrder": 1
+    "orderInSet": 18,
+    "stateOrder": 2
    },
-   "value": "md.sys.state.hover.state-layer-opacity",
+   "value": "md.sys.state.focus.state-layer-opacity",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -638,6 +821,53 @@
    }
   },
   {
+   "key": "md.comp.rich-tooltip.action.hover.label-text.color",
+   "component": "tooltips",
+   "set": {
+    "group": "colour",
+    "name": "rich",
+    "component": "tooltips"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "rich",
+    "orderInSet": 19,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/tooltips/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1159"
+    },
+    "compose": {
+     "value": "RichTooltipTokens.ActionHoverLabelTextColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
    "key": "md.comp.rich-tooltip.action.hover.state-layer.color",
    "component": "tooltips",
    "set": {
@@ -650,7 +880,7 @@
    "kind": "colour",
    "position": {
     "set": "rich",
-    "orderInSet": 15,
+    "orderInSet": 20,
     "stateOrder": 1
    },
    "value": "md.sys.color.primary",
@@ -685,28 +915,24 @@
    }
   },
   {
-   "key": "md.comp.rich-tooltip.container.surface-tint-layer.color",
+   "key": "md.comp.rich-tooltip.action.hover.state-layer.opacity",
    "component": "tooltips",
    "set": {
     "group": "colour",
     "name": "rich",
     "component": "tooltips"
    },
-   "stateGroup": "enabled",
+   "stateGroup": "hovered",
    "toggle": "none",
-   "kind": "colour",
+   "kind": "number",
    "position": {
     "set": "rich",
-    "orderInSet": 16,
-    "stateOrder": 0
+    "orderInSet": 21,
+    "stateOrder": 1
    },
-   "value": "md.sys.color.surface-tint",
+   "value": "md.sys.state.hover.state-layer-opacity",
    "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.surface-tint",
-    "light": null,
-    "dark": null
-   },
+   "colour": null,
    "shape": null,
    "page": "https://m3.material.io/components/tooltips/specs",
    "read": "2026-12-06",
@@ -714,10 +940,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "accepted-deviation",
+     "status": "not-implemented",
      "method": "declared",
-     "reason": "Accepted deviation: M3 replaced the surface-tint overlay with the surface-container roles, which the library paints directly, so no separate tint layer is painted.",
-     "issue": "floor/material#1239"
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1159"
     },
     "compose": {
      "value": null,
@@ -732,96 +958,7 @@
    }
   },
   {
-   "key": "md.comp.plain-tooltip.container.shape",
-   "component": "tooltips",
-   "set": {
-    "group": "colour",
-    "name": "plain",
-    "component": "tooltips"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "shape",
-   "position": {
-    "set": "plain",
-    "orderInSet": 17,
-    "stateOrder": 0
-   },
-   "value": "md.sys.shape.corner.medium",
-   "resolvedValue": "4px",
-   "colour": null,
-   "shape": {
-    "corner": "CornerMedium",
-    "size": null
-   },
-   "page": "https://m3.material.io/components/tooltips/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "CornerExtraSmall",
-     "resolved": "4px",
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "CornerExtraSmall",
-     "status": "match",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.plain-tooltip.container.color",
-   "component": "tooltips",
-   "set": {
-    "group": "colour",
-    "name": "plain",
-    "component": "tooltips"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "plain",
-    "orderInSet": 18,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.inverse-surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.inverse-surface",
-    "light": "#322F35",
-    "dark": "#E6E0E9"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/tooltips/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "InverseSurface",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "InverseSurface",
-     "status": "match",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.rich-tooltip.action.label-text.type",
+   "key": "md.comp.rich-tooltip.action.label-text.color",
    "component": "tooltips",
    "set": {
     "group": "colour",
@@ -830,15 +967,19 @@
    },
    "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "typography",
+   "kind": "colour",
    "position": {
     "set": "rich",
-    "orderInSet": 19,
+    "orderInSet": 22,
     "stateOrder": 0
    },
-   "value": null,
+   "value": "md.sys.color.primary",
    "resolvedValue": null,
-   "colour": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
    "shape": null,
    "page": "https://m3.material.io/components/tooltips/specs",
    "read": "2026-12-06",
@@ -846,12 +987,14 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "no-value",
-     "method": "measured"
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1159"
     },
     "compose": {
-     "value": null,
-     "status": "no-value",
+     "value": "RichTooltipTokens.ActionLabelTextColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -874,7 +1017,7 @@
    "kind": "typography",
    "position": {
     "set": "rich",
-    "orderInSet": 20,
+    "orderInSet": 23,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-large.font",
@@ -905,7 +1048,7 @@
    }
   },
   {
-   "key": "md.comp.rich-tooltip.action.label-text.weight",
+   "key": "md.comp.rich-tooltip.action.label-text.line-height",
    "component": "tooltips",
    "set": {
     "group": "colour",
@@ -917,10 +1060,10 @@
    "kind": "typography",
    "position": {
     "set": "rich",
-    "orderInSet": 21,
+    "orderInSet": 24,
     "stateOrder": 0
    },
-   "value": "md.sys.typescale.label-large.weight",
+   "value": "md.sys.typescale.label-large.line-height",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -960,53 +1103,10 @@
    "kind": "dimension",
    "position": {
     "set": "rich",
-    "orderInSet": 22,
+    "orderInSet": 25,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-large.size",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/tooltips/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1159"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.rich-tooltip.action.label-text.line-height",
-   "component": "tooltips",
-   "set": {
-    "group": "colour",
-    "name": "rich",
-    "component": "tooltips"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "rich",
-    "orderInSet": 23,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.label-large.line-height",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -1046,7 +1146,7 @@
    "kind": "typography",
    "position": {
     "set": "rich",
-    "orderInSet": 24,
+    "orderInSet": 26,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-large.tracking",
@@ -1077,89 +1177,7 @@
    }
   },
   {
-   "key": "md.comp.rich-tooltip.supporting-text.type",
-   "component": "tooltips",
-   "set": {
-    "group": "colour",
-    "name": "rich",
-    "component": "tooltips"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "rich",
-    "orderInSet": 25,
-    "stateOrder": 0
-   },
-   "value": null,
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/tooltips/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.rich-tooltip.supporting-text.font",
-   "component": "tooltips",
-   "set": {
-    "group": "colour",
-    "name": "rich",
-    "component": "tooltips"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "rich",
-    "orderInSet": 26,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.body-medium.font",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/tooltips/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "BodyMedium",
-     "resolved": null,
-     "status": "drift-candidate",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "RichTooltipTokens.SupportingTextFont",
-     "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.rich-tooltip.supporting-text.weight",
+   "key": "md.comp.rich-tooltip.action.label-text.type",
    "component": "tooltips",
    "set": {
     "group": "colour",
@@ -1174,170 +1192,6 @@
     "orderInSet": 27,
     "stateOrder": 0
    },
-   "value": "md.sys.typescale.body-medium.weight",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/tooltips/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "400",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.rich-tooltip.supporting-text.size",
-   "component": "tooltips",
-   "set": {
-    "group": "colour",
-    "name": "rich",
-    "component": "tooltips"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "rich",
-    "orderInSet": 28,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.body-medium.size",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/tooltips/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "14px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.rich-tooltip.supporting-text.line-height",
-   "component": "tooltips",
-   "set": {
-    "group": "colour",
-    "name": "rich",
-    "component": "tooltips"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "rich",
-    "orderInSet": 29,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.body-medium.line-height",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/tooltips/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "20px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.rich-tooltip.supporting-text.tracking",
-   "component": "tooltips",
-   "set": {
-    "group": "colour",
-    "name": "rich",
-    "component": "tooltips"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "rich",
-    "orderInSet": 30,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.body-medium.tracking",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/tooltips/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0.25px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.rich-tooltip.subhead.type",
-   "component": "tooltips",
-   "set": {
-    "group": "colour",
-    "name": "rich",
-    "component": "tooltips"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "rich",
-    "orderInSet": 31,
-    "stateOrder": 0
-   },
    "value": null,
    "resolvedValue": null,
    "colour": null,
@@ -1354,6 +1208,455 @@
     "compose": {
      "value": null,
      "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.rich-tooltip.action.label-text.weight",
+   "component": "tooltips",
+   "set": {
+    "group": "colour",
+    "name": "rich",
+    "component": "tooltips"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "rich",
+    "orderInSet": 28,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.label-large.weight",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/tooltips/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1159"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.rich-tooltip.action.pressed.label-text.color",
+   "component": "tooltips",
+   "set": {
+    "group": "colour",
+    "name": "rich",
+    "component": "tooltips"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "rich",
+    "orderInSet": 29,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/tooltips/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1159"
+    },
+    "compose": {
+     "value": "RichTooltipTokens.ActionPressedLabelTextColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.rich-tooltip.action.pressed.state-layer.color",
+   "component": "tooltips",
+   "set": {
+    "group": "colour",
+    "name": "rich",
+    "component": "tooltips"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "rich",
+    "orderInSet": 30,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/tooltips/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1159"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.rich-tooltip.action.pressed.state-layer.opacity",
+   "component": "tooltips",
+   "set": {
+    "group": "colour",
+    "name": "rich",
+    "component": "tooltips"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "rich",
+    "orderInSet": 31,
+    "stateOrder": 3
+   },
+   "value": "md.sys.state.pressed.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/tooltips/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1159"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.rich-tooltip.container.color",
+   "component": "tooltips",
+   "set": {
+    "group": "colour",
+    "name": "rich",
+    "component": "tooltips"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "rich",
+    "orderInSet": 32,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.surface-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.surface-container",
+    "light": "#F3EDF7",
+    "dark": "#211F26"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/tooltips/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "SurfaceContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "SurfaceContainer",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.rich-tooltip.container.elevation",
+   "component": "tooltips",
+   "set": {
+    "group": "colour",
+    "name": "rich",
+    "component": "tooltips"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "rich",
+    "orderInSet": 33,
+    "stateOrder": 0
+   },
+   "value": "md.sys.elevation.level2",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/tooltips/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level2",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "RichTooltipTokens.ContainerElevation",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.rich-tooltip.container.shadow-color",
+   "component": "tooltips",
+   "set": {
+    "group": "colour",
+    "name": "rich",
+    "component": "tooltips"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "rich",
+    "orderInSet": 34,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.shadow",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.shadow",
+    "light": null,
+    "dark": null
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/tooltips/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "#000000",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.rich-tooltip.container.shape",
+   "component": "tooltips",
+   "set": {
+    "group": "colour",
+    "name": "rich",
+    "component": "tooltips"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "rich",
+    "orderInSet": 35,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.medium",
+   "resolvedValue": "12px",
+   "colour": null,
+   "shape": {
+    "corner": "CornerMedium",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/tooltips/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "CornerMedium",
+     "resolved": "12px",
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "CornerMedium",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.rich-tooltip.container.surface-tint-layer.color",
+   "component": "tooltips",
+   "set": {
+    "group": "colour",
+    "name": "rich",
+    "component": "tooltips"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "rich",
+    "orderInSet": 36,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.surface-tint",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.surface-tint",
+    "light": null,
+    "dark": null
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/tooltips/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "accepted-deviation",
+     "method": "declared",
+     "reason": "Accepted deviation: M3 replaced the surface-tint overlay with the surface-container roles, which the library paints directly, so no separate tint layer is painted.",
+     "issue": "floor/material#1239"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.rich-tooltip.subhead.color",
+   "component": "tooltips",
+   "set": {
+    "group": "colour",
+    "name": "rich",
+    "component": "tooltips"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "rich",
+    "orderInSet": 37,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-surface-variant",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface-variant",
+    "light": "#49454F",
+    "dark": "#CAC4D0"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/tooltips/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1158"
+    },
+    "compose": {
+     "value": "RichTooltipTokens.SubheadColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -1376,7 +1679,7 @@
    "kind": "typography",
    "position": {
     "set": "rich",
-    "orderInSet": 32,
+    "orderInSet": 38,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.title-small.font",
@@ -1407,7 +1710,7 @@
    }
   },
   {
-   "key": "md.comp.rich-tooltip.subhead.weight",
+   "key": "md.comp.rich-tooltip.subhead.line-height",
    "component": "tooltips",
    "set": {
     "group": "colour",
@@ -1419,10 +1722,10 @@
    "kind": "typography",
    "position": {
     "set": "rich",
-    "orderInSet": 33,
+    "orderInSet": 39,
     "stateOrder": 0
    },
-   "value": "md.sys.typescale.title-small.weight",
+   "value": "md.sys.typescale.title-small.line-height",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -1462,53 +1765,10 @@
    "kind": "dimension",
    "position": {
     "set": "rich",
-    "orderInSet": 34,
+    "orderInSet": 40,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.title-small.size",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/tooltips/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1158"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.rich-tooltip.subhead.line-height",
-   "component": "tooltips",
-   "set": {
-    "group": "colour",
-    "name": "rich",
-    "component": "tooltips"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "rich",
-    "orderInSet": 35,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.title-small.line-height",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -1548,7 +1808,7 @@
    "kind": "typography",
    "position": {
     "set": "rich",
-    "orderInSet": 36,
+    "orderInSet": 41,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.title-small.tracking",
@@ -1579,28 +1839,24 @@
    }
   },
   {
-   "key": "md.comp.rich-tooltip.action.focus.label-text.color",
+   "key": "md.comp.rich-tooltip.subhead.type",
    "component": "tooltips",
    "set": {
     "group": "colour",
     "name": "rich",
     "component": "tooltips"
    },
-   "stateGroup": "focused",
+   "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "colour",
+   "kind": "typography",
    "position": {
     "set": "rich",
-    "orderInSet": 37,
-    "stateOrder": 2
+    "orderInSet": 42,
+    "stateOrder": 0
    },
-   "value": "md.sys.color.primary",
+   "value": null,
    "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.primary",
-    "light": "#6750A4",
-    "dark": "#D0BCFF"
-   },
+   "colour": null,
    "shape": null,
    "page": "https://m3.material.io/components/tooltips/specs",
    "read": "2026-12-06",
@@ -1608,14 +1864,12 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1159"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
-     "value": "RichTooltipTokens.ActionFocusLabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1626,22 +1880,22 @@
    }
   },
   {
-   "key": "md.comp.rich-tooltip.action.focus.state-layer.opacity",
+   "key": "md.comp.rich-tooltip.subhead.weight",
    "component": "tooltips",
    "set": {
     "group": "colour",
     "name": "rich",
     "component": "tooltips"
    },
-   "stateGroup": "focused",
+   "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "number",
+   "kind": "typography",
    "position": {
     "set": "rich",
-    "orderInSet": 38,
-    "stateOrder": 2
+    "orderInSet": 43,
+    "stateOrder": 0
    },
-   "value": "md.sys.state.focus.state-layer-opacity",
+   "value": "md.sys.typescale.title-small.weight",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -1654,152 +1908,11 @@
      "status": "not-implemented",
      "method": "declared",
      "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1159"
+     "issue": "floor/material#1158"
     },
     "compose": {
      "value": null,
      "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.rich-tooltip.action.focus.state-layer.color",
-   "component": "tooltips",
-   "set": {
-    "group": "colour",
-    "name": "rich",
-    "component": "tooltips"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "rich",
-    "orderInSet": 39,
-    "stateOrder": 2
-   },
-   "value": "md.sys.color.primary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.primary",
-    "light": "#6750A4",
-    "dark": "#D0BCFF"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/tooltips/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1159"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.rich-tooltip.action.hover.label-text.color",
-   "component": "tooltips",
-   "set": {
-    "group": "colour",
-    "name": "rich",
-    "component": "tooltips"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "rich",
-    "orderInSet": 40,
-    "stateOrder": 1
-   },
-   "value": "md.sys.color.primary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.primary",
-    "light": "#6750A4",
-    "dark": "#D0BCFF"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/tooltips/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1159"
-    },
-    "compose": {
-     "value": "RichTooltipTokens.ActionHoverLabelTextColor",
-     "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.rich-tooltip.action.label-text.color",
-   "component": "tooltips",
-   "set": {
-    "group": "colour",
-    "name": "rich",
-    "component": "tooltips"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "rich",
-    "orderInSet": 41,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.primary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.primary",
-    "light": "#6750A4",
-    "dark": "#D0BCFF"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/tooltips/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1159"
-    },
-    "compose": {
-     "value": "RichTooltipTokens.ActionLabelTextColor",
-     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -1822,7 +1935,7 @@
    "kind": "colour",
    "position": {
     "set": "rich",
-    "orderInSet": 42,
+    "orderInSet": 44,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface-variant",
@@ -1855,7 +1968,7 @@
    }
   },
   {
-   "key": "md.comp.rich-tooltip.subhead.color",
+   "key": "md.comp.rich-tooltip.supporting-text.font",
    "component": "tooltips",
    "set": {
     "group": "colour",
@@ -1864,123 +1977,28 @@
    },
    "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "rich",
-    "orderInSet": 43,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.on-surface-variant",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface-variant",
-    "light": "#49454F",
-    "dark": "#CAC4D0"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/tooltips/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1158"
-    },
-    "compose": {
-     "value": "RichTooltipTokens.SubheadColor",
-     "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.rich-tooltip.container.shape",
-   "component": "tooltips",
-   "set": {
-    "group": "colour",
-    "name": "rich",
-    "component": "tooltips"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "shape",
-   "position": {
-    "set": "rich",
-    "orderInSet": 44,
-    "stateOrder": 0
-   },
-   "value": "md.sys.shape.corner.medium",
-   "resolvedValue": "12px",
-   "colour": null,
-   "shape": {
-    "corner": "CornerMedium",
-    "size": null
-   },
-   "page": "https://m3.material.io/components/tooltips/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "CornerMedium",
-     "resolved": "12px",
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "CornerMedium",
-     "status": "match",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.rich-tooltip.container.shadow-color",
-   "component": "tooltips",
-   "set": {
-    "group": "colour",
-    "name": "rich",
-    "component": "tooltips"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "elevation",
+   "kind": "typography",
    "position": {
     "set": "rich",
     "orderInSet": 45,
     "stateOrder": 0
    },
-   "value": "md.sys.color.shadow",
+   "value": "md.sys.typescale.body-medium.font",
    "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.shadow",
-    "light": null,
-    "dark": null
-   },
+   "colour": null,
    "shape": null,
    "page": "https://m3.material.io/components/tooltips/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "#000000",
+     "value": "BodyMedium",
      "resolved": null,
-     "status": "match",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
-     "value": null,
-     "status": "no-value",
+     "value": "RichTooltipTokens.SupportingTextFont",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -1991,7 +2009,7 @@
    }
   },
   {
-   "key": "md.comp.rich-tooltip.container.elevation",
+   "key": "md.comp.rich-tooltip.supporting-text.line-height",
    "component": "tooltips",
    "set": {
     "group": "colour",
@@ -2000,13 +2018,13 @@
    },
    "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "elevation",
+   "kind": "typography",
    "position": {
     "set": "rich",
     "orderInSet": 46,
     "stateOrder": 0
    },
-   "value": "md.sys.elevation.level2",
+   "value": "md.sys.typescale.body-medium.line-height",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -2014,14 +2032,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Level2",
+     "value": "20px",
      "resolved": null,
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "RichTooltipTokens.ContainerElevation",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2032,7 +2050,7 @@
    }
   },
   {
-   "key": "md.comp.rich-tooltip.container.color",
+   "key": "md.comp.rich-tooltip.supporting-text.size",
    "component": "tooltips",
    "set": {
     "group": "colour",
@@ -2041,32 +2059,28 @@
    },
    "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "colour",
+   "kind": "dimension",
    "position": {
     "set": "rich",
     "orderInSet": 47,
     "stateOrder": 0
    },
-   "value": "md.sys.color.surface-container",
+   "value": "md.sys.typescale.body-medium.size",
    "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.surface-container",
-    "light": "#F3EDF7",
-    "dark": "#211F26"
-   },
+   "colour": null,
    "shape": null,
    "page": "https://m3.material.io/components/tooltips/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SurfaceContainer",
+     "value": "14px",
      "resolved": null,
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SurfaceContainer",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2077,43 +2091,37 @@
    }
   },
   {
-   "key": "md.comp.rich-tooltip.action.pressed.label-text.color",
+   "key": "md.comp.rich-tooltip.supporting-text.tracking",
    "component": "tooltips",
    "set": {
     "group": "colour",
     "name": "rich",
     "component": "tooltips"
    },
-   "stateGroup": "pressed",
+   "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "colour",
+   "kind": "typography",
    "position": {
     "set": "rich",
     "orderInSet": 48,
-    "stateOrder": 3
+    "stateOrder": 0
    },
-   "value": "md.sys.color.primary",
+   "value": "md.sys.typescale.body-medium.tracking",
    "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.primary",
-    "light": "#6750A4",
-    "dark": "#D0BCFF"
-   },
+   "colour": null,
    "shape": null,
    "page": "https://m3.material.io/components/tooltips/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.25px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1159"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
-     "value": "RichTooltipTokens.ActionPressedLabelTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2124,22 +2132,22 @@
    }
   },
   {
-   "key": "md.comp.rich-tooltip.action.pressed.state-layer.opacity",
+   "key": "md.comp.rich-tooltip.supporting-text.type",
    "component": "tooltips",
    "set": {
     "group": "colour",
     "name": "rich",
     "component": "tooltips"
    },
-   "stateGroup": "pressed",
+   "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "number",
+   "kind": "typography",
    "position": {
     "set": "rich",
     "orderInSet": 49,
-    "stateOrder": 3
+    "stateOrder": 0
    },
-   "value": "md.sys.state.pressed.state-layer-opacity",
+   "value": null,
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -2149,10 +2157,8 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1159"
+     "status": "no-value",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2167,39 +2173,33 @@
    }
   },
   {
-   "key": "md.comp.rich-tooltip.action.pressed.state-layer.color",
+   "key": "md.comp.rich-tooltip.supporting-text.weight",
    "component": "tooltips",
    "set": {
     "group": "colour",
     "name": "rich",
     "component": "tooltips"
    },
-   "stateGroup": "pressed",
+   "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "colour",
+   "kind": "typography",
    "position": {
     "set": "rich",
     "orderInSet": 50,
-    "stateOrder": 3
+    "stateOrder": 0
    },
-   "value": "md.sys.color.primary",
+   "value": "md.sys.typescale.body-medium.weight",
    "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.primary",
-    "light": "#6750A4",
-    "dark": "#D0BCFF"
-   },
+   "colour": null,
    "shape": null,
    "page": "https://m3.material.io/components/tooltips/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "400",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1159"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2298,5 +2298,19 @@
    "sum": true,
    "note": "mappedDirect + mappedByPointer + unmapped == composeTokensTotal"
   }
- }
+ },
+ "counts": {
+  "match": 23,
+  "candidate": 3,
+  "differs": 0,
+  "notYetMeasured": 0,
+  "notMeasurable": 0,
+  "notImplemented": 21,
+  "acceptedDeviation": 1,
+  "measured": 26,
+  "denominator": 48,
+  "excludedNotApplicable": 0,
+  "excludedNoValue": 3
+ },
+ "sharedKeys": 0
 }

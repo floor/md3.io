@@ -40,6 +40,7 @@ registerPage('catalog', (content, life) => {
     search: () => import('./catalog/search'),
     datepicker: () => import('./catalog/datepicker'),
     timepicker: () => import('./catalog/timepicker'),
+    'scroll-fields': () => import('./catalog/scroll-fields'),
     'navigation-rail': () => import('./catalog/navigation-rail'),
     'navigation-bar': () => import('./catalog/navigation-bar'),
     'navigation-drawer': () => import('./catalog/navigation-drawer'),

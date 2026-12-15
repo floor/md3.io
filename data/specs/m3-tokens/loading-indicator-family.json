@@ -2,16 +2,16 @@
  "schema": 4,
  "family": "loading-indicator",
  "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
- "snapshot": "conformance/m3-tokens-all-components-2026-12-07.json",
- "read": "2026-12-09",
+ "snapshot": "conformance/m3-tokens-all-components-2026-12-08.json",
+ "read": "2026-12-13",
  "page": "https://m3.material.io/components/loading-indicator/specs",
  "activeTokens": 8,
- "materialRef": "v3.18.0",
+ "materialRef": "v3.19.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "d5682b8d5bf06248624c16d6a054533e272f5803",
-   "date": "2026-12-09"
+   "version": "81d113e8d03522b8d5450deb2b4858e430fec1ae",
+   "date": "2026-12-13"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
@@ -103,6 +103,143 @@
    }
   },
   {
+   "key": "md.comp.loading-indicator.contained.active-indicator.color",
+   "component": "loading-indicator",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "loading-indicator"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-primary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary-container",
+    "light": "#21005D",
+    "dark": "#EADDFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/loading-indicator/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnPrimaryContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.loading-indicator.contained.container.color",
+   "component": "loading-indicator",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "loading-indicator"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.primary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary-container",
+    "light": "#EADDFF",
+    "dark": "#4F378B"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/loading-indicator/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "PrimaryContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "PrimaryContainer",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.loading-indicator.container.color",
+   "component": "loading-indicator",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "loading-indicator"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 4,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.secondary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.secondary-container",
+    "light": "#E8DEF8",
+    "dark": "#4A4458"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/loading-indicator/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1150"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
    "key": "md.comp.loading-indicator.container.height",
    "component": "loading-indicator",
    "set": {
@@ -115,48 +252,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 2,
-    "stateOrder": 0
-   },
-   "value": "48dp",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/loading-indicator/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "48px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "48.0dp",
-     "status": "match",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.loading-indicator.container.width",
-   "component": "loading-indicator",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "loading-indicator"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": null,
-    "orderInSet": 3,
+    "orderInSet": 5,
     "stateOrder": 0
    },
    "value": "48dp",
@@ -197,7 +293,7 @@
    "kind": "shape",
    "position": {
     "set": null,
-    "orderInSet": 4,
+    "orderInSet": 6,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
@@ -229,7 +325,7 @@
    }
   },
   {
-   "key": "md.comp.loading-indicator.contained.container.color",
+   "key": "md.comp.loading-indicator.container.width",
    "component": "loading-indicator",
    "set": {
     "group": "common",
@@ -238,124 +334,28 @@
    },
    "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 5,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.primary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.primary-container",
-    "light": "#EADDFF",
-    "dark": "#4F378B"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/loading-indicator/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "PrimaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "PrimaryContainer",
-     "status": "match",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.loading-indicator.contained.active-indicator.color",
-   "component": "loading-indicator",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "loading-indicator"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 6,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.on-primary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-primary-container",
-    "light": "#21005D",
-    "dark": "#EADDFF"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/loading-indicator/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnPrimaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.loading-indicator.container.color",
-   "component": "loading-indicator",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "loading-indicator"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
+   "kind": "dimension",
    "position": {
     "set": null,
     "orderInSet": 7,
     "stateOrder": 0
    },
-   "value": "md.sys.color.secondary-container",
+   "value": "48dp",
    "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.secondary-container",
-    "light": "#E8DEF8",
-    "dark": "#4A4458"
-   },
+   "colour": null,
    "shape": null,
    "page": "https://m3.material.io/components/loading-indicator/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "48px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1150"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
-     "value": null,
-     "status": "no-value",
+     "value": "48.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -397,5 +397,19 @@
    "generated": "md.comp.loading-indicator.contained.active.color",
    "reason": "no such active M3 token"
   }
- ]
+ ],
+ "counts": {
+  "match": 7,
+  "candidate": 0,
+  "differs": 0,
+  "notYetMeasured": 0,
+  "notMeasurable": 0,
+  "notImplemented": 1,
+  "acceptedDeviation": 0,
+  "measured": 7,
+  "denominator": 8,
+  "excludedNotApplicable": 0,
+  "excludedNoValue": 0
+ },
+ "sharedKeys": 0
 }

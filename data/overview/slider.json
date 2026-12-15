@@ -67,6 +67,46 @@
   },
   "groups": [
     {
+      "key": "presentation",
+      "title": "Presentation",
+      "text": "Expressive offers several track sizes. Baseline uses a thin track and a circular handle at a fixed size.",
+      "layout": "stage",
+      "set": true,
+      "stack": true,
+      "values": [
+        {
+          "label": "expressive",
+          "name": "Expressive",
+          "content": {
+            "template": "field",
+            "variant": "expressive",
+            "ariaLabel": "Expressive volume",
+            "min": 0,
+            "max": 100,
+            "value": 40,
+            "step": 10,
+            "ticks": true,
+            "showValue": true
+          }
+        },
+        {
+          "label": "baseline",
+          "name": "Baseline",
+          "content": {
+            "template": "field",
+            "variant": "baseline",
+            "ariaLabel": "Baseline volume",
+            "min": 0,
+            "max": 100,
+            "value": 40,
+            "step": 10,
+            "ticks": true,
+            "showValue": true
+          }
+        }
+      ]
+    },
+    {
       "key": "configuration",
       "title": "Configuration",
       "text": "Standard, from the start; centred, from the middle, for a value either side of zero; or a range, between two handles.",

@@ -5,23 +5,26 @@ import { specsList, specsRows } from '../src/server/specs';
 
 const owners = tokenOwners();
 const entries = owners.flatMap(component => componentTokens(component)!.tokens.map(token => ({ component, token })));
+const ownedEntries = entries.filter(e => !e.token.shared);
 const db = buildTokenIndex(entries);
 
 describe('the M3 token Matrix replaces the property list when exports exist', () => {
-  test('indexes every unique component/token pair, retaining shared tokens under each owner', () => {
-    const shared = entries.find(a => entries.some(b => a.component !== b.component && a.token.key === b.token.key))!;
+  test('counts owned rows across all components and retains shared tokens when filtered to their component', () => {
+    const shared = entries.find(e => e.token.shared)!;
     expect(shared).toBeDefined();
     const duplicate = buildTokenIndex([...entries, entries[0]!]);
-    expect(queryTokens(duplicate, {}).total).toBe(entries.length);
-    expect(queryTokens(db, { q: shared.token.key, limit: 1000 }).rows.filter(r => r.token.key === shared.token.key).length).toBeGreaterThan(1);
+    expect(queryTokens(duplicate, {}).total).toBe(ownedEntries.length);
+    // All-components query returns only the canonical owner's row; component-scoped query includes the shared row.
+    expect(queryTokens(db, { q: shared.token.key, limit: 1000 }).rows.filter(r => r.token.key === shared.token.key)).toHaveLength(1);
+    expect(queryTokens(db, { q: shared.token.key, components: [shared.component], limit: 1000 }).rows.filter(r => r.token.key === shared.token.key)).toHaveLength(1);
     duplicate.close();
   });
   test('pages without gaps or duplicate ids and uses the exact shared cell renderers', () => {
     const first = specsRows(new URLSearchParams('limit=50'))!;
     const second = specsRows(new URLSearchParams('offset=50&limit=50'))!;
-    expect(first.total).toBe(entries.length);
+    expect(first.total).toBe(ownedEntries.length);
     expect(new Set([...first.items, ...second.items].map(r => r.id)).size).toBe(100);
-    const entry = entries[0]!;
+    const entry = ownedEntries[0]!;
     expect(first.items[0]!.html).toBe(`<div class="token-row">${tokenCells(entry.token, componentTokens(entry.component)!.roles, true)}</div>`);
   });
   test('combines implementation statuses, kind, component, name and literal token-id search', () => {
@@ -30,7 +33,7 @@ describe('the M3 token Matrix replaces the property list when exports exist', ()
     const result = queryTokens(db, query);
     expect(result.rows.some(r => r.token.key === entry.token.key)).toBe(true);
     expect(result.rows.every(r => r.component === entry.component && kindOf(r.token) === query.kinds[0] && statusOf(r.token.implementations.material?.status ?? '') === 'match')).toBe(true);
-    expect(queryTokens(db, { q: '%' }).total).toBe(entries.filter(r => r.token.key.includes('%')).length);
+    expect(queryTokens(db, { q: '%' }).total).toBe(ownedEntries.filter(r => r.token.key.includes('%')).length);
     expect(queryTokens(db, { q: 'no-such-token' }).total).toBe(0);
     expect(Object.values(result.groups).reduce((a,b) => a+b,0)).toBe(result.total);
     expect(Object.keys(result.groups)).toEqual([entry.component]);
@@ -38,7 +41,7 @@ describe('the M3 token Matrix replaces the property list when exports exist', ()
   test('missing implementation values remain explicitly filterable', () => {
     for (const id of ['material', 'compose'] as const) {
       const missing = id === 'material' ? 'not-yet-measured' : 'no-value';
-      expect(queryTokens(db, { [id]: [missing] }).total).toBe(entries.filter(r => implementationStatus(r.token, id) === missing).length);
+      expect(queryTokens(db, { [id]: [missing] }).total).toBe(ownedEntries.filter(r => implementationStatus(r.token, id) === missing).length);
     }
   });
   test('page exposes token filters, linked groups, visible columns and the token empty state', () => {

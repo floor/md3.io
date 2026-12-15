@@ -11,6 +11,12 @@ import { type ComponentState, type Scenario, bool, choose, disabled, pick, range
  */
 const sliderScenarios: readonly Scenario[] = [
   {
+    id: 'baseline-volume', name: 'Baseline volume', source: 'https://m3.material.io/components/sliders/specs',
+    // The discrete preview specified in https://github.com/floor/material/pull/1725.
+    description: 'Adjusting volume in steps of ten with the Baseline presentation.',
+    options: { presentation: 'baseline', label: 'Volume', value: '40', step: '10', ticks: true, showValue: true },
+  },
+  {
     id: 'call-volume', name: 'Call volume', source: 'https://m3.material.io/components/sliders/guidelines',
     description: 'Adjusting incoming call loudness with an inset track speaker icon that mutes at zero.',
     options: { scene: 'call-volume', label: 'Call volume', value: '40', size: 'M', insetIcon: true },
@@ -50,7 +56,14 @@ export const sliderComponent = {
   previewStyles: ['card', 'button', 'icon-button', 'divider'],
   scenarios: sliderScenarios,
   controls: [
-    ...section('Appearance', [choose('size', 'Size', ['XS', 'S', 'M', 'L', 'XL'], 'XS'), choose('orientation', 'Orientation', ['horizontal', 'vertical'], 'horizontal'), choose('color', 'Color', ['primary', 'secondary', 'tertiary', 'error'], 'primary', 'select'), toggle('ticks', 'Tick marks'), toggle('showValue', 'Value indicator', true)]),
+    ...section('Appearance', [
+      { ...choose('presentation', 'Presentation', ['expressive', 'baseline'], 'expressive'), labels: { expressive: 'Expressive', baseline: 'Baseline' } },
+      { ...choose('size', 'Size', ['XS', 'S', 'M', 'L', 'XL'], 'XS'), enabledWhen: 'sliderExpressive' },
+      choose('orientation', 'Orientation', ['horizontal', 'vertical'], 'horizontal'),
+      choose('color', 'Color', ['primary', 'secondary', 'tertiary', 'error'], 'primary', 'select'),
+      toggle('ticks', 'Tick marks'),
+      toggle('showValue', 'Value indicator', true),
+    ]),
     ...section('Content', [sceneControl, text('label', 'Label', 'Volume'), { ...range('value', 'Value', '40'), stepFrom: 'step' }, { ...range('secondValue', 'Range end', '80'), enabledWhen: 'range', stepFrom: 'step' }, toggle('insetIcon', 'Inset icon', false, 'insetIconAllowed')]),
     ...section('Behavior', [choose('variant', 'Variant', ['standard', 'centered', 'range'], 'standard'), choose('step', 'Step', ['1', '5', '10'], '10'), disabled]),
   ],
@@ -60,10 +73,13 @@ export const sliderComponent = {
     return {
       ...(state.variant === 'centered' ? { min: -50, max: 50, value: Number(state.value) - 50, centered: true } : { min: 0, max: 100, value: Number(state.value) }),
       ...(state.variant === 'range' ? { secondValue: Number(state.secondValue) } : {}),
+      variant: state.presentation === 'baseline' ? 'baseline' : 'expressive',
       step: Number(state.step), range: state.variant === 'range',
       ...(state.orientation === 'vertical' ? { orientation: 'vertical' as const } : {}),
       // The guidelines' example: volume, swapping to mute at the minimum.
-      ...(state.insetIconAllowed && state.insetIcon ? { insetIcon: symbols.volumeUp, insetIconAtMin: symbols.volumeOff } : {}), size: pick(state, 'size', ['XS', 'S', 'M', 'L', 'XL'], 'XS'), color: pick(state, 'color', ['primary', 'secondary', 'tertiary', 'error'], 'primary'),
+      ...(state.insetIconAllowed && state.insetIcon ? { insetIcon: symbols.volumeUp, insetIconAtMin: symbols.volumeOff } : {}),
+      ...(state.presentation === 'baseline' ? {} : { size: pick(state, 'size', ['XS', 'S', 'M', 'L', 'XL'], 'XS') }),
+      color: pick(state, 'color', ['primary', 'secondary', 'tertiary', 'error'], 'primary'),
       ticks: bool(state, 'ticks'), showValue: bool(state, 'showValue'), label, ariaLabel: label.trim() || 'Volume', disabled: bool(state, 'disabled'), name,
     };
   },
