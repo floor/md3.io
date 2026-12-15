@@ -11,10 +11,13 @@ import { pageIndicatorComponent } from './content/page-indicator';
 
 import { transferListComponent } from './content/transfer-list';
 
+import { avatarGroupComponent } from './content/avatar-group';
+
 export const addons = {
   'preview-card': previewCardComponent,
   'page-indicator': pageIndicatorComponent,
   'transfer-list': transferListComponent,
+  'avatar-group': avatarGroupComponent,
   avatar: avatarComponent,
   colorpicker: colorpickerComponent,
   'expansion-panel': expansionPanelComponent,

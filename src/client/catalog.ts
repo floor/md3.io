@@ -17,6 +17,7 @@ registerPage('catalog', (content, life) => {
     'preview-card': () => import('./catalog/preview-card'),
     'page-indicator': () => import('./catalog/page-indicator'),
     'transfer-list': () => import('./catalog/transfer-list'),
+    'avatar-group': () => import('./catalog/avatar-group'),
     avatar: () => import('./catalog/avatar'),
     colorpicker: () => import('./catalog/colorpicker'),
     'expansion-panel': () => import('./catalog/expansion-panel'),

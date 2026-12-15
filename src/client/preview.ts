@@ -4,6 +4,7 @@ import { createPreviewCard } from 'material-addons/components/preview-card';
 import { previewCardLink } from '../shared/content/preview-card';
 import { createPageIndicator } from 'material-addons/components/page-indicator';
 import { createTransferList } from 'material-addons/components/transfer-list';
+import { createAvatarGroup } from 'material-addons/components/avatar-group';
 import { createAvatar } from 'material-addons/components/avatar';
 import { createColorPicker } from 'material-addons';
 import { createExpansionPanel } from 'material-addons/components/expansion-panel';
@@ -202,6 +203,7 @@ function create(state: ComponentState) {
       });
       return transfer;
     }
+    case 'avatar-group': return createAvatarGroup(components['avatar-group'].config(state));
     case 'avatar': return createAvatar(components.avatar.config(state));
     case 'colorpicker': return createColorPicker(components.colorpicker.config(state));
     case 'expansion-panel': return createExpansionPanel({ ...components['expansion-panel'].config(state), onChange: ({ open }) => message(open ? 'Panel expanded' : 'Panel collapsed') });
