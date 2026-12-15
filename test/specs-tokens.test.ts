@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { cell, componentTokens, implementationStatus, statusOf, tokenLegend, tokenOwners, tokenSets, tokenTable, type Token } from '../src/server/specs-tokens';
 import { specsComponent } from '../src/server/specs';
+import { components } from '../src/shared/components';
 
 describe('accepted deviation tokens', () => {
   const token: Token = {
@@ -56,9 +57,30 @@ describe('Specs token tables', () => {
     expect(page.html).not.toContain('class="matrix-rows"');
   });
 
-  test('a component with no export keeps the matrix rows', () => {
-    expect(componentTokens('select')).toBeNull();
-    expect(specsComponent('select')!.html).toContain('class="matrix-rows"');
+  test('select renders in the token layout using shared select sets from text-fields', () => {
+    const select = componentTokens('select')!;
+    expect(select).not.toBeNull();
+    expect(select.tokens.length).toBeGreaterThan(200);
+    expect(select.tokens.every(t => t.shared && t.owner === 'text-fields')).toBe(true);
+    expect(tokenSets(select.tokens)).toEqual(['colour:select, filled', 'colour:select, outlined']);
+    const page = specsComponent('select')!;
+    expect(page.html).toContain('class="token-table"');
+    expect(page.html).toContain('Tokens &amp; specs');
+    expect(page.html).toContain(`${select.tokens.length} shared with Text fields`);
+    expect(page.html).toContain(`>${select.tokens.length}<`);
+    expect(page.html).not.toContain('class="matrix-rows"');
+  });
+
+  test('every component specs page renders the token layout (no legacy property matrix fallback)', () => {
+    const slugs = Object.keys(components).filter(slug => specsComponent(slug) !== null);
+    expect(slugs).toContain('select');
+    expect(slugs.length).toBeGreaterThanOrEqual(38);
+    for (const slug of slugs) {
+      const page = specsComponent(slug)!;
+      expect(page.html).toContain('class="token-table"');
+      expect(page.html).toContain('Tokens &amp; specs');
+      expect(page.html).not.toContain('class="matrix-rows"');
+    }
   });
 
   test('a colour cell names its role and paints it from the theme', () => {
