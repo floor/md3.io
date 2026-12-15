@@ -6,6 +6,7 @@ import { colorpickerComponent } from './content/colorpicker';
 import { expansionPanelComponent } from './content/expansion-panel';
 import { formComponent } from './content/form';
 import { imageListComponent } from './content/image-list';
+import { linkComponent } from './content/link';
 import { longListComponent } from './content/long-list';
 import { scrollAreaComponent } from './content/scroll-area';
 import { skeletonComponent } from './content/skeleton';
@@ -34,6 +35,7 @@ export const addons = {
   'expansion-panel': expansionPanelComponent,
   form: formComponent,
   'image-list': imageListComponent,
+  link: linkComponent,
   'long-list': longListComponent,
   'scroll-area': scrollAreaComponent,
   skeleton: skeletonComponent,
@@ -65,6 +67,7 @@ export const addonFrameworks: Record<AddonSlug, readonly AddonFramework[]> = {
   skeleton: adapters,
   stepper: adapters,
   'image-list': elementOnly,
+  link: factoryOnly,
   'preview-card': factoryOnly,
   'scroll-area': factoryOnly,
   'avatar-group': factoryOnly,

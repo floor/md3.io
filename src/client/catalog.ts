@@ -27,6 +27,7 @@ registerPage('catalog', (content, life) => {
     'expansion-panel': () => import('./catalog/expansion-panel'),
     form: () => import('./catalog/form'),
     'image-list': () => import('./catalog/image-list'),
+    link: () => import('./catalog/link'),
     'long-list': () => import('./catalog/long-list'),
     'scroll-area': () => import('./catalog/scroll-area'),
     skeleton: () => import('./catalog/skeleton'),

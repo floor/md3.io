@@ -50,6 +50,7 @@ const visuals: Record<ComponentSlug, string> = {
   'expansion-panel': m('expansion-panel', { label: 'Delivery details' }, '<p>Your order arrives in two to four business days.</p>'),
   form: '<div class="catalog-addon-fallback">Event registration</div>',
   'image-list': '<div class="catalog-addon-fallback">Walk photos</div>',
+  link: '<div class="catalog-addon-fallback">View return policy</div>',
   'long-list': '<div class="catalog-addon-fallback">Activity log</div>',
   'scroll-area': '<div class="catalog-addon-fallback">Schedule sessions</div>',
   skeleton: m('skeleton', { variant: 'text', lines: 3, motion: 'wave' }),

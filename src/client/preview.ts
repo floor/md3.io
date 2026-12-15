@@ -14,6 +14,7 @@ import { createAvatar } from 'material-addons/components/avatar';
 import { createColorPicker } from 'material-addons';
 import { createExpansionPanel } from 'material-addons/components/expansion-panel';
 import { createImageList } from 'material-addons/components/image-list';
+import { createLink } from 'material-addons/components/link';
 import { createLongList } from 'material-addons/components/long-list';
 import { createScrollArea } from 'material-addons/components/scroll-area';
 import { createSkeleton } from 'material-addons/components/skeleton';
@@ -222,6 +223,16 @@ function create(state: ComponentState) {
     case 'expansion-panel': return createExpansionPanel({ ...components['expansion-panel'].config(state), onChange: ({ open }) => message(open ? 'Panel expanded' : 'Panel collapsed') });
     case 'form': return createFormPreview(components.form.config(state), message);
     case 'image-list': return createImageList(components['image-list'].config(state));
+    case 'link': {
+      const link = createLink(components.link.config(state));
+      link.addEventListener('click', event => {
+        if (link.getAttribute('href')?.startsWith('#')) {
+          event.preventDefault();
+          message(`Navigated to ${link.getAttribute('href')}`);
+        }
+      });
+      return { element: link, destroy: () => link.remove() };
+    }
     case 'long-list': return createLongList(components['long-list'].config(state));
     case 'scroll-area': {
       const items = scrollAreaItems[scrollAreaContent(state)];
