@@ -1,3 +1,4 @@
+import { sortHeaderComponent } from './content/sort-header';
 import { durationPickerComponent } from './content/duration-picker';
 import { dateTimePickerComponent } from './content/date-time-picker';
 import { timeTextComponent } from './content/time-text';
@@ -20,6 +21,7 @@ import { transferListComponent } from './content/transfer-list';
 import { avatarGroupComponent } from './content/avatar-group';
 
 export const addons = {
+  'sort-header': sortHeaderComponent,
   'preview-card': previewCardComponent,
   'page-indicator': pageIndicatorComponent,
   'transfer-list': transferListComponent,

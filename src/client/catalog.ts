@@ -18,6 +18,7 @@ registerPage('catalog', (content, life) => {
     'page-indicator': () => import('./catalog/page-indicator'),
     'transfer-list': () => import('./catalog/transfer-list'),
     'avatar-group': () => import('./catalog/avatar-group'),
+    'sort-header': () => import('./catalog/sort-header'),
     'duration-picker': () => import('./catalog/duration-picker'),
     'date-time-picker': () => import('./catalog/date-time-picker'),
     'time-text': () => import('./catalog/time-text'),

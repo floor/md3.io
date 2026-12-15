@@ -37,6 +37,7 @@ const destinations = [{ value: 'inbox', label: 'Inbox', icon: symbols.inbox }, {
 const card = components.card.config({ title: 'A little time outside', subtitle: 'Find your next escape', content: '', media: false, actions: true, variant: 'elevated' });
 
 const visuals: Record<ComponentSlug, string> = {
+  'sort-header': '<div data-addon-example></div>',
   'preview-card': '<a class="text-link" href="/get-started/">Installation</a>',
   'page-indicator': '<div data-addon-example></div>',
   'transfer-list': '<div data-addon-example></div>',

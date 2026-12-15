@@ -1,3 +1,4 @@
+import { sortHeaderCode } from './content/sort-header';
 import { resolveTheme } from './theme-choice';
 import { codeWithTheme } from './theme-code';
 import type { ToolbarConfig, ToolbarButtonItem } from 'material/components/toolbar';
@@ -393,6 +394,7 @@ function trailingHandler(slug: ComponentSlug, state: ComponentState): { code: st
 }
 
 function buildComponentCode(slug: ComponentSlug, state: ComponentState): string {
+  if (slug === 'sort-header') return sortHeaderCode(state);
   if (slug === 'preview-card') {
     const { href, text } = previewCardLink(state);
     const config = components['preview-card'].config(state);
