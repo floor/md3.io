@@ -113,6 +113,8 @@ function initRailDrawer(rail: HTMLElement, life: PageLifecycle) {
       drawer.toggleAttribute('open', true);
       drawer.toggleAttribute('dense', true);
       wrap.append(drawer);
+    } else if (drawer.parentElement !== wrap) {
+      wrap.prepend(drawer);
     }
     const sameSection = drawerPanel.dataset.section === href;
     if (!sameSection) {
@@ -164,8 +166,10 @@ function initRailDrawer(rail: HTMLElement, life: PageLifecycle) {
     // then, and bring its row into view when the list is longer than the panel.
     if (!sameSection) {
       const current = drawer;
+      const currentWrap = wrap;
       requestAnimationFrame(() => {
         if (current.value !== marked) current.value = marked;
+        wireDrawerExpandAll(currentWrap);
         const row = current.shadowRoot?.querySelector<HTMLElement>('[aria-current="page"]');
         if (!row?.getClientRects().length) return;
         const pane = drawerPanel.getBoundingClientRect();

@@ -201,17 +201,20 @@ body {
     position: relative;
 }
 /* Sits at the right end of the first ("… overview") row, vertically centred on it,
-   scrolling with the drawer. Dense rows are 36px tall (2px top inset for the 32px xs button);
-   phone modal rows drop `dense` to 56px tall (12px top inset). */
+   aligned with the group chevrons' column, scrolling with the drawer. Dense rows are
+   36px tall (2px top inset for the 32px xs button; 14px end inset aligns with the
+   36px group toggle); phone modal rows drop `dense` to 56px tall (12px top inset,
+   25px end inset to align with the 56px group toggle). */
 .site-drawer-wrap > .site-drawer__expand-all {
     position: absolute;
     z-index: 1;
     inset-block-start: 2px;
-    inset-inline-end: 12px;
+    inset-inline-end: 14px;
 }
 @media (width < 600px) {
     .site-drawer-wrap > .site-drawer__expand-all {
         inset-block-start: 12px;
+        inset-inline-end: 25px;
     }
 }
 .site-drawer {
