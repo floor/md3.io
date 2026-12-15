@@ -1,85 +1,170 @@
 {
-  "material": "3.16.2",
-  "addons": "3.2.0",
-  "measured": "2026-11-24",
+  "material": "3.20.0",
+  "addons": "3.3.0",
+  "measured": "2026-12-15",
   "gzip": 9,
   "core": {
-    "factory": 15893,
-    "element": 20076
+    "factory": 17598,
+    "element": 23083
   },
   "components": {
-    "autocomplete": {
+    "sort-header": {
       "factory": {
-        "alone": 32559,
+        "alone": 34929,
+        "lazy": 8232,
+        "added": 27187
+      }
+    },
+    "preview-card": {
+      "factory": {
+        "alone": 31360,
         "lazy": 0,
-        "added": 24181
+        "added": 23228
+      }
+    },
+    "page-indicator": {
+      "factory": {
+        "alone": 30394,
+        "lazy": 0,
+        "added": 22347
+      }
+    },
+    "transfer-list": {
+      "factory": {
+        "alone": 38567,
+        "lazy": 0,
+        "added": 30355
       },
       "element": {
-        "alone": 26654,
+        "alone": 23214,
         "lazy": 0,
-        "added": 14168
+        "added": 9675
+      }
+    },
+    "avatar-group": {
+      "factory": {
+        "alone": 30526,
+        "lazy": 0,
+        "added": 22481
+      }
+    },
+    "duration-picker": {
+      "factory": {
+        "alone": 31471,
+        "lazy": 0,
+        "added": 23386
+      }
+    },
+    "date-time-picker": {
+      "factory": {
+        "alone": 76139,
+        "lazy": 0,
+        "added": 67388
+      }
+    },
+    "time-text": {
+      "factory": {
+        "alone": 30935,
+        "lazy": 0,
+        "added": 22873
+      },
+      "element": {
+        "alone": 14409,
+        "lazy": 0,
+        "added": 1329
       }
     },
     "avatar": {
       "factory": {
-        "alone": 18591,
+        "alone": 30071,
         "lazy": 0,
-        "added": 11411
+        "added": 22039
       },
       "element": {
-        "alone": 17757,
+        "alone": 20625,
         "lazy": 0,
-        "added": 6214
+        "added": 6951
       }
     },
     "colorpicker": {
       "factory": {
-        "alone": 36261,
-        "lazy": 0,
-        "added": 27357
+        "alone": 50659,
+        "lazy": 3776,
+        "added": 41331
       }
     },
     "expansion-panel": {
       "factory": {
-        "alone": 21962,
+        "alone": 33483,
         "lazy": 0,
-        "added": 14694
+        "added": 25308
       },
       "element": {
-        "alone": 19358,
+        "alone": 21485,
         "lazy": 0,
-        "added": 7864
+        "added": 7910
       }
     },
     "form": {
       "factory": {
-        "alone": 31712,
+        "alone": 44449,
         "lazy": 0,
-        "added": 24456
+        "added": 36302
+      }
+    },
+    "image-list": {
+      "factory": {
+        "alone": 31070,
+        "lazy": 0,
+        "added": 23000
+      },
+      "element": {
+        "alone": 14949,
+        "lazy": 0,
+        "added": 1862
+      }
+    },
+    "long-list": {
+      "factory": {
+        "alone": 43929,
+        "lazy": 6425,
+        "added": 35833
+      },
+      "element": {
+        "alone": 27973,
+        "lazy": 6425,
+        "added": 14908
+      }
+    },
+    "scroll-area": {
+      "factory": {
+        "alone": 32192,
+        "lazy": 0,
+        "added": 24156
       }
     },
     "skeleton": {
       "factory": {
-        "alone": 19456,
+        "alone": 30912,
         "lazy": 0,
-        "added": 12221
+        "added": 22826
       },
       "element": {
-        "alone": 10091,
+        "alone": 12015,
         "lazy": 0,
-        "added": 2016
+        "added": 2029
       }
     },
     "stepper": {
       "factory": {
-        "alone": 25297,
+        "alone": 37566,
         "lazy": 0,
-        "added": 17515
+        "added": 28952
       },
       "element": {
-        "alone": 28486,
-        "lazy": 0,
-        "added": 16472
+        "alone": 102160,
+        "lazy": 8986,
+        "added": 89683
       }
     }
   }

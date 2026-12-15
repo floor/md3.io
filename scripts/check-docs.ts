@@ -55,6 +55,7 @@ import { FRAMEWORKS } from '../src/shared/frameworks';
 import { compileFramework, errorLine } from './check-docs/compile';
 import { docsFigures, docsFigureCode, type DocsFigure } from '../src/server/docs-figures';
 import { checkDocsPages } from './check-docs-pages';
+import { docsPackageModules } from './check-docs/packages';
 import { svelteToTs, vueToTs, type Generated } from './check-docs/templates';
 
 const root = resolve(import.meta.dir, '..');
@@ -378,20 +379,10 @@ const transpiler = new Bun.Transpiler({ loader: 'ts', target: 'browser' });
 // TypeScript drops imports that only name types; JavaScript keeps every import
 const typescript = new Bun.Transpiler({ loader: 'ts', target: 'browser', trimUnusedImports: true });
 // Where each package's modules are served from, by the directories they resolve into
-const served = [
-  { url: '/material/', dirs: [resolve(mtrlDir, 'dist'), resolve(Bun.resolveSync('material', root), '..')] },
-  { url: '/addons/', dirs: [resolve(addonsDir, 'dist'), resolve(Bun.resolveSync('material-addons', root), '..')] },
-];
+const { served, moduleURL } = docsPackageModules(root);
 function browserModule(source: string, lang: string) {
-  return (lang === 'typescript' ? typescript : transpiler).transformSync(source).replace(/((?:from|import)\s*\(?\s*)(["'])(material(?:-addons)?(?:\/[^"']*)?)\2/g, (_, before: string, quote: string, specifier: string) => {
-    // Stylesheet imports are the bundler's; the page already has material's CSS, so they run as
-    // nothing. So does a .css file (the pre-upgrade stylesheet), which only styles elements
-    // before they are defined.
-    if (/^material(?:-addons)?\/(?:styles|themes)(?:\/|$)|\.css$/.test(specifier)) return `${before}${quote}data:text/javascript,${quote}`;
-    const file = Bun.resolveSync(specifier, root);
-    for (const { url, dirs } of served) for (const dir of dirs) if (file.startsWith(dir + '/')) return `${before}${quote}${url}${file.slice(dir.length + 1)}${quote}`;
-    throw new Error(`${specifier} resolves outside the served packages: ${file}`);
-  });
+  return (lang === 'typescript' ? typescript : transpiler).transformSync(source).replace(/((?:from|import)\s*\(?\s*)(["'])(material(?:-addons)?(?:\/[^"']*)?|vlist(?:\/[^"']*)?)\2/g,
+    (_, before: string, quote: string, specifier: string) => `${before}${quote}${moduleURL(specifier, root)}${quote}`);
 }
 
 const harness = `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="/material/styles.css"><link rel="stylesheet" href="/material/styles/scaffold.css"><link rel="stylesheet" href="/addons/styles.css"></head><body><script type="module">
@@ -645,16 +636,17 @@ async function checkBehaviour() {
         const file = Bun.file(resolve(addonsDir, 'dist', path.slice(8)));
         if (!(await file.exists())) return new Response('', { status: 404 });
         if (!path.endsWith('.mjs')) return new Response(file);
-        // Its material is ours, including subpaths (material/core/compose and the rest).
-        // The bundle is minified, so `from` and the quote may have no space. The file is
-        // the package export (core/compose → core/compose/index.js), not specifier + ".js".
-        return new Response((await file.text()).replace(/from\s*"(material(?:\/[^"]*)?)"/g, (_, spec: string) => {
-          if (/^material\/(?:styles|themes)(?:\/|$)/.test(spec)) return 'from "data:text/javascript,"';
-          const resolved = Bun.resolveSync(spec, addonsDir);
-          for (const { url, dirs } of served) for (const dir of dirs) if (resolved.startsWith(dir + '/')) return `from "${url}${resolved.slice(dir.length + 1)}"`;
-          throw new Error(`${spec} resolves outside the served packages: ${resolved}`);
-        }), { headers: { 'content-type': 'text/javascript' } });
+        // Resolve package imports from the importing package, including its vlist dependency.
+        return new Response((await file.text()).replace(/from\s*(["'])(material(?:\/[^"']*)?|vlist(?:\/[^"']*)?)\1/g,
+          (_, quote: string, spec: string) => `from ${quote}${moduleURL(spec, addonsDir)}${quote}`),
+          { headers: { 'content-type': 'text/javascript' } });
       }
+      if (path.startsWith('/vlist/')) {
+        const directory = served.find(pkg => pkg.url === '/vlist/')!.dirs[0]!;
+        const file = Bun.file(resolve(directory, path.slice('/vlist/'.length)));
+        if (await file.exists()) return new Response(file, { headers: { 'content-type': path.endsWith('.css') ? 'text/css' : 'text/javascript' } });
+      }
+
       // The app's images: a placeholder for every picture an example shows
       if (/\.(jpe?g|png|webp|gif|svg)$/i.test(path)) return new Response('<svg xmlns="http://www.w3.org/2000/svg" width="16" height="9"/>', { headers: { 'content-type': 'image/svg+xml' } });
       return new Response('', { status: 404 });

@@ -1,3 +1,4 @@
+import { supportsFramework } from '../shared/addons';
 import hljs from 'highlight.js/lib/core';
 import javascript from 'highlight.js/lib/languages/javascript';
 import typescript from 'highlight.js/lib/languages/typescript';
@@ -62,7 +63,7 @@ registerPage('playground', (content, life) => {
   life.events(frameworkChips)?.addEventListener('change', event => {
     const value = (event as CustomEvent<{ value?: unknown }>).detail?.value ?? frameworkChips!.value;
     const next = String(Array.isArray(value) ? value[0] ?? '' : value ?? '');
-    if (!FRAMEWORKS.some(f => f.id === next) || next === framework) return;
+    if (!FRAMEWORKS.some(f => f.id === next) || !supportsFramework(slug, next, !!element) || next === framework) return;
     // A framework chip changes what runs and what the code shows, not the view (the owner, 2026-11-26).
     selectFramework(next as Framework, false, true);
   });
@@ -71,7 +72,7 @@ registerPage('playground', (content, life) => {
   try {
     const saved = localStorage.getItem(FRAMEWORK_KEY) as Framework | null;
     // Vanilla by default; a framework chosen on any page is remembered.
-    framework = element && saved && FRAMEWORKS.some(f => f.id === saved) ? saved : 'vanilla';
+    framework = saved && FRAMEWORKS.some(f => f.id === saved) && supportsFramework(slug, saved, !!element) ? saved : 'vanilla';
   } catch { framework = 'vanilla'; }
 
   function currentCode(): { text: string; language: string } {
@@ -82,7 +83,7 @@ registerPage('playground', (content, life) => {
   // Only a choice made here is saved: a page without the element shows vanilla
   // without forgetting the framework picked elsewhere.
   function selectFramework(next: Framework, focus = false, save = false) {
-    framework = element || next === 'vanilla' ? next : 'vanilla';
+    framework = supportsFramework(slug, next, !!element) ? next : 'vanilla';
     // The chip set: its value is the framework (setting it to the same
     // value is a no-op, so the chips' own change does not loop back here).
     // Before the element is defined the property would shadow its setter: the

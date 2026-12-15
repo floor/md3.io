@@ -59,6 +59,10 @@ describe('preview update decision', () => {
 });
 
 describe('opt-in preview responses', () => {
+  test('the marker includes source add-ons only when present', () => {
+    expect(previewMarker(metadata)).toBe('<meta name="md3-preview" content="material 3.18.0-next.10; next 123abcd">');
+    expect(previewMarker({ ...metadata, addons: '3.20.0+abcdef12' })).toBe('<meta name="md3-preview" content="material 3.18.0-next.10; material-addons 3.20.0+abcdef12; next 123abcd">');
+  });
   test('the running version is escaped in the hero release button', async () => {
     const handler = createRequestHandler({ ...metadata, version: '3.18.0-next.1<img src=x onerror=alert(1)>' });
     const body = await (await handler(request('/'))).text();
@@ -139,7 +143,7 @@ describe('opt-in preview responses', () => {
       expect(value?.gitHead).toBe(pkg.md3PreviewCommit);
       const label = `${pkg.version}${pkg.version.includes('+') ? '.' : '+'}${pkg.md3PreviewCommit.slice(0, 8)}`;
       expect(value?.version).toBe(label);
-      expect(previewMarker(value!)).toContain(`material ${label}; next ${value!.sha}`);
+      expect(previewMarker(value!)).toBe(`<meta name="md3-preview" content="material ${label}${value!.addons ? `; material-addons ${value!.addons}` : ''}; next ${value!.sha}">`);
       return;
     }
     expect(calls).toBe(1);

@@ -1,3 +1,4 @@
+import { isAddon, supportsFramework } from '../shared/addons';
 // The playground's configuration panel on every component page: its controls as
 // material's own elements, rendered on the server with material/ssr
 // (`renderElement`, declarative shadow DOM, link mode) so the panel is styled
@@ -91,18 +92,18 @@ export function frameworkLogo(id: string): string {
  * Shared by the component playgrounds; `available` says which
  * frameworks a page offers (the others are disabled).
  */
-export function frameworkChips(available: (id: string) => boolean): string {
+export function frameworkChips(available: (id: string) => boolean, omitUnavailable = false): string {
   const chipLabel = (id: string, label: string) => id === 'vanilla' ? 'Factory' : label;
   return renderElement('m-chips', { selection: 'single', 'selection-required': true, scrollable: true, 'aria-label': 'Framework', class: 'framework-chips' },
-    FRAMEWORKS.map(({ id, label }) => `<m-chip value="${escape(id)}" icon="${escape(frameworkLogo(id))}"${available(id) ? '' : ' disabled'}>${escape(chipLabel(id, label))}</m-chip>`).join(''), renderStyles);
+    FRAMEWORKS.filter(({ id }) => !omitUnavailable || available(id)).map(({ id, label }) => `<m-chip value="${escape(id)}" icon="${escape(frameworkLogo(id))}"${available(id) ? '' : ' disabled'}>${escape(chipLabel(id, label))}</m-chip>`).join(''), renderStyles);
 }
 
 /**
  * The one framework chips row for every page type (component and documentation): the same markup, directly under the page's title and description.
  * The row carries the material scope and takes the site theme as it is parsed.
  */
-export function frameworkChipsRow(available: (id: string) => boolean, extraClass = ''): string {
-  return `<div class="framework-chips-row playground--material${extraClass ? ` ${extraClass}` : ''}"><script>(s => { const r = document.documentElement; s.dataset.theme = r.dataset.siteTheme || 'baseline'; s.dataset.themeMode = r.dataset.themeMode; })(document.currentScript.parentElement);</script>${frameworkChips(available)}</div>`;
+export function frameworkChipsRow(available: (id: string) => boolean, extraClass = '', omitUnavailable = false): string {
+  return `<div class="framework-chips-row playground--material${extraClass ? ` ${extraClass}` : ''}"><script>(s => { const r = document.documentElement; s.dataset.theme = r.dataset.siteTheme || 'baseline'; s.dataset.themeMode = r.dataset.themeMode; })(document.currentScript.parentElement);</script>${frameworkChips(available, omitUnavailable)}</div>`;
 }
 
 /** An icon's name as a select option reads it: calendarToday → calendar today, none → none. */
@@ -223,7 +224,7 @@ export function materialPanel(component: ComponentDefinition, slug: string, them
   // The vanilla entry reads Factory here: what it gives is the library's
   // factories (createButton()), the size readout's own word for it. Its id stays
   // 'vanilla', so a choice saved on another page still applies.
-  const frameworks = frameworkChips(id => hasElement || id === 'vanilla');
+  const frameworks = frameworkChips(id => supportsFramework(slug, id, hasElement), isAddon(slug));
   // Preview / Code.
   const tabs = renderElement('m-tabs', { value: 'live', 'aria-label': 'Playground view' },
     declaration('tab', 'live', 'Preview') + declaration('tab', 'code', 'Code'), renderStyles);

@@ -37,12 +37,21 @@ const destinations = [{ value: 'inbox', label: 'Inbox', icon: symbols.inbox }, {
 const card = components.card.config({ title: 'A little time outside', subtitle: 'Find your next escape', content: '', media: false, actions: true, variant: 'elevated' });
 
 const visuals: Record<ComponentSlug, string> = {
-  autocomplete: m('autocomplete', { label: 'Destination', 'open-on-focus': true },
-    ['Athens', 'Lisbon', 'Rome'].map(city => m('autocomplete-option', { value: city.toLowerCase() }, city)).join('')),
+  'sort-header': '<div data-addon-example></div>',
+  'preview-card': '<a class="text-link" href="/get-started/">Installation</a>',
+  'page-indicator': '<div data-addon-example></div>',
+  'transfer-list': '<div data-addon-example></div>',
+  'avatar-group': '<div data-addon-example></div>',
+  'duration-picker': '<div class="catalog-addon-fallback">Hours · minutes · seconds</div>',
+  'date-time-picker': '<div class="catalog-addon-fallback">Choose a date and time</div>',
+  'time-text': '<p>Lisbon time · ' + m('time-text', { locale: 'en-GB', 'time-zone': 'Europe/Lisbon', 'hour-cycle': 'h23' }) + '</p>',
   avatar: m('avatar', { variant: 'text', text: 'AL', label: 'Ada Lovelace', 'supporting-text': 'Editor' }),
   colorpicker: '<div class="catalog-addon-fallback">Violet · Ocean · Forest · Rose</div>',
   'expansion-panel': m('expansion-panel', { label: 'Delivery details' }, '<p>Your order arrives in two to four business days.</p>'),
   form: '<div class="catalog-addon-fallback">Event registration</div>',
+  'image-list': '<div class="catalog-addon-fallback">Walk photos</div>',
+  'long-list': '<div class="catalog-addon-fallback">Activity log</div>',
+  'scroll-area': '<div class="catalog-addon-fallback">Schedule sessions</div>',
   skeleton: m('skeleton', { variant: 'text', lines: 3, motion: 'wave' }),
   stepper: m('stepper', { value: 'store', 'label-placement': 'bottom', 'aria-label': 'Order pickup' },
     m('step', { value: 'store', label: 'Store' }, 'Choose a shop.') +
