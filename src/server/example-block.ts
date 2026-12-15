@@ -1,3 +1,4 @@
+import { isAddon, supportsFramework } from '../shared/addons';
 // The neutral `example` fence of the component docs: an example declared once, in
 // YAML, and rendered in every framework the site offers.
 //
@@ -215,7 +216,7 @@ export function exampleCode(block: ExampleBlock): ExampleCode {
   const code: ExampleCode['code'] = { vanilla: vanillaCode(block) };
   if (!meta) return { element: false, code };
   for (const { id } of FRAMEWORKS) {
-    if (id === 'vanilla') continue;
+    if (id === 'vanilla' || !supportsFramework(block.slug, id, !!meta)) continue;
     try {
       code[id] = frameworkCode(id, meta, block.config, { example: { handlers: block.handlers, actions: block.actions } });
     } catch (error) {
@@ -244,7 +245,7 @@ export function renderExample(source: string, framework?: Framework): string {
   const note = addon(slug)
     ? `<p class="framework-note">The ${addon(slug)!.name} uses the material-addons factory. The same Vanilla code works in any framework.</p>`
     : `<p class="framework-note">Web Components, React, Vue, Svelte and Solid come with the ${escapeHTML(componentName(slug).toLowerCase())} web component; the vanilla factory works in any of them today.</p>`;
-  const panels = FRAMEWORKS.filter(({ id }) => !framework || id === framework).map(({ id, label, language }) => {
+  const panels = FRAMEWORKS.filter(({ id }) => (!framework || id === framework) && (!isAddon(slug) || rendered.code[id] !== undefined)).map(({ id, label, language }) => {
     const code = rendered.code[id];
     const body = code !== undefined ? (id === 'vanilla' ? vanilla : highlight(code, language)) : `${vanilla}${note}`;
     return `<div class="doc-example__panel${framework ? ' doc-example__panel--fixed' : ''}"${framework ? '' : ` data-framework="${id}"`}><span class="doc-example__label">${framework === 'vanilla' ? 'Factory' : label}</span>${body}</div>`;
