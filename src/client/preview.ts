@@ -1,7 +1,6 @@
 import './carousel-engine';
 import { applyTheme } from './theme-sheets';
 import { createAvatar } from 'material-addons/components/avatar';
-import { createAutocomplete } from 'material-addons/components/autocomplete';
 import { createColorPicker } from 'material-addons';
 import { createExpansionPanel } from 'material-addons/components/expansion-panel';
 import { createSkeleton } from 'material-addons/components/skeleton';
@@ -172,7 +171,6 @@ function create(state: ComponentState) {
   const message = (value: string) => { if (instance === generation) report(value); };
   const sync = (values: ComponentState) => { if (instance === generation) syncValues(values); };
   switch (slug) {
-    case 'autocomplete': return createAutocomplete({ ...components.autocomplete.config(state), onSelect: ({ text }) => message(`Selected ${text}`) });
     case 'avatar': return createAvatar(components.avatar.config(state));
     case 'colorpicker': return createColorPicker(components.colorpicker.config(state));
     case 'expansion-panel': return createExpansionPanel({ ...components['expansion-panel'].config(state), onChange: ({ open }) => message(open ? 'Panel expanded' : 'Panel collapsed') });

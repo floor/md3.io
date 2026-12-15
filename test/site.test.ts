@@ -914,11 +914,10 @@ test('hidden sections are served for review but never linked or indexed', async 
   expect(components).not.toContain('content="noindex"');
 });
 
-test('the autocomplete preview loads the listbox sheet its popup is drawn with', async () => {
-  // .mtrl-listbox's sheet is optional (outside material's full stylesheet); without it the
-  // popup rendered as a bare browser popover.
-  const html = await (await handleRequest(new Request('http://localhost/preview/autocomplete/'))).text();
-  expect(html).toMatch(/href="\/dist\/material\/styles\/listbox(\.[a-f0-9]{10})?\.css"/);
+test('the removed autocomplete add-on no longer has a page or preview', async () => {
+  for (const path of ['/addons/autocomplete/', '/preview/autocomplete/']) {
+    expect((await handleRequest(new Request(`http://localhost${path}`))).status).toBe(404);
+  }
 });
 
 test('documents do not link into hidden sections', async () => {

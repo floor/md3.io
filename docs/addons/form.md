@@ -12,7 +12,7 @@ are `material`'s, such as [text fields](text-field.md), and M3's guidance for th
 applies.
 
 From **material-addons**, checked against 3.2.0. Form is factory-only; the package's
-Autocomplete, Avatar, Expansion panel, Skeleton and Stepper also have web components.
+Avatar, Expansion panel, Skeleton and Stepper also have web components.
 A form's layout names `material`'s factories, so these examples use plain JavaScript:
 the vanilla factory, which works in any framework.
 
