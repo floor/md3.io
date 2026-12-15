@@ -37,6 +37,7 @@ const destinations = [{ value: 'inbox', label: 'Inbox', icon: symbols.inbox }, {
 const card = components.card.config({ title: 'A little time outside', subtitle: 'Find your next escape', content: '', media: false, actions: true, variant: 'elevated' });
 
 const visuals: Record<ComponentSlug, string> = {
+  'duration-picker': '<div class="catalog-addon-fallback">Hours · minutes · seconds</div>',
   'date-time-picker': '<div class="catalog-addon-fallback">Choose a date and time</div>',
   'time-text': '<p>Lisbon time · ' + m('time-text', { locale: 'en-GB', 'time-zone': 'Europe/Lisbon', 'hour-cycle': 'h23' }) + '</p>',
   avatar: m('avatar', { variant: 'text', text: 'AL', label: 'Ada Lovelace', 'supporting-text': 'Editor' }),

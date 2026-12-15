@@ -1,3 +1,4 @@
+import { createDurationPicker } from 'material-addons/components/duration-picker';
 import { createDateTimePicker } from 'material-addons/components/date-time-picker';
 import { createTimeText } from 'material-addons/components/time-text';
 import './carousel-engine';
@@ -173,6 +174,7 @@ function create(state: ComponentState) {
   const message = (value: string) => { if (instance === generation) report(value); };
   const sync = (values: ComponentState) => { if (instance === generation) syncValues(values); };
   switch (slug) {
+    case 'duration-picker': return createDurationPicker({ ...components['duration-picker'].config(state), onChange: value => message(value === null ? 'Duration incomplete' : `Duration: ${value} seconds`) });
     case 'date-time-picker': return createDateTimePicker({ ...components['date-time-picker'].config(state), onChange: value => message(value ? `Selected ${value}` : 'Date and time incomplete') });
     case 'time-text': return createTimeText(components['time-text'].config(state));
     case 'avatar': return createAvatar(components.avatar.config(state));

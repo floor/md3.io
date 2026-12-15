@@ -1,3 +1,4 @@
+import { durationPickerComponent } from './content/duration-picker';
 import { dateTimePickerComponent } from './content/date-time-picker';
 import { timeTextComponent } from './content/time-text';
 import { colorpickerComponent } from './content/colorpicker';
@@ -8,6 +9,7 @@ import { stepperComponent } from './content/stepper';
 import { avatarComponent } from './content/avatar';
 
 export const addons = {
+  'duration-picker': durationPickerComponent,
   'date-time-picker': dateTimePickerComponent,
   'time-text': timeTextComponent,
   avatar: avatarComponent,
