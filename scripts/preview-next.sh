@@ -51,33 +51,60 @@ runtime=/home/admin/.bun/bin/bun
 npm_cli=/home/admin/.local/share/fnm/node-versions/v18.17.1/installation/lib/node_modules/npm/bin/npm-cli.js
 if [[ "${DRY_RUN:-}" = 1 ]]; then
   runtime=bun
-  phase=registry
-  next=$(npm view material@next version) || fail 'cannot read material@next.'
-  latest=$(npm view material@latest version) || fail 'cannot read material@latest.'
 else
-  [[ -x "$runtime" && -f "$npm_cli" ]] || fail 'managed Bun runtime or npm CLI is missing.'
-  phase=registry
-  next=$("$runtime" --bun "$npm_cli" view material@next version) || fail 'cannot read material@next.'
-  latest=$("$runtime" --bun "$npm_cli" view material@latest version) || fail 'cannot read material@latest.'
+  [[ -x "$runtime" ]] || fail 'managed Bun runtime is missing.'
 fi
+material_state=/home/floor/.md3io-next-material
+material_cache=/home/floor/.md3io-next-material-cache
+material_failure=/home/floor/.md3io-next-material-failure
 phase=decision
 recorded=
 [[ ! -f .preview-version ]] || recorded=$(cat .preview-version)
 remote_next=$(git ls-remote --exit-code origin refs/heads/next) || fail 'cannot read origin/next.'
 next_sha=${remote_next%%$'\t'*}
-decision=$("$runtime" "$script_dir/../src/server/preview-version.ts" "$next" "$latest" "$next_sha" "$recorded") || fail 'version decision failed.'
-IFS=$'\t' read -r action version tag reason <<<"$decision"
-echo "$action: material@$tag $version; $reason (md3.io next $next_sha)"
-[[ "$action" = build ]] || exit 0
-if [[ "${DRY_RUN:-}" = 1 ]]; then
-  integrity=$(npm view "material@$version" dist.integrity) || fail 'cannot read material integrity.'
+source_decision=$("$runtime" "$script_dir/../src/server/preview-version.ts" source "$material_state" "$material_failure" "$next_sha" "$recorded") || fail 'source decision failed.'
+material_commit=
+if [[ "$source_decision" != npm ]]; then
+  IFS=$'\t' read -r action material_commit dispatch_mtime failed_phase <<<"$source_decision"
+  tag=source
+  version=$material_commit
+  material_key=$material_commit
+  install_plan="build or reuse material-$material_commit.tgz; install it with bun add --ignore-scripts"
+  check_plan='verify bun.lock, the tarball SHA-512 and the installed material commit'
+  if [[ -n "$failed_phase" ]]; then
+    echo "skip: material $material_commit failed ($failed_phase); waiting for a new dispatch or a manual run"
+  else
+    echo "$action: material source $material_commit (md3.io next $next_sha)"
+  fi
 else
-  integrity=$("$runtime" --bun "$npm_cli" view "material@$version" dist.integrity) || fail 'cannot read material integrity.'
+  phase=registry
+  if [[ "${DRY_RUN:-}" = 1 ]]; then
+    next=$(npm view material@next version) || fail 'cannot read material@next.'
+    latest=$(npm view material@latest version) || fail 'cannot read material@latest.'
+  else
+    [[ -f "$npm_cli" ]] || fail 'managed npm CLI is missing.'
+    next=$("$runtime" --bun "$npm_cli" view material@next version) || fail 'cannot read material@next.'
+    latest=$("$runtime" --bun "$npm_cli" view material@latest version) || fail 'cannot read material@latest.'
+  fi
+  decision=$("$runtime" "$script_dir/../src/server/preview-version.ts" "$next" "$latest" "$next_sha" "$recorded") || fail 'version decision failed.'
+  IFS=$'\t' read -r action version tag reason <<<"$decision"
+  material_key=$version
+  install_plan="bun add --ignore-scripts --exact material@$version"
+  check_plan='verify bun.lock integrity against provenance'
+  echo "$action: material@$tag $version; $reason (md3.io next $next_sha)"
 fi
-phase=provenance
-expected_integrity=$("$runtime" "$script_dir/../src/server/preview-provenance.ts" verify "$version" "$integrity") || fail 'package provenance rejected; checkout unchanged.'
+[[ "$action" = build ]] || exit 0
+if [[ -z "$material_commit" ]]; then
+  if [[ "${DRY_RUN:-}" = 1 ]]; then
+    integrity=$(npm view "material@$version" dist.integrity) || fail 'cannot read material integrity.'
+  else
+    integrity=$("$runtime" --bun "$npm_cli" view "material@$version" dist.integrity) || fail 'cannot read material integrity.'
+  fi
+  phase=provenance
+  expected_integrity=$("$runtime" "$script_dir/../src/server/preview-provenance.ts" verify "$version" "$integrity") || fail 'package provenance rejected; checkout unchanged.'
+fi
 if [[ "${DRY_RUN:-}" = 1 ]]; then
-  printf '%s\n' "cd '$dir'" 'guard pm2-admin and require running md3.io-next' 'git fetch origin next' 'stage origin/next in a temporary worktree; keep the live checkout untouched' 'read the fetched full and short md3.io next SHAs' "bun add --ignore-scripts --exact material@$version" 'verify bun.lock integrity against provenance' 'bun run build in the candidate' 'probe the candidate on an ephemeral loopback port and require its marker' 'snapshot the previous commit, package files, dependencies and build' 'promote the complete candidate; restore and reload the snapshot on any failure' 'guard pm2-admin and require running md3.io-next' 'pm2 reload md3.io-next' "require HTTP 200 and the material $version / next revision meta marker from http://127.0.0.1:4301/" "write two lines (material $version, fetched md3.io next SHA) to .preview-version only after HTTP 200"
+  printf '%s\n' "cd '$dir'" 'guard pm2-admin and require running md3.io-next' 'git fetch origin next' 'stage origin/next in a temporary worktree; keep the live checkout untouched' 'read the fetched full and short md3.io next SHAs' "$install_plan" "$check_plan" 'bun run build in the candidate' 'probe the candidate on an ephemeral loopback port and require its marker' 'snapshot the previous commit, package files, dependencies and build' 'promote the complete candidate; restore and reload the snapshot on any failure' 'guard pm2-admin and require running md3.io-next' 'pm2 reload md3.io-next' "require HTTP 200 and the material identity / next revision meta marker from http://127.0.0.1:4301/" "write two lines (material $material_key, fetched md3.io next SHA) to .preview-version only after HTTP 200"
   exit 0
 fi
 phase=daemon-preflight
@@ -134,7 +161,12 @@ preview_reload_restored() {
 previous_commit=$(git rev-parse HEAD)
 previous_short=$(git rev-parse --short HEAD)
 [[ -d node_modules && ! -L node_modules && -d dist && ! -L dist && ! -L node_modules/material ]] || fail 'a regular last-good dependency and build tree is required.'
-previous_material=$("$bun" -e 'process.stdout.write(JSON.parse(await Bun.file("node_modules/material/package.json").text()).version)')
+previous_material=$("$bun" -e '
+  import { installedPreviewMaterial } from "./src/server/next-preview";
+  import { sourcePreviewVersion } from "./src/server/preview-version";
+  const pkg = installedPreviewMaterial(process.cwd());
+  console.log(pkg.md3PreviewCommit ? sourcePreviewVersion(pkg.version, pkg.md3PreviewCommit) : pkg.version);
+')
 previous_marker="<meta name=\"md3-preview\" content=\"material $previous_material; next $previous_short\">"
 # A down preview can heal from a fixed candidate. Its on-disk snapshot is still
 # preserved; the new candidate must pass the same probe before any promotion.
@@ -159,6 +191,10 @@ finish_preview() {
   trap - EXIT
   if [[ -n "$probe_pid" ]]; then kill "$probe_pid" 2>/dev/null || true; wait "$probe_pid" 2>/dev/null || true; fi
   if [[ $result != 0 && $complete != 1 ]]; then
+    if [[ "$phase" = material-source ]]; then
+      "$bun" "$script_dir/../src/server/preview-version.ts" source-failed "$material_failure" "$material_commit" "$phase" "$dispatch_mtime" ||
+        echo 'Could not record the failed material source build.' >&2
+    fi
     if preview_recover_failure "$result" "$phase" "$built_sha" "$version" "$dir" "$backup" "$previous_commit" "$previous_marker" "$promoted"; then recovered=1; fi
   fi
   if [[ -n "$stage" && ( $complete = 1 || $recovered = 1 || $promoted = 0 ) ]]; then
@@ -173,10 +209,19 @@ built_sha=$(git rev-parse origin/next)
 stage=$(mktemp -d "$dir/.preview-stage.XXXXXX")
 git worktree add --detach "$stage" "$built_sha"
 built_short=$(git -C "$stage" rev-parse --short HEAD)
-marker="<meta name=\"md3-preview\" content=\"material $version; next $built_short\">"
 phase=candidate-install
-(cd "$stage" && "$bun" install --frozen-lockfile --ignore-scripts && "$bun" add --ignore-scripts --exact "material@$version")
-"$bun" "$script_dir/../src/server/preview-provenance.ts" lock "$version" "$expected_integrity" "$stage/bun.lock"
+(cd "$stage" && "$bun" install --frozen-lockfile --ignore-scripts)
+if [[ -n "$material_commit" ]]; then
+  phase=material-source
+  artifact=$("$bun" "$script_dir/material-from-source.ts" build "$material_commit" "$material_cache")
+  IFS=$'\t' read -r tarball integrity <<<"$artifact"
+  phase=candidate-install
+  version=$("$bun" "$script_dir/material-from-source.ts" install "$material_commit" "$tarball" "$integrity" "$stage")
+else
+  (cd "$stage" && "$bun" add --ignore-scripts --exact "material@$version")
+  "$bun" "$script_dir/../src/server/preview-provenance.ts" lock "$version" "$expected_integrity" "$stage/bun.lock"
+fi
+marker="<meta name=\"md3-preview\" content=\"material $version; next $built_short\">"
 phase=candidate-build
 (cd "$stage" && "$bun" run build)
 phase=candidate-health
@@ -216,7 +261,7 @@ phase=live-health
 preview_health http://127.0.0.1:4301/ "$marker" 30 || fail 'promoted candidate failed its identity health check.'
 phase=record
 version_file="$stage/.new-preview-version"
-printf '%s\n' "$version" "$built_sha" > "$version_file"
+printf '%s\n' "$material_key" "$built_sha" > "$version_file"
 mv -f "$version_file" .preview-version
 complete=1
 echo "Preview material@$tag $version and md3.io next $built_sha answer 200; both recorded."

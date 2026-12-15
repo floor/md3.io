@@ -8,7 +8,7 @@ lead: The size of each component, tree-shaking and how to measure.
 # Bundle size
 
 material is tree-shakable: an app pays for the components it imports, and nothing else. Every
-figure on this page is material's own measurement for **material {{material.version}}**,
+figure on this page is material's own measurement for **material {{material.sizeVersion}}**,
 measured at commit `{{material.sizeCommit}}` on {{material.sizeDate}}.
 
 ## Size table
@@ -46,14 +46,14 @@ pays a fraction of that.
 
 ## Measuring
 
-The numbers come from material's own script, [`scripts/size.ts`](https://github.com/floor/material/blob/v{{material.version}}/scripts/size.ts),
+The numbers come from material's own script, [`scripts/size.ts`](https://github.com/floor/material/blob/v{{material.sizeVersion}}/scripts/size.ts),
 in the material repository:
 
 ```bash
 bun run size
 ```
 
-It writes [`SIZES.md`](https://github.com/floor/material/blob/v{{material.version}}/SIZES.md)
+It writes [`SIZES.md`](https://github.com/floor/material/blob/v{{material.sizeVersion}}/SIZES.md)
 with `bun run size --markdown > SIZES.md`, and material's CI fails when a row drifts from a
 fresh measurement, so the table at each release tag is that release's measurement. This site
 copies the table for the version it runs (`bun run sizes:sync`) and refuses to build while the

@@ -30,8 +30,8 @@ describe('material heap budgets', () => {
   test('the synced report matches the installed material or stays hidden for an unmatched preview', () => {
     const root = resolve(import.meta.dir, '..');
     const synced = JSON.parse(readFileSync(resolve(root, heapBudgetFile), 'utf8')) as { version: string };
-    const installed = JSON.parse(readFileSync(resolve(root, 'node_modules/material/package.json'), 'utf8')) as { version: string };
-    if (/-next\.\d+$/.test(installed.version) && synced.version !== installed.version) {
+    const installed = JSON.parse(readFileSync(resolve(root, 'node_modules/material/package.json'), 'utf8')) as { version: string; md3PreviewCommit?: string };
+    if ((installed.md3PreviewCommit || /-next\.\d+$/.test(installed.version)) && synced.version !== installed.version) {
       expect(loadHeapBudgets(installed.version)).toBeNull();
     } else {
       expect(synced.version).toBe(installed.version);

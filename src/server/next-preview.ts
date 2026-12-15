@@ -1,6 +1,28 @@
-import { readFileSync } from 'node:fs';
+import { lstatSync, readFileSync, realpathSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { sourcePreviewVersion } from './preview-version';
+
+export type PreviewMaterialManifest = { version: string; gitHead?: string; md3PreviewCommit?: string };
+export const validSourceCommit = (sha?: string): sha is string => typeof sha === 'string' && sha.length === 40 && /^[a-f0-9]{40}$/.test(sha);
+export function installedPreviewMaterial(root: string): PreviewMaterialManifest {
+  return JSON.parse(readFileSync(resolve(root, 'node_modules/material/package.json'), 'utf8')) as PreviewMaterialManifest;
+}
+
+function linkedMaterialCommit(root: string): string | undefined {
+  const pkg = resolve(root, 'node_modules/material');
+  if (!lstatSync(pkg).isSymbolicLink()) return;
+  try {
+    const linked = realpathSync(pkg);
+    if (execFileSync('git', ['rev-parse', '--show-toplevel'], { cwd: linked, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim() !== linked) return;
+    const commit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: linked, encoding: 'utf8' }).trim();
+    if (validSourceCommit(commit)) return commit;
+  } catch { /* A link can point at an extracted npm package. */ }
+}
+
+function previewMaterialSource(root: string, pkg: PreviewMaterialManifest): string | undefined {
+  return pkg.md3PreviewCommit ?? linkedMaterialCommit(root);
+}
 
 export type PreviewMetadata = { version: string; sha: string; gitHead?: string; published?: string };
 /**
@@ -15,8 +37,10 @@ const escape = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', '
 export async function loadPreviewMetadata(mode: string | undefined, fetcher: typeof fetch = fetch): Promise<PreviewMetadata | null> {
   if (mode !== 'next') return null;
   const root = resolve(import.meta.dir, '../..');
-  const pkg = JSON.parse(readFileSync(resolve(root, 'node_modules/material/package.json'), 'utf8')) as { version: string; gitHead?: string };
+  const pkg = installedPreviewMaterial(root);
   const sha = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
+  const source = previewMaterialSource(root, pkg);
+  if (source !== undefined) return { version: sourcePreviewVersion(pkg.version, source), sha, gitHead: source };
   const metadata: PreviewMetadata = { version: pkg.version, sha, .../^[a-f0-9]{40}$/i.test(pkg.gitHead ?? '') ? { gitHead: pkg.gitHead } : {} };
   try {
     const response = await fetcher('https://registry.npmjs.org/material', { signal: AbortSignal.timeout(5000), headers: { Accept: 'application/json' } });

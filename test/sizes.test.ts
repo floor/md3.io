@@ -10,8 +10,11 @@ import { elementMeta } from '../src/server/elements-meta';
 // data/sizes.json is written by `bun run sizes`: re-run it when mtrl changes version.
 describe('component sizes', () => {
   test('are measured on the installed mtrl', () => {
-    const { version } = JSON.parse(readFileSync('node_modules/material/package.json', 'utf8')) as { version: string };
-    expect(sizes.material).toBe(version);
+    const { version, md3PreviewCommit } = JSON.parse(readFileSync('node_modules/material/package.json', 'utf8')) as {
+      version: string; md3PreviewCommit?: string;
+    };
+    const publishedPin = JSON.parse(readFileSync('package.json', 'utf8')).dependencies.material;
+    expect(sizes.material).toBe(md3PreviewCommit ? publishedPin : version);
   });
 
   test('cover every component, for the factory and the element', () => {

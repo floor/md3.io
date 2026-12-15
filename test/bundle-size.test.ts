@@ -9,7 +9,10 @@ import { loadHeapBudgets } from '../src/server/material-heap-budgets';
 import { componentSlugs } from '../src/shared/components';
 import { isHiddenComponent } from '../src/shared/visibility';
 
-const version = JSON.parse(readFileSync(resolve(import.meta.dir, '../node_modules/material/package.json'), 'utf8')).version as string;
+const installed = JSON.parse(readFileSync(resolve(import.meta.dir, '../node_modules/material/package.json'), 'utf8'));
+const version = installed.md3PreviewCommit
+  ? JSON.parse(readFileSync(resolve(import.meta.dir, '../package.json'), 'utf8')).dependencies.material as string
+  : installed.version as string;
 const page = async (path: string) => (await handleRequest(new Request(`http://localhost${path}`))).text();
 
 describe('bundle size', () => {
@@ -33,7 +36,7 @@ describe('bundle size', () => {
   test('the Performance table uses its nearest heading as a focusable region name', async () => {
     const html = await page('/develop/performance/');
     const memoryTable = '<div class="md-table" tabindex="0" role="region" aria-label="Memory per component"><table>';
-    if (loadHeapBudgets(version)) {
+    if (loadHeapBudgets(installed.version)) {
       expect(html).toContain(memoryTable);
     } else {
       expect(html).not.toContain(memoryTable);

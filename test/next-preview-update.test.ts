@@ -1,8 +1,9 @@
 import { describe, expect, test } from 'bun:test';
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, symlinkSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { previewDecision } from '../src/server/preview-version';
+import { readMaterialRecord } from '../scripts/material-next-ref';
+import { previewDecision, previewSourceDecision, sourcePreviewVersion, writeSourceFailure } from '../src/server/preview-version';
 
 const sha = 'a'.repeat(40), other = 'b'.repeat(40);
 const next = '3.18.0-next.10', latest = '3.17.2';
@@ -37,6 +38,18 @@ describe('preview build inputs', () => {
   });
 });
 
+test('source decision uses both full revisions and replaces the npm record once', () => {
+  const running = record(sha, other);
+  expect(previewSourceDecision(sha, other, running)).toBe(false);
+  expect(previewSourceDecision(sha, other, running.trimEnd())).toBe(false);
+  expect(previewSourceDecision(other, other, running)).toBe(true);
+  expect(previewSourceDecision(sha, sha, running)).toBe(true);
+  expect(previewSourceDecision(sha, other, record(next, other))).toBe(true);
+  expect(previewSourceDecision(sha, other, running + 'extra\n')).toBe(true);
+  expect(() => previewSourceDecision('--help', other, running)).toThrow('full lowercase');
+  expect(sourcePreviewVersion('3.20.0', sha)).toBe('3.20.0+aaaaaaaa');
+});
+
 test('the actual shell decision block observes remote next and the two-line record', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'preview-inputs-'));
   const git = (...args: string[]) => {
@@ -51,13 +64,33 @@ test('the actual shell decision block observes remote next and the two-line reco
   git('remote', 'add', 'origin', dir);
   const source = readFileSync('scripts/preview-next.sh', 'utf8');
   const start = source.indexOf('\nrecorded=') + 1;
-  const end = source.indexOf('\nif [[ "${DRY_RUN:-}" = 1 ]]', start);
+  const end = source.indexOf('\n[[ "$action" = build ]]', start);
   expect(start).toBeGreaterThan(0); expect(end).toBeGreaterThan(start);
   // Only the real read/decision block: no install, provenance fetch, reset, PM2 or setup.
   const block = source.slice(start, end);
   const scriptDir = resolve('scripts');
+  const state = join(dir, '.material-sha');
+  const failure = join(dir, '.material-failure');
   const run = async (version: string) => {
-    const child = Bun.spawn(['bash', '-c', 'set -euo pipefail\nfail() { echo "$*" >&2; exit 1; }\nruntime="$1"\nscript_dir="$2"\nnext="$3"\nlatest="$4"\n' + block, 'fixture', process.execPath, scriptDir, version, latest], { cwd: dir, stdout: 'pipe', stderr: 'pipe' });
+    const prelude = `set -euo pipefail
+fail() { echo "$*" >&2; exit 1; }
+runtime="$1"
+script_dir="$2"
+registry_next="$3"
+registry_latest="$4"
+material_state="$5"
+material_failure="$6"
+DRY_RUN=1
+npm() {
+  case "$2" in
+    material@next) printf '%s\n' "$registry_next";;
+    material@latest) printf '%s\n' "$registry_latest";;
+    *) exit 1;;
+  esac
+}
+`;
+    const child = Bun.spawn(['bash', '-c', prelude + block, 'fixture', process.execPath, scriptDir, version, latest, state, failure],
+      { cwd: dir, stdout: 'pipe', stderr: 'pipe' });
     const [code, out, error] = await Promise.all([child.exited, new Response(child.stdout).text(), new Response(child.stderr).text()]);
     expect(error).toBe('');
     return { code, out };
@@ -72,6 +105,40 @@ test('the actual shell decision block observes remote next and the two-line reco
   writeFileSync(join(dir, '.preview-version'), record('3.18.0-next.9', git('rev-parse', 'next')));
   expect((await run(next)).out).toContain('build: material@next');
   expect((await run(latest)).out).toContain(`build: material@latest ${latest}`);
+  writeFileSync(state, `${sha}\n`);
+  utimesSync(state, 1_000, 1_000);
+  expect((await run('invalid npm response')).out).toContain(`build: material source ${sha}`);
+  const attemptedDispatch = readMaterialRecord(state)!;
+  writeSourceFailure(failure, sha, 'material-source', String(attemptedDispatch.mtimeNs));
+  const skipped = { code: 0, out: expect.stringContaining(
+    `skip: material ${sha} failed (material-source); waiting for a new dispatch or a manual run`,
+  ) };
+  expect(await run('invalid npm response')).toMatchObject(skipped);
+
+  // The new dispatch can land before the earlier build writes its failure marker.
+  utimesSync(state, 1_001, 1_001);
+  writeSourceFailure(failure, sha, 'material-source', String(attemptedDispatch.mtimeNs));
+  expect((await run('invalid npm response')).out).toContain(`build: material source ${sha}`);
+  writeSourceFailure(failure, sha, 'material-source', String(readMaterialRecord(state)!.mtimeNs));
+  expect(await run('invalid npm response')).toMatchObject(skipped);
+
+  // A different SHA is eligible even when its state has an older timestamp.
+  writeFileSync(state, `${other}\n`);
+  utimesSync(state, 999, 999);
+  expect((await run('invalid npm response')).out).toContain(`build: material source ${other}`);
+  writeFileSync(state, `${sha}\n`);
+  writeFileSync(join(dir, '.preview-version'), record(sha, git('rev-parse', 'next')));
+  expect((await run('invalid npm response')).out).toContain(`skip: material source ${sha}`);
+});
+
+test('a symlink cannot be used as a material failure marker', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'preview-failure-'));
+  const failure = join(dir, 'failure');
+  const target = join(dir, 'target');
+  writeFileSync(target, 'untouched');
+  symlinkSync(target, failure);
+  expect(() => writeSourceFailure(failure, sha, 'material-source', '1000')).toThrow();
+  expect(readFileSync(target, 'utf8')).toBe('untouched');
 });
 
 test('reset, provenance, lock validation and healthy state recording use the selected inputs', () => {
@@ -80,6 +147,8 @@ test('reset, provenance, lock validation and healthy state recording use the sel
   expect(source).toContain('git worktree add --detach');
   expect(source).toContain('git reset --hard "$built_sha"');
   expect(source).toContain('phase=candidate-health');
+  expect(source).toContain('if [[ "$phase" = material-source ]]; then');
+  expect(source).toContain('source-failed "$material_failure" "$material_commit" "$phase" "$dispatch_mtime"');
   expect(source).toContain('preview_recover_failure');
   expect(source).not.toContain('origin/main');
   expect(source).not.toContain('git fetch origin main');
@@ -89,7 +158,7 @@ test('reset, provenance, lock validation and healthy state recording use the sel
   expect(source).toContain('md3-preview');
   expect(source).toContain('material $version; next $built_short');
   expect(source).not.toContain('Preview: material $version</strong>');
-  expect(source).toContain('printf \'%s\\n\' "$version" "$built_sha" > "$version_file"');
+  expect(source).toContain('printf \'%s\\n\' "$material_key" "$built_sha" > "$version_file"');
   expect(source.indexOf('verify "$version"')).toBeLessThan(source.indexOf('\ngit fetch origin next'));
-  expect(source.indexOf('printf \'%s\\n\' "$version" "$built_sha"')).toBeGreaterThan(source.indexOf('phase=live-health'));
+  expect(source.indexOf('printf \'%s\\n\' "$material_key" "$built_sha"')).toBeGreaterThan(source.indexOf('phase=live-health'));
 });
