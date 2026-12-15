@@ -72,10 +72,12 @@ describe('the JavaScript code read as data', () => {
     expect((globalThis as Record<string, unknown>).md3EditExecuted).toBeUndefined();
   });
 
-  test('what the reader cannot take refuses: an unknown identifier, a template literal with ${}, a member value', () => {
+  test('what the reader cannot take refuses: an unknown identifier, a template literal with ${}, a member value, a computed value', () => {
     expect(read(setVanilla.replace("size: 'M'", 'size: mysteryIcon'))).toEqual({ reason: 'an unknown identifier (mysteryIcon)' });
     expect(read(setVanilla.replace("ariaLabel: 'Volume'", 'ariaLabel: `Vol${ume}`'))).toEqual({ reason: 'a template literal with ${…}' });
     expect(read(setVanilla.replace('value: 60', 'value: volumeSlider.max'))).toEqual({ reason: 'a member value (volumeSlider.max)' });
+    // The dialog's hero code builds its options with a map: a computed value, however plain the rest is.
+    expect(read(setVanilla.replace('min: 0,', "options: ['None', 'Bright'].map(label => ({ label })),\n  min: 0,"))).toEqual({ reason: 'a computed value' });
   });
 
   test('a code with no factory call to apply refuses, and one an unknown factory names', () => {

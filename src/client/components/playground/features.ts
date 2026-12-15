@@ -503,7 +503,7 @@ export const withCodeView = (config: ResolvedPlaygroundConfig) => <T extends Par
     if (shown === isCodeShown()) return;
     const pre = shownPre();
     const before = pre ? applied.get(pre) : null;
-    const reason = !shown && pre ? refusalOf(pre, pre.textContent ?? '') : null;
+    const reason = !shown && pre && pre.textContent !== served.get(pre) ? refusalOf(pre, pre.textContent ?? '') : null;
     if (reason !== null) {
       if (refused?.pre !== pre || refused.code !== pre.textContent) {
         refused = { pre, code: pre.textContent ?? '' };

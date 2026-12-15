@@ -120,6 +120,7 @@ const readArray = (text: string, start: number, icons: ReadonlyMap<string, strin
     const read = readValue(text, pos, icons, locals);
     value.push(read.value);
     pos = skipBlank(text, read.end);
+    if (text[pos] === '.') refuse('a computed value');
     if (text[pos] === ',') { pos = skipBlank(text, pos + 1); if (text[pos] === ']') return { value, end: pos + 1 }; continue; }
     if (text[pos] === ']') return { value, end: pos + 1 };
     refuse('a syntax error');
@@ -149,6 +150,7 @@ const readObject = (text: string, start: number, icons: ReadonlyMap<string, stri
     const read = readValue(text, pos + 1, icons, locals);
     value[name] = read.value;
     pos = skipBlank(text, read.end);
+    if (text[pos] === '.') refuse('a computed value');
     if (text[pos] === ',') { pos = skipBlank(text, pos + 1); if (text[pos] === '}') return { value, end: pos + 1 }; continue; }
     if (text[pos] === '}') return { value, end: pos + 1 };
     refuse('a syntax error');
