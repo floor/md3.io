@@ -6,16 +6,16 @@ const collections = ['harbour', 'botanical'] as const;
 
 const photoSets: Record<typeof collections[number], readonly [id: number, caption: string][]> = {
   harbour: [
-    [1015, 'Fjord crossing'],
-    [1016, 'Canyon ridge'],
-    [1018, 'Highland pass'],
-    [1036, 'Winter ridge'],
+    [68, 'Harbor pier'],
+    [141, 'Golden hills'],
+    [191, 'Alpine pass'],
+    [1037, 'Half Dome sunrise'],
   ],
   botanical: [
-    [958, 'Greenhouse ferns'],
+    [958, 'Succulents'],
     [530, 'Sunlit foliage'],
-    [106, 'Spring blossoms'],
-    [803, 'Forest canopy'],
+    [106, 'Frangipani blooms'],
+    [803, 'Tropical moss'],
   ],
 };
 
