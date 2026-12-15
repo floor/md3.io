@@ -134,7 +134,6 @@ function initRailDrawer(rail: HTMLElement, life: PageLifecycle) {
         btn.className = 'site-drawer__expand-all';
         btn.setAttribute('variant', 'standard');
         btn.setAttribute('size', 'xs');
-        btn.setAttribute('width', 'narrow');
         btn.setAttribute('aria-label', 'Expand all');
         btn.setAttribute('icon', symbols.unfoldMore);
         const tip = document.createElement('m-tooltip');

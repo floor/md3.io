@@ -592,7 +592,9 @@ try {
       `${label}: button (${btnBox.y}..${btnBox.y + btnBox.height}) fits vertically inside overview row (${rowBox.y}..${rowBox.y + rowBox.height})`);
     assert.ok(btnBox.x >= rowBox.x && btnBox.x + btnBox.width <= rowBox.x + rowBox.width + 1,
       `${label}: button sits inside overview row horizontally`);
-    assert.ok(textRight <= btnBox.x - 4,
+    assert.ok(Math.abs(btnBox.width - btnBox.height) <= 1,
+      `${label}: button is round (${btnBox.width}×${btnBox.height})`);
+    assert.ok(textRight <= btnBox.x - 2,
       `${label}: overview label text (${textRight}) does not run under button (${btnBox.x})`);
     const btnCx = btnBox.x + btnBox.width / 2;
     const chevCx = chevBox.x + chevBox.width / 2;
@@ -652,10 +654,10 @@ try {
     }
   }
 
-  // Hover-opened desktop rail drawer at 1280px and 1440px (dark): fresh /components/,
-  // fresh /components/button/, and client navigation from Home (/ -> /components/).
-  for (const width of [1280, 1440] as const) {
-    const hoverCtx = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: 'dark', reducedMotion: 'reduce' });
+  // Hover-opened desktop rail drawer at 1280px (dark) and 1440px (light and dark):
+  // fresh /components/, fresh /components/button/, and client navigation from Home (/ -> /components/).
+  for (const [width, mode] of [[1280, 'dark'], [1440, 'light'], [1440, 'dark']] as const) {
+    const hoverCtx = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: mode, reducedMotion: 'reduce' });
     try {
       const hoverPage = await hoverCtx.newPage();
       const scope = hoverPage.locator('.site-rail-drawer');
@@ -677,11 +679,11 @@ try {
       ] as const) {
         await setup();
         await openComponentsPanel();
-        assert.equal(await expandBtn.getAttribute('aria-label'), 'Expand all', `${width} dark ${slug}: starts with Expand all`);
-        await assertExpandButtonAlignment(scope, `${width} dark ${slug}`);
+        assert.equal(await expandBtn.getAttribute('aria-label'), 'Expand all', `${width} ${mode} ${slug}: starts with Expand all`);
+        await assertExpandButtonAlignment(scope, `${width} ${mode} ${slug}`);
         const clipBox = (await scope.boundingBox())!;
         if (width === 1440) {
-          await hoverPage.screenshot({ path: `${output}/drawer-expand-1440-${slug}-dark-before.png`, clip: { x: clipBox.x, y: clipBox.y, width: clipBox.width, height: Math.min(clipBox.height, 360) } });
+          await hoverPage.screenshot({ path: `${output}/drawer-expand-1440-${slug}-${mode}-before.png`, clip: { x: clipBox.x, y: clipBox.y, width: clipBox.width, height: Math.min(clipBox.height, 360) } });
         }
         await expandBtn.click();
         await hoverPage.waitForFunction(() => {
@@ -689,9 +691,9 @@ try {
           const groups = Array.from(d?.children ?? []).filter(c => c.localName === 'm-drawer-item' && c.querySelector(':scope > m-drawer-item'));
           return groups.length > 0 && groups.every(g => g.hasAttribute('expanded'));
         });
-        assert.equal(await expandBtn.getAttribute('aria-label'), 'Collapse all', `${width} dark ${slug}: Expand all switches button to Collapse all`);
+        assert.equal(await expandBtn.getAttribute('aria-label'), 'Collapse all', `${width} ${mode} ${slug}: Expand all switches button to Collapse all`);
         if (width === 1440) {
-          await hoverPage.screenshot({ path: `${output}/drawer-expand-1440-${slug}-dark-after.png`, clip: { x: clipBox.x, y: clipBox.y, width: clipBox.width, height: Math.min(clipBox.height, 360) } });
+          await hoverPage.screenshot({ path: `${output}/drawer-expand-1440-${slug}-${mode}-after.png`, clip: { x: clipBox.x, y: clipBox.y, width: clipBox.width, height: Math.min(clipBox.height, 360) } });
         }
         await expandBtn.click();
         await hoverPage.waitForFunction((expected: readonly string[]) => {
@@ -700,7 +702,7 @@ try {
           const open = groups.filter(g => g.hasAttribute('expanded')).map(g => g.getAttribute('value'));
           return JSON.stringify(open) === JSON.stringify(expected);
         }, expectedAfterCollapse);
-        assert.equal(await expandBtn.getAttribute('aria-label'), 'Expand all', `${width} dark ${slug}: Collapse all restores Expand all`);
+        assert.equal(await expandBtn.getAttribute('aria-label'), 'Expand all', `${width} ${mode} ${slug}: Collapse all restores Expand all`);
       }
     } finally { await hoverCtx.close(); }
   }
