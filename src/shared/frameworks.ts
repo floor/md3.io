@@ -1,3 +1,4 @@
+import { supportsFramework } from './addons';
 import { codeWithTheme } from './theme-code';
 // The playground's code in every framework, for components that exist as web components.
 //
@@ -1257,6 +1258,7 @@ function unthemedFrameworkCode(framework: Exclude<Framework, 'vanilla'>, meta: E
 }
 
 export function frameworkCode(framework: Exclude<Framework, 'vanilla'>, meta: ElementMeta, config: Config, context: CodeContext): string {
+  if (meta.library === 'material-addons' && !supportsFramework(meta.name, framework)) throw new Error(`${meta.name} does not export a ${framework} adapter`);
   const code = unthemedFrameworkCode(framework, meta, config, context);
   return context.example ? code : codeWithTheme(framework, code, context);
 }

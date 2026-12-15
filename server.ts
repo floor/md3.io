@@ -1,3 +1,4 @@
+import { supportsFramework } from './src/shared/addons';
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { loadPreviewMetadata, previewResponse, type PreviewMetadata } from './src/server/next-preview';
 import { previewToolbar } from './src/server/preview-toolbar';
@@ -723,7 +724,7 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
     response = page(path, `${component.name}: ${componentTabLabels[tab]} — material`, tab === 'develop' ? `${component.name} API: options, methods, events and examples, for vanilla JS, Web Components, React, Vue, Svelte and Solid. Material Design 3 for the web.` : `How the ${component.name} page in Material Design 3 works with a keyboard and a screen reader: its roles, names and focus, in the material library.`, 'component-tab', {
       slug, componentHeader: componentHeader(slug, tab),
       // The framework switcher heads every tab, icons only, at the right.
-      frameworksRow: frameworkChipsRow(() => true, 'docs-frameworks component-frameworks'),
+      frameworksRow: frameworkChipsRow(id => !isAddon(slug) || supportsFramework(slug, id, !!elementMeta(slug)), 'docs-frameworks component-frameworks', isAddon(slug)),
       html: tab === 'develop' ? document.develop : withFigures(slug, document.accessibility),
       // Its sections, or the section itself where it has none.
       toc: tab === 'develop' ? [...document.developToc] : accessibilitySpec(slug) ? headingsToc(document.accessibility).filter(({ level }) => level > 2).map(({ id, title }) => ({ id, title })) : [{ id: 'accessibility', title: 'Accessibility' }],
