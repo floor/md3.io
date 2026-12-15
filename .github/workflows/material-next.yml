@@ -1,0 +1,33 @@
+# floor/material dispatches material-next-pushed with { commit, runId }; only commit is consumed.
+name: Material next
+on:
+  repository_dispatch:
+    types: [material-next-pushed]
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Full commit SHA from material next
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: md3io-material-next
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    if: github.repository == 'floor/md3.io' && github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, md3io-release]
+    timeout-minutes: 30
+    steps:
+      - name: Check out the trusted preview tools
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Verify the revision and update the preview
+        env:
+          MATERIAL_NEXT_SHA: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.commit || inputs.commit }}
+        run: bun scripts/material-next-dispatch.ts
