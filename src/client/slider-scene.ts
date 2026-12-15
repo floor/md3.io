@@ -51,7 +51,7 @@ export function createSliderScene(
     const value = control.getValue();
     const second = control.getSecondValue();
     // The value control is 0-100; a centred slider is shifted onto -50..50.
-    const offset = state.variant === 'centered' ? 50 : 0;
+    const offset = state.configuration === 'centered' ? 50 : 0;
     sync({ value: String(value + offset), ...(second !== null ? { secondValue: String(second) } : {}) });
     message(second === null ? `Value: ${value}` : `Range: ${value}–${second}`);
     for (const fn of listeners) fn(value, second);
