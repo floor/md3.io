@@ -35,7 +35,9 @@ try {
   /** What every named control shows on the page, read the way a person sees it. */
   function readShown(keys: readonly string[]) {
     return page.evaluate(names => Object.fromEntries(names.map(key => {
-      const elements = [...document.querySelectorAll<Element>(`[name="${key}"]`)];
+      // Shell metadata can share a name (notably description); read only playground controls.
+      const playground = document.querySelector('#configuration')!.closest('.playground')!;
+      const elements = [...playground.querySelectorAll<Element>(`[name="${key}"]`)];
       const checkboxes = elements.filter((element): element is HTMLInputElement => element instanceof HTMLInputElement && element.type === 'checkbox');
       if (checkboxes.length) return [key, checkboxes[0]!.checked];
       // The pilot's Button page renders its toggles as m-switch hosts, whose
