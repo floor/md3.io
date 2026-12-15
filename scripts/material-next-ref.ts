@@ -7,6 +7,9 @@ import { dirname, join, resolve } from 'node:path';
 
 export const materialNextClone = '/home/floor/material-next';
 export const materialNextState = '/home/floor/.md3io-next-material';
+export const addonsMainClone = '/home/floor/material-addons-main';
+const addonsRef = 'refs/remotes/origin/main';
+const addonsOrigins = /^(https:\/\/github\.com\/floor\/material-addons|git@github\.com:floor\/material-addons)(\.git)?$/;
 const nextRef = 'refs/remotes/origin/next';
 const materialOrigins = /^(https:\/\/github\.com\/floor\/material|git@github\.com:floor\/material)(\.git)?$/;
 
@@ -43,11 +46,26 @@ export function isAncestor(directory: string, ancestor: string, revision: string
 }
 
 export function requireOnMaterialNext(directory: string, input: unknown): string {
+  return requireOnRef(directory, input, nextRef, 'material next');
+}
+
+function requireOnRef(directory: string, input: unknown, ref: string, label: string): string {
   const sha = materialSha(input);
-  if (previewGit(directory, 'cat-file', '-t', sha) !== 'commit' || !isAncestor(directory, sha, nextRef)) {
-    throw new Error('The requested commit is outside material next.');
+  if (previewGit(directory, 'cat-file', '-t', sha) !== 'commit' || !isAncestor(directory, sha, ref)) {
+    throw new Error(`The requested commit is outside ${label}.`);
   }
   return sha;
+}
+
+export function requireOnAddonsMain(directory: string, input: unknown): string {
+  return requireOnRef(directory, input, addonsRef, 'material-addons main');
+}
+
+export function fetchAddonsMain(directory: string, input: unknown): string {
+  const sha = materialSha(input);
+  requireClone(directory, addonsOrigins);
+  previewGit(directory, 'fetch', '--no-tags', '--no-recurse-submodules', 'origin', `+refs/heads/main:${addonsRef}`);
+  return requireOnAddonsMain(directory, sha);
 }
 
 export function fetchMaterialNext(directory: string, input: unknown): string {

@@ -7,6 +7,7 @@ import { resolve, join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { chromium, type Browser } from 'playwright';
 import { handleRequest } from '../server';
+import { installedPreviewAddons } from '../src/server/next-preview';
 import { refreshReleases } from '../src/server/releases';
 
 const root = resolve(import.meta.dir, '..');
@@ -137,7 +138,10 @@ try {
       assert.equal(await page.locator('.next-preview-banner').count(), 0);
       if (site === 'preview') {
         assert.equal(response!.headers()['x-robots-tag'], 'noindex');
-        assert.match(await page.locator('meta[name="md3-preview"]').getAttribute('content') ?? '', new RegExp(`^material ${runningVersion.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\; next [a-f0-9]{7,40}$`));
+        const marker = await page.locator('meta[name="md3-preview"]').getAttribute('content') ?? '';
+        const addons = installedPreviewAddons(root);
+        assert.ok(marker.startsWith(`material ${runningVersion}${addons ? `; material-addons ${addons}` : ''}; next `), marker);
+        assert.match(marker.split('; next ').at(-1) ?? '', /^[a-f0-9]{7,40}$/);
         assert.equal(await page.locator('.home-hero__preview-info').count(), 0);
         assert.equal((await page.locator('.hero__release [data-release="next"]').innerText()).trim(), runningVersion);
         assert.equal(await page.locator('.site-footer').getByRole('link', { name: 'Report an issue' }).getAttribute('href'), 'https://github.com/floor/material/issues/new/choose');
