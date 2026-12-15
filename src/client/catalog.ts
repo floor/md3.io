@@ -14,6 +14,7 @@ import type { ComponentSlug } from '../shared/components';
 import { registerPage } from './page-lifecycle';
 registerPage('catalog', (content, life) => {
   const modules: Record<ComponentSlug, () => Promise<{ define: (visual: Element) => void | (() => void) }>> = {
+    'preview-card': () => import('./catalog/preview-card'),
     avatar: () => import('./catalog/avatar'),
     colorpicker: () => import('./catalog/colorpicker'),
     'expansion-panel': () => import('./catalog/expansion-panel'),

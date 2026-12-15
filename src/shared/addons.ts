@@ -5,7 +5,10 @@ import { skeletonComponent } from './content/skeleton';
 import { stepperComponent } from './content/stepper';
 import { avatarComponent } from './content/avatar';
 
+import { previewCardComponent } from './content/preview-card';
+
 export const addons = {
+  'preview-card': previewCardComponent,
   avatar: avatarComponent,
   colorpicker: colorpickerComponent,
   'expansion-panel': expansionPanelComponent,

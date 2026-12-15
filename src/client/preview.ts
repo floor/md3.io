@@ -1,5 +1,7 @@
 import './carousel-engine';
 import { applyTheme } from './theme-sheets';
+import { createPreviewCard } from 'material-addons/components/preview-card';
+import { previewCardLink } from '../shared/content/preview-card';
 import { createAvatar } from 'material-addons/components/avatar';
 import { createColorPicker } from 'material-addons';
 import { createExpansionPanel } from 'material-addons/components/expansion-panel';
@@ -171,6 +173,19 @@ function create(state: ComponentState) {
   const message = (value: string) => { if (instance === generation) report(value); };
   const sync = (values: ComponentState) => { if (instance === generation) syncValues(values); };
   switch (slug) {
+    case 'preview-card': {
+      const link = previewCardLink(state);
+      const host = document.createElement('div');
+      const trigger = document.createElement('a');
+      trigger.className = 'text-link';
+      trigger.href = link.href;
+      trigger.textContent = link.text;
+      trigger.target = '_blank';
+      trigger.rel = 'noopener';
+      host.append(trigger);
+      const preview = createPreviewCard({ ...components['preview-card'].config(state), trigger });
+      return { element: host, destroy: () => { preview.destroy(); host.remove(); } };
+    }
     case 'avatar': return createAvatar(components.avatar.config(state));
     case 'colorpicker': return createColorPicker(components.colorpicker.config(state));
     case 'expansion-panel': return createExpansionPanel({ ...components['expansion-panel'].config(state), onChange: ({ open }) => message(open ? 'Panel expanded' : 'Panel collapsed') });

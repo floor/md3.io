@@ -138,6 +138,8 @@ const materialComponents = {
   tooltip: tooltipComponent,
   scaffold: scaffoldComponent,
 };
+import { previewCardLink } from './content/preview-card';
+
 export const components = { ...materialComponents, ...addons };
 export type ComponentSlug = keyof typeof components;
 /** Site status, independent of the installed Material factory/module names. */
@@ -391,6 +393,26 @@ function trailingHandler(slug: ComponentSlug, state: ComponentState): { code: st
 }
 
 function buildComponentCode(slug: ComponentSlug, state: ComponentState): string {
+  if (slug === 'preview-card') {
+    const { href, text } = previewCardLink(state);
+    const config = components['preview-card'].config(state);
+    return `import { createPreviewCard } from 'material-addons/components/preview-card';
+import 'material/styles/base';
+import 'material-addons/styles';
+
+`
+      + `const trigger = document.createElement('a');
+trigger.href = ${JSON.stringify(href)};
+trigger.textContent = ${JSON.stringify(text)};
+document.body.append(trigger);
+
+`
+      + `const previewCard = createPreviewCard({ trigger, title: ${JSON.stringify(config.title)}, description: ${JSON.stringify(config.description)} });
+
+// When removing the preview:
+// previewCard.destroy();
+`;
+  }
   if (slug === 'form') return formSnippet(components.form.config(state));
   if (slug === 'stepper') return stepperDemoCode('vanilla', components.stepper.config(state), { theme: String(state.theme), mode: String(state.mode) });
   if (components[slug].group === 'Navigation') return navigationCode(slug, state);
