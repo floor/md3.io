@@ -2,18 +2,19 @@
  "schema": 1,
  "note": "unique md.comp.* token keys across the per-family files; each key is owned and counted once",
  "material": {
-  "commit": "d58114507f9648d52416395b7ba9d412519e09a8"
+  "commit": "81d113e8d03522b8d5450deb2b4858e430fec1ae",
+  "branch": "v3.19.0"
  },
- "generatedAt": "2026-12-13T19:35:06Z",
+ "generatedAt": "2026-12-15T00:10:52Z",
  "totals": {
-  "match": 3687,
-  "candidate": 256,
-  "differs": 18,
-  "notYetMeasured": 49,
+  "match": 3816,
+  "candidate": 134,
+  "differs": 53,
+  "notYetMeasured": 0,
   "notMeasurable": 87,
-  "notImplemented": 409,
+  "notImplemented": 416,
   "acceptedDeviation": 32,
-  "measured": 3961,
+  "measured": 4003,
   "denominator": 4538,
   "excludedNotApplicable": 142,
   "excludedNoValue": 51
@@ -21,9 +22,9 @@
  "compose": {
   "version": "1.5.0",
   "date": "2026-11-18",
-  "match": 833,
-  "differs": 38,
-  "declared": 354,
+  "match": 835,
+  "differs": 35,
+  "declared": 355,
   "candidate": 0,
   "notYetMeasured": 0,
   "notMeasurable": 0,
@@ -88,8 +89,8 @@
    "excludedNoValue": 0
   },
   "buttons": {
-   "match": 343,
-   "candidate": 4,
+   "match": 347,
+   "candidate": 0,
    "differs": 0,
    "notYetMeasured": 0,
    "notMeasurable": 15,
@@ -140,14 +141,14 @@
    "excludedNoValue": 0
   },
   "chips": {
-   "match": 349,
-   "candidate": 21,
-   "differs": 9,
+   "match": 352,
+   "candidate": 0,
+   "differs": 22,
    "notYetMeasured": 0,
-   "notMeasurable": 10,
+   "notMeasurable": 15,
    "notImplemented": 0,
    "acceptedDeviation": 3,
-   "measured": 379,
+   "measured": 374,
    "denominator": 392,
    "excludedNotApplicable": 0,
    "excludedNoValue": 0
@@ -192,9 +193,9 @@
    "excludedNoValue": 0
   },
   "extended-fab": {
-   "match": 190,
-   "candidate": 33,
-   "differs": 0,
+   "match": 219,
+   "candidate": 0,
+   "differs": 4,
    "notYetMeasured": 0,
    "notMeasurable": 0,
    "notImplemented": 70,
@@ -218,8 +219,8 @@
    "excludedNoValue": 0
   },
   "floating-action-button": {
-   "match": 154,
-   "candidate": 15,
+   "match": 169,
+   "candidate": 0,
    "differs": 0,
    "notYetMeasured": 0,
    "notMeasurable": 0,
@@ -231,8 +232,8 @@
    "excludedNoValue": 0
   },
   "icon-buttons": {
-   "match": 252,
-   "candidate": 4,
+   "match": 256,
+   "candidate": 0,
    "differs": 0,
    "notYetMeasured": 0,
    "notMeasurable": 12,
@@ -244,14 +245,14 @@
    "excludedNoValue": 0
   },
   "lists": {
-   "match": 148,
-   "candidate": 3,
-   "differs": 0,
+   "match": 149,
+   "candidate": 0,
+   "differs": 3,
    "notYetMeasured": 0,
    "notMeasurable": 0,
-   "notImplemented": 49,
+   "notImplemented": 48,
    "acceptedDeviation": 0,
-   "measured": 151,
+   "measured": 152,
    "denominator": 200,
    "excludedNotApplicable": 1,
    "excludedNoValue": 5
@@ -400,14 +401,14 @@
    "excludedNoValue": 1
   },
   "sliders": {
-   "match": 91,
-   "candidate": 14,
-   "differs": 0,
+   "match": 108,
+   "candidate": 1,
+   "differs": 1,
    "notYetMeasured": 0,
-   "notMeasurable": 13,
+   "notMeasurable": 8,
    "notImplemented": 7,
    "acceptedDeviation": 0,
-   "measured": 105,
+   "measured": 110,
    "denominator": 125,
    "excludedNotApplicable": 0,
    "excludedNoValue": 2
@@ -439,14 +440,14 @@
    "excludedNoValue": 0
   },
   "switch": {
-   "match": 70,
-   "candidate": 7,
-   "differs": 0,
+   "match": 76,
+   "candidate": 0,
+   "differs": 2,
    "notYetMeasured": 0,
    "notMeasurable": 0,
-   "notImplemented": 1,
+   "notImplemented": 0,
    "acceptedDeviation": 0,
-   "measured": 77,
+   "measured": 78,
    "denominator": 78,
    "excludedNotApplicable": 0,
    "excludedNoValue": 0
@@ -465,14 +466,14 @@
    "excludedNoValue": 3
   },
   "text-fields": {
-   "match": 480,
-   "candidate": 43,
-   "differs": 1,
-   "notYetMeasured": 49,
+   "match": 530,
+   "candidate": 21,
+   "differs": 13,
+   "notYetMeasured": 0,
    "notMeasurable": 0,
-   "notImplemented": 56,
+   "notImplemented": 65,
    "acceptedDeviation": 4,
-   "measured": 524,
+   "measured": 564,
    "denominator": 633,
    "excludedNotApplicable": 0,
    "excludedNoValue": 6

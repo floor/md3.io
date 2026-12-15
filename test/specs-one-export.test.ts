@@ -248,7 +248,9 @@ describe('every Specs page reads one export and agrees on all shared figures', (
         match: num(text.match(/([\d,]+)\s+match\b/), 'match', pageName),
         differ: num(text.match(/([\d,]+)\s+differ\b/), 'differ', pageName),
         unconfirmed: num(text.match(/([\d,]+)\s+unconfirmed\b/), 'unconfirmed', pageName),
-        notYetMeasured: num(text.match(/([\d,]+)\s+unmeasured\b/), 'unmeasured', pageName),
+        notYetMeasured: t.notYetMeasured === 0 && !/\d\s+unmeasured\b/.test(text)
+          ? 0
+          : num(text.match(/([\d,]+)\s+unmeasured\b/), 'unmeasured', pageName),
         notMeasurable: num(text.match(/([\d,]+)\s+not measurable\b/), 'not measurable', pageName),
         notImplemented: num(text.match(/([\d,]+)\s+not implemented\b/), 'not implemented', pageName),
         accepted: num(text.match(/([\d,]+)\s+accepted\b/), 'accepted', pageName),
@@ -281,7 +283,11 @@ describe('every Specs page reads one export and agrees on all shared figures', (
 
     // Matrix filter chips count owned rows and align with totals.json.
     expect(matrix).toContain(`Not yet confirmed (${t.candidate})`);
-    expect(matrix).toContain(`Not yet measured (${t.notYetMeasured})`);
+    if (t.notYetMeasured > 0) {
+      expect(matrix).toContain(`Not yet measured (${t.notYetMeasured})`);
+    } else {
+      expect(matrix).not.toMatch(/Not yet measured \(\d+\)/);
+    }
     expect(matrix).toContain(`Not measurable (${t.notMeasurable})`);
     expect(matrix).toContain(`Not applicable (${t.excludedNotApplicable})`);
     expect(matrix).toContain(`Not implemented (${t.notImplemented})`);
@@ -298,7 +304,7 @@ describe('every Specs page reads one export and agrees on all shared figures', (
     for (const html of [overview, coverage, matrix, buttonTab, splitButtonTab]) {
       expect(html).toContain(commitLink);
       expect(html).toContain(`>${shortSha}<`);
-      expect(html).toContain('Exported 13 December 2026');
+      expect(html).toContain('Exported 15 December 2026');
     }
   });
 

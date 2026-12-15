@@ -6,11 +6,11 @@
  "read": "2026-12-13",
  "page": "https://m3.material.io/components/sliders/specs",
  "activeTokens": 127,
- "materialRef": "d58114507",
+ "materialRef": "v3.19.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "d58114507f9648d52416395b7ba9d412519e09a8",
+   "version": "81d113e8d03522b8d5450deb2b4858e430fec1ae",
    "date": "2026-12-13"
   }
  },
@@ -1646,9 +1646,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Level0",
+     "value": "Level1",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1732,11 +1732,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "#000000",
      "resolved": null,
-     "status": "not-measurable",
-     "method": "measured",
-     "reason": "The handle does not paint an independent shadow colour."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2339,11 +2338,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "not-measurable",
-     "method": "measured",
-     "reason": "The slider label has no painted container."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "SliderTokens.LabelContainerColor",
@@ -2381,11 +2379,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "not-measurable",
-     "method": "measured",
-     "reason": "The slider label has no painted container."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2423,11 +2420,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "28px",
      "resolved": null,
-     "status": "not-measurable",
-     "method": "measured",
-     "reason": "The slider label has no painted container."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2512,7 +2508,7 @@
     "material": {
      "value": "Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -2551,9 +2547,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "14px",
+     "value": "12px",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2592,9 +2588,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "20px",
+     "value": "16px",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2633,9 +2629,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "14px",
+     "value": "12px",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2674,9 +2670,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0.1px",
+     "value": "0.5px",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4441,9 +4437,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0.1px",
+     "value": "0.5px",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4482,9 +4478,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "500",
+     "value": "400",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4617,9 +4613,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SecondaryContainer",
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4658,9 +4654,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "1",
+     "value": "0.38",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4702,11 +4698,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "CornerFull",
      "resolved": null,
-     "status": "not-measurable",
-     "method": "measured",
-     "reason": "Tick shape is the round stroke linecap, and the tick container paints no corner."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -4744,9 +4739,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "4px",
+     "value": "2px",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4875,9 +4870,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Primary",
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4916,9 +4911,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "1",
+     "value": "0.38",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -5441,10 +5436,10 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 161,
-  "mappedRows": 159,
+  "rowsWithMaterialValue": 166,
+  "mappedRows": 164,
   "unmappedRows": 2,
-  "materialTokens": 105,
+  "materialTokens": 110,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {
@@ -5538,14 +5533,14 @@
   }
  ],
  "counts": {
-  "match": 91,
-  "candidate": 14,
-  "differs": 0,
+  "match": 108,
+  "candidate": 1,
+  "differs": 1,
   "notYetMeasured": 0,
-  "notMeasurable": 13,
+  "notMeasurable": 8,
   "notImplemented": 7,
   "acceptedDeviation": 0,
-  "measured": 105,
+  "measured": 110,
   "denominator": 125,
   "excludedNotApplicable": 0,
   "excludedNoValue": 2

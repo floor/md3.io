@@ -6,11 +6,11 @@
  "read": "2026-12-13",
  "page": "https://m3.material.io/components/lists/specs",
  "activeTokens": 206,
- "materialRef": "d58114507",
+ "materialRef": "v3.19.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "d58114507f9648d52416395b7ba9d412519e09a8",
+   "version": "81d113e8d03522b8d5450deb2b4858e430fec1ae",
    "date": "2026-12-13"
   }
  },
@@ -1480,12 +1480,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1164"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -5645,7 +5643,7 @@
     "material": {
      "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -5910,7 +5908,7 @@
     "material": {
      "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -6354,7 +6352,7 @@
     "material": {
      "value": "OnSecondaryContainer",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
@@ -9059,7 +9057,7 @@
   "rowsWithMaterialValue": 160,
   "mappedRows": 154,
   "unmappedRows": 6,
-  "materialTokens": 151,
+  "materialTokens": 152,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {
@@ -9903,14 +9901,14 @@
   }
  ],
  "counts": {
-  "match": 148,
-  "candidate": 3,
-  "differs": 0,
+  "match": 149,
+  "candidate": 0,
+  "differs": 3,
   "notYetMeasured": 0,
   "notMeasurable": 0,
-  "notImplemented": 49,
+  "notImplemented": 48,
   "acceptedDeviation": 0,
-  "measured": 151,
+  "measured": 152,
   "denominator": 200,
   "excludedNotApplicable": 1,
   "excludedNoValue": 5
