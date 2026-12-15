@@ -24,18 +24,20 @@ const sampleFamilies = [
 ] as const;
 
 describe('section drawer expand-all / collapse-all', () => {
-  test('renders the expand-all header button and tooltip only when entries have family groups', () => {
+  test('renders the expand-all button and tooltip inside .site-drawer-wrap only when entries have family groups', () => {
     const withGroups = renderSectionDrawer('/components/button/', 'Component list', sampleFamilies);
-    expect(withGroups).toContain('class="site-drawer__header"');
+    expect(withGroups).toContain('class="site-drawer-wrap"');
     expect(withGroups).toContain('class="site-drawer__expand-all"');
+    expect(withGroups).toContain('size="xs"');
     expect(withGroups).toContain('aria-label="Expand all"');
     expect(withGroups).toContain('text="Expand all"');
+    expect(withGroups.indexOf('</m-drawer>')).toBeLessThan(withGroups.indexOf('site-drawer__expand-all'));
 
     const flat = renderSectionDrawer('/develop/', 'Develop links', [
       { name: 'Develop overview', href: '/develop/' },
       { name: 'Installation', href: '/develop/installation/' },
     ]);
-    expect(flat).not.toContain('site-drawer__header');
+    expect(flat).not.toContain('site-drawer-wrap');
     expect(flat).not.toContain('site-drawer__expand-all');
   });
 

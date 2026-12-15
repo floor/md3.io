@@ -14,14 +14,15 @@ export const componentDrawerEntries = (entries: readonly (Link | Family)[]): rea
 export const drawerHasGroups = (entries: readonly Entry[]): boolean =>
   entries.some(entry => 'items' in entry);
 
-/** Server-rendered expand-all / collapse-all header bar for drawers that hold family groups. */
-export function drawerExpandHeader(allExpanded: boolean, buttonId = 'site-drawer-expand-all'): string {
+/** Server-rendered expand-all / collapse-all icon button and tooltip for drawers with family groups. */
+export function drawerExpandControl(allExpanded: boolean, buttonId = 'site-drawer-expand-all'): string {
   const label = allExpanded ? 'Collapse all' : 'Expand all';
   const icon = allExpanded ? symbols.unfoldLess : symbols.unfoldMore;
   const button = renderElement('m-icon-button', {
     id: buttonId,
     class: 'site-drawer__expand-all',
     variant: 'standard',
+    size: 'xs',
     'aria-label': label,
     icon,
   }, '', renderStyles);
@@ -30,7 +31,7 @@ export function drawerExpandHeader(allExpanded: boolean, buttonId = 'site-drawer
     text: label,
     position: 'bottom',
   }, '', renderStyles);
-  return `<div class="site-drawer__header">${button}${tooltip}</div>`;
+  return `${button}${tooltip}`;
 }
 
 /** A drawer's declaration children: links, families and section headings. */
@@ -54,15 +55,16 @@ export function renderSectionDrawer(path: string, label: string, entries: readon
   const groups = entries.filter((entry): entry is Family => 'items' in entry);
   const allExpanded = groups.length > 0 && groups.every(entry =>
     entry.expanded || entry.href === path || entry.items.some(item => item.href === path));
-  const header = groups.length > 0 ? drawerExpandHeader(allExpanded) : '';
   const items = drawerItems(entries, path);
   const markup = renderElement('m-drawer', { class: 'site-drawer', open: true, dense: true, value: path, 'aria-label': label }, items, renderStyles);
   // The element builds fresh interactive rows on upgrade. Native links and buttons
   // already tab in document order. CSS hides closed groups before upgrade and
   // exposes every link when scripting is unavailable.
-  return header + markup
+  const drawer = markup
     .replaceAll(/ data-(?:nav-index|parent-id)="[^"]*"| tabindex="0"/g, '')
     .replaceAll('<div part="ripple" class="mtrl-ripple"></div>', '')
     .replaceAll('part="group-items" inert=""', 'part="group-items"')
     + '<script>if (matchMedia("(width < 600px)").matches) document.currentScript.previousElementSibling.removeAttribute("dense");</script>';
+  if (!groups.length) return drawer;
+  return `<div class="site-drawer-wrap">${drawer}${drawerExpandControl(allExpanded)}</div>`;
 }

@@ -197,12 +197,22 @@ body {
 
 /* The section pane owns sizing and scrolling. The element draws the rows; the
    `dense` attribute gives material's compact drawer (36dp rows, 48dp targets). */
-.site-drawer__header {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    padding-inline: 12px 4px;
-    min-height: 40px;
+.site-drawer-wrap {
+    position: relative;
+}
+/* Sits at the right end of the first ("… overview") row, vertically centred on it,
+   scrolling with the drawer. Dense rows are 36px tall (2px top inset for the 32px xs button);
+   phone modal rows drop `dense` to 56px tall (12px top inset). */
+.site-drawer-wrap > .site-drawer__expand-all {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 2px;
+    inset-inline-end: 14px;
+}
+@media (width < 600px) {
+    .site-drawer-wrap > .site-drawer__expand-all {
+        inset-block-start: 12px;
+    }
 }
 .site-drawer {
     --mtrl-drawer-child-indent: 12px;
