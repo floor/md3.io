@@ -47,7 +47,7 @@ test('material state is an atomic regular file and a symlink is refused', () => 
   expect(() => readMaterialState(state)).toThrow('Invalid material state');
 });
 
-test('the workflow is main-only with fixed commands and a read-only token', () => {
+test('the workflow is main-only, runner-gated, with fixed commands and a read-only token', () => {
   const from = (file: string) => readFileSync(new URL(file, import.meta.url), 'utf8');
   const workflow = Bun.YAML.parse(from('../.github/workflows/material-next.yml')) as Record<string, unknown>;
   expect(workflow.on).toEqual({
@@ -58,7 +58,7 @@ test('the workflow is main-only with fixed commands and a read-only token', () =
   expect(workflow.concurrency).toEqual({ group: 'md3io-material-next', 'cancel-in-progress': false });
   expect(workflow.jobs).toEqual({
     preview: {
-      if: "github.repository == 'floor/md3.io' && github.ref == 'refs/heads/main'",
+      if: "github.repository == 'floor/md3.io' && github.ref == 'refs/heads/main' && vars.MD3IO_RELEASE_RUNNER == 'ready'",
       'runs-on': ['self-hosted', 'md3io-release'],
       'timeout-minutes': 30,
       steps: [

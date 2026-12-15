@@ -25,7 +25,9 @@ concurrency:
 
 jobs:
   release:
-    if: github.repository == 'floor/md3.io' && github.ref == 'refs/heads/main'
+    # Skipped while MD3IO_RELEASE_RUNNER is unset: set the repository variable
+    # to 'ready' once the md3io-release runner is registered.
+    if: github.repository == 'floor/md3.io' && github.ref == 'refs/heads/main' && vars.MD3IO_RELEASE_RUNNER == 'ready'
     runs-on: [self-hosted, md3io-release]
     timeout-minutes: 30
     steps:
