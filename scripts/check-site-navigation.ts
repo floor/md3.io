@@ -569,9 +569,37 @@ try {
     const nested = await drawer.evaluate(node => [...node.shadowRoot!.querySelectorAll('*')].filter(element => element.scrollHeight > element.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(element).overflowY)).length);
     assert.equal(nested, 0, `${path}: no scroller inside the drawer competes with the pane`);
   }
-  // Section drawer expand-all / collapse-all: sits on the overview row's right end, opens every group,
-  // and collapses all except the current page's group. Checked on rail (1600px) and phone modal (390px),
-  // light and dark, on /components/ (highlighted overview) and /components/button/.
+  // Section drawer expand-all / collapse-all: sits on the overview row's right end, in the
+  // group chevrons' column, opens every group, and collapses all except the current page's group.
+  const assertExpandButtonAlignment = async (scope: Locator, label: string) => {
+    const drawer = scope.locator('m-drawer.site-drawer');
+    const expandBtn = scope.locator('.site-drawer__expand-all');
+    const row = drawer.locator('a[href="/components/"]');
+    const labelEl = row.locator('[part~="item-label"]');
+    const chevron = drawer.locator('[part~="item-chevron"]').first();
+    const [rowBox, textRight, btnBox, chevBox] = await Promise.all([
+      row.boundingBox(),
+      labelEl.evaluate(el => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        return range.getBoundingClientRect().right;
+      }),
+      expandBtn.boundingBox(),
+      chevron.boundingBox(),
+    ]);
+    assert.ok(rowBox && btnBox && chevBox && textRight > 0, `${label}: overview row, label, chevron, and expand button have boxes`);
+    assert.ok(btnBox.y >= rowBox.y - 1 && btnBox.y + btnBox.height <= rowBox.y + rowBox.height + 1,
+      `${label}: button (${btnBox.y}..${btnBox.y + btnBox.height}) fits vertically inside overview row (${rowBox.y}..${rowBox.y + rowBox.height})`);
+    assert.ok(btnBox.x >= rowBox.x && btnBox.x + btnBox.width <= rowBox.x + rowBox.width + 1,
+      `${label}: button sits inside overview row horizontally`);
+    assert.ok(textRight <= btnBox.x - 4,
+      `${label}: overview label text (${textRight}) does not run under button (${btnBox.x})`);
+    const btnCx = btnBox.x + btnBox.width / 2;
+    const chevCx = chevBox.x + chevBox.width / 2;
+    assert.ok(Math.abs(btnCx - chevCx) <= 4,
+      `${label}: button centre x (${btnCx.toFixed(1)}) is within 4px of group chevron centre x (${chevCx.toFixed(1)})`);
+  };
+
   for (const mode of ['light', 'dark'] as const) {
     for (const [layoutName, viewport, isPhone] of [
       ['rail', { width: 1600, height: 900 }, false],
@@ -587,32 +615,12 @@ try {
           await expandPage.goto(url(pagePath));
           if (isPhone) await expandPage.getByRole('button', { name: 'Open section navigation' }).click();
           const scope = isPhone ? expandPage.locator('#site-nav-dialog') : expandPage.locator('.site-rail-drawer');
-          const drawer = scope.locator('m-drawer.site-drawer');
           const expandBtn = scope.locator('.site-drawer__expand-all');
           await expandBtn.waitFor();
           assert.equal(await expandBtn.getAttribute('aria-label'), 'Expand all', `${mode} ${layoutName} ${pageSlug}: starts with Expand all`);
+          await assertExpandButtonAlignment(scope, `${mode} ${layoutName} ${pageSlug}`);
 
-          // Verify button sits inside the overview row's box and does not overlap its label text.
-          const row = drawer.locator('a[href="/components/"]');
-          const label = row.locator('[part~="item-label"]');
-          const [rowBox, textRight, btnBox] = await Promise.all([
-            row.boundingBox(),
-            label.evaluate(el => {
-              const range = document.createRange();
-              range.selectNodeContents(el);
-              return range.getBoundingClientRect().right;
-            }),
-            expandBtn.boundingBox(),
-          ]);
-          assert.ok(rowBox && btnBox && textRight > 0, `${mode} ${layoutName} ${pageSlug}: overview row, label, and expand button have boxes`);
-          assert.ok(btnBox.y >= rowBox.y - 1 && btnBox.y + btnBox.height <= rowBox.y + rowBox.height + 1,
-            `${mode} ${layoutName} ${pageSlug}: button (${btnBox.y}..${btnBox.y + btnBox.height}) fits vertically inside overview row (${rowBox.y}..${rowBox.y + rowBox.height})`);
-          assert.ok(btnBox.x >= rowBox.x && btnBox.x + btnBox.width <= rowBox.x + rowBox.width + 1,
-            `${mode} ${layoutName} ${pageSlug}: button sits inside overview row horizontally`);
-          assert.ok(textRight <= btnBox.x - 4,
-            `${mode} ${layoutName} ${pageSlug}: overview label text (${textRight}) does not run under button (${btnBox.x})`);
-
-          const clipBox = (await (isPhone ? scope : scope).boundingBox())!;
+          const clipBox = (await scope.boundingBox())!;
           await expandPage.screenshot({ path: `${output}/drawer-expand-${layoutName}-${pageSlug}-${mode}-before.png`, clip: { x: clipBox.x, y: clipBox.y, width: clipBox.width, height: Math.min(clipBox.height, 360) } });
 
           await expandBtn.click();
@@ -642,6 +650,59 @@ try {
         }
       } finally { await expandCtx.close(); }
     }
+  }
+
+  // Hover-opened desktop rail drawer at 1280px and 1440px (dark): fresh /components/,
+  // fresh /components/button/, and client navigation from Home (/ -> /components/).
+  for (const width of [1280, 1440] as const) {
+    const hoverCtx = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: 'dark', reducedMotion: 'reduce' });
+    try {
+      const hoverPage = await hoverCtx.newPage();
+      const scope = hoverPage.locator('.site-rail-drawer');
+      const expandBtn = scope.locator('.site-drawer__expand-all');
+      const openComponentsPanel = async () => {
+        await hoverPage.locator('#site-primary-rail').getByRole('link', { name: 'Components', exact: true }).hover();
+        await hoverPage.locator('.site-rail-drawer[data-open]').waitFor();
+        await expandBtn.waitFor();
+      };
+      for (const [slug, setup, expectedAfterCollapse] of [
+        ['fresh-overview', async () => { await hoverPage.goto(url('/components/')); }, [] as string[]],
+        ['fresh-component', async () => { await hoverPage.goto(url('/components/button/')); }, ['buttons']],
+        ['client-nav', async () => {
+          await hoverPage.goto(url('/'));
+          await hoverPage.locator('#site-primary-rail').getByRole('link', { name: 'Components', exact: true }).click();
+          await hoverPage.waitForURL(url('/components/'));
+          await hoverPage.locator('.component-catalog').waitFor();
+        }, [] as string[]],
+      ] as const) {
+        await setup();
+        await openComponentsPanel();
+        assert.equal(await expandBtn.getAttribute('aria-label'), 'Expand all', `${width} dark ${slug}: starts with Expand all`);
+        await assertExpandButtonAlignment(scope, `${width} dark ${slug}`);
+        const clipBox = (await scope.boundingBox())!;
+        if (width === 1440) {
+          await hoverPage.screenshot({ path: `${output}/drawer-expand-1440-${slug}-dark-before.png`, clip: { x: clipBox.x, y: clipBox.y, width: clipBox.width, height: Math.min(clipBox.height, 360) } });
+        }
+        await expandBtn.click();
+        await hoverPage.waitForFunction(() => {
+          const d = document.querySelector('.site-rail-drawer m-drawer.site-drawer');
+          const groups = Array.from(d?.children ?? []).filter(c => c.localName === 'm-drawer-item' && c.querySelector(':scope > m-drawer-item'));
+          return groups.length > 0 && groups.every(g => g.hasAttribute('expanded'));
+        });
+        assert.equal(await expandBtn.getAttribute('aria-label'), 'Collapse all', `${width} dark ${slug}: Expand all switches button to Collapse all`);
+        if (width === 1440) {
+          await hoverPage.screenshot({ path: `${output}/drawer-expand-1440-${slug}-dark-after.png`, clip: { x: clipBox.x, y: clipBox.y, width: clipBox.width, height: Math.min(clipBox.height, 360) } });
+        }
+        await expandBtn.click();
+        await hoverPage.waitForFunction((expected: readonly string[]) => {
+          const d = document.querySelector('.site-rail-drawer m-drawer.site-drawer');
+          const groups = Array.from(d?.children ?? []).filter(c => c.localName === 'm-drawer-item' && c.querySelector(':scope > m-drawer-item'));
+          const open = groups.filter(g => g.hasAttribute('expanded')).map(g => g.getAttribute('value'));
+          return JSON.stringify(open) === JSON.stringify(expected);
+        }, expectedAfterCollapse);
+        assert.equal(await expandBtn.getAttribute('aria-label'), 'Expand all', `${width} dark ${slug}: Collapse all restores Expand all`);
+      }
+    } finally { await hoverCtx.close(); }
   }
   await hosted.unrouteAll({ behavior: 'ignoreErrors' });
   for (const width of [1440, 390]) for (const mode of ['light', 'dark'] as const) {
