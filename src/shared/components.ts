@@ -138,6 +138,8 @@ const materialComponents = {
   tooltip: tooltipComponent,
   scaffold: scaffoldComponent,
 };
+import { previewCardLink } from './content/preview-card';
+
 export const components = { ...materialComponents, ...addons };
 export type ComponentSlug = keyof typeof components;
 /** Site status, independent of the installed Material factory/module names. */
@@ -391,6 +393,26 @@ function trailingHandler(slug: ComponentSlug, state: ComponentState): { code: st
 }
 
 function buildComponentCode(slug: ComponentSlug, state: ComponentState): string {
+  if (slug === 'preview-card') {
+    const { href, text } = previewCardLink(state);
+    const config = components['preview-card'].config(state);
+    return `import { createPreviewCard } from 'material-addons/components/preview-card';
+import 'material/styles/base';
+import 'material-addons/styles';
+
+`
+      + `const trigger = document.createElement('a');
+trigger.href = ${JSON.stringify(href)};
+trigger.textContent = ${JSON.stringify(text)};
+document.body.append(trigger);
+
+`
+      + `const previewCard = createPreviewCard({ trigger, title: ${JSON.stringify(config.title)}, description: ${JSON.stringify(config.description)} });
+
+// When removing the preview:
+// previewCard.destroy();
+`;
+  }
   if (slug === 'form') return formSnippet(components.form.config(state));
   if (slug === 'stepper') return stepperDemoCode('vanilla', components.stepper.config(state), { theme: String(state.theme), mode: String(state.mode) });
   if (components[slug].group === 'Navigation') return navigationCode(slug, state);
@@ -420,6 +442,7 @@ function buildComponentCode(slug: ComponentSlug, state: ComponentState): string 
     slug === 'radios' ? `radios.element.setAttribute('aria-label', '${radioAriaLabel(state)}');\n` :
     slug === 'text-field' && !string(state, 'label').trim() ? `textField.input.setAttribute('aria-label', 'Text field');\n` :
     slug === 'select' && !string(state, 'label').trim() ? `select.textField.input.setAttribute('aria-label', 'Select an option');\n` :
+    slug === 'transfer-list' ? "transferList.on('change', ({ source, target }) => transferList.setData({ source, target }));\n" :
     slug === 'timepicker' ? "const openButton = createButton({ text: `Choose time · ${timePicker.getValue()}`, variant: 'tonal' });\nopenButton.on('click', () => timePicker.open());\ntimePicker.on('change', () => openButton.setText(`Choose time · ${timePicker.getValue()}`));\ntimePicker.on('confirm', () => openButton.setText(`Choose time · ${timePicker.getValue()}`));\ntimePicker.element.append(openButton.element);\n" : '');
   const calls = `${state.collapsed === true ? `${component.variable}.collapse();\n` : ''}${state.lowered === true ? `${component.variable}.lower();\n` : ''}${slug === 'fab-menu' && state.open === true ? `${component.variable}.open();\n` : ''}`;
   // After the picker is in the page: a modal's dialog opens only once it is connected.
@@ -430,7 +453,7 @@ function buildComponentCode(slug: ComponentSlug, state: ComponentState): string 
   const addonStyle = isAddon(slug) ? "import 'material-addons/styles';\n" : '';
   return `import { ${component.factory}${slug === 'timepicker' ? ', createButton' : ''} } from '${library}';\n${styles}${addonStyle}${state.theme === 'baseline' ? '' : `import 'material/themes/${state.theme}';\n`}\n` +
     `document.documentElement.dataset.theme = '${state.theme}';\ndocument.documentElement.dataset.themeMode = '${state.mode}';\n\n` +
-    `const ${component.variable} = ${component.factory}(${config});\n${calls}${setup}\ndocument.body.append(${component.variable}.element);\n${openAfter}\n// When the view is removed:\n${slug === 'timepicker' ? '// openButton.destroy();\n' : ''}// ${component.variable}.destroy();\n`;
+    `const ${component.variable} = ${component.factory}(${config});\n${calls}${setup}\ndocument.body.append(${component.variable}.element);\n${openAfter}\n// When the view is removed:\n${slug === 'timepicker' ? '// openButton.destroy();\n' : ''}// ${component.variable}${slug === 'page-indicator' ? '.element.remove()' : '.destroy()'};\n`;
 }
 
 function checkboxFamilyCode(state: ComponentState): string {

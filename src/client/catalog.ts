@@ -14,6 +14,10 @@ import type { ComponentSlug } from '../shared/components';
 import { registerPage } from './page-lifecycle';
 registerPage('catalog', (content, life) => {
   const modules: Record<ComponentSlug, () => Promise<{ define: (visual: Element) => void | (() => void) }>> = {
+    'preview-card': () => import('./catalog/preview-card'),
+    'page-indicator': () => import('./catalog/page-indicator'),
+    'transfer-list': () => import('./catalog/transfer-list'),
+    'avatar-group': () => import('./catalog/avatar-group'),
     'duration-picker': () => import('./catalog/duration-picker'),
     'date-time-picker': () => import('./catalog/date-time-picker'),
     'time-text': () => import('./catalog/time-text'),
@@ -21,6 +25,9 @@ registerPage('catalog', (content, life) => {
     colorpicker: () => import('./catalog/colorpicker'),
     'expansion-panel': () => import('./catalog/expansion-panel'),
     form: () => import('./catalog/form'),
+    'image-list': () => import('./catalog/image-list'),
+    'long-list': () => import('./catalog/long-list'),
+    'scroll-area': () => import('./catalog/scroll-area'),
     skeleton: () => import('./catalog/skeleton'),
     stepper: () => import('./catalog/stepper'),
     button: () => import('./catalog/button'),
