@@ -1,4 +1,4 @@
-import { materialSha, readMaterialRecord, readPreviewState, replacePreviewState } from '../../scripts/material-next-ref';
+import { materialSha, readPreviewState, refreshMaterialRecord, replacePreviewState } from '../../scripts/material-next-ref';
 
 /** Strict SemVer: reject registry text before it becomes an install argument. */
 export const semver = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*)(?:\.(?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*))*))?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/;
@@ -38,24 +38,25 @@ export function writeSourceFailure(file: string, sha: string, phase: string, dis
   replacePreviewState(file, contents, readSourceFailure);
 }
 
-function sourceDecision(file: string, failureFile: string, site: string, recorded?: string): string {
-  const input = readMaterialRecord(file);
-  if (!input) return 'npm';
-  const build = previewSourceDecision(input.sha, site, recorded);
+function sourceDecision(file: string, failureFile: string, clone: string, head: string, site: string, record: string, dryRun: boolean): string {
+  const input = refreshMaterialRecord(file, clone, head, dryRun);
+  if (!input) throw new Error('The material revision was not recorded.');
+  const build = previewSourceDecision(input.sha, site, record);
   const failure = readSourceFailure(failureFile);
   // Compare with the dispatch that was attempted. A dispatch arriving during a
   // failed build is already newer even if it arrived before the marker was written.
-  const reason = failure?.sha === input.sha && input.mtimeNs <= failure.dispatchMtime ? failure.phase : '';
-  return [build && !reason ? 'build' : 'skip', input.sha, input.mtimeNs, reason].join('\t');
+  const reason = failure?.sha === input.sha && input.mtimeNs !== undefined && input.mtimeNs <= failure.dispatchMtime
+    ? failure.phase : '';
+  return [build && !reason ? 'build' : 'skip', input.sha, input.mtimeNs ?? '', reason].join('\t');
 }
 
 if (import.meta.main) {
   try {
     const [mode, file, ...args] = process.argv.slice(2);
     if (mode === 'source') {
-      const [failure, site, record] = args;
-      if (!file || !failure || !site) throw new Error('Expected both material state files and the md3.io SHA.');
-      console.log(sourceDecision(file, failure, site, record));
+      const [failure, clone, head, site, record = '', dryRun] = args;
+      if (!file || !failure || !clone || !head || !site) throw new Error('Expected material state files, clone and both SHAs.');
+      console.log(sourceDecision(file, failure, clone, head, site, record, dryRun === '1'));
       process.exit(0);
     }
     if (mode === 'source-failed') {

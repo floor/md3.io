@@ -111,3 +111,16 @@ export function replacePreviewState(file: string, contents: string, checkExistin
 export function writeMaterialState(file: string, input: unknown): void {
   replacePreviewState(file, `${materialSha(input)}\n`, readMaterialState);
 }
+
+export function refreshMaterialRecord(
+  file: string, clone: string, input: string, dryRun: boolean,
+  verify: (directory: string, sha: string) => string = fetchMaterialNext,
+) {
+  const sha = materialSha(input);
+  const existing = readMaterialRecord(file);
+  if (existing?.sha === sha) return existing;
+  if (dryRun) return { sha, mtimeNs: undefined };
+  const verified = verify(clone, sha);
+  writeMaterialState(file, verified);
+  return readMaterialRecord(file);
+}
