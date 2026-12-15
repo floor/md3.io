@@ -14,7 +14,7 @@ import { parse, compileScript, compileTemplate } from 'vue/compiler-sfc';
 import { chromium } from 'playwright';
 import { handleRequest } from '../server';
 import { components, componentCode, initialComponentState, normalizeComponentState, elementConfig } from '../src/shared/components';
-import { componentPlaygroundHref } from '../src/shared/addons';
+import { componentPlaygroundHref, isAddon, supportsFramework } from '../src/shared/addons';
 import { frameworkCode } from '../src/shared/frameworks';
 import { elementMeta } from '../src/server/elements-meta';
 import { checkStepperWorkflow } from './stepper-driver';
@@ -464,7 +464,7 @@ const secondsSinceStart = () => ((performance.now() - startedAt) / 1000).toFixed
 
 for (const slug of targetSlugs) {
   const meta = elementMeta(slug);
-  const tabs: Tab[] = meta ? TABS : ['vanilla'];
+  const tabs = TABS.filter(tab => supportsFramework(slug, tab, !!meta));
   const scenarios = [null, ...components[slug].scenarios];
   for (const scenario of scenarios) {
     const scenarioId = scenario?.id ?? 'default';
@@ -601,7 +601,7 @@ let componentIndex = 0;
 try {
   for (const slug of targetSlugs) {
     componentIndex++;
-    const tabs: Tab[] = elementMeta(slug) ? TABS : ['vanilla'];
+    const tabs = TABS.filter(tab => supportsFramework(slug, tab, !!elementMeta(slug)));
     const scenarios = [null, ...components[slug].scenarios];
     let componentScenarios = 0;
     let componentMounts = 0;
@@ -614,6 +614,12 @@ try {
       const scenarioParam = scenario ? `?scenario=${scenario.id}` : '';
       await previewPage.goto(new URL(`${componentPlaygroundHref(slug)}${scenarioParam}`, siteServer.url).href);
       await previewPage.frameLocator('#preview').locator('#stage > *').first().waitFor();
+      // Missing adapters are omitted from add-on pages, not generated as broken examples.
+      if (isAddon(slug)) for (const tab of TABS.filter(tab => !tabs.includes(tab))) {
+        if (await previewPage.locator(`.framework-chips m-chip[value="${tab}"]`).count() !== 0) {
+          differences.push(`${slug} ${scenarioId}: unavailable ${tab} framework has a tab`);
+        }
+      }
 
       const previewFrame = previewPage.frames().find(f => f !== previewPage.mainFrame() && f.url().includes('preview')) ?? previewPage.frames()[1]!;
       // The stage's width on this run, not a width written into the check.
