@@ -2,6 +2,7 @@ import { createSortHeaderDemo } from './catalog/sort-header-demo';
 import { sortHeaderRows, sortHeaderCaption } from '../shared/content/sort-header';
 import { createDurationPicker } from 'material-addons/components/duration-picker';
 import { createDateTimePicker } from 'material-addons/components/date-time-picker';
+import { createDateTimeRange } from 'material-addons/components/date-time-range';
 import { createTimeText } from 'material-addons/components/time-text';
 import './carousel-engine';
 import { applyTheme } from './theme-sheets';
@@ -219,6 +220,7 @@ function create(state: ComponentState) {
     case 'avatar-group': return createAvatarGroup(components['avatar-group'].config(state));
     case 'duration-picker': return createDurationPicker({ ...components['duration-picker'].config(state), onChange: value => message(value === null ? 'Duration incomplete' : `Duration: ${value} seconds`) });
     case 'date-time-picker': return createDateTimePicker({ ...components['date-time-picker'].config(state), onChange: value => message(value ? `Selected ${value}` : 'Date and time incomplete') });
+    case 'date-time-range': return createDateTimeRange({ ...components['date-time-range'].config(state), onChange: value => message(value ? `Selected ${value}` : 'Date-time range incomplete') });
     case 'time-text': return createTimeText(components['time-text'].config(state));
     case 'avatar': return createAvatar(components.avatar.config(state));
     case 'colorpicker': return createColorPicker(components.colorpicker.config(state));

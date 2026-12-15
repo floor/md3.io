@@ -44,6 +44,7 @@ const visuals: Record<ComponentSlug, string> = {
   'avatar-group': '<div data-addon-example></div>',
   'duration-picker': '<div class="catalog-addon-fallback">Hours · minutes · seconds</div>',
   'date-time-picker': '<div class="catalog-addon-fallback">Choose a date and time</div>',
+  'date-time-range': '<div class="catalog-addon-fallback">Workshop window</div>',
   'time-text': '<p>Lisbon time · ' + m('time-text', { locale: 'en-GB', 'time-zone': 'Europe/Lisbon', 'hour-cycle': 'h23' }) + '</p>',
   avatar: m('avatar', { variant: 'text', text: 'AL', label: 'Ada Lovelace', 'supporting-text': 'Editor' }),
   colorpicker: '<div class="catalog-addon-fallback">Violet · Ocean · Forest · Rose</div>',

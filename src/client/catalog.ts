@@ -21,6 +21,7 @@ registerPage('catalog', (content, life) => {
     'sort-header': () => import('./catalog/sort-header'),
     'duration-picker': () => import('./catalog/duration-picker'),
     'date-time-picker': () => import('./catalog/date-time-picker'),
+    'date-time-range': () => import('./catalog/date-time-range'),
     'time-text': () => import('./catalog/time-text'),
     avatar: () => import('./catalog/avatar'),
     colorpicker: () => import('./catalog/colorpicker'),

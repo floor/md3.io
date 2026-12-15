@@ -1,6 +1,7 @@
 import { sortHeaderComponent } from './content/sort-header';
 import { durationPickerComponent } from './content/duration-picker';
 import { dateTimePickerComponent } from './content/date-time-picker';
+import { dateTimeRangeComponent } from './content/date-time-range';
 import { timeTextComponent } from './content/time-text';
 import { colorpickerComponent } from './content/colorpicker';
 import { expansionPanelComponent } from './content/expansion-panel';
@@ -30,6 +31,7 @@ export const addons = {
   'avatar-group': avatarGroupComponent,
   'duration-picker': durationPickerComponent,
   'date-time-picker': dateTimePickerComponent,
+  'date-time-range': dateTimeRangeComponent,
   'time-text': timeTextComponent,
   avatar: avatarComponent,
   colorpicker: colorpickerComponent,
@@ -79,6 +81,7 @@ export const addonFrameworks: Record<AddonSlug, readonly AddonFramework[]> = {
   'transfer-list': elementOnly,
   'time-text': elementOnly,
   'date-time-picker': factoryOnly,
+  'date-time-range': factoryOnly,
   'duration-picker': factoryOnly,
 };
 
