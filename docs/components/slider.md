@@ -40,7 +40,7 @@ slider:
 
 ### Baseline volume
 
-Choose `variant="baseline"` for the Baseline presentation. The Size control applies to Expressive sliders.
+Choose `variant="baseline"` for the Baseline variant. The Size control applies to Expressive sliders.
 
 <div class="catalog-visual catalog-visual--slider property-stage">
   <div class="property-slider">
