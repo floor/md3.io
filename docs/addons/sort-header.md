@@ -1,4 +1,7 @@
 ---
+created: 2026-12-15
+updated: 2026-12-15
+status: published
 title: Sort header
 description: Sort a semantic table with a column heading.
 ---
