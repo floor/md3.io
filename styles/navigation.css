@@ -207,7 +207,7 @@ body {
     position: absolute;
     z-index: 1;
     inset-block-start: 2px;
-    inset-inline-end: 14px;
+    inset-inline-end: 12px;
 }
 @media (width < 600px) {
     .site-drawer-wrap > .site-drawer__expand-all {

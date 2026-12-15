@@ -23,6 +23,7 @@ export function drawerExpandControl(allExpanded: boolean, buttonId = 'site-drawe
     class: 'site-drawer__expand-all',
     variant: 'standard',
     size: 'xs',
+    width: 'narrow',
     'aria-label': label,
     icon,
   }, '', renderStyles);
