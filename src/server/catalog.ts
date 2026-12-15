@@ -48,6 +48,7 @@ const visuals: Record<ComponentSlug, string> = {
   'time-text': '<p>Lisbon time · ' + m('time-text', { locale: 'en-GB', 'time-zone': 'Europe/Lisbon', 'hour-cycle': 'h23' }) + '</p>',
   avatar: m('avatar', { variant: 'text', text: 'AL', label: 'Ada Lovelace', 'supporting-text': 'Editor' }),
   colorpicker: '<div class="catalog-addon-fallback">Violet · Ocean · Forest · Rose</div>',
+  'event-calendar': '<div class="catalog-addon-fallback">Community workshop schedule</div>',
   'expansion-panel': m('expansion-panel', { label: 'Delivery details' }, '<p>Your order arrives in two to four business days.</p>'),
   form: '<div class="catalog-addon-fallback">Event registration</div>',
   'image-list': '<div class="catalog-addon-fallback">Walk photos</div>',

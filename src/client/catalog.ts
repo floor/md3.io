@@ -25,6 +25,7 @@ registerPage('catalog', (content, life) => {
     'time-text': () => import('./catalog/time-text'),
     avatar: () => import('./catalog/avatar'),
     colorpicker: () => import('./catalog/colorpicker'),
+    'event-calendar': () => import('./catalog/event-calendar'),
     'expansion-panel': () => import('./catalog/expansion-panel'),
     form: () => import('./catalog/form'),
     'image-list': () => import('./catalog/image-list'),

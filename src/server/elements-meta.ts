@@ -5,6 +5,7 @@ import { timeTextElement } from 'material-addons/elements/time-text';
 // which imports safely there; the browser gets JSON, not the elements.
 import { elements, declarations } from 'material/elements';
 import { avatarElement } from 'material-addons/elements/avatar';
+import { eventCalendarElement } from 'material-addons/elements/event-calendar';
 import { expansionPanelElement } from 'material-addons/elements/expansion-panel';
 import { imageListElement } from 'material-addons/elements/image-list';
 import { longListElement } from 'material-addons/elements/long-list';
@@ -26,7 +27,7 @@ type Spec = {
   form?: unknown;
 };
 
-const registry = { ...elements, transferList: transferListElement, timeText: timeTextElement, avatar: avatarElement, expansionPanel: expansionPanelElement, imageList: imageListElement, longList: longListElement, skeleton: skeletonElement, stepper: stepperElement, segmentedButton: segmentedButtonElement, scaffold: { spec: scaffoldSpec } } as Record<string, { spec: Spec } | undefined>;
+const registry = { ...elements, transferList: transferListElement, timeText: timeTextElement, avatar: avatarElement, eventCalendar: eventCalendarElement, expansionPanel: expansionPanelElement, imageList: imageListElement, longList: longListElement, skeleton: skeletonElement, stepper: stepperElement, segmentedButton: segmentedButtonElement, scaffold: { spec: scaffoldSpec } } as Record<string, { spec: Spec } | undefined>;
 // Elements outside material/elements and its registry, each imported from its own entry
 // (material/components/<entry>/element, material/<framework>/<entry>).
 const entries: Record<string, string> = { segmentedButton: 'segmented-button', scaffold: 'scaffold' };

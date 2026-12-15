@@ -4,6 +4,7 @@ import { dateTimePickerComponent } from './content/date-time-picker';
 import { dateTimeRangeComponent } from './content/date-time-range';
 import { timeTextComponent } from './content/time-text';
 import { colorpickerComponent } from './content/colorpicker';
+import { eventCalendarComponent } from './content/event-calendar';
 import { expansionPanelComponent } from './content/expansion-panel';
 import { formComponent } from './content/form';
 import { imageListComponent } from './content/image-list';
@@ -35,6 +36,7 @@ export const addons = {
   'time-text': timeTextComponent,
   avatar: avatarComponent,
   colorpicker: colorpickerComponent,
+  'event-calendar': eventCalendarComponent,
   'expansion-panel': expansionPanelComponent,
   form: formComponent,
   'image-list': imageListComponent,
@@ -66,6 +68,7 @@ export const addonFrameworks: Record<AddonSlug, readonly AddonFramework[]> = {
   'sort-header': factoryOnly,
   avatar: adapters,
   colorpicker: factoryOnly,
+  'event-calendar': elementOnly,
   'expansion-panel': adapters,
   form: factoryOnly,
   skeleton: adapters,

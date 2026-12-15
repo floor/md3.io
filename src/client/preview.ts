@@ -13,6 +13,7 @@ import { createTransferList } from 'material-addons/components/transfer-list';
 import { createAvatarGroup } from 'material-addons/components/avatar-group';
 import { createAvatar } from 'material-addons/components/avatar';
 import { createColorPicker } from 'material-addons';
+import { createEventCalendar } from 'material-addons/components/event-calendar';
 import { createExpansionPanel } from 'material-addons/components/expansion-panel';
 import { createImageList } from 'material-addons/components/image-list';
 import { createLink } from 'material-addons/components/link';
@@ -224,6 +225,17 @@ function create(state: ComponentState) {
     case 'time-text': return createTimeText(components['time-text'].config(state));
     case 'avatar': return createAvatar(components.avatar.config(state));
     case 'colorpicker': return createColorPicker(components.colorpicker.config(state));
+    case 'event-calendar': {
+      const calendar = createEventCalendar(components['event-calendar'].config(state));
+      calendar.on('rangechange', request => {
+        calendar.setOptions({ view: request.view, date: request.date });
+        message(`${request.view === 'agenda' ? 'Agenda' : 'Month'} view · ${request.date}`);
+      });
+      calendar.on('eventactivate', activation => {
+        message(`Selected event: ${activation.event.title}`);
+      });
+      return calendar;
+    }
     case 'expansion-panel': return createExpansionPanel({ ...components['expansion-panel'].config(state), onChange: ({ open }) => message(open ? 'Panel expanded' : 'Panel collapsed') });
     case 'form': return createFormPreview(components.form.config(state), message);
     case 'image-list': return createImageList(components['image-list'].config(state));
