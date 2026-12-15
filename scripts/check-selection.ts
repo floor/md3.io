@@ -87,7 +87,7 @@ try {
       // Step 10 by default.
       await frame.getByRole('slider').first().press('ArrowRight');
       await valueIs('value', '50');
-      await choose('variant', 'range');
+      await choose('configuration', 'range');
       await frame.getByRole('slider').nth(1).waitFor();
       await frame.getByRole('slider').nth(1).press('ArrowLeft');
       await valueIs('secondValue', '70');
@@ -157,14 +157,20 @@ try {
     }
 
     await reset();
-    for (const key of ['variant', 'size', 'type', 'format', 'viewMode']) {
+    const optionKeys = slug === 'slider' ? ['configuration', 'variant', 'size'] : ['variant', 'size', 'type', 'format', 'viewMode'];
+    for (const key of optionKeys) {
       const control = components[slug].controls.find(control => control.key === key);
       if (!control?.options) continue;
       for (const option of control.options) {
         await choose(key, option);
         await frame.locator('#stage > *').first().waitFor();
         assert(!(await page.locator('#playground-status').textContent())?.includes('could not load'), `${slug}: ${key}=${option} failed`);
+        if (slug === 'slider' && key === 'variant' && option === 'baseline') {
+          const size = page.locator('#configuration m-button-group[data-group-for="size"]').getByRole('button', { name: 'XS', exact: true });
+          await size.and(page.locator(':disabled')).waitFor();
+        }
       }
+      if (slug === 'slider' && key === 'variant') await choose('variant', 'expressive');
     }
     await reset();
     if (components[slug].controls.some(control => control.key === 'disabled')) {
