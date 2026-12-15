@@ -5,6 +5,7 @@ import { frameworkBookmarkHref, frameworksPath } from '../shared/framework-bookm
 export { frameworksPath };
 import { readdirSync, readFileSync } from 'node:fs';
 import { materialSizes, sizeTableMarkdown } from './material-sizes';
+import { installedPreviewMaterial, validSourceCommit } from './next-preview';
 import { withHeapBudgets } from './material-heap-budgets';
 import { resolve } from 'node:path';
 import { Marked, Renderer, type Tokens } from 'marked';
@@ -124,8 +125,7 @@ export function installSpecifier(version: string): string {
 }
 
 /** The library this site is built against (`node_modules/material`). */
-const libraryVersion = (): string =>
-  JSON.parse(readFileSync(resolve(root, 'node_modules/material/package.json'), 'utf8')).version as string;
+const libraryVersion = (): string => installedPreviewMaterial(root).version;
 
 /** The release an install block shows until the reader chooses: npm's latest (the owner, 2026-12-02). */
 export const defaultRelease = (): typeof RELEASES[number]['id'] => 'latest';
@@ -221,13 +221,16 @@ const libraryFacts = (): Record<string, string> => {
   const stylesheet = /^\|\s*`material\/styles`, the full stylesheet\s*\|\s*([\d.]+) kB\s*\|$/m.exec(sizes)?.[1];
   if (!stylesheet) throw new Error('The material README size table has no full stylesheet row');
   // material's per-component measurement (src/server/material-sizes.ts): the Bundle size guide.
-  const measured = materialSizes(libraryVersion());
+  const installed = installedPreviewMaterial(root);
+  // A source build has no release measurement. Keep the table labeled with the release it measures.
+  const preview = process.env.MD3_PREVIEW === 'next' || validSourceCommit(installed.md3PreviewCommit);
+  const measured = materialSizes(preview ? undefined : installed.version);
   const row = (name: string) => measured.rows.find(entry => entry.name === name)!;
   // The home page's three figures, as sizes.ts has them: the components shown, the core, and the least one adds.
   const shown = measured.rows.filter(entry => entry.slug);
   const kb = (cell: string) => Math.abs(Number.parseFloat(cell));
   return facts = { version: libraryVersion(), sizes, count: String(shown.length), core: kb(row('core').gzip).toFixed(1), least: Math.min(...shown.map(entry => kb(entry.vsCore))).toFixed(1), stylesheet: String(Math.round(Number(stylesheet))),
-    sizeTable: sizeTableMarkdown(libraryVersion()), sizeCommit: measured.commit, sizeDate: measured.date,
+    sizeTable: sizeTableMarkdown(measured.version), sizeVersion: measured.version, sizeCommit: measured.commit, sizeDate: measured.date,
     sizeCore: row('core').gzip, sizeAll: row('all').gzip, sizeButton: row('button').gzip, sizeButtonCore: row('button').vsCore, sizeCount: String(measured.rows.filter(entry => entry.name !== 'core' && entry.name !== 'all').length) };
 };
 const withLibraryFacts = (source: string): string => source.includes('{{material.')

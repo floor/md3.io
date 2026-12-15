@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { previewDecision } from '../src/server/preview-version';
 import { isNewer } from '../src/server/releases';
-import { loadPreviewMetadata, previewResponse, previewVersion, type PreviewMetadata } from '../src/server/next-preview';
+import { loadPreviewMetadata, previewMarker, previewResponse, previewVersion, type PreviewMetadata } from '../src/server/next-preview';
 import { releaseSiteUrl } from '../src/shared/release-site';
 import { handleRequest, createRequestHandler } from '../server';
 
@@ -134,6 +134,14 @@ describe('opt-in preview responses', () => {
     let calls = 0;
     const fetcher = Object.assign(async () => { calls++; return Response.json({ time: { [pkg.version]: metadata.published } }); }, { preconnect: fetch.preconnect });
     const value = await loadPreviewMetadata('next', fetcher);
+    if (pkg.md3PreviewCommit) {
+      expect(calls).toBe(0);
+      expect(value?.gitHead).toBe(pkg.md3PreviewCommit);
+      const label = `${pkg.version}${pkg.version.includes('+') ? '.' : '+'}${pkg.md3PreviewCommit.slice(0, 8)}`;
+      expect(value?.version).toBe(label);
+      expect(previewMarker(value!)).toContain(`material ${label}; next ${value!.sha}`);
+      return;
+    }
     expect(calls).toBe(1);
     expect(value?.version).toBe(pkg.version);
     expect(value?.published).toBe(metadata.published);
