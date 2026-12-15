@@ -52,6 +52,7 @@ const visuals: Record<ComponentSlug, string> = {
   'image-list': '<div class="catalog-addon-fallback">Walk photos</div>',
   link: '<div class="catalog-addon-fallback">View return policy</div>',
   'long-list': '<div class="catalog-addon-fallback">Activity log</div>',
+  scrim: '<div class="catalog-addon-fallback">Workshop preview</div>',
   'scroll-area': '<div class="catalog-addon-fallback">Schedule sessions</div>',
   skeleton: m('skeleton', { variant: 'text', lines: 3, motion: 'wave' }),
   stepper: m('stepper', { value: 'store', 'label-placement': 'bottom', 'aria-label': 'Order pickup' },

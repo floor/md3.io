@@ -8,6 +8,7 @@ import { formComponent } from './content/form';
 import { imageListComponent } from './content/image-list';
 import { linkComponent } from './content/link';
 import { longListComponent } from './content/long-list';
+import { scrimComponent } from './content/scrim';
 import { scrollAreaComponent } from './content/scroll-area';
 import { skeletonComponent } from './content/skeleton';
 import { stepperComponent } from './content/stepper';
@@ -37,6 +38,7 @@ export const addons = {
   'image-list': imageListComponent,
   link: linkComponent,
   'long-list': longListComponent,
+  scrim: scrimComponent,
   'scroll-area': scrollAreaComponent,
   skeleton: skeletonComponent,
   stepper: stepperComponent,
@@ -69,6 +71,7 @@ export const addonFrameworks: Record<AddonSlug, readonly AddonFramework[]> = {
   'image-list': elementOnly,
   link: factoryOnly,
   'preview-card': factoryOnly,
+  scrim: factoryOnly,
   'scroll-area': factoryOnly,
   'avatar-group': factoryOnly,
   'long-list': elementOnly,

@@ -29,6 +29,7 @@ registerPage('catalog', (content, life) => {
     'image-list': () => import('./catalog/image-list'),
     link: () => import('./catalog/link'),
     'long-list': () => import('./catalog/long-list'),
+    scrim: () => import('./catalog/scrim'),
     'scroll-area': () => import('./catalog/scroll-area'),
     skeleton: () => import('./catalog/skeleton'),
     stepper: () => import('./catalog/stepper'),

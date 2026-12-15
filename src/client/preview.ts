@@ -16,7 +16,9 @@ import { createExpansionPanel } from 'material-addons/components/expansion-panel
 import { createImageList } from 'material-addons/components/image-list';
 import { createLink } from 'material-addons/components/link';
 import { createLongList } from 'material-addons/components/long-list';
+import { createScrim } from 'material-addons/components/scrim';
 import { createScrollArea } from 'material-addons/components/scroll-area';
+import { scrimOpacity } from '../shared/content/scrim';
 import { createSkeleton } from 'material-addons/components/skeleton';
 import { scrollAreaContent, scrollAreaHeight, scrollAreaItems } from '../shared/content/scroll-area';
 import { wireStepperDemo } from '../shared/content/stepper-demo-runtime';
@@ -234,6 +236,29 @@ function create(state: ComponentState) {
       return { element: link, destroy: () => link.remove() };
     }
     case 'long-list': return createLongList(components['long-list'].config(state));
+    case 'scrim': {
+      const host = document.createElement('div');
+      host.style.display = 'flex';
+      host.style.flexDirection = 'column';
+      host.style.gap = '12px';
+      host.style.width = 'min(100%, 420px)';
+      const card = createCard({ variant: 'outlined', headline: 'Workshop preview', supportingText: 'Design workshop · Thursday at 10:00' });
+      card.element.style.position = 'relative';
+      card.element.style.overflow = 'hidden';
+      card.element.style.setProperty('--mtrl-scrim-opacity', scrimOpacity(state));
+      const scrim = createScrim(components.scrim.config(state));
+      card.element.append(scrim);
+      const toggleBtn = createButton({ text: scrim.hidden ? 'Show scrim' : 'Hide scrim', variant: 'tonal' });
+      const syncScrim = (visible: boolean) => {
+        scrim.hidden = !visible;
+        toggleBtn.setText(visible ? 'Hide scrim' : 'Show scrim');
+        message(visible ? 'Scrim shown' : 'Scrim hidden');
+      };
+      toggleBtn.on('click', () => syncScrim(scrim.hidden));
+      scrim.addEventListener('click', () => syncScrim(false));
+      host.append(toggleBtn.element, card.element);
+      return { element: host, destroy: () => { toggleBtn.destroy(); card.destroy(); host.remove(); } };
+    }
     case 'scroll-area': {
       const items = scrollAreaItems[scrollAreaContent(state)];
       const list = createList({
