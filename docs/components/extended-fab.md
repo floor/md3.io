@@ -39,6 +39,22 @@ extended-fab:
   width: fluid
 ```
 
+### Baseline Extended FAB
+
+Choose `size: 'baseline'` for the 56 dp baseline Extended FAB with Label Large. [Material 3 recommends the small Extended FAB in Expressive](https://m3.material.io/components/extended-fab/specs).
+
+<div class="catalog-visual catalog-visual--extended-fab property-stage">
+  <m-extended-fab size="baseline" variant="primary-container" aria-label="Create" icon="&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 -960 960 960&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M440-440H240q-17 0-28.5-11.5T200-480q0-17 11.5-28.5T240-520h200v-200q0-17 11.5-28.5T480-760q17 0 28.5 11.5T520-720v200h200q17 0 28.5 11.5T760-480q0 17-11.5 28.5T720-440H520v200q0 17-11.5 28.5T480-200q-17 0-28.5-11.5T440-240v-200Z&quot;/&gt;&lt;/svg&gt;">Create</m-extended-fab>
+</div>
+
+```example
+extended-fab:
+  size: baseline
+  variant: primary-container
+  icon: addIcon
+  text: Create
+```
+
 ### The icon after the label
 
 `iconPosition: 'end'` puts the icon after the label, in reading order as on screen.
@@ -79,7 +95,7 @@ these tables are hand-written: keep them in line with the code, and add no prose
 | `text` | `string` | `undefined` | The label |
 | `icon` | `string` | `undefined` | Icon as an HTML string, usually an SVG |
 | `variant` | `'primary-container' \| 'secondary-container' \| 'tertiary-container' \| 'primary' \| 'secondary' \| 'tertiary'` | `'primary-container'` | Color style |
-| `size` | `'small' \| 'medium' \| 'large'` | `'small'` | Height, icon, spacing and label type style |
+| `size` | `'small' \| 'medium' \| 'large' \| 'baseline'` | `'small'` | Height, icon, spacing and label type style |
 | `width` | `'fixed' \| 'fluid'` | `'fixed'` | Sized by its content, or by its container |
 | `position` | `'top-right' \| 'top-left' \| 'bottom-right' \| 'bottom-left'` | `undefined` | Fixes it to a corner of the viewport |
 | `collapseOnScroll` | `boolean` | `false` | Collapses on scroll down, expands on scroll up and at the top |

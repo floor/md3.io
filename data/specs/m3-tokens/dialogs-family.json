@@ -2,2554 +2,20 @@
  "schema": 4,
  "family": "dialogs",
  "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
- "snapshot": "conformance/m3-tokens-all-components-2026-12-07.json",
- "read": "2026-12-09",
+ "snapshot": "conformance/m3-tokens-all-components-2026-12-08.json",
+ "read": "2026-12-13",
  "page": "https://m3.material.io/components/dialogs/specs",
  "activeTokens": 101,
- "materialRef": "v3.18.0",
+ "materialRef": "v3.19.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "d5682b8d5bf06248624c16d6a054533e272f5803",
-   "date": "2026-12-09"
+   "version": "81d113e8d03522b8d5450deb2b4858e430fec1ae",
+   "date": "2026-12-13"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
  "tokens": [
-  {
-   "key": "md.comp.dialog.action.focus.state-layer.opacity",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "basic",
-    "component": "dialogs"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": "basic",
-    "orderInSet": 0,
-    "stateOrder": 2
-   },
-   "value": "md.sys.state.focus.state-layer-opacity",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0.1",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.header.on-scroll.container.color",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 1,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.surface-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.surface-container",
-    "light": "#F3EDF7",
-    "dark": "#211F26"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1238"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.header.container.surface-tint-layer.color",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 2,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.surface-tint",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.surface-tint",
-    "light": null,
-    "dark": null
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "accepted-deviation",
-     "method": "declared",
-     "reason": "Accepted deviation: M3 replaced the surface-tint overlay with the surface-container roles, which the library paints directly, so no separate tint layer is painted.",
-     "issue": "floor/material#1239"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.dialog.container.surface-tint-layer.color",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "basic",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "basic",
-    "orderInSet": 3,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.surface-tint",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.surface-tint",
-    "light": null,
-    "dark": null
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "accepted-deviation",
-     "method": "declared",
-     "reason": "Accepted deviation: M3 replaced the surface-tint overlay with the surface-container roles, which the library paints directly, so no separate tint layer is painted.",
-     "issue": "floor/material#1239"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.dialog.with-divider.divider.color",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "basic",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "basic",
-    "orderInSet": 4,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.outline",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.outline",
-    "light": "#79747E",
-    "dark": "#938F99"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Outline",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.with-divider.divider.color",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 5,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.surface-variant",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.surface-variant",
-    "light": "#E7E0EC",
-    "dark": "#49454F"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "SurfaceVariant",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.with-divider.divider.height",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 6,
-    "stateOrder": 0
-   },
-   "value": "1dp",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "1px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.dialog.with-divider.divider.height",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "basic",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "basic",
-    "orderInSet": 7,
-    "stateOrder": 0
-   },
-   "value": "1dp",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "1px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.dialog.subhead.color",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "basic",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "basic",
-    "orderInSet": 8,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.on-surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSurfaceVariant",
-     "resolved": null,
-     "status": "drift-candidate",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.dialog.subhead.type",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "basic",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "basic",
-    "orderInSet": 9,
-    "stateOrder": 0
-   },
-   "value": null,
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
-     "method": "measured",
-     "reason": "Committed M3 catalogue carries no resolved value for this token (a null reference value yields no-value)."
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.dialog.subhead.font",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "basic",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "basic",
-    "orderInSet": 10,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.headline-small.font",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "BodyMedium",
-     "resolved": null,
-     "status": "drift-candidate",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.dialog.subhead.weight",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "basic",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "basic",
-    "orderInSet": 11,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.headline-small.weight",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "400",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.dialog.subhead.size",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "basic",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "basic",
-    "orderInSet": 12,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.headline-small.size",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "24px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.dialog.subhead.line-height",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "basic",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "basic",
-    "orderInSet": 13,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.headline-small.line-height",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "32px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.dialog.subhead.tracking",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "basic",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "basic",
-    "orderInSet": 14,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.headline-small.tracking",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.dialog.headline.color",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "basic",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "basic",
-    "orderInSet": 15,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.on-surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSurface",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "DialogTokens.HeadlineColor",
-     "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.dialog.headline.type",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "basic",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "basic",
-    "orderInSet": 16,
-    "stateOrder": 0
-   },
-   "value": null,
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
-     "method": "measured",
-     "reason": "Committed M3 catalogue carries no resolved value for this token (a null reference value yields no-value)."
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.dialog.headline.font",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "basic",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "basic",
-    "orderInSet": 17,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.headline-small.font",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "HeadlineSmall",
-     "resolved": null,
-     "status": "drift-candidate",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "DialogTokens.HeadlineFont",
-     "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.dialog.headline.weight",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "basic",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "basic",
-    "orderInSet": 18,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.headline-small.weight",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "400",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.dialog.headline.size",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "basic",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "basic",
-    "orderInSet": 19,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.headline-small.size",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "24px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.dialog.headline.line-height",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "basic",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "basic",
-    "orderInSet": 20,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.headline-small.line-height",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "32px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.dialog.headline.tracking",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "basic",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "basic",
-    "orderInSet": 21,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.headline-small.tracking",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.action-bar.pressed.label-text.color",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "pressed",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 22,
-    "stateOrder": 3
-   },
-   "value": "md.sys.color.primary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.primary",
-    "light": "#6750A4",
-    "dark": "#D0BCFF"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Primary",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.action-bar.pressed.state-layer.opacity",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "pressed",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 23,
-    "stateOrder": 3
-   },
-   "value": "md.sys.state.pressed.state-layer-opacity",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0.1",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.action-bar.pressed.state-layer.color",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "pressed",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 24,
-    "stateOrder": 3
-   },
-   "value": "md.sys.color.primary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.primary",
-    "light": "#6750A4",
-    "dark": "#D0BCFF"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Primary",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.action-bar.focus.label-text.color",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 25,
-    "stateOrder": 2
-   },
-   "value": "md.sys.color.primary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.primary",
-    "light": "#6750A4",
-    "dark": "#D0BCFF"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Primary",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.action-bar.focus.state-layer.opacity",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 26,
-    "stateOrder": 2
-   },
-   "value": "md.sys.state.focus.state-layer-opacity",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0.1",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.action-bar.focus.state-layer.color",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 27,
-    "stateOrder": 2
-   },
-   "value": "md.sys.color.primary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.primary",
-    "light": "#6750A4",
-    "dark": "#D0BCFF"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Primary",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.action-bar.hover.label-text.color",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 28,
-    "stateOrder": 1
-   },
-   "value": "md.sys.color.primary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.primary",
-    "light": "#6750A4",
-    "dark": "#D0BCFF"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Primary",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.action-bar.hover.state-layer.opacity",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 29,
-    "stateOrder": 1
-   },
-   "value": "md.sys.state.hover.state-layer-opacity",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0.08",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.action-bar.hover.state-layer.color",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 30,
-    "stateOrder": 1
-   },
-   "value": "md.sys.color.primary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.primary",
-    "light": "#6750A4",
-    "dark": "#D0BCFF"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Primary",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.action-bar.label-text.color",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 31,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.primary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.primary",
-    "light": "#6750A4",
-    "dark": "#D0BCFF"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Primary",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.action-bar.label-text.type",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 32,
-    "stateOrder": 0
-   },
-   "value": null,
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
-     "method": "measured",
-     "reason": "Committed M3 catalogue carries no resolved value for this token (a null reference value yields no-value)."
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.action-bar.label-text.font",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 33,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.label-large.font",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Roboto, sans-serif",
-     "resolved": null,
-     "status": "drift-candidate",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.action-bar.label-text.weight",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 34,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.label-large.weight",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "500",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.action-bar.label-text.size",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 35,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.label-large.size",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "14px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.action-bar.label-text.line-height",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 36,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.label-large.line-height",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "20px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.action-bar.label-text.tracking",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 37,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.label-large.tracking",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0.1px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.action-bar.on-scroll.container.elevation",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "elevation",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 38,
-    "stateOrder": 0
-   },
-   "value": "md.sys.elevation.level2",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1238"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.action-bar.container.elevation",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "elevation",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 39,
-    "stateOrder": 0
-   },
-   "value": "md.sys.elevation.level0",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Level0",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.action-bar.container.color",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 40,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.surface",
-    "light": "#FEF7FF",
-    "dark": "#141218"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "transparent",
-     "resolved": null,
-     "status": "drift-candidate",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.action-bar.container.height",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 41,
-    "stateOrder": 0
-   },
-   "value": "56dp",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "56px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.header.headline.type",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 42,
-    "stateOrder": 0
-   },
-   "value": null,
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
-     "method": "measured",
-     "reason": "Committed M3 catalogue carries no resolved value for this token (a null reference value yields no-value)."
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.header.headline.font",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 43,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.title-large.font",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "TitleLarge",
-     "resolved": null,
-     "status": "drift-candidate",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.header.headline.weight",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 44,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.title-large.weight",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "400",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.header.headline.size",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 45,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.title-large.size",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "22px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.header.headline.line-height",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 46,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.title-large.line-height",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "28px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.header.headline.tracking",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 47,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.title-large.tracking",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.dialog.action.label-text.type",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "basic",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "basic",
-    "orderInSet": 48,
-    "stateOrder": 0
-   },
-   "value": null,
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
-     "method": "measured",
-     "reason": "Committed M3 catalogue carries no resolved value for this token (a null reference value yields no-value)."
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.dialog.action.label-text.font",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "basic",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "basic",
-    "orderInSet": 49,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.label-large.font",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Roboto, sans-serif",
-     "resolved": null,
-     "status": "drift-candidate",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "DialogTokens.ActionLabelTextFont",
-     "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.dialog.action.label-text.weight",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "basic",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "basic",
-    "orderInSet": 50,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.label-large.weight",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "500",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.dialog.action.label-text.size",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "basic",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "basic",
-    "orderInSet": 51,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.label-large.size",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "14px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.dialog.action.label-text.line-height",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "basic",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "basic",
-    "orderInSet": 52,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.label-large.line-height",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "20px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.dialog.action.label-text.tracking",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "basic",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "basic",
-    "orderInSet": 53,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.label-large.tracking",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0.1px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.dialog.supporting-text.type",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "basic",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "basic",
-    "orderInSet": 54,
-    "stateOrder": 0
-   },
-   "value": null,
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
-     "method": "measured",
-     "reason": "Committed M3 catalogue carries no resolved value for this token (a null reference value yields no-value)."
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.dialog.supporting-text.font",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "basic",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "basic",
-    "orderInSet": 55,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.body-medium.font",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "BodyMedium",
-     "resolved": null,
-     "status": "drift-candidate",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "DialogTokens.SupportingTextFont",
-     "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.dialog.supporting-text.weight",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "basic",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "basic",
-    "orderInSet": 56,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.body-medium.weight",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "400",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.dialog.supporting-text.size",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "basic",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "basic",
-    "orderInSet": 57,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.body-medium.size",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "14px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.dialog.supporting-text.line-height",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "basic",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "basic",
-    "orderInSet": 58,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.body-medium.line-height",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "20px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.dialog.supporting-text.tracking",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "basic",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "basic",
-    "orderInSet": 59,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.body-medium.tracking",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "BodyMedium",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
   {
    "key": "md.comp.dialog.action.focus.label-text.color",
    "component": "dialogs",
@@ -2563,7 +29,7 @@
    "kind": "colour",
    "position": {
     "set": "basic",
-    "orderInSet": 60,
+    "orderInSet": 0,
     "stateOrder": 2
    },
    "value": "md.sys.color.primary",
@@ -2608,7 +74,7 @@
    "kind": "colour",
    "position": {
     "set": "basic",
-    "orderInSet": 61,
+    "orderInSet": 1,
     "stateOrder": 2
    },
    "value": "md.sys.color.primary",
@@ -2641,6 +107,47 @@
    }
   },
   {
+   "key": "md.comp.dialog.action.focus.state-layer.opacity",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "basic",
+    "component": "dialogs"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "basic",
+    "orderInSet": 2,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.1",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
    "key": "md.comp.dialog.action.hover.label-text.color",
    "component": "dialogs",
    "set": {
@@ -2653,7 +160,7 @@
    "kind": "colour",
    "position": {
     "set": "basic",
-    "orderInSet": 62,
+    "orderInSet": 3,
     "stateOrder": 1
    },
    "value": "md.sys.color.primary",
@@ -2686,47 +193,6 @@
    }
   },
   {
-   "key": "md.comp.dialog.action.hover.state-layer.opacity",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "basic",
-    "component": "dialogs"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": "basic",
-    "orderInSet": 63,
-    "stateOrder": 1
-   },
-   "value": "md.sys.state.hover.state-layer-opacity",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0.1",
-     "resolved": null,
-     "status": "drift-candidate",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
    "key": "md.comp.dialog.action.hover.state-layer.color",
    "component": "dialogs",
    "set": {
@@ -2739,7 +205,7 @@
    "kind": "colour",
    "position": {
     "set": "basic",
-    "orderInSet": 64,
+    "orderInSet": 4,
     "stateOrder": 1
    },
    "value": "md.sys.color.primary",
@@ -2772,6 +238,47 @@
    }
   },
   {
+   "key": "md.comp.dialog.action.hover.state-layer.opacity",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "basic",
+    "component": "dialogs"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "basic",
+    "orderInSet": 5,
+    "stateOrder": 1
+   },
+   "value": "md.sys.state.hover.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.1",
+     "resolved": null,
+     "status": "drift-candidate",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
    "key": "md.comp.dialog.action.label-text.color",
    "component": "dialogs",
    "set": {
@@ -2784,7 +291,7 @@
    "kind": "colour",
    "position": {
     "set": "basic",
-    "orderInSet": 65,
+    "orderInSet": 6,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary",
@@ -2817,6 +324,1145 @@
    }
   },
   {
+   "key": "md.comp.dialog.action.label-text.font",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "basic",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "basic",
+    "orderInSet": 7,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.label-large.font",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Roboto, sans-serif",
+     "resolved": null,
+     "status": "drift-candidate",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "DialogTokens.ActionLabelTextFont",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.dialog.action.label-text.line-height",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "basic",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "basic",
+    "orderInSet": 8,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.label-large.line-height",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "20px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.dialog.action.label-text.size",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "basic",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "basic",
+    "orderInSet": 9,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.label-large.size",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "14px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.dialog.action.label-text.tracking",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "basic",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "basic",
+    "orderInSet": 10,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.label-large.tracking",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.1px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.dialog.action.label-text.type",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "basic",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "basic",
+    "orderInSet": 11,
+    "stateOrder": 0
+   },
+   "value": null,
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured",
+     "reason": "Committed M3 catalogue carries no resolved value for this token (a null reference value yields no-value)."
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.dialog.action.label-text.weight",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "basic",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "basic",
+    "orderInSet": 12,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.label-large.weight",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "500",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.dialog.action.pressed.label-text.color",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "basic",
+    "component": "dialogs"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "basic",
+    "orderInSet": 13,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Primary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "DialogTokens.ActionPressedLabelTextColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.dialog.action.pressed.state-layer.color",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "basic",
+    "component": "dialogs"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "basic",
+    "orderInSet": 14,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Primary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.dialog.action.pressed.state-layer.opacity",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "basic",
+    "component": "dialogs"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "basic",
+    "orderInSet": 15,
+    "stateOrder": 3
+   },
+   "value": "md.sys.state.pressed.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.1",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.dialog.container.color",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "basic",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "basic",
+    "orderInSet": 16,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.surface-container-high",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.surface-container-high",
+    "light": "#ECE6F0",
+    "dark": "#2B2930"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "SurfaceContainerHigh",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "SurfaceContainerHigh",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.dialog.container.elevation",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "basic",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "basic",
+    "orderInSet": 17,
+    "stateOrder": 0
+   },
+   "value": "md.sys.elevation.level3",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level3",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "DialogTokens.ContainerElevation",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.dialog.container.shape",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "basic",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "basic",
+    "orderInSet": 18,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.extra-large",
+   "resolvedValue": "28px",
+   "colour": null,
+   "shape": {
+    "corner": "CornerExtraLarge",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "CornerExtraLarge",
+     "resolved": "28px",
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "CornerExtraLarge",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.dialog.container.surface-tint-layer.color",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "basic",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "basic",
+    "orderInSet": 19,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.surface-tint",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.surface-tint",
+    "light": null,
+    "dark": null
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "accepted-deviation",
+     "method": "declared",
+     "reason": "Accepted deviation: M3 replaced the surface-tint overlay with the surface-container roles, which the library paints directly, so no separate tint layer is painted.",
+     "issue": "floor/material#1239"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.dialog.headline.color",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "basic",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "basic",
+    "orderInSet": 20,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurface",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "OnSurface",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.dialog.headline.font",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "basic",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "basic",
+    "orderInSet": 21,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.headline-small.font",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "HeadlineSmall",
+     "resolved": null,
+     "status": "drift-candidate",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "DialogTokens.HeadlineFont",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.dialog.headline.line-height",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "basic",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "basic",
+    "orderInSet": 22,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.headline-small.line-height",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "32px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.dialog.headline.size",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "basic",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "basic",
+    "orderInSet": 23,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.headline-small.size",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "24px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.dialog.headline.tracking",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "basic",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "basic",
+    "orderInSet": 24,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.headline-small.tracking",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.dialog.headline.type",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "basic",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "basic",
+    "orderInSet": 25,
+    "stateOrder": 0
+   },
+   "value": null,
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured",
+     "reason": "Committed M3 catalogue carries no resolved value for this token (a null reference value yields no-value)."
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.dialog.headline.weight",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "basic",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "basic",
+    "orderInSet": 26,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.headline-small.weight",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "400",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.dialog.subhead.color",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "basic",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "basic",
+    "orderInSet": 27,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurfaceVariant",
+     "resolved": null,
+     "status": "drift-candidate",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.dialog.subhead.font",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "basic",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "basic",
+    "orderInSet": 28,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.headline-small.font",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "BodyMedium",
+     "resolved": null,
+     "status": "drift-candidate",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.dialog.subhead.line-height",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "basic",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "basic",
+    "orderInSet": 29,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.headline-small.line-height",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "32px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.dialog.subhead.size",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "basic",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "basic",
+    "orderInSet": 30,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.headline-small.size",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "24px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.dialog.subhead.tracking",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "basic",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "basic",
+    "orderInSet": 31,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.headline-small.tracking",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.dialog.subhead.type",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "basic",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "basic",
+    "orderInSet": 32,
+    "stateOrder": 0
+   },
+   "value": null,
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured",
+     "reason": "Committed M3 catalogue carries no resolved value for this token (a null reference value yields no-value)."
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.dialog.subhead.weight",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "basic",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "basic",
+    "orderInSet": 33,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.headline-small.weight",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "400",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
    "key": "md.comp.dialog.supporting-text.color",
    "component": "dialogs",
    "set": {
@@ -2829,7 +1475,7 @@
    "kind": "colour",
    "position": {
     "set": "basic",
-    "orderInSet": 66,
+    "orderInSet": 34,
     "stateOrder": 0
    },
    "value": "md.sys.color.on-surface-variant",
@@ -2862,6 +1508,339 @@
    }
   },
   {
+   "key": "md.comp.dialog.supporting-text.font",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "basic",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "basic",
+    "orderInSet": 35,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.body-medium.font",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "BodyMedium",
+     "resolved": null,
+     "status": "drift-candidate",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "DialogTokens.SupportingTextFont",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.dialog.supporting-text.line-height",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "basic",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "basic",
+    "orderInSet": 36,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.body-medium.line-height",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "20px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.dialog.supporting-text.size",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "basic",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "basic",
+    "orderInSet": 37,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.body-medium.size",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "14px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.dialog.supporting-text.tracking",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "basic",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "basic",
+    "orderInSet": 38,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.body-medium.tracking",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "BodyMedium",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.dialog.supporting-text.type",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "basic",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "basic",
+    "orderInSet": 39,
+    "stateOrder": 0
+   },
+   "value": null,
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured",
+     "reason": "Committed M3 catalogue carries no resolved value for this token (a null reference value yields no-value)."
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.dialog.supporting-text.weight",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "basic",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "basic",
+    "orderInSet": 40,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.body-medium.weight",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "400",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.dialog.with-divider.divider.color",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "basic",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "basic",
+    "orderInSet": 41,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.outline",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.outline",
+    "light": "#79747E",
+    "dark": "#938F99"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Outline",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.dialog.with-divider.divider.height",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "basic",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "basic",
+    "orderInSet": 42,
+    "stateOrder": 0
+   },
+   "value": "1dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "1px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
    "key": "md.comp.dialog.with-icon.icon.color",
    "component": "dialogs",
    "set": {
@@ -2874,7 +1853,7 @@
    "kind": "colour",
    "position": {
     "set": "basic",
-    "orderInSet": 67,
+    "orderInSet": 43,
     "stateOrder": 0
    },
    "value": "md.sys.color.secondary",
@@ -2921,7 +1900,7 @@
    "kind": "dimension",
    "position": {
     "set": "basic",
-    "orderInSet": 68,
+    "orderInSet": 44,
     "stateOrder": 0
    },
    "value": "24dp",
@@ -2952,40 +1931,41 @@
    }
   },
   {
-   "key": "md.comp.dialog.container.shape",
+   "key": "md.comp.full-screen-dialog.action-bar.container.color",
    "component": "dialogs",
    "set": {
     "group": "colour",
-    "name": "basic",
+    "name": "full screen",
     "component": "dialogs"
    },
    "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "shape",
+   "kind": "colour",
    "position": {
-    "set": "basic",
-    "orderInSet": 69,
+    "set": "full screen",
+    "orderInSet": 45,
     "stateOrder": 0
    },
-   "value": "md.sys.shape.corner.extra-large",
-   "resolvedValue": "28px",
-   "colour": null,
-   "shape": {
-    "corner": "CornerExtraLarge",
-    "size": null
+   "value": "md.sys.color.surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.surface",
+    "light": "#FEF7FF",
+    "dark": "#141218"
    },
+   "shape": null,
    "page": "https://m3.material.io/components/dialogs/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "CornerExtraLarge",
-     "resolved": "28px",
-     "status": "match",
+     "value": "transparent",
+     "resolved": null,
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
-     "value": "CornerExtraLarge",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -2996,22 +1976,877 @@
    }
   },
   {
-   "key": "md.comp.dialog.container.elevation",
+   "key": "md.comp.full-screen-dialog.action-bar.container.elevation",
    "component": "dialogs",
    "set": {
     "group": "colour",
-    "name": "basic",
+    "name": "full screen",
     "component": "dialogs"
    },
    "stateGroup": "enabled",
    "toggle": "none",
    "kind": "elevation",
    "position": {
-    "set": "basic",
-    "orderInSet": 70,
+    "set": "full screen",
+    "orderInSet": 46,
     "stateOrder": 0
    },
-   "value": "md.sys.elevation.level3",
+   "value": "md.sys.elevation.level0",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level0",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.full-screen-dialog.action-bar.container.height",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "full screen",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "full screen",
+    "orderInSet": 47,
+    "stateOrder": 0
+   },
+   "value": "56dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "56px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.full-screen-dialog.action-bar.focus.label-text.color",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "full screen",
+    "component": "dialogs"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "full screen",
+    "orderInSet": 48,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Primary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.full-screen-dialog.action-bar.focus.state-layer.color",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "full screen",
+    "component": "dialogs"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "full screen",
+    "orderInSet": 49,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Primary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.full-screen-dialog.action-bar.focus.state-layer.opacity",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "full screen",
+    "component": "dialogs"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "full screen",
+    "orderInSet": 50,
+    "stateOrder": 2
+   },
+   "value": "md.sys.state.focus.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.1",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.full-screen-dialog.action-bar.hover.label-text.color",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "full screen",
+    "component": "dialogs"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "full screen",
+    "orderInSet": 51,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Primary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.full-screen-dialog.action-bar.hover.state-layer.color",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "full screen",
+    "component": "dialogs"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "full screen",
+    "orderInSet": 52,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Primary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.full-screen-dialog.action-bar.hover.state-layer.opacity",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "full screen",
+    "component": "dialogs"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "full screen",
+    "orderInSet": 53,
+    "stateOrder": 1
+   },
+   "value": "md.sys.state.hover.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.08",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.full-screen-dialog.action-bar.label-text.color",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "full screen",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "full screen",
+    "orderInSet": 54,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Primary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.full-screen-dialog.action-bar.label-text.font",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "full screen",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "full screen",
+    "orderInSet": 55,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.label-large.font",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Roboto, sans-serif",
+     "resolved": null,
+     "status": "drift-candidate",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.full-screen-dialog.action-bar.label-text.line-height",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "full screen",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "full screen",
+    "orderInSet": 56,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.label-large.line-height",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "20px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.full-screen-dialog.action-bar.label-text.size",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "full screen",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "full screen",
+    "orderInSet": 57,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.label-large.size",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "14px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.full-screen-dialog.action-bar.label-text.tracking",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "full screen",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "full screen",
+    "orderInSet": 58,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.label-large.tracking",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.1px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.full-screen-dialog.action-bar.label-text.type",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "full screen",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "full screen",
+    "orderInSet": 59,
+    "stateOrder": 0
+   },
+   "value": null,
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured",
+     "reason": "Committed M3 catalogue carries no resolved value for this token (a null reference value yields no-value)."
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.full-screen-dialog.action-bar.label-text.weight",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "full screen",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "full screen",
+    "orderInSet": 60,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.label-large.weight",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "500",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.full-screen-dialog.action-bar.on-scroll.container.elevation",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "full screen",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "full screen",
+    "orderInSet": 61,
+    "stateOrder": 0
+   },
+   "value": "md.sys.elevation.level2",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1238"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.full-screen-dialog.action-bar.pressed.label-text.color",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "full screen",
+    "component": "dialogs"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "full screen",
+    "orderInSet": 62,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Primary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.full-screen-dialog.action-bar.pressed.state-layer.color",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "full screen",
+    "component": "dialogs"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "full screen",
+    "orderInSet": 63,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Primary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.full-screen-dialog.action-bar.pressed.state-layer.opacity",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "full screen",
+    "component": "dialogs"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "full screen",
+    "orderInSet": 64,
+    "stateOrder": 3
+   },
+   "value": "md.sys.state.pressed.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.1",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.full-screen-dialog.container.color",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "full screen",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "full screen",
+    "orderInSet": 65,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.surface",
+    "light": "#FEF7FF",
+    "dark": "#141218"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "SurfaceContainerHigh",
+     "resolved": null,
+     "status": "drift-candidate",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.full-screen-dialog.container.elevation",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "full screen",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "full screen",
+    "orderInSet": 66,
+    "stateOrder": 0
+   },
+   "value": "md.sys.elevation.level0",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -3021,12 +2856,12 @@
     "material": {
      "value": "Level3",
      "resolved": null,
-     "status": "match",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
-     "value": "DialogTokens.ContainerElevation",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3037,41 +2872,40 @@
    }
   },
   {
-   "key": "md.comp.dialog.container.color",
+   "key": "md.comp.full-screen-dialog.container.shape",
    "component": "dialogs",
    "set": {
     "group": "colour",
-    "name": "basic",
+    "name": "full screen",
     "component": "dialogs"
    },
    "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "colour",
+   "kind": "shape",
    "position": {
-    "set": "basic",
-    "orderInSet": 71,
+    "set": "full screen",
+    "orderInSet": 67,
     "stateOrder": 0
    },
-   "value": "md.sys.color.surface-container-high",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.surface-container-high",
-    "light": "#ECE6F0",
-    "dark": "#2B2930"
+   "value": "md.sys.shape.corner.none",
+   "resolvedValue": "0px",
+   "colour": null,
+   "shape": {
+    "corner": "CornerNone",
+    "size": null
    },
-   "shape": null,
    "page": "https://m3.material.io/components/dialogs/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SurfaceContainerHigh",
-     "resolved": null,
+     "value": "0px",
+     "resolved": "0px",
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SurfaceContainerHigh",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3094,7 +2928,54 @@
    "kind": "colour",
    "position": {
     "set": "full screen",
-    "orderInSet": 72,
+    "orderInSet": 68,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#981"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.full-screen-dialog.header.action.focus.state-layer.color",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "full screen",
+    "component": "dialogs"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "full screen",
+    "orderInSet": 69,
     "stateOrder": 2
    },
    "value": "md.sys.color.primary",
@@ -3141,59 +3022,12 @@
    "kind": "number",
    "position": {
     "set": "full screen",
-    "orderInSet": 73,
+    "orderInSet": 70,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
    "resolvedValue": null,
    "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#981"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.header.action.focus.state-layer.color",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 74,
-    "stateOrder": 2
-   },
-   "value": "md.sys.color.primary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.primary",
-    "light": "#6750A4",
-    "dark": "#D0BCFF"
-   },
    "shape": null,
    "page": "https://m3.material.io/components/dialogs/specs",
    "read": "2026-12-06",
@@ -3231,7 +3065,54 @@
    "kind": "colour",
    "position": {
     "set": "full screen",
-    "orderInSet": 75,
+    "orderInSet": 71,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#981"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.full-screen-dialog.header.action.hover.state-layer.color",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "full screen",
+    "component": "dialogs"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "full screen",
+    "orderInSet": 72,
     "stateOrder": 1
    },
    "value": "md.sys.color.primary",
@@ -3278,59 +3159,12 @@
    "kind": "number",
    "position": {
     "set": "full screen",
-    "orderInSet": 76,
+    "orderInSet": 73,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
    "resolvedValue": null,
    "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#981"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.header.action.hover.state-layer.color",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 77,
-    "stateOrder": 1
-   },
-   "value": "md.sys.color.primary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.primary",
-    "light": "#6750A4",
-    "dark": "#D0BCFF"
-   },
    "shape": null,
    "page": "https://m3.material.io/components/dialogs/specs",
    "read": "2026-12-06",
@@ -3368,7 +3202,7 @@
    "kind": "colour",
    "position": {
     "set": "full screen",
-    "orderInSet": 78,
+    "orderInSet": 74,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary",
@@ -3378,6 +3212,178 @@
     "light": "#6750A4",
     "dark": "#D0BCFF"
    },
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#981"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.full-screen-dialog.header.action.label-text.font",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "full screen",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "full screen",
+    "orderInSet": 75,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.label-large.font",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#981"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.full-screen-dialog.header.action.label-text.line-height",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "full screen",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "full screen",
+    "orderInSet": 76,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.label-large.line-height",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#981"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.full-screen-dialog.header.action.label-text.size",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "full screen",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "full screen",
+    "orderInSet": 77,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.label-large.size",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#981"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.full-screen-dialog.header.action.label-text.tracking",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "full screen",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "full screen",
+    "orderInSet": 78,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.label-large.tracking",
+   "resolvedValue": null,
+   "colour": null,
    "shape": null,
    "page": "https://m3.material.io/components/dialogs/specs",
    "read": "2026-12-06",
@@ -3446,49 +3452,6 @@
    }
   },
   {
-   "key": "md.comp.full-screen-dialog.header.action.label-text.font",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 80,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.label-large.font",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#981"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
    "key": "md.comp.full-screen-dialog.header.action.label-text.weight",
    "component": "dialogs",
    "set": {
@@ -3501,7 +3464,7 @@
    "kind": "typography",
    "position": {
     "set": "full screen",
-    "orderInSet": 81,
+    "orderInSet": 80,
     "stateOrder": 0
    },
    "value": "md.sys.typescale.label-large.weight",
@@ -3532,566 +3495,6 @@
    }
   },
   {
-   "key": "md.comp.full-screen-dialog.header.action.label-text.size",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 82,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.label-large.size",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#981"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.header.action.label-text.line-height",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 83,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.label-large.line-height",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#981"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.header.action.label-text.tracking",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 84,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.label-large.tracking",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#981"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.header.headline.color",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 85,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.on-surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSurface",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.header.icon.size",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 86,
-    "stateOrder": 0
-   },
-   "value": "24dp",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "24px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.header.icon.color",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 87,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.on-surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSurface",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.header.on-scroll.container.elevation",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "elevation",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 88,
-    "stateOrder": 0
-   },
-   "value": "md.sys.elevation.level2",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1238"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.header.container.elevation",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "elevation",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 89,
-    "stateOrder": 0
-   },
-   "value": "md.sys.elevation.level0",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Level0",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.header.container.color",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 90,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.surface",
-    "light": "#FEF7FF",
-    "dark": "#141218"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "transparent",
-     "resolved": null,
-     "status": "drift-candidate",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.header.container.height",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 91,
-    "stateOrder": 0
-   },
-   "value": "56dp",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "56px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.container.shape",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "shape",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 92,
-    "stateOrder": 0
-   },
-   "value": "md.sys.shape.corner.none",
-   "resolvedValue": "0px",
-   "colour": null,
-   "shape": {
-    "corner": "CornerNone",
-    "size": null
-   },
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0px",
-     "resolved": "0px",
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.container.elevation",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "elevation",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 93,
-    "stateOrder": 0
-   },
-   "value": "md.sys.elevation.level0",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Level3",
-     "resolved": null,
-     "status": "drift-candidate",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.full-screen-dialog.container.color",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "full screen",
-    "component": "dialogs"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "full screen",
-    "orderInSet": 94,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.surface",
-    "light": "#FEF7FF",
-    "dark": "#141218"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "SurfaceContainerHigh",
-     "resolved": null,
-     "status": "drift-candidate",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
    "key": "md.comp.full-screen-dialog.header.action.pressed.label-text.color",
    "component": "dialogs",
    "set": {
@@ -4104,7 +3507,54 @@
    "kind": "colour",
    "position": {
     "set": "full screen",
-    "orderInSet": 95,
+    "orderInSet": 81,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#981"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.full-screen-dialog.header.action.pressed.state-layer.color",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "full screen",
+    "component": "dialogs"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "full screen",
+    "orderInSet": 82,
     "stateOrder": 3
    },
    "value": "md.sys.color.primary",
@@ -4151,7 +3601,7 @@
    "kind": "number",
    "position": {
     "set": "full screen",
-    "orderInSet": 96,
+    "orderInSet": 83,
     "stateOrder": 3
    },
    "value": "md.sys.state.pressed.state-layer-opacity",
@@ -4182,27 +3632,579 @@
    }
   },
   {
-   "key": "md.comp.full-screen-dialog.header.action.pressed.state-layer.color",
+   "key": "md.comp.full-screen-dialog.header.container.color",
    "component": "dialogs",
    "set": {
     "group": "colour",
     "name": "full screen",
     "component": "dialogs"
    },
-   "stateGroup": "pressed",
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "full screen",
+    "orderInSet": 84,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.surface",
+    "light": "#FEF7FF",
+    "dark": "#141218"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "transparent",
+     "resolved": null,
+     "status": "drift-candidate",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.full-screen-dialog.header.container.elevation",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "full screen",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "full screen",
+    "orderInSet": 85,
+    "stateOrder": 0
+   },
+   "value": "md.sys.elevation.level0",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level0",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.full-screen-dialog.header.container.height",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "full screen",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "full screen",
+    "orderInSet": 86,
+    "stateOrder": 0
+   },
+   "value": "56dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "56px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.full-screen-dialog.header.container.surface-tint-layer.color",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "full screen",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "full screen",
+    "orderInSet": 87,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.surface-tint",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.surface-tint",
+    "light": null,
+    "dark": null
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "accepted-deviation",
+     "method": "declared",
+     "reason": "Accepted deviation: M3 replaced the surface-tint overlay with the surface-container roles, which the library paints directly, so no separate tint layer is painted.",
+     "issue": "floor/material#1239"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.full-screen-dialog.header.headline.color",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "full screen",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "full screen",
+    "orderInSet": 88,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurface",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.full-screen-dialog.header.headline.font",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "full screen",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "full screen",
+    "orderInSet": 89,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.title-large.font",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "TitleLarge",
+     "resolved": null,
+     "status": "drift-candidate",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.full-screen-dialog.header.headline.line-height",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "full screen",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "full screen",
+    "orderInSet": 90,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.title-large.line-height",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "28px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.full-screen-dialog.header.headline.size",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "full screen",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "full screen",
+    "orderInSet": 91,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.title-large.size",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "22px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.full-screen-dialog.header.headline.tracking",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "full screen",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "full screen",
+    "orderInSet": 92,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.title-large.tracking",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.full-screen-dialog.header.headline.type",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "full screen",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "full screen",
+    "orderInSet": 93,
+    "stateOrder": 0
+   },
+   "value": null,
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured",
+     "reason": "Committed M3 catalogue carries no resolved value for this token (a null reference value yields no-value)."
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.full-screen-dialog.header.headline.weight",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "full screen",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "full screen",
+    "orderInSet": 94,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.title-large.weight",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "400",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.full-screen-dialog.header.icon.color",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "full screen",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "full screen",
+    "orderInSet": 95,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurface",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.full-screen-dialog.header.icon.size",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "full screen",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "full screen",
+    "orderInSet": 96,
+    "stateOrder": 0
+   },
+   "value": "24dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "24px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.full-screen-dialog.header.on-scroll.container.color",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "full screen",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
    "toggle": "none",
    "kind": "colour",
    "position": {
     "set": "full screen",
     "orderInSet": 97,
-    "stateOrder": 3
+    "stateOrder": 0
    },
-   "value": "md.sys.color.primary",
+   "value": "md.sys.color.surface-container",
    "resolvedValue": null,
    "colour": {
-    "role": "md.sys.color.primary",
-    "light": "#6750A4",
-    "dark": "#D0BCFF"
+    "role": "md.sys.color.surface-container",
+    "light": "#F3EDF7",
+    "dark": "#211F26"
    },
    "shape": null,
    "page": "https://m3.material.io/components/dialogs/specs",
@@ -4214,7 +4216,7 @@
      "status": "not-implemented",
      "method": "declared",
      "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#981"
+     "issue": "floor/material#1238"
     },
     "compose": {
      "value": null,
@@ -4229,67 +4231,22 @@
    }
   },
   {
-   "key": "md.comp.dialog.action.pressed.label-text.color",
+   "key": "md.comp.full-screen-dialog.header.on-scroll.container.elevation",
    "component": "dialogs",
    "set": {
     "group": "colour",
-    "name": "basic",
+    "name": "full screen",
     "component": "dialogs"
    },
-   "stateGroup": "pressed",
+   "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "colour",
+   "kind": "elevation",
    "position": {
-    "set": "basic",
+    "set": "full screen",
     "orderInSet": 98,
-    "stateOrder": 3
+    "stateOrder": 0
    },
-   "value": "md.sys.color.primary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.primary",
-    "light": "#6750A4",
-    "dark": "#D0BCFF"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/dialogs/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Primary",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "DialogTokens.ActionPressedLabelTextColor",
-     "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.dialog.action.pressed.state-layer.opacity",
-   "component": "dialogs",
-   "set": {
-    "group": "colour",
-    "name": "basic",
-    "component": "dialogs"
-   },
-   "stateGroup": "pressed",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": "basic",
-    "orderInSet": 99,
-    "stateOrder": 3
-   },
-   "value": "md.sys.state.pressed.state-layer-opacity",
+   "value": "md.sys.elevation.level2",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -4297,7 +4254,54 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0.1",
+     "value": null,
+     "resolved": null,
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1238"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.full-screen-dialog.with-divider.divider.color",
+   "component": "dialogs",
+   "set": {
+    "group": "colour",
+    "name": "full screen",
+    "component": "dialogs"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "full screen",
+    "orderInSet": 99,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.surface-variant",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.surface-variant",
+    "light": "#E7E0EC",
+    "dark": "#49454F"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/dialogs/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "SurfaceVariant",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -4315,34 +4319,30 @@
    }
   },
   {
-   "key": "md.comp.dialog.action.pressed.state-layer.color",
+   "key": "md.comp.full-screen-dialog.with-divider.divider.height",
    "component": "dialogs",
    "set": {
     "group": "colour",
-    "name": "basic",
+    "name": "full screen",
     "component": "dialogs"
    },
-   "stateGroup": "pressed",
+   "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "colour",
+   "kind": "dimension",
    "position": {
-    "set": "basic",
+    "set": "full screen",
     "orderInSet": 100,
-    "stateOrder": 3
+    "stateOrder": 0
    },
-   "value": "md.sys.color.primary",
+   "value": "1dp",
    "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.primary",
-    "light": "#6750A4",
-    "dark": "#D0BCFF"
-   },
+   "colour": null,
    "shape": null,
    "page": "https://m3.material.io/components/dialogs/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Primary",
+     "value": "1px",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -4440,5 +4440,19 @@
    "generated": "md.comp.dialog.icon.size",
    "reason": "no such active M3 token"
   }
- ]
+ ],
+ "counts": {
+  "match": 60,
+  "candidate": 12,
+  "differs": 0,
+  "notYetMeasured": 0,
+  "notMeasurable": 0,
+  "notImplemented": 21,
+  "acceptedDeviation": 2,
+  "measured": 72,
+  "denominator": 95,
+  "excludedNotApplicable": 0,
+  "excludedNoValue": 6
+ },
+ "sharedKeys": 0
 }

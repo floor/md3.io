@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { previewDecision } from '../src/server/preview-version';
 import { isNewer } from '../src/server/releases';
-import { loadPreviewMetadata, previewResponse, type PreviewMetadata } from '../src/server/next-preview';
+import { loadPreviewMetadata, previewResponse, previewVersion, type PreviewMetadata } from '../src/server/next-preview';
 import { releaseSiteUrl } from '../src/shared/release-site';
 import { handleRequest, createRequestHandler } from '../server';
 
@@ -180,4 +180,16 @@ test('home site selection does not follow a saved or refreshed npm dist-tag', as
       expect(nextBody).toContain('>3.18.0-next.10</m-button>');
     }
   } finally { globalThis.fetch = originalFetch; }
+});
+
+describe('previewVersion', () => {
+  test('a local build of the next branch names npm\'s matching prerelease', () => {
+    expect(previewVersion('3.19.0', '3.19.0-next.1')).toBe('3.19.0-next.1');
+  });
+  test('an installed prerelease, another base or no tag keeps the installed version', () => {
+    expect(previewVersion('3.19.0-next.1', '3.19.0-next.2')).toBe('3.19.0-next.1');
+    expect(previewVersion('3.19.0', '3.20.0-next.0')).toBe('3.19.0');
+    expect(previewVersion('3.19.0', '3.19.0')).toBe('3.19.0');
+    expect(previewVersion('3.19.0', undefined)).toBe('3.19.0');
+  });
 });

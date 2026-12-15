@@ -43,6 +43,8 @@ export interface PropertySection {
   key: string;
   title: string;
   text: string;
+  /** Optional pre-rendered inline HTML for `text` (links, bold, code). */
+  textHtml?: string;
   /** The values shown side by side, each with the markup that shows it. */
   /** `name` is the legend's wording (the label, capitalised, otherwise). */
   /** `config` is the value as the component's options: the frameworks' code comes from it (codesOf);
@@ -439,6 +441,19 @@ const scaffoldScreen = (settings: ScaffoldScreen): Made => {
 const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>, options: Record<string, unknown>) => Made> = {
   // The component as it is, its options the settings: one, or several in a row.
   element: (slug, settings) => elementOf(slug, settings),
+  // A live <m-scroll-field> element for the Scroll fields Accessibility tab figures.
+  'scroll-field': (_slug, settings) => {
+    const { template: _, ...options } = settings;
+    const attrs: Record<string, string | number | boolean | undefined> = {};
+    for (const [k, v] of Object.entries(options)) {
+      if (v === undefined || v === false) continue;
+      if (k === 'values' && Array.isArray(v)) attrs.values = JSON.stringify(v);
+      else if (k === 'ariaLabel') attrs['aria-label'] = String(v);
+      else if (k === 'inputMode') attrs['input-mode'] = String(v);
+      else attrs[k] = v as string | number | boolean;
+    }
+    return { config: options, markup: m('scroll-field', attrs) };
+  },
   // A real overlay, closed, and the button that opens it (src/client/catalog/opener.ts).
   opener: (slug, { opener, ...settings }) => {
     const { markup, config } = elementOf(slug, settings);
@@ -928,6 +943,209 @@ const PROPERTIES: Partial<Record<string, PropertySection[]>> = {
   'app-bar': [appBarAnatomySection, ...playgroundPages['app-bar']!],
   // The card's anatomy too, a figure.
   card: [...cardAnatomy, ...playgroundPages.card!],
+  // Scroll fields guidance from m3.material.io/components/scroll-fields/{overview,specs,guidelines,accessibility},
+  // read 2026-12-14.
+  'scroll-fields': [
+    {
+      key: 'usage',
+      title: 'Usage',
+      text: 'Scroll fields are best for choosing from ordered numbers or short lists, and can be paired for value-plus-unit measurements or placed beside other controls.',
+      textHtml: 'Scroll fields are best for choosing from ordered numbers or short lists, and can be paired for value-plus-unit measurements or placed beside other controls. Label each field when multiple fields sit side by side, place a keyboard-input toggle near the field, and use <a href="/components/timepicker/">Time picker</a> for time of day. See <a href="https://m3.material.io/components/scroll-fields/guidelines">M3 guidelines</a>.',
+      values: [
+        {
+          label: 'numbers',
+          name: 'Numbers (heart rate)',
+          markup: m('scroll-field', { label: 'Target bpm', values: JSON.stringify(Array.from({ length: 121 }, (_, i) => 60 + i)), value: '128', size: 'medium' }),
+        },
+        {
+          label: 'units-temp',
+          name: 'Paired value and unit (temperature)',
+          markup: `<div style="display:flex;gap:12px;align-items:flex-end">`
+            + m('scroll-field', { label: 'Temp', values: JSON.stringify(Array.from({ length: 51 }, (_, i) => 50 + i)), value: '72', size: 'small' })
+            + m('scroll-field', { label: 'Unit', values: '["°F","°C"]', value: '°F', size: 'small' })
+            + `</div>`,
+        },
+        {
+          label: 'units-volume',
+          name: 'Paired value and unit (volume)',
+          markup: `<div style="display:flex;gap:12px;align-items:flex-end">`
+            + m('scroll-field', { label: 'Amount', values: JSON.stringify(Array.from({ length: 41 }, (_, i) => (i * 0.1).toFixed(1))), value: '2.7', size: 'medium' })
+            + m('scroll-field', { label: 'Unit', values: '["L","oz"]', value: 'L', size: 'small' })
+            + `</div>`,
+        },
+        {
+          label: 'controls',
+          name: 'Beside other controls',
+          markup: `<div style="display:flex;flex-direction:column;gap:12px;align-items:center">`
+            + m('scroll-field', { label: 'Repeat every', values: '["1","2","3","4","5","6"]', value: '2', size: 'small' })
+            + m('chips', { selection: 'multi', 'aria-label': 'Days' },
+              ['Mon', 'Wed', 'Fri'].map((day, i) => m('chip', { value: day, selected: i !== 1 }, day)).join(''))
+            + `</div>`,
+        },
+        {
+          label: 'labelled',
+          name: 'Labelled fields side by side',
+          markup: `<div style="display:flex;gap:12px;align-items:flex-end">`
+            + m('scroll-field', { label: 'Hour', values: JSON.stringify(Array.from({ length: 24 }, (_, i) => String(i).padStart(2, '0'))), value: '00', size: 'small', loop: true })
+            + m('scroll-field', { label: 'Min', values: JSON.stringify(Array.from({ length: 60 }, (_, i) => String(i).padStart(2, '0'))), value: '15', size: 'small', loop: true })
+            + m('scroll-field', { label: 'Sec', values: JSON.stringify(Array.from({ length: 60 }, (_, i) => String(i).padStart(2, '0'))), value: '00', size: 'small', loop: true })
+            + `</div>`,
+        },
+        {
+          label: 'keyboard-toggle',
+          name: 'With keyboard-input toggle',
+          markup: `<div style="display:flex;gap:12px;align-items:center" data-scroll-toggle-pair>`
+            + m('scroll-field', { label: 'Calories', values: JSON.stringify(Array.from({ length: 40 }, (_, i) => (i + 1) * 50)), value: '450', size: 'medium' })
+            + m('icon-button', { variant: 'standard', 'aria-label': 'Switch to keyboard input', icon: symbols.edit, 'data-scroll-mode-toggle': '' })
+            + `</div>`,
+        },
+      ],
+    },
+    {
+      key: 'anatomy',
+      title: 'Anatomy',
+      text: 'Scroll mode has a container, inactive values, and an active value; input mode has a selected container, selected active value, and cursor.',
+      textHtml: 'In scroll mode a field has a container, inactive values (45 px, outline), and a centred active value (57 px, on-surface). In text-input mode it shows a selected container (2 px primary outline), the selected active value, and a text cursor. See <a href="https://m3.material.io/components/scroll-fields/specs">M3 specs</a>.',
+      values: [
+        {
+          label: 'scroll-mode',
+          name: 'Scroll mode: container, inactive value, active value',
+          markup: m('scroll-field', { label: 'Scroll mode', values: '["10","11","12","13","14"]', value: '12', size: 'small' }),
+        },
+        {
+          label: 'input-mode',
+          name: 'Input mode: selected container, selected active value, cursor',
+          markup: m('scroll-field', { label: 'Input mode', values: '["10","11","12","13","14"]', value: '12', size: 'small', mode: 'input' }),
+        },
+      ],
+    },
+    {
+      key: 'behavior',
+      title: 'Behavior',
+      text: 'Swipe, scroll with the wheel, or tap an inactive value to move to it; values snap to vertical centre.',
+      textHtml: 'Swipe, scroll with the wheel, or tap an inactive value above or below to move to it; values snap to vertical centre with the active item larger and darker. Clicking the active value or pressing <strong>Space</strong>/<strong>Enter</strong> switches to keyboard input; string lists match from typed characters, and errors appear below the field. See <a href="https://m3.material.io/components/scroll-fields/guidelines">M3 guidelines</a>.',
+      values: [
+        {
+          label: 'looping',
+          name: 'Looping scroll and snap',
+          markup: m('scroll-field', { label: 'Month', values: '["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]', value: 'Jun', size: 'medium', loop: true }),
+        },
+        {
+          label: 'error',
+          name: 'Error message below the field',
+          markup: m('scroll-field', { label: 'Limit', values: '["10","20","30","40","50"]', value: '50', size: 'medium', error: 'Value exceeds limit' }),
+        },
+      ],
+    },
+    {
+      key: 'sizing',
+      title: 'Sizing',
+      text: 'Three presets for up to four digits: small (100 dp), medium (120 dp in specs / 144 dp in guidelines), large (186 dp). Avoid consecutive five-digit lists.',
+      textHtml: 'Material recommends up to four digits across three presets: small (1–2 digits, 100 dp), medium (3 digits — 144 dp in guidelines, 120 dp in specs and material), and large (4 digits, 186 dp). <strong>Don’t:</strong> avoid consecutive five-digit lists; use stepped intervals or a <a href="/components/text-field/">Text field</a> instead. A 10,000-item windowing test is on <a href="/preview/scroll-field/">/preview/scroll-field/</a>. See <a href="https://m3.material.io/components/scroll-fields/specs">M3 specs</a>.',
+      values: [
+        { label: 'small', name: 'Small (1–2 digits, 100 dp)', markup: m('scroll-field', { label: 'Small', values: '["00","05","10","15","20","25","30"]', value: '15', size: 'small', loop: true }) },
+        { label: 'medium', name: 'Medium (3 digits, 120 dp in specs / 144 dp in guidelines)', markup: m('scroll-field', { label: 'Medium', values: '["100","120","140","160","180"]', value: '140', size: 'medium' }) },
+        { label: 'large', name: 'Large (4 digits, 186 dp)', markup: m('scroll-field', { label: 'Large', values: '["1000","1250","1500","1750","2000"]', value: '1500', size: 'large' }) },
+      ],
+    },
+    {
+      key: 'placement',
+      title: 'Placement',
+      text: 'Place scroll fields inline whenever possible; use a non-modal dialog when space is short, and a modal dialog rarely.',
+      textHtml: 'Place scroll fields inline whenever possible so surrounding context stays visible. Use a non-modal dialog when space is short, and a modal dialog only rarely (<strong>Caution</strong>) when the UI is too cluttered for a non-modal container. See <a href="https://m3.material.io/components/scroll-fields/guidelines">M3 guidelines</a>.',
+      values: [
+        {
+          label: 'inline',
+          name: 'Inline (preferred): beside surrounding content',
+          markup: `<div style="width:260px">` + m('card', { variant: 'outlined' },
+            `<div style="padding:16px;display:flex;flex-direction:column;gap:12px;align-items:center">`
+            + `<div style="width:100%;display:flex;justify-content:space-between;font-size:13px;color:var(--mtrl-sys-color-on-surface-variant)"><span>f/2.8</span><span>1/250 s</span></div>`
+            + m('divider', {})
+            + m('scroll-field', { label: 'ISO', values: '["100","200","400","800","1600"]', value: '400', size: 'medium' })
+            + `</div>`) + `</div>`,
+        },
+        {
+          label: 'non-modal',
+          name: 'Non-modal dialog: compact popover when space is short',
+          markup: `<div style="width:280px">` + m('card', { variant: 'elevated' },
+            `<div style="padding:16px;display:flex;flex-direction:column;gap:12px">`
+            + `<div style="font:500 14px/20px var(--font-sans);color:var(--mtrl-sys-color-on-surface)">Custom amount</div>`
+            + `<div style="display:flex;gap:12px;justify-content:center">`
+            + m('scroll-field', { label: 'Value', values: '["1.5","2.0","2.5","2.7","3.0"]', value: '2.7', size: 'medium' })
+            + m('scroll-field', { label: 'Unit', values: '["L","oz"]', value: 'L', size: 'small' })
+            + `</div>`
+            + `<div style="display:flex;justify-content:flex-end;gap:8px">`
+            + m('button', { variant: 'text', size: 's' }, 'Cancel')
+            + m('button', { variant: 'filled', size: 's' }, 'Apply')
+            + `</div></div>`) + `</div>`,
+        },
+        {
+          label: 'modal',
+          name: 'Modal dialog (caution): use rarely',
+          markup: `<div style="width:280px">` + m('card', { variant: 'elevated' },
+            `<div style="padding:20px;display:flex;flex-direction:column;gap:14px">`
+            + `<div style="font:500 18px/24px var(--font-sans);color:var(--mtrl-sys-color-on-surface)">Set temperature</div>`
+            + `<div style="display:flex;gap:12px;justify-content:center">`
+            + m('scroll-field', { label: 'Temp', values: '["68","70","72","74","76"]', value: '72', size: 'small' })
+            + m('scroll-field', { label: 'Unit', values: '["°F","°C"]', value: '°F', size: 'small' })
+            + `</div>`
+            + m('divider', {})
+            + `<div style="display:flex;justify-content:flex-end;gap:8px">`
+            + m('button', { variant: 'text', size: 's' }, 'Cancel')
+            + m('button', { variant: 'text', size: 's' }, 'OK')
+            + `</div></div>`) + `</div>`,
+        },
+      ],
+    },
+    {
+      key: 'adaptive',
+      title: 'Adaptive design',
+      text: 'Increase field height and width on larger screens; keep inactive values cropped and corner radius at least 16 dp.',
+      textHtml: 'On larger screens, increase field width and height (for example with <code>sizing="fill"</code>) to fit the container comfortably. Customisations must keep inactive values visually cropped at the top and bottom edges and preserve a corner radius of at least 16 dp. See <a href="https://m3.material.io/components/scroll-fields/guidelines">M3 guidelines</a>.',
+      stack: true,
+      values: [
+        {
+          label: 'fill',
+          name: 'Fill container width (corner radius ≥ 16 dp, cropped inactive values)',
+          markup: `<div style="width:min(100%, 320px)">${m('scroll-field', { label: 'ISO', values: '["100","200","400","800","1600","3200"]', value: '800', sizing: 'fill' })}</div>`,
+        },
+      ],
+    },
+    {
+      key: 'accessibility',
+      title: 'Accessibility',
+      text: 'Provide both swipe and keyboard text input, keep inactive-value targets at least 48 dp tall, and support Tab, Space/Enter, and Up/Down.',
+      textHtml: 'Provide both swipe and keyboard text input (pair standalone fields with a nearby toggle button). Inactive-value tap targets must stay at least 48 dp tall. Keyboard navigation: <strong>Tab</strong> focuses the field; <strong>Space</strong> or <strong>Enter</strong> activates text input; <strong>Up</strong> / <strong>Down</strong> selects the value above or below. See <a href="https://m3.material.io/components/scroll-fields/accessibility">M3 accessibility</a>.',
+      values: [
+        {
+          label: 'targets',
+          name: '48 dp minimum tap targets on inactive values',
+          markup: `<div style="display:flex;align-items:center;gap:14px">`
+            + m('scroll-field', { label: 'Minutes', values: '["13","14","15","16","17"]', value: '15', size: 'small' })
+            + `<div style="display:flex;flex-direction:column;justify-content:space-between;height:184px;font:500 12px/16px var(--font-mono);color:var(--mtrl-sys-color-primary);margin-top:20px">`
+            + `<span style="display:flex;align-items:center;height:48px;border-inline-start:2px solid var(--mtrl-sys-color-primary);padding-inline-start:8px">≥ 48 dp inactive</span>`
+            + `<span style="display:flex;align-items:center;height:64px;border-inline-start:2px solid var(--mtrl-sys-color-outline);padding-inline-start:8px;color:var(--mtrl-sys-color-on-surface-variant)">Active value</span>`
+            + `<span style="display:flex;align-items:center;height:48px;border-inline-start:2px solid var(--mtrl-sys-color-primary);padding-inline-start:8px">≥ 48 dp inactive</span>`
+            + `</div></div>`,
+        },
+        {
+          label: 'keyboard-table',
+          name: 'Keyboard navigation',
+          markup: `<div style="width:min(100%, 420px)">` + m('card', { variant: 'outlined' },
+            `<table style="width:100%;border-collapse:collapse;font:400 14px/20px var(--font-sans);text-align:start">`
+            + `<thead><tr style="border-bottom:1px solid var(--mtrl-sys-color-outline-variant)">`
+            + `<th style="padding:10px 14px;font-weight:500;color:var(--mtrl-sys-color-on-surface-variant)">Key</th>`
+            + `<th style="padding:10px 14px;font-weight:500;color:var(--mtrl-sys-color-on-surface-variant)">Action</th></tr></thead>`
+            + `<tbody>`
+            + `<tr style="border-bottom:1px solid var(--mtrl-sys-color-outline-variant)"><td style="padding:10px 14px"><code>Tab</code></td><td style="padding:10px 14px">Focuses the scroll field</td></tr>`
+            + `<tr style="border-bottom:1px solid var(--mtrl-sys-color-outline-variant)"><td style="padding:10px 14px"><code>Space</code> / <code>Enter</code></td><td style="padding:10px 14px">Activates text-input mode (Enter commits, Escape cancels)</td></tr>`
+            + `<tr style="border-bottom:1px solid var(--mtrl-sys-color-outline-variant)"><td style="padding:10px 14px"><code>Up</code> / <code>Down</code></td><td style="padding:10px 14px">Selects the value above or below</td></tr>`
+            + `<tr><td style="padding:10px 14px"><code>PageUp</code> / <code>PageDown</code></td><td style="padding:10px 14px">Jumps by 10 items (Home / End jump to ends)</td></tr>`
+            + `</tbody></table>`) + `</div>`,
+        },
+      ],
+    },
+  ],
 };
 
 // A component at a glance, as m3.material.io's component pages open: a few points in our own
@@ -953,6 +1171,19 @@ const tablet = (navigation: string, content = lists(), bleed = false) => `<div c
 // button kept so it collapses and expands; the screen runs off the stage's right and bottom edges.
 const NOTES: Partial<Record<string, ExpressiveNote>> = {
   ...ADDON_NOTES,
+  // https://m3.material.io/components/scroll-fields/overview (read 2026-12-14)
+  'scroll-fields': {
+    points: '<ul><li>Two input modes: vertical scroll and direct keyboard text input.</li>'
+      + '<li>Three recommended sizes: small (1–2 digits), medium (3 digits), and large (4 digits).</li>'
+      + '<li>Finite or infinitely looping lists.</li>'
+      + '<li>Combine fields side by side to select a value and its unit of measurement.</li></ul>',
+    stage: `<div style="display:flex;gap:12px;align-items:flex-end;justify-content:center;padding:16px">`
+      + m('scroll-field', { label: 'Temp', values: JSON.stringify(Array.from({ length: 51 }, (_, i) => 50 + i)), value: '72', size: 'small' })
+      + m('scroll-field', { label: 'Unit', values: '["°F","°C"]', value: '°F', size: 'small' })
+      + `</div>`,
+    caption: 'Paired scroll fields for temperature and unit. Try the six-field factory demo at /preview/scroll-field/.',
+    kind: 'scroll-fields',
+  },
   divider: {
     points: '<ul><li>A thin line that groups content in lists and containers.</li>'
       + '<li>Full width between groups; inset between the items of one group.</li>'
@@ -1128,14 +1359,14 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
   fab: {
     points: '<ul><li>The screen\'s most important action, always within reach.</li>'
       + '<li>Placed at the end of the screen, above the content.</li>'
-      + '<li>A container colour, or the colour itself, in three sizes.</li>'
+      + '<li>A container colour, or the colour itself, in Expressive and baseline sizes.</li>'
       + '<li>An icon alone: give it an <code>aria-label</code>.</li></ul>',
     caption: 'A notes app: the FAB adds a note.', kind: 'fab',
   },
   'extended-fab': {
     points: '<ul><li>The screen\'s most important action, with its name beside the icon.</li>'
       + '<li>Clearer than a FAB when the icon alone could be read two ways.</li>'
-      + '<li>Three sizes; the icon before the label or after it.</li>'
+      + '<li>Expressive and baseline sizes; the icon before the label or after it.</li>'
       + '<li>A container colour, or the colour itself.</li></ul>',
     caption: 'A mail app: Compose, named so it cannot be mistaken.', kind: 'extended-fab',
   },
@@ -1288,6 +1519,13 @@ const KNOWN_ISSUES: Partial<Record<string, { missing?: string[]; bugs?: string[]
   ] },
   // Checked against material 3.18.6 and 3.19.0-next.5 on 2026-12-14.
   'navigation-drawer': { missing: ['M3 Expressive recommends the expanded navigation rail in its place; the drawer stays available.'] },
+  // Checked against m3.material.io/components/scroll-fields/* (read 2026-12-14) on material 3.19.0-next.13.
+  'scroll-fields': {
+    missing: [
+      'Inline ghost-text completion while typing in text-input mode (prefix typing already updates the live match before Enter).',
+      'Medium preset uses 120 dp (matching M3 specs), whereas M3 guidelines list 144 dp.',
+    ],
+  },
 };
 const knownIssues = (slug: string): string => {
   const issues = KNOWN_ISSUES[slug];
@@ -1399,7 +1637,7 @@ export function propertyOverview(slug: string, links: { playground: string; deve
     const legend = section.single ? '' : section.anatomy
       ? `<ol class="property-legend">${section.anatomy.map((part, index) => `<li><span class="property-number" aria-hidden="true">${index + 1}</span>${escape(part)}</li>`).join('')}</ol>`
       : `<ol class="property-legend">${section.values.map((value, index) => `<li><span class="property-number" aria-hidden="true">${index + 1}</span>${escape(name(value))}</li>`).join('')}</ol>`;
-    return `<section class="property-section" aria-labelledby="${id}"><div class="property-section__heading"><div><h2 id="${id}">${escape(section.title)}</h2><p>${escape(section.text)}</p></div></div>${stage}${legend}</section>`;
+    return `<section class="property-section" aria-labelledby="${id}"><div class="property-section__heading"><div><h2 id="${id}">${escape(section.title)}</h2><p>${section.textHtml ?? escape(section.text)}</p></div></div>${stage}${legend}</section>`;
   }).join('');
   const note = expressiveNote(slug);
   const issues = knownIssues(slug);

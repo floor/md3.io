@@ -1,177 +1,178 @@
 {
   "schema": 2,
   "material": {
-    "commit": "e0535489f967150b9fe2e21d1620c32aff5a4938",
-    "branch": "v3.18.0"
+    "commit": "81d113e8d03522b8d5450deb2b4858e430fec1ae",
+    "branch": "v3.19.0",
+    "version": "3.19.0"
   },
-  "generatedAt": "2026-12-10T23:46:49Z",
-  "m3Snapshot": "conformance/m3-tokens-all-components-2026-12-07.json",
+  "generatedAt": "2026-12-15T00:10:52Z",
+  "m3Snapshot": "conformance/m3-tokens-all-components-2026-12-08.json",
   "counts": {
-    "match": 3657,
-    "candidate": 291,
-    "differs": 12,
+    "match": 3816,
+    "candidate": 134,
+    "differs": 53,
     "notYetMeasured": 0,
     "notMeasurable": 87,
-    "notImplemented": 409,
+    "notImplemented": 416,
     "acceptedDeviation": 32,
-    "measured": 3960,
-    "denominator": 4488,
+    "measured": 4003,
+    "denominator": 4538,
     "notApplicable": 142,
     "noValue": 51,
-    "total": 4681
+    "total": 4731
   },
   "files": [
     {
       "name": "app-bars-family.json",
-      "sha256": "8381e8b2f6b93594d5c2429152e012e3f6b2d4cd3a69a4716fd97bd8dad80224"
+      "sha256": "153d753357bc21e8a76349c20a04b9a97bf335848f29e87f907b5fc8abb61f86"
     },
     {
       "name": "badges-family.json",
-      "sha256": "daada5c84df443fd167a8185bb3a75e2ca71d14968fddd0711753cdd44232034"
+      "sha256": "31fea76e25309aae986067e9a23bd63f4b08325664d9479b79abcbcb07d85b76"
     },
     {
       "name": "bottom-sheets-family.json",
-      "sha256": "c5ec43617398826de845987050ccf338c6e2340dc56bdf82623b522a676cf06d"
+      "sha256": "756ad99ec99fca2f33eacb9ac6cb1c142e9f71d2000d10d05339367932facc86"
     },
     {
       "name": "button-groups-family.json",
-      "sha256": "171e53b40105b5e54c9f6ad8a231a5be298a33a5cab5f351825882b6b16accb2"
+      "sha256": "1925349229c763f3842c76c82738803c4ca90313fd11fedbb6bcbc9ee24a5fd4"
     },
     {
       "name": "buttons-family.json",
-      "sha256": "f2e2be269e786441c855b8f10d6c3cfd6cc5ebc7a109fb6a214bae70cf54256f"
+      "sha256": "e205e4d835b4ffb3db73240ccd0d74f15ec090df39b864a096f873956d7fec27"
     },
     {
       "name": "cards-family.json",
-      "sha256": "9a5c2752444a5fb74f24a1be6bd71fcbdb4e7b2de1e07d5613fb9a126dd52ab2"
+      "sha256": "14bc0f240e3e62d4f6e645b5f38ace8f763004585c4c54aab2ef9891269df43e"
     },
     {
       "name": "carousel-family.json",
-      "sha256": "5d83ca5b1ea922b182b20f239d80e24e987cfb914eae80cce69f3cdc33c98596"
+      "sha256": "486aa3ac71163fdd128e2fe17119103e5d9a2852315e4d59f88948a85f85a457"
     },
     {
       "name": "checkbox-family.json",
-      "sha256": "b89574b49b0cc9424f2fd3260fdb2365de1cd1cf7959253ffe40dd2f1b96e75b"
+      "sha256": "ed04484e8e0c4734d9b6fd0795765fc9591af48e52de26f7219fd5a046a298da"
     },
     {
       "name": "chips-family.json",
-      "sha256": "874365406206bde331da966183ed78f1f3306ee5c9ce0c642e12c277a3e5a69c"
+      "sha256": "fc47a70d69f3d0bea7c789741ef08288f47d3ebe5e30ba342b637f209d931cfb"
     },
     {
       "name": "date-pickers-family.json",
-      "sha256": "ac3f8499901549b4943249218bfa93d7d06064cfb0a1cfc5a509d1680bbed3cf"
+      "sha256": "4925a90970ddc03d47e33bf8900abbda7c16cfc3a11d29219b0417f1164705c0"
     },
     {
       "name": "dialogs-family.json",
-      "sha256": "d8e965bdf757aecf0ebc3fe34bfc43ae65f7b77a6ed42c7aa0a533249bbda284"
+      "sha256": "91643e83e3f25ac5e8a5e6cf9f92b6619667439eb8069856e661127e2b975bce"
     },
     {
       "name": "divider-family.json",
-      "sha256": "a41726c6cce4da9deda7936e0af8e924f7fefaa3fe9a923a316eac22882588ff"
+      "sha256": "df27c3210b3db2b8990c0e9c527897b20fdf5167ed3945ad97bfe6c56f5cac0b"
     },
     {
       "name": "extended-fab-family.json",
-      "sha256": "625b635226565a5c8302852dc4c8896b9fb84e8e622041d4e8686d3ac2362617"
+      "sha256": "07647aa09adb81ffd54a6badc99d7b86f678ad03d12c378a455fe5465e9987fc"
     },
     {
       "name": "fab-menu-family.json",
-      "sha256": "a7629d6ba5542d588fe52667035bc30137ce770fc69dca5bdfff81df65f03362"
+      "sha256": "fca8e96ed1a29e4b4b272e8a48fe65088269b9c5335e966d0b1ca6a14280cfd3"
     },
     {
       "name": "floating-action-button-family.json",
-      "sha256": "2972f57035a373b3326b36cf5cada42b4d4c5db923aa4e7f8fd300a07d1f0d6f"
+      "sha256": "fe04c401359eb4297d4d8cd2dd6be13552c09f725f8f4ff043bd42dad9fd96c2"
     },
     {
       "name": "icon-buttons-family.json",
-      "sha256": "da1f147349f0da31a46fbb2740615f747eb9d1e68baaf02d35dc0ff974cba79a"
+      "sha256": "90c5f9fff4f7d8e3ed71a59ecf23cb2ade6b9d562d12f189cefe3974cffc3beb"
     },
     {
       "name": "lists-family.json",
-      "sha256": "0dc65fb983b571d0915ae50fe7cf0a508bdb6801613fbe496e196f3b6c08c1db"
+      "sha256": "35ee7c21721177650fdd2563d27494d9f2fa53cda3c4783becec79e8590bc055"
     },
     {
       "name": "loading-indicator-family.json",
-      "sha256": "c87ccaf7feab86920100421d764b15e61caaee676edbdd91bcd7117b4f6a30b1"
+      "sha256": "e190dba4d0c2324ccfd2a488ebbbe104ac08cc18a9d498a14cda2065e7f4c854"
     },
     {
       "name": "menus-family.json",
-      "sha256": "38c6a522d0b937832ac1641047603c949520a2e5256e89a0fbb423970e58c24b"
+      "sha256": "c223d44a1b134643041ec9ad39f565200352b3c366c6e910999685ae3112b831"
     },
     {
       "name": "navigation-bar-family.json",
-      "sha256": "7033fe81214e9eb8d557106d020a4d306ef743b9ba3db40103a4e37b0f0cef2d"
+      "sha256": "1cc486812f3ede3df69f2b035c3253d293f2bdaaafabb7b6bb57e40590383958"
     },
     {
       "name": "navigation-drawer-family.json",
-      "sha256": "b37a7fd7fc3314b4a33903c956c2ec7c54e1e1e61559330aa3697e21cb5a600e"
+      "sha256": "70975e4dcfd37ef33ad03234903d202bdcb4c560698807a4b7ec21187de3f19a"
     },
     {
       "name": "navigation-rail-family.json",
-      "sha256": "3808346321a341cc16481cc840eee67111a7880f74526e3dbbabeba19be08a23"
+      "sha256": "47cd5bb9c3497fd06e5922eddd3cb1df7480ea8c831b728782c406cca22f16c3"
     },
     {
       "name": "progress-indicators-family.json",
-      "sha256": "1962d9204ff356922aac959e09721aeddbe1b21b4bc6062b3519d4d490600455"
+      "sha256": "1ead9fa8e7df9ddd55ed0a00ab61123df88f10e079dd490dbe28d130f8a739aa"
     },
     {
       "name": "radio-button-family.json",
-      "sha256": "4089e28d877c74936381a89b1160b080a3f8b5dfc63d9872554a816a0c0f5f2b"
+      "sha256": "37d545ed165b9971c46102d0f13027ed6a41a80bc23324d53fd40b390de1e59b"
     },
     {
       "name": "scroll-fields-family.json",
-      "sha256": "6dd3c38f3e0bb8d917d2dc8f3cd3edaf13b5bfc04a954173508bde2272504ce6"
+      "sha256": "b7731c714fc0368fd9732d3d3c4abee9ba4b3c620b0dd92b8cc2f0d2f117a21f"
     },
     {
       "name": "search-family.json",
-      "sha256": "f74279b73b96bfdc81e492340b547286c26ee8045e1ff3ec9e52843037656afc"
+      "sha256": "a1c45c5ac146649036af8f98b6ed167a4ab885030f21728405ec03c9d5ef2346"
     },
     {
       "name": "segmented-buttons-family.json",
-      "sha256": "9b1849e24e66b903767425972f9579254005df2db00ecc597fd3e929585f05d0"
+      "sha256": "3b6821281adfeb70a0b05b884b0e17e10230a67a727d4bba9eb738dbc32f6fbd"
     },
     {
       "name": "side-sheets-family.json",
-      "sha256": "b6606a7dccc6aea23a4ff15f5e35f61504f5cd71750c5a1608a88af5faf8eac5"
+      "sha256": "96da6a18720c8350cf78701dea158c70d98950bcbd3d8e17aa39dc1893611c80"
     },
     {
       "name": "sliders-family.json",
-      "sha256": "18aa647422deb4a2c7ab6b1e7be1d0ae9d73d26f6bb3126948c84bef52ece768"
+      "sha256": "53e4f61672beef8ba49266df67e3073eacae65d6cf4b52044efc9ec17b6b1f8b"
     },
     {
       "name": "snackbar-family.json",
-      "sha256": "2b64ba575cde17821d96e8dbdecf3fa0e4a6f037b2182c6cb7eeec1be2acdd5c"
+      "sha256": "4429a7174e164a3cecad15f23da3ec8e599e09a114bb3289c4053d6afcdfa707"
     },
     {
       "name": "split-button-family.json",
-      "sha256": "37d624bf57b16b00da087175f99c53be1dd9ad21db0acb38e527766bdb4b6210"
+      "sha256": "b08e4b1dbc3b45263f5da445875854bab240331fc13199c9dcdf61d3c55adae4"
     },
     {
       "name": "switch-family.json",
-      "sha256": "3f75e0f9bc71e6c5e2bae0d8ebf930987d270ea23dbefb551f519b0b8d5acd14"
+      "sha256": "344e1d8938b32c73ba25963fdbb1ff342462e6a1f8bd9b1173aed752a9dae0e2"
     },
     {
       "name": "tabs-family.json",
-      "sha256": "92e4eff438f5bb158948e297ae7b6b6a8d078e706894f5de7c543755ff6814ab"
+      "sha256": "681920f0a85714dbca195b397ecd6c32a972fa4b2c04f0fc6f828bdc46f224d1"
     },
     {
       "name": "text-fields-family.json",
-      "sha256": "62966bf8b3fedc5a1b48cc211eff260271c2064840550f9182294a2f34d27862"
+      "sha256": "242500181346fedd8a86220fbd26a07f120b12f526c9756e448dfcb8832bb060"
     },
     {
       "name": "time-pickers-family.json",
-      "sha256": "0f69976c9d9a5ac4b1ec3448e545878f49bc0cbfd29e52653b22baaf69b01260"
+      "sha256": "b0ab6bbff27c923e4befc6518baa07c7579ad9a0164cd15942da47b9cb3e8e1a"
     },
     {
       "name": "toolbars-family.json",
-      "sha256": "2ab2a21539de19db66470a722464adcf3fbacadd23aef7626ff54effc7fc75d8"
+      "sha256": "876adf915e15fc03b31dbe57d63c88f9bb2a56a01c1ba19fe3c9cd3a665a1243"
     },
     {
       "name": "tooltips-family.json",
-      "sha256": "41ae753d34dc1274c61733240b281f8edbcf59fe306737d1f7a3488fab12ddf1"
+      "sha256": "ae89f9c553ded0fc0c05d1950a64207b9ec698081039894944d6fe4e1146b016"
     },
     {
       "name": "totals.json",
-      "sha256": "111e9f0eb3a941017f48c8a6ddf18099703d2fddd592bd6700fa6c0487a04682"
+      "sha256": "aef69ddf3bdcf1bf5cf712354f4e307ec7bbf0e4adc3742acfa5bf4fbc0e47f1"
     }
   ]
 }

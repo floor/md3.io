@@ -2,258 +2,34 @@
  "schema": 4,
  "family": "toolbars",
  "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
- "snapshot": "conformance/m3-tokens-all-components-2026-12-07.json",
- "read": "2026-12-09",
+ "snapshot": "conformance/m3-tokens-all-components-2026-12-08.json",
+ "read": "2026-12-13",
  "page": "https://m3.material.io/components/toolbars/specs",
  "activeTokens": 112,
- "materialRef": "v3.18.0",
+ "materialRef": "v3.19.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "d5682b8d5bf06248624c16d6a054533e272f5803",
-   "date": "2026-12-09"
+   "version": "81d113e8d03522b8d5450deb2b4858e430fec1ae",
+   "date": "2026-12-13"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
  "tokens": [
   {
-   "key": "md.comp.toolbar.vibrant.container.shape",
+   "key": "md.comp.bottom-app-bar.container.color",
    "component": "toolbars",
    "set": {
-    "group": "colour",
-    "name": "vibrant",
+    "group": "common",
+    "name": null,
     "component": "toolbars"
    },
    "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "shape",
+   "kind": "colour",
    "position": {
-    "set": "vibrant",
+    "set": null,
     "orderInSet": 0,
-    "stateOrder": 0
-   },
-   "value": "md.sys.shape.corner.full",
-   "resolvedValue": "9999px",
-   "colour": null,
-   "shape": {
-    "corner": "CornerFull",
-    "size": null
-   },
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "CornerFull",
-     "resolved": "9999px",
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.vibrant.selected.label-text.color",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "vibrant",
-    "component": "toolbars"
-   },
-   "stateGroup": "enabled",
-   "toggle": "selected",
-   "kind": "colour",
-   "position": {
-    "set": "vibrant",
-    "orderInSet": 1,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.on-surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSurface",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.vibrant.label-text.color",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "vibrant",
-    "component": "toolbars"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "vibrant",
-    "orderInSet": 2,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.on-primary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-primary-container",
-    "light": "#21005D",
-    "dark": "#EADDFF"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnPrimaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.vibrant.icon.color",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "vibrant",
-    "component": "toolbars"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "vibrant",
-    "orderInSet": 3,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.on-primary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-primary-container",
-    "light": "#21005D",
-    "dark": "#EADDFF"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnPrimaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.vibrant.selected.icon.color",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "vibrant",
-    "component": "toolbars"
-   },
-   "stateGroup": "enabled",
-   "toggle": "selected",
-   "kind": "colour",
-   "position": {
-    "set": "vibrant",
-    "orderInSet": 4,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.on-surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSurface",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.vibrant.selected.button.container.color",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "vibrant",
-    "component": "toolbars"
-   },
-   "stateGroup": "enabled",
-   "toggle": "selected",
-   "kind": "colour",
-   "position": {
-    "set": "vibrant",
-    "orderInSet": 5,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-container",
@@ -286,109 +62,19 @@
    }
   },
   {
-   "key": "md.comp.toolbar.vibrant.button.container.color",
+   "key": "md.comp.bottom-app-bar.container.elevation",
    "component": "toolbars",
    "set": {
-    "group": "colour",
-    "name": "vibrant",
-    "component": "toolbars"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "vibrant",
-    "orderInSet": 6,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.primary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.primary-container",
-    "light": "#EADDFF",
-    "dark": "#4F378B"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "PrimaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.vibrant.container.color",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "vibrant",
-    "component": "toolbars"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "vibrant",
-    "orderInSet": 7,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.primary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.primary-container",
-    "light": "#EADDFF",
-    "dark": "#4F378B"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "PrimaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.floating.fab.medium.container.elevation",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "fab",
+    "group": "common",
+    "name": null,
     "component": "toolbars"
    },
    "stateGroup": "enabled",
    "toggle": "none",
    "kind": "elevation",
    "position": {
-    "set": "fab",
-    "orderInSet": 8,
+    "set": null,
+    "orderInSet": 1,
     "stateOrder": 0
    },
    "value": "md.sys.elevation.level2",
@@ -417,34 +103,75 @@
    }
   },
   {
-   "key": "md.comp.toolbar.floating.fab.medium.container.shape",
+   "key": "md.comp.bottom-app-bar.container.height",
    "component": "toolbars",
    "set": {
-    "group": "colour",
-    "name": "fab",
+    "group": "common",
+    "name": null,
+    "component": "toolbars"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 2,
+    "stateOrder": 0
+   },
+   "value": "80dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "80px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.bottom-app-bar.container.shape",
+   "component": "toolbars",
+   "set": {
+    "group": "common",
+    "name": null,
     "component": "toolbars"
    },
    "stateGroup": "enabled",
    "toggle": "none",
    "kind": "shape",
    "position": {
-    "set": "fab",
-    "orderInSet": 9,
+    "set": null,
+    "orderInSet": 3,
     "stateOrder": 0
    },
-   "value": "md.sys.shape.corner.large-increased",
-   "resolvedValue": "20px",
+   "value": "md.sys.shape.corner.none",
+   "resolvedValue": "0px",
    "colour": null,
    "shape": {
-    "corner": "CornerLargeIncreased",
+    "corner": "CornerNone",
     "size": null
    },
    "page": "https://m3.material.io/components/toolbars/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "CornerLargeIncreased",
-     "resolved": "20px",
+     "value": "0px",
+     "resolved": "0px",
      "status": "match",
      "method": "measured"
     },
@@ -461,22 +188,278 @@
    }
   },
   {
-   "key": "md.comp.toolbar.floating.fab.medium.icon.size",
+   "key": "md.comp.bottom-app-bar.container.surface-tint-layer.color",
    "component": "toolbars",
    "set": {
-    "group": "colour",
-    "name": "fab",
+    "group": "common",
+    "name": null,
+    "component": "toolbars"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 4,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.surface-tint",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.surface-tint",
+    "light": null,
+    "dark": null
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "accepted-deviation",
+     "method": "declared",
+     "reason": "Accepted deviation: M3 replaced the surface-tint overlay with the surface-container roles, which the library paints directly, so no separate tint layer is painted.",
+     "issue": "floor/material#1239"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.bottom-app-bar.with-fab.container.height",
+   "component": "toolbars",
+   "set": {
+    "group": "common",
+    "name": null,
     "component": "toolbars"
    },
    "stateGroup": "enabled",
    "toggle": "none",
    "kind": "dimension",
    "position": {
-    "set": "fab",
+    "set": null,
+    "orderInSet": 5,
+    "stateOrder": 0
+   },
+   "value": "72dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "72px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.docked.container.color",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "docked",
+    "component": "toolbars"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "docked",
+    "orderInSet": 6,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.surface-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.surface-container",
+    "light": "#F3EDF7",
+    "dark": "#211F26"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "SurfaceContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "DockedToolbarTokens.ContainerColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.docked.container.height",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "docked",
+    "component": "toolbars"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "docked",
+    "orderInSet": 7,
+    "stateOrder": 0
+   },
+   "value": "64dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "64px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "64.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.docked.container.leading-space",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "docked",
+    "component": "toolbars"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "docked",
+    "orderInSet": 8,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space200",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "16px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "DockedToolbarTokens.ContainerLeadingSpace",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.docked.container.max-spacing",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "docked",
+    "component": "toolbars"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "docked",
+    "orderInSet": 9,
+    "stateOrder": 0
+   },
+   "value": "32dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "32px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.docked.container.min-spacing",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "docked",
+    "component": "toolbars"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "docked",
     "orderInSet": 10,
     "stateOrder": 0
    },
-   "value": "28dp",
+   "value": "4dp",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -484,7 +467,7 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "28px",
+     "value": "4px",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -502,37 +485,40 @@
    }
   },
   {
-   "key": "md.comp.toolbar.floating.fab.medium.container.width",
+   "key": "md.comp.toolbar.docked.container.shape",
    "component": "toolbars",
    "set": {
     "group": "colour",
-    "name": "fab",
+    "name": "docked",
     "component": "toolbars"
    },
    "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "dimension",
+   "kind": "shape",
    "position": {
-    "set": "fab",
+    "set": "docked",
     "orderInSet": 11,
     "stateOrder": 0
    },
-   "value": "80dp",
-   "resolvedValue": null,
+   "value": "md.sys.shape.corner.none",
+   "resolvedValue": "0px",
    "colour": null,
-   "shape": null,
+   "shape": {
+    "corner": "CornerNone",
+    "size": null
+   },
    "page": "https://m3.material.io/components/toolbars/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "80px",
-     "resolved": null,
+     "value": "CornerNone",
+     "resolved": "0px",
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": null,
-     "status": "no-value",
+     "value": "DockedToolbarTokens.ContainerShape",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -543,22 +529,22 @@
    }
   },
   {
-   "key": "md.comp.toolbar.floating.fab.medium.container.height",
+   "key": "md.comp.toolbar.docked.container.trailing-space",
    "component": "toolbars",
    "set": {
     "group": "colour",
-    "name": "fab",
+    "name": "docked",
     "component": "toolbars"
    },
    "stateGroup": "enabled",
    "toggle": "none",
    "kind": "dimension",
    "position": {
-    "set": "fab",
+    "set": "docked",
     "orderInSet": 12,
     "stateOrder": 0
    },
-   "value": "80dp",
+   "value": "md.sys.measurement.space200",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -566,7 +552,89 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "80px",
+     "value": "16px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "DockedToolbarTokens.ContainerTrailingSpace",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.floating.container.between-space",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "floating",
+    "component": "toolbars"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "floating",
+    "orderInSet": 13,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space50",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "4px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "FloatingToolbarTokens.ContainerBetweenSpace",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.floating.container.elevation",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "floating",
+    "component": "toolbars"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "floating",
+    "orderInSet": 14,
+    "stateOrder": 0
+   },
+   "value": "md.sys.elevation.level3",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level3",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -584,7 +652,215 @@
    }
   },
   {
-   "key": "md.comp.toolbar.floating.fab.icon.size",
+   "key": "md.comp.toolbar.floating.container.external-padding",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "floating",
+    "component": "toolbars"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "floating",
+    "orderInSet": 15,
+    "stateOrder": 0
+   },
+   "value": "16dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "8px",
+     "resolved": null,
+     "status": "drift-candidate",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.floating.container.height",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "floating",
+    "component": "toolbars"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "floating",
+    "orderInSet": 16,
+    "stateOrder": 0
+   },
+   "value": "64dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "64px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "64.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.floating.container.leading-space",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "floating",
+    "component": "toolbars"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "floating",
+    "orderInSet": 17,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space100",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "8px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "8.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.floating.container.shape",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "floating",
+    "component": "toolbars"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "floating",
+    "orderInSet": 18,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.full",
+   "resolvedValue": "9999px",
+   "colour": null,
+   "shape": {
+    "corner": "CornerFull",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "CornerFull",
+     "resolved": "9999px",
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "FloatingToolbarTokens.ContainerShape",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.floating.container.trailing-space",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "floating",
+    "component": "toolbars"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "floating",
+    "orderInSet": 19,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space100",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "8px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "FloatingToolbarTokens.ContainerTrailingSpace",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.floating.fab.between-space",
    "component": "toolbars",
    "set": {
     "group": "colour",
@@ -596,10 +872,10 @@
    "kind": "dimension",
    "position": {
     "set": "fab",
-    "orderInSet": 13,
+    "orderInSet": 20,
     "stateOrder": 0
    },
-   "value": "24dp",
+   "value": "md.sys.measurement.space100",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -607,7 +883,89 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "24px",
+     "value": "8px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.floating.fab.container.elevation",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "fab",
+    "component": "toolbars"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "fab",
+    "orderInSet": 21,
+    "stateOrder": 0
+   },
+   "value": "md.sys.elevation.level1",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level1",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.floating.fab.container.height",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "fab",
+    "component": "toolbars"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "fab",
+    "orderInSet": 22,
+    "stateOrder": 0
+   },
+   "value": "56dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "56px",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -637,7 +995,7 @@
    "kind": "shape",
    "position": {
     "set": "fab",
-    "orderInSet": 14,
+    "orderInSet": 23,
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.large",
@@ -681,7 +1039,7 @@
    "kind": "dimension",
    "position": {
     "set": "fab",
-    "orderInSet": 15,
+    "orderInSet": 24,
     "stateOrder": 0
    },
    "value": "56dp",
@@ -710,7 +1068,7 @@
    }
   },
   {
-   "key": "md.comp.toolbar.floating.fab.container.height",
+   "key": "md.comp.toolbar.floating.fab.icon.size",
    "component": "toolbars",
    "set": {
     "group": "colour",
@@ -722,10 +1080,10 @@
    "kind": "dimension",
    "position": {
     "set": "fab",
-    "orderInSet": 16,
+    "orderInSet": 25,
     "stateOrder": 0
    },
-   "value": "56dp",
+   "value": "24dp",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -733,7 +1091,7 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "56px",
+     "value": "24px",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -751,7 +1109,7 @@
    }
   },
   {
-   "key": "md.comp.toolbar.floating.fab.container.elevation",
+   "key": "md.comp.toolbar.floating.fab.medium.container.elevation",
    "component": "toolbars",
    "set": {
     "group": "colour",
@@ -763,10 +1121,10 @@
    "kind": "elevation",
    "position": {
     "set": "fab",
-    "orderInSet": 17,
+    "orderInSet": 26,
     "stateOrder": 0
    },
-   "value": "md.sys.elevation.level1",
+   "value": "md.sys.elevation.level2",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -774,7 +1132,7 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Level1",
+     "value": "Level2",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -792,7 +1150,7 @@
    }
   },
   {
-   "key": "md.comp.toolbar.floating.fab.between-space",
+   "key": "md.comp.toolbar.floating.fab.medium.container.height",
    "component": "toolbars",
    "set": {
     "group": "colour",
@@ -804,10 +1162,10 @@
    "kind": "dimension",
    "position": {
     "set": "fab",
-    "orderInSet": 18,
+    "orderInSet": 27,
     "stateOrder": 0
    },
-   "value": "md.sys.measurement.space100",
+   "value": "80dp",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -815,7 +1173,7 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "8px",
+     "value": "80px",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -833,7 +1191,133 @@
    }
   },
   {
-   "key": "md.comp.toolbar.floating.fab.vibrant.icon.color",
+   "key": "md.comp.toolbar.floating.fab.medium.container.shape",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "fab",
+    "component": "toolbars"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "fab",
+    "orderInSet": 28,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.large-increased",
+   "resolvedValue": "20px",
+   "colour": null,
+   "shape": {
+    "corner": "CornerLargeIncreased",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "CornerLargeIncreased",
+     "resolved": "20px",
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.floating.fab.medium.container.width",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "fab",
+    "component": "toolbars"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "fab",
+    "orderInSet": 29,
+    "stateOrder": 0
+   },
+   "value": "80dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "80px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.floating.fab.medium.icon.size",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "fab",
+    "component": "toolbars"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "fab",
+    "orderInSet": 30,
+    "stateOrder": 0
+   },
+   "value": "28dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "28px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.floating.fab.standard.container.color",
    "component": "toolbars",
    "set": {
     "group": "colour",
@@ -845,22 +1329,67 @@
    "kind": "colour",
    "position": {
     "set": "fab",
-    "orderInSet": 19,
+    "orderInSet": 31,
     "stateOrder": 0
    },
-   "value": "md.sys.color.on-tertiary-container",
+   "value": "md.sys.color.secondary-container",
    "resolvedValue": null,
    "colour": {
-    "role": "md.sys.color.on-tertiary-container",
-    "light": "#31111D",
-    "dark": "#FFD8E4"
+    "role": "md.sys.color.secondary-container",
+    "light": "#E8DEF8",
+    "dark": "#4A4458"
    },
    "shape": null,
    "page": "https://m3.material.io/components/toolbars/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnTertiaryContainer",
+     "value": "SecondaryContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.floating.fab.standard.icon.color",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "fab",
+    "component": "toolbars"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "fab",
+    "orderInSet": 32,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-secondary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-secondary-container",
+    "light": "#1D192B",
+    "dark": "#E8DEF8"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSecondaryContainer",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -890,7 +1419,7 @@
    "kind": "colour",
    "position": {
     "set": "fab",
-    "orderInSet": 20,
+    "orderInSet": 33,
     "stateOrder": 0
    },
    "value": "md.sys.color.tertiary-container",
@@ -923,7 +1452,7 @@
    }
   },
   {
-   "key": "md.comp.toolbar.floating.fab.standard.icon.color",
+   "key": "md.comp.toolbar.floating.fab.vibrant.icon.color",
    "component": "toolbars",
    "set": {
     "group": "colour",
@@ -935,599 +1464,22 @@
    "kind": "colour",
    "position": {
     "set": "fab",
-    "orderInSet": 21,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.on-secondary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-secondary-container",
-    "light": "#1D192B",
-    "dark": "#E8DEF8"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSecondaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.floating.fab.standard.container.color",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "fab",
-    "component": "toolbars"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "fab",
-    "orderInSet": 22,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.secondary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.secondary-container",
-    "light": "#E8DEF8",
-    "dark": "#4A4458"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "SecondaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.vibrant.pressed.state-layer.opacity",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "vibrant",
-    "component": "toolbars"
-   },
-   "stateGroup": "pressed",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": "vibrant",
-    "orderInSet": 23,
-    "stateOrder": 3
-   },
-   "value": "md.sys.state.pressed.state-layer-opacity",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0.1",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.vibrant.selected.pressed.label-text.color",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "vibrant",
-    "component": "toolbars"
-   },
-   "stateGroup": "pressed",
-   "toggle": "selected",
-   "kind": "colour",
-   "position": {
-    "set": "vibrant",
-    "orderInSet": 24,
-    "stateOrder": 3
-   },
-   "value": "md.sys.color.on-surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSurface",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.vibrant.pressed.label-text.color",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "vibrant",
-    "component": "toolbars"
-   },
-   "stateGroup": "pressed",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "vibrant",
-    "orderInSet": 25,
-    "stateOrder": 3
-   },
-   "value": "md.sys.color.on-primary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-primary-container",
-    "light": "#21005D",
-    "dark": "#EADDFF"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnPrimaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.vibrant.selected.pressed.icon.color",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "vibrant",
-    "component": "toolbars"
-   },
-   "stateGroup": "pressed",
-   "toggle": "selected",
-   "kind": "colour",
-   "position": {
-    "set": "vibrant",
-    "orderInSet": 26,
-    "stateOrder": 3
-   },
-   "value": "md.sys.color.on-surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSurface",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.vibrant.pressed.icon.color",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "vibrant",
-    "component": "toolbars"
-   },
-   "stateGroup": "pressed",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "vibrant",
-    "orderInSet": 27,
-    "stateOrder": 3
-   },
-   "value": "md.sys.color.on-primary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-primary-container",
-    "light": "#21005D",
-    "dark": "#EADDFF"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnPrimaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.vibrant.selected.pressed.state-layer.color",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "vibrant",
-    "component": "toolbars"
-   },
-   "stateGroup": "pressed",
-   "toggle": "selected",
-   "kind": "colour",
-   "position": {
-    "set": "vibrant",
-    "orderInSet": 28,
-    "stateOrder": 3
-   },
-   "value": "md.sys.color.on-surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSurface",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.vibrant.pressed.state-layer.color",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "vibrant",
-    "component": "toolbars"
-   },
-   "stateGroup": "pressed",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "vibrant",
-    "orderInSet": 29,
-    "stateOrder": 3
-   },
-   "value": "md.sys.color.on-primary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-primary-container",
-    "light": "#21005D",
-    "dark": "#EADDFF"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnPrimaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.vibrant.focused.state-layer.opacity",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "vibrant",
-    "component": "toolbars"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": "vibrant",
-    "orderInSet": 30,
-    "stateOrder": 2
-   },
-   "value": "md.sys.state.focus.state-layer-opacity",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0.1",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.vibrant.selected.focused.label-text.color",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "vibrant",
-    "component": "toolbars"
-   },
-   "stateGroup": "focused",
-   "toggle": "selected",
-   "kind": "colour",
-   "position": {
-    "set": "vibrant",
-    "orderInSet": 31,
-    "stateOrder": 2
-   },
-   "value": "md.sys.color.on-surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSurface",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.vibrant.focused.label-text.color",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "vibrant",
-    "component": "toolbars"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "vibrant",
-    "orderInSet": 32,
-    "stateOrder": 2
-   },
-   "value": "md.sys.color.on-primary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-primary-container",
-    "light": "#21005D",
-    "dark": "#EADDFF"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnPrimaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.vibrant.selected.focused.icon.color",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "vibrant",
-    "component": "toolbars"
-   },
-   "stateGroup": "focused",
-   "toggle": "selected",
-   "kind": "colour",
-   "position": {
-    "set": "vibrant",
-    "orderInSet": 33,
-    "stateOrder": 2
-   },
-   "value": "md.sys.color.on-surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSurface",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.vibrant.focused.icon.color",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "vibrant",
-    "component": "toolbars"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "vibrant",
     "orderInSet": 34,
-    "stateOrder": 2
+    "stateOrder": 0
    },
-   "value": "md.sys.color.on-primary-container",
+   "value": "md.sys.color.on-tertiary-container",
    "resolvedValue": null,
    "colour": {
-    "role": "md.sys.color.on-primary-container",
-    "light": "#21005D",
-    "dark": "#EADDFF"
+    "role": "md.sys.color.on-tertiary-container",
+    "light": "#31111D",
+    "dark": "#FFD8E4"
    },
    "shape": null,
    "page": "https://m3.material.io/components/toolbars/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnPrimaryContainer",
+     "value": "OnTertiaryContainer",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -1545,20 +1497,274 @@
    }
   },
   {
-   "key": "md.comp.toolbar.vibrant.selected.focused.state-layer.color",
+   "key": "md.comp.toolbar.floating.horizontal.container.external-space",
    "component": "toolbars",
    "set": {
     "group": "colour",
-    "name": "vibrant",
+    "name": "floating",
     "component": "toolbars"
    },
-   "stateGroup": "focused",
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "floating",
+    "orderInSet": 35,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space200",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "16px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.floating.horizontal.container.height",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "floating",
+    "component": "toolbars"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "floating",
+    "orderInSet": 36,
+    "stateOrder": 0
+   },
+   "value": "64dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "64px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.floating.standard.container.color",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "floating",
+    "component": "toolbars"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "floating",
+    "orderInSet": 37,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.surface-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.surface-container",
+    "light": "#F3EDF7",
+    "dark": "#211F26"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "SurfaceContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "SurfaceContainer",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.floating.vertical.container.external-space",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "floating",
+    "component": "toolbars"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "floating",
+    "orderInSet": 38,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space300",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "24px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.floating.vertical.container.width",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "floating",
+    "component": "toolbars"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "floating",
+    "orderInSet": 39,
+    "stateOrder": 0
+   },
+   "value": "64dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "64px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.floating.vibrant.button.selected.container.color",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "floating",
+    "component": "toolbars"
+   },
+   "stateGroup": "enabled",
    "toggle": "selected",
    "kind": "colour",
    "position": {
-    "set": "vibrant",
-    "orderInSet": 35,
-    "stateOrder": 2
+    "set": "floating",
+    "orderInSet": 40,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.surface-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.surface-container",
+    "light": "#F3EDF7",
+    "dark": "#211F26"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "SurfaceContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "FloatingToolbarTokens.VibrantButtonSelectedContainerColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.floating.vibrant.button.selected.icon.color",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "floating",
+    "component": "toolbars"
+   },
+   "stateGroup": "enabled",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": "floating",
+    "orderInSet": 41,
+    "stateOrder": 0
    },
    "value": "md.sys.color.on-surface",
    "resolvedValue": null,
@@ -1578,8 +1784,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": null,
-     "status": "no-value",
+     "value": "FloatingToolbarTokens.VibrantButtonSelectedIconColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -1590,20 +1796,65 @@
    }
   },
   {
-   "key": "md.comp.toolbar.vibrant.focused.state-layer.color",
+   "key": "md.comp.toolbar.floating.vibrant.button.selected.text.color",
    "component": "toolbars",
    "set": {
     "group": "colour",
-    "name": "vibrant",
+    "name": "floating",
     "component": "toolbars"
    },
-   "stateGroup": "focused",
-   "toggle": "none",
+   "stateGroup": "enabled",
+   "toggle": "selected",
    "kind": "colour",
    "position": {
-    "set": "vibrant",
-    "orderInSet": 36,
-    "stateOrder": 2
+    "set": "floating",
+    "orderInSet": 42,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurface",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "FloatingToolbarTokens.VibrantButtonSelectedTextColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.floating.vibrant.button.unselected.icon.color",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "floating",
+    "component": "toolbars"
+   },
+   "stateGroup": "enabled",
+   "toggle": "unselected",
+   "kind": "colour",
+   "position": {
+    "set": "floating",
+    "orderInSet": 43,
+    "stateOrder": 0
    },
    "value": "md.sys.color.on-primary-container",
    "resolvedValue": null,
@@ -1623,8 +1874,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": null,
-     "status": "no-value",
+     "value": "FloatingToolbarTokens.VibrantButtonUnselectedIconColor",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -1635,468 +1886,124 @@
    }
   },
   {
-   "key": "md.comp.toolbar.standard.hovered.state-layer.opacity",
+   "key": "md.comp.toolbar.floating.vibrant.button.unselected.text.color",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "floating",
+    "component": "toolbars"
+   },
+   "stateGroup": "enabled",
+   "toggle": "unselected",
+   "kind": "colour",
+   "position": {
+    "set": "floating",
+    "orderInSet": 44,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-primary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary-container",
+    "light": "#21005D",
+    "dark": "#EADDFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnPrimaryContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "FloatingToolbarTokens.VibrantButtonUnselectedTextColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.floating.vibrant.container.color",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "floating",
+    "component": "toolbars"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "floating",
+    "orderInSet": 45,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.primary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary-container",
+    "light": "#EADDFF",
+    "dark": "#4F378B"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "PrimaryContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "PrimaryContainer",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.standard.button.container.color",
    "component": "toolbars",
    "set": {
     "group": "colour",
     "name": "standard",
     "component": "toolbars"
    },
-   "stateGroup": "hovered",
+   "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "number",
+   "kind": "colour",
    "position": {
     "set": "standard",
-    "orderInSet": 37,
-    "stateOrder": 1
-   },
-   "value": "md.sys.state.hover.state-layer-opacity",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0.08",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.vibrant.hovered.state-layer.opacity",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "vibrant",
-    "component": "toolbars"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": "vibrant",
-    "orderInSet": 38,
-    "stateOrder": 1
-   },
-   "value": "md.sys.state.hover.state-layer-opacity",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0.08",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.vibrant.selected.hovered.label-text.color",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "vibrant",
-    "component": "toolbars"
-   },
-   "stateGroup": "hovered",
-   "toggle": "selected",
-   "kind": "colour",
-   "position": {
-    "set": "vibrant",
-    "orderInSet": 39,
-    "stateOrder": 1
-   },
-   "value": "md.sys.color.on-surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSurface",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.vibrant.hovered.label-text.color",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "vibrant",
-    "component": "toolbars"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "vibrant",
-    "orderInSet": 40,
-    "stateOrder": 1
-   },
-   "value": "md.sys.color.on-primary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-primary-container",
-    "light": "#21005D",
-    "dark": "#EADDFF"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnPrimaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.vibrant.selected.hovered.icon.color",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "vibrant",
-    "component": "toolbars"
-   },
-   "stateGroup": "hovered",
-   "toggle": "selected",
-   "kind": "colour",
-   "position": {
-    "set": "vibrant",
-    "orderInSet": 41,
-    "stateOrder": 1
-   },
-   "value": "md.sys.color.on-surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSurface",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.vibrant.hovered.icon.color",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "vibrant",
-    "component": "toolbars"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "vibrant",
-    "orderInSet": 42,
-    "stateOrder": 1
-   },
-   "value": "md.sys.color.on-primary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-primary-container",
-    "light": "#21005D",
-    "dark": "#EADDFF"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnPrimaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.vibrant.selected.hovered.state-layer.color",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "vibrant",
-    "component": "toolbars"
-   },
-   "stateGroup": "hovered",
-   "toggle": "selected",
-   "kind": "colour",
-   "position": {
-    "set": "vibrant",
-    "orderInSet": 43,
-    "stateOrder": 1
-   },
-   "value": "md.sys.color.on-surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSurface",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.vibrant.hovered.state-layer.color",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "vibrant",
-    "component": "toolbars"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "vibrant",
-    "orderInSet": 44,
-    "stateOrder": 1
-   },
-   "value": "md.sys.color.on-primary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-primary-container",
-    "light": "#21005D",
-    "dark": "#EADDFF"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnPrimaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.vibrant.disabled.label-text.opacity",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "vibrant",
-    "component": "toolbars"
-   },
-   "stateGroup": "disabled",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": "vibrant",
-    "orderInSet": 45,
-    "stateOrder": 4
-   },
-   "value": "0.38",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0.38",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.vibrant.disabled.icon.opacity",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "vibrant",
-    "component": "toolbars"
-   },
-   "stateGroup": "disabled",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": "vibrant",
     "orderInSet": 46,
-    "stateOrder": 4
+    "stateOrder": 0
    },
-   "value": "0.38",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0.38",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.vibrant.disabled.label-text.color",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "vibrant",
-    "component": "toolbars"
-   },
-   "stateGroup": "disabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "vibrant",
-    "orderInSet": 47,
-    "stateOrder": 4
-   },
-   "value": "md.sys.color.on-surface",
+   "value": "md.sys.color.surface-container",
    "resolvedValue": null,
    "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
+    "role": "md.sys.color.surface-container",
+    "light": "#F3EDF7",
+    "dark": "#211F26"
    },
    "shape": null,
    "page": "https://m3.material.io/components/toolbars/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurface",
+     "value": "SurfaceContainer",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -2114,52 +2021,7 @@
    }
   },
   {
-   "key": "md.comp.toolbar.vibrant.disabled.icon.color",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "vibrant",
-    "component": "toolbars"
-   },
-   "stateGroup": "disabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "vibrant",
-    "orderInSet": 48,
-    "stateOrder": 4
-   },
-   "value": "md.sys.color.on-surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSurface",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.standard.selected.button.container.color",
+   "key": "md.comp.toolbar.standard.container.color",
    "component": "toolbars",
    "set": {
     "group": "colour",
@@ -2167,26 +2029,115 @@
     "component": "toolbars"
    },
    "stateGroup": "enabled",
-   "toggle": "selected",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "standard",
+    "orderInSet": 47,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.surface-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.surface-container",
+    "light": "#F3EDF7",
+    "dark": "#211F26"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "SurfaceContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.standard.container.shape",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "standard",
+    "component": "toolbars"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "standard",
+    "orderInSet": 48,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.full",
+   "resolvedValue": "9999px",
+   "colour": null,
+   "shape": {
+    "corner": "CornerFull",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "CornerFull",
+     "resolved": "9999px",
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.standard.disabled.icon.color",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "standard",
+    "component": "toolbars"
+   },
+   "stateGroup": "disabled",
+   "toggle": "none",
    "kind": "colour",
    "position": {
     "set": "standard",
     "orderInSet": 49,
-    "stateOrder": 0
+    "stateOrder": 4
    },
-   "value": "md.sys.color.secondary-container",
+   "value": "md.sys.color.on-surface",
    "resolvedValue": null,
    "colour": {
-    "role": "md.sys.color.secondary-container",
-    "light": "#E8DEF8",
-    "dark": "#4A4458"
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
    },
    "shape": null,
    "page": "https://m3.material.io/components/toolbars/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SecondaryContainer",
+     "value": "OnSurface",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -2204,67 +2155,22 @@
    }
   },
   {
-   "key": "md.comp.toolbar.standard.selected.pressed.label-text.color",
+   "key": "md.comp.toolbar.standard.disabled.icon.opacity",
    "component": "toolbars",
    "set": {
     "group": "colour",
     "name": "standard",
     "component": "toolbars"
    },
-   "stateGroup": "pressed",
-   "toggle": "selected",
-   "kind": "colour",
-   "position": {
-    "set": "standard",
-    "orderInSet": 50,
-    "stateOrder": 3
-   },
-   "value": "md.sys.color.on-secondary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-secondary-container",
-    "light": "#1D192B",
-    "dark": "#E8DEF8"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSecondaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.standard.pressed.state-layer.opacity",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "standard",
-    "component": "toolbars"
-   },
-   "stateGroup": "pressed",
+   "stateGroup": "disabled",
    "toggle": "none",
    "kind": "number",
    "position": {
     "set": "standard",
-    "orderInSet": 51,
-    "stateOrder": 3
+    "orderInSet": 50,
+    "stateOrder": 4
    },
-   "value": "md.sys.state.pressed.state-layer-opacity",
+   "value": "0.38",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -2272,7 +2178,7 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0.1",
+     "value": "0.38",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -2290,20 +2196,106 @@
    }
   },
   {
-   "key": "md.comp.toolbar.standard.pressed.label-text.color",
+   "key": "md.comp.toolbar.standard.disabled.label-text.color",
    "component": "toolbars",
    "set": {
     "group": "colour",
     "name": "standard",
     "component": "toolbars"
    },
-   "stateGroup": "pressed",
+   "stateGroup": "disabled",
    "toggle": "none",
    "kind": "colour",
    "position": {
     "set": "standard",
+    "orderInSet": 51,
+    "stateOrder": 4
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurface",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.standard.disabled.label-text.opacity",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "standard",
+    "component": "toolbars"
+   },
+   "stateGroup": "disabled",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "standard",
     "orderInSet": 52,
-    "stateOrder": 3
+    "stateOrder": 4
+   },
+   "value": "0.38",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.38",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.standard.focused.icon.color",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "standard",
+    "component": "toolbars"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "standard",
+    "orderInSet": 53,
+    "stateOrder": 2
    },
    "value": "md.sys.color.on-surface-variant",
    "resolvedValue": null,
@@ -2335,65 +2327,20 @@
    }
   },
   {
-   "key": "md.comp.toolbar.standard.selected.pressed.icon.color",
+   "key": "md.comp.toolbar.standard.focused.label-text.color",
    "component": "toolbars",
    "set": {
     "group": "colour",
     "name": "standard",
     "component": "toolbars"
    },
-   "stateGroup": "pressed",
-   "toggle": "selected",
-   "kind": "colour",
-   "position": {
-    "set": "standard",
-    "orderInSet": 53,
-    "stateOrder": 3
-   },
-   "value": "md.sys.color.on-secondary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-secondary-container",
-    "light": "#1D192B",
-    "dark": "#E8DEF8"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSecondaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.standard.pressed.icon.color",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "standard",
-    "component": "toolbars"
-   },
-   "stateGroup": "pressed",
+   "stateGroup": "focused",
    "toggle": "none",
    "kind": "colour",
    "position": {
     "set": "standard",
     "orderInSet": 54,
-    "stateOrder": 3
+    "stateOrder": 2
    },
    "value": "md.sys.color.on-surface-variant",
    "resolvedValue": null,
@@ -2425,65 +2372,20 @@
    }
   },
   {
-   "key": "md.comp.toolbar.standard.selected.pressed.state-layer.color",
+   "key": "md.comp.toolbar.standard.focused.state-layer.color",
    "component": "toolbars",
    "set": {
     "group": "colour",
     "name": "standard",
     "component": "toolbars"
    },
-   "stateGroup": "pressed",
-   "toggle": "selected",
-   "kind": "colour",
-   "position": {
-    "set": "standard",
-    "orderInSet": 55,
-    "stateOrder": 3
-   },
-   "value": "md.sys.color.on-secondary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-secondary-container",
-    "light": "#1D192B",
-    "dark": "#E8DEF8"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSecondaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.standard.pressed.state-layer.color",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "standard",
-    "component": "toolbars"
-   },
-   "stateGroup": "pressed",
+   "stateGroup": "focused",
    "toggle": "none",
    "kind": "colour",
    "position": {
     "set": "standard",
-    "orderInSet": 56,
-    "stateOrder": 3
+    "orderInSet": 55,
+    "stateOrder": 2
    },
    "value": "md.sys.color.on-surface-variant",
    "resolvedValue": null,
@@ -2527,7 +2429,7 @@
    "kind": "number",
    "position": {
     "set": "standard",
-    "orderInSet": 57,
+    "orderInSet": 56,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -2556,245 +2458,65 @@
    }
   },
   {
-   "key": "md.comp.toolbar.standard.selected.focused.label-text.color",
+   "key": "md.comp.toolbar.standard.hovered.icon.color",
    "component": "toolbars",
    "set": {
     "group": "colour",
     "name": "standard",
     "component": "toolbars"
    },
-   "stateGroup": "focused",
-   "toggle": "selected",
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "standard",
+    "orderInSet": 57,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-surface-variant",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface-variant",
+    "light": "#49454F",
+    "dark": "#CAC4D0"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurfaceVariant",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.standard.hovered.label-text.color",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "standard",
+    "component": "toolbars"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
    "kind": "colour",
    "position": {
     "set": "standard",
     "orderInSet": 58,
-    "stateOrder": 2
-   },
-   "value": "md.sys.color.on-secondary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-secondary-container",
-    "light": "#1D192B",
-    "dark": "#E8DEF8"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSecondaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.standard.focused.label-text.color",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "standard",
-    "component": "toolbars"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "standard",
-    "orderInSet": 59,
-    "stateOrder": 2
-   },
-   "value": "md.sys.color.on-surface-variant",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface-variant",
-    "light": "#49454F",
-    "dark": "#CAC4D0"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSurfaceVariant",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.standard.selected.focused.icon.color",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "standard",
-    "component": "toolbars"
-   },
-   "stateGroup": "focused",
-   "toggle": "selected",
-   "kind": "colour",
-   "position": {
-    "set": "standard",
-    "orderInSet": 60,
-    "stateOrder": 2
-   },
-   "value": "md.sys.color.on-secondary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-secondary-container",
-    "light": "#1D192B",
-    "dark": "#E8DEF8"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSecondaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.standard.focused.icon.color",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "standard",
-    "component": "toolbars"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "standard",
-    "orderInSet": 61,
-    "stateOrder": 2
-   },
-   "value": "md.sys.color.on-surface-variant",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface-variant",
-    "light": "#49454F",
-    "dark": "#CAC4D0"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSurfaceVariant",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.standard.selected.focused.state-layer.color",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "standard",
-    "component": "toolbars"
-   },
-   "stateGroup": "focused",
-   "toggle": "selected",
-   "kind": "colour",
-   "position": {
-    "set": "standard",
-    "orderInSet": 62,
-    "stateOrder": 2
-   },
-   "value": "md.sys.color.on-secondary-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-secondary-container",
-    "light": "#1D192B",
-    "dark": "#E8DEF8"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSecondaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.standard.focused.state-layer.color",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "standard",
-    "component": "toolbars"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "standard",
-    "orderInSet": 63,
-    "stateOrder": 2
+    "stateOrder": 1
    },
    "value": "md.sys.color.on-surface-variant",
    "resolvedValue": null,
@@ -2838,7 +2560,7 @@
    "kind": "colour",
    "position": {
     "set": "standard",
-    "orderInSet": 64,
+    "orderInSet": 59,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface-variant",
@@ -2871,7 +2593,7 @@
    }
   },
   {
-   "key": "md.comp.toolbar.standard.selected.hovered.state-layer.color",
+   "key": "md.comp.toolbar.standard.hovered.state-layer.opacity",
    "component": "toolbars",
    "set": {
     "group": "colour",
@@ -2879,12 +2601,364 @@
     "component": "toolbars"
    },
    "stateGroup": "hovered",
-   "toggle": "selected",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "standard",
+    "orderInSet": 60,
+    "stateOrder": 1
+   },
+   "value": "md.sys.state.hover.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.08",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.standard.icon.color",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "standard",
+    "component": "toolbars"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "standard",
+    "orderInSet": 61,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-surface-variant",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface-variant",
+    "light": "#49454F",
+    "dark": "#CAC4D0"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurfaceVariant",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.standard.label-text.color",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "standard",
+    "component": "toolbars"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "standard",
+    "orderInSet": 62,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-surface-variant",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface-variant",
+    "light": "#49454F",
+    "dark": "#CAC4D0"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurfaceVariant",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.standard.pressed.icon.color",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "standard",
+    "component": "toolbars"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "standard",
+    "orderInSet": 63,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-surface-variant",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface-variant",
+    "light": "#49454F",
+    "dark": "#CAC4D0"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurfaceVariant",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.standard.pressed.label-text.color",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "standard",
+    "component": "toolbars"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "standard",
+    "orderInSet": 64,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-surface-variant",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface-variant",
+    "light": "#49454F",
+    "dark": "#CAC4D0"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurfaceVariant",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.standard.pressed.state-layer.color",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "standard",
+    "component": "toolbars"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
    "kind": "colour",
    "position": {
     "set": "standard",
     "orderInSet": 65,
-    "stateOrder": 1
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-surface-variant",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface-variant",
+    "light": "#49454F",
+    "dark": "#CAC4D0"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurfaceVariant",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.standard.pressed.state-layer.opacity",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "standard",
+    "component": "toolbars"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "standard",
+    "orderInSet": 66,
+    "stateOrder": 3
+   },
+   "value": "md.sys.state.pressed.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.1",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.standard.selected.button.container.color",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "standard",
+    "component": "toolbars"
+   },
+   "stateGroup": "enabled",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": "standard",
+    "orderInSet": 67,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.secondary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.secondary-container",
+    "light": "#E8DEF8",
+    "dark": "#4A4458"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "SecondaryContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.standard.selected.focused.icon.color",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "standard",
+    "component": "toolbars"
+   },
+   "stateGroup": "focused",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": "standard",
+    "orderInSet": 68,
+    "stateOrder": 2
    },
    "value": "md.sys.color.on-secondary-container",
    "resolvedValue": null,
@@ -2916,34 +2990,79 @@
    }
   },
   {
-   "key": "md.comp.toolbar.standard.hovered.icon.color",
+   "key": "md.comp.toolbar.standard.selected.focused.label-text.color",
    "component": "toolbars",
    "set": {
     "group": "colour",
     "name": "standard",
     "component": "toolbars"
    },
-   "stateGroup": "hovered",
-   "toggle": "none",
+   "stateGroup": "focused",
+   "toggle": "selected",
    "kind": "colour",
    "position": {
     "set": "standard",
-    "orderInSet": 66,
-    "stateOrder": 1
+    "orderInSet": 69,
+    "stateOrder": 2
    },
-   "value": "md.sys.color.on-surface-variant",
+   "value": "md.sys.color.on-secondary-container",
    "resolvedValue": null,
    "colour": {
-    "role": "md.sys.color.on-surface-variant",
-    "light": "#49454F",
-    "dark": "#CAC4D0"
+    "role": "md.sys.color.on-secondary-container",
+    "light": "#1D192B",
+    "dark": "#E8DEF8"
    },
    "shape": null,
    "page": "https://m3.material.io/components/toolbars/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurfaceVariant",
+     "value": "OnSecondaryContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.standard.selected.focused.state-layer.color",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "standard",
+    "component": "toolbars"
+   },
+   "stateGroup": "focused",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": "standard",
+    "orderInSet": 70,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-secondary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-secondary-container",
+    "light": "#1D192B",
+    "dark": "#E8DEF8"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSecondaryContainer",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -2973,7 +3092,7 @@
    "kind": "colour",
    "position": {
     "set": "standard",
-    "orderInSet": 67,
+    "orderInSet": 71,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-secondary-container",
@@ -2989,51 +3108,6 @@
    "implementations": {
     "material": {
      "value": "OnSecondaryContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.standard.hovered.label-text.color",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "standard",
-    "component": "toolbars"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "standard",
-    "orderInSet": 68,
-    "stateOrder": 1
-   },
-   "value": "md.sys.color.on-surface-variant",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface-variant",
-    "light": "#49454F",
-    "dark": "#CAC4D0"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSurfaceVariant",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -3063,7 +3137,7 @@
    "kind": "colour",
    "position": {
     "set": "standard",
-    "orderInSet": 69,
+    "orderInSet": 72,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-secondary-container",
@@ -3096,161 +3170,34 @@
    }
   },
   {
-   "key": "md.comp.toolbar.standard.disabled.icon.opacity",
+   "key": "md.comp.toolbar.standard.selected.hovered.state-layer.color",
    "component": "toolbars",
    "set": {
     "group": "colour",
     "name": "standard",
     "component": "toolbars"
    },
-   "stateGroup": "disabled",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": "standard",
-    "orderInSet": 70,
-    "stateOrder": 4
-   },
-   "value": "0.38",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0.38",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.standard.disabled.label-text.opacity",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "standard",
-    "component": "toolbars"
-   },
-   "stateGroup": "disabled",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": "standard",
-    "orderInSet": 71,
-    "stateOrder": 4
-   },
-   "value": "0.38",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0.38",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.standard.disabled.label-text.color",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "standard",
-    "component": "toolbars"
-   },
-   "stateGroup": "disabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "standard",
-    "orderInSet": 72,
-    "stateOrder": 4
-   },
-   "value": "md.sys.color.on-surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSurface",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.standard.disabled.icon.color",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "standard",
-    "component": "toolbars"
-   },
-   "stateGroup": "disabled",
-   "toggle": "none",
+   "stateGroup": "hovered",
+   "toggle": "selected",
    "kind": "colour",
    "position": {
     "set": "standard",
     "orderInSet": 73,
-    "stateOrder": 4
+    "stateOrder": 1
    },
-   "value": "md.sys.color.on-surface",
+   "value": "md.sys.color.on-secondary-container",
    "resolvedValue": null,
    "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
+    "role": "md.sys.color.on-secondary-container",
+    "light": "#1D192B",
+    "dark": "#E8DEF8"
    },
    "shape": null,
    "page": "https://m3.material.io/components/toolbars/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurface",
+     "value": "OnSecondaryContainer",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -3268,7 +3215,7 @@
    }
   },
   {
-   "key": "md.comp.toolbar.standard.container.shape",
+   "key": "md.comp.toolbar.standard.selected.icon.color",
    "component": "toolbars",
    "set": {
     "group": "colour",
@@ -3276,26 +3223,27 @@
     "component": "toolbars"
    },
    "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "shape",
+   "toggle": "selected",
+   "kind": "colour",
    "position": {
     "set": "standard",
     "orderInSet": 74,
     "stateOrder": 0
    },
-   "value": "md.sys.shape.corner.full",
-   "resolvedValue": "9999px",
-   "colour": null,
-   "shape": {
-    "corner": "CornerFull",
-    "size": null
+   "value": "md.sys.color.on-secondary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-secondary-container",
+    "light": "#1D192B",
+    "dark": "#E8DEF8"
    },
+   "shape": null,
    "page": "https://m3.material.io/components/toolbars/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "CornerFull",
-     "resolved": "9999px",
+     "value": "OnSecondaryContainer",
+     "resolved": null,
      "status": "match",
      "method": "measured"
     },
@@ -3357,65 +3305,20 @@
    }
   },
   {
-   "key": "md.comp.toolbar.standard.label-text.color",
+   "key": "md.comp.toolbar.standard.selected.pressed.icon.color",
    "component": "toolbars",
    "set": {
     "group": "colour",
     "name": "standard",
     "component": "toolbars"
    },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "standard",
-    "orderInSet": 76,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.on-surface-variant",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface-variant",
-    "light": "#49454F",
-    "dark": "#CAC4D0"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSurfaceVariant",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.standard.selected.icon.color",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "standard",
-    "component": "toolbars"
-   },
-   "stateGroup": "enabled",
+   "stateGroup": "pressed",
    "toggle": "selected",
    "kind": "colour",
    "position": {
     "set": "standard",
-    "orderInSet": 77,
-    "stateOrder": 0
+    "orderInSet": 76,
+    "stateOrder": 3
    },
    "value": "md.sys.color.on-secondary-container",
    "resolvedValue": null,
@@ -3447,34 +3350,79 @@
    }
   },
   {
-   "key": "md.comp.toolbar.standard.icon.color",
+   "key": "md.comp.toolbar.standard.selected.pressed.label-text.color",
    "component": "toolbars",
    "set": {
     "group": "colour",
     "name": "standard",
     "component": "toolbars"
    },
-   "stateGroup": "enabled",
-   "toggle": "none",
+   "stateGroup": "pressed",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": "standard",
+    "orderInSet": 77,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-secondary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-secondary-container",
+    "light": "#1D192B",
+    "dark": "#E8DEF8"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSecondaryContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.standard.selected.pressed.state-layer.color",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "standard",
+    "component": "toolbars"
+   },
+   "stateGroup": "pressed",
+   "toggle": "selected",
    "kind": "colour",
    "position": {
     "set": "standard",
     "orderInSet": 78,
-    "stateOrder": 0
+    "stateOrder": 3
    },
-   "value": "md.sys.color.on-surface-variant",
+   "value": "md.sys.color.on-secondary-container",
    "resolvedValue": null,
    "colour": {
-    "role": "md.sys.color.on-surface-variant",
-    "light": "#49454F",
-    "dark": "#CAC4D0"
+    "role": "md.sys.color.on-secondary-container",
+    "light": "#1D192B",
+    "dark": "#E8DEF8"
    },
    "shape": null,
    "page": "https://m3.material.io/components/toolbars/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurfaceVariant",
+     "value": "OnSecondaryContainer",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -3492,34 +3440,34 @@
    }
   },
   {
-   "key": "md.comp.toolbar.standard.button.container.color",
+   "key": "md.comp.toolbar.vibrant.button.container.color",
    "component": "toolbars",
    "set": {
     "group": "colour",
-    "name": "standard",
+    "name": "vibrant",
     "component": "toolbars"
    },
    "stateGroup": "enabled",
    "toggle": "none",
    "kind": "colour",
    "position": {
-    "set": "standard",
+    "set": "vibrant",
     "orderInSet": 79,
     "stateOrder": 0
    },
-   "value": "md.sys.color.surface-container",
+   "value": "md.sys.color.primary-container",
    "resolvedValue": null,
    "colour": {
-    "role": "md.sys.color.surface-container",
-    "light": "#F3EDF7",
-    "dark": "#211F26"
+    "role": "md.sys.color.primary-container",
+    "light": "#EADDFF",
+    "dark": "#4F378B"
    },
    "shape": null,
    "page": "https://m3.material.io/components/toolbars/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SurfaceContainer",
+     "value": "PrimaryContainer",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -3537,34 +3485,34 @@
    }
   },
   {
-   "key": "md.comp.toolbar.standard.container.color",
+   "key": "md.comp.toolbar.vibrant.container.color",
    "component": "toolbars",
    "set": {
     "group": "colour",
-    "name": "standard",
+    "name": "vibrant",
     "component": "toolbars"
    },
    "stateGroup": "enabled",
    "toggle": "none",
    "kind": "colour",
    "position": {
-    "set": "standard",
+    "set": "vibrant",
     "orderInSet": 80,
     "stateOrder": 0
    },
-   "value": "md.sys.color.surface-container",
+   "value": "md.sys.color.primary-container",
    "resolvedValue": null,
    "colour": {
-    "role": "md.sys.color.surface-container",
-    "light": "#F3EDF7",
-    "dark": "#211F26"
+    "role": "md.sys.color.primary-container",
+    "light": "#EADDFF",
+    "dark": "#4F378B"
    },
    "shape": null,
    "page": "https://m3.material.io/components/toolbars/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SurfaceContainer",
+     "value": "PrimaryContainer",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -3582,31 +3530,34 @@
    }
   },
   {
-   "key": "md.comp.toolbar.floating.container.elevation",
+   "key": "md.comp.toolbar.vibrant.container.shape",
    "component": "toolbars",
    "set": {
     "group": "colour",
-    "name": "floating",
+    "name": "vibrant",
     "component": "toolbars"
    },
    "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "elevation",
+   "kind": "shape",
    "position": {
-    "set": "floating",
+    "set": "vibrant",
     "orderInSet": 81,
     "stateOrder": 0
    },
-   "value": "md.sys.elevation.level3",
-   "resolvedValue": null,
+   "value": "md.sys.shape.corner.full",
+   "resolvedValue": "9999px",
    "colour": null,
-   "shape": null,
+   "shape": {
+    "corner": "CornerFull",
+    "size": null
+   },
    "page": "https://m3.material.io/components/toolbars/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Level3",
-     "resolved": null,
+     "value": "CornerFull",
+     "resolved": "9999px",
      "status": "match",
      "method": "measured"
     },
@@ -3623,30 +3574,34 @@
    }
   },
   {
-   "key": "md.comp.toolbar.floating.vertical.container.width",
+   "key": "md.comp.toolbar.vibrant.disabled.icon.color",
    "component": "toolbars",
    "set": {
     "group": "colour",
-    "name": "floating",
+    "name": "vibrant",
     "component": "toolbars"
    },
-   "stateGroup": "enabled",
+   "stateGroup": "disabled",
    "toggle": "none",
-   "kind": "dimension",
+   "kind": "colour",
    "position": {
-    "set": "floating",
+    "set": "vibrant",
     "orderInSet": 82,
-    "stateOrder": 0
+    "stateOrder": 4
    },
-   "value": "64dp",
+   "value": "md.sys.color.on-surface",
    "resolvedValue": null,
-   "colour": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
    "shape": null,
    "page": "https://m3.material.io/components/toolbars/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "64px",
+     "value": "OnSurface",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -3664,22 +3619,22 @@
    }
   },
   {
-   "key": "md.comp.toolbar.floating.horizontal.container.height",
+   "key": "md.comp.toolbar.vibrant.disabled.icon.opacity",
    "component": "toolbars",
    "set": {
     "group": "colour",
-    "name": "floating",
+    "name": "vibrant",
     "component": "toolbars"
    },
-   "stateGroup": "enabled",
+   "stateGroup": "disabled",
    "toggle": "none",
-   "kind": "dimension",
+   "kind": "number",
    "position": {
-    "set": "floating",
+    "set": "vibrant",
     "orderInSet": 83,
-    "stateOrder": 0
+    "stateOrder": 4
    },
-   "value": "64dp",
+   "value": "0.38",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -3687,7 +3642,7 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "64px",
+     "value": "0.38",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -3705,37 +3660,41 @@
    }
   },
   {
-   "key": "md.comp.toolbar.floating.container.leading-space",
+   "key": "md.comp.toolbar.vibrant.disabled.label-text.color",
    "component": "toolbars",
    "set": {
     "group": "colour",
-    "name": "floating",
+    "name": "vibrant",
     "component": "toolbars"
    },
-   "stateGroup": "enabled",
+   "stateGroup": "disabled",
    "toggle": "none",
-   "kind": "dimension",
+   "kind": "colour",
    "position": {
-    "set": "floating",
+    "set": "vibrant",
     "orderInSet": 84,
-    "stateOrder": 0
+    "stateOrder": 4
    },
-   "value": "md.sys.measurement.space100",
+   "value": "md.sys.color.on-surface",
    "resolvedValue": null,
-   "colour": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
    "shape": null,
    "page": "https://m3.material.io/components/toolbars/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "8px",
+     "value": "OnSurface",
      "resolved": null,
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "8.0dp",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3746,22 +3705,22 @@
    }
   },
   {
-   "key": "md.comp.toolbar.floating.container.between-space",
+   "key": "md.comp.toolbar.vibrant.disabled.label-text.opacity",
    "component": "toolbars",
    "set": {
     "group": "colour",
-    "name": "floating",
+    "name": "vibrant",
     "component": "toolbars"
    },
-   "stateGroup": "enabled",
+   "stateGroup": "disabled",
    "toggle": "none",
-   "kind": "dimension",
+   "kind": "number",
    "position": {
-    "set": "floating",
+    "set": "vibrant",
     "orderInSet": 85,
-    "stateOrder": 0
+    "stateOrder": 4
    },
-   "value": "md.sys.measurement.space50",
+   "value": "0.38",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -3769,14 +3728,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "4px",
+     "value": "0.38",
      "resolved": null,
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FloatingToolbarTokens.ContainerBetweenSpace",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3787,30 +3746,34 @@
    }
   },
   {
-   "key": "md.comp.toolbar.floating.horizontal.container.external-space",
+   "key": "md.comp.toolbar.vibrant.focused.icon.color",
    "component": "toolbars",
    "set": {
     "group": "colour",
-    "name": "floating",
+    "name": "vibrant",
     "component": "toolbars"
    },
-   "stateGroup": "enabled",
+   "stateGroup": "focused",
    "toggle": "none",
-   "kind": "dimension",
+   "kind": "colour",
    "position": {
-    "set": "floating",
+    "set": "vibrant",
     "orderInSet": 86,
-    "stateOrder": 0
+    "stateOrder": 2
    },
-   "value": "md.sys.measurement.space200",
+   "value": "md.sys.color.on-primary-container",
    "resolvedValue": null,
-   "colour": null,
+   "colour": {
+    "role": "md.sys.color.on-primary-container",
+    "light": "#21005D",
+    "dark": "#EADDFF"
+   },
    "shape": null,
    "page": "https://m3.material.io/components/toolbars/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "16px",
+     "value": "OnPrimaryContainer",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -3828,32 +3791,36 @@
    }
   },
   {
-   "key": "md.comp.toolbar.floating.container.external-padding",
+   "key": "md.comp.toolbar.vibrant.focused.label-text.color",
    "component": "toolbars",
    "set": {
     "group": "colour",
-    "name": "floating",
+    "name": "vibrant",
     "component": "toolbars"
    },
-   "stateGroup": "enabled",
+   "stateGroup": "focused",
    "toggle": "none",
-   "kind": "dimension",
+   "kind": "colour",
    "position": {
-    "set": "floating",
+    "set": "vibrant",
     "orderInSet": 87,
-    "stateOrder": 0
+    "stateOrder": 2
    },
-   "value": "16dp",
+   "value": "md.sys.color.on-primary-container",
    "resolvedValue": null,
-   "colour": null,
+   "colour": {
+    "role": "md.sys.color.on-primary-container",
+    "light": "#21005D",
+    "dark": "#EADDFF"
+   },
    "shape": null,
    "page": "https://m3.material.io/components/toolbars/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "8px",
+     "value": "OnPrimaryContainer",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3869,30 +3836,34 @@
    }
   },
   {
-   "key": "md.comp.toolbar.floating.vertical.container.external-space",
+   "key": "md.comp.toolbar.vibrant.focused.state-layer.color",
    "component": "toolbars",
    "set": {
     "group": "colour",
-    "name": "floating",
+    "name": "vibrant",
     "component": "toolbars"
    },
-   "stateGroup": "enabled",
+   "stateGroup": "focused",
    "toggle": "none",
-   "kind": "dimension",
+   "kind": "colour",
    "position": {
-    "set": "floating",
+    "set": "vibrant",
     "orderInSet": 88,
-    "stateOrder": 0
+    "stateOrder": 2
    },
-   "value": "md.sys.measurement.space300",
+   "value": "md.sys.color.on-primary-container",
    "resolvedValue": null,
-   "colour": null,
+   "colour": {
+    "role": "md.sys.color.on-primary-container",
+    "light": "#21005D",
+    "dark": "#EADDFF"
+   },
    "shape": null,
    "page": "https://m3.material.io/components/toolbars/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "24px",
+     "value": "OnPrimaryContainer",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -3910,22 +3881,22 @@
    }
   },
   {
-   "key": "md.comp.toolbar.floating.container.trailing-space",
+   "key": "md.comp.toolbar.vibrant.focused.state-layer.opacity",
    "component": "toolbars",
    "set": {
     "group": "colour",
-    "name": "floating",
+    "name": "vibrant",
     "component": "toolbars"
    },
-   "stateGroup": "enabled",
+   "stateGroup": "focused",
    "toggle": "none",
-   "kind": "dimension",
+   "kind": "number",
    "position": {
-    "set": "floating",
+    "set": "vibrant",
     "orderInSet": 89,
-    "stateOrder": 0
+    "stateOrder": 2
    },
-   "value": "md.sys.measurement.space100",
+   "value": "md.sys.state.focus.state-layer-opacity",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -3933,14 +3904,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "8px",
+     "value": "0.1",
      "resolved": null,
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FloatingToolbarTokens.ContainerTrailingSpace",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3951,194 +3922,194 @@
    }
   },
   {
-   "key": "md.comp.toolbar.floating.container.height",
+   "key": "md.comp.toolbar.vibrant.hovered.icon.color",
    "component": "toolbars",
    "set": {
     "group": "colour",
-    "name": "floating",
+    "name": "vibrant",
+    "component": "toolbars"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "vibrant",
+    "orderInSet": 90,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-primary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary-container",
+    "light": "#21005D",
+    "dark": "#EADDFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnPrimaryContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.vibrant.hovered.label-text.color",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "vibrant",
+    "component": "toolbars"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "vibrant",
+    "orderInSet": 91,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-primary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary-container",
+    "light": "#21005D",
+    "dark": "#EADDFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnPrimaryContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.vibrant.hovered.state-layer.color",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "vibrant",
+    "component": "toolbars"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "vibrant",
+    "orderInSet": 92,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-primary-container",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-primary-container",
+    "light": "#21005D",
+    "dark": "#EADDFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnPrimaryContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.vibrant.hovered.state-layer.opacity",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "vibrant",
+    "component": "toolbars"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "vibrant",
+    "orderInSet": 93,
+    "stateOrder": 1
+   },
+   "value": "md.sys.state.hover.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.08",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.vibrant.icon.color",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "vibrant",
     "component": "toolbars"
    },
    "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "floating",
-    "orderInSet": 90,
-    "stateOrder": 0
-   },
-   "value": "64dp",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "64px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "64.0dp",
-     "status": "match",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.floating.vibrant.button.selected.container.color",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "floating",
-    "component": "toolbars"
-   },
-   "stateGroup": "enabled",
-   "toggle": "selected",
    "kind": "colour",
    "position": {
-    "set": "floating",
-    "orderInSet": 91,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.surface-container",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.surface-container",
-    "light": "#F3EDF7",
-    "dark": "#211F26"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "SurfaceContainer",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "FloatingToolbarTokens.VibrantButtonSelectedContainerColor",
-     "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.floating.vibrant.button.selected.text.color",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "floating",
-    "component": "toolbars"
-   },
-   "stateGroup": "enabled",
-   "toggle": "selected",
-   "kind": "colour",
-   "position": {
-    "set": "floating",
-    "orderInSet": 92,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.on-surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSurface",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "FloatingToolbarTokens.VibrantButtonSelectedTextColor",
-     "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.floating.vibrant.button.selected.icon.color",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "floating",
-    "component": "toolbars"
-   },
-   "stateGroup": "enabled",
-   "toggle": "selected",
-   "kind": "colour",
-   "position": {
-    "set": "floating",
-    "orderInSet": 93,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.on-surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSurface",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "FloatingToolbarTokens.VibrantButtonSelectedIconColor",
-     "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.floating.vibrant.button.unselected.text.color",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "floating",
-    "component": "toolbars"
-   },
-   "stateGroup": "enabled",
-   "toggle": "unselected",
-   "kind": "colour",
-   "position": {
-    "set": "floating",
+    "set": "vibrant",
     "orderInSet": 94,
     "stateOrder": 0
    },
@@ -4160,8 +4131,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "FloatingToolbarTokens.VibrantButtonUnselectedTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4172,18 +4143,18 @@
    }
   },
   {
-   "key": "md.comp.toolbar.floating.vibrant.button.unselected.icon.color",
+   "key": "md.comp.toolbar.vibrant.label-text.color",
    "component": "toolbars",
    "set": {
     "group": "colour",
-    "name": "floating",
+    "name": "vibrant",
     "component": "toolbars"
    },
    "stateGroup": "enabled",
-   "toggle": "unselected",
+   "toggle": "none",
    "kind": "colour",
    "position": {
-    "set": "floating",
+    "set": "vibrant",
     "orderInSet": 95,
     "stateOrder": 0
    },
@@ -4205,8 +4176,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "FloatingToolbarTokens.VibrantButtonUnselectedIconColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4217,41 +4188,41 @@
    }
   },
   {
-   "key": "md.comp.toolbar.floating.vibrant.container.color",
+   "key": "md.comp.toolbar.vibrant.pressed.icon.color",
    "component": "toolbars",
    "set": {
     "group": "colour",
-    "name": "floating",
+    "name": "vibrant",
     "component": "toolbars"
    },
-   "stateGroup": "enabled",
+   "stateGroup": "pressed",
    "toggle": "none",
    "kind": "colour",
    "position": {
-    "set": "floating",
+    "set": "vibrant",
     "orderInSet": 96,
-    "stateOrder": 0
+    "stateOrder": 3
    },
-   "value": "md.sys.color.primary-container",
+   "value": "md.sys.color.on-primary-container",
    "resolvedValue": null,
    "colour": {
-    "role": "md.sys.color.primary-container",
-    "light": "#EADDFF",
-    "dark": "#4F378B"
+    "role": "md.sys.color.on-primary-container",
+    "light": "#21005D",
+    "dark": "#EADDFF"
    },
    "shape": null,
    "page": "https://m3.material.io/components/toolbars/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "PrimaryContainer",
+     "value": "OnPrimaryContainer",
      "resolved": null,
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "PrimaryContainer",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4262,41 +4233,41 @@
    }
   },
   {
-   "key": "md.comp.toolbar.floating.standard.container.color",
+   "key": "md.comp.toolbar.vibrant.pressed.label-text.color",
    "component": "toolbars",
    "set": {
     "group": "colour",
-    "name": "floating",
+    "name": "vibrant",
     "component": "toolbars"
    },
-   "stateGroup": "enabled",
+   "stateGroup": "pressed",
    "toggle": "none",
    "kind": "colour",
    "position": {
-    "set": "floating",
+    "set": "vibrant",
     "orderInSet": 97,
-    "stateOrder": 0
+    "stateOrder": 3
    },
-   "value": "md.sys.color.surface-container",
+   "value": "md.sys.color.on-primary-container",
    "resolvedValue": null,
    "colour": {
-    "role": "md.sys.color.surface-container",
-    "light": "#F3EDF7",
-    "dark": "#211F26"
+    "role": "md.sys.color.on-primary-container",
+    "light": "#21005D",
+    "dark": "#EADDFF"
    },
    "shape": null,
    "page": "https://m3.material.io/components/toolbars/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SurfaceContainer",
+     "value": "OnPrimaryContainer",
      "resolved": null,
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SurfaceContainer",
-     "status": "match",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4307,41 +4278,41 @@
    }
   },
   {
-   "key": "md.comp.toolbar.docked.container.color",
+   "key": "md.comp.toolbar.vibrant.pressed.state-layer.color",
    "component": "toolbars",
    "set": {
     "group": "colour",
-    "name": "docked",
+    "name": "vibrant",
     "component": "toolbars"
    },
-   "stateGroup": "enabled",
+   "stateGroup": "pressed",
    "toggle": "none",
    "kind": "colour",
    "position": {
-    "set": "docked",
+    "set": "vibrant",
     "orderInSet": 98,
-    "stateOrder": 0
+    "stateOrder": 3
    },
-   "value": "md.sys.color.surface-container",
+   "value": "md.sys.color.on-primary-container",
    "resolvedValue": null,
    "colour": {
-    "role": "md.sys.color.surface-container",
-    "light": "#F3EDF7",
-    "dark": "#211F26"
+    "role": "md.sys.color.on-primary-container",
+    "light": "#21005D",
+    "dark": "#EADDFF"
    },
    "shape": null,
    "page": "https://m3.material.io/components/toolbars/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SurfaceContainer",
+     "value": "OnPrimaryContainer",
      "resolved": null,
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "DockedToolbarTokens.ContainerColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4352,40 +4323,37 @@
    }
   },
   {
-   "key": "md.comp.toolbar.floating.container.shape",
+   "key": "md.comp.toolbar.vibrant.pressed.state-layer.opacity",
    "component": "toolbars",
    "set": {
     "group": "colour",
-    "name": "floating",
+    "name": "vibrant",
     "component": "toolbars"
    },
-   "stateGroup": "enabled",
+   "stateGroup": "pressed",
    "toggle": "none",
-   "kind": "shape",
+   "kind": "number",
    "position": {
-    "set": "floating",
+    "set": "vibrant",
     "orderInSet": 99,
-    "stateOrder": 0
+    "stateOrder": 3
    },
-   "value": "md.sys.shape.corner.full",
-   "resolvedValue": "9999px",
+   "value": "md.sys.state.pressed.state-layer-opacity",
+   "resolvedValue": null,
    "colour": null,
-   "shape": {
-    "corner": "CornerFull",
-    "size": null
-   },
+   "shape": null,
    "page": "https://m3.material.io/components/toolbars/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "CornerFull",
-     "resolved": "9999px",
+     "value": "0.1",
+     "resolved": null,
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "FloatingToolbarTokens.ContainerShape",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -4396,484 +4364,21 @@
    }
   },
   {
-   "key": "md.comp.toolbar.docked.container.height",
+   "key": "md.comp.toolbar.vibrant.selected.button.container.color",
    "component": "toolbars",
    "set": {
     "group": "colour",
-    "name": "docked",
+    "name": "vibrant",
     "component": "toolbars"
    },
    "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
+   "toggle": "selected",
+   "kind": "colour",
    "position": {
-    "set": "docked",
+    "set": "vibrant",
     "orderInSet": 100,
     "stateOrder": 0
    },
-   "value": "64dp",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "64px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "64.0dp",
-     "status": "match",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.docked.container.leading-space",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "docked",
-    "component": "toolbars"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "docked",
-    "orderInSet": 101,
-    "stateOrder": 0
-   },
-   "value": "md.sys.measurement.space200",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "16px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "DockedToolbarTokens.ContainerLeadingSpace",
-     "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.docked.container.trailing-space",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "docked",
-    "component": "toolbars"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "docked",
-    "orderInSet": 102,
-    "stateOrder": 0
-   },
-   "value": "md.sys.measurement.space200",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "16px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "DockedToolbarTokens.ContainerTrailingSpace",
-     "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.docked.container.max-spacing",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "docked",
-    "component": "toolbars"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "docked",
-    "orderInSet": 103,
-    "stateOrder": 0
-   },
-   "value": "32dp",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "32px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.docked.container.min-spacing",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "docked",
-    "component": "toolbars"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "docked",
-    "orderInSet": 104,
-    "stateOrder": 0
-   },
-   "value": "4dp",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "4px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.toolbar.docked.container.shape",
-   "component": "toolbars",
-   "set": {
-    "group": "colour",
-    "name": "docked",
-    "component": "toolbars"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "shape",
-   "position": {
-    "set": "docked",
-    "orderInSet": 105,
-    "stateOrder": 0
-   },
-   "value": "md.sys.shape.corner.none",
-   "resolvedValue": "0px",
-   "colour": null,
-   "shape": {
-    "corner": "CornerNone",
-    "size": null
-   },
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "CornerNone",
-     "resolved": "0px",
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "DockedToolbarTokens.ContainerShape",
-     "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.bottom-app-bar.container.surface-tint-layer.color",
-   "component": "toolbars",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "toolbars"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 106,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.surface-tint",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.surface-tint",
-    "light": null,
-    "dark": null
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "accepted-deviation",
-     "method": "declared",
-     "reason": "Accepted deviation: M3 replaced the surface-tint overlay with the surface-container roles, which the library paints directly, so no separate tint layer is painted.",
-     "issue": "floor/material#1239"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.bottom-app-bar.with-fab.container.height",
-   "component": "toolbars",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "toolbars"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": null,
-    "orderInSet": 107,
-    "stateOrder": 0
-   },
-   "value": "72dp",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "72px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.bottom-app-bar.container.height",
-   "component": "toolbars",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "toolbars"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": null,
-    "orderInSet": 108,
-    "stateOrder": 0
-   },
-   "value": "80dp",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "80px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.bottom-app-bar.container.elevation",
-   "component": "toolbars",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "toolbars"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "elevation",
-   "position": {
-    "set": null,
-    "orderInSet": 109,
-    "stateOrder": 0
-   },
-   "value": "md.sys.elevation.level2",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Level2",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.bottom-app-bar.container.shape",
-   "component": "toolbars",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "toolbars"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "shape",
-   "position": {
-    "set": null,
-    "orderInSet": 110,
-    "stateOrder": 0
-   },
-   "value": "md.sys.shape.corner.none",
-   "resolvedValue": "0px",
-   "colour": null,
-   "shape": {
-    "corner": "CornerNone",
-    "size": null
-   },
-   "page": "https://m3.material.io/components/toolbars/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0px",
-     "resolved": "0px",
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.bottom-app-bar.container.color",
-   "component": "toolbars",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "toolbars"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 111,
-    "stateOrder": 0
-   },
    "value": "md.sys.color.surface-container",
    "resolvedValue": null,
    "colour": {
@@ -4887,6 +4392,501 @@
    "implementations": {
     "material": {
      "value": "SurfaceContainer",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.vibrant.selected.focused.icon.color",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "vibrant",
+    "component": "toolbars"
+   },
+   "stateGroup": "focused",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": "vibrant",
+    "orderInSet": 101,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurface",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.vibrant.selected.focused.label-text.color",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "vibrant",
+    "component": "toolbars"
+   },
+   "stateGroup": "focused",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": "vibrant",
+    "orderInSet": 102,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurface",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.vibrant.selected.focused.state-layer.color",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "vibrant",
+    "component": "toolbars"
+   },
+   "stateGroup": "focused",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": "vibrant",
+    "orderInSet": 103,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurface",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.vibrant.selected.hovered.icon.color",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "vibrant",
+    "component": "toolbars"
+   },
+   "stateGroup": "hovered",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": "vibrant",
+    "orderInSet": 104,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurface",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.vibrant.selected.hovered.label-text.color",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "vibrant",
+    "component": "toolbars"
+   },
+   "stateGroup": "hovered",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": "vibrant",
+    "orderInSet": 105,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurface",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.vibrant.selected.hovered.state-layer.color",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "vibrant",
+    "component": "toolbars"
+   },
+   "stateGroup": "hovered",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": "vibrant",
+    "orderInSet": 106,
+    "stateOrder": 1
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurface",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.vibrant.selected.icon.color",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "vibrant",
+    "component": "toolbars"
+   },
+   "stateGroup": "enabled",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": "vibrant",
+    "orderInSet": 107,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurface",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.vibrant.selected.label-text.color",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "vibrant",
+    "component": "toolbars"
+   },
+   "stateGroup": "enabled",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": "vibrant",
+    "orderInSet": 108,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurface",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.vibrant.selected.pressed.icon.color",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "vibrant",
+    "component": "toolbars"
+   },
+   "stateGroup": "pressed",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": "vibrant",
+    "orderInSet": 109,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurface",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.vibrant.selected.pressed.label-text.color",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "vibrant",
+    "component": "toolbars"
+   },
+   "stateGroup": "pressed",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": "vibrant",
+    "orderInSet": 110,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurface",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.toolbar.vibrant.selected.pressed.state-layer.color",
+   "component": "toolbars",
+   "set": {
+    "group": "colour",
+    "name": "vibrant",
+    "component": "toolbars"
+   },
+   "stateGroup": "pressed",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": "vibrant",
+    "orderInSet": 111,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/toolbars/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurface",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -4948,5 +4948,19 @@
    "generated": "md.comp.toolbar.floating.container.external.padding",
    "reason": "no such active M3 token"
   }
- ]
+ ],
+ "counts": {
+  "match": 110,
+  "candidate": 1,
+  "differs": 0,
+  "notYetMeasured": 0,
+  "notMeasurable": 0,
+  "notImplemented": 0,
+  "acceptedDeviation": 1,
+  "measured": 111,
+  "denominator": 112,
+  "excludedNotApplicable": 0,
+  "excludedNoValue": 0
+ },
+ "sharedKeys": 0
 }

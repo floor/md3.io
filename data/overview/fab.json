@@ -127,7 +127,7 @@
     {
       "key": "size",
       "title": "Size",
-      "text": "Default, medium or large: the container, the icon and the corner.",
+      "text": "Default, medium and large are the Expressive sizes. Small is the baseline size.",
       "layout": "stage",
       "set": true,
       "values": [
@@ -156,6 +156,16 @@
             "icon": "edit",
             "ariaLabel": "Compose",
             "size": "large"
+          }
+        },
+        {
+          "label": "small",
+          "name": "Small (baseline)",
+          "content": {
+            "template": "element",
+            "icon": "edit",
+            "ariaLabel": "Compose",
+            "size": "small"
           }
         }
       ]

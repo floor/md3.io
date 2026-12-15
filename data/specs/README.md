@@ -31,10 +31,10 @@ be synced directly; the server and row index continue to consume schema 1 for bo
 
 ## M3 token exports (`m3-tokens/`)
 
-The 37 family files and `totals.json` were generated on 2026-12-10 UTC from material's
-[`v3.18.0` tag commit `e0535489f967150b9fe2e21d1620c32aff5a4938`](https://github.com/floor/material/commit/e0535489f967150b9fe2e21d1620c32aff5a4938).
+The 37 family files and `totals.json` were generated on 2026-12-15 UTC from material's
+[`v3.19.0` tag commit `81d113e8d03522b8d5450deb2b4858e430fec1ae`](https://github.com/floor/material/commit/81d113e8d03522b8d5450deb2b4858e430fec1ae).
 Concatenating the `*-family.json` files in filename order gives SHA-256
-`77a0303f6448bdcbb32a356caf6022be909e944e990a51abb172c2af8e7f59b7`.
+`e9bf8fa6784bea32b851cd445aa7123bf2ba28fe796e8c208a91f551e9167de1`.
 The accompanying `head.json` records the generation time, tag commit, headline counts, and each file's hash.
 The family files keep the measurement revision and date from the upstream inputs.
 
@@ -43,12 +43,11 @@ Each token carries its component, set, state, kind, M3 value and implementation 
 measured. `not-measurable` is a separate neutral state. None of those three counts as an implementation value.
 `measuredUnmappedRows` preserves measurements without an M3 token.
 
-The headline counts each M3 token key once. Of 4,488 applicable tokens, 3,960 have material values:
-3,657 match, 291 await confirmation, and 12 differ. There are also 409 not implemented, 87 not measurable,
+The headline counts each M3 token key once. Of 4,538 applicable tokens, 4,003 have material values:
+3,816 match, 134 await confirmation, and 53 differ. There are also 416 not implemented, 87 not measurable,
 32 accepted deviations, and zero not yet measured. Outside the denominator there are 142 not applicable
 and 51 with no value. Component coverage counts each component/key pair, so shared tokens can appear on
-several component pages. Scroll fields is included in totals and Coverage, with its name unlinked until it
-has a component page.
+several component pages. Scroll fields is included in totals and Coverage and links to its component Specs page.
 
 The Specs index is derived in memory when the server starts. A component without an export keeps the
 legacy property matrix. On the dev server a `.specs-tokens` file at the root may point at another export

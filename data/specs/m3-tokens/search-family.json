@@ -2,632 +2,38 @@
  "schema": 4,
  "family": "search",
  "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
- "snapshot": "conformance/m3-tokens-all-components-2026-12-07.json",
- "read": "2026-12-09",
+ "snapshot": "conformance/m3-tokens-all-components-2026-12-08.json",
+ "read": "2026-12-13",
  "page": "https://m3.material.io/components/search/specs",
  "activeTokens": 85,
- "materialRef": "v3.18.0",
+ "materialRef": "v3.19.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "d5682b8d5bf06248624c16d6a054533e272f5803",
-   "date": "2026-12-09"
+   "version": "81d113e8d03522b8d5450deb2b4858e430fec1ae",
+   "date": "2026-12-13"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
  "tokens": [
   {
-   "key": "md.comp.search-view.contained.background.color",
+   "key": "md.comp.search-bar.avatar.shape",
    "component": "search",
    "set": {
     "group": "colour",
-    "name": "view",
+    "name": "bar",
     "component": "search"
    },
    "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "colour",
+   "kind": "shape",
    "position": {
-    "set": "view",
+    "set": "bar",
     "orderInSet": 0,
     "stateOrder": 0
    },
-   "value": "md.sys.color.surface-container-low",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.surface-container-low",
-    "light": "#F7F2FA",
-    "dark": "#1D1B20"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "SurfaceContainerLow",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-view.container.elevation",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "view",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "elevation",
-   "position": {
-    "set": "view",
-    "orderInSet": 1,
-    "stateOrder": 0
-   },
-   "value": "md.sys.elevation.level3",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Level0",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "SearchViewTokens.ContainerElevation",
-     "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-view.header.input-text.color",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "view",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "view",
-    "orderInSet": 2,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.on-surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSurface",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "SearchViewTokens.HeaderInputTextColor",
-     "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-view.header.supporting-text.color",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "view",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "view",
-    "orderInSet": 3,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.on-surface-variant",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface-variant",
-    "light": "#49454F",
-    "dark": "#CAC4D0"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSurfaceVariant",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "SearchViewTokens.HeaderSupportingTextColor",
-     "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-view.header.leading-icon.color",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "view",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "view",
-    "orderInSet": 4,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.on-surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSurface",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "SearchViewTokens.HeaderLeadingIconColor",
-     "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-view.contained.docked.results.shape",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "view",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "shape",
-   "position": {
-    "set": "view",
-    "orderInSet": 5,
-    "stateOrder": 0
-   },
-   "value": "md.sys.shape.corner.medium",
-   "resolvedValue": "12px",
-   "colour": null,
-   "shape": {
-    "corner": "CornerMedium",
-    "size": null
-   },
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "CornerMedium",
-     "resolved": "12px",
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-bar.supporting-text.type",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "bar",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "bar",
-    "orderInSet": 6,
-    "stateOrder": 0
-   },
-   "value": null,
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
-     "method": "measured",
-     "reason": "Committed M3 catalogue carries no resolved value for this token (a null reference value yields no-value)."
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-bar.supporting-text.font",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "bar",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "bar",
-    "orderInSet": 7,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.body-large.font",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Roboto, sans-serif",
-     "resolved": null,
-     "status": "drift-candidate",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "SearchBarTokens.SupportingTextFont",
-     "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-bar.supporting-text.weight",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "bar",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "bar",
-    "orderInSet": 8,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.body-large.weight",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "400",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-bar.supporting-text.size",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "bar",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "bar",
-    "orderInSet": 9,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.body-large.size",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "16px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-bar.supporting-text.line-height",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "bar",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "bar",
-    "orderInSet": 10,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.body-large.line-height",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "24px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-bar.supporting-text.tracking",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "bar",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "bar",
-    "orderInSet": 11,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.body-large.tracking",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0.5px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-view.contained.icon-label.gap",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "view",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "view",
-    "orderInSet": 12,
-    "stateOrder": 0
-   },
-   "value": "md.sys.measurement.space50",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "4px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-view.contained.full-screen.bar.container.height",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "view",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "view",
-    "orderInSet": 13,
-    "stateOrder": 0
-   },
-   "value": "56dp",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "56px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-view.contained.docked.bar.shape",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "view",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "shape",
-   "position": {
-    "set": "view",
-    "orderInSet": 14,
-    "stateOrder": 0
-   },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": "28px",
+   "resolvedValue": "50%",
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -638,340 +44,12 @@
    "implementations": {
     "material": {
      "value": "CornerFull",
-     "resolved": "28px",
+     "resolved": "50%",
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-view.contained.docked.bar-results.gap",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "view",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "view",
-    "orderInSet": 15,
-    "stateOrder": 0
-   },
-   "value": "md.sys.measurement.space25",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "2px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-view.contained.trailing-margin",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "view",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "view",
-    "orderInSet": 16,
-    "stateOrder": 0
-   },
-   "value": "md.sys.measurement.space150",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "12px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-view.contained.leading-margin",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "view",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "view",
-    "orderInSet": 17,
-    "stateOrder": 0
-   },
-   "value": "md.sys.measurement.space150",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "12px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-view.header.input-text.size",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "view",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "view",
-    "orderInSet": 18,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.body-large.size",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "16px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-view.header.input-text.weight",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "view",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "view",
-    "orderInSet": 19,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.body-large.weight",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "400",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-view.header.input-text.tracking",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "view",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "view",
-    "orderInSet": 20,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.body-large.tracking",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0.5px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-view.header.input-text.line-height",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "view",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "view",
-    "orderInSet": 21,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.body-large.line-height",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "24px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-view.header.input-text.font",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "view",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "view",
-    "orderInSet": 22,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.body-large.font",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "BodyLarge",
-     "resolved": null,
-     "status": "drift-candidate",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "SearchViewTokens.HeaderInputTextFont",
+     "value": "SearchBarTokens.AvatarShape",
      "status": "has-value",
      "method": "declared"
     },
@@ -983,854 +61,7 @@
    }
   },
   {
-   "key": "md.comp.search-view.header.input-text.type",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "view",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "view",
-    "orderInSet": 23,
-    "stateOrder": 0
-   },
-   "value": null,
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
-     "method": "measured",
-     "reason": "no resolved M3 value"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-view.header.supporting-text.weight",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "view",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "view",
-    "orderInSet": 24,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.body-large.weight",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "400",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-view.header.supporting-text.tracking",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "view",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "view",
-    "orderInSet": 25,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.body-large.tracking",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0.5px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-view.header.supporting-text.size",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "view",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "view",
-    "orderInSet": 26,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.body-large.size",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "16px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-view.header.supporting-text.type",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "view",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "view",
-    "orderInSet": 27,
-    "stateOrder": 0
-   },
-   "value": null,
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
-     "method": "measured",
-     "reason": "Committed M3 catalogue carries no resolved value for this token (a null reference value yields no-value)."
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-view.header.supporting-text.font",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "view",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "view",
-    "orderInSet": 28,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.body-large.font",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Roboto, sans-serif",
-     "resolved": null,
-     "status": "drift-candidate",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "SearchViewTokens.HeaderSupportingTextFont",
-     "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-view.header.supporting-text.line-height",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "view",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "view",
-    "orderInSet": 29,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.body-large.line-height",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "24px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-view.full-screen.container.shape",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "view",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "shape",
-   "position": {
-    "set": "view",
-    "orderInSet": 30,
-    "stateOrder": 0
-   },
-   "value": "md.sys.shape.corner.none",
-   "resolvedValue": "0px",
-   "colour": null,
-   "shape": {
-    "corner": "CornerNone",
-    "size": null
-   },
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0px",
-     "resolved": "0px",
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-view.trailing-icon.label-trailing-icon-space",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "view",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "view",
-    "orderInSet": 31,
-    "stateOrder": 0
-   },
-   "value": "md.sys.measurement.space200",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "16px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-view.leading-icon.leading-icon-label-space",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "view",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "view",
-    "orderInSet": 32,
-    "stateOrder": 0
-   },
-   "value": "md.sys.measurement.space200",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "16px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-view.trailing-space",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "view",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "view",
-    "orderInSet": 33,
-    "stateOrder": 0
-   },
-   "value": "md.sys.measurement.space200",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "16px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-view.leading-space",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "view",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "view",
-    "orderInSet": 34,
-    "stateOrder": 0
-   },
-   "value": "md.sys.measurement.space200",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "16px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-view.docked.header.container.height",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "view",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "view",
-    "orderInSet": 35,
-    "stateOrder": 0
-   },
-   "value": "56dp",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "56px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "56.0dp",
-     "status": "match",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-view.full-screen.header.container.height",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "view",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "view",
-    "orderInSet": 36,
-    "stateOrder": 0
-   },
-   "value": "72dp",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "72px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-view.docked.container.shape",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "view",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "shape",
-   "position": {
-    "set": "view",
-    "orderInSet": 37,
-    "stateOrder": 0
-   },
-   "value": "md.sys.shape.corner.extra-large",
-   "resolvedValue": "28px",
-   "colour": null,
-   "shape": {
-    "corner": "CornerExtraLarge",
-    "size": null
-   },
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "CornerExtraLarge",
-     "resolved": "28px",
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "SearchViewTokens.DockedContainerShape",
-     "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-view.divider.color",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "view",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "view",
-    "orderInSet": 38,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.outline",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.outline",
-    "light": "#79747E",
-    "dark": "#938F99"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Outline",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "SearchViewTokens.DividerColor",
-     "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-view.header.trailing-icon.color",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "view",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "view",
-    "orderInSet": 39,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.on-surface-variant",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface-variant",
-    "light": "#49454F",
-    "dark": "#CAC4D0"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSurfaceVariant",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "SearchViewTokens.HeaderTrailingIconColor",
-     "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-view.container.color",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "view",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "view",
-    "orderInSet": 40,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.surface-container-high",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.surface-container-high",
-    "light": "#ECE6F0",
-    "dark": "#2B2930"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "SurfaceContainerHigh",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "SearchViewTokens.ContainerColor",
-     "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-view.container.surface-tint-layer.color",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "view",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "view",
-    "orderInSet": 41,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.surface-tint",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.surface-tint",
-    "light": null,
-    "dark": null
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "accepted-deviation",
-     "method": "declared",
-     "reason": "Accepted deviation: M3 replaced the surface-tint overlay with the surface-container roles, which the library paints directly, so no separate tint layer is painted.",
-     "issue": "floor/material#1239"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-bar.contained.motion.spring",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "bar",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "easing",
-   "position": {
-    "set": "bar",
-    "orderInSet": 42,
-    "stateOrder": 0
-   },
-   "value": "md.sys.motion.spring.fast.spatial",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-measurable",
-     "method": "measured",
-     "reason": "motion"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-bar.contained.trailing-actions.trailing-space",
+   "key": "md.comp.search-bar.avatar.size",
    "component": "search",
    "set": {
     "group": "colour",
@@ -1842,10 +73,10 @@
    "kind": "dimension",
    "position": {
     "set": "bar",
-    "orderInSet": 43,
+    "orderInSet": 1,
     "stateOrder": 0
    },
-   "value": "md.sys.measurement.space50",
+   "value": "30dp",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -1853,96 +84,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "4px",
+     "value": "30px",
      "resolved": null,
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-bar.contained.trailing-actions.leading-space",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "bar",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "bar",
-    "orderInSet": 44,
-    "stateOrder": 0
-   },
-   "value": "md.sys.measurement.space50",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "4px",
-     "resolved": null,
+     "value": "30.0dp",
      "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-bar.contained.trailing-actions.gap",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "bar",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "bar",
-    "orderInSet": 45,
-    "stateOrder": 0
-   },
-   "value": "md.sys.measurement.space0",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -1965,7 +114,7 @@
    "kind": "dimension",
    "position": {
     "set": "bar",
-    "orderInSet": 46,
+    "orderInSet": 2,
     "stateOrder": 0
    },
    "value": "48dp",
@@ -1977,47 +126,6 @@
    "implementations": {
     "material": {
      "value": "48px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-bar.contained.no-actions.trailing-space",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "bar",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "bar",
-    "orderInSet": 47,
-    "stateOrder": 0
-   },
-   "value": "md.sys.measurement.space200",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "16px",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -2047,7 +155,7 @@
    "kind": "dimension",
    "position": {
     "set": "bar",
-    "orderInSet": 48,
+    "orderInSet": 3,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space50",
@@ -2076,7 +184,7 @@
    }
   },
   {
-   "key": "md.comp.search-bar.contained.no-actions.leading-space",
+   "key": "md.comp.search-bar.contained.leading-margin",
    "component": "search",
    "set": {
     "group": "colour",
@@ -2088,10 +196,10 @@
    "kind": "dimension",
    "position": {
     "set": "bar",
-    "orderInSet": 49,
+    "orderInSet": 4,
     "stateOrder": 0
    },
-   "value": "md.sys.measurement.space200",
+   "value": "md.sys.measurement.space300",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -2099,48 +207,7 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "16px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-bar.contained.trailing-space",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "bar",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "bar",
-    "orderInSet": 50,
-    "stateOrder": 0
-   },
-   "value": "md.sys.measurement.space50",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "4px",
+     "value": "24px",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -2170,7 +237,254 @@
    "kind": "dimension",
    "position": {
     "set": "bar",
-    "orderInSet": 51,
+    "orderInSet": 5,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space50",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "4px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-bar.contained.motion.spring",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "bar",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "easing",
+   "position": {
+    "set": "bar",
+    "orderInSet": 6,
+    "stateOrder": 0
+   },
+   "value": "md.sys.motion.spring.fast.spatial",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-bar.contained.no-actions.leading-space",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "bar",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "bar",
+    "orderInSet": 7,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space200",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "16px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-bar.contained.no-actions.trailing-space",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "bar",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "bar",
+    "orderInSet": 8,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space200",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "16px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-bar.contained.trailing-actions.gap",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "bar",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "bar",
+    "orderInSet": 9,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space0",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-bar.contained.trailing-actions.leading-space",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "bar",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "bar",
+    "orderInSet": 10,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space50",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "4px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-bar.contained.trailing-actions.trailing-space",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "bar",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "bar",
+    "orderInSet": 11,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space50",
@@ -2211,7 +525,7 @@
    "kind": "dimension",
    "position": {
     "set": "bar",
-    "orderInSet": 52,
+    "orderInSet": 12,
     "stateOrder": 0
    },
    "value": "md.sys.measurement.space300",
@@ -2240,7 +554,7 @@
    }
   },
   {
-   "key": "md.comp.search-bar.contained.leading-margin",
+   "key": "md.comp.search-bar.contained.trailing-space",
    "component": "search",
    "set": {
     "group": "colour",
@@ -2252,10 +566,10 @@
    "kind": "dimension",
    "position": {
     "set": "bar",
-    "orderInSet": 53,
+    "orderInSet": 13,
     "stateOrder": 0
    },
-   "value": "md.sys.measurement.space300",
+   "value": "md.sys.measurement.space50",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -2263,7 +577,7 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "24px",
+     "value": "4px",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -2281,7 +595,7 @@
    }
   },
   {
-   "key": "md.comp.search-bar.trailing-icon.label-trailing-icon-space",
+   "key": "md.comp.search-bar.container.color",
    "component": "search",
    "set": {
     "group": "colour",
@@ -2290,28 +604,32 @@
    },
    "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "dimension",
+   "kind": "colour",
    "position": {
     "set": "bar",
-    "orderInSet": 54,
+    "orderInSet": 14,
     "stateOrder": 0
    },
-   "value": "md.sys.measurement.space200",
+   "value": "md.sys.color.surface-container-high",
    "resolvedValue": null,
-   "colour": null,
+   "colour": {
+    "role": "md.sys.color.surface-container-high",
+    "light": "#ECE6F0",
+    "dark": "#2B2930"
+   },
    "shape": null,
    "page": "https://m3.material.io/components/search/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "16px",
+     "value": "SurfaceContainerHigh",
      "resolved": null,
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": null,
-     "status": "no-value",
+     "value": "SurfaceContainerHigh",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2322,7 +640,7 @@
    }
   },
   {
-   "key": "md.comp.search-bar.leading-icon.leading-icon-label-space",
+   "key": "md.comp.search-bar.container.elevation",
    "component": "search",
    "set": {
     "group": "colour",
@@ -2331,13 +649,13 @@
    },
    "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "dimension",
+   "kind": "elevation",
    "position": {
     "set": "bar",
-    "orderInSet": 55,
+    "orderInSet": 15,
     "stateOrder": 0
    },
-   "value": "md.sys.measurement.space200",
+   "value": "md.sys.elevation.level3",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -2345,178 +663,13 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "16px",
+     "value": "Level0",
      "resolved": null,
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-bar.trailing-space",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "bar",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "bar",
-    "orderInSet": 56,
-    "stateOrder": 0
-   },
-   "value": "md.sys.measurement.space200",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "16px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-bar.leading-space",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "bar",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "bar",
-    "orderInSet": 57,
-    "stateOrder": 0
-   },
-   "value": "md.sys.measurement.space200",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "16px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-bar.input-text.type",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "bar",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "bar",
-    "orderInSet": 58,
-    "stateOrder": 0
-   },
-   "value": null,
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "no-value",
-     "method": "measured",
-     "reason": "no resolved M3 value"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-bar.input-text.font",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "bar",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "bar",
-    "orderInSet": 59,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.body-large.font",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "BodyLarge",
-     "resolved": null,
-     "status": "drift-candidate",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "SearchBarTokens.InputTextFont",
+     "value": "SearchBarTokens.ContainerElevation",
      "status": "has-value",
      "method": "declared"
     },
@@ -2528,48 +681,7 @@
    }
   },
   {
-   "key": "md.comp.search-bar.input-text.weight",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "bar",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "bar",
-    "orderInSet": 60,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.body-large.weight",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "400",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-bar.input-text.size",
+   "key": "md.comp.search-bar.container.height",
    "component": "search",
    "set": {
     "group": "colour",
@@ -2581,10 +693,10 @@
    "kind": "dimension",
    "position": {
     "set": "bar",
-    "orderInSet": 61,
+    "orderInSet": 16,
     "stateOrder": 0
    },
-   "value": "md.sys.typescale.body-large.size",
+   "value": "56dp",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -2592,14 +704,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "16px",
+     "value": "56px",
      "resolved": null,
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": null,
-     "status": "no-value",
+     "value": "56.0dp",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -2610,7 +722,7 @@
    }
   },
   {
-   "key": "md.comp.search-bar.input-text.line-height",
+   "key": "md.comp.search-bar.container.shape",
    "component": "search",
    "set": {
     "group": "colour",
@@ -2619,110 +731,31 @@
    },
    "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "typography",
+   "kind": "shape",
    "position": {
     "set": "bar",
-    "orderInSet": 62,
+    "orderInSet": 17,
     "stateOrder": 0
    },
-   "value": "md.sys.typescale.body-large.line-height",
-   "resolvedValue": null,
+   "value": "md.sys.shape.corner.full",
+   "resolvedValue": "28px",
    "colour": null,
-   "shape": null,
+   "shape": {
+    "corner": "CornerFull",
+    "size": null
+   },
    "page": "https://m3.material.io/components/search/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "24px",
-     "resolved": null,
+     "value": "CornerFull",
+     "resolved": "28px",
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-bar.input-text.tracking",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "bar",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "typography",
-   "position": {
-    "set": "bar",
-    "orderInSet": 63,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.body-large.tracking",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0.5px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-bar.icon.size",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "bar",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "bar",
-    "orderInSet": 64,
-    "stateOrder": 0
-   },
-   "value": "24dp",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "24px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
+     "value": "SearchBarTokens.ContainerShape",
+     "status": "has-value",
      "method": "declared"
     },
     "flutter": {
@@ -2745,7 +778,7 @@
    "kind": "colour",
    "position": {
     "set": "bar",
-    "orderInSet": 65,
+    "orderInSet": 18,
     "stateOrder": 0
    },
    "value": "md.sys.color.surface-tint",
@@ -2780,524 +813,6 @@
    }
   },
   {
-   "key": "md.comp.search-bar.avatar.size",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "bar",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "bar",
-    "orderInSet": 66,
-    "stateOrder": 0
-   },
-   "value": "30dp",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "30px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "30.0dp",
-     "status": "match",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-bar.avatar.shape",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "bar",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "shape",
-   "position": {
-    "set": "bar",
-    "orderInSet": 67,
-    "stateOrder": 0
-   },
-   "value": "md.sys.shape.corner.full",
-   "resolvedValue": "50%",
-   "colour": null,
-   "shape": {
-    "corner": "CornerFull",
-    "size": null
-   },
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "CornerFull",
-     "resolved": "50%",
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "SearchBarTokens.AvatarShape",
-     "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-bar.container.shape",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "bar",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "shape",
-   "position": {
-    "set": "bar",
-    "orderInSet": 68,
-    "stateOrder": 0
-   },
-   "value": "md.sys.shape.corner.full",
-   "resolvedValue": "28px",
-   "colour": null,
-   "shape": {
-    "corner": "CornerFull",
-    "size": null
-   },
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "CornerFull",
-     "resolved": "28px",
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "SearchBarTokens.ContainerShape",
-     "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-bar.container.height",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "bar",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "bar",
-    "orderInSet": 69,
-    "stateOrder": 0
-   },
-   "value": "56dp",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "56px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "56.0dp",
-     "status": "match",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-bar.input-text.color",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "bar",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "bar",
-    "orderInSet": 70,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.on-surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSurface",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "SearchBarTokens.InputTextColor",
-     "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-bar.trailing-icon.color",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "bar",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "bar",
-    "orderInSet": 71,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.on-surface-variant",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface-variant",
-    "light": "#49454F",
-    "dark": "#CAC4D0"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSurfaceVariant",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "SearchBarTokens.TrailingIconColor",
-     "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-bar.container.elevation",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "bar",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "elevation",
-   "position": {
-    "set": "bar",
-    "orderInSet": 72,
-    "stateOrder": 0
-   },
-   "value": "md.sys.elevation.level3",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Level0",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "SearchBarTokens.ContainerElevation",
-     "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-bar.supporting-text.color",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "bar",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "bar",
-    "orderInSet": 73,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.on-surface-variant",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface-variant",
-    "light": "#49454F",
-    "dark": "#CAC4D0"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSurfaceVariant",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "SearchBarTokens.SupportingTextColor",
-     "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-bar.leading-icon.color",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "bar",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "bar",
-    "orderInSet": 74,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.on-surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSurface",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "SearchBarTokens.LeadingIconColor",
-     "status": "has-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-bar.container.color",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "bar",
-    "component": "search"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": "bar",
-    "orderInSet": 75,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.surface-container-high",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.surface-container-high",
-    "light": "#ECE6F0",
-    "dark": "#2B2930"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "SurfaceContainerHigh",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": "SurfaceContainerHigh",
-     "status": "match",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-bar.focus.indicator.thickness",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "bar",
-    "component": "search"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "bar",
-    "orderInSet": 76,
-    "stateOrder": 2
-   },
-   "value": "md.sys.state.focus-indicator.thickness",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "3px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.search-bar.focus.indicator.outline.offset",
-   "component": "search",
-   "set": {
-    "group": "colour",
-    "name": "bar",
-    "component": "search"
-   },
-   "stateGroup": "focused",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": "bar",
-    "orderInSet": 77,
-    "stateOrder": 2
-   },
-   "value": "md.sys.state.focus-indicator.outer-offset",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/search/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "2px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
    "key": "md.comp.search-bar.focus.indicator.color",
    "component": "search",
    "set": {
@@ -3310,7 +825,7 @@
    "kind": "colour",
    "position": {
     "set": "bar",
-    "orderInSet": 78,
+    "orderInSet": 19,
     "stateOrder": 2
    },
    "value": "md.sys.color.secondary",
@@ -3343,22 +858,22 @@
    }
   },
   {
-   "key": "md.comp.search-bar.pressed.state-layer.opacity",
+   "key": "md.comp.search-bar.focus.indicator.outline.offset",
    "component": "search",
    "set": {
     "group": "colour",
     "name": "bar",
     "component": "search"
    },
-   "stateGroup": "pressed",
+   "stateGroup": "focused",
    "toggle": "none",
-   "kind": "number",
+   "kind": "dimension",
    "position": {
     "set": "bar",
-    "orderInSet": 79,
-    "stateOrder": 3
+    "orderInSet": 20,
+    "stateOrder": 2
    },
-   "value": "md.sys.state.pressed.state-layer-opacity",
+   "value": "md.sys.state.focus-indicator.outer-offset",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -3366,7 +881,7 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0.1",
+     "value": "2px",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -3384,41 +899,37 @@
    }
   },
   {
-   "key": "md.comp.search-bar.pressed.supporting-text.color",
+   "key": "md.comp.search-bar.focus.indicator.thickness",
    "component": "search",
    "set": {
     "group": "colour",
     "name": "bar",
     "component": "search"
    },
-   "stateGroup": "pressed",
+   "stateGroup": "focused",
    "toggle": "none",
-   "kind": "colour",
+   "kind": "dimension",
    "position": {
     "set": "bar",
-    "orderInSet": 80,
-    "stateOrder": 3
+    "orderInSet": 21,
+    "stateOrder": 2
    },
-   "value": "md.sys.color.on-surface-variant",
+   "value": "md.sys.state.focus-indicator.thickness",
    "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface-variant",
-    "light": "#49454F",
-    "dark": "#CAC4D0"
-   },
+   "colour": null,
    "shape": null,
    "page": "https://m3.material.io/components/search/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurfaceVariant",
+     "value": "3px",
      "resolved": null,
      "status": "match",
      "method": "measured"
     },
     "compose": {
-     "value": "SearchBarTokens.PressedSupportingTextColor",
-     "status": "has-value",
+     "value": null,
+     "status": "no-value",
      "method": "declared"
     },
     "flutter": {
@@ -3429,20 +940,20 @@
    }
   },
   {
-   "key": "md.comp.search-bar.pressed.state-layer.color",
+   "key": "md.comp.search-bar.hover.state-layer.color",
    "component": "search",
    "set": {
     "group": "colour",
     "name": "bar",
     "component": "search"
    },
-   "stateGroup": "pressed",
+   "stateGroup": "hovered",
    "toggle": "none",
    "kind": "colour",
    "position": {
     "set": "bar",
-    "orderInSet": 81,
-    "stateOrder": 3
+    "orderInSet": 22,
+    "stateOrder": 1
    },
    "value": "md.sys.color.on-surface",
    "resolvedValue": null,
@@ -3486,7 +997,7 @@
    "kind": "number",
    "position": {
     "set": "bar",
-    "orderInSet": 82,
+    "orderInSet": 23,
     "stateOrder": 1
    },
    "value": "md.sys.state.hover.state-layer-opacity",
@@ -3527,7 +1038,7 @@
    "kind": "colour",
    "position": {
     "set": "bar",
-    "orderInSet": 83,
+    "orderInSet": 24,
     "stateOrder": 1
    },
    "value": "md.sys.color.on-surface-variant",
@@ -3560,20 +1071,61 @@
    }
   },
   {
-   "key": "md.comp.search-bar.hover.state-layer.color",
+   "key": "md.comp.search-bar.icon.size",
    "component": "search",
    "set": {
     "group": "colour",
     "name": "bar",
     "component": "search"
    },
-   "stateGroup": "hovered",
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "bar",
+    "orderInSet": 25,
+    "stateOrder": 0
+   },
+   "value": "24dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "24px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-bar.input-text.color",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "bar",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
    "toggle": "none",
    "kind": "colour",
    "position": {
     "set": "bar",
-    "orderInSet": 84,
-    "stateOrder": 1
+    "orderInSet": 26,
+    "stateOrder": 0
    },
    "value": "md.sys.color.on-surface",
    "resolvedValue": null,
@@ -3588,6 +1140,2454 @@
    "implementations": {
     "material": {
      "value": "OnSurface",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "SearchBarTokens.InputTextColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-bar.input-text.font",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "bar",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "bar",
+    "orderInSet": 27,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.body-large.font",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "BodyLarge",
+     "resolved": null,
+     "status": "drift-candidate",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "SearchBarTokens.InputTextFont",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-bar.input-text.line-height",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "bar",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "bar",
+    "orderInSet": 28,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.body-large.line-height",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "24px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-bar.input-text.size",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "bar",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "bar",
+    "orderInSet": 29,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.body-large.size",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "16px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-bar.input-text.tracking",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "bar",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "bar",
+    "orderInSet": 30,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.body-large.tracking",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.5px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-bar.input-text.type",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "bar",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "bar",
+    "orderInSet": 31,
+    "stateOrder": 0
+   },
+   "value": null,
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured",
+     "reason": "no resolved M3 value"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-bar.input-text.weight",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "bar",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "bar",
+    "orderInSet": 32,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.body-large.weight",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "400",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-bar.leading-icon.color",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "bar",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "bar",
+    "orderInSet": 33,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurface",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "SearchBarTokens.LeadingIconColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-bar.leading-icon.leading-icon-label-space",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "bar",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "bar",
+    "orderInSet": 34,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space200",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "16px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-bar.leading-space",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "bar",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "bar",
+    "orderInSet": 35,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space200",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "16px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-bar.pressed.state-layer.color",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "bar",
+    "component": "search"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "bar",
+    "orderInSet": 36,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurface",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-bar.pressed.state-layer.opacity",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "bar",
+    "component": "search"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": "bar",
+    "orderInSet": 37,
+    "stateOrder": 3
+   },
+   "value": "md.sys.state.pressed.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.1",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-bar.pressed.supporting-text.color",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "bar",
+    "component": "search"
+   },
+   "stateGroup": "pressed",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "bar",
+    "orderInSet": 38,
+    "stateOrder": 3
+   },
+   "value": "md.sys.color.on-surface-variant",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface-variant",
+    "light": "#49454F",
+    "dark": "#CAC4D0"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurfaceVariant",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "SearchBarTokens.PressedSupportingTextColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-bar.supporting-text.color",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "bar",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "bar",
+    "orderInSet": 39,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-surface-variant",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface-variant",
+    "light": "#49454F",
+    "dark": "#CAC4D0"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurfaceVariant",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "SearchBarTokens.SupportingTextColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-bar.supporting-text.font",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "bar",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "bar",
+    "orderInSet": 40,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.body-large.font",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Roboto, sans-serif",
+     "resolved": null,
+     "status": "drift-candidate",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "SearchBarTokens.SupportingTextFont",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-bar.supporting-text.line-height",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "bar",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "bar",
+    "orderInSet": 41,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.body-large.line-height",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "24px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-bar.supporting-text.size",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "bar",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "bar",
+    "orderInSet": 42,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.body-large.size",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "16px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-bar.supporting-text.tracking",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "bar",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "bar",
+    "orderInSet": 43,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.body-large.tracking",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.5px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-bar.supporting-text.type",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "bar",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "bar",
+    "orderInSet": 44,
+    "stateOrder": 0
+   },
+   "value": null,
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured",
+     "reason": "Committed M3 catalogue carries no resolved value for this token (a null reference value yields no-value)."
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-bar.supporting-text.weight",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "bar",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "bar",
+    "orderInSet": 45,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.body-large.weight",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "400",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-bar.trailing-icon.color",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "bar",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "bar",
+    "orderInSet": 46,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-surface-variant",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface-variant",
+    "light": "#49454F",
+    "dark": "#CAC4D0"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurfaceVariant",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "SearchBarTokens.TrailingIconColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-bar.trailing-icon.label-trailing-icon-space",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "bar",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "bar",
+    "orderInSet": 47,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space200",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "16px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-bar.trailing-space",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "bar",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "bar",
+    "orderInSet": 48,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space200",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "16px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-view.contained.background.color",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "view",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "view",
+    "orderInSet": 49,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.surface-container-low",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.surface-container-low",
+    "light": "#F7F2FA",
+    "dark": "#1D1B20"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "SurfaceContainerLow",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-view.contained.docked.bar-results.gap",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "view",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "view",
+    "orderInSet": 50,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space25",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "2px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-view.contained.docked.bar.shape",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "view",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "view",
+    "orderInSet": 51,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.full",
+   "resolvedValue": "28px",
+   "colour": null,
+   "shape": {
+    "corner": "CornerFull",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "CornerFull",
+     "resolved": "28px",
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-view.contained.docked.results.shape",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "view",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "view",
+    "orderInSet": 52,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.medium",
+   "resolvedValue": "12px",
+   "colour": null,
+   "shape": {
+    "corner": "CornerMedium",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "CornerMedium",
+     "resolved": "12px",
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-view.contained.full-screen.bar.container.height",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "view",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "view",
+    "orderInSet": 53,
+    "stateOrder": 0
+   },
+   "value": "56dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "56px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-view.contained.icon-label.gap",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "view",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "view",
+    "orderInSet": 54,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space50",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "4px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-view.contained.leading-margin",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "view",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "view",
+    "orderInSet": 55,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space150",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "12px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-view.contained.trailing-margin",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "view",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "view",
+    "orderInSet": 56,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space150",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "12px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-view.container.color",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "view",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "view",
+    "orderInSet": 57,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.surface-container-high",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.surface-container-high",
+    "light": "#ECE6F0",
+    "dark": "#2B2930"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "SurfaceContainerHigh",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "SearchViewTokens.ContainerColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-view.container.elevation",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "view",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "elevation",
+   "position": {
+    "set": "view",
+    "orderInSet": 58,
+    "stateOrder": 0
+   },
+   "value": "md.sys.elevation.level3",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Level0",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "SearchViewTokens.ContainerElevation",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-view.container.surface-tint-layer.color",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "view",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "view",
+    "orderInSet": 59,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.surface-tint",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.surface-tint",
+    "light": null,
+    "dark": null
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "accepted-deviation",
+     "method": "declared",
+     "reason": "Accepted deviation: M3 replaced the surface-tint overlay with the surface-container roles, which the library paints directly, so no separate tint layer is painted.",
+     "issue": "floor/material#1239"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-view.divider.color",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "view",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "view",
+    "orderInSet": 60,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.outline",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.outline",
+    "light": "#79747E",
+    "dark": "#938F99"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Outline",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "SearchViewTokens.DividerColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-view.docked.container.shape",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "view",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "view",
+    "orderInSet": 61,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.extra-large",
+   "resolvedValue": "28px",
+   "colour": null,
+   "shape": {
+    "corner": "CornerExtraLarge",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "CornerExtraLarge",
+     "resolved": "28px",
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "SearchViewTokens.DockedContainerShape",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-view.docked.header.container.height",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "view",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "view",
+    "orderInSet": 62,
+    "stateOrder": 0
+   },
+   "value": "56dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "56px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "56.0dp",
+     "status": "match",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-view.full-screen.container.shape",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "view",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": "view",
+    "orderInSet": 63,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.none",
+   "resolvedValue": "0px",
+   "colour": null,
+   "shape": {
+    "corner": "CornerNone",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0px",
+     "resolved": "0px",
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-view.full-screen.header.container.height",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "view",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "view",
+    "orderInSet": 64,
+    "stateOrder": 0
+   },
+   "value": "72dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "72px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-view.header.input-text.color",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "view",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "view",
+    "orderInSet": 65,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurface",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "SearchViewTokens.HeaderInputTextColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-view.header.input-text.font",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "view",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "view",
+    "orderInSet": 66,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.body-large.font",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "BodyLarge",
+     "resolved": null,
+     "status": "drift-candidate",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "SearchViewTokens.HeaderInputTextFont",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-view.header.input-text.line-height",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "view",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "view",
+    "orderInSet": 67,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.body-large.line-height",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "24px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-view.header.input-text.size",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "view",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "view",
+    "orderInSet": 68,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.body-large.size",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "16px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-view.header.input-text.tracking",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "view",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "view",
+    "orderInSet": 69,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.body-large.tracking",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.5px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-view.header.input-text.type",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "view",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "view",
+    "orderInSet": 70,
+    "stateOrder": 0
+   },
+   "value": null,
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured",
+     "reason": "no resolved M3 value"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-view.header.input-text.weight",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "view",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "view",
+    "orderInSet": 71,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.body-large.weight",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "400",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-view.header.leading-icon.color",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "view",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "view",
+    "orderInSet": 72,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurface",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "SearchViewTokens.HeaderLeadingIconColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-view.header.supporting-text.color",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "view",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "view",
+    "orderInSet": 73,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-surface-variant",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface-variant",
+    "light": "#49454F",
+    "dark": "#CAC4D0"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurfaceVariant",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "SearchViewTokens.HeaderSupportingTextColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-view.header.supporting-text.font",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "view",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "view",
+    "orderInSet": 74,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.body-large.font",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Roboto, sans-serif",
+     "resolved": null,
+     "status": "drift-candidate",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "SearchViewTokens.HeaderSupportingTextFont",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-view.header.supporting-text.line-height",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "view",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "view",
+    "orderInSet": 75,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.body-large.line-height",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "24px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-view.header.supporting-text.size",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "view",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "view",
+    "orderInSet": 76,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.body-large.size",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "16px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-view.header.supporting-text.tracking",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "view",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "view",
+    "orderInSet": 77,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.body-large.tracking",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.5px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-view.header.supporting-text.type",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "view",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "view",
+    "orderInSet": 78,
+    "stateOrder": 0
+   },
+   "value": null,
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "no-value",
+     "method": "measured",
+     "reason": "Committed M3 catalogue carries no resolved value for this token (a null reference value yields no-value)."
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-view.header.supporting-text.weight",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "view",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "typography",
+   "position": {
+    "set": "view",
+    "orderInSet": 79,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.body-large.weight",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "400",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-view.header.trailing-icon.color",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "view",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": "view",
+    "orderInSet": 80,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-surface-variant",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface-variant",
+    "light": "#49454F",
+    "dark": "#CAC4D0"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurfaceVariant",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": "SearchViewTokens.HeaderTrailingIconColor",
+     "status": "has-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-view.leading-icon.leading-icon-label-space",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "view",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "view",
+    "orderInSet": 81,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space200",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "16px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-view.leading-space",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "view",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "view",
+    "orderInSet": 82,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space200",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "16px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-view.trailing-icon.label-trailing-icon-space",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "view",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "view",
+    "orderInSet": 83,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space200",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "16px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.search-view.trailing-space",
+   "component": "search",
+   "set": {
+    "group": "colour",
+    "name": "view",
+    "component": "search"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": "view",
+    "orderInSet": 84,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space200",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/search/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "16px",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -3673,5 +3673,19 @@
    "generated": "md.comp.search-view.full.screen.header.container.height",
    "reason": "no such active M3 token"
   }
- ]
+ ],
+ "counts": {
+  "match": 74,
+  "candidate": 4,
+  "differs": 0,
+  "notYetMeasured": 0,
+  "notMeasurable": 1,
+  "notImplemented": 0,
+  "acceptedDeviation": 2,
+  "measured": 78,
+  "denominator": 81,
+  "excludedNotApplicable": 0,
+  "excludedNoValue": 4
+ },
+ "sharedKeys": 0
 }

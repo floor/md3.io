@@ -2,520 +2,20 @@
  "schema": 4,
  "family": "scroll-fields",
  "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
- "snapshot": "conformance/m3-tokens-all-components-2026-12-07.json",
- "read": "2026-12-09",
+ "snapshot": "conformance/m3-tokens-all-components-2026-12-08.json",
+ "read": "2026-12-13",
  "page": "https://m3.material.io/components/scroll-fields/specs",
  "activeTokens": 28,
- "materialRef": "v3.18.0",
+ "materialRef": "v3.19.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "d5682b8d5bf06248624c16d6a054533e272f5803",
-   "date": "2026-12-09"
+   "version": "81d113e8d03522b8d5450deb2b4858e430fec1ae",
+   "date": "2026-12-13"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
  "tokens": [
-  {
-   "key": "md.comp.scroll-field.hovered.state-layer.opacity",
-   "component": "scroll-fields",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "scroll-fields"
-   },
-   "stateGroup": "hovered",
-   "toggle": "none",
-   "kind": "number",
-   "position": {
-    "set": null,
-    "orderInSet": 0,
-    "stateOrder": 1
-   },
-   "value": "md.sys.state.hover.state-layer-opacity",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/scroll-fields/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0.08",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.scroll-field.container-4-digits.min-width",
-   "component": "scroll-fields",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "scroll-fields"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": null,
-    "orderInSet": 1,
-    "stateOrder": 0
-   },
-   "value": "186dp",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/scroll-fields/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1354"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.scroll-field.container-3-digits.min-width",
-   "component": "scroll-fields",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "scroll-fields"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": null,
-    "orderInSet": 2,
-    "stateOrder": 0
-   },
-   "value": "120dp",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/scroll-fields/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1354"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.scroll-field.container-2-digits.min-width",
-   "component": "scroll-fields",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "scroll-fields"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": null,
-    "orderInSet": 3,
-    "stateOrder": 0
-   },
-   "value": "100dp",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/scroll-fields/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "100px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.scroll-field.selection.transition",
-   "component": "scroll-fields",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "scroll-fields"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": null,
-    "orderInSet": 4,
-    "stateOrder": 0
-   },
-   "value": "md.sys.motion.spring.fast.spatial",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/scroll-fields/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-measurable",
-     "method": "measured",
-     "reason": "motion"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.scroll-field.active.container.outline.width",
-   "component": "scroll-fields",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "scroll-fields"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": null,
-    "orderInSet": 5,
-    "stateOrder": 0
-   },
-   "value": "2dp",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/scroll-fields/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "2px",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.scroll-field.item.selected.label-text.type",
-   "component": "scroll-fields",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "scroll-fields"
-   },
-   "stateGroup": "enabled",
-   "toggle": "selected",
-   "kind": "typography",
-   "position": {
-    "set": null,
-    "orderInSet": 6,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.emphasized.display-large",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/scroll-fields/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "57px",
-     "resolved": null,
-     "status": "drift-candidate",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.scroll-field.item.unselected.label-text.type",
-   "component": "scroll-fields",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "scroll-fields"
-   },
-   "stateGroup": "enabled",
-   "toggle": "unselected",
-   "kind": "typography",
-   "position": {
-    "set": null,
-    "orderInSet": 7,
-    "stateOrder": 0
-   },
-   "value": "md.sys.typescale.display-medium",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/scroll-fields/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "45px",
-     "resolved": null,
-     "status": "drift-candidate",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.scroll-field.container.shape",
-   "component": "scroll-fields",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "scroll-fields"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "shape",
-   "position": {
-    "set": null,
-    "orderInSet": 8,
-    "stateOrder": 0
-   },
-   "value": "md.sys.shape.corner.large",
-   "resolvedValue": "16px",
-   "colour": null,
-   "shape": {
-    "corner": "CornerLarge",
-    "size": null
-   },
-   "page": "https://m3.material.io/components/scroll-fields/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "CornerLarge",
-     "resolved": "16px",
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.scroll-field.items.gap",
-   "component": "scroll-fields",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "scroll-fields"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": null,
-    "orderInSet": 9,
-    "stateOrder": 0
-   },
-   "value": "md.sys.measurement.space200",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/scroll-fields/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "0px",
-     "resolved": null,
-     "status": "drift-candidate",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.scroll-field.container.min-height",
-   "component": "scroll-fields",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "scroll-fields"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": null,
-    "orderInSet": 10,
-    "stateOrder": 0
-   },
-   "value": "120dp",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/scroll-fields/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "auto",
-     "resolved": null,
-     "status": "drift-candidate",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.scroll-field.container.height",
-   "component": "scroll-fields",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "scroll-fields"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "dimension",
-   "position": {
-    "set": null,
-    "orderInSet": 11,
-    "stateOrder": 0
-   },
-   "value": "200dp",
-   "resolvedValue": null,
-   "colour": null,
-   "shape": null,
-   "page": "https://m3.material.io/components/scroll-fields/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "120px",
-     "resolved": null,
-     "status": "drift-candidate",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
   {
    "key": "md.comp.scroll-field.active.caret.color",
    "component": "scroll-fields",
@@ -529,7 +29,7 @@
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 12,
+    "orderInSet": 0,
     "stateOrder": 0
    },
    "value": "md.sys.color.primary",
@@ -562,277 +62,7 @@
    }
   },
   {
-   "key": "md.comp.scroll-field.active.item.selected.color",
-   "component": "scroll-fields",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "scroll-fields"
-   },
-   "stateGroup": "enabled",
-   "toggle": "selected",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 13,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.primary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.primary",
-    "light": "#6750A4",
-    "dark": "#D0BCFF"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/scroll-fields/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Primary",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.scroll-field.active.container.outline.color",
-   "component": "scroll-fields",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "scroll-fields"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 14,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.primary",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.primary",
-    "light": "#6750A4",
-    "dark": "#D0BCFF"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/scroll-fields/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Primary",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.scroll-field.state-layer.color",
-   "component": "scroll-fields",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "scroll-fields"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 15,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.on-surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/scroll-fields/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSurface",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.scroll-field.item.selected.color",
-   "component": "scroll-fields",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "scroll-fields"
-   },
-   "stateGroup": "enabled",
-   "toggle": "selected",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 16,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.on-surface",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.on-surface",
-    "light": "#1D1B20",
-    "dark": "#E6E0E9"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/scroll-fields/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "OnSurface",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.scroll-field.item.unselected.color",
-   "component": "scroll-fields",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "scroll-fields"
-   },
-   "stateGroup": "enabled",
-   "toggle": "unselected",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 17,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.outline",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.outline",
-    "light": "#79747E",
-    "dark": "#938F99"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/scroll-fields/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "Outline",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.scroll-field.container.color",
-   "component": "scroll-fields",
-   "set": {
-    "group": "common",
-    "name": null,
-    "component": "scroll-fields"
-   },
-   "stateGroup": "enabled",
-   "toggle": "none",
-   "kind": "colour",
-   "position": {
-    "set": null,
-    "orderInSet": 18,
-    "stateOrder": 0
-   },
-   "value": "md.sys.color.surface-container-lowest",
-   "resolvedValue": null,
-   "colour": {
-    "role": "md.sys.color.surface-container-lowest",
-    "light": "#FFFFFF",
-    "dark": "#0F0D13"
-   },
-   "shape": null,
-   "page": "https://m3.material.io/components/scroll-fields/specs",
-   "read": "2026-12-06",
-   "implementations": {
-    "material": {
-     "value": "SurfaceContainerLowest",
-     "resolved": null,
-     "status": "match",
-     "method": "measured"
-    },
-    "compose": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    },
-    "flutter": {
-     "value": null,
-     "status": "no-value",
-     "method": "declared"
-    }
-   }
-  },
-  {
-   "key": "md.comp.scroll-field.active.item.selected.disabled.color",
+   "key": "md.comp.scroll-field.active.container.disabled.outline.color",
    "component": "scroll-fields",
    "set": {
     "group": "common",
@@ -840,11 +70,11 @@
     "component": "scroll-fields"
    },
    "stateGroup": "disabled",
-   "toggle": "selected",
+   "toggle": "none",
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 19,
+    "orderInSet": 1,
     "stateOrder": 4
    },
    "value": "md.sys.color.on-surface",
@@ -889,7 +119,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 20,
+    "orderInSet": 2,
     "stateOrder": 4
    },
    "value": "md.sys.state.disabled.state-layer-opacity",
@@ -918,7 +148,138 @@
    }
   },
   {
-   "key": "md.comp.scroll-field.active.container.disabled.outline.color",
+   "key": "md.comp.scroll-field.active.container.outline.color",
+   "component": "scroll-fields",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "scroll-fields"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 3,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/scroll-fields/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Primary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.scroll-field.active.container.outline.width",
+   "component": "scroll-fields",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "scroll-fields"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 4,
+    "stateOrder": 0
+   },
+   "value": "2dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/scroll-fields/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "2px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.scroll-field.active.item.selected.color",
+   "component": "scroll-fields",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "scroll-fields"
+   },
+   "stateGroup": "enabled",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 5,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.primary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/scroll-fields/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Primary",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.scroll-field.active.item.selected.disabled.color",
    "component": "scroll-fields",
    "set": {
     "group": "common",
@@ -926,11 +287,11 @@
     "component": "scroll-fields"
    },
    "stateGroup": "disabled",
-   "toggle": "none",
+   "toggle": "selected",
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 21,
+    "orderInSet": 6,
     "stateOrder": 4
    },
    "value": "md.sys.color.on-surface",
@@ -963,22 +324,22 @@
    }
   },
   {
-   "key": "md.comp.scroll-field.item.disabled.opacity",
+   "key": "md.comp.scroll-field.container-2-digits.min-width",
    "component": "scroll-fields",
    "set": {
     "group": "common",
     "name": null,
     "component": "scroll-fields"
    },
-   "stateGroup": "disabled",
+   "stateGroup": "enabled",
    "toggle": "none",
-   "kind": "number",
+   "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 22,
-    "stateOrder": 4
+    "orderInSet": 7,
+    "stateOrder": 0
    },
-   "value": "md.sys.state.disabled.state-layer-opacity",
+   "value": "100dp",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
@@ -986,7 +347,138 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0.38",
+     "value": "100px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.scroll-field.container-3-digits.min-width",
+   "component": "scroll-fields",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "scroll-fields"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 8,
+    "stateOrder": 0
+   },
+   "value": "120dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/scroll-fields/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1354"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.scroll-field.container-4-digits.min-width",
+   "component": "scroll-fields",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "scroll-fields"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 9,
+    "stateOrder": 0
+   },
+   "value": "186dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/scroll-fields/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-implemented",
+     "method": "declared",
+     "reason": "the library does not implement this variant or API",
+     "issue": "floor/material#1354"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.scroll-field.container.color",
+   "component": "scroll-fields",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "scroll-fields"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 10,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.surface-container-lowest",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.surface-container-lowest",
+    "light": "#FFFFFF",
+    "dark": "#0F0D13"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/scroll-fields/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "SurfaceContainerLowest",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -1016,7 +508,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 23,
+    "orderInSet": 11,
     "stateOrder": 4
    },
    "value": "md.sys.state.disabled.state-layer-opacity",
@@ -1027,9 +519,180 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "1",
+     "value": "0.38",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.scroll-field.container.height",
+   "component": "scroll-fields",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "scroll-fields"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 12,
+    "stateOrder": 0
+   },
+   "value": "200dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/scroll-fields/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "120px",
      "resolved": null,
      "status": "drift-candidate",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.scroll-field.container.min-height",
+   "component": "scroll-fields",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "scroll-fields"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 13,
+    "stateOrder": 0
+   },
+   "value": "120dp",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/scroll-fields/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "120px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.scroll-field.container.shape",
+   "component": "scroll-fields",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "scroll-fields"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "shape",
+   "position": {
+    "set": null,
+    "orderInSet": 14,
+    "stateOrder": 0
+   },
+   "value": "md.sys.shape.corner.large",
+   "resolvedValue": "16px",
+   "colour": null,
+   "shape": {
+    "corner": "CornerLarge",
+    "size": null
+   },
+   "page": "https://m3.material.io/components/scroll-fields/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "CornerLarge",
+     "resolved": "16px",
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.scroll-field.focused.indicator.color",
+   "component": "scroll-fields",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "scroll-fields"
+   },
+   "stateGroup": "focused",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 15,
+    "stateOrder": 2
+   },
+   "value": "md.sys.color.secondary",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.secondary",
+    "light": "#625B71",
+    "dark": "#CCC2DC"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/scroll-fields/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "Secondary",
+     "resolved": null,
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1057,7 +720,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 24,
+    "orderInSet": 16,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus-indicator.outer-offset",
@@ -1098,7 +761,7 @@
    "kind": "dimension",
    "position": {
     "set": null,
-    "orderInSet": 25,
+    "orderInSet": 17,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus-indicator.thickness",
@@ -1139,7 +802,7 @@
    "kind": "number",
    "position": {
     "set": null,
-    "orderInSet": 26,
+    "orderInSet": 18,
     "stateOrder": 2
    },
    "value": "md.sys.state.focus.state-layer-opacity",
@@ -1150,7 +813,175 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0",
+     "value": "0.1",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.scroll-field.hovered.state-layer.opacity",
+   "component": "scroll-fields",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "scroll-fields"
+   },
+   "stateGroup": "hovered",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 19,
+    "stateOrder": 1
+   },
+   "value": "md.sys.state.hover.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/scroll-fields/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.08",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.scroll-field.item.disabled.opacity",
+   "component": "scroll-fields",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "scroll-fields"
+   },
+   "stateGroup": "disabled",
+   "toggle": "none",
+   "kind": "number",
+   "position": {
+    "set": null,
+    "orderInSet": 20,
+    "stateOrder": 4
+   },
+   "value": "md.sys.state.disabled.state-layer-opacity",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/scroll-fields/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "0.38",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.scroll-field.item.selected.color",
+   "component": "scroll-fields",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "scroll-fields"
+   },
+   "stateGroup": "enabled",
+   "toggle": "selected",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 21,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/scroll-fields/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurface",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.scroll-field.item.selected.label-text.type",
+   "component": "scroll-fields",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "scroll-fields"
+   },
+   "stateGroup": "enabled",
+   "toggle": "selected",
+   "kind": "typography",
+   "position": {
+    "set": null,
+    "orderInSet": 22,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.emphasized.display-large",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/scroll-fields/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "57px",
      "resolved": null,
      "status": "drift-candidate",
      "method": "measured"
@@ -1168,34 +999,203 @@
    }
   },
   {
-   "key": "md.comp.scroll-field.focused.indicator.color",
+   "key": "md.comp.scroll-field.item.unselected.color",
    "component": "scroll-fields",
    "set": {
     "group": "common",
     "name": null,
     "component": "scroll-fields"
    },
-   "stateGroup": "focused",
-   "toggle": "none",
+   "stateGroup": "enabled",
+   "toggle": "unselected",
    "kind": "colour",
    "position": {
     "set": null,
-    "orderInSet": 27,
-    "stateOrder": 2
+    "orderInSet": 23,
+    "stateOrder": 0
    },
-   "value": "md.sys.color.secondary",
+   "value": "md.sys.color.outline",
    "resolvedValue": null,
    "colour": {
-    "role": "md.sys.color.secondary",
-    "light": "#625B71",
-    "dark": "#CCC2DC"
+    "role": "md.sys.color.outline",
+    "light": "#79747E",
+    "dark": "#938F99"
    },
    "shape": null,
    "page": "https://m3.material.io/components/scroll-fields/specs",
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Secondary",
+     "value": "Outline",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.scroll-field.item.unselected.label-text.type",
+   "component": "scroll-fields",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "scroll-fields"
+   },
+   "stateGroup": "enabled",
+   "toggle": "unselected",
+   "kind": "typography",
+   "position": {
+    "set": null,
+    "orderInSet": 24,
+    "stateOrder": 0
+   },
+   "value": "md.sys.typescale.display-medium",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/scroll-fields/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "45px",
+     "resolved": null,
+     "status": "drift-candidate",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.scroll-field.items.gap",
+   "component": "scroll-fields",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "scroll-fields"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 25,
+    "stateOrder": 0
+   },
+   "value": "md.sys.measurement.space200",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/scroll-fields/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "16px",
+     "resolved": null,
+     "status": "match",
+     "method": "measured"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.scroll-field.selection.transition",
+   "component": "scroll-fields",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "scroll-fields"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "dimension",
+   "position": {
+    "set": null,
+    "orderInSet": 26,
+    "stateOrder": 0
+   },
+   "value": "md.sys.motion.spring.fast.spatial",
+   "resolvedValue": null,
+   "colour": null,
+   "shape": null,
+   "page": "https://m3.material.io/components/scroll-fields/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": null,
+     "resolved": null,
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "motion"
+    },
+    "compose": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    },
+    "flutter": {
+     "value": null,
+     "status": "no-value",
+     "method": "declared"
+    }
+   }
+  },
+  {
+   "key": "md.comp.scroll-field.state-layer.color",
+   "component": "scroll-fields",
+   "set": {
+    "group": "common",
+    "name": null,
+    "component": "scroll-fields"
+   },
+   "stateGroup": "enabled",
+   "toggle": "none",
+   "kind": "colour",
+   "position": {
+    "set": null,
+    "orderInSet": 27,
+    "stateOrder": 0
+   },
+   "value": "md.sys.color.on-surface",
+   "resolvedValue": null,
+   "colour": {
+    "role": "md.sys.color.on-surface",
+    "light": "#1D1B20",
+    "dark": "#E6E0E9"
+   },
+   "shape": null,
+   "page": "https://m3.material.io/components/scroll-fields/specs",
+   "read": "2026-12-06",
+   "implementations": {
+    "material": {
+     "value": "OnSurface",
      "resolved": null,
      "status": "match",
      "method": "measured"
@@ -2647,5 +2647,19 @@
    "sum": true,
    "note": "mappedDirect + mappedByPointer + unmapped == composeTokensTotal"
   }
- }
+ },
+ "counts": {
+  "match": 22,
+  "candidate": 3,
+  "differs": 0,
+  "notYetMeasured": 0,
+  "notMeasurable": 1,
+  "notImplemented": 2,
+  "acceptedDeviation": 0,
+  "measured": 25,
+  "denominator": 28,
+  "excludedNotApplicable": 0,
+  "excludedNoValue": 0
+ },
+ "sharedKeys": 0
 }

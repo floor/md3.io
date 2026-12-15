@@ -3,6 +3,13 @@ import { resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 
 export type PreviewMetadata = { version: string; sha: string; gitHead?: string; published?: string };
+/**
+ * The version the preview names. A local build of material's next branch says a plain version (3.19.0): the -next.N
+ * suffix is added only at publish. When npm's next tag is a prerelease of that version, the preview names the tag.
+ */
+export function previewVersion(installed: string, nextTag: unknown): string {
+  return /^\d+\.\d+\.\d+$/.test(installed) && typeof nextTag === 'string' && nextTag.startsWith(`${installed}-`) && /^\d+\.\d+\.\d+-[\w.]+$/.test(nextTag) ? nextTag : installed;
+}
 const escape = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 /** Called once at startup, only in the opt-in preview. Registry outages never invent a date. */
 export async function loadPreviewMetadata(mode: string | undefined, fetcher: typeof fetch = fetch): Promise<PreviewMetadata | null> {
@@ -14,8 +21,9 @@ export async function loadPreviewMetadata(mode: string | undefined, fetcher: typ
   try {
     const response = await fetcher('https://registry.npmjs.org/material', { signal: AbortSignal.timeout(5000), headers: { Accept: 'application/json' } });
     if (!response.ok) throw new Error(`npm HTTP ${response.status}`);
-    const registry = await response.json() as { time?: Record<string, string> };
-    const published = registry.time?.[pkg.version];
+    const registry = await response.json() as { time?: Record<string, string>; 'dist-tags'?: Record<string, unknown> };
+    metadata.version = previewVersion(pkg.version, registry['dist-tags']?.next);
+    const published = registry.time?.[metadata.version];
     if (published && Number.isFinite(Date.parse(published))) metadata.published = new Date(published).toISOString();
   } catch { console.warn('Preview: npm publish date unavailable at startup.'); }
   return metadata;

@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'bun:test';
-import { components, initialComponentState, normalizeComponentState } from '../src/shared/components';
+import { componentCode, components, elementConfig, initialComponentState, normalizeComponentState } from '../src/shared/components';
+import { frameworkCode } from '../src/shared/frameworks';
+import { elementMeta } from '../src/server/elements-meta';
 import { symbols } from '../src/shared/icons';
 
 const scenario = (id: string) => {
@@ -10,9 +12,9 @@ const scenario = (id: string) => {
 const stateFor = (id: string) => normalizeComponentState('extended-fab', { ...initialComponentState('extended-fab'), ...scenario(id).options });
 
 describe('extended fab scenarios', () => {
-  test('seven jobs, the first six unchanged, and each option is a control the page already has', () => {
+  test('keeps the existing jobs and uses only declared controls', () => {
     expect(components['extended-fab'].scenarios.map(item => item.id)).toEqual([
-      'compose', 'check-out', 'publish', 'new-task', 'find-flights', 'save-draft', 'add-to-basket',
+      'baseline', 'compose', 'check-out', 'publish', 'new-task', 'find-flights', 'save-draft', 'add-to-basket',
     ]);
     expect(scenario('compose').options).toEqual({ text: 'Compose', icon: 'edit', variant: 'tertiary-container' });
     expect(scenario('check-out').options).toEqual({ text: 'Check out', icon: 'shoppingCart', variant: 'tertiary-container', position: 'center' });
@@ -22,9 +24,19 @@ describe('extended fab scenarios', () => {
     expect(scenario('save-draft').options).toEqual({ text: 'Save draft', icon: 'none' });
     const keys = new Set(components['extended-fab'].controls.map(control => control.key));
     for (const item of components['extended-fab'].scenarios) {
-      expect(item.source).toBe('https://m3.material.io/components/extended-fab/guidelines');
+      expect(item.source).toBe(`https://m3.material.io/components/extended-fab/${item.id === 'baseline' ? 'specs' : 'guidelines'}`);
       for (const key of Object.keys(item.options)) expect(keys.has(key)).toBe(true);
     }
+  });
+
+  test('Baseline Create uses the native size in factory and element code', () => {
+    const state = stateFor('baseline');
+    expect(components['extended-fab'].config(state)).toMatchObject({
+      text: 'Create', icon: symbols.add, size: 'baseline', variant: 'primary-container',
+    });
+    expect(componentCode('extended-fab', state)).toContain('size: "baseline"');
+    const html = frameworkCode('html', elementMeta('extended-fab')!, elementConfig('extended-fab', state), { theme: 'baseline', mode: 'light' });
+    expect(html).toMatch(/<m-extended-fab [^>]+size="baseline"/);
   });
 
   test('add to basket is the dark primary pill on the trailing corner, at the small size', () => {

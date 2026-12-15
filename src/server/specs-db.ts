@@ -14,15 +14,18 @@ export interface TokenIndexRow { component: string; token: Token }
 /** One row per (component, token key), even when two exports contain the same token. */
 export function buildTokenIndex(entries: TokenIndexRow[]): Database {
   const db = new Database(':memory:');
-  db.exec(`CREATE TABLE tokens (component TEXT, key TEXT, name TEXT, kind TEXT, material TEXT, compose TEXT, position INTEGER, token TEXT, PRIMARY KEY(component, key));`);
-  const insert = db.prepare('INSERT OR IGNORE INTO tokens VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
-  db.transaction(() => entries.forEach(({ component, token }, position) => insert.run(component, token.key, tokenName(token), kindOf(token), implementationStatus(token, 'material'), implementationStatus(token, 'compose'), position, JSON.stringify(token))))();
+  db.exec(`CREATE TABLE tokens (component TEXT, key TEXT, name TEXT, kind TEXT, material TEXT, compose TEXT, shared INTEGER, position INTEGER, token TEXT, PRIMARY KEY(component, key));`);
+  const insert = db.prepare('INSERT OR IGNORE INTO tokens VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
+  db.transaction(() => entries.forEach(({ component, token }, position) => insert.run(component, token.key, tokenName(token), kindOf(token), implementationStatus(token, 'material'), implementationStatus(token, 'compose'), token.shared ? 1 : 0, position, JSON.stringify(token))))();
   return db;
 }
 
 export interface TokenQuery { q?: string; material?: string[]; compose?: string[]; kinds?: string[]; components?: string[]; offset?: number; limit?: number }
 export function queryTokens(db: Database, query: TokenQuery): { rows: TokenIndexRow[]; total: number; candidate: number; statusCounts: Record<string, number>; groups: Record<string, number> } {
   const where: string[] = [], params: Record<string, string | number> = {};
+  // All-components view counts only owned rows so Matrix totals and chips align with totals.json.
+  // Filtering to a specific component shows its shared rows too (labelled "shared with <Owner>").
+  if (!query.components?.length) where.push('shared = 0');
   for (const [column, values] of [['material', query.material], ['compose', query.compose], ['kind', query.kinds], ['component', query.components]] as const) {
     if (values?.length) where.push(`${column} IN (${values.map((value, i) => { const key = `$${column}${i}`; params[key] = value; return key; }).join(',')})`);
   }
