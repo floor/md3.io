@@ -4,6 +4,7 @@
 import { elements, declarations } from 'material/elements';
 import { avatarElement } from 'material-addons/elements/avatar';
 import { expansionPanelElement } from 'material-addons/elements/expansion-panel';
+import { imageListElement } from 'material-addons/elements/image-list';
 import { skeletonElement } from 'material-addons/elements/skeleton';
 import { stepperElement, stepDeclaration } from 'material-addons/elements/stepper';
 import { segmentDeclaration, segmentedButtonElement } from 'material/components/segmented-button/element';
@@ -22,7 +23,7 @@ type Spec = {
   form?: unknown;
 };
 
-const registry = { ...elements, avatar: avatarElement, expansionPanel: expansionPanelElement, skeleton: skeletonElement, stepper: stepperElement, segmentedButton: segmentedButtonElement, scaffold: { spec: scaffoldSpec } } as Record<string, { spec: Spec } | undefined>;
+const registry = { ...elements, avatar: avatarElement, expansionPanel: expansionPanelElement, imageList: imageListElement, skeleton: skeletonElement, stepper: stepperElement, segmentedButton: segmentedButtonElement, scaffold: { spec: scaffoldSpec } } as Record<string, { spec: Spec } | undefined>;
 // Elements outside material/elements and its registry, each imported from its own entry
 // (material/components/<entry>/element, material/<framework>/<entry>).
 const entries: Record<string, string> = { segmentedButton: 'segmented-button', scaffold: 'scaffold' };

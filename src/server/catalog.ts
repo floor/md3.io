@@ -41,6 +41,7 @@ const visuals: Record<ComponentSlug, string> = {
   colorpicker: '<div class="catalog-addon-fallback">Violet · Ocean · Forest · Rose</div>',
   'expansion-panel': m('expansion-panel', { label: 'Delivery details' }, '<p>Your order arrives in two to four business days.</p>'),
   form: '<div class="catalog-addon-fallback">Event registration</div>',
+  'image-list': '<div class="catalog-addon-fallback">Walk photos</div>',
   skeleton: m('skeleton', { variant: 'text', lines: 3, motion: 'wave' }),
   stepper: m('stepper', { value: 'store', 'label-placement': 'bottom', 'aria-label': 'Order pickup' },
     m('step', { value: 'store', label: 'Store' }, 'Choose a shop.') +

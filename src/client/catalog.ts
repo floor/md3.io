@@ -18,6 +18,7 @@ registerPage('catalog', (content, life) => {
     colorpicker: () => import('./catalog/colorpicker'),
     'expansion-panel': () => import('./catalog/expansion-panel'),
     form: () => import('./catalog/form'),
+    'image-list': () => import('./catalog/image-list'),
     skeleton: () => import('./catalog/skeleton'),
     stepper: () => import('./catalog/stepper'),
     button: () => import('./catalog/button'),
