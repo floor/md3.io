@@ -1,3 +1,5 @@
+import { createSortHeaderDemo } from './catalog/sort-header-demo';
+import { sortHeaderRows, sortHeaderCaption } from '../shared/content/sort-header';
 import { createDurationPicker } from 'material-addons/components/duration-picker';
 import { createDateTimePicker } from 'material-addons/components/date-time-picker';
 import { createTimeText } from 'material-addons/components/time-text';
@@ -183,6 +185,7 @@ function create(state: ComponentState) {
   const message = (value: string) => { if (instance === generation) report(value); };
   const sync = (values: ComponentState) => { if (instance === generation) syncValues(values); };
   switch (slug) {
+    case 'sort-header': return createSortHeaderDemo(components['sort-header'].config(state), sortHeaderRows(state), sortHeaderCaption(state));
     case 'preview-card': {
       const link = previewCardLink(state);
       const host = document.createElement('div');
