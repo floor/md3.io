@@ -38,6 +38,7 @@ const card = components.card.config({ title: 'A little time outside', subtitle: 
 
 const visuals: Record<ComponentSlug, string> = {
   'preview-card': '<a class="text-link" href="/get-started/">Installation</a>',
+  'page-indicator': '<div data-addon-example></div>',
   avatar: m('avatar', { variant: 'text', text: 'AL', label: 'Ada Lovelace', 'supporting-text': 'Editor' }),
   colorpicker: '<div class="catalog-addon-fallback">Violet · Ocean · Forest · Rose</div>',
   'expansion-panel': m('expansion-panel', { label: 'Delivery details' }, '<p>Your order arrives in two to four business days.</p>'),

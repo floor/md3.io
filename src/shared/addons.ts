@@ -7,8 +7,11 @@ import { avatarComponent } from './content/avatar';
 
 import { previewCardComponent } from './content/preview-card';
 
+import { pageIndicatorComponent } from './content/page-indicator';
+
 export const addons = {
   'preview-card': previewCardComponent,
+  'page-indicator': pageIndicatorComponent,
   avatar: avatarComponent,
   colorpicker: colorpickerComponent,
   'expansion-panel': expansionPanelComponent,

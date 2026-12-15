@@ -452,7 +452,7 @@ document.body.append(trigger);
   const addonStyle = isAddon(slug) ? "import 'material-addons/styles';\n" : '';
   return `import { ${component.factory}${slug === 'timepicker' ? ', createButton' : ''} } from '${library}';\n${styles}${addonStyle}${state.theme === 'baseline' ? '' : `import 'material/themes/${state.theme}';\n`}\n` +
     `document.documentElement.dataset.theme = '${state.theme}';\ndocument.documentElement.dataset.themeMode = '${state.mode}';\n\n` +
-    `const ${component.variable} = ${component.factory}(${config});\n${calls}${setup}\ndocument.body.append(${component.variable}.element);\n${openAfter}\n// When the view is removed:\n${slug === 'timepicker' ? '// openButton.destroy();\n' : ''}// ${component.variable}.destroy();\n`;
+    `const ${component.variable} = ${component.factory}(${config});\n${calls}${setup}\ndocument.body.append(${component.variable}.element);\n${openAfter}\n// When the view is removed:\n${slug === 'timepicker' ? '// openButton.destroy();\n' : ''}// ${component.variable}${slug === 'page-indicator' ? '.element.remove()' : '.destroy()'};\n`;
 }
 
 function checkboxFamilyCode(state: ComponentState): string {

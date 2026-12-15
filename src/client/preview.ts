@@ -2,6 +2,7 @@ import './carousel-engine';
 import { applyTheme } from './theme-sheets';
 import { createPreviewCard } from 'material-addons/components/preview-card';
 import { previewCardLink } from '../shared/content/preview-card';
+import { createPageIndicator } from 'material-addons/components/page-indicator';
 import { createAvatar } from 'material-addons/components/avatar';
 import { createColorPicker } from 'material-addons';
 import { createExpansionPanel } from 'material-addons/components/expansion-panel';
@@ -185,6 +186,10 @@ function create(state: ComponentState) {
       host.append(trigger);
       const preview = createPreviewCard({ ...components['preview-card'].config(state), trigger });
       return { element: host, destroy: () => { preview.destroy(); host.remove(); } };
+    }
+    case 'page-indicator': {
+      const { element } = createPageIndicator(components['page-indicator'].config(state));
+      return { element, destroy: () => element.remove() };
     }
     case 'avatar': return createAvatar(components.avatar.config(state));
     case 'colorpicker': return createColorPicker(components.colorpicker.config(state));
