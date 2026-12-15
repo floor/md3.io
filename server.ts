@@ -604,7 +604,7 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
   // Autocomplete was retired from material-addons; keep its published addresses useful.
   if (/^\/(?:addons|preview|docs\/addons)\/autocomplete(?:\/(?:playground|develop))?\/?$/.test(path)
     || path === '/docs/addons/autocomplete.md') {
-    return new Response(null, { status: 301, headers: { ...commonHeaders, Location: '/components/select/' + url.search } });
+    return new Response(null, { status: 301, headers: { ...commonHeaders, Location: '/addons/' + url.search } });
   }
   // Docs became Get started, Develop and Styles (the owner, 2026-12-01). The browser carries the
   // fragment, and a framework asked of the old Frameworks page is in the new address.
