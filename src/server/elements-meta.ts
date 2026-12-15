@@ -1,3 +1,4 @@
+import { timeTextElement } from 'material-addons/elements/time-text';
 // The web component behind a playground, as plain data for the framework code
 // generators (src/shared/frameworks.ts). Read on the server from mtrl/elements,
 // which imports safely there; the browser gets JSON, not the elements.
@@ -22,7 +23,7 @@ type Spec = {
   form?: unknown;
 };
 
-const registry = { ...elements, avatar: avatarElement, expansionPanel: expansionPanelElement, skeleton: skeletonElement, stepper: stepperElement, segmentedButton: segmentedButtonElement, scaffold: { spec: scaffoldSpec } } as Record<string, { spec: Spec } | undefined>;
+const registry = { ...elements, timeText: timeTextElement, avatar: avatarElement, expansionPanel: expansionPanelElement, skeleton: skeletonElement, stepper: stepperElement, segmentedButton: segmentedButtonElement, scaffold: { spec: scaffoldSpec } } as Record<string, { spec: Spec } | undefined>;
 // Elements outside material/elements and its registry, each imported from its own entry
 // (material/components/<entry>/element, material/<framework>/<entry>).
 const entries: Record<string, string> = { segmentedButton: 'segmented-button', scaffold: 'scaffold' };

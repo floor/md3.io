@@ -1,3 +1,4 @@
+import { createTimeText } from 'material-addons/components/time-text';
 import './carousel-engine';
 import { applyTheme } from './theme-sheets';
 import { createAvatar } from 'material-addons/components/avatar';
@@ -171,6 +172,7 @@ function create(state: ComponentState) {
   const message = (value: string) => { if (instance === generation) report(value); };
   const sync = (values: ComponentState) => { if (instance === generation) syncValues(values); };
   switch (slug) {
+    case 'time-text': return createTimeText(components['time-text'].config(state));
     case 'avatar': return createAvatar(components.avatar.config(state));
     case 'colorpicker': return createColorPicker(components.colorpicker.config(state));
     case 'expansion-panel': return createExpansionPanel({ ...components['expansion-panel'].config(state), onChange: ({ open }) => message(open ? 'Panel expanded' : 'Panel collapsed') });

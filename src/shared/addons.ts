@@ -1,3 +1,4 @@
+import { timeTextComponent } from './content/time-text';
 import { colorpickerComponent } from './content/colorpicker';
 import { expansionPanelComponent } from './content/expansion-panel';
 import { formComponent } from './content/form';
@@ -6,6 +7,7 @@ import { stepperComponent } from './content/stepper';
 import { avatarComponent } from './content/avatar';
 
 export const addons = {
+  'time-text': timeTextComponent,
   avatar: avatarComponent,
   colorpicker: colorpickerComponent,
   'expansion-panel': expansionPanelComponent,
