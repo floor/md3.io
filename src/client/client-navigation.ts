@@ -3,6 +3,7 @@
 // https://developer.mozilla.org/en-US/docs/Web/API/Element/moveBefore
 import './site-content';
 import { closeSiteNavigation } from './site-navigation';
+import { wireDrawerExpandAll } from './drawer-expand';
 import { preparePage, enterPage, leavePage, pageInitializations, updatingPageURL } from './page-lifecycle';
 import { currentAppearance } from './appearance';
 import { applyTheme } from './theme-sheets';
@@ -169,6 +170,7 @@ function swapBody(next: Document, keepHeader = false) {
     queueMicrotask(() => {
       const pane = replacement.closest<HTMLElement>('.component-list, #sidebar');
       if (pane) pane.scrollTop = state?.scroll ?? 0;
+      wireDrawerExpandAll(replacement.parentElement);
     });
   } else if (replacement && persistentDrawer) {
     // Same section: keep the live drawer so its selection pill animates to the new item.
@@ -187,6 +189,7 @@ function swapBody(next: Document, keepHeader = false) {
       if (family?.localName === 'm-drawer-item') persistentDrawer?.expandSection?.(family.getAttribute('value')!);
       const pane = persistentDrawer?.closest<HTMLElement>('.component-list, #sidebar');
       if (pane) pane.scrollTop = state?.scroll ?? previousScroll;
+      wireDrawerExpandAll(persistentDrawer?.parentElement);
     });
   } else if (replacement) persistentDrawer = replacement;
   else if (persistentDrawer) {

@@ -197,6 +197,26 @@ body {
 
 /* The section pane owns sizing and scrolling. The element draws the rows; the
    `dense` attribute gives material's compact drawer (36dp rows, 48dp targets). */
+.site-drawer-wrap {
+    position: relative;
+}
+/* Sits at the right end of the first ("… overview") row, vertically centred on it,
+   aligned with the group chevrons' column, scrolling with the drawer. Dense rows are
+   36px tall (2px top inset for the 32×32 round xs button; 12px end inset aligns with the
+   36px group toggle); phone modal rows drop `dense` to 56px tall (12px top inset,
+   23px end inset to align with the 56px group toggle). */
+.site-drawer-wrap > .site-drawer__expand-all {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 2px;
+    inset-inline-end: 12px;
+}
+@media (width < 600px) {
+    .site-drawer-wrap > .site-drawer__expand-all {
+        inset-block-start: 12px;
+        inset-inline-end: 23px;
+    }
+}
 .site-drawer {
     --mtrl-drawer-child-indent: 12px;
     /* A section's rows stand in from its title (the owner, 2026-11-29). */
@@ -347,7 +367,7 @@ body {
         display: block;
         box-sizing: border-box;
         width: var(--sidebar-width);
-        padding-block: 8px;
+        padding-block: 16px;
         overflow-y: auto;
         overscroll-behavior: contain;
         border-radius: 0 var(--mtrl-sys-shape-corner-large, 16px) var(--mtrl-sys-shape-corner-large, 16px) 0;
