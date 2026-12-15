@@ -914,9 +914,11 @@ test('hidden sections are served for review but never linked or indexed', async 
   expect(components).not.toContain('content="noindex"');
 });
 
-test('the removed autocomplete add-on no longer has a page or preview', async () => {
-  for (const path of ['/addons/autocomplete/', '/preview/autocomplete/']) {
-    expect((await handleRequest(new Request(`http://localhost${path}`))).status).toBe(404);
+test('retired autocomplete addresses redirect to Select', async () => {
+  for (const path of ['/addons/autocomplete/', '/preview/autocomplete/', '/docs/addons/autocomplete/', '/docs/addons/autocomplete']) {
+    const response = await handleRequest(new Request(`http://localhost${path}?source=old`));
+    expect(response.status).toBe(301);
+    expect(response.headers.get('Location')).toBe('/components/select/?source=old');
   }
 });
 

@@ -600,6 +600,11 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
     const body = request.method === 'HEAD' ? null : JSON.stringify({ query: q, results: searchSite(q, limit) });
     return new Response(body, { headers: { ...commonHeaders, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache', 'X-Robots-Tag': 'noindex' } });
   }
+  // Autocomplete was retired from material-addons; keep its published addresses useful.
+  if (/^\/(?:addons|preview|docs\/addons)\/autocomplete(?:\/(?:playground|develop))?\/?$/.test(path)
+    || path === '/docs/addons/autocomplete.md') {
+    return new Response(null, { status: 301, headers: { ...commonHeaders, Location: '/components/select/' + url.search } });
+  }
   // Docs became Get started, Develop and Styles (the owner, 2026-12-01). The browser carries the
   // fragment, and a framework asked of the old Frameworks page is in the new address.
   const moved = movedDoc(path, url.searchParams.get('framework'));
