@@ -1,6 +1,6 @@
 {
-  "material": "3.19.0-next.22",
-  "measured": "2026-12-14",
+  "material": "3.19.0",
+  "measured": "2026-12-15",
   "gzip": 9,
   "core": {
     "factory": 17599,
