@@ -9,9 +9,12 @@ import { previewCardComponent } from './content/preview-card';
 
 import { pageIndicatorComponent } from './content/page-indicator';
 
+import { transferListComponent } from './content/transfer-list';
+
 export const addons = {
   'preview-card': previewCardComponent,
   'page-indicator': pageIndicatorComponent,
+  'transfer-list': transferListComponent,
   avatar: avatarComponent,
   colorpicker: colorpickerComponent,
   'expansion-panel': expansionPanelComponent,

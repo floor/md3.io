@@ -36,7 +36,7 @@ export const stylesheetBundles = {
   'specs-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'component:playground', 'specs', 'mtrl:tooltip'],
   // Add-on visuals that use factories need their light-DOM styles.
   catalog,
-  'addons-catalog': [...catalog, 'mtrl:button', 'mtrl:text-field', 'mtrl:listbox', 'addons:styles'],
+  'addons-catalog': [...catalog, 'mtrl:button', 'mtrl:text-field', 'mtrl:list', 'mtrl:listbox', 'addons:styles'],
   // Examples add the device chooser's Material button group and frame styles.
   styles: [...shell, 'site', 'component:navigation-tabs', 'search', 'styles-pages'],
   // Colour Lab's real components, with colour scoped to its preview stage.

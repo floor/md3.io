@@ -3,6 +3,7 @@ import { applyTheme } from './theme-sheets';
 import { createPreviewCard } from 'material-addons/components/preview-card';
 import { previewCardLink } from '../shared/content/preview-card';
 import { createPageIndicator } from 'material-addons/components/page-indicator';
+import { createTransferList } from 'material-addons/components/transfer-list';
 import { createAvatar } from 'material-addons/components/avatar';
 import { createColorPicker } from 'material-addons';
 import { createExpansionPanel } from 'material-addons/components/expansion-panel';
@@ -190,6 +191,16 @@ function create(state: ComponentState) {
     case 'page-indicator': {
       const { element } = createPageIndicator(components['page-indicator'].config(state));
       return { element, destroy: () => element.remove() };
+    }
+    case 'transfer-list': {
+      const transfer = createTransferList(components['transfer-list'].config(state));
+      transfer.on('change', ({ source, target, movedIds, direction }) => {
+        transfer.setData({ source, target });
+        const options = transfer.getOptions();
+        const destination = direction === 'to-target' ? options.targetLabel : options.sourceLabel;
+        message(`Moved ${movedIds.length} ${movedIds.length === 1 ? 'item' : 'items'} to ${destination}`);
+      });
+      return transfer;
     }
     case 'avatar': return createAvatar(components.avatar.config(state));
     case 'colorpicker': return createColorPicker(components.colorpicker.config(state));
