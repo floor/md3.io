@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test';
-import { mkdtempSync, readFileSync, symlinkSync, utimesSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, symlinkSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { readMaterialRecord } from '../scripts/material-next-ref';
+import { readMaterialRecord, refreshMaterialRecord } from '../scripts/material-next-ref';
 import { previewDecision, previewSourceDecision, sourcePreviewVersion, writeSourceFailure } from '../src/server/preview-version';
 
 const sha = 'a'.repeat(40), other = 'b'.repeat(40);
@@ -50,6 +50,32 @@ test('source decision uses both full revisions and replaces the npm record once'
   expect(sourcePreviewVersion('3.20.0', sha)).toBe('3.20.0+aaaaaaaa');
 });
 
+test('a changed material head is verified and recorded without rewriting an unchanged head', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'preview-poll-'));
+  const clone = join(dir, 'material-next');
+  const state = join(dir, '.material-sha');
+  writeFileSync(state, `${sha}\n`);
+  utimesSync(state, 1_000, 1_000);
+  const old = readMaterialRecord(state)!;
+  const verify = (directory: string, commit: string) => {
+    expect(directory).toBe(clone);
+    expect(commit).toBe(other);
+    return commit;
+  };
+  const refuseFetch = () => { throw new Error('must not fetch'); };
+  expect(refreshMaterialRecord(state, clone, sha, false, refuseFetch)).toEqual(old);
+  expect(readMaterialRecord(state)).toEqual(old);
+  expect(refreshMaterialRecord(state, clone, other, true, refuseFetch)?.sha).toBe(other);
+  expect(readMaterialRecord(state)).toEqual(old);
+  expect(() => refreshMaterialRecord(state, clone, 'invalid', false, refuseFetch)).toThrow('full lowercase');
+  expect(() => refreshMaterialRecord(state, clone, other, false, refuseFetch)).toThrow('must not fetch');
+  expect(readMaterialRecord(state)).toEqual(old);
+  expect(refreshMaterialRecord(state, clone, other, false, verify)?.sha).toBe(other);
+  const recorded = readMaterialRecord(state)!;
+  expect(recorded.sha).toBe(other);
+  expect(recorded.mtimeNs).toBeGreaterThan(old.mtimeNs);
+});
+
 test('the actual shell decision block observes remote next and the two-line record', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'preview-inputs-'));
   const git = (...args: string[]) => {
@@ -71,7 +97,10 @@ test('the actual shell decision block observes remote next and the two-line reco
   const scriptDir = resolve('scripts');
   const state = join(dir, '.material-sha');
   const failure = join(dir, '.material-failure');
-  const run = async (version: string) => {
+  const clone = join(dir, 'material-next');
+  const pollCount = join(dir, 'polls');
+  const run = async (version: string, head = sha) => {
+    writeFileSync(pollCount, '');
     const prelude = `set -euo pipefail
 fail() { echo "$*" >&2; exit 1; }
 runtime="$1"
@@ -80,7 +109,18 @@ registry_next="$3"
 registry_latest="$4"
 material_state="$5"
 material_failure="$6"
+material_clone="$7"
+material_head_fixture="$8"
+poll_count="$9"
 DRY_RUN=1
+git() {
+  if [[ "$*" = "ls-remote --exit-code https://github.com/floor/material refs/heads/next" ]]; then
+    printf '1' >> "$poll_count"
+    printf '%s\trefs/heads/next\n' "$material_head_fixture"
+  else
+    command git "$@"
+  fi
+}
 npm() {
   case "$2" in
     material@next) printf '%s\n' "$registry_next";;
@@ -89,11 +129,11 @@ npm() {
   esac
 }
 `;
-    const child = Bun.spawn(['bash', '-c', prelude + block, 'fixture', process.execPath, scriptDir, version, latest, state, failure],
+    const child = Bun.spawn(['bash', '-c', prelude + block, 'fixture', process.execPath, scriptDir, version, latest, state, failure, clone, head, pollCount],
       { cwd: dir, stdout: 'pipe', stderr: 'pipe' });
     const [code, out, error] = await Promise.all([child.exited, new Response(child.stdout).text(), new Response(child.stderr).text()]);
     expect(error).toBe('');
-    return { code, out };
+    return { code, out, polls: readFileSync(pollCount, 'utf8').length };
   };
   writeFileSync(join(dir, '.preview-version'), record(next, original));
   expect(await run(next)).toMatchObject({ code: 0, out: expect.stringContaining('skip: material@next') });
@@ -106,14 +146,20 @@ npm() {
   expect((await run(next)).out).toContain('build: material@next');
   expect((await run(latest)).out).toContain(`build: material@latest ${latest}`);
   writeFileSync(state, `${sha}\n`);
+  expect(await run(next)).toMatchObject({ code: 0, polls: 0, out: expect.stringContaining('build: material@next') });
+  mkdirSync(clone);
   utimesSync(state, 1_000, 1_000);
+  expect(await run('invalid npm response')).toMatchObject({ polls: 1 });
   expect((await run('invalid npm response')).out).toContain(`build: material source ${sha}`);
   const attemptedDispatch = readMaterialRecord(state)!;
   writeSourceFailure(failure, sha, 'material-source', String(attemptedDispatch.mtimeNs));
   const skipped = { code: 0, out: expect.stringContaining(
     `skip: material ${sha} failed (material-source); waiting for a new dispatch or a manual run`,
   ) };
-  expect(await run('invalid npm response')).toMatchObject(skipped);
+  expect(await run('invalid npm response')).toMatchObject({ ...skipped, polls: 1 });
+  expect(readMaterialRecord(state)).toEqual(attemptedDispatch);
+  expect((await run('invalid npm response', other)).out).toContain(`build: material source ${other}`);
+  expect(readMaterialRecord(state)).toEqual(attemptedDispatch);
 
   // The new dispatch can land before the earlier build writes its failure marker.
   utimesSync(state, 1_001, 1_001);
@@ -125,7 +171,7 @@ npm() {
   // A different SHA is eligible even when its state has an older timestamp.
   writeFileSync(state, `${other}\n`);
   utimesSync(state, 999, 999);
-  expect((await run('invalid npm response')).out).toContain(`build: material source ${other}`);
+  expect((await run('invalid npm response', other)).out).toContain(`build: material source ${other}`);
   writeFileSync(state, `${sha}\n`);
   writeFileSync(join(dir, '.preview-version'), record(sha, git('rev-parse', 'next')));
   expect((await run('invalid npm response')).out).toContain(`skip: material source ${sha}`);

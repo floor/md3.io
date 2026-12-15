@@ -54,6 +54,7 @@ if [[ "${DRY_RUN:-}" = 1 ]]; then
 else
   [[ -x "$runtime" ]] || fail 'managed Bun runtime is missing.'
 fi
+material_clone=/home/floor/material-next
 material_state=/home/floor/.md3io-next-material
 material_cache=/home/floor/.md3io-next-material-cache
 material_failure=/home/floor/.md3io-next-material-failure
@@ -62,7 +63,12 @@ recorded=
 [[ ! -f .preview-version ]] || recorded=$(cat .preview-version)
 remote_next=$(git ls-remote --exit-code origin refs/heads/next) || fail 'cannot read origin/next.'
 next_sha=${remote_next%%$'\t'*}
-source_decision=$("$runtime" "$script_dir/../src/server/preview-version.ts" source "$material_state" "$material_failure" "$next_sha" "$recorded") || fail 'source decision failed.'
+source_decision=npm
+if [[ -d "$material_clone" ]]; then
+  remote_material=$(git ls-remote --exit-code https://github.com/floor/material refs/heads/next) || fail 'cannot read material next.'
+  material_head=${remote_material%%$'\t'*}
+  source_decision=$("$runtime" "$script_dir/../src/server/preview-version.ts" source "$material_state" "$material_failure" "$material_clone" "$material_head" "$next_sha" "$recorded" "${DRY_RUN:-}") || fail 'source decision failed.'
+fi
 material_commit=
 if [[ "$source_decision" != npm ]]; then
   IFS=$'\t' read -r action material_commit dispatch_mtime failed_phase <<<"$source_decision"
