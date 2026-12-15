@@ -1,6 +1,9 @@
 import { colorpickerComponent } from './content/colorpicker';
 import { expansionPanelComponent } from './content/expansion-panel';
 import { formComponent } from './content/form';
+import { imageListComponent } from './content/image-list';
+import { longListComponent } from './content/long-list';
+import { scrollAreaComponent } from './content/scroll-area';
 import { skeletonComponent } from './content/skeleton';
 import { stepperComponent } from './content/stepper';
 import { avatarComponent } from './content/avatar';
@@ -10,6 +13,9 @@ export const addons = {
   colorpicker: colorpickerComponent,
   'expansion-panel': expansionPanelComponent,
   form: formComponent,
+  'image-list': imageListComponent,
+  'long-list': longListComponent,
+  'scroll-area': scrollAreaComponent,
   skeleton: skeletonComponent,
   stepper: stepperComponent,
 };

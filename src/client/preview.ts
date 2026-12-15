@@ -3,7 +3,11 @@ import { applyTheme } from './theme-sheets';
 import { createAvatar } from 'material-addons/components/avatar';
 import { createColorPicker } from 'material-addons';
 import { createExpansionPanel } from 'material-addons/components/expansion-panel';
+import { createImageList } from 'material-addons/components/image-list';
+import { createLongList } from 'material-addons/components/long-list';
+import { createScrollArea } from 'material-addons/components/scroll-area';
 import { createSkeleton } from 'material-addons/components/skeleton';
+import { scrollAreaContent, scrollAreaHeight, scrollAreaItems } from '../shared/content/scroll-area';
 import { wireStepperDemo } from '../shared/content/stepper-demo-runtime';
 import 'material/elements/css/button';
 import 'material/elements/css/card';
@@ -175,6 +179,18 @@ function create(state: ComponentState) {
     case 'colorpicker': return createColorPicker(components.colorpicker.config(state));
     case 'expansion-panel': return createExpansionPanel({ ...components['expansion-panel'].config(state), onChange: ({ open }) => message(open ? 'Panel expanded' : 'Panel collapsed') });
     case 'form': return createFormPreview(components.form.config(state), message);
+    case 'image-list': return createImageList(components['image-list'].config(state));
+    case 'long-list': return createLongList(components['long-list'].config(state));
+    case 'scroll-area': {
+      const items = scrollAreaItems[scrollAreaContent(state)];
+      const list = createList({
+        items: items.map((item, i) => ({ id: `row-${i}`, headline: item.title, supportingText: item.detail })),
+        trackSelection: false,
+      });
+      const area = createScrollArea({ ...components['scroll-area'].config(state), children: [list.element] });
+      area.style.maxBlockSize = scrollAreaHeight(state);
+      return { element: area, destroy: () => { list.destroy(); area.remove(); } };
+    }
     case 'skeleton': return createSkeleton(components.skeleton.config(state));
     case 'stepper': {
       const control = createStepper({ ...components.stepper.config(state), onChange: ({ value }) => message(`Step: ${value}`) });
