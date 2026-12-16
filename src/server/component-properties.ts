@@ -957,13 +957,15 @@ const PROPERTIES: Partial<Record<string, PropertySection[]>> = {
         {
           label: 'numbers',
           name: 'Numbers (heart rate)',
-          markup: m('scroll-field', { label: 'Target bpm', values: JSON.stringify(Array.from({ length: 121 }, (_, i) => 60 + i)), value: '128', size: 'medium' }),
+          // Large, not medium: three digits overrun the medium preset's content box (an md3.io exception).
+          markup: m('scroll-field', { label: 'Target bpm', values: JSON.stringify(Array.from({ length: 121 }, (_, i) => 60 + i)), value: '128', size: 'large' }),
         },
         {
           label: 'units-temp',
           name: 'Paired value and unit (temperature)',
           markup: `<div style="display:flex;gap:12px;align-items:flex-end">`
-            + m('scroll-field', { label: 'Temp', values: JSON.stringify(Array.from({ length: 51 }, (_, i) => 50 + i)), value: '72', size: 'small' })
+            // Large, not auto's medium: three digits overrun the medium preset's content box (an md3.io exception).
+            + m('scroll-field', { label: 'Temp', values: JSON.stringify(Array.from({ length: 51 }, (_, i) => 50 + i)), value: '72', size: 'large' })
             + m('scroll-field', { label: 'Unit', values: '["°F","°C"]', value: '°F', size: 'small' })
             + `</div>`,
         },
@@ -997,7 +999,7 @@ const PROPERTIES: Partial<Record<string, PropertySection[]>> = {
           label: 'keyboard-toggle',
           name: 'With keyboard-input toggle',
           markup: `<div style="display:flex;gap:12px;align-items:center" data-scroll-toggle-pair>`
-            + m('scroll-field', { label: 'Calories', values: JSON.stringify(Array.from({ length: 40 }, (_, i) => (i + 1) * 50)), value: '450', size: 'medium' })
+            + m('scroll-field', { label: 'Calories', values: JSON.stringify(Array.from({ length: 40 }, (_, i) => (i + 1) * 50)), value: '450' })
             + m('icon-button', { variant: 'standard', 'aria-label': 'Switch to keyboard input', icon: symbols.edit, 'data-scroll-mode-toggle': '' })
             + `</div>`,
         },
@@ -1030,7 +1032,8 @@ const PROPERTIES: Partial<Record<string, PropertySection[]>> = {
         {
           label: 'looping',
           name: 'Looping scroll and snap',
-          markup: m('scroll-field', { label: 'Month', values: '["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]', value: 'Jun', size: 'medium', loop: true }),
+          // Large, not medium: three-letter month names overrun the medium preset's content box (an md3.io exception).
+          markup: m('scroll-field', { label: 'Month', values: '["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]', value: 'Jun', size: 'large', loop: true }),
         },
         {
           label: 'error',
@@ -1046,7 +1049,8 @@ const PROPERTIES: Partial<Record<string, PropertySection[]>> = {
       textHtml: 'Material recommends up to four digits across three presets: small (1–2 digits, 100 dp), medium (3 digits — 144 dp in guidelines, 120 dp in specs and material), and large (4 digits, 186 dp). <strong>Don’t:</strong> avoid consecutive five-digit lists; use stepped intervals or a <a href="/components/text-field/">Text field</a> instead. A 10,000-item windowing test is on <a href="/preview/scroll-field/">/preview/scroll-field/</a>. See <a href="https://m3.material.io/components/scroll-fields/specs">M3 specs</a>.',
       values: [
         { label: 'small', name: 'Small (1–2 digits, 100 dp)', markup: m('scroll-field', { label: 'Small', values: '["00","05","10","15","20","25","30"]', value: '15', size: 'small', loop: true }) },
-        { label: 'medium', name: 'Medium (3 digits, 120 dp in specs / 144 dp in guidelines)', markup: m('scroll-field', { label: 'Medium', values: '["100","120","140","160","180"]', value: '140', size: 'medium' }) },
+        // Large although this value showcases medium: three digits overrun the medium preset's own content box (an md3.io exception until material widens it).
+        { label: 'medium', name: 'Medium (3 digits, 120 dp in specs / 144 dp in guidelines)', markup: m('scroll-field', { label: 'Medium', values: '["100","120","140","160","180"]', value: '140', size: 'large' }) },
         { label: 'large', name: 'Large (4 digits, 186 dp)', markup: m('scroll-field', { label: 'Large', values: '["1000","1250","1500","1750","2000"]', value: '1500', size: 'large' }) },
       ],
     },
@@ -1063,7 +1067,7 @@ const PROPERTIES: Partial<Record<string, PropertySection[]>> = {
             `<div style="padding:16px;display:flex;flex-direction:column;gap:12px;align-items:center">`
             + `<div style="width:100%;display:flex;justify-content:space-between;font-size:13px;color:var(--mtrl-sys-color-on-surface-variant)"><span>f/2.8</span><span>1/250 s</span></div>`
             + m('divider', {})
-            + m('scroll-field', { label: 'ISO', values: '["100","200","400","800","1600"]', value: '400', size: 'medium' })
+            + m('scroll-field', { label: 'ISO', values: '["100","200","400","800","1600"]', value: '400' })
             + `</div>`) + `</div>`,
         },
         {
@@ -1180,7 +1184,8 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Finite or infinitely looping lists.</li>'
       + '<li>Combine fields side by side to select a value and its unit of measurement.</li></ul>',
     stage: `<div style="display:flex;gap:12px;align-items:flex-end;justify-content:center;padding:16px">`
-      + m('scroll-field', { label: 'Temp', values: JSON.stringify(Array.from({ length: 51 }, (_, i) => 50 + i)), value: '72', size: 'small' })
+      // Large, not auto's medium: three digits overrun the medium preset's content box (an md3.io exception).
+      + m('scroll-field', { label: 'Temp', values: JSON.stringify(Array.from({ length: 51 }, (_, i) => 50 + i)), value: '72', size: 'large' })
       + m('scroll-field', { label: 'Unit', values: '["°F","°C"]', value: '°F', size: 'small' })
       + `</div>`,
     caption: 'Paired scroll fields for temperature and unit. Try the six-field factory demo at /preview/scroll-field/.',
