@@ -70,11 +70,17 @@ describe('color, style and contrast', () => {
   });
   test('2304 container pairs meet 4.5:1; every sheet contains every generated role', () => {
     let count = 0, worst = { ratio: 21, at: '' };
+    const sheets = new Map<string, string>();
     for (const choice of themeChoices) for (const mode of ['light', 'dark'] as const) for (const contrast of THEME_CONTRASTS) {
       const palette = choicePalette(choice, mode, contrast);
-      const sheet = choice.color === 'purple' ? readFileSync(`node_modules/material/dist/themes/${choice.theme}.css`, 'utf8') + readFileSync(`node_modules/material/dist/themes/${choice.theme}-contrast.css`, 'utf8') : choiceSheet(choice);
+      let sheet = sheets.get(choice.theme);
+      if (sheet === undefined) {
+        const source = choice.color === 'purple' ? readFileSync(`node_modules/material/dist/themes/${choice.theme}.css`, 'utf8') + readFileSync(`node_modules/material/dist/themes/${choice.theme}-contrast.css`, 'utf8') : choiceSheet(choice);
+        sheet = source.replaceAll(': ', ':').toLowerCase();
+        sheets.set(choice.theme, sheet);
+      }
       expect(Object.keys(palette).length).toBeGreaterThanOrEqual(40);
-      for (const [role, value] of Object.entries(palette)) expect(sheet.replaceAll(': ', ':').toLowerCase()).toContain(`--mtrl-sys-color-${role}:${value}`);
+      for (const [role, value] of Object.entries(palette)) expect(sheet).toContain(`--mtrl-sys-color-${role}:${value}`);
       for (const name of ['primary', 'secondary', 'tertiary']) {
         const ratio = contrastRatio(palette[name+'-container']!, palette['on-'+name+'-container']!)!;
         expect(ratio, `${choice.theme}/${mode}/${contrast}/${name}`).toBeGreaterThanOrEqual(4.5);
