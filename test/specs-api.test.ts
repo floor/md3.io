@@ -129,4 +129,27 @@ describe('Specs JSON API (/api/specs/<reference>/...)', () => {
     expect(robots).not.toContain('/api/');
     expect((await fetchApi('/api/specs/m3/tokens/')).headers.get('X-Robots-Tag')).toBe('noindex');
   });
+
+  test('/specs/matrix/ renders a compact first-screen shell wired to /api/specs/m3/tokens/', async () => {
+    const res = await fetchApi('/specs/matrix/');
+    expect(res.status).toBe(200);
+    const html = await res.text();
+    // Drops from ~8 MB (all 4,500+ rows) to a small first-screen shell well under 250 KB.
+    expect(Buffer.byteLength(html, 'utf8')).toBeLessThan(250_000);
+    expect(html).toContain('data-endpoint="/api/specs/m3/tokens/"');
+    expect(html).toContain('data-matrix-count');
+    expect(html).toContain('data-matrix-sort-status');
+    const fallbackRows = html.match(/<li class="token-row">/g) ?? [];
+    expect(fallbackRows.length).toBeGreaterThan(0);
+    expect(fallbackRows.length).toBeLessThanOrEqual(20);
+
+    // Token items carry per-column cell HTML for the vlist table.
+    const page = await (await fetchApi('/api/specs/m3/tokens/?limit=1')).json() as {
+      items: { cells: { token: string; kind: string; spec: string; material: string } }[];
+    };
+    expect(page.items[0]!.cells.token).toContain('token-row__name');
+    expect(page.items[0]!.cells.kind).toContain('token-kind-icon');
+    expect(page.items[0]!.cells.spec).toContain('token-value');
+    expect(page.items[0]!.cells.material).toContain('token-impl');
+  });
 });
