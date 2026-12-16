@@ -272,7 +272,7 @@ try {
     try {
       await snippetPage.goto(snippetServer.url.href);
       await snippetPage.addScriptTag({ url: `${snippetServer.url.href}snippet.js`, type: 'module' });
-      await snippetPage.waitForSelector('.mtrl-card m-list-item');
+      await snippetPage.waitForSelector('.mtrl-card m-list-item', { state: 'attached' });
       await snippetPage.waitForFunction(() => document.querySelectorAll('.mtrl-scroll-field [role="spinbutton"]').length === 3);
       const initial = await snippetPage.locator('.mtrl-card m-list-item').getAttribute('trailing-text');
       assert(initial === 'Oct 21, 2025', `settings-card snippet initial readout was ${JSON.stringify(initial)}`);
