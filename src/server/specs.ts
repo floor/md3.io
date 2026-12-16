@@ -573,7 +573,7 @@ function createTokenMatrix() {
   const entries = [...owners].flatMap(([component, own]) => own.tokens.map(token => ({ component, token })));
   return { owners, names, pages, entries, db: buildTokenIndex(entries) };
 }
-const matrixTokens = () => {
+export const matrixTokens = () => {
   const key = exportFingerprint() ?? '';
   if (tokenMatrix && tokenMatrix.key === key) return tokenMatrix.value;
   tokenMatrix?.value?.db.close();

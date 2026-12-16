@@ -19,6 +19,7 @@ import { components, componentDeprecations, componentIcons, componentSlugs, isCo
 import { addons, addonSlugs, addonsPublic, isAddon, playgroundHref } from './src/shared/addons';
 import { componentSpecsPublic, isHiddenComponent, isHiddenPath, playgroundPublic, scaffoldPublic, stylesPublic, specsPublic } from './src/shared/visibility';
 import { specsComponent, specsCoverage, specsCoverageRows, specsIndex, specsList, specsRows, specsSummary, specsVersions, loadMatrix } from './src/server/specs';
+import { handleSpecsApi } from './src/server/specs-api';
 import { isComposeShown } from './src/server/specs-tokens';
 import { idOf } from './src/server/specs-live';
 import { renderNavigationTabs } from './src/client/components/navigation-tabs/render';
@@ -693,6 +694,9 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
     const body = specsCoverageRows(url.searchParams);
     response = body ? Response.json(body, { headers: { 'Cache-Control': 'public, max-age=300', 'X-Robots-Tag': 'noindex', 'Access-Control-Allow-Origin': '*' } })
       : Response.json({ error: 'No coverage file' }, { status: 404, headers: { 'X-Robots-Tag': 'noindex' } });
+  }
+  else if (/^\/api\/specs\/[a-z0-9-]+\/(tokens|components|stats)\/?$/.test(path)) {
+    response = handleSpecsApi(path, url.searchParams) ?? new Response('Not found', { status: 404 });
   }
   else if (/^\/api\/specs(\/(versions|matrix|summary|rows))?\/?$/.test(path)) {
     const what = path.split('/')[3] || 'versions';
