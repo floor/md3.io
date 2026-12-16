@@ -378,7 +378,7 @@
 }
 .matrix--tokens .vlist-table-cell .token-row__name { width: 100%; font-size: 14px; line-height: 20px; }
 .matrix--tokens .vlist-table-cell .token-row__key { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.matrix--tokens .vlist-table-cell .token-value { width: 100%; min-height: 44px; max-height: 58px; overflow: hidden; box-sizing: border-box; }
+.matrix--tokens .vlist-table-cell .token-value { width: 100%; min-height: 44px; max-height: 70px; overflow: hidden; box-sizing: border-box; }
 .matrix--tokens .vlist-table-cell .token-swatch { min-height: 36px; }
 .matrix--tokens .vlist-table-cell .token-impl { width: 100%; }
 .matrix--tokens .vlist-table-group-header {
@@ -396,7 +396,7 @@
   border-top: 0;
 }
 .matrix--tokens .matrix-list .matrix-row { height: auto; border-top: 0; }
-.matrix--tokens .token-row { display: grid; grid-template-columns: var(--token-cols); align-items: center; gap: 16px; min-height: 72px; padding: 8px 24px; box-sizing: border-box; }
+.matrix--tokens .token-row { display: grid; grid-template-columns: var(--token-cols); align-items: center; gap: 16px; min-height: 84px; padding: 8px 24px; box-sizing: border-box; }
 .matrix--tokens .token-row__name { overflow-wrap: anywhere; }
 .matrix--tokens .token-rows { margin: 0; padding: 0; list-style: none; }
 .matrix--tokens .matrix-fallback .token-row { border-top: 1px solid var(--mtrl-sys-color-outline-variant); }
@@ -404,7 +404,9 @@
 .matrix--tokens .matrix-group a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .matrix--tokens .matrix-footer { margin: 0; border: 0; border-radius: 0; padding: 8px 24px 12px; }
 .matrix--tokens .matrix-token-table .matrix-controls { padding: 0; gap: 0; border-radius: 0; background: none; }
-.matrix--tokens .matrix-token-filters { padding: 4px 16px 8px; gap: 8px 24px; }
+.matrix--tokens .token-toolbar { min-height: 68px; box-sizing: border-box; align-items: center; }
+.matrix--tokens .matrix-token-filters { flex-direction: column; align-items: stretch; padding: 4px 16px 8px; gap: 8px; }
+.matrix--tokens .matrix-token-filters .matrix-chip-group { min-height: 36px; align-items: center; }
 .matrix--tokens .matrix-group { gap: 12px; padding: 0 24px; border-top: 1px solid var(--mtrl-sys-color-outline-variant); }
 .matrix--tokens .matrix-group .token-group__icon { display: inline-flex; }
 .matrix--tokens .matrix-group .token-group__icon svg { width: 24px; height: 24px; fill: currentColor; }

@@ -179,11 +179,11 @@ function mountTokenTable(page: HTMLElement, host: HTMLElement, life: PageLifecyc
     container: host,
     ariaLabel: host.getAttribute('aria-label') ?? 'Specs, every M3 token',
     scroll: { mode: 'synthetic' },
-    item: { height: 72, template: () => '' },
+    item: { height: 84, template: () => '' },
   }, [
     table<TokenApiRow>({
       columns,
-      rowHeight: 72,
+      rowHeight: 84,
       headerHeight: 44,
       resizable: false,
       fillWidth: 'stretch',
@@ -219,6 +219,7 @@ function mountTokenTable(page: HTMLElement, host: HTMLElement, life: PageLifecyc
       storage: { chunkSize: 50 },
     }),
     groups<TokenApiRow>({
+      sticky: false,
       getGroupForIndex: (_index, row) => {
         if (!row || isPlaceholderItem(row)) return '';
         const selected = String(component?.value ?? 'all');
