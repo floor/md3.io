@@ -11,7 +11,8 @@ export const RENDERED = new Set(['m-button', 'm-icon-button', 'm-button-group', 
   'm-text-field', 'm-select', 'm-search', 'm-tabs', 'm-app-bar', 'm-bottom-sheet', 'm-side-sheet', 'm-progress', 'm-loading-indicator',
   // material 3.17.1 draws these on the server too (2026-12-05), each checked the same way on its Overview.
   'm-segmented-button', 'm-fab-menu', 'm-carousel',
-  // material 3.19 draws scroll fields on the server (2026-12-16), checked on Overview, Develop and Accessibility.
+  // material 3.20 draws scroll fields on the server with matching pitch (floor/material#1815, 2026-12-16),
+  // checked on Overview, Develop and Accessibility.
   'm-scroll-field']);
 
 /** Renderable tags intentionally skipped by serverRender(), with the reason each waits or renders elsewhere. */

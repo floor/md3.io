@@ -1623,7 +1623,7 @@ export function propertyOverview(slug: string, links: { playground: string; deve
   const html = sections.map(section => {
     const id = `property-${section.key}`;
     const name = (value: PropertySection['values'][number]) => value.name ?? value.label.charAt(0).toUpperCase() + value.label.slice(1);
-    const figure = (value: PropertySection['values'][number], index: number) => `<figure class="property-value">${serverRender(value.markup)}<figcaption><span class="property-number" aria-hidden="true">${index + 1}</span><span class="sr-only">${escape(value.name ?? value.label)}</span></figcaption></figure>`;
+    const figure = (value: PropertySection['values'][number], index: number) => `<figure class="property-value">${value.markup}<figcaption><span class="property-number" aria-hidden="true">${index + 1}</span><span class="sr-only">${escape(value.name ?? value.label)}</span></figcaption></figure>`;
     const stage = section.apart
       ? renderPlaygrounds({
         id, slug, row: section.row, tools: section.tools, frameworks: FRAMEWORK_LOGOS(),
@@ -1632,7 +1632,7 @@ export function propertyOverview(slug: string, links: { playground: string; deve
           const payload = codes.length ? registerPlaygroundCode(slug, `${id}-set-code`, codes) : null;
           return [{
             key: 'set', name: `${section.title.toLowerCase()} ${slug}`,
-            figure: `<div class="playground__set${section.stack ? ' playground__set--stack' : ''}${section.pairs ? ' playground__set--pairs' : ''}${section.quads ? ' playground__set--quads' : ''}" data-playground-set>${section.single ? serverRender(section.values[0]!.markup) : section.values.map(figure).join('')}</div>`,
+            figure: `<div class="playground__set${section.stack ? ' playground__set--stack' : ''}${section.pairs ? ' playground__set--pairs' : ''}${section.quads ? ' playground__set--quads' : ''}" data-playground-set>${section.single ? section.values[0]!.markup : section.values.map(figure).join('')}</div>`,
             codeUrl: payload?.url,
             codeFrameworks: payload?.frameworks,
             developHref: links.develop,
@@ -1641,7 +1641,7 @@ export function propertyOverview(slug: string, links: { playground: string; deve
           const codes = optionCodes({ ...section.tools, ...value.tools }, on => codesOf(slug, Object.keys(on).length ? { ...value, config: withOptionsOn(value.config, on) } : value));
           const payload = codes.length ? registerPlaygroundCode(slug, `${id}-${value.label}-code`, codes) : null;
           return {
-            key: value.label, name: `${name(value).toLowerCase()} ${slug}`, figure: section.single ? serverRender(value.markup) : figure(value, index), tools: value.tools,
+            key: value.label, name: `${name(value).toLowerCase()} ${slug}`, figure: section.single ? value.markup : figure(value, index), tools: value.tools,
             codeUrl: payload?.url,
             codeFrameworks: payload?.frameworks,
             developHref: links.develop,
@@ -1649,8 +1649,9 @@ export function propertyOverview(slug: string, links: { playground: string; deve
         }),
       })
       : `<div class="catalog-visual catalog-visual--${slug} property-stage${section.stack ? ' property-stage--stack' : ''}${section.menus ? ' property-stage--menus' : ''}">`
-      // As M3's figures: a number under each value, and a legend below the stage.
-      + (section.anatomy || section.single ? section.values.map(value => serverRender(value.markup)).join('')
+      // Inline PROPERTIES sections (not backed by data/overview/*.json, so they bypass valueFigure)
+      // still need serverRender; as M3's figures: a number under each value, and a legend below the stage.
+      + serverRender(section.anatomy || section.single ? section.values.map(value => value.markup).join('')
         : section.values.map(figure).join('')) + `</div>`;
     const legend = section.single ? '' : section.anatomy
       ? `<ol class="property-legend">${section.anatomy.map((part, index) => `<li><span class="property-number" aria-hidden="true">${index + 1}</span>${escape(part)}</li>`).join('')}</ol>`
