@@ -32,7 +32,7 @@ test('the recipe snippet runs and reads back', async () => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(server.url.href);
-  await page.addScriptTag({ url: `${server.url.href}snippet.js` });
+  await page.addScriptTag({ url: `${server.url.href}snippet.js`, type: 'module' });
   await page.waitForSelector('m-card m-list-item');
   await page.waitForFunction(() => document.querySelectorAll('m-scroll-field').length >= 3);
   // The days follow the month: February, leap year or not, and the row reads it back.
