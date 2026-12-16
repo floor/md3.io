@@ -969,7 +969,8 @@ const scrollSettingsCard = () => `<div data-scroll-settings-card style="width:mi
 
 /** The recipe's own code, as the figure's copyable snippet. */
 export function scrollSettingsCardCode(): string {
-  return `import { createCard, createScrollField } from 'material';
+  return `import { createCard } from 'material';
+import createScrollField from 'material/components/scroll-field';
 import 'material/styles/base';
 import 'material/styles/card';
 import 'material/styles/list';

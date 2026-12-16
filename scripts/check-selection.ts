@@ -1,7 +1,11 @@
 import { chromium } from 'playwright';
+import { mkdtempSync, writeFileSync } from 'node:fs';
 import { mkdir } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { handleRequest } from '../server';
+import { scrollSettingsCardCode } from '../src/server/component-properties';
 import { components, componentSlugs } from '../src/shared/components';
 import * as panel from './panel-driver';
 
@@ -238,6 +242,53 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   await headingFits('text-field/390');
   await page.setViewportSize({ width: 1440, height: 900 });
+
+  // The scroll-fields settings-card copyable snippet bundles cleanly and runs in Chromium
+  // without errors, updating the row readout and day count when the month changes.
+  if (!process.argv[2] || process.argv[2] === 'scroll-fields') {
+    const scratch = mkdtempSync(join(tmpdir(), 'settings-card-snippet-'));
+    const entry = join(scratch, 'entry.ts');
+    const resolved = scrollSettingsCardCode()
+      .replace(/(from\s*)'([^']+)'/g, (_, from: string, specifier: string) =>
+        `${from}'${fileURLToPath(import.meta.resolve(specifier))}'`)
+      .replace(/^import '([^']+)';/gm, (_, specifier: string) =>
+        `import '${fileURLToPath(import.meta.resolve(specifier))}';`);
+    writeFileSync(entry, resolved);
+    const build = await Bun.build({ entrypoints: [entry], target: 'browser', minify: true });
+    assert(build.success, `settings-card snippet build failed: ${build.logs.join('\n')}`);
+    const scriptText = await build.outputs.find(artifact => artifact.path.endsWith('.js'))!.text();
+    const snippetHtml = '<!doctype html><meta charset="utf-8"><title>snippet</title>';
+    const snippetServer = Bun.serve({
+      port: 0,
+      hostname: '127.0.0.1',
+      fetch: request => new URL(request.url).pathname === '/snippet.js'
+        ? new Response(scriptText, { headers: { 'Content-Type': 'text/javascript; charset=utf-8' } })
+        : new Response(snippetHtml, { headers: { 'Content-Type': 'text/html; charset=utf-8' } }),
+    });
+    const snippetPage = await context.newPage();
+    const snippetErrors: string[] = [];
+    snippetPage.on('pageerror', error => snippetErrors.push(error.message));
+    snippetPage.on('response', response => { if (response.status() >= 400) snippetErrors.push(`${response.status()} ${response.url()}`); });
+    try {
+      await snippetPage.goto(snippetServer.url.href);
+      await snippetPage.addScriptTag({ url: `${snippetServer.url.href}snippet.js`, type: 'module' });
+      await snippetPage.waitForSelector('.mtrl-card m-list-item');
+      await snippetPage.waitForFunction(() => document.querySelectorAll('.mtrl-scroll-field [role="spinbutton"]').length === 3);
+      const initial = await snippetPage.locator('.mtrl-card m-list-item').getAttribute('trailing-text');
+      assert(initial === 'Oct 21, 2025', `settings-card snippet initial readout was ${JSON.stringify(initial)}`);
+      const monthSpin = snippetPage.locator('.mtrl-scroll-field [role="spinbutton"]').nth(1);
+      await monthSpin.focus();
+      for (let step = 0; step < 8; step++) await snippetPage.keyboard.press('ArrowUp');
+      await snippetPage.waitForFunction(() => document.querySelector('.mtrl-card m-list-item')?.getAttribute('trailing-text') === 'Feb 21, 2025');
+      const dayMax = await snippetPage.locator('.mtrl-scroll-field [role="spinbutton"]').first().getAttribute('aria-valuemax');
+      assert(dayMax === '28', `settings-card snippet February had ${dayMax} days, not 28`);
+      assert(snippetErrors.length === 0, `settings-card snippet errored: ${snippetErrors.join('; ')}`);
+    } finally {
+      await snippetPage.close();
+      snippetServer.stop(true);
+    }
+  }
+
   console.log('Selection & input browser checks passed.');
 } finally {
   await browser.close();
