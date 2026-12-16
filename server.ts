@@ -34,7 +34,7 @@ import { withFigures } from './src/server/accessibility-figures';
 import { accessibilitySpec } from './src/server/accessibility';
 import { HEADER_SCOPE, frameworkChipsRow, linkedStylesheets, materialPanel, panelMarkup, renderStyles, frameworkLogo } from './src/server/playground-panel';
 import { renderElement } from 'material/ssr';
-import { offeredReleases, refreshReleases, releaseVersion, watchReleases } from './src/server/releases';
+import { offeredReleases, refreshPreviewRelease, refreshReleases, releaseVersion, watchReleases } from './src/server/releases';
 import { searchSite } from './src/server/search';
 import { componentSize, treeShaking } from './src/server/sizes';
 import { LAB_SEEDS, LAB_VARIANTS, LAB_SAMPLES, LAB_ROLE_GROUPS } from './src/shared/colour-lab';
@@ -779,8 +779,11 @@ export const createRequestHandler = (
 const processHtmlCache = new HtmlCache();
 export const handleRequest = createRequestHandler(previewMetadata, { cache: processHtmlCache });
 if (import.meta.main) {
-  await refreshReleases();
+  // Read npm before listening; the remote preview must never delay the first response.
+  await refreshReleases(undefined, fetch, previewMetadata?.version ?? null);
   const server = Bun.serve({ port: Number(process.env.PORT || 4300), hostname: process.env.HOST || '127.0.0.1', fetch: handleRequest });
-  watchReleases(() => processHtmlCache.clear());
+  const changed = () => processHtmlCache.clear();
+  watchReleases(changed, previewMetadata?.version);
+  if (!previewMetadata) void refreshPreviewRelease(changed);
   console.log(`md3.io ready at ${server.url}`);
 }
