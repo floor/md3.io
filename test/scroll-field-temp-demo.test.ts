@@ -51,7 +51,7 @@ describe('scroll-fields Overview temperature demo', () => {
     expect(readout.textContent).toBe('22 °C · 72 °F');
 
     temp.value = 30;
-    temp.dispatchEvent(new Event('input'));
+    temp.dispatchEvent(new Event('change'));
     expect(readout.textContent).toBe('30 °C · 86 °F');
 
     unit.value = '°F';

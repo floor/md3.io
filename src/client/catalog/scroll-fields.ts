@@ -89,7 +89,6 @@ export function wireScrollTempDemo(
     if (syncing) return;
     updateReadout();
   };
-  tempField.addEventListener('input', onTemp);
   tempField.addEventListener('change', onTemp);
   unitField.addEventListener('change', () => {
     const nextUnit: TempUnit = (unitField.value ?? unitField.getAttribute('value')) === '°C' ? '°C' : '°F';

@@ -1181,7 +1181,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Combine fields side by side to select a value and its unit of measurement.</li></ul>',
     stage: `<div class="scroll-temp-demo" data-scroll-temp-demo>`
       + `<div class="scroll-temp-demo__fields">`
-      + m('scroll-field', { label: 'Temp', values: JSON.stringify(Array.from({ length: 51 }, (_, i) => 50 + i)), value: '72', size: 'small', 'data-scroll-temp-value': '' })
+      + m('scroll-field', { label: 'Temp', values: JSON.stringify(Array.from({ length: 51 }, (_, i) => 50 + i)), value: '72', 'data-scroll-temp-value': '' })
       + m('scroll-field', { label: 'Unit', values: '["°F","°C"]', value: '°F', size: 'small', 'data-scroll-temp-unit': '' })
       + `</div>`
       + `<output class="scroll-temp-demo__readout" data-scroll-temp-readout aria-live="polite">72 °F · 22 °C</output>`
