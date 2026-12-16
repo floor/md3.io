@@ -73,8 +73,8 @@ const parseOrder = (params: URLSearchParams): { order: SortOrder } | { error: st
   return { error: `Invalid order "${raw}"; expected "asc" or "desc"` };
 };
 
-const pct = (match: number, total: number): number | null =>
-  total > 0 ? Math.round((match / total) * 1000) / 10 : null;
+const pct = (conforming: number, total: number): number | null =>
+  total > 0 ? Math.round((conforming * 100) / total) : null;
 
 export interface ParsedTokenQuery {
   offset: number;
@@ -288,7 +288,7 @@ const buildComponentRows = (): SpecsComponentApiItem[] | null => {
         notImplemented: matNotImpl,
         notMeasurable: matNotMeas,
         acceptedDeviation: matAccepted,
-        percent: pct(matMatch, matTotal),
+        percent: pct(matMatch + matAccepted, matTotal),
       },
     };
     if (showCompose) {
@@ -298,7 +298,7 @@ const buildComponentRows = (): SpecsComponentApiItem[] | null => {
         match: cc.match,
         differs: cc.differs,
         declared: cardTokens.filter(t => implementationStatus(t, 'compose') === 'declared').length,
-        percent: pct(cc.match, cc.total),
+        percent: pct(cc.match + cc.acceptedDeviation, cc.total),
       };
     }
     rows.push(item);
@@ -385,6 +385,7 @@ export function specsApiStats(reference: SpecsReference) {
   const mat = summary?.material;
   const matTotal = mat?.denominator ?? ownedEntries.length;
   const matMatch = mat?.match ?? (materialStatuses.match ?? 0);
+  const matAccepted = mat?.acceptedDeviation ?? (materialStatuses['accepted-deviation'] ?? 0);
 
   const response: Record<string, unknown> = {
     reference,
@@ -401,10 +402,10 @@ export function specsApiStats(reference: SpecsReference) {
       candidate: mat?.candidate ?? (materialStatuses.candidate ?? 0),
       notImplemented: mat?.notImplemented ?? (materialStatuses['not-implemented'] ?? 0),
       notMeasurable: mat?.notMeasurable ?? (materialStatuses['not-measurable'] ?? 0),
-      acceptedDeviation: mat?.acceptedDeviation ?? (materialStatuses['accepted-deviation'] ?? 0),
+      acceptedDeviation: matAccepted,
       excludedNotApplicable: mat?.notApplicable ?? (materialStatuses['not-applicable'] ?? 0),
       excludedNoValue: mat?.noValue ?? (materialStatuses['no-value'] ?? 0),
-      percent: pct(matMatch, matTotal),
+      percent: pct(matMatch + matAccepted, matTotal),
     },
     kinds,
     statuses: {
@@ -423,7 +424,7 @@ export function specsApiStats(reference: SpecsReference) {
       match: comp.match,
       differs: comp.differs,
       declared: comp.declared,
-      percent: pct(comp.match, comp.denominator),
+      percent: pct(comp.match + comp.acceptedDeviation, comp.denominator),
     };
   }
 

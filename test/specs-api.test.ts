@@ -17,7 +17,7 @@ describe('Specs JSON API (/api/specs/<reference>/...)', () => {
       reference: string;
       references: string[];
       components: number;
-      material: { total: number; match: number; differs: number; candidate: number; notImplemented: number };
+      material: { total: number; match: number; differs: number; candidate: number; notImplemented: number; acceptedDeviation: number; percent: number | null };
       kinds: Record<string, number>;
     };
     const summary = exportSummary()!;
@@ -29,6 +29,14 @@ describe('Specs JSON API (/api/specs/<reference>/...)', () => {
     expect(body.material.differs).toBe(summary.material.differs);
     expect(body.material.candidate).toBe(summary.material.candidate);
     expect(body.material.notImplemented).toBe(summary.material.notImplemented);
+    expect(body.material.acceptedDeviation).toBe(summary.material.acceptedDeviation);
+    const expectedConform = Math.round(100 * (summary.material.match + summary.material.acceptedDeviation) / summary.material.denominator);
+    expect(body.material.percent).toBe(expectedConform);
+    // Stats percent matches the Overview page's conform figure (match + accepted deviation).
+    const overviewHtml = await (await fetchApi('/specs/')).text();
+    const overviewMatch = overviewHtml.match(/material against Material Design 3:\s*(\d+)% conform/);
+    expect(overviewMatch).not.toBeNull();
+    expect(body.material.percent).toBe(Number(overviewMatch![1]));
     expect(Object.values(body.kinds).reduce((a, b) => a + b, 0)).toBeGreaterThan(0);
   });
 
