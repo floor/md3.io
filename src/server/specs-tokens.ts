@@ -187,22 +187,31 @@ export function tokenOwners(): string[] {
     .flatMap(name => readExport(resolve(dir, name)).tokens.flatMap(raw => normalise(raw).components)))].sort();
 }
 
-/** Every deduplicated component/key token in an explicit export folder, for coverage verification. */
+/** Global verification counts each M3 key once, as export_totals.py does. Component
+ * tables keep their own rows through componentTokens; shared keys never inflate the headline. */
 export function directoryTokens(dir: string): Token[] {
-  const files = exportFiles(dir);
-  const owners = [...new Set(files.flatMap(name => readExport(resolve(dir, name)).tokens.flatMap(raw => normalise(raw).components)))].sort();
-  const tokens: Token[] = [];
-  for (const id of owners) {
-    const seen = new Set<string>();
-    for (const name of files) {
-      const data = readExport(resolve(dir, name));
-      for (const raw of data.tokens ?? []) {
-        const token = normalise(raw, data.read);
-        if (token.components.includes(id) && !seen.has(token.key) && seen.add(token.key)) tokens.push(token);
-      }
+  const rows = new Map<string, { family: string; token: Token }[]>();
+  for (const name of exportFiles(dir).sort()) {
+    const data = readExport(resolve(dir, name));
+    const family = name.replace(/-family(?:-all)?\.json$/, '');
+    for (const raw of data.tokens ?? []) {
+      if (!raw.key.startsWith('md.comp.')) continue;
+      const token = normalise(raw, data.read);
+      const group = rows.get(token.key) ?? [];
+      group.push({ family, token });
+      rows.set(token.key, group);
     }
   }
-  return tokens;
+  const measured = new Set(['match', 'differs', 'drift-candidate']);
+  return [...rows].map(([key, group]) => {
+    const stem = key.split('.')[2]!;
+    // Canonical family: matching stem (plural-insensitive), then alphabetical.
+    const canonical = group.find(({ family }) => family === stem || family === `${stem}s` || `${family}s` === stem) ?? group[0]!;
+    // A measurement on any family wins; the first measured status wins ties.
+    const material = group.find(({ token }) => measured.has(token.implementations.material?.status ?? '')) ?? group[0]!;
+    return { ...canonical.token, owner: canonical.family,
+      implementations: { ...canonical.token.implementations, material: material.token.implementations.material ?? { value: null, status: 'no-value' } } };
+  });
 }
 
 // The export's later shape (schema 3): one component, the set as an object, an order, a resolved value, a corner named
