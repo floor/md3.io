@@ -5,12 +5,25 @@ import { renderElement } from 'material/ssr';
 import { renderStyles } from './playground-panel';
 
 /** Those whose server rendering is their first state as it is (an overlay, or one it cannot render, is left out). */
-const RENDERED = new Set(['m-button', 'm-icon-button', 'm-button-group', 'm-split-button', 'm-fab', 'm-extended-fab', 'm-card', 'm-list', 'm-slider', 'm-divider', 'm-checkbox', 'm-switch', 'm-radios', 'm-chips', 'm-badge', 'm-navigation-bar', 'm-navigation-rail', 'm-drawer', 'm-navigation-drawer', 'm-toolbar',
+export const RENDERED = new Set(['m-button', 'm-icon-button', 'm-button-group', 'm-split-button', 'm-fab', 'm-extended-fab', 'm-card', 'm-list', 'm-slider', 'm-divider', 'm-checkbox', 'm-switch', 'm-radios', 'm-chips', 'm-badge', 'm-navigation-bar', 'm-navigation-rail', 'm-drawer', 'm-navigation-drawer', 'm-toolbar',
   // Tried on 2026-12-04 (the owner: every playground drawn before its script), each checked on its Overview: no figure
   // changes size on upgrade.
   'm-text-field', 'm-select', 'm-search', 'm-tabs', 'm-app-bar', 'm-bottom-sheet', 'm-side-sheet', 'm-progress', 'm-loading-indicator',
   // material 3.17.1 draws these on the server too (2026-12-05), each checked the same way on its Overview.
-  'm-segmented-button', 'm-fab-menu', 'm-carousel']);
+  'm-segmented-button', 'm-fab-menu', 'm-carousel',
+  // material 3.19 draws scroll fields on the server (2026-12-16), checked on Overview, Develop and Accessibility.
+  'm-scroll-field']);
+
+/** Renderable tags intentionally skipped by serverRender(), with the reason each waits or renders elsewhere. */
+export const NOT_DRAWN: Readonly<Record<string, string>> = {
+  'm-datepicker': 'Calendar overlay and picker dialog; figures wait for client upgrade.',
+  'm-dialog': 'Modal overlay opened on demand; figures wait for client upgrade.',
+  'm-menu': 'Anchored popover overlay opened on demand; figures wait for client upgrade.',
+  'm-scaffold': 'Drawn directly by material/components/scaffold/server (renderScaffold) rather than renderElement.',
+  'm-snackbar': 'Transient overlay shown on demand; figures wait for client upgrade.',
+  'm-timepicker': 'Clock dial overlay and inline picker; figures wait for client upgrade.',
+  'm-tooltip': 'Hover/focus overlay anchored to a trigger; figures wait for client upgrade.',
+};
 const refused = new Set<string>();
 
 const unescape = (text: string) => text.replace(/&(lt|gt|quot|#39|#x27|amp);/g, (_, name: string) => ({ lt: '<', gt: '>', quot: '"', '#39': "'", '#x27': "'", amp: '&' })[name]!);
