@@ -1179,9 +1179,12 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Three recommended sizes: small (1–2 digits), medium (3 digits), and large (4 digits).</li>'
       + '<li>Finite or infinitely looping lists.</li>'
       + '<li>Combine fields side by side to select a value and its unit of measurement.</li></ul>',
-    stage: `<div style="display:flex;gap:12px;align-items:flex-end;justify-content:center;padding:16px">`
-      + m('scroll-field', { label: 'Temp', values: JSON.stringify(Array.from({ length: 51 }, (_, i) => 50 + i)), value: '72', size: 'small' })
-      + m('scroll-field', { label: 'Unit', values: '["°F","°C"]', value: '°F', size: 'small' })
+    stage: `<div class="scroll-temp-demo" data-scroll-temp-demo>`
+      + `<div class="scroll-temp-demo__fields">`
+      + m('scroll-field', { label: 'Temp', values: JSON.stringify(Array.from({ length: 51 }, (_, i) => 50 + i)), value: '72', size: 'small', 'data-scroll-temp-value': '' })
+      + m('scroll-field', { label: 'Unit', values: '["°F","°C"]', value: '°F', size: 'small', 'data-scroll-temp-unit': '' })
+      + `</div>`
+      + `<output class="scroll-temp-demo__readout" data-scroll-temp-readout aria-live="polite">72 °F · 22 °C</output>`
       + `</div>`,
     caption: 'Paired scroll fields for temperature and unit. Try the six-field factory demo at /preview/scroll-field/.',
     kind: 'scroll-fields',

@@ -46,6 +46,68 @@ export function wireScrollFieldModeToggle(
   });
 }
 
+export type TempUnit = '°F' | '°C';
+export const FAHRENHEIT_VALUES: readonly number[] = Array.from({ length: 51 }, (_, i) => 50 + i);
+export const CELSIUS_VALUES: readonly number[] = Array.from({ length: 29 }, (_, i) => 10 + i);
+
+const clamp = (n: number, min: number, max: number): number => Math.min(max, Math.max(min, n));
+
+export function convertTemperature(value: number, from: TempUnit, to: TempUnit): number {
+  if (from === to) return value;
+  return to === '°C'
+    ? clamp(Math.round((value - 32) * 5 / 9), CELSIUS_VALUES[0]!, CELSIUS_VALUES.at(-1)!)
+    : clamp(Math.round(value * 9 / 5 + 32), FAHRENHEIT_VALUES[0]!, FAHRENHEIT_VALUES.at(-1)!);
+}
+
+export function formatTempReadout(value: number, unit: TempUnit): string {
+  const other: TempUnit = unit === '°F' ? '°C' : '°F';
+  return `${value} ${unit} · ${convertTemperature(value, unit, other)} ${other}`;
+}
+
+export interface ScrollFieldValueHost extends EventTarget {
+  value?: string | number;
+  values?: readonly (string | number)[];
+  getAttribute(name: string): string | null;
+}
+
+export function wireScrollTempDemo(
+  tempField: ScrollFieldValueHost,
+  unitField: ScrollFieldValueHost,
+  readout: Pick<HTMLElement, 'textContent'>,
+): void {
+  let unit: TempUnit = (unitField.value ?? unitField.getAttribute('value')) === '°C' ? '°C' : '°F';
+  let syncing = false;
+  const readTemp = (): number => {
+    const raw = tempField.value ?? tempField.getAttribute('value');
+    const parsed = Number(raw);
+    return Number.isFinite(parsed) ? parsed : (unit === '°C' ? 22 : 72);
+  };
+  const updateReadout = (value = readTemp()) => {
+    readout.textContent = formatTempReadout(value, unit);
+  };
+  const onTemp = () => {
+    if (syncing) return;
+    updateReadout();
+  };
+  tempField.addEventListener('input', onTemp);
+  tempField.addEventListener('change', onTemp);
+  unitField.addEventListener('change', () => {
+    const nextUnit: TempUnit = (unitField.value ?? unitField.getAttribute('value')) === '°C' ? '°C' : '°F';
+    if (nextUnit === unit) return;
+    const converted = convertTemperature(readTemp(), unit, nextUnit);
+    unit = nextUnit;
+    syncing = true;
+    try {
+      tempField.values = nextUnit === '°C' ? [...CELSIUS_VALUES] : [...FAHRENHEIT_VALUES];
+      tempField.value = converted;
+    } finally {
+      syncing = false;
+    }
+    updateReadout(converted);
+  });
+  updateReadout();
+}
+
 export const define = (visual?: Element): void => {
   defineScrollField();
   if (visual?.querySelector('m-card')) void import('./card').then(scene => scene.define());
@@ -62,5 +124,16 @@ export const define = (visual?: Element): void => {
     if (!button || !field || button.dataset.wired) continue;
     button.dataset.wired = 'true';
     wireScrollFieldModeToggle(field, button);
+  }
+
+  // Wire the Overview temperature/unit live conversion demo.
+  for (const demo of visual?.querySelectorAll<HTMLElement>('[data-scroll-temp-demo]') ?? []) {
+    if (demo.dataset.wired) continue;
+    const tempField = demo.querySelector<HTMLElement & ScrollFieldValueHost>('[data-scroll-temp-value]');
+    const unitField = demo.querySelector<HTMLElement & ScrollFieldValueHost>('[data-scroll-temp-unit]');
+    const readout = demo.querySelector<HTMLElement>('[data-scroll-temp-readout]');
+    if (!tempField || !unitField || !readout) continue;
+    demo.dataset.wired = 'true';
+    wireScrollTempDemo(tempField, unitField, readout);
   }
 };
