@@ -942,23 +942,23 @@ const playgroundPages = Object.fromEntries(PLAYGROUND_PAGES.map(slug => [slug, p
 // fields inline (the owner, 2026-12-16; the idea from M3's scroll-fields guidelines figure, our own
 // content and styling). The rows read their value through the list item's own trailing text — the
 // item takes no slotted trailing content — and the wiring is src/client/catalog/scroll-fields.ts.
-const SETTINGS_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const SETTINGS_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const scrollSettingsRow = (key: string, headline: string, readout: string, expanded = false) =>
   m('list', { 'aria-label': headline }, m('list-item', { 'data-settings-row': key, headline, 'trailing-text': readout, ...(expanded ? { 'aria-expanded': 'true' } : {}) }));
 const scrollSettingsPanel = (key: string, open: boolean, fields: string) =>
-  `<div data-settings-panel="${key}"${open ? '' : ' hidden'} style="display:flex;gap:12px;align-items:flex-end;justify-content:center;padding:4px 16px 16px">${fields}</div>`;
-const scrollSettingsCard = () => `<div data-scroll-settings-card style="width:min(100%, 420px)">`
+  `<div data-settings-panel="${key}"${open ? '' : ' hidden'} style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:center;padding:4px 16px 16px">${fields}</div>`;
+const scrollSettingsCard = () => `<div data-scroll-settings-card style="width:min(100%, 500px)">`
   + m('card', { variant: 'outlined' },
-    scrollSettingsRow('date', 'Date', 'October 21, 2025', true)
+    scrollSettingsRow('date', 'Date', 'Oct 21, 2025', true)
     + scrollSettingsPanel('date', true,
       m('scroll-field', { label: 'Day', 'data-settings-field': 'day', values: JSON.stringify(Array.from({ length: 31 }, (_, i) => String(i + 1))), value: '21' })
-      + m('scroll-field', { label: 'Month', 'data-settings-field': 'month', values: JSON.stringify(SETTINGS_MONTHS), value: 'October' })
+      + m('scroll-field', { label: 'Month', 'data-settings-field': 'month', values: JSON.stringify(SETTINGS_MONTHS), value: 'Oct' })
       + m('scroll-field', { label: 'Year', 'data-settings-field': 'year', values: JSON.stringify(Array.from({ length: 11 }, (_, i) => String(2020 + i))), value: '2025' }))
     + scrollSettingsRow('time', 'Time', '10:30 AM')
     + scrollSettingsPanel('time', false,
       m('scroll-field', { label: 'Hour', 'data-settings-field': 'hour', values: JSON.stringify(Array.from({ length: 12 }, (_, i) => String(i + 1))), value: '10' })
       + m('scroll-field', { label: 'Minute', 'data-settings-field': 'minute', values: JSON.stringify(Array.from({ length: 60 }, (_, i) => String(i).padStart(2, '0'))), value: '30', loop: true })
-      + m('scroll-field', { label: 'Period', 'data-settings-field': 'period', values: '["AM","PM"]', value: 'AM' }))
+      + m('scroll-field', { label: 'Period', 'data-settings-field': 'period', values: '["AM","PM"]', value: 'AM', size: 'medium' }))
     + scrollSettingsRow('heart', 'Heart rate', '128 bpm')
     + scrollSettingsPanel('heart', false,
       `<div style="display:flex;gap:12px;align-items:center" data-scroll-toggle-pair>`
@@ -975,14 +975,13 @@ import 'material/styles/card';
 import 'material/styles/list';
 import 'material/styles/scroll-field';
 
-const months = ['January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December'];
+const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const daysIn = (year, month) => new Date(year, months.indexOf(month) + 1, 0).getDate();
 
 const day = createScrollField({ label: 'Day', values: Array.from({ length: 31 }, (_, i) => String(i + 1)), value: '21' });
-const month = createScrollField({ label: 'Month', values: months, value: 'October' });
+const month = createScrollField({ label: 'Month', values: months, value: 'Oct' });
 const year = createScrollField({ label: 'Year', values: Array.from({ length: 11 }, (_, i) => String(2020 + i)), value: '2025' });
-const list = createList({ ariaLabel: 'Date', items: [{ headline: 'Date', trailing: { type: 'text', content: 'October 21, 2025' } }] });
+const list = createList({ ariaLabel: 'Date', items: [{ headline: 'Date', trailing: { type: 'text', content: 'Oct 21, 2025' } }] });
 const row = list.element.querySelector('m-list-item');
 const card = createCard({ variant: 'outlined' });
 
