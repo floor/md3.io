@@ -55,12 +55,18 @@ export function serverRender(markup: string, also: readonly string[] = []): stri
     if (!drawn(tag) || (attributes.includes(' data-indeterminate') && !mixed)) continue;
     const start = match.index + whole.length, close = closeOf(markup, tag, start);
     if (!close) continue;
+    const inner = markup.slice(start, close[0]);
+    if (inner.startsWith('<template shadowrootmode')) {
+      out += markup.slice(at, close[1]);
+      at = open.lastIndex = close[1];
+      continue;
+    }
     // material draws the elements inside too: one whose drawing is not its first state waits for the script, with
     // what holds it.
-    const inside = [...markup.slice(start, close[0]).matchAll(/<(m-[a-z-]+)/g)].map(([, name]) => name!);
+    const inside = [...inner.matchAll(/<(m-[a-z-]+)/g)].map(([, name]) => name!);
     if (inside.some(name => !drawn(name) && !/-(item|option|suggestion)$|^m-(radio|chip|tab|segment)$/.test(name))) continue;
     try {
-      const element = renderElement(tag, { ...attributesOf(attributes), ...(mixed ? { indeterminate: true } : {}) }, markup.slice(start, close[0]), renderStyles);
+      const element = renderElement(tag, { ...attributesOf(attributes), ...(mixed ? { indeterminate: true } : {}) }, inner, renderStyles);
       out += markup.slice(at, match.index) + element;
       at = open.lastIndex = close[1];
     } catch (error) {

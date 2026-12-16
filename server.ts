@@ -25,6 +25,7 @@ import { componentDirectory } from './src/server/component-directory';
 import { componentOverview } from './src/server/component-overview';
 import { FIRST_FIT } from './src/client/components/playground/render';
 import { hasPropertyOverview, playgroundCodePayload, playgroundHero, propertyOverview } from './src/server/component-properties';
+import { serverRender } from './src/server/server-render';
 import { homeCode } from './src/server/home-code';
 import { componentTabMarkdown, documentMarkdown, llmsFullTxt, llmsTxt, markdownHref } from './src/server/markdown-docs';
 import { componentDrawerEntries, drawerItems, renderSectionDrawer } from './src/server/section-drawer';
@@ -409,7 +410,7 @@ function componentHeader(slug: string, current: ComponentTab): string {
     // its overview card (a demo app bar's headline is not a heading of this page).
     + `<div class="component-hero__visual"><div class="page-hero__art" aria-hidden="true" data-seed="${escapeHtml(slug)}"></div>`
     // A page whose JSON declares a hero shows it as a playground (data/overview/<slug>.json).
-    + `<div class="component-hero__scene${hero ? ' component-hero__scene--playground' : ''}">${hero ?? catalogVisuals[slug as keyof typeof catalogVisuals].replaceAll('<h1 part="headline"', '<h1 part="headline" role="presentation"')}</div></div></header>`
+    + `<div class="component-hero__scene${hero ? ' component-hero__scene--playground' : ''}">${hero ?? serverRender(catalogVisuals[slug as keyof typeof catalogVisuals]).replaceAll('<h1 part="headline"', '<h1 part="headline" role="presentation"')}</div></div></header>`
     + tabs;
 }
 
