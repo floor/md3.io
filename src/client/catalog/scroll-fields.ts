@@ -46,6 +46,56 @@ export function wireScrollFieldModeToggle(
   });
 }
 
+/** A settings-card recipe's field: its value, and the values it can take. */
+interface SettingsField extends HTMLElement {
+  value?: string;
+  values?: unknown;
+}
+
+/** The months the recipe's Date row names, in order. */
+const SETTINGS_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+/**
+ * The settings-card recipe (the owner, 2026-12-16): one row open at a time, its scroll fields inline.
+ * The Date row's days follow its month and year (leap years included); the Time row's minutes loop;
+ * the Heart rate row's toggle beside its field switches it to keyboard input (wireScrollFieldModeToggle).
+ */
+function wireSettingsCard(card: Element): void {
+  const rows = [...card.querySelectorAll<HTMLElement>('[data-settings-row]')];
+  const panels = new Map([...card.querySelectorAll<HTMLElement>('[data-settings-panel]')].map(panel => [panel.dataset.settingsPanel!, panel]));
+  const rowOf = (key: string) => rows.find(row => row.dataset.settingsRow === key);
+  const open = (key: string | null) => {
+    for (const row of rows) {
+      const mine = row.dataset.settingsRow === key;
+      if (mine === (row.getAttribute('aria-expanded') === 'true')) continue;
+      row.setAttribute('aria-expanded', String(mine));
+      panels.get(row.dataset.settingsRow!)!.hidden = !mine;
+    }
+  };
+  for (const row of rows) {
+    row.style.cursor = 'pointer';
+    row.addEventListener('click', () => open(row.getAttribute('aria-expanded') === 'true' ? null : row.dataset.settingsRow ?? null));
+  }
+  const field = (key: string, name: string) => panels.get(key)!.querySelector<SettingsField>(`[data-settings-field="${name}"]`)!;
+  const readout = (key: string, text: string) => rowOf(key)!.setAttribute('trailing-text', text);
+  // Date: the days follow the month (and its year's leap day).
+  const day = field('date', 'day'), month = field('date', 'month'), year = field('date', 'year');
+  const syncDate = () => {
+    const days = new Date(Number(year.value), SETTINGS_MONTHS.indexOf(String(month.value)) + 1, 0).getDate();
+    const current = Number(day.value);
+    day.values = Array.from({ length: days }, (_, index) => String(index + 1));
+    if (current > days) day.value = String(days);
+    readout('date', `${month.value} ${day.value}, ${year.value}`);
+  };
+  for (const part of [day, month, year]) part.addEventListener('change', syncDate);
+  // Time and Heart rate: their rows read back what their fields chose.
+  const hour = field('time', 'hour'), minute = field('time', 'minute'), period = field('time', 'period');
+  const syncTime = () => readout('time', `${hour.value}:${minute.value} ${period.value}`);
+  for (const part of [hour, minute, period]) part.addEventListener('change', syncTime);
+  const heart = panels.get('heart')!.querySelector<SettingsField>('m-scroll-field')!;
+  heart.addEventListener('change', () => readout('heart', `${heart.value} bpm`));
+}
+
 export const define = (visual?: Element): void => {
   defineScrollField();
   if (visual?.querySelector('m-card')) void import('./card').then(scene => scene.define());
@@ -62,5 +112,12 @@ export const define = (visual?: Element): void => {
     if (!button || !field || button.dataset.wired) continue;
     button.dataset.wired = 'true';
     wireScrollFieldModeToggle(field, button);
+  }
+
+  // The settings-card recipe: rows that open one at a time onto their fields.
+  for (const card of visual?.querySelectorAll('[data-scroll-settings-card]') ?? []) {
+    if ((card as HTMLElement).dataset.wired) continue;
+    (card as HTMLElement).dataset.wired = 'true';
+    wireSettingsCard(card);
   }
 };

@@ -938,6 +938,73 @@ export const playgroundHero = (slug: string): string | undefined => playgroundFi
 export const PLAYGROUND_PAGES = ['progress', 'loading-indicator', 'tooltip', 'text-field', 'select', 'search', 'timepicker', 'datepicker', 'tabs', 'navigation-bar', 'navigation-rail', 'navigation-drawer', 'toolbar', 'card', 'list', 'divider', 'badge', 'carousel', 'checkbox', 'switch', 'radios', 'chips', 'slider', 'button', 'button-group', 'extended-fab', 'fab', 'fab-menu', 'icon-button', 'split-button', 'segmented-button', 'dialog', 'menu', 'side-sheet', 'bottom-sheet', 'snackbar', 'app-bar', 'scaffold'] as const;
 const playgroundPages = Object.fromEntries(PLAYGROUND_PAGES.map(slug => [slug, playgroundSections(slug)!]));
 
+// A settings-card recipe for the scroll fields' Usage: a card of rows, one open at a time with its
+// fields inline (the owner, 2026-12-16; the idea from M3's scroll-fields guidelines figure, our own
+// content and styling). The rows read their value through the list item's own trailing text — the
+// item takes no slotted trailing content — and the wiring is src/client/catalog/scroll-fields.ts.
+const SETTINGS_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const scrollSettingsRow = (key: string, headline: string, readout: string, expanded = false) =>
+  m('list', { 'aria-label': headline }, m('list-item', { 'data-settings-row': key, headline, 'trailing-text': readout, ...(expanded ? { 'aria-expanded': 'true' } : {}) }));
+const scrollSettingsPanel = (key: string, open: boolean, fields: string) =>
+  `<div data-settings-panel="${key}"${open ? '' : ' hidden'} style="display:flex;gap:12px;align-items:flex-end;justify-content:center;padding:4px 16px 16px">${fields}</div>`;
+const scrollSettingsCard = () => `<div data-scroll-settings-card style="width:min(100%, 420px)">`
+  + m('card', { variant: 'outlined' },
+    scrollSettingsRow('date', 'Date', 'October 21, 2025', true)
+    + scrollSettingsPanel('date', true,
+      m('scroll-field', { label: 'Day', 'data-settings-field': 'day', values: JSON.stringify(Array.from({ length: 31 }, (_, i) => String(i + 1))), value: '21' })
+      + m('scroll-field', { label: 'Month', 'data-settings-field': 'month', values: JSON.stringify(SETTINGS_MONTHS), value: 'October' })
+      + m('scroll-field', { label: 'Year', 'data-settings-field': 'year', values: JSON.stringify(Array.from({ length: 11 }, (_, i) => String(2020 + i))), value: '2025' }))
+    + scrollSettingsRow('time', 'Time', '10:30 AM')
+    + scrollSettingsPanel('time', false,
+      m('scroll-field', { label: 'Hour', 'data-settings-field': 'hour', values: JSON.stringify(Array.from({ length: 12 }, (_, i) => String(i + 1))), value: '10' })
+      + m('scroll-field', { label: 'Minute', 'data-settings-field': 'minute', values: JSON.stringify(Array.from({ length: 60 }, (_, i) => String(i).padStart(2, '0'))), value: '30', loop: true })
+      + m('scroll-field', { label: 'Period', 'data-settings-field': 'period', values: '["AM","PM"]', value: 'AM' }))
+    + scrollSettingsRow('heart', 'Heart rate', '128 bpm')
+    + scrollSettingsPanel('heart', false,
+      `<div style="display:flex;gap:12px;align-items:center" data-scroll-toggle-pair>`
+      + m('scroll-field', { label: 'Heart rate', values: JSON.stringify(Array.from({ length: 161 }, (_, i) => 40 + i)), value: '128' })
+      + m('icon-button', { variant: 'standard', 'aria-label': 'Switch to keyboard input', icon: symbols.edit, 'data-scroll-mode-toggle': '' })
+      + `</div>`))
+  + `</div>`;
+
+/** The recipe's own code, as the figure's copyable snippet. */
+function scrollSettingsCardCode(): string {
+  return `import { createCard, createList, createScrollField } from 'material';
+import 'material/styles/base';
+import 'material/styles/card';
+import 'material/styles/list';
+import 'material/styles/scroll-field';
+
+const months = ['January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December'];
+const daysIn = (year, month) => new Date(year, months.indexOf(month) + 1, 0).getDate();
+
+const day = createScrollField({ label: 'Day', values: Array.from({ length: 31 }, (_, i) => String(i + 1)), value: '21' });
+const month = createScrollField({ label: 'Month', values: months, value: 'October' });
+const year = createScrollField({ label: 'Year', values: Array.from({ length: 11 }, (_, i) => String(2020 + i)), value: '2025' });
+const list = createList({ ariaLabel: 'Date', items: [{ headline: 'Date', trailing: { type: 'text', content: 'October 21, 2025' } }] });
+const row = list.element.querySelector('m-list-item');
+const card = createCard({ variant: 'outlined' });
+
+// The row reads the fields' value; the days follow the month, leap years included.
+const readout = () => \`\${month.getValue()} \${day.getValue()}, \${year.getValue()}\`;
+const syncDays = () => {
+  const days = daysIn(Number(year.getValue()), month.getValue());
+  day.setValues(Array.from({ length: days }, (_, i) => String(i + 1)));
+  if (Number(day.getValue()) > days) day.setValue(String(days));
+};
+for (const field of [day, month, year]) {
+  field.on('change', () => {
+    if (field !== day) syncDays();
+    row.setAttribute('trailing-text', readout());
+  });
+}
+
+card.element.append(list.element, day.element, month.element, year.element);
+document.body.append(card.element);
+`;
+}
+
 const PROPERTIES: Partial<Record<string, PropertySection[]>> = {
   ...ADDON_PROPERTIES,
   ...playgroundPages,
@@ -1000,6 +1067,12 @@ const PROPERTIES: Partial<Record<string, PropertySection[]>> = {
             + m('scroll-field', { label: 'Calories', values: JSON.stringify(Array.from({ length: 40 }, (_, i) => (i + 1) * 50)), value: '450', size: 'medium' })
             + m('icon-button', { variant: 'standard', 'aria-label': 'Switch to keyboard input', icon: symbols.edit, 'data-scroll-mode-toggle': '' })
             + `</div>`,
+        },
+        {
+          label: 'settings-card',
+          name: 'A settings card (recipe)',
+          markup: scrollSettingsCard(),
+          vanilla: scrollSettingsCardCode(),
         },
       ],
     },
