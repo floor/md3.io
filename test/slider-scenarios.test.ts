@@ -30,16 +30,16 @@ describe('slider scenarios', () => {
     expect(components.slider.config(stateFor('living-room-climate')).size).toBe('XL');
   });
 
-  test('Baseline volume uses the library presentation independently of slider behavior', () => {
+  test('Baseline volume uses the library variant independently of the slider configuration', () => {
     const state = stateFor('baseline-volume');
     const config = { variant: 'baseline', label: 'Volume', min: 0, max: 100, value: 40, step: 10, ticks: true, showValue: true };
-    expect(state).toMatchObject({ scene: 'none', variant: 'standard', sliderExpressive: false });
+    expect(state).toMatchObject({ scene: 'none', variant: 'baseline', configuration: 'standard', sliderExpressive: false });
     expect(components.slider.config(state)).toMatchObject(config);
     expect(components.slider.config(state)).not.toHaveProperty('size');
     expect(componentCode('slider', state)).toContain('variant: "baseline"');
     expect(elementConfig('slider', state)).toMatchObject({ ...config, ariaLabel: 'Volume' });
 
-    const range = normalizeComponentState('slider', { ...state, variant: 'range', size: 'M', insetIcon: true });
+    const range = normalizeComponentState('slider', { ...state, configuration: 'range', size: 'M', insetIcon: true });
     expect(components.slider.config(range)).toMatchObject({ variant: 'baseline', range: true, secondValue: 80 });
     expect(components.slider.config(range)).not.toHaveProperty('insetIcon');
   });

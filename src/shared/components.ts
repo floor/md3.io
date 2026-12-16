@@ -212,10 +212,10 @@ export function normalizeComponentState(slug: ComponentSlug, input: unknown): Co
     });
   }
   if (slug === 'slider') {
-    state.range = state.variant === 'range';
-    state.sliderExpressive = state.presentation !== 'baseline';
+    state.range = state.configuration === 'range';
+    state.sliderExpressive = state.variant !== 'baseline';
     // Inset icons are for Expressive standard sliders at M, L and XL.
-    state.insetIconAllowed = state.sliderExpressive && state.variant === 'standard' && ['M', 'L', 'XL'].includes(String(state.size));
+    state.insetIconAllowed = state.sliderExpressive && state.configuration === 'standard' && ['M', 'L', 'XL'].includes(String(state.size));
     const step = Number(state.step);
     state.value = String(Math.round(Number(state.value) / step) * step);
     state.secondValue = String(Math.max(Number(state.value), Math.round(Number(state.secondValue) / step) * step));

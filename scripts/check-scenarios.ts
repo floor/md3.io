@@ -201,6 +201,18 @@ try {
       loads++;
     }
   }
+  // Slider links load the named scenario even when they carry the old control keys.
+  errors.length = 0;
+  await page.goto(`${base}components/slider/playground/?scenario=baseline-volume&presentation=expressive&variant=range`);
+  await openSettings(page);
+  await page.getByRole('status').filter({ hasText: 'Ready to try' }).waitFor();
+  await frame.getByRole('slider').first().waitFor();
+  const linkedSlider = await readShown(['variant', 'configuration']);
+  assert(linkedSlider.variant === 'baseline' && linkedSlider.configuration === 'standard',
+    'slider: old control parameters changed the linked Baseline volume scenario');
+  assert(await frame.getByRole('slider').count() === 1, 'slider: the linked scenario should have one handle');
+  assert(errors.length === 0, `slider/baseline-volume: ${errors.join('\n')}`);
+
   // The search scenario's clear button (spec section 6): it shows only while the field has
   // a value, and an empty field must not keep a button to focus.
   await page.goto(`${base}components/text-field/playground/?scenario=search`);

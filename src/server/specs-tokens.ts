@@ -121,6 +121,12 @@ const exportFiles = (dir: string) => readdirSync(dir).filter(f => f.endsWith('.j
 /** A measurement of material's with no M3 token (a behaviour, a touch target): shown on its own, never dropped. */
 export interface Unmapped { row: string; property: string; materialValue: unknown; reason?: string }
 
+// M3 has no standalone /components/select/specs page (404); it publishes Select's tokens
+// on https://m3.material.io/components/text-fields/specs under the "select, filled" and
+// "select, outlined" sets (md.comp.filled-select.* and md.comp.outlined-select.*, covering
+// both the text field and its popup menu; see also https://m3.material.io/components/menus/guidelines).
+const SELECT_TOKEN_KEY = /^md\.comp\.(filled|outlined)-select\./;
+
 export function componentTokens(id: string): { tokens: Token[]; read: string; source: string; roles: Roles; unmapped: Unmapped[]; measured: { version: string; date: string } | null; provenance: ExportProvenance } | null {
   const dir = folder();
   if (!dir) return null;
@@ -131,6 +137,15 @@ export function componentTokens(id: string): { tokens: Token[]; read: string; so
   let source = '';
   let provenance: ExportProvenance = {};
   let measured: { version: string; date: string } | null = null;
+  const recordMeta = (data: ReturnType<typeof readExport>) => {
+    source ||= data.source ?? '';
+    if (data.generatedAt && (!provenance.generatedAt || data.generatedAt > provenance.generatedAt)) {
+      provenance = { materialVersion: data.material?.version, generatedAt: data.generatedAt };
+    }
+    // The latest measurement among the files this page reads.
+    const m = data.measured?.material;
+    if (m?.date && m.version && (!measured || m.date > measured.date)) measured = { version: m.version, date: m.date };
+  };
   for (const name of exportFiles(dir)) {
     const data = readExport(resolve(dir, name));
     const all = (data.tokens ?? []).map(raw => normalise(raw, data.read));
@@ -144,13 +159,23 @@ export function componentTokens(id: string): { tokens: Token[]; read: string; so
     // The same token may sit in two files (buttons-family-all.json and button-groups-family.json): kept once.
     const mine = all.filter(t => t.components.includes(id) && !seen.has(t.key) && seen.add(t.key));
     if (mine.length) {
-      tokens.push(...mine); source ||= data.source ?? '';
-      if (data.generatedAt && (!provenance.generatedAt || data.generatedAt > provenance.generatedAt)) {
-        provenance = { materialVersion: data.material?.version, generatedAt: data.generatedAt };
+      tokens.push(...mine);
+      recordMeta(data);
+    }
+  }
+  // Select has no family file of its own: surface M3's select token sets from text-fields-family.json
+  // as shared tokens owned by text-fields, keeping unique-token accounting in totals.json unchanged.
+  if (!tokens.length && id === 'select') {
+    for (const name of exportFiles(dir)) {
+      const data = readExport(resolve(dir, name));
+      const all = (data.tokens ?? []).map(raw => normalise(raw, data.read));
+      const shared = all
+        .filter(t => t.components.includes('text-field') && SELECT_TOKEN_KEY.test(t.key) && !seen.has(t.key) && seen.add(t.key))
+        .map(t => ({ ...t, shared: true, owner: t.owner ?? 'text-fields' }));
+      if (shared.length) {
+        tokens.push(...shared);
+        recordMeta(data);
       }
-      // The latest measurement among the files this page reads.
-      const m = data.measured?.material;
-      if (m?.date && m.version && (!measured || m.date > measured.date)) measured = { version: m.version, date: m.date };
     }
   }
   if (!tokens.length) return null;
@@ -187,22 +212,31 @@ export function tokenOwners(): string[] {
     .flatMap(name => readExport(resolve(dir, name)).tokens.flatMap(raw => normalise(raw).components)))].sort();
 }
 
-/** Every deduplicated component/key token in an explicit export folder, for coverage verification. */
+/** Global verification counts each M3 key once, as export_totals.py does. Component
+ * tables keep their own rows through componentTokens; shared keys never inflate the headline. */
 export function directoryTokens(dir: string): Token[] {
-  const files = exportFiles(dir);
-  const owners = [...new Set(files.flatMap(name => readExport(resolve(dir, name)).tokens.flatMap(raw => normalise(raw).components)))].sort();
-  const tokens: Token[] = [];
-  for (const id of owners) {
-    const seen = new Set<string>();
-    for (const name of files) {
-      const data = readExport(resolve(dir, name));
-      for (const raw of data.tokens ?? []) {
-        const token = normalise(raw, data.read);
-        if (token.components.includes(id) && !seen.has(token.key) && seen.add(token.key)) tokens.push(token);
-      }
+  const rows = new Map<string, { family: string; token: Token }[]>();
+  for (const name of exportFiles(dir).sort()) {
+    const data = readExport(resolve(dir, name));
+    const family = name.replace(/-family(?:-all)?\.json$/, '');
+    for (const raw of data.tokens ?? []) {
+      if (!raw.key.startsWith('md.comp.')) continue;
+      const token = normalise(raw, data.read);
+      const group = rows.get(token.key) ?? [];
+      group.push({ family, token });
+      rows.set(token.key, group);
     }
   }
-  return tokens;
+  const measured = new Set(['match', 'differs', 'drift-candidate']);
+  return [...rows].map(([key, group]) => {
+    const stem = key.split('.')[2]!;
+    // Canonical family: matching stem (plural-insensitive), then alphabetical.
+    const canonical = group.find(({ family }) => family === stem || family === `${stem}s` || `${family}s` === stem) ?? group[0]!;
+    // A measurement on any family wins; the first measured status wins ties.
+    const material = group.find(({ token }) => measured.has(token.implementations.material?.status ?? '')) ?? group[0]!;
+    return { ...canonical.token, owner: canonical.family,
+      implementations: { ...canonical.token.implementations, material: material.token.implementations.material ?? { value: null, status: 'no-value' } } };
+  });
 }
 
 // The export's later shape (schema 3): one component, the set as an object, an order, a resolved value, a corner named
@@ -435,8 +469,8 @@ export const cell = (token: Token, id: string, label: string, roles: Roles) => {
 /** Shared folder label: the caller supplies plain text or a component link. */
 export const tokenFolderLabel = (labelHtml: string, count: number): string => `<span class="token-group__icon" aria-hidden="true">${symbols.folder}</span><span class="token-group__name">${labelHtml}</span><span class="token-group__count">${count}</span>`;
 
-/** Display name for a shared token's canonical owner family (e.g. "buttons" -> "Buttons"). */
-export const ownerLabel = (owner: string): string => owner.split('-').map(capital).join(' ');
+/** Display name for a shared token's canonical owner family (e.g. "buttons" -> "Buttons", "text-fields" -> "Text fields"). */
+export const ownerLabel = (owner: string): string => capital(owner.replaceAll('-', ' '));
 
 /** Shared cell contents for both a component table and the virtual Matrix. */
 export const tokenCells = (token: Token, roles: Roles, shared = false): string =>
