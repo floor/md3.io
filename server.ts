@@ -14,6 +14,7 @@ import { rewriteLocalPhotos } from './src/server/photos';
 import { HtmlCache, htmlCacheKey, isCacheableHtmlResponse } from './src/server/html-cache';
 import { root, componentName, documentMeta, docHref, guideAt, movedDoc, docSlugs, guideGroups, isGuide, renderDocument, renderInstall, developDrawer, developOrder, developOverviewGroups, stylesGuides, isStylesGuide, frameworkCards, frameworkGuides, frameworkGuideHref, frameworksPath, frameworkNavigationBoot } from './src/server/content';
 import { themes } from './src/shared/button';
+import { SCENE_WIDTH } from './src/shared/hero-scene';
 import { components, componentDeprecations, componentIcons, componentSlugs, isComponent } from './src/shared/components';
 import { addons, addonSlugs, addonsPublic, isAddon, playgroundHref } from './src/shared/addons';
 import { componentSpecsPublic, isHiddenComponent, isHiddenPath, playgroundPublic, scaffoldPublic, stylesPublic, specsPublic } from './src/shared/visibility';
@@ -399,9 +400,10 @@ function specsHeader(current: SpecsTab): string {
     + tabs;
 }
 
-// Fit a non-playground hero scene to its tile at parse time (matching site-content.ts)
-// so its first paint already has its final scale before module scripts load.
-const heroSceneFitScript = '<script>(s=>{const{width:w,height:h}=s.getBoundingClientRect();if(!w||!h)return;const b=Math.min(420,w),k=w/b;s.style.setProperty(\'--scene-width\',`${b}px`);s.style.setProperty(\'--scene-height\',`${h/k}px`);s.style.setProperty(\'--scene-scale\',String(k));})(document.currentScript.parentElement);</script>';
+// Fit a non-playground hero scene to its tile at parse time (paired with the
+// ResizeObserver fit in src/client/site-content.ts; both use SCENE_WIDTH from
+// src/shared/hero-scene.ts) so its first paint already has its final scale.
+const heroSceneFitScript = `<script>(s=>{const{width:w,height:h}=s.getBoundingClientRect();if(!w||!h)return;const b=Math.min(${SCENE_WIDTH},w),k=w/b;s.style.setProperty('--scene-width',\`\${b}px\`);s.style.setProperty('--scene-height',\`\${h/k}px\`);s.style.setProperty('--scene-scale',String(k));})(document.currentScript.parentElement);</script>`;
 
 function componentHeader(slug: string, current: ComponentTab): string {
   const component = components[slug as keyof typeof components];

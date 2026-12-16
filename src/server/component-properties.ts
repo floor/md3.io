@@ -10,8 +10,10 @@ import { checkboxMark } from '../shared/list-checkbox';
 import { symbolFile, symbols } from '../shared/icons';
 import { statusBar } from './catalog';
 import { highlightCode } from './content';
-import { FRAMEWORKS, type Framework } from '../shared/frameworks';
+import { FRAMEWORKS, type ElementMeta, type Framework } from '../shared/frameworks';
 import { exampleCode } from './example-block';
+import { elementMeta } from './elements-meta';
+import { components } from '../shared/components';
 import { MENU_PROPERTIES, MENU_SPLIT, MENU_TRIGGERS, type MenuScene } from '../shared/content/menu-properties';
 import { nameIcons } from '../shared/icon-code';
 import { codeSet } from './code-set';
@@ -1573,16 +1575,32 @@ export interface PlaygroundCodePayload {
   json: string;
   frameworks: string[];
   codes: PlaygroundCodeItem[];
+  /** The element specs of the factories the JavaScript code names, so its edits apply (factory-edit.ts). */
+  metas: Record<string, ElementMeta>;
 }
 const playgroundCodeStore = new Map<string, Map<string, PlaygroundCodePayload>>();
 const codeIdSlug = (raw: string) => raw.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+/** Each `createX(` the JavaScript code calls, with its element's spec: what reading that code as data needs. */
+const factoryMetas = (codes: PlaygroundCodeItem[]): Record<string, ElementMeta> => {
+  const vanilla = codes.find(code => code.framework === 'vanilla');
+  if (!vanilla) return {};
+  const byFactory = new Map(Object.entries(components).map(([slug, component]) => [component.factory, slug]));
+  const metas: Record<string, ElementMeta> = {};
+  for (const [, factory] of vanilla.html.replace(/<[^>]+>/g, '').matchAll(/\b(create[A-Z]\w*)\s*\(/g)) {
+    const slug = byFactory.get(factory!);
+    const meta = slug ? elementMeta(slug) : null;
+    if (meta) metas[factory!] = meta;
+  }
+  return metas;
+};
 const registerPlaygroundCode = (slug: string, rawCodeId: string, codes: PlaygroundCodeItem[]): PlaygroundCodePayload => {
   const codeId = codeIdSlug(rawCodeId);
-  const json = JSON.stringify({ codes });
+  const metas = factoryMetas(codes);
+  const json = JSON.stringify({ codes, metas });
   const hash = createHash('sha256').update(json).digest('hex').slice(0, 10);
   const url = `/api/playground-code/${slug}/${codeId}.${hash}.json`;
   const frameworks = [...new Set(codes.map(code => code.framework))];
-  const entry: PlaygroundCodePayload = { slug, codeId, hash, url, json, frameworks, codes };
+  const entry: PlaygroundCodePayload = { slug, codeId, hash, url, json, frameworks, codes, metas };
   let byId = playgroundCodeStore.get(slug);
   if (!byId) playgroundCodeStore.set(slug, byId = new Map());
   byId.set(codeId, entry);

@@ -132,6 +132,35 @@ try {
   await menuBlock.locator('.playground__tool--code').click();
   await until(() => surfaceMenu.evaluate(node => node.shadowRoot!.querySelector('.mtrl-menu__item')!.textContent!.trim()), 'Edited', 'an edit of the code shows in the menu');
 
+  // The JavaScript code's edits apply the same way, read as data (the owner, 2026-12-15): the Slider Inset
+  // icon set, an edited value reaches its slider, and what the reader cannot take says so and changes nothing.
+  await page.goto(`${base}/components/slider/`, { waitUntil: 'networkidle' });
+  const sliderSet = page.locator('section[aria-labelledby="property-icon"] .playground').first();
+  await sliderSet.scrollIntoViewIfNeeded();
+  const firstSlider = sliderSet.locator('m-slider').first();
+  await until(() => firstSlider.getAttribute('value'), '60', 'the set serves its first slider at 60');
+  await sliderSet.hover();
+  await page.evaluate(() => { document.documentElement.dataset.framework = 'vanilla'; });
+  await sliderSet.locator('.playground__tool--code').click();
+  const vanillaPre = sliderSet.locator('pre[data-framework="vanilla"]');
+  await vanillaPre.waitFor();
+  assert((await vanillaPre.innerText()).includes('createSlider({'), 'the set\'s JavaScript code, its factory calls');
+  await vanillaPre.evaluate(pre => { pre.textContent = pre.textContent!.replace('value: 60', 'value: 20'); });
+  await sliderSet.locator('.playground__tool--code').click();
+  await until(() => firstSlider.getAttribute('value'), '20', 'an edit of the JavaScript code shows in the preview');
+  assert(await sliderSet.locator('m-slider').nth(1).getAttribute('value') === '70', 'the set\'s second slider keeps its own value');
+  // A value the reader cannot take: the reason shows in the code view, the first click back stays there, and
+  // a second goes back with the preview as it was.
+  await sliderSet.locator('.playground__tool--code').click();
+  await vanillaPre.evaluate(pre => { pre.textContent = pre.textContent!.replace('value: 20', 'value: (globalThis.md3EditRan = 1)'); });
+  await sliderSet.locator('.playground__tool--code').click();
+  assert((await sliderSet.locator('.playground__status-message').textContent()) === 'Only plain values apply to the preview: a function value.', 'a refusal names what the code has');
+  assert(await sliderSet.locator('.playground__code').isVisible(), 'the first click back stays in the code view with the reason');
+  await sliderSet.locator('.playground__tool--code').click();
+  assert(await sliderSet.locator('.playground__code').isHidden(), 'a second click goes back to the preview');
+  await until(() => firstSlider.getAttribute('value'), '20', 'a refused edit changes nothing');
+  assert(await sliderSet.evaluate(() => (globalThis as { md3EditRan?: number }).md3EditRan) === undefined, 'a refused edit executes nothing');
+
   // A sheet, as itself (its open attribute): its close button closes it and its scrim fades, the block's button
   // opens it again; a modal figure's scrim closes it.
   await page.goto(`${base}/components/side-sheet/`, { waitUntil: 'networkidle' });

@@ -76,6 +76,46 @@ text-field:
   leadingIcon: labelIcon
 ```
 
+### Text field suggestions
+
+**New in Material 3.20 (unreleased).**
+
+Pass a local list of suggestions to a filled or outlined field of type `text`,
+`search`, `email`, `url` or `tel`. A string supplies both the label and the value.
+An object can set a different value or disable an option.
+
+```typescript fragment
+import { createTextField } from 'material/components/text-field';
+
+const field = createTextField({
+  label: 'City',
+  autocomplete: 'address-level2',
+  suggestions: ['Paris', { text: 'London', value: 'London, UK' }],
+});
+```
+
+For an `<m-text-field>`, set the element's `suggestions` property. Replace the
+array to update the choices, or set it to `undefined` to remove the menu.
+
+```typescript fragment
+import { defineTextField } from 'material/elements';
+
+defineTextField();
+const city = document.querySelector('m-text-field')!;
+city.suggestions = ['Paris', 'London'];
+```
+
+The field still accepts free text, and native `autocomplete` keeps its usual
+meaning. The factory's optional `filter(row, query)` replaces the default
+case-insensitive substring match. The menu shows the first 50 matches and
+announces the total. Type more to narrow the results.
+
+Up and Down move the highlight past disabled options. Enter accepts the
+highlighted suggestion or keeps its normal form behaviour when no option is
+highlighted. Escape and Tab dismiss the menu and preserve the typed text.
+Selecting a suggestion fires `input` when the text changes and commits the
+change on blur. The suggestions controller loads on first use.
+
 ## API
 
 <!-- API: generated from mtrl's types and <m-text-field>'s spec in a later step. Until then these
