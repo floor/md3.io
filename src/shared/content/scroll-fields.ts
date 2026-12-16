@@ -1,6 +1,11 @@
 import type { ScrollFieldConfig } from 'material/components/scroll-field';
 import { type ComponentState, bool, choose, disabled, pick, section, string, text, toggle } from './types';
 
+/** The settings-card recipe's months, as its Date field names them (three letters, as the Month example). */
+export const SETTINGS_MONTHS: readonly string[] = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+/** The days a month has, leap years included, by its index (0 is January). */
+export const daysInMonth = (year: number, monthIndex: number): number => new Date(year, monthIndex + 1, 0).getDate();
+
 const VALUE_SETS = {
   numbers: {
     values: Array.from({ length: 60 }, (_, i) => i),

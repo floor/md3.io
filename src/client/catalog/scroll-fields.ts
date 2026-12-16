@@ -1,6 +1,7 @@
 // The scroll fields card and overview figures: <m-scroll-field>.
 import 'material/elements/css/scroll-field';
 import { defineScrollField } from 'material/components/scroll-field/element';
+import { SETTINGS_MONTHS, daysInMonth } from '../../shared/content/scroll-fields';
 
 export interface ScrollFieldModeHost {
   mode?: string;
@@ -52,9 +53,6 @@ interface SettingsField extends HTMLElement {
   values?: unknown;
 }
 
-/** The months the recipe's Date row names, in order. */
-const SETTINGS_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-
 /**
  * The settings-card recipe (the owner, 2026-12-16): one row open at a time, its scroll fields inline.
  * The Date row's days follow its month and year (leap years included); the Time row's minutes loop;
@@ -72,16 +70,23 @@ function wireSettingsCard(card: Element): void {
       panels.get(row.dataset.settingsRow!)!.hidden = !mine;
     }
   };
+  const activate = (row: HTMLElement) => open(row.getAttribute('aria-expanded') === 'true' ? null : row.dataset.settingsRow ?? null);
   for (const row of rows) {
     row.style.cursor = 'pointer';
-    row.addEventListener('click', () => open(row.getAttribute('aria-expanded') === 'true' ? null : row.dataset.settingsRow ?? null));
+    row.addEventListener('click', () => activate(row));
+    // A disclosure row: it opens on Enter and Space as on click.
+    row.addEventListener('keydown', event => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      activate(row);
+    });
   }
   const field = (key: string, name: string) => panels.get(key)!.querySelector<SettingsField>(`[data-settings-field="${name}"]`)!;
   const readout = (key: string, text: string) => rowOf(key)!.setAttribute('trailing-text', text);
   // Date: the days follow the month (and its year's leap day).
   const day = field('date', 'day'), month = field('date', 'month'), year = field('date', 'year');
   const syncDate = () => {
-    const days = new Date(Number(year.value), SETTINGS_MONTHS.indexOf(String(month.value)) + 1, 0).getDate();
+    const days = daysInMonth(Number(year.value), SETTINGS_MONTHS.indexOf(String(month.value)));
     const current = Number(day.value);
     day.values = Array.from({ length: days }, (_, index) => String(index + 1));
     if (current > days) day.value = String(days);

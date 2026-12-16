@@ -27,6 +27,7 @@ import { validatePlaygroundPage, type PlaygroundPageSpec, type PlaygroundValueSp
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { ADDON_NOTES, ADDON_PROPERTIES } from './addon-properties';
+import { SETTINGS_MONTHS } from '../shared/content/scroll-fields';
 
 /** An overview carousel: its chosen photos first, then the layout's collection, forty in all (the owner, 2026-12-02: way more photos). */
 const overviewPhotos = (layout: CarouselVariant, chosen: number[] = []) => {
@@ -942,9 +943,8 @@ const playgroundPages = Object.fromEntries(PLAYGROUND_PAGES.map(slug => [slug, p
 // fields inline (the owner, 2026-12-16; the idea from M3's scroll-fields guidelines figure, our own
 // content and styling). The rows read their value through the list item's own trailing text — the
 // item takes no slotted trailing content — and the wiring is src/client/catalog/scroll-fields.ts.
-const SETTINGS_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const scrollSettingsRow = (key: string, headline: string, readout: string, expanded = false) =>
-  m('list', { 'aria-label': headline }, m('list-item', { 'data-settings-row': key, headline, 'trailing-text': readout, ...(expanded ? { 'aria-expanded': 'true' } : {}) }));
+  m('list', { 'aria-label': headline }, m('list-item', { 'data-settings-row': key, headline, 'trailing-text': readout, role: 'button', tabindex: '0', ...(expanded ? { 'aria-expanded': 'true' } : { 'aria-expanded': 'false' }) }));
 const scrollSettingsPanel = (key: string, open: boolean, fields: string) =>
   `<div data-settings-panel="${key}"${open ? '' : ' hidden'} style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:center;padding:4px 16px 16px">${fields}</div>`;
 const scrollSettingsCard = () => `<div data-scroll-settings-card style="width:min(100%, 500px)">`
@@ -968,24 +968,28 @@ const scrollSettingsCard = () => `<div data-scroll-settings-card style="width:mi
   + `</div>`;
 
 /** The recipe's own code, as the figure's copyable snippet. */
-function scrollSettingsCardCode(): string {
-  return `import { createCard, createList, createScrollField } from 'material';
+export function scrollSettingsCardCode(): string {
+  return `import { createCard, createScrollField } from 'material';
 import 'material/styles/base';
 import 'material/styles/card';
 import 'material/styles/list';
 import 'material/styles/scroll-field';
 
-const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const months = ${JSON.stringify([...SETTINGS_MONTHS])};
 const daysIn = (year, month) => new Date(year, months.indexOf(month) + 1, 0).getDate();
 
 const day = createScrollField({ label: 'Day', values: Array.from({ length: 31 }, (_, i) => String(i + 1)), value: '21' });
 const month = createScrollField({ label: 'Month', values: months, value: 'Oct' });
 const year = createScrollField({ label: 'Year', values: Array.from({ length: 11 }, (_, i) => String(2020 + i)), value: '2025' });
-const list = createList({ ariaLabel: 'Date', items: [{ headline: 'Date', trailing: { type: 'text', content: 'Oct 21, 2025' } }] });
-const row = list.element.querySelector('m-list-item');
 const card = createCard({ variant: 'outlined' });
 
-// The row reads the fields' value; the days follow the month, leap years included.
+// A row that reads the fields' value; the days follow the month, leap years included.
+const row = document.createElement('m-list-item');
+row.setAttribute('headline', 'Date');
+row.setAttribute('trailing-text', 'Oct 21, 2025');
+const list = document.createElement('m-list');
+list.setAttribute('aria-label', 'Date');
+list.append(row);
 const readout = () => \`\${month.getValue()} \${day.getValue()}, \${year.getValue()}\`;
 const syncDays = () => {
   const days = daysIn(Number(year.getValue()), month.getValue());
@@ -999,7 +1003,7 @@ for (const field of [day, month, year]) {
   });
 }
 
-card.element.append(list.element, day.element, month.element, year.element);
+card.element.append(list, day.element, month.element, year.element);
 document.body.append(card.element);
 `;
 }
