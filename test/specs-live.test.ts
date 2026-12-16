@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { validateHead, validateTokenExport, type LiveHeadCounts } from '../src/server/specs-live';
-import { componentTokens, liveHead, setSpecsRoot } from '../src/server/specs-tokens';
+import { componentTokens, directoryTokens, liveHead, setSpecsRoot, tokenCoverage } from '../src/server/specs-tokens';
 import { componentTokenCoverage, specsComponent, specsCoverage, specsIndex, specsList, specsRows } from '../src/server/specs';
 import { pullSpecsLive } from '../scripts/specs-live';
 
@@ -269,6 +269,55 @@ describe('pullSpecsLive', () => {
     const missingListed = await pullSpecsLive({ source, root, log: line => logs.push(line) });
     expect(missingListed.status).toBe('failed');
     expect(JSON.parse(readFileSync(join(root, '.specs-live/current/head.json'), 'utf8')).material.commit).toBe(COMMIT_B);
+  });
+});
+
+describe('global export key accounting', () => {
+  function sharedExport(buttonStatus: string, splitStatus: string) {
+    const root = makeTempDir('specs-global-shared');
+    cleanupDirs.push(root);
+    const dir = join(root, 'data/specs/m3-tokens');
+    const key = 'md.comp.button.elevated.container.color';
+    writeExport(dir, { tokens: [sampleToken(key, buttonStatus)], includeHead: false });
+    const split = { ...sampleToken(key, splitStatus), component: 'split-button' };
+    writeFileSync(join(dir, 'split-button-family.json'), JSON.stringify({ schema: 4, family: 'split-button', tokens: [split] }));
+    setSpecsRoot(root);
+    return dir;
+  }
+
+  test('a shared match/NA key counts once as match; component rows keep their states', () => {
+    const dir = sharedExport('match', 'not-applicable');
+    const tokens = directoryTokens(dir);
+    expect(tokens).toHaveLength(1);
+    expect(tokens[0]!.owner).toBe('buttons');
+    expect(tokenCoverage(tokens, 'material')).toMatchObject({ rawTotal: 1, total: 1, match: 1, notApplicable: 0 });
+    expect(componentTokens('button')!.tokens[0]!.implementations.material!.status).toBe('match');
+    expect(componentTokens('split-button')!.tokens[0]!.implementations.material!.status).toBe('not-applicable');
+  });
+
+  test('a non-owner measurement wins over the canonical owner exclusion', () => {
+    const tokens = directoryTokens(sharedExport('not-applicable', 'match'));
+    expect(tokens).toHaveLength(1);
+    expect(tokens[0]!.owner).toBe('buttons');
+    expect(tokens[0]!.components).toEqual(['button']);
+    expect(tokenCoverage(tokens, 'material')).toMatchObject({ total: 1, match: 1, notApplicable: 0 });
+  });
+
+  test('canonical ownership follows the key stem, not file order, with alphabetical fallback', () => {
+    const dir = sharedExport('match', 'not-applicable');
+    const shared = sampleToken('md.comp.zeta.container.height');
+    for (const family of ['alpha', 'zeta']) writeFileSync(join(dir, `${family}-family.json`), JSON.stringify({ schema: 4, tokens: [{ ...shared, component: family }] }));
+    const unowned = { ...shared, key: 'md.comp.other.container.height' };
+    for (const family of ['alpha', 'zeta']) {
+      const path = join(dir, `${family}-family.json`);
+      const data = JSON.parse(readFileSync(path, 'utf8'));
+      data.tokens.push({ ...unowned, component: family });
+      writeFileSync(path, JSON.stringify(data));
+    }
+    const tokens = directoryTokens(dir);
+    expect(tokens.find(t => t.key === shared.key)!.owner).toBe('zeta');
+    expect(tokens.find(t => t.key === unowned.key)!.owner).toBe('alpha');
+    expect(tokens).toHaveLength(3);
   });
 });
 
