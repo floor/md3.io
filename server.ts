@@ -14,6 +14,7 @@ import { rewriteLocalPhotos } from './src/server/photos';
 import { HtmlCache, htmlCacheKey, isCacheableHtmlResponse } from './src/server/html-cache';
 import { root, componentName, documentMeta, docHref, guideAt, movedDoc, docSlugs, guideGroups, isGuide, renderDocument, renderInstall, developDrawer, developOrder, developOverviewGroups, stylesGuides, isStylesGuide, frameworkCards, frameworkGuides, frameworkGuideHref, frameworksPath, frameworkNavigationBoot } from './src/server/content';
 import { themes } from './src/shared/button';
+import { SCENE_WIDTH } from './src/shared/hero-scene';
 import { components, componentDeprecations, componentIcons, componentSlugs, isComponent } from './src/shared/components';
 import { addons, addonSlugs, addonsPublic, isAddon, playgroundHref } from './src/shared/addons';
 import { componentSpecsPublic, isHiddenComponent, isHiddenPath, playgroundPublic, scaffoldPublic, stylesPublic, specsPublic } from './src/shared/visibility';
@@ -398,6 +399,11 @@ function specsHeader(current: SpecsTab): string {
     + tabs;
 }
 
+// Fit a non-playground hero scene to its tile at parse time (paired with the
+// ResizeObserver fit in src/client/site-content.ts; both use SCENE_WIDTH from
+// src/shared/hero-scene.ts) so its first paint already has its final scale.
+const heroSceneFitScript = `<script>(s=>{const{width:w,height:h}=s.getBoundingClientRect();if(!w||!h)return;const b=Math.min(${SCENE_WIDTH},w),k=w/b;s.style.setProperty('--scene-width',\`\${b}px\`);s.style.setProperty('--scene-height',\`\${h/k}px\`);s.style.setProperty('--scene-scale',String(k));})(document.currentScript.parentElement);</script>`;
+
 function componentHeader(slug: string, current: ComponentTab): string {
   const component = components[slug as keyof typeof components];
   const deprecation = componentDeprecations[slug as keyof typeof componentDeprecations];
@@ -409,7 +415,7 @@ function componentHeader(slug: string, current: ComponentTab): string {
     // its overview card (a demo app bar's headline is not a heading of this page).
     + `<div class="component-hero__visual"><div class="page-hero__art" aria-hidden="true" data-seed="${escapeHtml(slug)}"></div>`
     // A page whose JSON declares a hero shows it as a playground (data/overview/<slug>.json).
-    + `<div class="component-hero__scene${hero ? ' component-hero__scene--playground' : ''}">${hero ?? catalogVisuals[slug as keyof typeof catalogVisuals].replaceAll('<h1 part="headline"', '<h1 part="headline" role="presentation"')}</div></div></header>`
+    + `<div class="component-hero__scene${hero ? ' component-hero__scene--playground' : ''}">${hero ?? catalogVisuals[slug as keyof typeof catalogVisuals].replaceAll('<h1 part="headline"', '<h1 part="headline" role="presentation"')}</div>${hero ? '' : heroSceneFitScript}</div></header>`
     + tabs;
 }
 
