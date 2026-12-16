@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { describe, expect, test } from 'bun:test';
 import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -13,6 +14,10 @@ import { addonsPublic, isHiddenComponent, playgroundPublic, stylesPublic } from 
 
 
 const get = (path: string) => handleRequest(new Request(`http://localhost${path}`));
+const SHARE_ALT = 'material: Material 3 Expressive, today. One library, every stack. Small and ultra fast by design. Maintained by teams of AI agents.';
+const shareFile = readFileSync(join(import.meta.dir, '../public/og-image.png'));
+const shareVersion = createHash('sha256').update(shareFile).digest('hex').slice(0, 8);
+const shareImage = `https://md3.io/og-image.png?v=${shareVersion}`;
 const jsonLd = (html: string) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]!));
 
 describe('sitemap and robots', () => {
@@ -50,15 +55,27 @@ describe('page head', () => {
       '<link rel="canonical" href="https://md3.io/components/button/develop/" />',
       '<meta property="og:url" content="https://md3.io/components/button/develop/" />',
       '<meta property="og:site_name" content="md3.io" />',
-      '<meta property="og:image" content="https://md3.io/og-image.png" />',
-      '<meta property="og:image:width" content="1200" />',
+      `<meta property="og:image" content="${shareImage}" />`,
+      '<meta property="og:image:width" content="1280" />',
+      '<meta property="og:image:height" content="640" />',
+      `<meta property="og:image:alt" content="${SHARE_ALT}" />`,
       '<meta name="twitter:card" content="summary_large_image" />',
-      '<meta name="twitter:image" content="https://md3.io/og-image.png" />',
+      `<meta name="twitter:image" content="${shareImage}" />`,
+      `<meta name="twitter:image:alt" content="${SHARE_ALT}" />`,
       '<meta name="twitter:title" content="Buttons API and examples – Material Design 3" />',
       '<link rel="icon" href="/favicon.svg" type="image/svg+xml" />',
       '<link rel="apple-touch-icon" href="/apple-touch-icon.png" />',
       '<meta name="theme-color" content="#0c0c10" media="(prefers-color-scheme: dark)" />',
     ]) expect(html).toContain(tag);
+  });
+  test('the home page, the catalog and a component use the fingerprinted share image', async () => {
+    for (const path of ['/', '/components/', '/components/button/']) {
+      const html = await (await get(path)).text();
+      expect(html, path).toContain(`<meta property="og:image" content="${shareImage}" />`);
+      expect(html, path).toContain(`<meta name="twitter:image" content="${shareImage}" />`);
+      expect(html, path).toContain(`<meta property="og:image:alt" content="${SHARE_ALT}" />`);
+      expect(html, path).toContain(`<meta name="twitter:image:alt" content="${SHARE_ALT}" />`);
+    }
   });
   test('a front matter description replaces the summary as the meta description', async () => {
     const html = await (await get('/develop/architecture/')).text();
@@ -105,7 +122,12 @@ describe('internal routes, errors and images', () => {
     }
     // A PNG's width and height are the IHDR chunk's first two fields.
     const size = async (path: string) => { const png = Buffer.from(await (await get(path)).arrayBuffer()); return [png.readUInt32BE(16), png.readUInt32BE(20)]; };
-    expect(await size('/og-image.png')).toEqual([1200, 630]);
+    expect(await size('/og-image.png')).toEqual([1280, 640]);
+    const queried = await get(`/og-image.png?v=${shareVersion}`);
+    expect(queried.status).toBe(200);
+    expect(queried.headers.get('Content-Type')).toBe('image/png');
+    expect(Buffer.compare(Buffer.from(await queried.arrayBuffer()), shareFile)).toBe(0);
+    expect((await get('/og-image.png?other=1')).status).toBe(200);
     expect(await size('/apple-touch-icon.png')).toEqual([180, 180]);
     // One source: favicon.svg is the rail's Home icon as scripts/brand-images.ts drew it (the owner, 2026-12-02).
     const favicon = await (await get('/favicon.svg')).text();
