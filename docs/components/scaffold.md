@@ -248,6 +248,56 @@ With a framework's server rendering, import that entry in the server process as 
 ([Server rendering](server-rendering.md)). The second argument goes through your
 [markup policy](markup.md); without one it is written as it is, so escape what users wrote.
 
+## Custom widths before upgrade
+
+Before a hand-written `<m-scaffold>` upgrades, the stock stylesheet uses its default
+breakpoints. For custom widths on first paint, load the published
+`material/styles/scaffold` and `material/elements/preupgrade.css` stylesheets.
+Place the container rule after both, in the page head or in a linked stylesheet.
+
+This list-detail layout uses `two-pane-min-width="780"`, `fixed-pane-width="340"`
+and `navigation="auto"`. The list and detail panes sit side by side from 780 px.
+Between 780 and 839 px, the bottom navigation bar stays visible and the leading
+rail stays hidden. The rules change the pane grid and navigation together.
+
+```css
+@container mtrl-preupgrade-scaffold (780px <= width < 840px) {
+  m-scaffold[layout="list-detail"][two-pane-min-width="780"][fixed-pane-width="340"]:not(:defined) > [slot="list"] {
+    display: block;
+    flex: 0 0 340px;
+    margin-inline: var(--mtrl-scaffold-margin-start) 24px;
+    grid-column: 2;
+    inline-size: 340px;
+  }
+
+  m-scaffold[layout="list-detail"][two-pane-min-width="780"][fixed-pane-width="340"]:not(:defined) > [slot="detail"] {
+    display: block;
+    flex: 1 1 0;
+    margin-inline: 0 var(--mtrl-scaffold-margin-end);
+    grid-column: 3;
+  }
+
+  m-scaffold[layout="list-detail"][two-pane-min-width="780"][fixed-pane-width="340"][navigation="auto"]:not(:defined) > [slot="leading"] {
+    display: none;
+  }
+
+  m-scaffold[layout="list-detail"][two-pane-min-width="780"][fixed-pane-width="340"][navigation="auto"]:not(:defined) > [slot="bottom"] {
+    display: block;
+  }
+}
+```
+
+The query follows the scaffold's container width. Its margins and grid columns
+respect the inherited CSS direction. Use literal lengths in the query and match
+the attribute values exactly, including their spelling. To adapt this example,
+add rules for each width band where the pane count, pane width or navigation mode
+differs from the stock styles. Use `:not([fixed-pane-width])` to match markup
+that omits that attribute.
+
+These rules stop applying when the element is defined, and the scaffold resumes
+its normal layout. Other layouts need their own rules. The stock pre-upgrade rail
+height and split-pane bottom-bar position can still differ after upgrade.
+
 ## Configuration
 
 | Option | Attribute | Type | Default |
