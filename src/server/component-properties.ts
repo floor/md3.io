@@ -22,7 +22,7 @@ import { serverRender } from './server-render';
 import { carouselPhoto, carouselPhotoUrl, carouselPhotos, type CarouselVariant } from '../shared/carousel-photos';
 import { photoFilter } from '../shared/photo-filter';
 import { renderPlaygrounds, type PlaygroundTools } from '../client/components/playground/render';
-import { renderFrame, resolveLayout } from '../client/components/playground/layouts';
+import { renderFrame, resolveLayout, type PlaygroundLayout } from '../client/components/playground/layouts';
 import { validatePlaygroundPage, type PlaygroundPageSpec, type PlaygroundValueSpec } from '../client/components/playground/schema';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -210,7 +210,7 @@ const quoted = (text: string) => `'${text.replace(/\\/g, '\\\\').replace(/'/g, "
  * at most, alone as M3's are (each named by its alt text), `height` tall (200px), then what the screen adds below. Its code is the whole
  * screen: the carousel's own generated code first, then the parts below, appended in order.
  */
-function carouselScreen(slug: string, settings: Record<string, unknown>, below: { markup: string; code: string; imports: string[]; parts: string[] }) {
+function carouselScreen(slug: string, settings: Record<string, unknown>, below: { markup: string; code: string; imports: string[]; parts: string[] }, frame?: PlaygroundLayout) {
   const { layout, photos, count, height = 200, ...options } = settings as { layout: CarouselVariant; photos?: number[]; count?: number; height?: number };
   const { markup, config } = elementOf(slug, { ...options, ...(layout === 'multi-browse' ? {} : { variant: layout }), ariaLabel: 'Places to explore',
     slides: overviewPhotos(layout, photos).slice(0, count).map(photo => ({ image: carouselPhotoUrl(layout, photo.id), alt: `${photo.title}, ${photo.location}` })) });
@@ -220,7 +220,11 @@ function carouselScreen(slug: string, settings: Record<string, unknown>, below: 
     .replace(/carousel\.element\.style\.height = [^\n]*\n/, `carousel.element.style.height = '${height}px';\n`)
     .replace(/document\.body\.append\(carousel\.element\);\n?$/, '')
     + below.code + `\ndocument.body.append(${['carousel.element', ...below.parts].join(', ')});\n`);
-  return { config, vanilla, markup: `<div class="property-app property-app--carousel">${markup.replace(/ style="[^"]*"/, ` style="height: ${height}px"`)}${below.markup}</div>` };
+  // Its width on the element: the server lays its items out at the width it is written (material/ssr, the carousel's
+  // authored-width preview), so the first paint is the upgraded one (the owner, 2026-12-17: the header's photos moved
+  // on load). The phone's screen, less its 8px frame each side and the carousel's 16px margins (catalog.css).
+  const width = frame?.frame === 'phone' && frame.width ? frame.width - 2 * 8 - 2 * 16 : 0;
+  return { config, vanilla, markup: `<div class="property-app property-app--carousel">${markup.replace(/ style="[^"]*"/, ` style="${width ? `width: ${width}px; ` : ''}height: ${height}px"`)}${below.markup}</div>` };
 }
 /** A figure drawn by a catalog script (src/client/catalog), from its code's options; its scene is what is no option. */
 const figureOf = (slug: string, config: Record<string, unknown>, scene?: Record<string, unknown>) =>
@@ -441,7 +445,7 @@ const scaffoldScreen = (settings: ScaffoldScreen): Made => {
   const camelLabels = Object.fromEntries(Object.entries(labels[layout]!).map(([name, value]) => [name.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase()), value]));
   return { config: { layout, ...camelLabels, ...(pane ? { pane } : {}) }, markup: `<div class="property-device property-device--scaffold property-device--${device}${near ? ' property-device--near' : ''}${small ? ' property-device--small' : ''}"><div class="property-device__screen scaffold-screen">${statusBar}${scaffold}</div></div>`, vanilla };
 };
-const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>, options: Record<string, unknown>) => Made> = {
+const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>, options: Record<string, unknown>, layout?: PlaygroundLayout) => Made> = {
   // The component as it is, its options the settings: one, or several in a row.
   element: (slug, settings) => elementOf(slug, settings),
   // A live <m-scroll-field> element for the Scroll fields Accessibility tab figures.
@@ -478,7 +482,7 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
   },
   // A maps app's saved places (as M3's carousel figure): a carousel of photos over the visitor's lists, each a material
   // list row with its icon and a menu.
-  'carousel-lists': (slug, settings) => {
+  'carousel-lists': (slug, settings, _options, layout) => {
     const { title, rows, ...options } = settings as { title: string; rows: string[][] };
     const icon = (name: string) => symbols[name as keyof typeof symbols];
     const items = rows.flatMap(([headline, supporting, symbol], at) => [
@@ -500,10 +504,10 @@ ${rows.map(([headline, supporting, symbol], at) => `${at ? "    { kind: 'divider
   ],
 });
 `,
-    });
+    }, layout);
   },
   // Places at a glance (as M3's hero carousel figure): the carousel, and a text button under it to show them all.
-  'carousel-show-all': (slug, settings) => {
+  'carousel-show-all': (slug, settings, _options, layout) => {
     const { action, ...options } = settings as { action: string };
     return carouselScreen(slug, options, {
       markup: `<div class="property-app__actions">${m('button', { variant: 'text' }, escape(action))}</div>`,
@@ -511,7 +515,7 @@ ${rows.map(([headline, supporting, symbol], at) => `${at ? "    { kind: 'divider
       code: `
 const showAll = createButton({ text: ${quoted(action)}, variant: 'text' });
 `,
-    });
+    }, layout);
   },
   // An app's list, filling its screen.
   'list-screen': (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-app">${markup}</div>` }; },
@@ -836,9 +840,10 @@ function makeValue(slug: string, value: PlaygroundValueSpec): Made {
   if (!value.content) return { markup: '' };
   const template = TEMPLATES[value.content.template];
   if (!template) throw new Error(`data/overview/${slug}.json: no template ${value.content.template}`);
-  const made = template(slug, value.content, value.config ?? {});
+  const layout = value.layout ? resolveLayout(value.layout) : undefined;
+  const made = template(slug, value.content, value.config ?? {}, layout);
   if (!value.preview) return made;
-  const shown = template(slug, { ...value.content, ...value.preview.set }, { ...value.config, ...value.preview.set });
+  const shown = template(slug, { ...value.content, ...value.preview.set }, { ...value.config, ...value.preview.set }, layout);
   return { ...made, markup: shown.markup };
 }
 /** Every figure of a component with its code's element, for the check that they are the same (test/playground.test.ts). */
