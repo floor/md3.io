@@ -51,7 +51,9 @@ export function firstFit(block: HTMLElement, fit: (block: HTMLElement) => unknow
   // A catalog figure is drawn by its script and does not size a photo already in the frame. Any other undrawn
   // component, or a figure with nothing drawn and no photo, waits for that script so it is not shown bare.
   // A photo already in the frame, with nothing undrawn except a catalog placeholder, does not need the module graph.
-  const photoReady = !!block.querySelector('img') && undrawn.every(node => node.localName.startsWith('md3-catalog-'));
+  // A drawn component's photos are in its shadow root (a carousel's slides): they are in the frame as well.
+  const photo = !!block.querySelector('img') || components.some(node => !!node.shadowRoot?.querySelector('img'));
+  const photoReady = photo && undrawn.every(node => node.localName.startsWith('md3-catalog-'));
   if (undrawn.length && !photoReady) return;
   const sheets = components.flatMap(node => node.shadowRoot ? [...node.shadowRoot.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')] : []);
   // A sheet that never loads must not hide the figure for ever.

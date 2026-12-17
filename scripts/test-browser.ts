@@ -77,7 +77,7 @@ const SINGLES: [string, number][] = [
   ['check-checkbox', 16], ['check-selection', 74], ['check-navigation-components', 44],
   ['check-navigation', 66], ['check-containment', 31], ['check-communication', 59],
   ['check-search', 8], ['check-styles', 27], ['check-docs', 110],
-  ['check-scenarios', 100], ['check-home-release', 35], ['check-next-preview', 32],
+  ['check-scenarios', 100], ['check-home-release', 35], ['check-next-preview', 32], ['check-carousel-first-paint', 12],
 ];
 const ACCESSIBILITY_SECONDS = 923, ACCESSIBILITY_SHARDS = 6;
 const TABS_SECONDS = 429, TABS_BATCH_SIZE = 6;
