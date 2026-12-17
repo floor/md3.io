@@ -584,6 +584,8 @@
 .hero__install { width: min(100%, 440px); margin: 28px auto 0; text-align: left; }
 .hero__install .doc-install { margin: 0; }
 .hero__release { display: block; margin-bottom: 12px; }
+/* The release buttons name versions: the mono face (the owner, 2026-12-18), through the plain typeface an xs button's label reads. */
+.hero__release { --mtrl-ref-typeface-plain: var(--font-mono); }
 
 
 
