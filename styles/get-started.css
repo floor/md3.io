@@ -45,6 +45,8 @@
 .start-section .start-cards { grid-template-columns: minmax(0, 1fr); }
 .start-install { margin-bottom: 24px; }
 .start-install .hero__release { display: block; margin-bottom: 16px; }
+/* The release buttons name versions: the mono face (the owner, 2026-12-18), through the plain typeface an xs button's label reads. */
+.start-install .hero__release { --mtrl-ref-typeface-plain: var(--font-mono); }
 .start-wave { display: block; align-self: center; margin-inline: auto; width: 112px; height: 12px; margin-top: 64px; fill: none; stroke: var(--mtrl-sys-color-inverse-primary); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 /* On a wide screen the page follows m3.material.io/get-started as the owner's captures of it show
    (2026-12-03): the header 80% of the screen's height (the owner), each section the screen's height, the header's words in its middle, each
