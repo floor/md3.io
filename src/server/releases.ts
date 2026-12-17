@@ -13,9 +13,39 @@ const versions: Partial<Record<string, string>> = {};
 const installed = (() => {
   try { return (JSON.parse(readFileSync(resolve(import.meta.dir, '../../node_modules/material/package.json'), 'utf8')) as { version?: string }).version; } catch { return undefined; }
 })();
-/** The version npm installs for a release, when known. */
+// The preview's build: the last merge next.md3.io runs, material built from its next branch's tip, not npm's daily
+// next tag (the owner, 2026-12-17: "the chip on md3.io should show the last merged"; "next.md3.io do not use npm tag
+// next"). Read from the md3-preview marker its pages carry (next-preview.ts); the preview site sets its own.
+let previewBuild: string | undefined;
+const PREVIEW_ORIGIN = process.env.MD3_PREVIEW_ORIGIN || 'https://next.md3.io';
+/** The material build named by a preview page's marker, `<meta name="md3-preview" content="material <version>; next <sha>">`. */
+export function previewBuildOf(html: string): string | undefined {
+  const version = /<meta name="md3-preview" content="material ([^;"]+);/.exec(html)?.[1];
+  return version && semver.test(version) ? version : undefined;
+}
+/** The preview site names its own build (server.ts, from its metadata). */
+export function setPreviewBuild(version: string | undefined): void {
+  previewBuild = version && semver.test(version) ? version : undefined;
+}
+/** The version a release shows: Stable npm's latest, Preview the build next.md3.io runs (npm's next tag until it is known). */
 export const releaseVersion = (id: string): string | undefined =>
-  versions[id] ?? (id === 'latest' && installed && /^\d+\.\d+\.\d+$/.test(installed) ? installed : undefined);
+  (id === 'next' ? previewBuild : undefined) ?? versions[id] ?? (id === 'latest' && installed && /^\d+\.\d+\.\d+$/.test(installed) ? installed : undefined);
+
+/** Reads the build next.md3.io runs. Not on the preview site itself, which knows it. */
+export async function refreshPreviewBuild(onChange?: () => void): Promise<void> {
+  if (process.env.MD3_PREVIEW) return;
+  try {
+    // A query of its own each time: the page, not a copy an edge cache kept.
+    const response = await fetch(`${PREVIEW_ORIGIN}/?build=${Date.now()}`, { signal: AbortSignal.timeout(8000), headers: { accept: 'text/html' } });
+    if (!response.ok) return;
+    const version = previewBuildOf(await response.text());
+    if (!version || version === previewBuild) return;
+    previewBuild = version;
+    onChange?.();
+  } catch {
+    // Unreachable: keep the build already known.
+  }
+}
 
 export async function refreshReleases(onChange?: () => void): Promise<void> {
   let changed = false;
@@ -43,7 +73,9 @@ export function isNewer(a: string, b: string): boolean {
 /** The releases a reader can choose: both, always (the owner, 2026-12-05: "do not remove the preview"). */
 export const offeredReleases = () => RELEASES;
 
-/** Refresh npm's tags every ten minutes after the startup read. */
+/** Refresh npm's tags every ten minutes after the startup read, and the preview's build every two minutes
+ *  (next.md3.io's updater runs every two). */
 export function watchReleases(onChange: () => void): void {
   setInterval(() => refreshReleases(onChange), 600_000).unref();
+  setInterval(() => refreshPreviewBuild(onChange), 120_000).unref();
 }
