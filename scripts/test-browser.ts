@@ -74,7 +74,7 @@ const task = (script: string, seconds: number, extra: Partial<Task> = {}): Task 
 const SINGLES: [string, number][] = [
   ['check-colour-lab', 14], ['check-browser', 248], ['check-site-navigation', 297],
   ['check-catalog', 89], ['check-playgrounds', 40], ['check-actions', 54],
-  ['check-checkbox', 16], ['check-selection', 74], ['check-navigation-components', 44],
+  ['check-checkbox', 16], ['check-selection', 74], ['check-navigation-components', 44], ['check-docked-drawer', 12],
   ['check-navigation', 66], ['check-containment', 31], ['check-communication', 59],
   ['check-search', 8], ['check-styles', 27], ['check-docs', 110],
   ['check-scenarios', 100], ['check-home-release', 35], ['check-next-preview', 32],

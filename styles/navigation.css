@@ -402,6 +402,11 @@ body {
     }
 }
 .site-rail-drawer[data-instant] { transition: none !important; }
+/* Docked on arrival: the server sends the page's section drawn in the shell's drawer (data-arrival), so it is there
+   in the first frame, before site-navigation.ts opens it (the owner, 2026-12-17). Narrower, it stays closed. */
+@media (scripting: enabled) and (min-width: 1600px) and (hover: hover) {
+    body:has(:is(.component-list, #sidebar) m-drawer) .site-rail-drawer[data-arrival] { visibility: visible; transform: none; transition: none; }
+}
 /* The page follows the drawer: in as it docks, out as it leaves, with the drawer's own timing. */
 @media (scripting: enabled) and (min-width: 840px) and (hover: hover) {
     .layout-main { transition: margin-inline-start 200ms cubic-bezier(0.3, 0, 0.8, 0.15); }

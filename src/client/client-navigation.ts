@@ -20,7 +20,8 @@ let renderedURL = location.href;
 let navigatingURL: string | null = null;
 let cancelDwell = () => {};
 let request: AbortController | undefined;
-let persistentDrawer = document.querySelector<Drawer>('m-drawer.site-drawer');
+// The page's own section drawer, not the shell's docked one (.site-rail-drawer, sent drawn too, and first in the page).
+let persistentDrawer = document.querySelector<Drawer>('m-drawer.site-drawer:not(.site-rail-drawer m-drawer)');
 const drawerStates = new Map<string, { expanded: string[]; scroll: number }>();
 type Drawer = HTMLElement & { value: string; getExpandedSections?(): string[]; expandSection?(id: string): void };
 const key = () => api?.currentEntry?.key ?? fallbackKey;

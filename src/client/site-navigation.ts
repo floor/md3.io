@@ -279,9 +279,16 @@ function initRailDrawer(rail: HTMLElement, life: PageLifecycle) {
   });
   if (docked() && !keptSection) {
     // Already docked on arrival: it is simply there, with no slide.
+    // The server sent it drawn (data-arrival): open now holds it, then the marker goes.
     if (!drawerPanel.hasAttribute('data-open')) drawerPanel.setAttribute('data-instant', '');
-    void show(homeSection()).then(() => requestAnimationFrame(() => drawerPanel.removeAttribute('data-instant')));
-  } else if (wide.matches && !keptSection) hide();
+    void show(homeSection()).then(() => requestAnimationFrame(() => {
+      drawerPanel.removeAttribute('data-instant');
+      drawerPanel.removeAttribute('data-arrival');
+    }));
+  } else {
+    drawerPanel.removeAttribute('data-arrival');
+    if (wide.matches && !keptSection) hide();
+  }
   // Arrived from a rail click: the drawer stays, as the page changed beside it.
   if (keptSection) {
     const kept = keptSection;
