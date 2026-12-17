@@ -108,6 +108,12 @@ function makeFixtureExport(dir: string, overrides?: { totals?: Record<string, un
   writeFileSync(resolve(dir, 'head.json'), JSON.stringify(head));
 }
 
+// The Overview's status table (the owner, 2026-12-16): a status's count, as its row or group line shows it.
+const statusCount = (html: string, label: string): number | null => {
+  const match = html.match(new RegExp(`<span(?: class="token-(?:group|row)__name")?>${label}</span><span class="specs-status__num">([\\d,]+)</span>`));
+  return match?.[1] ? Number(match[1].replaceAll(',', '')) : null;
+};
+
 describe('every Specs page reads one export and agrees on all shared figures', () => {
   test('Overview, Coverage, Matrix and Component Specs tabs share totals.json figures and linked commit/date', () => {
     const root = mkdtempSync(resolve(tmpdir(), 'specs-one-export-'));
@@ -125,36 +131,19 @@ describe('every Specs page reads one export and agrees on all shared figures', (
       const buttonTab = specsComponent('button')!.html;
 
       // 1. Every page shows the exact same linked commit and export/measurement dates (never unlabeled export-as-measured).
-      for (const page of [overview, coverage, matrix, buttonTab]) {
+      // Coverage lost its cards (the owner, 2026-12-17) and names no commit; the Overview writes it under its table.
+      expect(coverage).not.toContain('ddddddd');
+      for (const page of [overview, matrix, buttonTab]) {
         expect(page).toContain(COMMIT_LINK);
-        expect(page).toContain('Exported 13 December 2026 · measured 1 December 2026');
+        expect(page).toMatch(/[Ee]xported 13 December 2026 · measured 1 December 2026/);
         expect(page).not.toContain('Measured 13 December 2026');
         expect(page).not.toContain('ddddddd');
       }
 
-      // 2. Overview, Coverage, and Matrix all read headline token counts verbatim from totals.json.
-      for (const page of [overview, coverage]) {
-        expect(page).toContain('<div class="matrix-card__figure">4,488</div>');
-        expect(page).toContain('3,699 <span>of 4,488</span>');
-        expect(page).toContain('3,960 measured');
-        expect(page).not.toContain('3,960 declared');
-        expect(page).toContain('3,667 match');
-        expect(page).toContain('281 unconfirmed');
-        expect(page).toContain('12 differ');
-        expect(page).toContain('87 not measurable');
-        expect(page).toContain('409 not implemented');
-        expect(page).toContain('32 accepted');
-        expect(page).toContain('142 not applicable');
-        expect(page).toContain('51 no value');
-        if (isComposeShown()) {
-          // Compose headline from totals.json.compose
-          expect(page).toContain('833 <span>of 4,488</span>');
-          expect(page).toContain('1,225 declared');
-          expect(page).toContain('354 not compared');
-        } else {
-          expect(page).not.toContain('Compose');
-        }
-      }
+      // 2. The Overview's status table reads the headline token counts verbatim from totals.json.
+      for (const [label, count] of [['Total', 4488], ['Conform', 3699], ['Match', 3667], ['Accepted deviation', 32], ['Unconfirmed', 281], ['Differs', 12],
+        ['Not measurable', 87], ['Not implemented', 409], ['Not applicable to material', 142], ['No value in the spec', 51]] as const) expect(statusCount(overview, label)).toBe(count);
+      if (!isComposeShown()) { expect(overview).not.toContain('Compose'); expect(coverage).not.toContain('Compose'); }
 
       // 3. Matrix shows the exact same totals.json token figures in its masthead, and counts owned rows.
       expect(matrix).toContain('4,488 tokens');
@@ -173,11 +162,9 @@ describe('every Specs page reads one export and agrees on all shared figures', (
         expect(matrix).not.toContain('Compose');
       }
 
-      // 4. Overview grid includes scroll-fields (absent from 3.17.2.json) and shows applicable counts matching Coverage.
-      expect(overview).toContain('Scroll fields');
+      // 4. Coverage includes scroll-fields (absent from 3.17.2.json) and counts applicable tokens only.
       expect(coverage).toContain('Scroll fields');
-      // Button has 3 raw rows (1 not-applicable) -> 2 applicable M3 tokens on BOTH Overview and Coverage.
-      expect(overview).toContain('<p>2 M3 tokens</p>');
+      // Button has 3 raw rows (1 not-applicable) -> 2 applicable M3 tokens.
       expect(coverage).toContain('<span class="component-coverage__total">2</span>');
     } finally {
       setSpecsRoot();
@@ -199,10 +186,12 @@ describe('every Specs page reads one export and agrees on all shared figures', (
       const coverage = specsCoverage().html;
       const matrix = specsList().html;
 
-      for (const page of [overview, coverage, matrix]) {
-        expect(page).toContain('51 no value');
+      expect(statusCount(overview, 'No value in the spec')).toBe(51);
+      expect(matrix).toContain('51 no value');
+      expect(coverage).toMatch(/of \d+ components shown/);
+      for (const page of [overview, matrix]) {
         expect(page).toContain(COMMIT_LINK);
-        expect(page).toContain('Exported 13 December 2026 · measured 1 December 2026');
+        expect(page).toMatch(/[Ee]xported 13 December 2026 · measured 1 December 2026/);
       }
     } finally {
       setSpecsRoot();
@@ -273,13 +262,17 @@ describe('every Specs page reads one export and agrees on all shared figures', (
       noValue: t.excludedNoValue,
     };
 
-    const ov = readHeadline(overview, 'Overview');
-    const cov = readHeadline(coverage, 'Coverage');
     const mat = readHeadline(matrix, 'Matrix', true);
-
-    expect(ov).toMatchObject(expected);
-    expect(cov).toMatchObject(expected);
     expect(mat).toMatchObject(expected);
+    // The Overview's status table carries the same figures (Coverage has no headline since 2026-12-17).
+    const ov = {
+      tokens: statusCount(overview, 'Total'), match: statusCount(overview, 'Match'), differ: statusCount(overview, 'Differs'),
+      unconfirmed: statusCount(overview, 'Unconfirmed'), notYetMeasured: statusCount(overview, 'Not measured yet'),
+      notMeasurable: statusCount(overview, 'Not measurable'), notImplemented: statusCount(overview, 'Not implemented'),
+      accepted: statusCount(overview, 'Accepted deviation'), notApplicable: statusCount(overview, 'Not applicable to material') ?? 0,
+      noValue: statusCount(overview, 'No value in the spec') ?? 0,
+    };
+    expect(ov).toMatchObject(expected);
 
     // Matrix filter chips count owned rows and align with totals.json.
     expect(matrix).toContain(`Not yet confirmed (${t.candidate})`);
@@ -301,10 +294,10 @@ describe('every Specs page reads one export and agrees on all shared figures', (
     // All four pages carry the exact same linked commit from totals.json.
     const commitLink = `https://github.com/floor/material/commit/${totalsJson.material.commit}`;
     const shortSha = totalsJson.material.commit.slice(0, 7);
-    for (const html of [overview, coverage, matrix, buttonTab, splitButtonTab]) {
+    for (const html of [overview, matrix, buttonTab, splitButtonTab]) {
       expect(html).toContain(commitLink);
       expect(html).toContain(`>${shortSha}<`);
-      expect(html).toContain('Exported 15 December 2026');
+      expect(html).toMatch(/[Ee]xported 15 December 2026/);
     }
   });
 

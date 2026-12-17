@@ -32,7 +32,11 @@ describe('Specs reference names', () => {
       expect(html.split(guidelinesFullName)).toHaveLength(2); // in the intro; the reference's card links the guidelines (the owner, 2026-12-06)
       // A component's page and the overview: the reference's card (the owner, 2026-12-07); the other index pages: the facts.
       const component = path.startsWith('/components/') || path === '/specs/' || path === '/specs/coverage/';
-      if (component) expect(html).toMatch(/<div class="matrix-card__figure">[\d,]+<\/div><div class="matrix-card__caption">tokens<\/div>/); // Applicability notes now follow the token figure.
+      // The Overview's status table and Coverage's introduction replace their cards (the owner, 2026-12-16 and 12-17);
+      // a component's page keeps its reference card.
+      if (path === '/specs/') expect(html).toContain('<div class="matrix-panel token-table specs-status">');
+      else if (path === '/specs/coverage/') expect(html).toContain('<p class="specs-intro">');
+      else if (component) expect(html).toMatch(/<div class="matrix-card__figure">[\d,]+<\/div><div class="matrix-card__caption">tokens<\/div>/); // Applicability notes now follow the token figure.
       else expect(html).toMatch(/<dt>Guidelines<\/dt><dd><a [^>]*>Material Design 3</);
       if (isComposeShown()) expect(html.split(composeFullName)).toHaveLength(component ? 2 : 3);
       else expect(stripNotes(html)).not.toContain('Compose');

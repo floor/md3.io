@@ -23,7 +23,9 @@ describe('specs coverage', () => {
     const figures = componentTokenCoverage();
     // All export owners count, including Scroll fields without a component page.
     expect(figures.length).toBe(37);
-    expect(html).toContain('M3 coverage');
+    // An introduction instead of the heading and the two cards (the owner, 2026-12-17).
+    expect(html).toContain('<p class="specs-intro">Coverage counts, for each component, how many of its M3 tokens');
+    expect(html).not.toContain('matrix-impl-card');
     expect(html).toContain('matrix--component-coverage matrix--scripted');
     expect(html).toContain(`of ${figures.length} components shown`);
     expect(html).not.toContain('data-endpoint=');

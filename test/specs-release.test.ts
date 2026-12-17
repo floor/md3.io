@@ -13,11 +13,11 @@ describe('Specs on material 3.17.2', () => {
     const response = await handleRequest(new Request('http://localhost/specs/'));
     const html = await response.text();
     expect(response.status).toBe(200);
-    // The overview counts against M3's tokens, as a component's page (the owner, 2026-12-07).
-    expect(html).toContain('<h3>material 3.19.0</h3><p>Exported 15 December 2026 · measured 13 December 2026 · <a class="text-link" href="https://github.com/floor/material/commit/81d113e8d03522b8d5450deb2b4858e430fec1ae"');
-    // Conformance leads; measured coverage sits below it, before the two count columns.
-    expect(html).toMatch(/[\d,]+ <span>of [\d,]+<\/span><\/div><div class="matrix-card__caption">[\d,]+ measured<\/div><ul class="matrix-card__meta"><li class="matrix-card__col">/);
-    expect(html).toContain('one mark per M3 token');
+    // The Overview's dates line (the owner, 2026-12-16): the export, the measurement, the commit and the M3 spec's update.
+    expect(html).toContain('<p class="specs-overview__dates"><strong>material 3.19.0</strong>, exported 15 December 2026 · measured 13 December 2026 · <a class="text-link" href="https://github.com/floor/material/commit/81d113e8d03522b8d5450deb2b4858e430fec1ae"');
+    // Conformance leads: the status table's first group, then the Methodology.
+    expect(html).toMatch(/<span class="token-group__name">Conform<\/span><span class="specs-status__num">[\d,]+<\/span><span class="specs-status__num">[\d.]+%<\/span>/);
+    expect(html).toContain('id="specs-methodology"');
   });
   test('the default API reports the current data and previous versions remain available', () => {
     expect(specsVersions()[0]).toBe('3.17.2');

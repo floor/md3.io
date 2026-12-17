@@ -55,10 +55,12 @@ describe('the material v3.19.0 owned-keys token export', () => {
     });
     expect(figures.reduce((n, f) => n + f.material.total, 0)).toBe(4538);
     const html = specsIndex([]).html;
-    expect(html).toContain('3,848 <span>of 4,538</span>');
-    expect(html).toContain('4,003 measured');
-    for (const text of ['3,816 match', '53 differ', '134 unconfirmed', '87 not measurable', '142 not applicable', '51 no value', '32 accepted', '416 not implemented']) expect(html).toContain(text);
-    expect(html).not.toMatch(/\d unmeasured\b/);
+    // The Overview's status table (the owner, 2026-12-16): each status's count, groups that add up to the total, and
+    // the tokens outside it in a Not counted group.
+    const row = (label: string, count: string) => expect(html).toMatch(new RegExp(`<span(?: class="token-(?:group|row)__name")?>${label}</span><span class="specs-status__num">${count}</span>`));
+    for (const [label, count] of [['Conform', '3,848'], ['Match', '3,816'], ['Accepted deviation', '32'], ['Not conforming yet', '603'], ['Differs', '53'], ['Unconfirmed', '134'], ['Not implemented', '416'],
+      ['Not measured', '87'], ['Not measured yet', '0'], ['Not measurable', '87'], ['Total', '4,538'], ['Not counted', '193'], ['Not applicable to material', '142'], ['No value in the spec', '51']] as const) row(label, count);
+    expect(html).toContain('value="85"');
     const coverage = specsCoverage().html;
     expect(coverage).toContain('of 37 components shown');
     expect(coverage).toContain('<a href="/components/scroll-fields/specs/">Scroll fields</a>');
@@ -66,24 +68,13 @@ describe('the material v3.19.0 owned-keys token export', () => {
 });
 
 
-test('Overview legends use each actual strip mark once and explain different applicability scopes', () => {
+test('the Overview keeps the summary and the Methodology; Compose stays off it while hidden', () => {
+  // The component cards and their strip legend left the Overview (the owner, 2026-12-17); each component's figures
+  // are on Coverage and its own Specs tab.
   const html = specsIndex([{ id: 'actions', name: 'Actions', items: [{ slug: 'button' }] }]).html;
-  const legend = html.match(/<div class="matrix-legend">([\s\S]*?)<\/ul><\/div>/)![1]!;
-  const marks = (text: string) => [...text.matchAll(/matrix-tick--([^" ]+)/g)].map(match => match[1]!);
-  const stripMarks = [...html.matchAll(/<span class="matrix-strip"[^>]*>([\s\S]*?)<\/span>/g)].flatMap(match => marks(match[1]!));
-  expect(new Set(marks(legend))).toEqual(new Set(stripMarks));
-  expect(marks(legend).length).toBe(new Set(marks(legend)).size);
-  expect(legend).not.toContain('status-dot');
-  expect(legend).not.toContain('not measured or declared yet');
-  if (isComposeShown()) {
-    expect(legend).toContain('Not declared');
-    // Compose counts the same unique M3 tokens as material (the owner, 2026-12-10); a declared value not compared is its own count.
-    expect(html).toContain('835 <span>of 4,538</span>');
-    expect(html).toContain('1,225 declared');
-    expect(html).not.toContain('excluded by material');
-    expect(html).toContain('355 not compared');
-  } else {
-    expect(html).not.toContain('Compose');
-  }
-  expect(html).toContain('53 differ');
+  expect(html).not.toContain('class="matrix-strip"');
+  expect(html).not.toContain('<div class="matrix-legend">');
+  for (const id of ['specs-overview', 'specs-methodology', 'specs-method-sources', 'specs-method-statuses', 'specs-method-teams', 'specs-method-ci']) expect(html).toContain(`id="${id}"`);
+  if (!isComposeShown()) expect(html).not.toContain('Compose');
+  expect(html).toMatch(/<span class="token-row__name">Differs<\/span><span class="specs-status__num">53<\/span>/);
 });
