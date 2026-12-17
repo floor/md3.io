@@ -619,6 +619,9 @@ try {
           const scope = isPhone ? expandPage.locator('#site-nav-dialog') : expandPage.locator('.site-rail-drawer');
           const expandBtn = scope.locator('.site-drawer__expand-all');
           await expandBtn.waitFor();
+          // The docked drawer comes drawn from the server, its button too: measure once the script holds it (its
+          // rows rebuilt, data-arrival gone). check-docked-drawer checks that nothing moves meanwhile.
+          if (!isPhone) await expandPage.waitForFunction(() => { const panel = document.querySelector('.site-rail-drawer'); return !!panel && !panel.hasAttribute('data-arrival') && !!panel.querySelector('m-drawer:defined'); });
           assert.equal(await expandBtn.getAttribute('aria-label'), 'Expand all', `${mode} ${layoutName} ${pageSlug}: starts with Expand all`);
           await assertExpandButtonAlignment(scope, `${mode} ${layoutName} ${pageSlug}`);
 
