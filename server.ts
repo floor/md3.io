@@ -74,7 +74,7 @@ const homeInstall = (): string => {
   const preview = previewContext.getStore();
   const release = preview ? 'next' : 'latest';
   return renderElement('m-chips', { class: 'hero__release', selection: 'single', 'selection-required': true, value: release, 'data-site-release': release, 'aria-label': 'Release site' },
-    offeredReleases().map(({ id, label, icon }) => `<m-chip value="${id}" icon="${readFileSync(resolve(root, `icons/${icon}.svg`), 'utf8').trim().replaceAll('"', '&quot;')}">${escapeHtml([label, id === 'latest' ? releaseVersion(id) : preview?.version].filter(Boolean).join(' '))}</m-chip>`).join(''), renderStyles)
+    offeredReleases().map(({ id, label, icon }) => `<m-chip value="${id}" icon="${readFileSync(resolve(root, `icons/${icon}.svg`), 'utf8').trim().replaceAll('"', '&quot;')}">${escapeHtml([label, releaseVersion(id)].filter(Boolean).join(' '))}</m-chip>`).join(''), renderStyles)
   + renderInstall('material', release)
   // The current site's segment is selected; Preview names the running package.
   // The chosen framework's import under the command, after its logo: an icon button that opens the frameworks' menu,
