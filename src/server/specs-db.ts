@@ -20,7 +20,30 @@ export function buildTokenIndex(entries: TokenIndexRow[]): Database {
   return db;
 }
 
-export interface TokenQuery { q?: string; material?: string[]; compose?: string[]; kinds?: string[]; components?: string[]; offset?: number; limit?: number }
+export type TokenSortColumn = 'position' | 'component' | 'name' | 'key' | 'kind' | 'material' | 'compose';
+export type SortOrder = 'asc' | 'desc';
+
+const TOKEN_SORT_SQL: Record<TokenSortColumn, string> = {
+  position: 'position',
+  component: 'component COLLATE NOCASE',
+  name: 'name COLLATE NOCASE',
+  key: 'key COLLATE NOCASE',
+  kind: 'kind COLLATE NOCASE',
+  material: 'material COLLATE NOCASE',
+  compose: 'compose COLLATE NOCASE',
+};
+
+export interface TokenQuery {
+  q?: string;
+  material?: string[];
+  compose?: string[];
+  kinds?: string[];
+  components?: string[];
+  sort?: TokenSortColumn;
+  order?: SortOrder;
+  offset?: number;
+  limit?: number;
+}
 export function queryTokens(db: Database, query: TokenQuery): { rows: TokenIndexRow[]; total: number; candidate: number; statusCounts: Record<string, number>; groups: Record<string, number> } {
   const where: string[] = [], params: Record<string, string | number> = {};
   // All-components view counts only owned rows so Matrix totals and chips align with totals.json.
@@ -37,7 +60,10 @@ export function queryTokens(db: Database, query: TokenQuery): { rows: TokenIndex
   const from = `FROM tokens${where.length ? ` WHERE ${where.join(' AND ')}` : ''}`;
   const counts = db.prepare(`SELECT count(*) AS n, coalesce(sum(CASE WHEN material = 'candidate' OR compose = 'candidate' THEN 1 ELSE 0 END), 0) AS candidate ${from}`).get(params) as { n: number; candidate: number };
   const total = counts.n;
-  const rows = db.prepare(`SELECT component, token ${from} ORDER BY position LIMIT $limit OFFSET $offset`).all({ ...params, $limit: query.limit ?? 50, $offset: query.offset ?? 0 }) as { component: string; token: string }[];
+  const sortCol = TOKEN_SORT_SQL[query.sort ?? 'position'] ?? TOKEN_SORT_SQL.position;
+  const dir = query.order === 'desc' ? 'DESC' : 'ASC';
+  const orderBy = sortCol === 'position' ? `position ${dir}` : `${sortCol} ${dir}, position ASC`;
+  const rows = db.prepare(`SELECT component, token ${from} ORDER BY ${orderBy} LIMIT $limit OFFSET $offset`).all({ ...params, $limit: query.limit ?? 50, $offset: query.offset ?? 0 }) as { component: string; token: string }[];
   const groups = Object.fromEntries((db.prepare(`SELECT component, count(*) AS n ${from} GROUP BY component`).all(params) as { component: string; n: number }[]).map(row => [row.component, row.n]));
   const statusCounts = Object.fromEntries(['candidate', 'not-yet-measured', 'not-measurable', 'not-applicable'].map(status => [status,
     (db.prepare(`SELECT count(*) AS n ${from}${where.length ? ' AND' : ' WHERE'} (material = $status OR compose = $status)`).get({ ...params, $status: status }) as { n: number }).n]));
