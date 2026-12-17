@@ -1,4 +1,7 @@
 import { createHmac } from 'node:crypto';
+import { mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 import { describe, expect, test } from 'bun:test';
 import {
   buildCommandArgv,
@@ -259,5 +262,74 @@ describe('GitHub webhook HTTP handler', () => {
     expect(runs[0]!.argv).toEqual(['/bin/bash', '/home/floor/md3.io/scripts/deploy-stable.sh', SHA_1]);
     expect(logs.some(l => l.delivery === 'delivery-prod-42' && l.repo === 'floor/md3.io' && l.branch === 'main' && l.sha === SHA_1 && l.outcome === '202 started')).toBe(true);
     expect(JSON.stringify(logs)).not.toContain(SECRET);
+  });
+});
+
+describe('Cross-process deploy locks and pm2 release-safe paths', () => {
+  const repoRoot = resolve(import.meta.dir, '..');
+
+  test('ecosystem.webhook.config.cjs pins cwd and script paths through /home/floor/md3.io, not __dirname', () => {
+    const raw = readFileSync(join(repoRoot, 'ecosystem.webhook.config.cjs'), 'utf8');
+    expect(raw).not.toMatch(/cwd:\s*__dirname/);
+    const config = require(join(repoRoot, 'ecosystem.webhook.config.cjs')) as {
+      apps: { name: string; cwd: string; args: string | string[] }[];
+    };
+    const webhook = config.apps.find(a => a.name === 'md3.io-webhook');
+    const hourly = config.apps.find(a => a.name === 'md3.io-hourly-check');
+    expect(webhook?.cwd).toBe('/home/floor/md3.io');
+    expect(webhook?.args).toBe('/home/floor/md3.io/scripts/webhook-listener.ts');
+    expect(hourly?.cwd).toBe('/home/floor/md3.io');
+  });
+
+  test('deploy-stable.sh and preview-next.sh enforce per-site flock locks and refuse symlinks', async () => {
+    const stableScript = readFileSync(join(repoRoot, 'scripts/deploy-stable.sh'), 'utf8');
+    const previewScript = readFileSync(join(repoRoot, 'scripts/preview-next.sh'), 'utf8');
+    expect(stableScript).toContain('.md3io-stable-deploy.lock');
+    expect(stableScript).toContain('flock -x 8');
+    expect(previewScript).toContain('.md3io-next-preview.lock');
+    expect(previewScript).toContain('PREVIEW_LOCK_WAIT');
+
+    // On Linux (where flock(1) is installed), prove a second caller of deploy-stable.sh blocks until the first releases the lock.
+    if (process.platform === 'linux') {
+      const dir = mkdtempSync(join(tmpdir(), 'md3io-lock-test-'));
+      try {
+        const lockFile = join(dir, '.md3io-stable-deploy.lock');
+        // 1. Symlink lock file is refused immediately.
+        const target = join(dir, 'target');
+        writeFileSync(target, '');
+        symlinkSync(target, lockFile);
+        const sym = Bun.spawnSync(['/bin/bash', join(repoRoot, 'scripts/deploy-stable.sh'), SHA_1], {
+          env: { ...process.env, DEPLOY_DIR: dir },
+        });
+        expect(sym.exitCode).not.toBe(0);
+        expect(sym.stderr.toString()).toContain('symlink');
+        rmSync(lockFile);
+
+        // 2. Second caller waits while first caller holds the per-site flock.
+        const holder = Bun.spawn(
+          ['/bin/bash', '-c', `exec 8<>"$1"; flock -x 8; echo locked; sleep 0.5; echo releasing`, '_', lockFile],
+          { stdout: 'pipe', stderr: 'pipe' },
+        );
+        const reader = holder.stdout.getReader();
+        const firstChunk = await reader.read();
+        reader.releaseLock();
+        expect(new TextDecoder().decode(firstChunk.value)).toContain('locked');
+
+        const t0 = performance.now();
+        // Second caller tries to deploy an invalid SHA after acquiring the lock (proves it waited before running).
+        const waiter = Bun.spawn(['/bin/bash', join(repoRoot, 'scripts/deploy-stable.sh'), 'not-a-sha'], {
+          env: { ...process.env, DEPLOY_DIR: dir },
+          stdout: 'pipe',
+          stderr: 'pipe',
+        });
+        const waiterExit = await waiter.exited;
+        const elapsedMs = performance.now() - t0;
+        await holder.exited;
+        expect(waiterExit).not.toBe(0);
+        expect(elapsedMs).toBeGreaterThanOrEqual(350);
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
+    }
   });
 });

@@ -2,14 +2,16 @@
 // Started once through pm2-admin's systemd daemon as admin (never hand-start PM2):
 //   pm2 start ecosystem.webhook.config.cjs && pm2 save
 // Reusable across floor sites (md3.io, next.md3.io, and future vlist.io / teamcli.io routes).
+// cwd and script paths go through the /home/floor/md3.io symlink (not __dirname) so they survive
+// release switches and keep_three pruning of older md3.io-releases/<sha> directories.
 module.exports = {
   apps: [
     {
       name: "md3.io-webhook",
       script: "bun",
-      args: "scripts/webhook-listener.ts",
+      args: "/home/floor/md3.io/scripts/webhook-listener.ts",
       interpreter: "none",
-      cwd: __dirname,
+      cwd: "/home/floor/md3.io",
       env: {
         NODE_ENV: "production",
         WEBHOOK_HOST: "127.0.0.1",
@@ -27,7 +29,7 @@ module.exports = {
       script: "/bin/bash",
       args: ["-c", "while :; do /bin/bash /home/floor/md3.io/scripts/webhook-hourly-check.sh; sleep 3600; done"],
       interpreter: "none",
-      cwd: __dirname,
+      cwd: "/home/floor/md3.io",
       autorestart: true,
       log_date_format: "YYYY-MM-DD HH:mm:ss",
       merge_logs: true,

@@ -15,6 +15,15 @@ if [[ ! "$site_dir" =~ ^/[A-Za-z0-9._/-]+$ ]] || [[ "$site_dir" =~ (^|/)\.\.(/|$
   exit 1
 fi
 
+# Per-site lock shared by the webhook listener and the hourly safety check (fd 8 avoids deploy-release.sh's fd 9).
+stable_lock="$site_dir/.md3io-stable-deploy.lock"
+if [[ -L "$stable_lock" ]]; then
+  echo "Refusing deploy: stable deploy lock must not be a symlink." >&2
+  exit 1
+fi
+exec 8<>"$stable_lock"
+flock -x 8
+
 sha="${1:-}"
 if [[ -z "$sha" ]]; then
   line=$(git ls-remote --exit-code "$origin" refs/heads/main) || { echo "Cannot read origin/main." >&2; exit 1; }

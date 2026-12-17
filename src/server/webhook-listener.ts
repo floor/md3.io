@@ -38,13 +38,13 @@ export const DEFAULT_WEBHOOK_ROUTES: readonly WebhookRoute[] = [
     repo: 'floor/md3.io',
     branch: 'next',
     site: 'next.md3.io',
-    command: ['/bin/bash', '/home/floor/md3.io-next/scripts/preview-next.sh'],
+    command: ['/usr/bin/env', 'PREVIEW_LOCK_WAIT=1', '/bin/bash', '/home/floor/md3.io-next/scripts/preview-next.sh'],
   },
   {
     repo: 'floor/material',
     branch: 'next',
     site: 'next.md3.io',
-    command: ['/bin/bash', '/home/floor/md3.io-next/scripts/preview-next.sh'],
+    command: ['/usr/bin/env', 'PREVIEW_LOCK_WAIT=1', '/bin/bash', '/home/floor/md3.io-next/scripts/preview-next.sh'],
   },
 ];
 
