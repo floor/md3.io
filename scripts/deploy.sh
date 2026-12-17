@@ -9,6 +9,7 @@
 # Override the host with DEPLOY_HOST, the directory with DEPLOY_DIR.
 # DEPLOY_SITE=next selects next.md3.io for release modes.
 # MATERIAL_TARBALL is an absolute path on the deployment host (prebuild only).
+# DEPLOY_LOCAL=1 runs directly on the deployment host without opening ssh.
 # DRY_RUN=1 prints the remote script and does not open ssh.
 set -euo pipefail
 
@@ -173,10 +174,14 @@ remote=${remote//@@PORT@@/$port}
 remote=${remote//@@TARBALL@@/$tarball}
 
 if [ "${DRY_RUN:-}" = 1 ]; then
-  echo "host: $host"
+  if [ "${DEPLOY_LOCAL:-}" = 1 ]; then echo "host: local (no ssh)"; else echo "host: $host"; fi
   echo "directory: $dir"
   printf '%s\n' "$remote"
   exit 0
 fi
 
-ssh "$host" bash -s <<<"$remote"
+if [ "${DEPLOY_LOCAL:-}" = 1 ]; then
+  bash -s <<<"$remote"
+else
+  ssh "$host" bash -s <<<"$remote"
+fi
