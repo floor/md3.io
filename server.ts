@@ -34,7 +34,7 @@ import { withFigures } from './src/server/accessibility-figures';
 import { accessibilitySpec } from './src/server/accessibility';
 import { HEADER_SCOPE, frameworkChipsRow, linkedStylesheets, materialPanel, panelMarkup, renderStyles, frameworkLogo } from './src/server/playground-panel';
 import { renderElement } from 'material/ssr';
-import { offeredReleases, refreshReleases, releaseVersion, watchReleases } from './src/server/releases';
+import { offeredReleases, refreshPreviewBuild, refreshReleases, releaseVersion, setPreviewBuild, watchReleases } from './src/server/releases';
 import { searchSite } from './src/server/search';
 import { componentSize, treeShaking } from './src/server/sizes';
 import { LAB_SEEDS, LAB_VARIANTS, LAB_SAMPLES, LAB_ROLE_GROUPS } from './src/shared/colour-lab';
@@ -71,7 +71,7 @@ const homeInstall = (): string => {
   const preview = previewContext.getStore();
   const release = preview ? 'next' : 'latest';
   return renderElement('m-chips', { class: 'hero__release', selection: 'single', 'selection-required': true, value: release, 'data-site-release': release, 'aria-label': 'Release site' },
-    offeredReleases().map(({ id, label, icon }) => `<m-chip value="${id}" icon="${readFileSync(resolve(root, `icons/${icon}.svg`), 'utf8').trim().replaceAll('"', '&quot;')}">${escapeHtml([label, id === 'latest' ? releaseVersion(id) : preview?.version].filter(Boolean).join(' '))}</m-chip>`).join(''), renderStyles)
+    offeredReleases().map(({ id, label, icon }) => `<m-chip value="${id}" icon="${readFileSync(resolve(root, `icons/${icon}.svg`), 'utf8').trim().replaceAll('"', '&quot;')}">${escapeHtml([label, releaseVersion(id)].filter(Boolean).join(' '))}</m-chip>`).join(''), renderStyles)
   + renderInstall('material', release)
   // The current site's segment is selected; Preview names the running package.
   // The chosen framework's import under the command, after its logo: an icon button that opens the frameworks' menu,
@@ -752,6 +752,8 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
 }
 /** Metadata is fixed for this process: one registry fetch per preview start. */
 const previewMetadata = await loadPreviewMetadata(process.env.MD3_PREVIEW);
+// The preview site's Preview label is its own build (releases.ts).
+setPreviewBuild(previewMetadata?.version);
 export const createRequestHandler = (
   metadata: PreviewMetadata | null,
   options?: { onRender?: (key: string) => void; cache?: HtmlCache },
@@ -783,7 +785,8 @@ export const createRequestHandler = (
 const processHtmlCache = new HtmlCache();
 export const handleRequest = createRequestHandler(previewMetadata, { cache: processHtmlCache });
 if (import.meta.main) {
-  await refreshReleases();
+  // Both versions before the first page: never a page naming an older preview.
+  await Promise.all([refreshReleases(), refreshPreviewBuild()]);
   const server = Bun.serve({ port: Number(process.env.PORT || 4300), hostname: process.env.HOST || '127.0.0.1', fetch: handleRequest });
   watchReleases(() => processHtmlCache.clear());
   console.log(`md3.io ready at ${server.url}`);
