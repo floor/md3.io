@@ -19,15 +19,16 @@
   <meta property="og:url" content="https://md3.io<%= it.path %>" />
   <meta property="og:title" content="<%= it.title %>" />
   <meta property="og:description" content="<%= it.description %>" />
-  <meta property="og:image" content="https://md3.io/og-image.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="material. The Material component library: Material Design 3 for every framework" />
+  <meta property="og:image" content="<%= it.shareImage %>" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="640" />
+  <meta property="og:image:alt" content="material: Material 3 Expressive, today. One library, every stack. Small and ultra fast by design. Maintained by teams of AI agents." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://md3.io<%= it.path %>" />
   <meta name="twitter:title" content="<%= it.title %>" />
   <meta name="twitter:description" content="<%= it.description %>" />
-  <meta name="twitter:image" content="https://md3.io/og-image.png" />
+  <meta name="twitter:image" content="<%= it.shareImage %>" />
+  <meta name="twitter:image:alt" content="material: Material 3 Expressive, today. One library, every stack. Small and ultra fast by design. Maintained by teams of AI agents." />
   <% (it.jsonLd || []).forEach(json => { %><script type="application/ld+json"><%~ json %></script>
   <% }); %>
   <link rel="preload" href="/fonts/GoogleSans-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
