@@ -46,6 +46,8 @@ try {
   for (const { path, current } of PAGES) {
     // Docked: there before the script, beside the page, then the same once the script holds it.
     const { page, release } = await heldPage(1920, path);
+    // The scripts are held: what is measured is the server's drawer (a missed hold would measure the script's).
+    assert(await page.evaluate(() => !!document.querySelector('.site-rail-drawer[data-arrival]') && !customElements.get('m-drawer')), `${path}: the scripts ran while held: nothing here is the server's drawer`);
     const before = await drawerState(page);
     assert(before?.visible && before.drawn && before.width > 0, `${path} at 1920px: the docked drawer is not drawn before its script: ${JSON.stringify(before)}`);
     assert(before.mainLeft >= before.right - 1, `${path} at 1920px: the page sits under the drawer: ${JSON.stringify(before)}`);
