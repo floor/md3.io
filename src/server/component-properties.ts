@@ -1470,7 +1470,7 @@ const expressiveNote = (slug: string): string => {
     + `<section class="property-note" id="property-expressive" aria-label="Overview"><div class="property-note__body">`
     + `<div class="property-note__points">${note.points}</div>`
     // A page whose JSON declares its glance shows it as a playground; the others, their stage.
-    + `<figure class="property-note__figure">${playgroundFigure(slug, 'glance') ?? `<div class="catalog-visual catalog-visual--${note.kind ?? slug} property-note__stage">${note.stage ?? ''}</div>`}<figcaption>${note.caption}</figcaption></figure></div></section>`;
+    + `<figure class="property-note__figure">${playgroundFigure(slug, 'glance') ?? `<div class="catalog-visual catalog-visual--${note.kind ?? slug} property-note__stage">${serverRender(note.stage ?? '')}</div>`}<figcaption>${note.caption}</figcaption></figure></div></section>`;
 };
 
 // Known issues, at the end of a component's Overview: what M3 recommends that material does not do yet,
@@ -1649,8 +1649,9 @@ export function propertyOverview(slug: string, links: { playground: string; deve
         }),
       })
       : `<div class="catalog-visual catalog-visual--${slug} property-stage${section.stack ? ' property-stage--stack' : ''}${section.menus ? ' property-stage--menus' : ''}">`
-      // As M3's figures: a number under each value, and a legend below the stage.
-      + (section.anatomy || section.single ? section.values.map(value => value.markup).join('')
+      // Inline PROPERTIES sections (not backed by data/overview/*.json, so they bypass valueFigure)
+      // still need serverRender; as M3's figures: a number under each value, and a legend below the stage.
+      + serverRender(section.anatomy || section.single ? section.values.map(value => value.markup).join('')
         : section.values.map(figure).join('')) + `</div>`;
     const legend = section.single ? '' : section.anatomy
       ? `<ol class="property-legend">${section.anatomy.map((part, index) => `<li><span class="property-number" aria-hidden="true">${index + 1}</span>${escape(part)}</li>`).join('')}</ol>`
