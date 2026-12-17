@@ -50,6 +50,7 @@ import { colorGroups, missingGroups, mtrlVersion, pairFor, themeTokens, contrast
 import { CORNER_MAX } from './src/shared/theme-state';
 import { M3_CORNER_SCALE, M3_SHAPE_COUNT } from './src/shared/m3-shape';
 import { SHAPE_LABELS, SHAPE_NAMES, shapePath } from './src/shared/shape-library';
+import { createHash } from 'node:crypto';
 import { readFileSync, existsSync } from 'node:fs';
 import { externalLinksInNewTab } from './src/server/external-links';
 import { jsonForScript, robotsTxt, sitemapXml, structuredData, documentTitle, type ArticleDates } from './src/server/seo';
@@ -266,7 +267,7 @@ function page(path: string, title: string, description: string, template: string
   const current = requestUrl.getStore() ?? new URL(path, 'https://next.md3.io');
   const releaseToolbar = previewToolbar(current.href, preview ? 'next' : 'latest');
   return html(eta.render('base', {
-    preview,
+    preview, shareImage,
     icon, docFigures: data.docFigures === true,
     skipTarget: isComponentDetail ? 'component-content' : 'content',
     // The page's Markdown twin, for AI tools (a guide, or a component's Develop or Accessibility tab).
@@ -527,8 +528,10 @@ const STYLES_FRAME_COMPONENTS = ['app-bar', 'icon-button', 'chips', 'card', 'tex
 const shapeLibrary = SHAPE_NAMES.map(name => ({ name, label: SHAPE_LABELS[name], path: shapePath(name) }));
 const libraryColors = Object.fromEntries(Object.entries(themeTokens).map(([theme, modes]) => [theme, Object.fromEntries((['light', 'dark'] as const).map(mode => [mode, [modes[mode]['primary-container']?.value, modes[mode]['on-primary-container']?.value]]))]));
 const mime: Record<string, string> = { '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.avif': 'image/avif', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8' };
-/** The files browsers and link previews ask for at the root, from public/ (scripts/brand-images.ts makes them). */
+/** The files browsers and link previews ask for at the root, from public/. scripts/brand-images.ts draws the icons. The share image is the adopted card, committed as is. */
 const rootFiles = new Set(['/favicon.ico', '/favicon.svg', '/apple-touch-icon.png', '/og-image.png']);
+/** First 8 hex digits of public/og-image.png, read once at startup. The meta URL carries it as ?v=. */
+const shareImage = `https://md3.io/og-image.png?v=${createHash('sha256').update(readFileSync(resolve(root, 'public/og-image.png'))).digest('hex').slice(0, 8)}`;
 const text = (body: string | null, type: string) => new Response(body, { headers: { ...commonHeaders, 'Content-Type': `${type}; charset=utf-8`, 'Cache-Control': 'public, max-age=3600' } });
 async function routeRequest(request: Request, preview: boolean): Promise<Response> {
   if (!['GET', 'HEAD'].includes(request.method)) return new Response('Method not allowed', { status: 405, headers: { Allow: 'GET, HEAD' } });
@@ -569,6 +572,7 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
     const body = request.method === 'HEAD' ? null : type === 'text/css' && !immutable && !isStockThemeSheet(assetPath) ? minifyCss(await file.text()) : file;
     return new Response(body, { headers: { ...commonHeaders, 'Content-Type': type, 'Cache-Control': cache } });
   }
+  // The path is the pathname, so any query string still serves the file, including the share image's ?v= fingerprint.
   if (rootFiles.has(path)) {
     const file = Bun.file(resolve(root, 'public', path.slice(1)));
     if (!await file.exists()) return new Response('Not found', { status: 404 });
