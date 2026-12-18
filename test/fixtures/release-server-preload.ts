@@ -5,6 +5,8 @@ let refresh: (() => unknown) | undefined;
 
 const originalFetch = globalThis.fetch;
 globalThis.fetch = Object.assign(async (input: Parameters<typeof fetch>[0], init?: RequestInit) => {
+  // The preview's build (releases.ts, refreshPreviewBuild): a page without a marker, so these tests see npm's tags.
+  if (String(input).startsWith('https://next.md3.io/')) return new Response('<!doctype html><html><head></head></html>', { headers: { 'Content-Type': 'text/html' } });
   if (String(input) !== 'https://registry.npmjs.org/-/package/material/dist-tags') return originalFetch(input, init);
   const pending = Promise.withResolvers<Response>();
   answer = pending.resolve;
