@@ -297,7 +297,7 @@ describe('every Specs page reads one export and agrees on all shared figures', (
     for (const html of [overview, matrix, buttonTab, splitButtonTab]) {
       expect(html).toContain(commitLink);
       expect(html).toContain(`>${shortSha}<`);
-      expect(html).toMatch(/[Ee]xported 15 December 2026/);
+      expect(html).toMatch(/[Ee]xported 18 December 2026/);
     }
   });
 

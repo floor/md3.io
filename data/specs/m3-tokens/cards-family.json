@@ -3,15 +3,15 @@
  "family": "cards",
  "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
  "snapshot": "conformance/m3-tokens-all-components-2026-12-08.json",
- "read": "2026-12-13",
+ "read": "2026-12-16",
  "page": "https://m3.material.io/components/cards/specs",
  "activeTokens": 81,
- "materialRef": "v3.19.0",
+ "materialRef": "v3.20.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "81d113e8d03522b8d5450deb2b4858e430fec1ae",
-   "date": "2026-12-13"
+   "version": "f6f3728ebeb8171d2bc7eb3ba1959993f13c8caf",
+   "date": "2026-12-16"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
@@ -901,12 +901,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1155"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "ElevatedCardTokens.IconColor",
@@ -944,12 +942,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "Card paints no token-sized icon of its own. Header and footer actions append caller-supplied content (src/components/card/content.ts:187\u2013197 and 257\u2013267).",
-     "issue": "floor/material#1378"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "ElevatedCardTokens.IconSize",
@@ -1975,12 +1971,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1155"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "FilledCardTokens.IconColor",
@@ -2018,12 +2012,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "Card paints no token-sized icon of its own. Header and footer actions append caller-supplied content (src/components/card/content.ts:187\u2013197 and 257\u2013267).",
-     "issue": "floor/material#1378"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "FilledCardTokens.IconSize",
@@ -3184,12 +3176,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1155"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "OutlinedCardTokens.IconColor",
@@ -3227,12 +3217,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "Card paints no token-sized icon of its own. Header and footer actions append caller-supplied content (src/components/card/content.ts:187\u2013197 and 257\u2013267).",
-     "issue": "floor/material#1378"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "OutlinedCardTokens.IconSize",
@@ -3526,10 +3514,10 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 89,
-  "mappedRows": 86,
+  "rowsWithMaterialValue": 95,
+  "mappedRows": 92,
   "unmappedRows": 3,
-  "materialTokens": 72,
+  "materialTokens": 78,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {
@@ -3543,14 +3531,14 @@
   }
  },
  "counts": {
-  "match": 60,
+  "match": 66,
   "candidate": 12,
   "differs": 0,
   "notYetMeasured": 0,
   "notMeasurable": 0,
-  "notImplemented": 6,
+  "notImplemented": 0,
   "acceptedDeviation": 3,
-  "measured": 72,
+  "measured": 78,
   "denominator": 81,
   "excludedNotApplicable": 0,
   "excludedNoValue": 0

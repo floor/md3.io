@@ -3,15 +3,15 @@
  "family": "switch",
  "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
  "snapshot": "conformance/m3-tokens-all-components-2026-12-08.json",
- "read": "2026-12-13",
+ "read": "2026-12-16",
  "page": "https://m3.material.io/components/switch/specs",
  "activeTokens": 78,
- "materialRef": "v3.19.0",
+ "materialRef": "v3.20.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "81d113e8d03522b8d5450deb2b4858e430fec1ae",
-   "date": "2026-12-13"
+   "version": "f6f3728ebeb8171d2bc7eb3ba1959993f13c8caf",
+   "date": "2026-12-16"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
@@ -810,10 +810,12 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "16px / 24px",
+     "value": null,
      "resolved": null,
-     "status": "differs",
-     "method": "measured"
+     "status": "accepted-deviation",
+     "method": "declared",
+     "reason": "Owner decision of 2026-12-15 (the \"yes to all\" for the switch handle): the handle follows the M3 Switch page's per-state sizes of 16dp unselected, 24dp selected or with icon, and 28dp pressed (https://m3.material.io/components/switch/specs, read 2026-12-15) over the state-free 20dp catalogue token; all state-specific rows match and no 20dp handle state exists. Recorded in #1780.",
+     "issue": "floor/material#1780"
     },
     "compose": {
      "value": null,
@@ -940,10 +942,12 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "16px / 24px",
+     "value": null,
      "resolved": null,
-     "status": "differs",
-     "method": "measured"
+     "status": "accepted-deviation",
+     "method": "declared",
+     "reason": "Owner decision of 2026-12-15 (the \"yes to all\" for the switch handle): the handle follows the M3 Switch page's per-state sizes of 16dp unselected, 24dp selected or with icon, and 28dp pressed (https://m3.material.io/components/switch/specs, read 2026-12-15) over the state-free 20dp catalogue token; all state-specific rows match and no 20dp handle state exists. Recorded in #1780.",
+     "issue": "floor/material#1780"
     },
     "compose": {
      "value": null,
@@ -1931,12 +1935,16 @@
     "orderInSet": 44,
     "stateOrder": 0
    },
-   "value": "md.ref.palette.primary60",
+   "value": "md.sys.color.primary",
    "resolvedValue": null,
-   "colour": null,
+   "colour": {
+    "role": "md.sys.color.primary",
+    "light": "#6750A4",
+    "dark": "#D0BCFF"
+   },
    "shape": null,
    "page": "https://m3.material.io/components/switch/specs",
-   "read": "2026-12-06",
+   "read": "2026-12-15",
    "implementations": {
     "material": {
      "value": "Primary",
@@ -3397,7 +3405,7 @@
   "rowsWithMaterialValue": 80,
   "mappedRows": 80,
   "unmappedRows": 0,
-  "materialTokens": 78,
+  "materialTokens": 76,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {
@@ -3427,12 +3435,12 @@
  "counts": {
   "match": 76,
   "candidate": 0,
-  "differs": 2,
+  "differs": 0,
   "notYetMeasured": 0,
   "notMeasurable": 0,
   "notImplemented": 0,
-  "acceptedDeviation": 0,
-  "measured": 78,
+  "acceptedDeviation": 2,
+  "measured": 76,
   "denominator": 78,
   "excludedNotApplicable": 0,
   "excludedNoValue": 0

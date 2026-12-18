@@ -3,15 +3,15 @@
  "family": "time-pickers",
  "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
  "snapshot": "conformance/m3-tokens-all-components-2026-12-08.json",
- "read": "2026-12-13",
+ "read": "2026-12-16",
  "page": "https://m3.material.io/components/time-pickers/specs",
  "activeTokens": 230,
- "materialRef": "v3.19.0",
+ "materialRef": "v3.20.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "81d113e8d03522b8d5450deb2b4858e430fec1ae",
-   "date": "2026-12-13"
+   "version": "f6f3728ebeb8171d2bc7eb3ba1959993f13c8caf",
+   "date": "2026-12-16"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
@@ -344,7 +344,7 @@
     "material": {
      "value": "LabelMedium",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -715,9 +715,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0",
+     "value": "0.1",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -799,7 +799,7 @@
     "material": {
      "value": "TitleMedium",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1265,9 +1265,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "transparent",
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1490,9 +1490,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "#EFC8D4",
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1580,9 +1580,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "transparent",
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2289,9 +2289,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "transparent",
+     "value": "OnSurface",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2330,9 +2330,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0",
+     "value": "0.08",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2418,7 +2418,7 @@
     "material": {
      "value": "DisplayMedium",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2708,9 +2708,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "DisplayLarge",
+     "value": "\"Google Sans\", Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3000,9 +3000,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "BodySmall",
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3381,7 +3381,7 @@
     "material": {
      "value": "BodyLarge",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4328,7 +4328,7 @@
     "material": {
      "value": "LabelMedium",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4617,9 +4617,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0",
+     "value": "0.1",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4783,7 +4783,7 @@
     "material": {
      "value": "TitleMedium",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -5249,9 +5249,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "transparent",
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -5474,9 +5474,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "#EFC8D4",
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -5564,9 +5564,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "transparent",
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -6208,9 +6208,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "DisplayLarge",
+     "value": "\"Google Sans\", Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -6500,9 +6500,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "#D6C7EF",
+     "value": "PrimaryContainer",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -6901,9 +6901,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "DisplayLarge",
+     "value": "\"Google Sans\", Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -7512,12 +7512,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SurfaceContainerLowest",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1318"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -7555,12 +7553,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "256px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1318"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -7598,12 +7594,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "12px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1318"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -7641,12 +7635,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1318"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -7684,12 +7676,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "52px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1318"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -7727,12 +7717,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1318"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -7770,12 +7758,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1318"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -7813,12 +7799,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1318"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -7856,12 +7840,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1318"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -7892,7 +7874,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.medium",
-   "resolvedValue": null,
+   "resolvedValue": "12px",
    "colour": null,
    "shape": {
     "corner": "CornerMedium",
@@ -7902,12 +7884,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1318"
+     "value": "CornerMedium",
+     "resolved": "12px",
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -7945,12 +7925,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "100px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1318"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -7988,12 +7966,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "BodyLarge",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1318"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -8035,12 +8011,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1318"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -8082,12 +8056,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1318"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -8129,12 +8101,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1318"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -8172,12 +8142,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "8px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1318"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -8219,12 +8187,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1318"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -8262,12 +8228,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "48px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1318"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -8309,12 +8273,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1318"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -8356,12 +8318,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1318"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -8399,12 +8359,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "2px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1318"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -8484,12 +8442,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "132px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1318"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -8852,7 +8808,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.medium",
-   "resolvedValue": null,
+   "resolvedValue": "12px",
    "colour": null,
    "shape": {
     "corner": "CornerMedium",
@@ -8862,12 +8818,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1318"
+     "value": "CornerMedium",
+     "resolved": "12px",
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -8905,12 +8859,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "40px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1318"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -8948,12 +8900,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1318"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -9512,9 +9462,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "16px",
+     "value": "EmphasizedTitleMedium",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -9643,9 +9593,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "16px",
+     "value": "TitleMedium",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -9852,9 +9802,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "57px",
+     "value": "EmphasizedDisplayLarge",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -10059,7 +10009,7 @@
   {
    "row": "timepicker/probe/scroll-field/item-selected-type",
    "property": "Scroll field selected item typography",
-   "materialValue": "57px",
+   "materialValue": "EmphasizedDisplayLarge",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
@@ -10071,7 +10021,7 @@
   {
    "row": "timepicker/probe/scroll-field/item-unselected-type",
    "property": "Scroll field unselected item typography",
-   "materialValue": "45px",
+   "materialValue": "DisplayMedium",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
@@ -10094,10 +10044,10 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 261,
-  "mappedRows": 231,
+  "rowsWithMaterialValue": 286,
+  "mappedRows": 256,
   "unmappedRows": 30,
-  "materialTokens": 190,
+  "materialTokens": 215,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {
@@ -10209,14 +10159,14 @@
   }
  ],
  "counts": {
-  "match": 166,
-  "candidate": 24,
+  "match": 215,
+  "candidate": 0,
   "differs": 0,
   "notYetMeasured": 0,
   "notMeasurable": 1,
-  "notImplemented": 25,
+  "notImplemented": 0,
   "acceptedDeviation": 2,
-  "measured": 190,
+  "measured": 215,
   "denominator": 218,
   "excludedNotApplicable": 2,
   "excludedNoValue": 10

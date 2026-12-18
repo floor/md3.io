@@ -3,15 +3,15 @@
  "family": "text-fields",
  "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
  "snapshot": "conformance/m3-tokens-all-components-2026-12-08.json",
- "read": "2026-12-13",
+ "read": "2026-12-16",
  "page": "https://m3.material.io/components/text-fields/specs",
  "activeTokens": 639,
- "materialRef": "v3.19.0",
+ "materialRef": "v3.20.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "81d113e8d03522b8d5450deb2b4858e430fec1ae",
-   "date": "2026-12-13"
+   "version": "f6f3728ebeb8171d2bc7eb3ba1959993f13c8caf",
+   "date": "2026-12-16"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
@@ -134,12 +134,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SurfaceContainer",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1306"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "FilledAutocompleteTokens.MenuContainerColor",
@@ -177,12 +175,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level2",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1306"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "FilledAutocompleteTokens.MenuContainerElevation",
@@ -224,12 +220,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "#000000",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1306"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -260,7 +254,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.extra-small",
-   "resolvedValue": null,
+   "resolvedValue": "4px",
    "colour": null,
    "shape": {
     "corner": "CornerExtraSmall",
@@ -270,12 +264,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1306"
+     "value": "CornerExtraSmall",
+     "resolved": "4px",
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "FilledAutocompleteTokens.MenuContainerShape",
@@ -450,12 +442,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "48px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1306"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -497,12 +487,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1306"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -540,12 +528,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1306"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -583,12 +569,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "20px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1306"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -626,12 +610,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "14px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1306"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -669,12 +651,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1306"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -714,10 +694,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1306"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "The measured pair is 14px, weight 500, line-height 20px, tracking 0.1px (LabelLarge). The pinned M3 catalogue carries a null composite .type value and the Compose 1.5.0 pin declares no menu list-item label-text type token (MenuTokens.kt, FilledAutocompleteTokens.kt, OutlinedAutocompleteTokens.kt), so the reference side has no comparable value; the individual font, size, weight, line-height and tracking tokens are measured separately."
     },
     "compose": {
      "value": null,
@@ -755,12 +734,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "500",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1306"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -802,12 +779,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SurfaceContainerHighest",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1306"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -849,9 +824,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurfaceVariant",
+     "value": "transparent",
      "resolved": null,
-     "status": "match",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -890,9 +865,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "1px",
+     "value": "0px",
      "resolved": null,
-     "status": "match",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -1151,9 +1126,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "1px",
+     "value": "0px",
      "resolved": null,
-     "status": "match",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -2827,9 +2802,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Primary",
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "match",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -3007,9 +2982,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurface",
+     "value": "transparent",
      "resolved": null,
-     "status": "match",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -3048,9 +3023,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "1px",
+     "value": "0px",
      "resolved": null,
-     "status": "match",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -3445,9 +3420,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Roboto, sans-serif",
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3737,9 +3712,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Roboto, sans-serif",
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4199,9 +4174,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Roboto, sans-serif",
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4240,9 +4215,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "16px",
+     "value": "12px",
      "resolved": null,
-     "status": "match",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -5012,9 +4987,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Roboto, sans-serif",
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -8091,9 +8066,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "BodyLarge",
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -8382,9 +8357,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "BodyLarge",
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -8845,9 +8820,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "BodySmall",
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -9181,14 +9156,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurfaceVariant",
+     "value": "transparent",
      "resolved": null,
-     "status": "match",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
      "value": "OnSurfaceVariant",
-     "status": "match",
+     "status": "differs",
      "method": "declared"
     },
     "flutter": {
@@ -9222,14 +9197,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "1px",
+     "value": "0px",
      "resolved": null,
-     "status": "match",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
      "value": "1.0dp",
-     "status": "match",
+     "status": "differs",
      "method": "declared"
     },
     "flutter": {
@@ -9483,14 +9458,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "1px",
+     "value": "0px",
      "resolved": null,
-     "status": "match",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
      "value": "1.0dp",
-     "status": "match",
+     "status": "differs",
      "method": "declared"
     },
     "flutter": {
@@ -11067,7 +11042,7 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "3px",
+     "value": "0px",
      "resolved": null,
      "status": "differs",
      "method": "measured"
@@ -11198,14 +11173,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Primary",
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "match",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
      "value": "Primary",
-     "status": "match",
+     "status": "differs",
      "method": "declared"
     },
     "flutter": {
@@ -11378,14 +11353,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurface",
+     "value": "transparent",
      "resolved": null,
-     "status": "match",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
      "value": "OnSurface",
-     "status": "match",
+     "status": "differs",
      "method": "declared"
     },
     "flutter": {
@@ -11419,14 +11394,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "1px",
+     "value": "0px",
      "resolved": null,
-     "status": "match",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
      "value": "1.0dp",
-     "status": "match",
+     "status": "differs",
      "method": "declared"
     },
     "flutter": {
@@ -11816,9 +11791,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Roboto, sans-serif",
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -12242,9 +12217,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Roboto, sans-serif",
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -12701,9 +12676,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Roboto, sans-serif",
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -12742,9 +12717,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "16px",
+     "value": "12px",
      "resolved": null,
-     "status": "match",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -13127,12 +13102,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SurfaceContainer",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1306"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "OutlinedAutocompleteTokens.MenuContainerColor",
@@ -13170,12 +13143,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level2",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1306"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "OutlinedAutocompleteTokens.MenuContainerElevation",
@@ -13217,12 +13188,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "#000000",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1306"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -13253,7 +13222,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.extra-small",
-   "resolvedValue": null,
+   "resolvedValue": "4px",
    "colour": null,
    "shape": {
     "corner": "CornerExtraSmall",
@@ -13263,12 +13232,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1306"
+     "value": "CornerExtraSmall",
+     "resolved": "4px",
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "OutlinedAutocompleteTokens.MenuContainerShape",
@@ -13443,12 +13410,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "48px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1306"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -13490,12 +13455,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1306"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -13533,12 +13496,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1306"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -13576,12 +13537,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "20px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1306"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -13619,12 +13578,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "14px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1306"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -13662,12 +13619,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1306"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -13707,10 +13662,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1306"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "The measured pair is 14px, weight 500, line-height 20px, tracking 0.1px (LabelLarge). The pinned M3 catalogue carries a null composite .type value and the Compose 1.5.0 pin declares no menu list-item label-text type token (MenuTokens.kt, FilledAutocompleteTokens.kt, OutlinedAutocompleteTokens.kt), so the reference side has no comparable value; the individual font, size, weight, line-height and tracking tokens are measured separately."
     },
     "compose": {
      "value": null,
@@ -13748,12 +13702,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "500",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1306"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -13795,12 +13747,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SurfaceContainerHighest",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1306"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -13964,7 +13914,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.extra-small",
-   "resolvedValue": "4px",
+   "resolvedValue": "16px",
    "colour": null,
    "shape": {
     "corner": "CornerExtraSmall",
@@ -13974,9 +13924,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "CornerExtraSmall",
-     "resolved": "4px",
-     "status": "match",
+     "value": "CornerLarge",
+     "resolved": "16px",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -15566,9 +15516,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Primary",
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "match",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -15656,9 +15606,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Primary",
+     "value": "OutlineVariant",
      "resolved": null,
-     "status": "match",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -15971,9 +15921,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurface",
+     "value": "OutlineVariant",
      "resolved": null,
-     "status": "match",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -16278,9 +16228,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Roboto, sans-serif",
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -16570,9 +16520,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Roboto, sans-serif",
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -17116,9 +17066,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Roboto, sans-serif",
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -17157,9 +17107,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "16px",
+     "value": "12px",
      "resolved": null,
-     "status": "match",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -17929,9 +17879,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Roboto, sans-serif",
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -20836,9 +20786,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "BodyLarge",
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -21127,9 +21077,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "BodyLarge",
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -21676,9 +21626,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "BodySmall",
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -23730,14 +23680,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Primary",
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "match",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
      "value": "Primary",
-     "status": "match",
+     "status": "differs",
      "method": "declared"
     },
     "flutter": {
@@ -24041,14 +23991,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurface",
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "match",
+     "status": "differs",
      "method": "measured"
     },
     "compose": {
      "value": "OnSurface",
-     "status": "match",
+     "status": "differs",
      "method": "declared"
     },
     "flutter": {
@@ -24348,9 +24298,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Roboto, sans-serif",
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -24774,9 +24724,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Roboto, sans-serif",
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -25319,9 +25269,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Roboto, sans-serif",
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -25360,9 +25310,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "16px",
+     "value": "12px",
      "resolved": null,
-     "status": "match",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -25730,7 +25680,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.medium",
-   "resolvedValue": "4px",
+   "resolvedValue": "16px",
    "colour": null,
    "shape": {
     "corner": "CornerMedium",
@@ -25740,8 +25690,8 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": "CornerExtraSmall",
-     "resolved": "4px",
+     "value": "CornerLarge",
+     "resolved": "16px",
      "status": "differs",
      "method": "measured"
     },
@@ -25822,9 +25772,9 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": "0.04",
+     "value": "0.1",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -26117,9 +26067,9 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": "SurfaceContainerHighest",
+     "value": "ErrorContainer",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -26387,9 +26337,9 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": "OnSurface",
+     "value": "OnError",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -26522,9 +26472,9 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": "SurfaceContainerHighest",
+     "value": "SurfaceContainer",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -26731,9 +26681,9 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": "4px",
+     "value": "2px",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -26948,9 +26898,9 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": "OnSurfaceVariant",
+     "value": "OnSurface",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -26993,9 +26943,9 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": "OnSurfaceVariant",
+     "value": "OnSurface",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -27120,9 +27070,9 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": "12px",
+     "value": "LabelSmall",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -27292,9 +27242,9 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": "Outline",
+     "value": "OutlineVariant",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -27628,10 +27578,11 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": "BodySmall",
+     "value": "11px",
      "resolved": null,
-     "status": "differs",
-     "method": "measured"
+     "status": "not-yet-measured",
+     "method": "measured",
+     "reason": "measured but no comparable value"
     },
     "compose": {
      "value": null,
@@ -27755,9 +27706,9 @@
    "read": "2026-12-13",
    "implementations": {
     "material": {
-     "value": "16px",
+     "value": "8px",
      "resolved": null,
-     "status": "match",
+     "status": "drift-candidate",
      "method": "measured"
     },
     "compose": {
@@ -27843,13 +27794,13 @@
   {
    "row": "text-field/populated-label-left-padding/outlined/rest",
    "property": "Populated label left notch padding",
-   "materialValue": "4px",
+   "materialValue": "16px",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "text-field/populated-label-right-padding/outlined/rest",
    "property": "Populated label right notch padding",
-   "materialValue": "4px",
+   "materialValue": "173.53px",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
@@ -27914,10 +27865,10 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 399,
-  "mappedRows": 376,
+  "rowsWithMaterialValue": 425,
+  "mappedRows": 402,
   "unmappedRows": 23,
-  "materialTokens": 564,
+  "materialTokens": 587,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {
@@ -28533,14 +28484,14 @@
   }
  ],
  "counts": {
-  "match": 530,
-  "candidate": 21,
-  "differs": 13,
-  "notYetMeasured": 0,
-  "notMeasurable": 0,
-  "notImplemented": 65,
+  "match": 560,
+  "candidate": 16,
+  "differs": 11,
+  "notYetMeasured": 1,
+  "notMeasurable": 2,
+  "notImplemented": 39,
   "acceptedDeviation": 4,
-  "measured": 564,
+  "measured": 587,
   "denominator": 633,
   "excludedNotApplicable": 0,
   "excludedNoValue": 6

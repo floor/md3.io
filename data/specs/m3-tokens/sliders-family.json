@@ -3,15 +3,15 @@
  "family": "sliders",
  "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
  "snapshot": "conformance/m3-tokens-all-components-2026-12-08.json",
- "read": "2026-12-13",
+ "read": "2026-12-16",
  "page": "https://m3.material.io/components/sliders/specs",
  "activeTokens": 127,
- "materialRef": "v3.19.0",
+ "materialRef": "v3.20.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "81d113e8d03522b8d5450deb2b4858e430fec1ae",
-   "date": "2026-12-13"
+   "version": "f6f3728ebeb8171d2bc7eb3ba1959993f13c8caf",
+   "date": "2026-12-16"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
@@ -380,12 +380,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1166"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -423,12 +421,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "1",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1166"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -686,12 +682,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "InverseOnSurface",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1166"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1163,12 +1157,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "InverseOnSurface",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1166"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2506,9 +2498,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Roboto, sans-serif",
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3973,12 +3965,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1166"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -4314,9 +4304,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Roboto, sans-serif",
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4523,12 +4513,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnPrimary",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1167"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -4566,12 +4554,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "1px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1167"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -5436,10 +5422,10 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 166,
-  "mappedRows": 164,
+  "rowsWithMaterialValue": 173,
+  "mappedRows": 171,
   "unmappedRows": 2,
-  "materialTokens": 110,
+  "materialTokens": 117,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {
@@ -5533,14 +5519,14 @@
   }
  ],
  "counts": {
-  "match": 108,
-  "candidate": 1,
-  "differs": 1,
+  "match": 117,
+  "candidate": 0,
+  "differs": 0,
   "notYetMeasured": 0,
   "notMeasurable": 8,
-  "notImplemented": 7,
+  "notImplemented": 0,
   "acceptedDeviation": 0,
-  "measured": 110,
+  "measured": 117,
   "denominator": 125,
   "excludedNotApplicable": 0,
   "excludedNoValue": 2
