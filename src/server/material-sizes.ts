@@ -10,7 +10,7 @@ const root = resolve(import.meta.dir, '../..');
 export interface SizeRow { name: string; slug: string | null; min: string; gzip: string; vsCore: string; deferred: string }
 
 /** material's names that differ from the site's. */
-const SITE_SLUG: Record<string, string> = { drawer: 'navigation-drawer', 'top-app-bar': 'app-bar' };
+const SITE_SLUG: Record<string, string> = { drawer: 'navigation-drawer', 'top-app-bar': 'app-bar', 'scroll-field': 'scroll-fields' };
 
 let cached: { version: string; commit: string; date: string; rows: SizeRow[] } | undefined;
 export function materialSizes(version?: string) {

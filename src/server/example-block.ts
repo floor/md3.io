@@ -18,7 +18,7 @@
 // is written here; the others come from the playground's generator (`frameworkCode`).
 // A component without an element renders in Vanilla only, with a note.
 import hljs from 'highlight.js';
-import { components, isComponent } from '../shared/components';
+import { components, isComponent, optInFactories } from '../shared/components';
 import { appName, appRef, FRAMEWORKS, frameworkCode, handlerCall, isField, type ExampleAction, type ExampleHandler, type ExampleStep, type Framework } from '../shared/frameworks';
 import { elementMeta } from './elements-meta';
 import { codeLabel, componentName, escapeHTML } from './content';
@@ -180,7 +180,8 @@ export function vanillaCode(block: ExampleBlock): string {
   const trigger = vanillaTrigger(block);
   const slotted = vanillaSlotted(block, trigger.config, variable);
   const config = Object.keys(slotted.config).length ? vanillaValue(slotted.config) : '';
-  const entry = elementMeta(block.slug)?.entry;
+  // A factory outside material's root (the scroll field's is in material/components/scroll-field, its element in the registry).
+  const entry = optInFactories[block.slug] ?? elementMeta(block.slug)?.entry;
   const imports = addon(block.slug) ? `import { ${factory} } from 'material-addons';`
     : entry ? `import { ${factory} } from 'material/components/${entry}';`
     : `import { ${[factory, trigger.factory, ...slotted.factories].filter(Boolean).join(', ')} } from 'material';`;

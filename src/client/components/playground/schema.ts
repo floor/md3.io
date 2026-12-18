@@ -48,6 +48,8 @@ export interface PlaygroundGroupSpec {
   quads?: boolean;
   /** One value: no number, no legend. */
   single?: boolean;
+  /** Kept in the file but not shown, while it is reworked. */
+  hidden?: boolean;
 }
 
 /** A page's playgrounds for one component. */

@@ -504,6 +504,8 @@ async function trigger(record) {
     if (element?.matches(choices) && visible(element)) attempts.push(() => element.click());
     if (element) attempts.push(() => pick(element, choices)?.click());
     if (element) attempts.push(() => { const handle = pick(element, '[role="slider"]'); if (handle) { handle.focus(); key(handle, 'ArrowRight'); } });
+    // a scroll field: a step down its list, as the arrow key moves it
+    if (element) attempts.push(() => { const spin = pick(element, '[role="spinbutton"]'); if (spin) { spin.focus(); key(spin, 'ArrowDown'); } });
     if (element) attempts.push(() => pick(element, 'button[aria-expanded="false"]')?.click());
     if (/remove/i.test(event) && element) attempts.push(() => pick(element, 'button[aria-label^="Remove" i], [aria-label^="Remove" i]')?.click());
     // opened elsewhere: an item of a menu or list, a dialog's confirming button; or in

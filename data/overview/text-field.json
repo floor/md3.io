@@ -76,7 +76,7 @@
     {
       "key": "variant",
       "title": "Variant",
-      "text": "Filled, with more emphasis; or outlined, lighter, for forms with many fields.",
+      "text": "Filled, with more emphasis; outlined, lighter, for forms with many fields; or baseline, the filled field with a line under it and squarer top corners.",
       "layout": "stage",
       "set": true,
       "values": [
@@ -95,6 +95,15 @@
             "template": "field",
             "label": "Name",
             "variant": "outlined",
+            "value": "Ada Vale"
+          }
+        },
+        {
+          "label": "baseline",
+          "content": {
+            "template": "field",
+            "label": "Name",
+            "variant": "baseline",
             "value": "Ada Vale"
           }
         }
@@ -124,7 +133,7 @@
             "label": "Search",
             "value": "Mirror lake",
             "leadingIcon": "search",
-            "trailingIcon": "close",
+            "trailingIcon": "cancel",
             "trailingIconLabel": "Clear"
           }
         }

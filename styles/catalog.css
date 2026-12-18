@@ -1078,3 +1078,12 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
 .catalog-scaffold { width: 240px; height: 140px; border-radius: 16px; overflow: hidden; background: var(--mtrl-sys-color-surface-container); }
 .catalog-scaffold m-scaffold { height: 100%; }
 .catalog-scaffold__pane { height: 100%; border-radius: 12px; background: var(--mtrl-sys-color-surface-container-highest); }
+/* Scroll fields (data/overview/scroll-fields.json): side by side in a card, as they hug their values; a field that
+   fills its container, alone, takes the card's width. */
+.property-form--scroll-fields { display: flex; justify-content: center; align-items: flex-end; gap: 12px; }
+.property-form--scroll-fields > * { width: auto; }
+.property-form--scroll-fields > m-scroll-field[sizing="fill"] { flex: 1; }
+/* The card holds its fields whole: as wide as they are side by side, the form card's 400px at least (the owner,
+   2026-12-17: the camera's three fields were cropped). */
+.property-card--form:has(.property-form--scroll-fields) { width: fit-content; min-width: 400px; }
+.property-scroll-days, .property-scroll-toggle { display: flex; align-items: center; gap: 16px; }
