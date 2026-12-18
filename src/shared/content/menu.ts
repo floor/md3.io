@@ -83,7 +83,8 @@ export function menuSelectedId(state: ComponentState): string | undefined {
 }
 
 const stripIcon = (item: MenuContent, icons: boolean): MenuContent => {
-  if (!('text' in item) || icons || !item.icon) return item;
+  // A section label has text too (material 3.20.0) but no icon.
+  if (!('text' in item) || !('icon' in item) || icons || !item.icon) return item;
   const { icon: _icon, ...rest } = item;
   return rest;
 };

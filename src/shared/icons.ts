@@ -20,6 +20,7 @@ import expandMore from '../../icons/expand_more.svg' with { type: 'text' };
 import unfoldMore from '../../icons/unfold_more.svg' with { type: 'text' };
 import unfoldLess from '../../icons/unfold_less.svg' with { type: 'text' };
 import straighten from '../../icons/straighten.svg' with { type: 'text' };
+import keyboard from '../../icons/keyboard.svg' with { type: 'text' };
 import animation from '../../icons/animation.svg' with { type: 'text' };
 import opacity from '../../icons/opacity.svg' with { type: 'text' };
 import moreHoriz from '../../icons/more_horiz.svg' with { type: 'text' };
@@ -131,6 +132,7 @@ import playlistAdd from '../../icons/playlist_add.svg' with { type: 'text' };
 import playlistPlay from '../../icons/playlist_play.svg' with { type: 'text' };
 import skipNext from '../../icons/skip_next.svg' with { type: 'text' };
 import arrowUpward from '../../icons/arrow_upward.svg' with { type: 'text' };
+import arrowDownward from '../../icons/arrow_downward.svg' with { type: 'text' };
 import calendarToday from '../../icons/calendar_today.svg' with { type: 'text' };
 import chat from '../../icons/chat.svg' with { type: 'text' };
 import folderShared from '../../icons/folder_shared.svg' with { type: 'text' };
@@ -287,6 +289,7 @@ export const symbols = {
   // The actions playground. `stop` is the filled square: the outlined file is a frame,
   // and the timer figure is a solid square.
   arrowUpward: trim(arrowUpward),
+  arrowDownward: trim(arrowDownward),
   calendarToday: trim(calendarToday),
   chat: trim(chat),
   folderShared: trim(folderShared),
@@ -301,6 +304,7 @@ export const symbols = {
   shoppingCart: trim(shoppingCart),
   payments: trim(payments),
   stop: trim(stop),
+  keyboard: trim(keyboard),
 };
 
 /** Each symbol's file in icons/, named as fonts.google.com/icons names the symbol (`-fill` when filled). */
@@ -308,6 +312,7 @@ const files: Record<keyof typeof symbols, string> = {
   unfoldMore: 'unfold_more',
   unfoldLess: 'unfold_less',
   straighten: 'straighten',
+  keyboard: 'keyboard',
   animation: 'animation',
   opacity: 'opacity',
   moreHoriz: 'more_horiz',
@@ -442,6 +447,7 @@ const files: Record<keyof typeof symbols, string> = {
   playlistPlay: 'playlist_play',
   skipNext: 'skip_next',
   arrowUpward: 'arrow_upward',
+  arrowDownward: 'arrow_downward',
   calendarToday: 'calendar_today',
   chat: 'chat',
   folderShared: 'folder_shared',

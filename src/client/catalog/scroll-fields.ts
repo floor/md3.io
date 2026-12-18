@@ -101,6 +101,31 @@ function wireSettingsCard(card: Element): void {
   heart.addEventListener('change', () => readout('heart', `${heart.value} bpm`));
 }
 
+type TemperatureField = HTMLElement & { value?: unknown };
+const toFahrenheit = (celsius: number) => Math.round(celsius * 9 / 5 + 32);
+const toCelsius = (fahrenheit: number) => Math.round((fahrenheit - 32) * 5 / 9);
+const steps = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i).join(',');
+
+/** A temperature beside its unit (°C, °F): changing the unit converts the temperature and its range, one degree a step. */
+export function wireTemperatureUnit(temperature: TemperatureField, unit: TemperatureField): void {
+  const range = (temperature.getAttribute('values') ?? '').split(',').map(Number).filter(Number.isFinite);
+  if (!range.length) return;
+  const unitOf = () => String(unit.value ?? unit.getAttribute('value'));
+  let shown = unitOf();
+  const low = Math.min(...range), high = Math.max(...range);
+  const celsius = shown === '°F' ? [toCelsius(low), toCelsius(high)] : [low, high];
+  unit.addEventListener('change', () => {
+    const next = unitOf();
+    if (next === shown) return;
+    const value = Number(temperature.value ?? temperature.getAttribute('value'));
+    const fahrenheit = next === '°F';
+    const [from, to] = fahrenheit ? celsius.map(toFahrenheit) as [number, number] : celsius as [number, number];
+    temperature.setAttribute('values', steps(from, to));
+    temperature.value = Number.isFinite(value) ? (fahrenheit ? toFahrenheit(value) : toCelsius(value)) : from;
+    shown = next;
+  });
+}
+
 export const define = (visual?: Element): void => {
   defineScrollField();
   if (visual?.querySelector('m-card')) void import('./card').then(scene => scene.define());
@@ -124,5 +149,13 @@ export const define = (visual?: Element): void => {
     if ((card as HTMLElement).dataset.wired) continue;
     (card as HTMLElement).dataset.wired = 'true';
     wireSettingsCard(card);
+  }
+
+  // A temperature and its unit (the thermostat): °C is not °F.
+  for (const form of visual?.querySelectorAll<HTMLElement>('[data-scroll-temperature]') ?? []) {
+    const [temperature, unit] = form.querySelectorAll<TemperatureField>('m-scroll-field');
+    if (!temperature || !unit || form.dataset.wired) continue;
+    form.dataset.wired = 'true';
+    wireTemperatureUnit(temperature, unit);
   }
 };

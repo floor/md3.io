@@ -60,7 +60,8 @@ describe('serverRender allow-list and figure SSR guard', () => {
 
   test('scroll-fields Overview, Develop, and Accessibility render every m-scroll-field on the server', async () => {
     for (const [path, minCount] of [
-      ['/components/scroll-fields/', 27],
+      // Usage, Anatomy and Behavior are hidden while Usage is redone (the owner, 2026-12-18).
+      ['/components/scroll-fields/', 12],
       ['/components/scroll-fields/develop/', 1],
       ['/components/scroll-fields/accessibility/', 6],
     ] as const) {

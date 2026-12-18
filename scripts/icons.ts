@@ -25,6 +25,8 @@ const names = [
   'unfold_less',
   // The Specs token table's measured-only button (Material Symbols has no "measure"; straighten is its ruler).
   'straighten',
+  // The scroll field's switch to keyboard input (m3.material.io/components/scroll-fields/guidelines, read 2026-12-17).
+  'keyboard',
   // The Specs token tables' Kind column: one symbol per kind (the owner, 2026-12-08).
   'animation',
   'opacity',

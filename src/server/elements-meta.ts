@@ -9,6 +9,7 @@ import { skeletonElement } from 'material-addons/elements/skeleton';
 import { stepperElement, stepDeclaration } from 'material-addons/elements/stepper';
 import { segmentDeclaration, segmentedButtonElement } from 'material/components/segmented-button/element';
 import { scaffoldSpec } from 'material/components/scaffold/element';
+import { scrollFieldElement } from 'material/components/scroll-field/element';
 import { isAddon } from '../shared/addons';
 import type { AttributeType, ChildrenMeta, ConfigKey, ElementMeta, OpenMeta, SlottedMeta, TriggerMeta } from '../shared/frameworks';
 
@@ -23,7 +24,7 @@ type Spec = {
   form?: unknown;
 };
 
-const registry = { ...elements, autocomplete: autocompleteElement, avatar: avatarElement, expansionPanel: expansionPanelElement, skeleton: skeletonElement, stepper: stepperElement, segmentedButton: segmentedButtonElement, scaffold: { spec: scaffoldSpec } } as Record<string, { spec: Spec } | undefined>;
+const registry = { ...elements, autocomplete: autocompleteElement, avatar: avatarElement, expansionPanel: expansionPanelElement, skeleton: skeletonElement, stepper: stepperElement, segmentedButton: segmentedButtonElement, scaffold: { spec: scaffoldSpec }, scrollFields: scrollFieldElement } as Record<string, { spec: Spec } | undefined>;
 // Elements outside material/elements and its registry, each imported from its own entry
 // (material/components/<entry>/element, material/<framework>/<entry>).
 const entries: Record<string, string> = { segmentedButton: 'segmented-button', scaffold: 'scaffold' };
