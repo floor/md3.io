@@ -198,18 +198,18 @@
     ]
   },
   "targets": {
-    "text": "M3 specifies at least 48 × 48 dp for the field and each tappable inactive value. The container measures well above 48 × 48 px, and each visible item row is 95 × 95 px in the small size.",
+    "text": "M3 specifies at least 48 × 48 dp for the field and each tappable inactive value. The container measures well above 48 × 48 px; since material 3.20 it hugs its value and crops the neighbouring values at its edges.",
     "least": 48,
     "figures": [
       {
         "name": "Small scroll field",
         "set": { "size": "small" },
-        "stops": 4
+        "stops": 2
       },
       {
         "name": "Medium scroll field",
         "set": { "size": "medium" },
-        "stops": 4
+        "stops": 2
       }
     ]
   },
