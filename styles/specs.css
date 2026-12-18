@@ -119,7 +119,7 @@
 .matrix-detail dd { margin: 0; line-height: 1.5; }
 .matrix-detail strong { font-weight: 500; }
 
-.matrix--list.matrix--scripted .matrix-fallback, .matrix--list:not(.matrix--scripted) .matrix-list { display: none; }
+.matrix--list:not(.matrix--tokens).matrix--scripted .matrix-fallback, .matrix--list:not(.matrix--tokens):not(.matrix--scripted) .matrix-list { display: none; }
 .matrix-list { height: min(70vh, 720px); border: 1px solid var(--mtrl-sys-color-outline-variant); border-radius: 16px; overflow: hidden; }
 .matrix-list .matrix-row { height: 100%; display: grid; align-items: center; border-top: 1px solid var(--mtrl-sys-color-outline-variant); }
 /* vlist in the theme's colours: its own are a navy of its own in the dark. */
@@ -147,7 +147,7 @@
 .matrix-group { margin: 0; padding: 0 16px; height: 100%; display: flex; align-items: center; font: 500 16px/24px var(--font-sans); background: var(--mtrl-sys-color-surface-container-low); }
 .matrix--list .matrix-row__main { padding-left: 16px; }
 .matrix-fallback .matrix-group { height: 48px; margin-top: 16px; border-radius: 12px; }
-.matrix:not(.matrix--scripted) .matrix-controls, .matrix:not(.matrix--scripted) .matrix-row__toggle { display: none; }
+.matrix:not(.matrix--tokens):not(.matrix--scripted) .matrix-controls, .matrix:not(.matrix--scripted) .matrix-row__toggle { display: none; }
 @media (max-width: 599px) {
   .matrix { --matrix-cols: minmax(0, 1fr) repeat(2, 44px) 0; }
   .matrix[data-refs="spec"] { --matrix-cols: minmax(0, 1fr) 44px 0; }
@@ -254,7 +254,7 @@
 .matrix--list .matrix-list { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 .matrix-footer { margin: 0; padding: 12px 16px; border: 1px solid var(--mtrl-sys-color-outline-variant); border-top: 0; border-radius: 0 0 16px 16px; font-size: 14px; color: var(--mtrl-sys-color-on-surface-variant); }
 .matrix-footer strong { color: var(--mtrl-sys-color-on-surface); font-weight: 500; }
-.matrix--list:not(.matrix--scripted) .matrix-footer { display: none; }
+.matrix--list:not(.matrix--tokens):not(.matrix--scripted) .matrix-footer { display: none; }
 
 /* A component's three cards (the owner, 2026-12-06): the components overview's card, its media holding the numbers and
    the ring, its body the name and date. */
@@ -339,11 +339,64 @@
   .token-colhead > :is([data-col], .token-colhead__kind), .token-row > :is(.token-impl, .token-kind-icon) { display: none; }
 }
 
-/* The Matrix shares a component table's density and phone columns. Autosize measures wrapped rows. */
+/* The Matrix shares a component table's density and uses vlist table() + groups() over /api/specs/m3/tokens/. */
 .matrix--tokens { --token-cols: minmax(220px, 1fr) 40px 168px repeat(2, minmax(120px, 168px)); }
 .matrix--tokens[data-impls="1"] { --token-cols: minmax(220px, 1fr) 40px 168px minmax(120px, 200px); }
+.matrix--tokens .matrix-stage-box { position: relative; height: min(70vh, 720px); overflow: hidden; }
+.matrix--tokens .matrix-fallback { height: 100%; overflow: hidden; box-sizing: border-box; }
+.matrix--tokens .matrix-fallback .token-colhead { height: 44px; box-sizing: border-box; padding-block: 0; border-bottom: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); }
+.matrix--tokens .matrix-token-table .matrix-list { position: absolute; inset: 0; height: 100%; border: 0; border-radius: 0; visibility: hidden; }
+.matrix--tokens.matrix--scripted .matrix-list { visibility: visible; }
+.matrix--tokens.matrix--scripted .matrix-fallback { display: none; }
+.matrix--tokens .matrix-list .vlist--table {
+  --vlist-bg: var(--mtrl-sys-color-surface);
+  --vlist-bg-hover: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 6%, transparent);
+  --vlist-bg-selected: color-mix(in srgb, var(--mtrl-sys-color-primary) 12%, transparent);
+  --vlist-bg-striped: var(--mtrl-sys-color-surface);
+  --vlist-border: var(--mtrl-sys-color-outline-variant);
+  --vlist-text: var(--mtrl-sys-color-on-surface);
+  --vlist-text-muted: var(--mtrl-sys-color-on-surface-variant);
+  --vlist-group-header-bg: var(--mtrl-sys-color-surface-container-low);
+  --vlist-item-padding-x: 16px;
+}
+.matrix--tokens .vlist-table-header {
+  border-top: 1px solid var(--mtrl-sys-color-outline-variant);
+  border-bottom: 1px solid var(--mtrl-sys-color-outline-variant);
+  background-color: var(--mtrl-sys-color-surface);
+  color: var(--mtrl-sys-color-on-surface-variant);
+  font: 500 14px/20px var(--font-sans);
+}
+.matrix--tokens .vlist-table-header-cell:focus-visible {
+  outline: 2px solid var(--mtrl-sys-color-secondary);
+  outline-offset: -2px;
+}
+.matrix--tokens .vlist-table-header-sort { color: var(--mtrl-sys-color-primary); font-size: 0.75rem; }
+.matrix--tokens .vlist-table-cell {
+  white-space: normal;
+  overflow: hidden;
+  padding-block: 6px;
+}
+.matrix--tokens .vlist-table-cell .token-row__name { width: 100%; font-size: 14px; line-height: 20px; }
+.matrix--tokens .vlist-table-cell .token-row__key { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.matrix--tokens .vlist-table-cell .token-value { width: 100%; min-height: 44px; max-height: 70px; overflow: hidden; box-sizing: border-box; }
+.matrix--tokens .vlist-table-cell .token-swatch { min-height: 36px; }
+.matrix--tokens .vlist-table-cell .token-impl { width: 100%; }
+.matrix--tokens .vlist-table-group-header {
+  padding: 0;
+  border-top: 1px solid var(--mtrl-sys-color-outline-variant);
+  background-color: var(--mtrl-sys-color-surface-container-low);
+}
+.matrix--tokens .vlist-table-group-header-content {
+  width: 100%;
+  padding: 0;
+  background: transparent;
+}
+.matrix--tokens .vlist-table-group-header .matrix-group {
+  width: 100%;
+  border-top: 0;
+}
 .matrix--tokens .matrix-list .matrix-row { height: auto; border-top: 0; }
-.matrix--tokens .token-row { display: grid; grid-template-columns: var(--token-cols); align-items: center; gap: 16px; min-height: 72px; padding: 8px 24px; box-sizing: border-box; }
+.matrix--tokens .token-row { display: grid; grid-template-columns: var(--token-cols); align-items: center; gap: 16px; min-height: 84px; padding: 8px 24px; box-sizing: border-box; }
 .matrix--tokens .token-row__name { overflow-wrap: anywhere; }
 .matrix--tokens .token-rows { margin: 0; padding: 0; list-style: none; }
 .matrix--tokens .matrix-fallback .token-row { border-top: 1px solid var(--mtrl-sys-color-outline-variant); }
@@ -351,8 +404,9 @@
 .matrix--tokens .matrix-group a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .matrix--tokens .matrix-footer { margin: 0; border: 0; border-radius: 0; padding: 8px 24px 12px; }
 .matrix--tokens .matrix-token-table .matrix-controls { padding: 0; gap: 0; border-radius: 0; background: none; }
-.matrix--tokens .matrix-token-filters { padding: 4px 16px 8px; gap: 8px 24px; }
-.matrix--tokens .matrix-token-table .matrix-list { border: 0; border-radius: 0; }
+.matrix--tokens .token-toolbar { min-height: 68px; box-sizing: border-box; align-items: center; }
+.matrix--tokens .matrix-token-filters { flex-direction: column; align-items: stretch; padding: 4px 16px 8px; gap: 8px; }
+.matrix--tokens .matrix-token-filters .matrix-chip-group { min-height: 36px; align-items: center; }
 .matrix--tokens .matrix-group { gap: 12px; padding: 0 24px; border-top: 1px solid var(--mtrl-sys-color-outline-variant); }
 .matrix--tokens .matrix-group .token-group__icon { display: inline-flex; }
 .matrix--tokens .matrix-group .token-group__icon svg { width: 24px; height: 24px; fill: currentColor; }

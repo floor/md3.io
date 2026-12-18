@@ -472,10 +472,31 @@ export const tokenFolderLabel = (labelHtml: string, count: number): string => `<
 /** Display name for a shared token's canonical owner family (e.g. "buttons" -> "Buttons", "text-fields" -> "Text fields"). */
 export const ownerLabel = (owner: string): string => capital(owner.replaceAll('-', ' '));
 
+export interface TokenCellParts {
+  token: string;
+  kind: string;
+  spec: string;
+  material: string;
+  compose?: string;
+}
+
+/** Per-column cell HTML for both the static token table and the virtual M3 vlist table. */
+export const tokenCellParts = (token: Token, roles: Roles, shared = false): TokenCellParts => {
+  const parts: TokenCellParts = {
+    token: `<span class="token-row__name">${escape(tokenName(token, shared))}<span class="token-row__key">${escape(shared ? token.key.replace(/^md\.comp\.[^.]+\./, '') : token.key)}</span>${token.shared && token.owner ? `<span class="token-row__shared">shared with ${escape(ownerLabel(token.owner))}</span>` : ''}</span>`,
+    kind: kindCell(token),
+    spec: visual(token),
+    material: cell(token, 'material', 'material', roles),
+  };
+  if (composeShown) parts.compose = cell(token, 'compose', 'Compose Material 3', roles);
+  return parts;
+};
+
 /** Shared cell contents for both a component table and the virtual Matrix. */
-export const tokenCells = (token: Token, roles: Roles, shared = false): string =>
-  `<span class="token-row__name">${escape(tokenName(token, shared))}<span class="token-row__key">${escape(shared ? token.key.replace(/^md\.comp\.[^.]+\./, '') : token.key)}</span>${token.shared && token.owner ? `<span class="token-row__shared">shared with ${escape(ownerLabel(token.owner))}</span>` : ''}</span>`
-  + kindCell(token) + visual(token) + visibleImplementations().map(([id, label]) => cell(token, id, label, roles)).join('');
+export const tokenCells = (token: Token, roles: Roles, shared = false): string => {
+  const parts = tokenCellParts(token, roles, shared);
+  return parts.token + parts.kind + parts.spec + parts.material + (parts.compose ?? '');
+};
 export const tokenColumns = () => `<div class="token-colhead" aria-hidden="true"><span>Token</span><span class="token-colhead__kind">Kind</span><span>Material Design 3</span>${visibleImplementations().map(([id, label]) => `<span data-col="${id}">${label}</span>`).join('')}</div>`;
 const conditionalStatuses = ['declared', 'candidate', 'not-yet-measured', 'not-measurable', 'not-applicable', 'accepted-deviation', 'not-implemented', 'retired-in-m3'] as const;
 export const tokenStatuses = (token: Token) => [...new Set(visibleImplementations().map(([id]) => implementationStatus(token, id)))];

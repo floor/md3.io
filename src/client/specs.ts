@@ -10,13 +10,49 @@ import 'material/elements/css/button';
 import 'material/elements/css/search';
 import 'material/elements/css/select';
 import { defineButton, defineCard, defineChips, defineIconButton, defineProgress, defineSearch, defineSelect, defineTextField } from 'material/elements';
-import { createVList, data, groups, autosize } from 'vlist';
+import { createVList, data, groups, autosize, table, a11y, type TablePluginConfig, type TableMethods, type DataMethods } from 'vlist';
 import { isPlaceholderItem } from 'vlist/internals';
 import { registerPage, type PageLifecycle } from './page-lifecycle';
 import { mountSuccessColor } from './success-color';
 
 type ListRow = { id: string; group: string; html: string; csv: string[] };
+type TokenApiRow = {
+  id: string;
+  component: string;
+  componentName: string;
+  componentHref: string | null;
+  key: string;
+  name: string;
+  kind: string;
+  spec: string | null;
+  material: { status: string; value: string | null };
+  compose?: { status: string; value: string | null };
+  cells: { token: string; kind: string; spec: string; material: string; compose?: string };
+};
 type Picked = HTMLElement & { value?: string | string[] };
+
+const escapeHtml = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+const STATUS_GROUP_LABEL: Record<string, string> = {
+  match: 'Matches M3',
+  declared: 'Declared, not compared',
+  differs: 'Differs from M3',
+  candidate: 'Generated, not yet confirmed',
+  'not-yet-measured': 'Not yet measured',
+  'not-measurable': 'Not measurable',
+  'not-applicable': 'Not applicable',
+  'accepted-deviation': 'Accepted deviation',
+  'not-implemented': 'Not implemented',
+  'no-value': 'No value',
+  'retired-in-m3': 'Retired in M3',
+};
+
+const SORT_COLUMN_LABEL: Record<string, string> = {
+  name: 'Token',
+  kind: 'Kind',
+  material: 'material',
+  compose: 'Compose Material 3',
+};
 
 /** A row that is still loading (https://vlist.io/tutorials/placeholders, read 2026-11-29): the row's own columns, a bar
  *  where each text will be. vlist would mask the row's markup as one text, one bar as wide as the list. */
@@ -31,6 +67,194 @@ const loadingRow = (coverage: boolean, id: string, tokens = false, singleImpl = 
   const cell = (col: string, step: number) => `<div class="matrix-row__cell${col === 'material' ? ' matrix-row__material' : ''}" data-col="${col}"><span class="matrix-value">${bar([40, 56, 34, 64], step)}</span>${col === 'material' ? '' : '<span class="matrix-bar matrix-bar--dot"></span>'}</div>`;
   return `<div class="matrix-row"><div class="matrix-row__main"><div class="matrix-row__name"><span class="matrix-bars">${name}</span></div>${cell('spec', 1)}${singleImpl ? '' : cell('compose', 3)}${cell('material', 1)}</div></div>`;
 };
+
+/** The M3 token tab (/specs/matrix/): a vlist table with real column headers, sorting,
+ *  component group headers, synthetic scroll, and keyboard/screen-reader a11y over /api/specs/m3/tokens/. */
+function mountTokenTable(page: HTMLElement, host: HTMLElement, life: PageLifecycle): void {
+  const search = page.querySelector<Picked>('.matrix-search');
+  const component = page.querySelector<Picked>('.matrix-component');
+  const count = page.querySelector<HTMLElement>('[data-matrix-count]');
+  const sortStatus = page.querySelector<HTMLElement>('[data-matrix-sort-status]');
+  const empty = page.querySelector<HTMLElement>('.matrix-empty');
+  const singleImpl = page.dataset.impls === '1';
+  const endpoint = host.dataset.endpoint ?? '/api/specs/m3/tokens/';
+
+  const picked = (group: string): string[] => {
+    const value = page.querySelector<Picked>(`.matrix-chips[data-group="${group}"]`)?.value;
+    return (Array.isArray(value) ? value : value ? [value] : []).map(v => v.replace(`${group}:`, ''));
+  };
+
+  let typed = '';
+  let sortKey: string | null = null;
+  let sortOrder: 'asc' | 'desc' = 'asc';
+  let groupCounts: Record<string, number> = {};
+  let revealed = false;
+
+  const query = () => {
+    const params = new URLSearchParams();
+    if (host.dataset.rev) params.set('rev', host.dataset.rev);
+    const q = (search?.tagName === 'M-SEARCH' ? typed : String(search?.value ?? '')).trim();
+    if (q) params.set('q', q);
+    for (const group of ['kind', 'material', 'compose']) {
+      const values = picked(group);
+      if (values.length) params.set(group, values.join(','));
+    }
+    const selected = String(component?.value ?? 'all');
+    if (selected !== 'all') params.set('component', selected);
+    if (sortKey) {
+      params.set('sort', sortKey);
+      params.set('order', sortOrder);
+    }
+    return params;
+  };
+
+  const skeleton = (width: string) => `<span class="vlist-table-cell-skeleton" style="width:${width}"></span>`;
+  const columns: TablePluginConfig<TokenApiRow>['columns'] = [
+    {
+      key: 'name',
+      label: 'Token',
+      sortable: true,
+      width: 360,
+      minWidth: 220,
+      cell: row => (!row || isPlaceholderItem(row) ? skeleton('72%') : row.cells.token),
+    },
+    {
+      key: 'kind',
+      label: 'Kind',
+      sortable: true,
+      width: 64,
+      minWidth: 56,
+      maxWidth: 72,
+      align: 'center',
+      cell: row => (!row || isPlaceholderItem(row) ? skeleton('24px') : row.cells.kind),
+    },
+    {
+      key: 'spec',
+      label: 'Material Design 3',
+      sortable: false,
+      width: 196,
+      minWidth: 168,
+      maxWidth: 220,
+      align: 'center',
+      cell: row => (!row || isPlaceholderItem(row) ? skeleton('68%') : row.cells.spec),
+    },
+    {
+      key: 'material',
+      label: 'material',
+      sortable: true,
+      width: 210,
+      minWidth: 150,
+      maxWidth: 240,
+      align: 'left',
+      cell: row => (!row || isPlaceholderItem(row) ? skeleton('56%') : row.cells.material),
+    },
+    ...(!singleImpl ? [{
+      key: 'compose',
+      label: 'Compose Material 3',
+      sortable: true,
+      width: 196,
+      minWidth: 150,
+      maxWidth: 240,
+      align: 'left' as const,
+      cell: (row: TokenApiRow) => (!row || isPlaceholderItem(row) ? skeleton('56%') : (row.cells.compose ?? '')),
+    }] : []),
+  ];
+
+  const groupHeaderHtml = (group: string): string => {
+    const selected = String(component?.value ?? 'all');
+    if (!sortKey || selected !== 'all') {
+      const folder = [...page.querySelectorAll<HTMLElement>('.matrix-group-links > div')]
+        .find(el => el.dataset.component === group)?.cloneNode(true) as HTMLElement | undefined;
+      const badge = folder?.querySelector('.token-group__count');
+      if (badge && groupCounts[group] !== undefined) badge.textContent = String(groupCounts[group]);
+      return `<h2 class="matrix-group">${folder ? folder.innerHTML : escapeHtml(group)}</h2>`;
+    }
+    const label = sortKey === 'material' || sortKey === 'compose'
+      ? (STATUS_GROUP_LABEL[group] ?? group)
+      : group;
+    return `<h2 class="matrix-group">${escapeHtml(label)}</h2>`;
+  };
+
+  const list = createVList<TokenApiRow>({
+    container: host,
+    ariaLabel: host.getAttribute('aria-label') ?? 'Specs, every M3 token',
+    scroll: { mode: 'synthetic' },
+    item: { height: 84, template: () => '' },
+  }, [
+    table<TokenApiRow>({
+      columns,
+      rowHeight: 84,
+      headerHeight: 44,
+      resizable: false,
+      fillWidth: 'stretch',
+      rowBorders: true,
+      columnBorders: false,
+    }),
+    data<TokenApiRow>({
+      adapter: {
+        read: async ({ offset, limit, signal }) => {
+          const params = query();
+          params.set('offset', String(offset));
+          params.set('limit', String(limit));
+          const response = await fetch(`${endpoint}?${params}`, { signal });
+          const body = await response.json() as {
+            items: TokenApiRow[];
+            total: number;
+            groups?: Record<string, number>;
+            statusCounts?: Record<string, number>;
+          };
+          if (body.groups) groupCounts = body.groups;
+          for (const legend of page.querySelectorAll<HTMLElement>('[data-status-legend]')) {
+            if (body.statusCounts) legend.hidden = !body.statusCounts[legend.dataset.statusLegend!];
+          }
+          if (count) count.textContent = body.total.toLocaleString('en');
+          if (empty) empty.hidden = body.total > 0;
+          if (!revealed) {
+            revealed = true;
+            queueMicrotask(() => { if (page.isConnected) page.classList.add('matrix--scripted'); });
+          }
+          return body;
+        },
+      },
+      storage: { chunkSize: 50 },
+    }),
+    groups<TokenApiRow>({
+      sticky: false,
+      getGroupForIndex: (_index, row) => {
+        if (!row || isPlaceholderItem(row)) return '';
+        const selected = String(component?.value ?? 'all');
+        if (!sortKey || selected !== 'all') return row.component;
+        if (sortKey === 'kind') return row.kind;
+        if (sortKey === 'material') return row.material.status;
+        if (sortKey === 'compose') return row.compose?.status ?? 'no-value';
+        return (row.name.trim()[0] ?? '#').toUpperCase();
+      },
+      header: { height: 56, template: groupHeaderHtml },
+    }),
+    a11y<TokenApiRow>(),
+  ]);
+  life.add(() => list.destroy());
+
+  const tableList = list as typeof list & TableMethods<TokenApiRow> & DataMethods;
+  list.on('column:sort', payload => {
+    const { key, direction } = payload as { key: string; direction: 'asc' | 'desc' | null };
+    sortKey = direction ? key : null;
+    sortOrder = direction ?? 'asc';
+    tableList.setSort(sortKey, sortOrder);
+    if (sortStatus) {
+      const colLabel = SORT_COLUMN_LABEL[key] ?? key;
+      sortStatus.textContent = sortKey
+        ? `, sorted by ${colLabel}, ${sortOrder === 'asc' ? 'ascending' : 'descending'}`
+        : ', sorted by default component order';
+    }
+    void tableList.reload();
+  });
+
+  const apply = () => { void tableList.reload(); };
+  life.events(search)?.addEventListener('input', event => { typed = (event as CustomEvent<{ value?: string }>).detail?.value ?? ''; apply(); });
+  life.events(component)?.addEventListener('change', apply);
+  for (const chips of page.querySelectorAll('.matrix-chips')) life.events(chips)?.addEventListener('change', apply);
+}
 
 /** A list tab as one list: vlist pages through its endpoint (the Matrix: /api/specs/rows/; Coverage:
  *  /api/specs/coverage/), a header per component; the search and the chips set the query and reload it; the tray
@@ -173,7 +397,11 @@ registerPage('specs', (content, life) => {
   const page = content.querySelector<HTMLElement>('.matrix');
   if (!page) return;
   if (page.classList.contains('matrix--component-coverage')) { mountComponentCoverage(page, life); return; }
-  if (listHost) { mountList(page, listHost, life); return; }
+  if (listHost) {
+    if (page.classList.contains('matrix--tokens')) mountTokenTable(page, listHost, life);
+    else mountList(page, listHost, life);
+    return;
+  }
   // The M3 token table (local only, behind a flag): the set menu shows one set; the search keeps the tokens it names,
   // opening every folder while it filters.
   const tokenTable = page.querySelector<HTMLElement>('.token-table');
