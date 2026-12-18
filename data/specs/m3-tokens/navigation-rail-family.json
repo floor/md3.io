@@ -3,15 +3,15 @@
  "family": "navigation-rail",
  "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
  "snapshot": "conformance/m3-tokens-all-components-2026-12-08.json",
- "read": "2026-12-13",
+ "read": "2026-12-16",
  "page": "https://m3.material.io/components/navigation-rail/specs",
  "activeTokens": 124,
- "materialRef": "v3.19.0",
+ "materialRef": "v3.20.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "81d113e8d03522b8d5450deb2b4858e430fec1ae",
-   "date": "2026-12-13"
+   "version": "f6f3728ebeb8171d2bc7eb3ba1959993f13c8caf",
+   "date": "2026-12-16"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
@@ -252,12 +252,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "80px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1162"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "NavigationRailCollapsedTokens.NarrowContainerWidth",
@@ -929,12 +927,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1163"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "NavigationRailBaselineItemTokens.ActiveIndicatorTrailingSpace",
@@ -5409,10 +5405,10 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 65,
-  "mappedRows": 63,
+  "rowsWithMaterialValue": 67,
+  "mappedRows": 65,
   "unmappedRows": 2,
-  "materialTokens": 49,
+  "materialTokens": 51,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {
@@ -5530,14 +5526,14 @@
   }
  ],
  "counts": {
-  "match": 49,
+  "match": 51,
   "candidate": 0,
   "differs": 0,
   "notYetMeasured": 0,
   "notMeasurable": 2,
-  "notImplemented": 2,
+  "notImplemented": 0,
   "acceptedDeviation": 0,
-  "measured": 49,
+  "measured": 51,
   "denominator": 53,
   "excludedNotApplicable": 71,
   "excludedNoValue": 0

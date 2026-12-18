@@ -3,15 +3,15 @@
  "family": "scroll-fields",
  "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
  "snapshot": "conformance/m3-tokens-all-components-2026-12-08.json",
- "read": "2026-12-13",
+ "read": "2026-12-16",
  "page": "https://m3.material.io/components/scroll-fields/specs",
  "activeTokens": 28,
- "materialRef": "v3.19.0",
+ "materialRef": "v3.20.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "81d113e8d03522b8d5450deb2b4858e430fec1ae",
-   "date": "2026-12-13"
+   "version": "f6f3728ebeb8171d2bc7eb3ba1959993f13c8caf",
+   "date": "2026-12-16"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
@@ -981,9 +981,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "57px",
+     "value": "EmphasizedDisplayLarge",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1067,9 +1067,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "45px",
+     "value": "DisplayMedium",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1817,7 +1817,7 @@
   {
    "row": "timepicker/m3/time-picker/time-selector/selected/container/color",
    "property": "Container color",
-   "materialValue": "#D6C7EF",
+   "materialValue": "PrimaryContainer",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
@@ -2111,25 +2111,25 @@
   {
    "row": "timepicker/probe/dial/clock-label-font",
    "property": "Dial number font",
-   "materialValue": "BodyLarge",
+   "materialValue": "\"Google Sans Text\", Roboto, sans-serif",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "timepicker/probe/dial/headline-font",
    "property": "Headline font",
-   "materialValue": "LabelMedium",
+   "materialValue": "\"Google Sans Text\", Roboto, sans-serif",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "timepicker/probe/dial/period-focus-opacity",
    "property": "Period focus state-layer opacity",
-   "materialValue": "0",
+   "materialValue": "0.1",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "timepicker/probe/dial/period-font",
    "property": "Period label font",
-   "materialValue": "TitleMedium",
+   "materialValue": "\"Google Sans Text\", Roboto, sans-serif",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
@@ -2147,7 +2147,7 @@
   {
    "row": "timepicker/probe/dial/period-selected-focus-color",
    "property": "Selected period focus state-layer colour",
-   "materialValue": "transparent",
+   "materialValue": "OnTertiaryContainer",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
@@ -2159,13 +2159,13 @@
   {
    "row": "timepicker/probe/dial/period-selected-pressed-color",
    "property": "Selected period pressed state-layer colour",
-   "materialValue": "#EFC8D4",
+   "materialValue": "OnTertiaryContainer",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "timepicker/probe/dial/period-unselected-focus-color",
    "property": "Unselected period focus state-layer colour",
-   "materialValue": "transparent",
+   "materialValue": "OnSurfaceVariant",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
@@ -2177,7 +2177,7 @@
   {
    "row": "timepicker/probe/dial/selector-font",
    "property": "Time selector font",
-   "materialValue": "DisplayLarge",
+   "materialValue": "\"Google Sans\", Roboto, sans-serif",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
@@ -2231,7 +2231,7 @@
   {
    "row": "timepicker/probe/dial/separator-font",
    "property": "Separator font",
-   "materialValue": "DisplayLarge",
+   "materialValue": "\"Google Sans\", Roboto, sans-serif",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
@@ -2256,6 +2256,138 @@
    "row": "timepicker/probe/dial/separator-weight",
    "property": "Separator weight",
    "materialValue": "400",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive-dial/center-color",
+   "property": "Expressive dial centre colour",
+   "materialValue": "Primary",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive-dial/center-size",
+   "property": "Expressive dial centre size",
+   "materialValue": "8px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive-dial/face-color",
+   "property": "Expressive dial face colour",
+   "materialValue": "SurfaceContainerLowest",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive-dial/face-size",
+   "property": "Expressive dial face size",
+   "materialValue": "256px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive-dial/gap-vertical",
+   "property": "Expressive dial display-to-dial gap",
+   "materialValue": "12px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive-dial/handle-color",
+   "property": "Expressive dial handle colour",
+   "materialValue": "Primary",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive-dial/handle-layer-color",
+   "property": "Expressive dial selected state-layer colour",
+   "materialValue": "OnPrimary",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive-dial/handle-size",
+   "property": "Expressive dial handle size",
+   "materialValue": "48px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive-dial/horizontal-fields-periods-gap",
+   "property": "Expressive dial horizontal fields-to-periods gap",
+   "materialValue": "16px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive-dial/horizontal-gap",
+   "property": "Expressive dial horizontal display-to-dial gap",
+   "materialValue": "52px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive-dial/horizontal-gap-vertical",
+   "property": "Expressive dial horizontal vertical gap",
+   "materialValue": "24px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive-dial/horizontal-padding-horizontal",
+   "property": "Expressive dial horizontal padding",
+   "materialValue": "24px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive-dial/horizontal-padding-vertical",
+   "property": "Expressive dial horizontal vertical padding",
+   "materialValue": "24px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive-dial/horizontal-period-gap",
+   "property": "Expressive dial horizontal period gap",
+   "materialValue": "16px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive-dial/horizontal-period-shape",
+   "property": "Expressive dial horizontal selected period shape",
+   "materialValue": "CornerMedium",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive-dial/horizontal-period-width",
+   "property": "Expressive dial horizontal period width",
+   "materialValue": "100px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive-dial/hour-selected-color",
+   "property": "Expressive dial selected hour colour",
+   "materialValue": "OnPrimary",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive-dial/hour-type",
+   "property": "Expressive dial hour label typography",
+   "materialValue": "BodyLarge",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive-dial/hour-unselected-color",
+   "property": "Expressive dial unselected hour colour",
+   "materialValue": "OnSurface",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive-dial/track-color",
+   "property": "Expressive dial track colour",
+   "materialValue": "Primary",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive-dial/track-width",
+   "property": "Expressive dial track width",
+   "materialValue": "2px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/expressive-dial/vertical-field-width",
+   "property": "Expressive dial vertical field width",
+   "materialValue": "132px",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
@@ -2375,7 +2507,7 @@
   {
    "row": "timepicker/probe/expressive/period-selected-type",
    "property": "Expressive selected period label typography",
-   "materialValue": "16px",
+   "materialValue": "EmphasizedTitleMedium",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
@@ -2393,7 +2525,7 @@
   {
    "row": "timepicker/probe/expressive/period-unselected-type",
    "property": "Expressive unselected period label typography",
-   "materialValue": "16px",
+   "materialValue": "TitleMedium",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
@@ -2405,7 +2537,7 @@
   {
    "row": "timepicker/probe/expressive/separator-type",
    "property": "Expressive separator label typography",
-   "materialValue": "57px",
+   "materialValue": "EmphasizedDisplayLarge",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
@@ -2415,39 +2547,57 @@
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
+   "row": "timepicker/probe/inline/period-shape",
+   "property": "Inline selected period shape",
+   "materialValue": "CornerMedium",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/inline/period-width",
+   "property": "Inline period width",
+   "materialValue": "40px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "timepicker/probe/inline/scroll-field-items-gap",
+   "property": "Inline scroll field items gap",
+   "materialValue": "24px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
    "row": "timepicker/probe/input/field-font",
    "property": "Time field font",
-   "materialValue": "DisplayMedium",
+   "materialValue": "\"Google Sans\", Roboto, sans-serif",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "timepicker/probe/input/field-hover-color",
    "property": "Time input field hover state-layer colour",
-   "materialValue": "transparent",
+   "materialValue": "OnSurface",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "timepicker/probe/input/field-hover-opacity",
    "property": "Time input field hover state-layer opacity",
-   "materialValue": "0",
+   "materialValue": "0.08",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "timepicker/probe/input/headline-font",
    "property": "Headline font",
-   "materialValue": "LabelMedium",
+   "materialValue": "\"Google Sans Text\", Roboto, sans-serif",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "timepicker/probe/input/period-focus-opacity",
    "property": "Period focus state-layer opacity",
-   "materialValue": "0",
+   "materialValue": "0.1",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "timepicker/probe/input/period-font",
    "property": "Period label font",
-   "materialValue": "TitleMedium",
+   "materialValue": "\"Google Sans Text\", Roboto, sans-serif",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
@@ -2465,7 +2615,7 @@
   {
    "row": "timepicker/probe/input/period-selected-focus-color",
    "property": "Selected period focus state-layer colour",
-   "materialValue": "transparent",
+   "materialValue": "OnTertiaryContainer",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
@@ -2477,19 +2627,19 @@
   {
    "row": "timepicker/probe/input/period-selected-pressed-color",
    "property": "Selected period pressed state-layer colour",
-   "materialValue": "#EFC8D4",
+   "materialValue": "OnTertiaryContainer",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "timepicker/probe/input/period-unselected-focus-color",
    "property": "Unselected period focus state-layer colour",
-   "materialValue": "transparent",
+   "materialValue": "OnSurfaceVariant",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
    "row": "timepicker/probe/input/separator-font",
    "property": "Separator font",
-   "materialValue": "DisplayLarge",
+   "materialValue": "\"Google Sans\", Roboto, sans-serif",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
@@ -2519,7 +2669,7 @@
   {
    "row": "timepicker/probe/input/supporting-font",
    "property": "Supporting text font",
-   "materialValue": "BodySmall",
+   "materialValue": "\"Google Sans Text\", Roboto, sans-serif",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
@@ -2632,9 +2782,9 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 261,
+  "rowsWithMaterialValue": 286,
   "mappedRows": 25,
-  "unmappedRows": 236,
+  "unmappedRows": 261,
   "materialTokens": 25,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
@@ -2649,8 +2799,8 @@
   }
  },
  "counts": {
-  "match": 22,
-  "candidate": 3,
+  "match": 24,
+  "candidate": 1,
   "differs": 0,
   "notYetMeasured": 0,
   "notMeasurable": 1,

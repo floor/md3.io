@@ -14,7 +14,7 @@ describe('Specs on material 3.17.2', () => {
     const html = await response.text();
     expect(response.status).toBe(200);
     // The Overview's dates line (the owner, 2026-12-16): the export, the measurement, the commit and the M3 spec's update.
-    expect(html).toContain('<p class="specs-overview__dates"><strong>material 3.19.0</strong>, exported 15 December 2026 · measured 13 December 2026 · <a class="text-link" href="https://github.com/floor/material/commit/81d113e8d03522b8d5450deb2b4858e430fec1ae"');
+    expect(html).toContain('<p class="specs-overview__dates"><strong>material 3.20.0</strong>, exported 18 December 2026 · measured 16 December 2026 · <a class="text-link" href="https://github.com/floor/material/commit/f6f3728ebeb8171d2bc7eb3ba1959993f13c8caf"');
     // Conformance leads: the status table's first group, then the Methodology.
     expect(html).toMatch(/<span class="token-group__name">Conform<\/span><span class="specs-status__num">[\d,]+<\/span><span class="specs-status__num">[\d.]+%<\/span>/);
     expect(html).toContain('id="specs-methodology"');
