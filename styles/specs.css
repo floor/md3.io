@@ -455,3 +455,48 @@
   .matrix-impl-layout { height: auto; }
   .matrix-impl-layout > .component-card__body { height: auto; }
 }
+
+/* The Specs Overview (the owner, 2026-12-16): a short introduction and one table in the site's table style
+   (content.css .md table: outlined, rounded, cell lines, tinted header), on M3's type scale. */
+.specs-overview { margin: 0 0 48px; }
+.specs-overview > h2 { margin: 0 0 16px; padding: 0; border: 0; font: 400 var(--mtrl-sys-typescale-headline-large-size, 32px)/var(--mtrl-sys-typescale-headline-large-line-height, 40px) var(--font-sans); color: var(--mtrl-sys-color-on-surface); }
+.specs-overview__intro { display: flex; align-items: center; gap: 24px; margin-bottom: 24px; }
+.specs-overview__intro p { margin: 0; flex: 1 1 auto; max-width: 70ch; font: 400 var(--mtrl-sys-typescale-body-large-size, 16px)/var(--mtrl-sys-typescale-body-large-line-height, 24px) var(--font-sans); color: var(--mtrl-sys-color-on-surface); }
+.specs-overview__intro m-progress { flex: none; order: 1; margin-inline-start: auto; }
+/* The status table reuses the component Specs table (.matrix-panel, .token-colhead, .token-group): three columns,
+   name then two right-aligned figures; the summaries keep their folder and chevron around the same grid. */
+.specs-status { --specs-cols: minmax(0, 1fr) 120px 120px; margin-top: 0; font-variant-numeric: tabular-nums; }
+.specs-status .token-colhead, .specs-status .token-row, .specs-status__total { grid-template-columns: var(--specs-cols); }
+.specs-status .token-colhead { border-top: 0; }
+.specs-status .token-colhead > span:not(:first-child), .specs-status__num { text-align: end; }
+.specs-status .token-group summary { display: grid; grid-template-columns: minmax(0, 1fr) 120px 120px 24px; gap: 12px 16px; }
+.specs-status .token-row { min-height: 56px; padding-inline: 48px 60px; }
+.specs-status .token-colhead, .specs-status__total { padding-inline-end: 60px; }
+.specs-status .token-row .token-row__name { color: var(--mtrl-sys-color-on-surface-variant); }
+.specs-status .token-row .specs-status__num { font: 400 16px/24px var(--font-sans); color: var(--mtrl-sys-color-on-surface-variant); }
+.specs-status .token-group summary .specs-status__num { font: 500 16px/24px var(--font-sans); }
+.specs-status__total { display: grid; gap: 16px; align-items: center; min-height: 56px; padding-inline-start: 24px; border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); font: 500 16px/24px var(--font-sans); }
+.specs-overview__notes { margin: 12px 0 0; padding: 0; list-style: none; font: 400 var(--mtrl-sys-typescale-body-medium-size, 14px)/var(--mtrl-sys-typescale-body-medium-line-height, 20px) var(--font-sans); color: var(--mtrl-sys-color-on-surface-variant); }
+@media (max-width: 599px) { .specs-status { --specs-cols: minmax(0, 1fr) 64px 64px; } .specs-status .token-group summary { grid-template-columns: minmax(0, 1fr) 64px 64px 24px; } .specs-status .token-row { padding-inline-start: 24px; } }
+.specs-status__outside { border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); }
+.specs-status__outside summary { color: var(--mtrl-sys-color-on-surface-variant); }
+.specs-overview__dates { margin: 12px 0 0; font: 400 var(--mtrl-sys-typescale-body-medium-size, 14px)/var(--mtrl-sys-typescale-body-medium-line-height, 20px) var(--font-sans); color: var(--mtrl-sys-color-on-surface-variant); }
+.specs-overview__dates strong { font-weight: 500; color: var(--mtrl-sys-color-on-surface); }
+/* The open-all button in the head, over the groups' chevrons (the component Specs toolbar's .token-unfold). */
+.specs-status .token-colhead { grid-template-columns: var(--specs-cols) 32px; padding-block: 4px; padding-inline-end: 12px; }
+.specs-status .token-colhead .token-unfold { justify-self: end; }
+/* The Overview's On this page (the owner, 2026-12-16), the component tabs' column (site.css leaves .specs-tab-page out). */
+@media (min-width: 1200px) { .specs-tab-page > .component-overview--toc { display: grid; grid-template-columns: minmax(0, 1fr) 190px; } }
+.specs-prose { margin: 48px 0 0; }
+.specs-prose > h2 { margin: 0 0 16px; padding: 0; border: 0; font: 400 var(--mtrl-sys-typescale-headline-large-size, 32px)/var(--mtrl-sys-typescale-headline-large-line-height, 40px) var(--font-sans); color: var(--mtrl-sys-color-on-surface); }
+.specs-prose :is(p, li) { max-width: 70ch; font: 400 var(--mtrl-sys-typescale-body-large-size, 16px)/var(--mtrl-sys-typescale-body-large-line-height, 24px) var(--font-sans); color: var(--mtrl-sys-color-on-surface); }
+.specs-prose p { margin: 0 0 12px; }
+.specs-prose ul { margin: 0 0 12px; padding-inline-start: 24px; }
+.specs-prose li { margin: 0 0 4px; }
+.specs-prose li strong { font-weight: 500; }
+.specs-prose a { color: var(--mtrl-sys-color-primary); }
+#specs-components { margin-top: 48px; }
+.specs-prose > h3 { margin: 32px 0 8px; font: 400 var(--mtrl-sys-typescale-title-large-size, 22px)/var(--mtrl-sys-typescale-title-large-line-height, 28px) var(--font-sans); color: var(--mtrl-sys-color-on-surface); }
+/* The Coverage tab's introduction (the owner, 2026-12-17: no cards). */
+.specs-intro { margin: 0 0 24px; max-width: 70ch; font: 400 var(--mtrl-sys-typescale-body-large-size, 16px)/var(--mtrl-sys-typescale-body-large-line-height, 24px) var(--font-sans); color: var(--mtrl-sys-color-on-surface); }
+.specs-intro a { color: var(--mtrl-sys-color-primary); }

@@ -1,6 +1,23 @@
 import { describe, expect, test } from 'bun:test';
 import { componentCode, initialComponentState } from '../src/shared/components';
 import { toggleScrollFieldMode, wireScrollFieldModeToggle } from '../src/client/catalog/scroll-fields';
+import { SETTINGS_MONTHS, daysInMonth } from '../src/shared/content/scroll-fields';
+
+describe('the settings-card recipe', () => {
+  test('its months are the three-letter set the page and the wiring share', () => {
+    expect([...SETTINGS_MONTHS]).toEqual(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']);
+    expect(SETTINGS_MONTHS.indexOf('Feb')).toBe(1);
+  });
+
+  test('the days follow the month, leap years included', () => {
+    expect(daysInMonth(2024, 1)).toBe(29);
+    expect(daysInMonth(2025, 1)).toBe(28);
+    expect(daysInMonth(2000, 1)).toBe(29);
+    expect(daysInMonth(1900, 1)).toBe(28);
+    expect(daysInMonth(2026, 3)).toBe(30);
+    expect(daysInMonth(2026, 0)).toBe(31);
+  });
+});
 
 describe('scroll-fields generated code', () => {
   test('imports createScrollField from its published opt-in module', async () => {

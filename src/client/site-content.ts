@@ -4,6 +4,7 @@ import { registerPage, mountPage } from './page-lifecycle';
 import { drawWaves } from './hero-waves';
 import { createNavigationTabs, type NavigationTabsComponent } from './components/navigation-tabs';
 import { symbols } from '../shared/icons';
+import { SCENE_WIDTH } from '../shared/hero-scene';
 import { mountSuccessColor } from './success-color';
 import { createCodeCopy } from './components/code-copy';
 import { rootFramework } from './components/playground/adapters';
@@ -45,10 +46,10 @@ registerPage('site-content', (content, life) => {
   // redirected to Develop with its anchor) goes on to the Accessibility tab.
   const developTab = /^\/components\/([a-z-]+)\/develop\/$/.exec(location.pathname);
   if (developTab && location.hash === '#accessibility' && !document.getElementById('accessibility')) location.replace(`/components/${developTab[1]}/accessibility/`);
-  // A component's hero scene keeps its overview card's layout (420px wide, the frames drawn
-  // for it) and is scaled whole to fill its tile exactly: CSS cannot divide the tile's
-  // width by 420px, so its size is read here.
-  const SCENE_WIDTH = 420;
+  // A component's hero scene keeps its overview card's layout (SCENE_WIDTH wide, the frames
+  // drawn for it) and is scaled whole to fill its tile exactly: CSS cannot divide the tile's
+  // width by SCENE_WIDTH, so its size is read here (paired with heroSceneFitScript in
+  // server.ts, which runs the same calculation at parse time before module scripts load).
   const stages = content.querySelectorAll<HTMLElement>('.component-hero__visual');
   if (stages.length) {
     const fit = (stage: HTMLElement) => {

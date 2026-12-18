@@ -7,6 +7,9 @@ import { dirname, join, resolve } from 'node:path';
 
 export const materialNextClone = '/home/floor/material-next';
 export const materialNextState = '/home/floor/.md3io-next-material';
+export const addonsMainClone = '/home/floor/material-addons-main';
+const addonsRef = 'refs/remotes/origin/main';
+const addonsOrigins = /^(https:\/\/github\.com\/floor\/material-addons|git@github\.com:floor\/material-addons)(\.git)?$/;
 const nextRef = 'refs/remotes/origin/next';
 const materialOrigins = /^(https:\/\/github\.com\/floor\/material|git@github\.com:floor\/material)(\.git)?$/;
 
@@ -43,11 +46,26 @@ export function isAncestor(directory: string, ancestor: string, revision: string
 }
 
 export function requireOnMaterialNext(directory: string, input: unknown): string {
+  return requireOnRef(directory, input, nextRef, 'material next');
+}
+
+function requireOnRef(directory: string, input: unknown, ref: string, label: string): string {
   const sha = materialSha(input);
-  if (previewGit(directory, 'cat-file', '-t', sha) !== 'commit' || !isAncestor(directory, sha, nextRef)) {
-    throw new Error('The requested commit is outside material next.');
+  if (previewGit(directory, 'cat-file', '-t', sha) !== 'commit' || !isAncestor(directory, sha, ref)) {
+    throw new Error(`The requested commit is outside ${label}.`);
   }
   return sha;
+}
+
+export function requireOnAddonsMain(directory: string, input: unknown): string {
+  return requireOnRef(directory, input, addonsRef, 'material-addons main');
+}
+
+export function fetchAddonsMain(directory: string, input: unknown): string {
+  const sha = materialSha(input);
+  requireClone(directory, addonsOrigins);
+  previewGit(directory, 'fetch', '--no-tags', '--no-recurse-submodules', 'origin', `+refs/heads/main:${addonsRef}`);
+  return requireOnAddonsMain(directory, sha);
 }
 
 export function fetchMaterialNext(directory: string, input: unknown): string {
@@ -61,7 +79,7 @@ function requireStateParent(file: string): void {
   if (dirname(file) !== realpathSync(dirname(file))) throw new Error('Material state parent must be a real directory.');
 }
 
-export function readMaterialState(file: string): string | undefined {
+export function readPreviewState(file: string, limit: number): { contents: string; mtimeNs: bigint } | undefined {
   requireStateParent(file);
   let descriptor: number;
   try {
@@ -71,30 +89,56 @@ export function readMaterialState(file: string): string | undefined {
     throw error;
   }
   try {
-    const stat = fstatSync(descriptor);
-    if (!stat.isFile() || stat.nlink !== 1 || stat.size !== 41) throw new Error('Invalid material state file.');
-    const bytes = Buffer.alloc(42);
-    if (readSync(descriptor, bytes, 0, bytes.length, null) !== 41 || bytes[40] !== 10) {
-      throw new Error('Invalid material state file.');
-    }
-    return materialSha(bytes.subarray(0, 40).toString('utf8'));
+    const stat = fstatSync(descriptor, { bigint: true });
+    if (!stat.isFile() || stat.nlink !== 1n || stat.size > BigInt(limit)) throw new Error('Invalid material state file.');
+    const bytes = Buffer.alloc(limit + 1);
+    const length = readSync(descriptor, bytes, 0, bytes.length, null);
+    if (BigInt(length) !== stat.size) throw new Error('Invalid material state file.');
+    return { contents: bytes.subarray(0, length).toString('utf8'), mtimeNs: stat.mtimeNs };
   } finally {
     closeSync(descriptor);
   }
 }
 
-export function writeMaterialState(file: string, input: unknown): void {
-  const sha = materialSha(input);
-  readMaterialState(file);
+export function readMaterialRecord(file: string): { sha: string; mtimeNs: bigint } | undefined {
+  const record = readPreviewState(file, 41);
+  if (!record) return undefined;
+  if (!record.contents.endsWith('\n')) throw new Error('Invalid material state file.');
+  return { sha: materialSha(record.contents.slice(0, -1)), mtimeNs: record.mtimeNs };
+}
+
+export function readMaterialState(file: string): string | undefined {
+  return readMaterialRecord(file)?.sha;
+}
+
+export function replacePreviewState(file: string, contents: string, checkExisting: (file: string) => unknown): void {
+  checkExisting(file);
   const temporary = mkdtempSync(resolve(dirname(file), '.md3io-next-material.'));
-  const pending = join(temporary, 'sha');
+  const pending = join(temporary, 'state');
   try {
-    writeFileSync(pending, `${sha}\n`, { flag: 'wx', mode: 0o600 });
-    readMaterialState(file);
+    writeFileSync(pending, contents, { flag: 'wx', mode: 0o600 });
+    checkExisting(file);
     renameSync(pending, file);
   } finally {
     try { unlinkSync(pending); }
     catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; }
     rmdirSync(temporary);
   }
+}
+
+export function writeMaterialState(file: string, input: unknown): void {
+  replacePreviewState(file, `${materialSha(input)}\n`, readMaterialState);
+}
+
+export function refreshMaterialRecord(
+  file: string, clone: string, input: string, dryRun: boolean,
+  verify: (directory: string, sha: string) => string = fetchMaterialNext,
+) {
+  const sha = materialSha(input);
+  const existing = readMaterialRecord(file);
+  if (existing?.sha === sha) return existing;
+  if (dryRun) return { sha, mtimeNs: undefined };
+  const verified = verify(clone, sha);
+  writeMaterialState(file, verified);
+  return readMaterialRecord(file);
 }

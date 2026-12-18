@@ -3,15 +3,15 @@
  "family": "carousel",
  "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
  "snapshot": "conformance/m3-tokens-all-components-2026-12-08.json",
- "read": "2026-12-13",
+ "read": "2026-12-16",
  "page": "https://m3.material.io/components/carousel/specs",
  "activeTokens": 27,
- "materialRef": "v3.19.0",
+ "materialRef": "v3.20.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "81d113e8d03522b8d5450deb2b4858e430fec1ae",
-   "date": "2026-12-13"
+   "version": "f6f3728ebeb8171d2bc7eb3ba1959993f13c8caf",
+   "date": "2026-12-16"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
@@ -132,10 +132,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "The carousel item at rest paints a surface fill with no elevation shadow (src/styles/components/_carousel.scss:60\u201371).",
-     "issue": "floor/material#1380"
+     "status": "not-measurable",
+     "method": "measured",
+     "reason": "The carousel item at rest has no elevation shadow paint (Level0)."
     },
     "compose": {
      "value": null,
@@ -268,12 +267,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Surface",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1147"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -311,12 +308,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Level0",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1147"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -354,12 +349,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1147"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -569,12 +562,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1146"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -612,12 +603,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1146"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -700,12 +689,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1146"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -743,12 +730,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1146"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -831,12 +816,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1146"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -874,12 +857,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1146"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -921,12 +902,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Outline",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1148"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -964,12 +943,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.12",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1148"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1011,12 +988,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1148"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1058,12 +1033,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Outline",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1148"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1105,12 +1078,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Outline",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1148"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1150,10 +1121,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1148"
+     "status": "no-value",
+     "method": "measured",
+     "reason": "Committed M3 catalogue carries no resolved value for this token (a null reference value yields no-value)."
     },
     "compose": {
      "value": null,
@@ -1195,12 +1165,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Outline",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1148"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1303,7 +1271,7 @@
   {
    "row": "carousel/item-state/all/disabled",
    "property": "Disabled item state",
-   "materialValue": "Absent",
+   "materialValue": "Present",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
   },
   {
@@ -1332,10 +1300,10 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 28,
-  "mappedRows": 9,
+  "rowsWithMaterialValue": 43,
+  "mappedRows": 24,
   "unmappedRows": 19,
-  "materialTokens": 9,
+  "materialTokens": 24,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {
@@ -1349,17 +1317,17 @@
   }
  },
  "counts": {
-  "match": 8,
+  "match": 23,
   "candidate": 1,
   "differs": 0,
   "notYetMeasured": 0,
-  "notMeasurable": 0,
-  "notImplemented": 17,
+  "notMeasurable": 1,
+  "notImplemented": 0,
   "acceptedDeviation": 1,
-  "measured": 9,
-  "denominator": 27,
+  "measured": 24,
+  "denominator": 26,
   "excludedNotApplicable": 0,
-  "excludedNoValue": 0
+  "excludedNoValue": 1
  },
  "sharedKeys": 0
 }

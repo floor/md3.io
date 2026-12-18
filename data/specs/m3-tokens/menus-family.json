@@ -3,15 +3,15 @@
  "family": "menus",
  "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
  "snapshot": "conformance/m3-tokens-all-components-2026-12-08.json",
- "read": "2026-12-13",
+ "read": "2026-12-16",
  "page": "https://m3.material.io/components/menus/specs",
  "activeTokens": 262,
- "materialRef": "v3.19.0",
+ "materialRef": "v3.20.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "81d113e8d03522b8d5450deb2b4858e430fec1ae",
-   "date": "2026-12-13"
+   "version": "f6f3728ebeb8171d2bc7eb3ba1959993f13c8caf",
+   "date": "2026-12-16"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
@@ -995,9 +995,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Roboto, sans-serif",
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1864,12 +1864,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1136"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1907,12 +1905,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1136"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1954,12 +1950,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1136"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2001,12 +1995,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1136"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2048,12 +2040,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1136"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2095,12 +2085,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1136"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2138,12 +2126,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "24px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1136"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2351,9 +2337,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "4px",
+     "value": "2px",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2436,12 +2422,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "8px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1134"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2472,7 +2456,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": null,
+   "resolvedValue": "9999px",
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -2482,12 +2466,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1134"
+     "value": "CornerFull",
+     "resolved": "9999px",
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2525,12 +2507,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "8px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1134"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2568,12 +2548,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "4px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1134"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2611,12 +2589,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1134"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2654,12 +2630,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1134"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2690,7 +2664,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": null,
+   "resolvedValue": "9999px",
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -2700,12 +2674,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1134"
+     "value": "CornerFull",
+     "resolved": "9999px",
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2743,12 +2715,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1134"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2786,12 +2756,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "16px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1134"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2829,12 +2797,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "12px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1134"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2872,12 +2838,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "6px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1134"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2908,7 +2872,7 @@
     "stateOrder": 2
    },
    "value": "md.sys.shape.corner.medium",
-   "resolvedValue": null,
+   "resolvedValue": "12px",
    "colour": null,
    "shape": {
     "corner": "CornerMedium",
@@ -2918,12 +2882,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1134"
+     "value": "CornerMedium",
+     "resolved": "12px",
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2954,7 +2916,7 @@
     "stateOrder": 1
    },
    "value": "md.sys.shape.corner.medium",
-   "resolvedValue": null,
+   "resolvedValue": "12px",
    "colour": null,
    "shape": {
     "corner": "CornerMedium",
@@ -2964,12 +2926,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1134"
+     "value": "CornerMedium",
+     "resolved": "12px",
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3007,12 +2967,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "12px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1134"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3043,7 +3001,7 @@
     "stateOrder": 3
    },
    "value": "md.sys.shape.corner.medium",
-   "resolvedValue": null,
+   "resolvedValue": "12px",
    "colour": null,
    "shape": {
     "corner": "CornerMedium",
@@ -3053,12 +3011,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1134"
+     "value": "CornerMedium",
+     "resolved": "12px",
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3089,7 +3045,7 @@
     "stateOrder": 2
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": null,
+   "resolvedValue": "9999px",
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -3099,12 +3055,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1134"
+     "value": "CornerFull",
+     "resolved": "9999px",
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3135,7 +3089,7 @@
     "stateOrder": 1
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": null,
+   "resolvedValue": "9999px",
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -3145,12 +3099,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1134"
+     "value": "CornerFull",
+     "resolved": "9999px",
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3181,7 +3133,7 @@
     "stateOrder": 3
    },
    "value": "md.sys.shape.corner.full",
-   "resolvedValue": null,
+   "resolvedValue": "9999px",
    "colour": null,
    "shape": {
     "corner": "CornerFull",
@@ -3191,12 +3143,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
-     "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1134"
+     "value": "CornerFull",
+     "resolved": "9999px",
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3234,12 +3184,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "6px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1134"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3277,12 +3225,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "12px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1134"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3313,7 +3259,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.small",
-   "resolvedValue": "16px",
+   "resolvedValue": "8px",
    "colour": null,
    "shape": {
     "corner": "CornerSmall",
@@ -3323,9 +3269,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "CornerLarge",
-     "resolved": "16px",
-     "status": "differs",
+     "value": "CornerSmall",
+     "resolved": "8px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3702,9 +3648,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Roboto, sans-serif",
+     "value": "500",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4165,9 +4111,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "BodySmall",
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4411,12 +4357,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "20px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1136"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -4495,9 +4439,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Roboto, sans-serif",
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4794,12 +4738,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1135"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -4841,12 +4783,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "SurfaceContainerLow",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1135"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "StandardMenuTokens.IconButtonContainerColor",
@@ -4888,12 +4828,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1135"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -4935,12 +4873,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1135"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -4982,12 +4918,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1135"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -5029,12 +4963,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1135"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -5076,12 +5008,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1135"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -5123,12 +5053,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "TertiaryContainer",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1135"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "StandardMenuTokens.IconButtonSelectedContainerColor",
@@ -5170,12 +5098,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1135"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -5217,12 +5143,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1135"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -5264,12 +5188,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1135"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -5311,12 +5233,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1135"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -5747,12 +5667,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1136"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -5790,12 +5708,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1136"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -6099,12 +6015,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1136"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -6322,12 +6236,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1136"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -6635,12 +6547,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1136"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -6985,12 +6895,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1136"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -7028,12 +6936,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1136"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -7341,12 +7247,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1136"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -7654,12 +7558,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1136"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -8057,12 +7959,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1136"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -8194,12 +8094,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1136"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -8331,12 +8229,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1136"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -8423,12 +8319,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "The menu has no section-label element.",
-     "issue": "floor/material#1383"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -8515,12 +8409,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "TertiaryContainer",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1135"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "VibrantMenuTokens.IconButtonContainerColor",
@@ -8562,12 +8454,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1135"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -8609,12 +8499,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1135"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -8656,12 +8544,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1135"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -8703,12 +8589,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1135"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -8750,12 +8634,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1135"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -8797,12 +8679,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Tertiary",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1135"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "VibrantMenuTokens.IconButtonSelectedContainerColor",
@@ -8844,12 +8724,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiary",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1135"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -8891,12 +8769,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiary",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1135"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -9327,12 +9203,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1136"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -9370,12 +9244,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1136"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -9724,12 +9596,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Tertiary",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1136"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -10037,12 +9907,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Tertiary",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1136"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -10440,12 +10308,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Tertiary",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1136"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -10696,12 +10562,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1136"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -11312,12 +11176,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiary",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1136"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -11449,12 +11311,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1136"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -11541,12 +11401,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnTertiaryContainer",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "The menu has no section-label element.",
-     "issue": "floor/material#1383"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -11594,10 +11452,10 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 200,
-  "mappedRows": 195,
+  "rowsWithMaterialValue": 271,
+  "mappedRows": 266,
   "unmappedRows": 5,
-  "materialTokens": 189,
+  "materialTokens": 260,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {
@@ -12549,14 +12407,14 @@
   }
  ],
  "counts": {
-  "match": 182,
+  "match": 259,
   "candidate": 0,
-  "differs": 7,
+  "differs": 1,
   "notYetMeasured": 0,
   "notMeasurable": 0,
-  "notImplemented": 71,
+  "notImplemented": 0,
   "acceptedDeviation": 1,
-  "measured": 189,
+  "measured": 260,
   "denominator": 261,
   "excludedNotApplicable": 0,
   "excludedNoValue": 1

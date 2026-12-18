@@ -4,7 +4,7 @@
 import type { MenuConfig } from 'material/components/menu';
 import { symbols } from '../icons';
 
-export type Item = Exclude<NonNullable<MenuConfig['items']>[number], { type: 'divider' } | { type: 'gap' }>;
+export type Item = Exclude<NonNullable<MenuConfig['items']>[number], { type: 'divider' } | { type: 'gap' } | { type: 'section-label' }>;
 export type Entries = NonNullable<MenuConfig['items']>;
 const item = (text: string, extra: Partial<Item> = {}): Item => ({ id: text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), text, ...extra }) as Item;
 const sub = [item('Sub item 1'), item('Sub item 2')];

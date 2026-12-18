@@ -3,15 +3,15 @@
  "family": "chips",
  "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
  "snapshot": "conformance/m3-tokens-all-components-2026-12-08.json",
- "read": "2026-12-13",
+ "read": "2026-12-16",
  "page": "https://m3.material.io/components/chips/specs",
  "activeTokens": 392,
- "materialRef": "v3.19.0",
+ "materialRef": "v3.20.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "81d113e8d03522b8d5450deb2b4858e430fec1ae",
-   "date": "2026-12-13"
+   "version": "f6f3728ebeb8171d2bc7eb3ba1959993f13c8caf",
+   "date": "2026-12-16"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
@@ -1503,14 +1503,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "14px",
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
      "value": "LabelLarge",
-     "status": "differs",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -1667,9 +1667,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "14px",
+     "value": "LabelLarge",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2854,12 +2854,16 @@
     "orderInSet": 66,
     "stateOrder": 0
    },
-   "value": null,
+   "value": "md.sys.color.surface-container-low",
    "resolvedValue": null,
-   "colour": null,
+   "colour": {
+    "role": "md.sys.color.surface-container-low",
+    "light": "#F7F2FA",
+    "dark": "#1D1B20"
+   },
    "shape": null,
    "page": "https://m3.material.io/components/chips/specs",
-   "read": "2026-12-06",
+   "read": "2026-12-16",
    "implementations": {
     "material": {
      "value": null,
@@ -3237,9 +3241,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "8px",
+     "value": "4px",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3319,9 +3323,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Level0",
+     "value": "Level1",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3569,14 +3573,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "14px",
+     "value": "LabelLarge",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
      "value": "LabelLarge",
-     "status": "differs",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -3610,9 +3614,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "14px",
+     "value": "LabelLarge",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4164,9 +4168,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0.12",
+     "value": "0.1",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4710,7 +4714,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.medium",
-   "resolvedValue": "8px",
+   "resolvedValue": "12px",
    "colour": null,
    "shape": {
     "corner": "CornerMedium",
@@ -4720,9 +4724,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "CornerSmall",
-     "resolved": "8px",
-     "status": "differs",
+     "value": "CornerMedium",
+     "resolved": "12px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4806,9 +4810,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0.12",
+     "value": "0.1",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -5019,9 +5023,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Primary",
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -5180,7 +5184,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.medium",
-   "resolvedValue": "8px",
+   "resolvedValue": "12px",
    "colour": null,
    "shape": {
     "corner": "CornerMedium",
@@ -5190,9 +5194,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "CornerSmall",
-     "resolved": "8px",
-     "status": "differs",
+     "value": "CornerMedium",
+     "resolved": "12px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -6979,14 +6983,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "14px",
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
      "value": "LabelLarge",
-     "status": "differs",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -7143,9 +7147,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "14px",
+     "value": "LabelLarge",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -8719,9 +8723,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Primary",
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -8764,9 +8768,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Primary",
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -8809,9 +8813,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Primary",
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -8854,9 +8858,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Primary",
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -8899,9 +8903,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Primary",
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -11223,14 +11227,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "14px",
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
      "value": "LabelLarge",
-     "status": "differs",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -11387,9 +11391,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "14px",
+     "value": "LabelLarge",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -16239,14 +16243,14 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "14px",
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
      "value": "LabelLarge",
-     "status": "differs",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -16403,9 +16407,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "14px",
+     "value": "LabelLarge",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -17447,9 +17451,9 @@
   }
  ],
  "counts": {
-  "match": 352,
+  "match": 374,
   "candidate": 0,
-  "differs": 22,
+  "differs": 0,
   "notYetMeasured": 0,
   "notMeasurable": 15,
   "notImplemented": 0,

@@ -160,6 +160,16 @@ registerPage('specs', (content, life) => {
   defineCard(); defineProgress(); defineChips(); defineTextField(); defineIconButton(); defineButton(); defineSearch(); defineSelect();
   mountSuccessColor(life);
   const listHost = content.querySelector<HTMLElement>('.matrix-list');
+  // The Specs Overview's status table (no .matrix on that page): its button opens or closes every group.
+  const status = content.querySelector<HTMLElement>('.specs-status');
+  const statusUnfold = status?.querySelector<HTMLElement>('.token-unfold');
+  life.events(statusUnfold)?.addEventListener('click', () => {
+    const open = statusUnfold!.getAttribute('aria-pressed') !== 'true';
+    statusUnfold!.setAttribute('aria-pressed', String(open));
+    statusUnfold!.setAttribute('aria-label', open ? 'Close every group' : 'Open every group');
+    statusUnfold!.setAttribute('icon', (open ? statusUnfold!.dataset.iconOpen : statusUnfold!.dataset.iconClosed) ?? '');
+    for (const group of status!.querySelectorAll<HTMLDetailsElement>('.token-group')) group.open = open;
+  });
   const page = content.querySelector<HTMLElement>('.matrix');
   if (!page) return;
   if (page.classList.contains('matrix--component-coverage')) { mountComponentCoverage(page, life); return; }

@@ -3,15 +3,15 @@
  "family": "tooltips",
  "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
  "snapshot": "conformance/m3-tokens-all-components-2026-12-08.json",
- "read": "2026-12-13",
+ "read": "2026-12-16",
  "page": "https://m3.material.io/components/tooltips/specs",
  "activeTokens": 51,
- "materialRef": "v3.19.0",
+ "materialRef": "v3.20.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "81d113e8d03522b8d5450deb2b4858e430fec1ae",
-   "date": "2026-12-13"
+   "version": "f6f3728ebeb8171d2bc7eb3ba1959993f13c8caf",
+   "date": "2026-12-16"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
@@ -77,15 +77,15 @@
     "orderInSet": 1,
     "stateOrder": 0
    },
-   "value": "md.sys.shape.corner.medium",
+   "value": "md.sys.shape.corner.extra-small",
    "resolvedValue": "4px",
    "colour": null,
    "shape": {
-    "corner": "CornerMedium",
+    "corner": "CornerExtraSmall",
     "size": null
    },
    "page": "https://m3.material.io/components/tooltips/specs",
-   "read": "2026-12-06",
+   "read": "2026-12-15",
    "implementations": {
     "material": {
      "value": "CornerExtraSmall",
@@ -121,12 +121,12 @@
     "orderInSet": 2,
     "stateOrder": 0
    },
-   "value": "md.sys.measurement.space200",
+   "value": "md.sys.measurement.space50",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
    "page": "https://m3.material.io/components/tooltips/specs",
-   "read": "2026-12-06",
+   "read": "2026-12-15",
    "implementations": {
     "material": {
      "value": "4px",
@@ -162,12 +162,12 @@
     "orderInSet": 3,
     "stateOrder": 0
    },
-   "value": "96dp",
+   "value": "56dp",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
    "page": "https://m3.material.io/components/tooltips/specs",
-   "read": "2026-12-06",
+   "read": "2026-12-15",
    "implementations": {
     "material": {
      "value": "none",
@@ -203,12 +203,12 @@
     "orderInSet": 4,
     "stateOrder": 0
    },
-   "value": "444dp",
+   "value": "320dp",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
    "page": "https://m3.material.io/components/tooltips/specs",
-   "read": "2026-12-06",
+   "read": "2026-12-15",
    "implementations": {
     "material": {
      "value": "320px",
@@ -244,12 +244,12 @@
     "orderInSet": 5,
     "stateOrder": 0
    },
-   "value": "48dp",
+   "value": "24dp",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
    "page": "https://m3.material.io/components/tooltips/specs",
-   "read": "2026-12-06",
+   "read": "2026-12-15",
    "implementations": {
     "material": {
      "value": "24px",
@@ -285,12 +285,12 @@
     "orderInSet": 6,
     "stateOrder": 0
    },
-   "value": "48dp",
+   "value": "40dp",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
    "page": "https://m3.material.io/components/tooltips/specs",
-   "read": "2026-12-06",
+   "read": "2026-12-15",
    "implementations": {
     "material": {
      "value": "40px",
@@ -326,12 +326,12 @@
     "orderInSet": 7,
     "stateOrder": 0
    },
-   "value": "md.sys.measurement.space300",
+   "value": "md.sys.measurement.space100",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
    "page": "https://m3.material.io/components/tooltips/specs",
-   "read": "2026-12-06",
+   "read": "2026-12-15",
    "implementations": {
     "material": {
      "value": "8px",
@@ -367,12 +367,12 @@
     "orderInSet": 8,
     "stateOrder": 0
    },
-   "value": "md.sys.measurement.space150",
+   "value": "md.sys.measurement.space50",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
    "page": "https://m3.material.io/components/tooltips/specs",
-   "read": "2026-12-06",
+   "read": "2026-12-15",
    "implementations": {
     "material": {
      "value": "4px",
@@ -461,9 +461,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "BodySmall",
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -617,17 +617,17 @@
     "orderInSet": 14,
     "stateOrder": 0
    },
-   "value": "md.sys.typescale.title-medium",
+   "value": "md.sys.typescale.body-small",
    "resolvedValue": null,
    "colour": null,
    "shape": null,
    "page": "https://m3.material.io/components/tooltips/specs",
-   "read": "2026-12-06",
+   "read": "2026-12-15",
    "implementations": {
     "material": {
      "value": "BodySmall",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1991,9 +1991,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "BodyMedium",
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2300,8 +2300,8 @@
   }
  },
  "counts": {
-  "match": 23,
-  "candidate": 3,
+  "match": 26,
+  "candidate": 0,
   "differs": 0,
   "notYetMeasured": 0,
   "notMeasurable": 0,

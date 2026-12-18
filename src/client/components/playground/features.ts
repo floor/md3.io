@@ -8,6 +8,8 @@ import type { PlaygroundConfig, ResolvedPlaygroundConfig } from './config';
 import type { BlockMode } from './types';
 import type { PlaygroundStep } from './render';
 import { applyEdit, applySetEdit, componentMarkup} from './edit';
+import { factoryMarkup, type FactoryCode } from './factory-edit';
+import type { ElementMeta } from '../../../shared/frameworks';
 import { fitFigure } from './fit';
 
 type IconButton = ReturnType<typeof createIconButton>;
@@ -301,16 +303,18 @@ const SET_CODE_HEIGHT = 320;
 const HEIGHT_MOTION: KeyframeAnimationOptions = { duration: 300, easing: 'cubic-bezier(0.2, 0, 0, 1)' };
 
 interface LazyCodeItem { framework: string; html: string; options?: string }
-const lazyCodeRequests = new Map<string, Promise<LazyCodeItem[]>>();
-function fetchLazyCode(url: string): Promise<LazyCodeItem[]> {
+/** The payload's codes, with the element specs of the factories its JavaScript code names (factory-edit.ts). */
+interface LazyCode { items: LazyCodeItem[]; metas: Record<string, ElementMeta> }
+const lazyCodeRequests = new Map<string, Promise<LazyCode>>();
+function fetchLazyCode(url: string): Promise<LazyCode> {
   let pending = lazyCodeRequests.get(url);
   if (!pending) {
     pending = fetch(url, { headers: { Accept: 'application/json' } })
       .then(async response => {
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const payload = await response.json() as { codes?: LazyCodeItem[] };
+        const payload = await response.json() as { codes?: LazyCodeItem[]; metas?: Record<string, ElementMeta> };
         if (!Array.isArray(payload.codes) || !payload.codes.length) throw new Error('Empty code payload');
-        return payload.codes;
+        return { items: payload.codes, metas: payload.metas ?? {} };
       })
       .catch(error => {
         lazyCodeRequests.delete(url);
@@ -353,31 +357,55 @@ export const withCodeView = (config: ResolvedPlaygroundConfig) => <T extends Par
   component.cleanups.push(() => block.removeEventListener(OPTIONS_EVENT, showFramework));
   const copy = createCopy(config, () => shownPre()?.textContent ?? '');
   view.append(copy.element);
-  // The code can be edited (the owner, 2026-11-28); back to the preview, the live framework's edit (the Web
-  // Components code, config.liveFramework) is applied to the component (edit.ts). Each pre keeps what it served.
-  const isSet = !!block.querySelector('[data-playground-set]');
-  const markupOf = (pre: HTMLPreElement, code: string) => pre.dataset.framework === config.liveFramework ? code
-    : config.markupFrameworks.includes(pre.dataset.framework ?? '') ? componentMarkup(code) : null;
-  const served = new Map<HTMLPreElement, string>();
-  const applied = new Map<HTMLPreElement, string | null>();
-  const offered = new Map<HTMLPreElement, string>();
-  const registerPre = (pre: HTMLPreElement) => {
-    const text = pre.textContent ?? '';
-    served.set(pre, text);
-    applied.set(pre, markupOf(pre, text));
-    offered.set(pre, text);
-    pre.contentEditable = 'plaintext-only';
-    pre.spellcheck = false;
-    pre.setAttribute('aria-label', `${pre.dataset.framework} code, editable`);
-  };
-  for (const pre of pres) registerPre(pre);
-
   const clearStatus = () => {
     retryBtn?.destroy();
     retryBtn = null;
     statusEl?.remove();
     statusEl = null;
   };
+  // The code can be edited (the owner, 2026-11-28); back to the preview, the live framework's edit (the Web
+  // Components code, config.liveFramework) is applied to the component (edit.ts). Each pre keeps what it served.
+  // The JavaScript code is read as data (factory-edit.ts): its factory calls as the element markup the Web
+  // Components code is generated from, so its edits apply by the same diff. The factories' element specs come
+  // with the code payload; what the reader cannot take refuses, with the reason shown in the code view.
+  const isSet = !!block.querySelector('[data-playground-set]');
+  const preMetas = new Map<HTMLPreElement, Readonly<Record<string, ElementMeta>>>();
+  const servedCalls = new Map<HTMLPreElement, number>();
+  const vanillaOf = (pre: HTMLPreElement, code: string) =>
+    pre.dataset.framework === 'vanilla' ? factoryMarkup(code, preMetas.get(pre) ?? {}) : null;
+  const markupOf = (pre: HTMLPreElement, code: string): string | null => {
+    const vanilla = vanillaOf(pre, code);
+    if (vanilla) return 'markup' in vanilla ? vanilla.markup : null;
+    return pre.dataset.framework === config.liveFramework ? code
+      : config.markupFrameworks.includes(pre.dataset.framework ?? '') ? componentMarkup(code) : null;
+  };
+  /** A JavaScript edit's refusal, its reason; null when the pre is another framework's or its code reads. */
+  const refusalOf = (pre: HTMLPreElement, code: string): string | null => {
+    const vanilla = vanillaOf(pre, code);
+    if (!vanilla) return null;
+    if ('reason' in vanilla) return vanilla.reason;
+    const calls = servedCalls.get(pre);
+    return isSet && calls !== undefined && calls !== vanilla.calls ? 'the number of createX(…) calls does not match the set' : null;
+  };
+  const served = new Map<HTMLPreElement, string>();
+  const applied = new Map<HTMLPreElement, string | null>();
+  const offered = new Map<HTMLPreElement, string>();
+  const registerPre = (pre: HTMLPreElement) => {
+    const text = pre.textContent ?? '';
+    served.set(pre, text);
+    const vanilla = vanillaOf(pre, text);
+    if (vanilla && 'markup' in vanilla) servedCalls.set(pre, vanilla.calls);
+    applied.set(pre, markupOf(pre, text));
+    offered.set(pre, text);
+    pre.contentEditable = 'plaintext-only';
+    pre.spellcheck = false;
+    pre.setAttribute('aria-label', `${pre.dataset.framework} code, editable`);
+    // A further edit of the code retires the refusal message with it.
+    pre.addEventListener('input', clearStatus);
+    component.cleanups.push(() => pre.removeEventListener('input', clearStatus));
+  };
+  for (const pre of pres) registerPre(pre);
+
   const showLoading = () => {
     clearStatus();
     statusEl = document.createElement('p');
@@ -407,13 +435,23 @@ export const withCodeView = (config: ResolvedPlaygroundConfig) => <T extends Par
     }
     view.insertBefore(statusEl, copy.element);
   };
+  /** A refusal of a JavaScript edit: a status line in the code view, the preview left as it was. */
+  const showNotice = (message: string) => {
+    clearStatus();
+    statusEl = document.createElement('p');
+    statusEl.className = 'playground__status-message';
+    statusEl.setAttribute('role', 'status');
+    statusEl.setAttribute('aria-live', 'polite');
+    statusEl.textContent = message;
+    view.insertBefore(statusEl, copy.element);
+  };
 
   let inFlight: Promise<void> | null = null;
   const loadCode = (interactive: boolean): Promise<void> => {
     if (loaded || !codeUrl) return Promise.resolve();
     if (interactive) showLoading();
     if (!inFlight) {
-      inFlight = fetchLazyCode(codeUrl).then(items => {
+      inFlight = fetchLazyCode(codeUrl).then(({ items, metas }) => {
         if (destroyed || loaded) return;
         for (const item of items) {
           const pre = document.createElement('pre');
@@ -423,6 +461,11 @@ export const withCodeView = (config: ResolvedPlaygroundConfig) => <T extends Par
           pre.hidden = true;
           pre.innerHTML = item.html;
           registerPre(pre);
+          preMetas.set(pre, metas);
+          // The specs arriving with the code decide what the JavaScript pre can apply.
+          const baseline = vanillaOf(pre, pre.textContent ?? '');
+          if (baseline && 'markup' in baseline) servedCalls.set(pre, baseline.calls);
+          applied.set(pre, markupOf(pre, pre.textContent ?? ''));
           pres.push(pre);
           view.insertBefore(pre, copy.element);
         }
@@ -443,16 +486,33 @@ export const withCodeView = (config: ResolvedPlaygroundConfig) => <T extends Par
     const code = pre.textContent ?? '';
     const surface = block.querySelector(`[${C.SURFACE}="events"]`);
     const html = pre.dataset.framework === config.liveFramework;
-    if (!surface || code === offered.get(pre) || (!html && !config.markupFrameworks.includes(pre.dataset.framework ?? ''))) return false;
+    const vanilla = html ? null : vanillaOf(pre, code);
+    const markup = html ? code
+      : vanilla ? ('markup' in vanilla ? vanilla.markup : null)
+      : config.markupFrameworks.includes(pre.dataset.framework ?? '') ? componentMarkup(code) : null;
+    if (!surface || code === offered.get(pre) || markup === null) return false;
     offered.set(pre, code);
-    return !surface.dispatchEvent(new CustomEvent<SurfaceEdit>(SURFACE_EVENTS.EDIT, { detail: { markup: html ? code : componentMarkup(code) }, cancelable: true }));
+    return !surface.dispatchEvent(new CustomEvent<SurfaceEdit>(SURFACE_EVENTS.EDIT, { detail: { markup }, cancelable: true }));
   };
   const isCodeShown = () => !view.hidden;
   let motion: Animation | undefined;
+  // The JavaScript edit that refuses: the first click back keeps the code view with the reason beside it;
+  // a second click on the same code goes back to the preview without applying, the message left in place.
+  let refused: { pre: HTMLPreElement; code: string } | null = null;
   const showCode = (shown: boolean) => {
     if (shown === isCodeShown()) return;
     const pre = shownPre();
     const before = pre ? applied.get(pre) : null;
+    const reason = !shown && pre && pre.textContent !== served.get(pre) ? refusalOf(pre, pre.textContent ?? '') : null;
+    if (reason !== null) {
+      if (refused?.pre !== pre || refused.code !== pre.textContent) {
+        refused = { pre, code: pre.textContent ?? '' };
+        showNotice(`Only plain values apply to the preview: ${reason}.`);
+        return;
+      }
+    } else {
+      refused = null;
+    }
     if (!shown && pre && !offer(pre) && before != null) {
       const edited = markupOf(pre, pre.textContent ?? '');
       const figure = [...block.children].find(child => child !== view && !child.classList.contains(C.CORNER));

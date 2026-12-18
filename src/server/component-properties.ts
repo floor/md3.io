@@ -10,8 +10,10 @@ import { checkboxMark } from '../shared/list-checkbox';
 import { symbolFile, symbols } from '../shared/icons';
 import { statusBar } from './catalog';
 import { highlightCode } from './content';
-import { FRAMEWORKS, type Framework } from '../shared/frameworks';
+import { FRAMEWORKS, type ElementMeta, type Framework } from '../shared/frameworks';
 import { exampleCode } from './example-block';
+import { elementMeta } from './elements-meta';
+import { components } from '../shared/components';
 import { MENU_PROPERTIES, MENU_SPLIT, MENU_TRIGGERS, type MenuScene } from '../shared/content/menu-properties';
 import { nameIcons } from '../shared/icon-code';
 import { codeSet } from './code-set';
@@ -20,11 +22,12 @@ import { serverRender } from './server-render';
 import { carouselPhoto, carouselPhotoUrl, carouselPhotos, type CarouselVariant } from '../shared/carousel-photos';
 import { photoFilter } from '../shared/photo-filter';
 import { renderPlaygrounds, type PlaygroundTools } from '../client/components/playground/render';
-import { renderFrame, resolveLayout } from '../client/components/playground/layouts';
+import { renderFrame, resolveLayout, type PlaygroundLayout } from '../client/components/playground/layouts';
 import { validatePlaygroundPage, type PlaygroundPageSpec, type PlaygroundValueSpec } from '../client/components/playground/schema';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { ADDON_NOTES, ADDON_PROPERTIES } from './addon-properties';
+import { SETTINGS_MONTHS } from '../shared/content/scroll-fields';
 
 /** An overview carousel: its chosen photos first, then the layout's collection, forty in all (the owner, 2026-12-02: way more photos). */
 const overviewPhotos = (layout: CarouselVariant, chosen: number[] = []) => {
@@ -62,6 +65,8 @@ export interface PropertySection {
   single?: boolean;
   /** Each value in a block of its own, one under the other (values that act on their own, such as dialogs). */
   apart?: boolean;
+  /** Kept in the source but not shown, while it is reworked (the owner, 2026-12-18: Scroll fields' Usage). */
+  hidden?: boolean;
   /** Apart blocks side by side rather than one under the other (values narrow enough to share the width). */
   row?: boolean;
   /** An apart block's icon buttons (open again, code, mode): components/playground/render.ts. */
@@ -207,7 +212,7 @@ const quoted = (text: string) => `'${text.replace(/\\/g, '\\\\').replace(/'/g, "
  * at most, alone as M3's are (each named by its alt text), `height` tall (200px), then what the screen adds below. Its code is the whole
  * screen: the carousel's own generated code first, then the parts below, appended in order.
  */
-function carouselScreen(slug: string, settings: Record<string, unknown>, below: { markup: string; code: string; imports: string[]; parts: string[] }) {
+function carouselScreen(slug: string, settings: Record<string, unknown>, below: { markup: string; code: string; imports: string[]; parts: string[] }, frame?: PlaygroundLayout) {
   const { layout, photos, count, height = 200, ...options } = settings as { layout: CarouselVariant; photos?: number[]; count?: number; height?: number };
   const { markup, config } = elementOf(slug, { ...options, ...(layout === 'multi-browse' ? {} : { variant: layout }), ariaLabel: 'Places to explore',
     slides: overviewPhotos(layout, photos).slice(0, count).map(photo => ({ image: carouselPhotoUrl(layout, photo.id), alt: `${photo.title}, ${photo.location}` })) });
@@ -217,7 +222,11 @@ function carouselScreen(slug: string, settings: Record<string, unknown>, below: 
     .replace(/carousel\.element\.style\.height = [^\n]*\n/, `carousel.element.style.height = '${height}px';\n`)
     .replace(/document\.body\.append\(carousel\.element\);\n?$/, '')
     + below.code + `\ndocument.body.append(${['carousel.element', ...below.parts].join(', ')});\n`);
-  return { config, vanilla, markup: `<div class="property-app property-app--carousel">${markup.replace(/ style="[^"]*"/, ` style="height: ${height}px"`)}${below.markup}</div>` };
+  // Its width on the element: the server lays its items out at the width it is written (material/ssr, the carousel's
+  // authored-width preview), so the first paint is the upgraded one (the owner, 2026-12-17: the header's photos moved
+  // on load). The phone's screen, less its 8px frame each side and the carousel's 16px margins (catalog.css).
+  const width = frame?.frame === 'phone' && frame.width ? frame.width - 2 * 8 - 2 * 16 : 0;
+  return { config, vanilla, markup: `<div class="property-app property-app--carousel">${markup.replace(/ style="[^"]*"/, ` style="${width ? `width: ${width}px; ` : ''}height: ${height}px"`)}${below.markup}</div>` };
 }
 /** A figure drawn by a catalog script (src/client/catalog), from its code's options; its scene is what is no option. */
 const figureOf = (slug: string, config: Record<string, unknown>, scene?: Record<string, unknown>) =>
@@ -438,7 +447,7 @@ const scaffoldScreen = (settings: ScaffoldScreen): Made => {
   const camelLabels = Object.fromEntries(Object.entries(labels[layout]!).map(([name, value]) => [name.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase()), value]));
   return { config: { layout, ...camelLabels, ...(pane ? { pane } : {}) }, markup: `<div class="property-device property-device--scaffold property-device--${device}${near ? ' property-device--near' : ''}${small ? ' property-device--small' : ''}"><div class="property-device__screen scaffold-screen">${statusBar}${scaffold}</div></div>`, vanilla };
 };
-const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>, options: Record<string, unknown>) => Made> = {
+const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>, options: Record<string, unknown>, layout?: PlaygroundLayout) => Made> = {
   // The component as it is, its options the settings: one, or several in a row.
   element: (slug, settings) => elementOf(slug, settings),
   // A live <m-scroll-field> element for the Scroll fields Accessibility tab figures.
@@ -475,7 +484,7 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
   },
   // A maps app's saved places (as M3's carousel figure): a carousel of photos over the visitor's lists, each a material
   // list row with its icon and a menu.
-  'carousel-lists': (slug, settings) => {
+  'carousel-lists': (slug, settings, _options, layout) => {
     const { title, rows, ...options } = settings as { title: string; rows: string[][] };
     const icon = (name: string) => symbols[name as keyof typeof symbols];
     const items = rows.flatMap(([headline, supporting, symbol], at) => [
@@ -497,10 +506,10 @@ ${rows.map(([headline, supporting, symbol], at) => `${at ? "    { kind: 'divider
   ],
 });
 `,
-    });
+    }, layout);
   },
   // Places at a glance (as M3's hero carousel figure): the carousel, and a text button under it to show them all.
-  'carousel-show-all': (slug, settings) => {
+  'carousel-show-all': (slug, settings, _options, layout) => {
     const { action, ...options } = settings as { action: string };
     return carouselScreen(slug, options, {
       markup: `<div class="property-app__actions">${m('button', { variant: 'text' }, escape(action))}</div>`,
@@ -508,7 +517,7 @@ ${rows.map(([headline, supporting, symbol], at) => `${at ? "    { kind: 'divider
       code: `
 const showAll = createButton({ text: ${quoted(action)}, variant: 'text' });
 `,
-    });
+    }, layout);
   },
   // An app's list, filling its screen.
   'list-screen': (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-app">${markup}</div>` }; },
@@ -658,9 +667,11 @@ document.body.append(screen);
   // The component in a card, its task: a form to fill, a wait to follow.
   'in-card': (slug, settings) => {
     const card = settings.card as { headline: string; subhead: string; actions: [string, string][] };
-    const items = settings.elements ? elementsOf(slug, settings) : null, one = items ? null : elementOf(slug, { ...settings, card: undefined });
+    // `units: 'temperature'`: a temperature then its unit (°C, °F), converted when the unit changes (catalog/scroll-fields.ts).
+    const units = settings.units === 'temperature' ? ' data-scroll-temperature' : '';
+    const items = settings.elements ? elementsOf(slug, settings) : null, one = items ? null : elementOf(slug, { ...settings, card: undefined, units: undefined });
     return { ...(items ? { items } : { config: one!.config }), markup: `<div class="property-card property-card--form"${items ? ' data-playground-set' : ''}>${m('card', { variant: 'elevated', headline: card.headline, subhead: card.subhead },
-      `<div class="property-form property-form--${slug}">${items ? items.map(item => item.markup).join('') : one!.markup}</div>` + card.actions.map(([variant, text]) => m('button', { slot: 'actions', variant }, text)).join(''))}</div>` };
+      `<div class="property-form property-form--${slug}"${units}>${items ? items.map(item => item.markup).join('') : one!.markup}</div>` + card.actions.map(([variant, text]) => m('button', { slot: 'actions', variant }, text)).join(''))}</div>` };
   },
   // A list refreshing under its indicator.
   refresh: (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-app property-app--refresh">${markup}${m('list', { 'aria-label': 'Tables tonight', selection: 'none' }, [['Ristorante Lumen', 'Italian, 400 m', '19:30'], ['The Old Mill', 'Grill, 1.2 km', '20:00']].map(([headline, supporting, time]) => m('list-item', { headline: headline!, 'supporting-text': supporting!, 'trailing-text': time! })).join(''))}</div>` }; },
@@ -764,6 +775,10 @@ document.body.append(screen);
     + items.map(item => `<p class="property-card__label">${String(item.config.ariaLabel)}</p>${item.markup}`).join(''))}</div>` }; },
   // An app's welcome screen, its first step between accessibility and language (as M3's figure).
   welcome: (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-welcome"><div class="property-welcome__screen"><p class="property-scene__hello">Welcome</p><div class="property-scene__row">${markup}</div><div class="property-phone__home" aria-hidden="true"><span></span></div></div></div>` }; },
+  // A scroll field with its keyboard-input toggle beside it (src/client/catalog/scroll-fields.ts wires the pair).
+  'scroll-toggle': (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-scroll-toggle" data-scroll-toggle-pair>${markup}${m('icon-button', { variant: 'standard', icon: symbols.keyboard, 'aria-label': 'Type a value', toggle: true, 'data-scroll-mode-toggle': '' })}</div>` }; },
+  // A scroll field beside the days it repeats on: scroll fields alongside other controls.
+  'scroll-days': (slug, settings) => { const { days: given, ...field } = settings; const { markup, config } = elementOf(slug, field); const days = given as [string, boolean][]; return { config, markup: `<div class="property-scroll-days">${markup}${m('chips', { selection: 'multi', 'aria-label': 'Days' }, days.map(([day, selected]) => m('chip', { value: day, selected }, day)).join(''))}</div>` }; },
   'element-row': (slug, settings) => { const items = elementsOf(slug, settings); return { markup: `<div class="playground__set playground__set--row" data-playground-set>${items.map(item => item.markup).join('')}</div>`, items }; },
   // A concert's card: its photo, and what to do about it, the quieter first.
   'concert-card': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-card property-card--concert" data-playground-set>${m('card', { variant: 'elevated', headline: 'Waterhouse, live', subhead: 'Saturday 12 December, 20:00 · The Old Mill' },
@@ -833,9 +848,10 @@ function makeValue(slug: string, value: PlaygroundValueSpec): Made {
   if (!value.content) return { markup: '' };
   const template = TEMPLATES[value.content.template];
   if (!template) throw new Error(`data/overview/${slug}.json: no template ${value.content.template}`);
-  const made = template(slug, value.content, value.config ?? {});
+  const layout = value.layout ? resolveLayout(value.layout) : undefined;
+  const made = template(slug, value.content, value.config ?? {}, layout);
   if (!value.preview) return made;
-  const shown = template(slug, { ...value.content, ...value.preview.set }, { ...value.config, ...value.preview.set });
+  const shown = template(slug, { ...value.content, ...value.preview.set }, { ...value.config, ...value.preview.set }, layout);
   return { ...made, markup: shown.markup };
 }
 /** Every figure of a component with its code's element, for the check that they are the same (test/playground.test.ts). */
@@ -859,7 +875,7 @@ function playgroundSections(slug: string): PropertySection[] | undefined {
   const errors = validatePlaygroundPage(spec);
   if (errors.length) throw new Error(`data/overview/${slug}.json: ${errors.join('; ')}`);
   return spec.groups.map(group => ({
-    key: group.key, title: group.title, text: group.text, apart: true, row: group.row, single: group.single, set: group.set, stack: group.stack, pairs: group.pairs, quads: group.quads, tools: group.tools,
+    key: group.key, title: group.title, text: group.text, hidden: group.hidden, apart: true, row: group.row, single: group.single, set: group.set, stack: group.stack, pairs: group.pairs, quads: group.quads, tools: group.tools,
     values: group.values.map(value => {
       const made = makeValue(slug, value);
       return {
@@ -933,8 +949,78 @@ export function valueFigure(slug: string, value: PlaygroundValueSpec, scope: str
 export const playgroundHero = (slug: string): string | undefined => playgroundFigure(slug, 'hero');
 
 /** The components whose Overview is in data/overview. */
-export const PLAYGROUND_PAGES = ['progress', 'loading-indicator', 'tooltip', 'text-field', 'select', 'search', 'timepicker', 'datepicker', 'tabs', 'navigation-bar', 'navigation-rail', 'navigation-drawer', 'toolbar', 'card', 'list', 'divider', 'badge', 'carousel', 'checkbox', 'switch', 'radios', 'chips', 'slider', 'button', 'button-group', 'extended-fab', 'fab', 'fab-menu', 'icon-button', 'split-button', 'segmented-button', 'dialog', 'menu', 'side-sheet', 'bottom-sheet', 'snackbar', 'app-bar', 'scaffold'] as const;
+export const PLAYGROUND_PAGES = ['progress', 'loading-indicator', 'tooltip', 'text-field', 'select', 'search', 'timepicker', 'datepicker', 'tabs', 'navigation-bar', 'navigation-rail', 'navigation-drawer', 'toolbar', 'card', 'list', 'divider', 'badge', 'carousel', 'checkbox', 'switch', 'radios', 'chips', 'slider', 'button', 'button-group', 'extended-fab', 'fab', 'fab-menu', 'icon-button', 'split-button', 'segmented-button', 'dialog', 'menu', 'side-sheet', 'bottom-sheet', 'snackbar', 'app-bar', 'scaffold', 'scroll-fields'] as const;
 const playgroundPages = Object.fromEntries(PLAYGROUND_PAGES.map(slug => [slug, playgroundSections(slug)!]));
+
+// A settings-card recipe for the scroll fields' Usage: a card of rows, one open at a time with its
+// fields inline (the owner, 2026-12-16; the idea from M3's scroll-fields guidelines figure, our own
+// content and styling). The rows read their value through the list item's own trailing text — the
+// item takes no slotted trailing content — and the wiring is src/client/catalog/scroll-fields.ts.
+const scrollSettingsRow = (key: string, headline: string, readout: string, expanded = false) =>
+  m('list', { 'aria-label': headline }, m('list-item', { 'data-settings-row': key, headline, 'trailing-text': readout, role: 'button', tabindex: '0', ...(expanded ? { 'aria-expanded': 'true' } : { 'aria-expanded': 'false' }) }));
+const scrollSettingsPanel = (key: string, open: boolean, fields: string) =>
+  `<div data-settings-panel="${key}"${open ? '' : ' hidden'} style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:center;padding:4px 16px 16px">${fields}</div>`;
+const scrollSettingsCard = () => `<div data-scroll-settings-card style="width:min(100%, 500px)">`
+  + m('card', { variant: 'outlined' },
+    scrollSettingsRow('date', 'Date', 'Oct 21, 2025', true)
+    + scrollSettingsPanel('date', true,
+      m('scroll-field', { 'aria-label': 'Day', 'data-settings-field': 'day', values: JSON.stringify(Array.from({ length: 31 }, (_, i) => String(i + 1))), value: '21' })
+      + m('scroll-field', { 'aria-label': 'Month', 'data-settings-field': 'month', values: JSON.stringify(SETTINGS_MONTHS), value: 'Oct' })
+      + m('scroll-field', { 'aria-label': 'Year', 'data-settings-field': 'year', values: JSON.stringify(Array.from({ length: 11 }, (_, i) => String(2020 + i))), value: '2025' }))
+    + scrollSettingsRow('time', 'Time', '10:30 AM')
+    + scrollSettingsPanel('time', false,
+      m('scroll-field', { 'aria-label': 'Hour', 'data-settings-field': 'hour', values: JSON.stringify(Array.from({ length: 12 }, (_, i) => String(i + 1))), value: '10' })
+      + m('scroll-field', { 'aria-label': 'Minute', 'data-settings-field': 'minute', values: JSON.stringify(Array.from({ length: 60 }, (_, i) => String(i).padStart(2, '0'))), value: '30', loop: true })
+      + m('scroll-field', { 'aria-label': 'Period', 'data-settings-field': 'period', values: '["AM","PM"]', value: 'AM', size: 'medium' }))
+    + scrollSettingsRow('heart', 'Heart rate', '128 bpm')
+    + scrollSettingsPanel('heart', false,
+      `<div style="display:flex;gap:12px;align-items:center" data-scroll-toggle-pair>`
+      + m('scroll-field', { 'aria-label': 'Heart rate', values: JSON.stringify(Array.from({ length: 161 }, (_, i) => 40 + i)), value: '128' })
+      + m('icon-button', { variant: 'standard', 'aria-label': 'Switch to keyboard input', icon: symbols.edit, 'data-scroll-mode-toggle': '' })
+      + `</div>`))
+  + `</div>`;
+
+/** The recipe's own code, as the figure's copyable snippet. */
+export function scrollSettingsCardCode(): string {
+  return `import { createCard } from 'material';
+import createScrollField from 'material/components/scroll-field';
+import 'material/styles/base';
+import 'material/styles/card';
+import 'material/styles/list';
+import 'material/styles/scroll-field';
+
+const months = ${JSON.stringify([...SETTINGS_MONTHS])};
+const daysIn = (year, month) => new Date(year, months.indexOf(month) + 1, 0).getDate();
+
+const day = createScrollField({ ariaLabel: 'Day', values: Array.from({ length: 31 }, (_, i) => String(i + 1)), value: '21' });
+const month = createScrollField({ ariaLabel: 'Month', values: months, value: 'Oct' });
+const year = createScrollField({ ariaLabel: 'Year', values: Array.from({ length: 11 }, (_, i) => String(2020 + i)), value: '2025' });
+const card = createCard({ variant: 'outlined' });
+
+// A row that reads the fields' value; the days follow the month, leap years included.
+const row = document.createElement('m-list-item');
+row.setAttribute('headline', 'Date');
+row.setAttribute('trailing-text', 'Oct 21, 2025');
+const list = document.createElement('m-list');
+list.setAttribute('aria-label', 'Date');
+list.append(row);
+const readout = () => \`\${month.getValue()} \${day.getValue()}, \${year.getValue()}\`;
+const syncDays = () => {
+  const days = daysIn(Number(year.getValue()), month.getValue());
+  day.setValues(Array.from({ length: days }, (_, i) => String(i + 1)));
+  if (Number(day.getValue()) > days) day.setValue(String(days));
+};
+for (const field of [day, month, year]) {
+  field.on('change', () => {
+    if (field !== day) syncDays();
+    row.setAttribute('trailing-text', readout());
+  });
+}
+
+card.element.append(list, day.element, month.element, year.element);
+document.body.append(card.element);
+`;
+}
 
 const PROPERTIES: Partial<Record<string, PropertySection[]>> = {
   ...ADDON_PROPERTIES,
@@ -945,207 +1031,6 @@ const PROPERTIES: Partial<Record<string, PropertySection[]>> = {
   card: [...cardAnatomy, ...playgroundPages.card!],
   // Scroll fields guidance from m3.material.io/components/scroll-fields/{overview,specs,guidelines,accessibility},
   // read 2026-12-14.
-  'scroll-fields': [
-    {
-      key: 'usage',
-      title: 'Usage',
-      text: 'Scroll fields are best for choosing from ordered numbers or short lists, and can be paired for value-plus-unit measurements or placed beside other controls.',
-      textHtml: 'Scroll fields are best for choosing from ordered numbers or short lists, and can be paired for value-plus-unit measurements or placed beside other controls. Label each field when multiple fields sit side by side, place a keyboard-input toggle near the field, and use <a href="/components/timepicker/">Time picker</a> for time of day. See <a href="https://m3.material.io/components/scroll-fields/guidelines">M3 guidelines</a>.',
-      values: [
-        {
-          label: 'numbers',
-          name: 'Numbers (heart rate)',
-          markup: m('scroll-field', { label: 'Target bpm', values: JSON.stringify(Array.from({ length: 121 }, (_, i) => 60 + i)), value: '128', size: 'medium' }),
-        },
-        {
-          label: 'units-temp',
-          name: 'Paired value and unit (temperature)',
-          markup: `<div style="display:flex;gap:12px;align-items:flex-end">`
-            + m('scroll-field', { label: 'Temp', values: JSON.stringify(Array.from({ length: 51 }, (_, i) => 50 + i)), value: '72', size: 'small' })
-            + m('scroll-field', { label: 'Unit', values: '["°F","°C"]', value: '°F', size: 'small' })
-            + `</div>`,
-        },
-        {
-          label: 'units-volume',
-          name: 'Paired value and unit (volume)',
-          markup: `<div style="display:flex;gap:12px;align-items:flex-end">`
-            + m('scroll-field', { label: 'Amount', values: JSON.stringify(Array.from({ length: 41 }, (_, i) => (i * 0.1).toFixed(1))), value: '2.7', size: 'medium' })
-            + m('scroll-field', { label: 'Unit', values: '["L","oz"]', value: 'L', size: 'small' })
-            + `</div>`,
-        },
-        {
-          label: 'controls',
-          name: 'Beside other controls',
-          markup: `<div style="display:flex;flex-direction:column;gap:12px;align-items:center">`
-            + m('scroll-field', { label: 'Repeat every', values: '["1","2","3","4","5","6"]', value: '2', size: 'small' })
-            + m('chips', { selection: 'multi', 'aria-label': 'Days' },
-              ['Mon', 'Wed', 'Fri'].map((day, i) => m('chip', { value: day, selected: i !== 1 }, day)).join(''))
-            + `</div>`,
-        },
-        {
-          label: 'labelled',
-          name: 'Labelled fields side by side',
-          markup: `<div style="display:flex;gap:12px;align-items:flex-end">`
-            + m('scroll-field', { label: 'Hour', values: JSON.stringify(Array.from({ length: 24 }, (_, i) => String(i).padStart(2, '0'))), value: '00', size: 'small', loop: true })
-            + m('scroll-field', { label: 'Min', values: JSON.stringify(Array.from({ length: 60 }, (_, i) => String(i).padStart(2, '0'))), value: '15', size: 'small', loop: true })
-            + m('scroll-field', { label: 'Sec', values: JSON.stringify(Array.from({ length: 60 }, (_, i) => String(i).padStart(2, '0'))), value: '00', size: 'small', loop: true })
-            + `</div>`,
-        },
-        {
-          label: 'keyboard-toggle',
-          name: 'With keyboard-input toggle',
-          markup: `<div style="display:flex;gap:12px;align-items:center" data-scroll-toggle-pair>`
-            + m('scroll-field', { label: 'Calories', values: JSON.stringify(Array.from({ length: 40 }, (_, i) => (i + 1) * 50)), value: '450', size: 'medium' })
-            + m('icon-button', { variant: 'standard', 'aria-label': 'Switch to keyboard input', icon: symbols.edit, 'data-scroll-mode-toggle': '' })
-            + `</div>`,
-        },
-      ],
-    },
-    {
-      key: 'anatomy',
-      title: 'Anatomy',
-      text: 'Scroll mode has a container, inactive values, and an active value; input mode has a selected container, selected active value, and cursor.',
-      textHtml: 'In scroll mode a field has a container, inactive values (45 px, outline), and a centred active value (57 px, on-surface). In text-input mode it shows a selected container (2 px primary outline), the selected active value, and a text cursor. See <a href="https://m3.material.io/components/scroll-fields/specs">M3 specs</a>.',
-      values: [
-        {
-          label: 'scroll-mode',
-          name: 'Scroll mode: container, inactive value, active value',
-          markup: m('scroll-field', { label: 'Scroll mode', values: '["10","11","12","13","14"]', value: '12', size: 'small' }),
-        },
-        {
-          label: 'input-mode',
-          name: 'Input mode: selected container, selected active value, cursor',
-          markup: m('scroll-field', { label: 'Input mode', values: '["10","11","12","13","14"]', value: '12', size: 'small', mode: 'input' }),
-        },
-      ],
-    },
-    {
-      key: 'behavior',
-      title: 'Behavior',
-      text: 'Swipe, scroll with the wheel, or tap an inactive value to move to it; values snap to vertical centre.',
-      textHtml: 'Swipe, scroll with the wheel, or tap an inactive value above or below to move to it; values snap to vertical centre with the active item larger and darker. Clicking the active value or pressing <strong>Space</strong>/<strong>Enter</strong> switches to keyboard input; string lists match from typed characters, and errors appear below the field. See <a href="https://m3.material.io/components/scroll-fields/guidelines">M3 guidelines</a>.',
-      values: [
-        {
-          label: 'looping',
-          name: 'Looping scroll and snap',
-          markup: m('scroll-field', { label: 'Month', values: '["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]', value: 'Jun', size: 'medium', loop: true }),
-        },
-        {
-          label: 'error',
-          name: 'Error message below the field',
-          markup: m('scroll-field', { label: 'Limit', values: '["10","20","30","40","50"]', value: '50', size: 'medium', error: 'Value exceeds limit' }),
-        },
-      ],
-    },
-    {
-      key: 'sizing',
-      title: 'Sizing',
-      text: 'Three presets for up to four digits: small (100 dp), medium (120 dp in specs / 144 dp in guidelines), large (186 dp). Avoid consecutive five-digit lists.',
-      textHtml: 'Material recommends up to four digits across three presets: small (1–2 digits, 100 dp), medium (3 digits — 144 dp in guidelines, 120 dp in specs and material), and large (4 digits, 186 dp). <strong>Don’t:</strong> avoid consecutive five-digit lists; use stepped intervals or a <a href="/components/text-field/">Text field</a> instead. A 10,000-item windowing test is on <a href="/preview/scroll-field/">/preview/scroll-field/</a>. See <a href="https://m3.material.io/components/scroll-fields/specs">M3 specs</a>.',
-      values: [
-        { label: 'small', name: 'Small (1–2 digits, 100 dp)', markup: m('scroll-field', { label: 'Small', values: '["00","05","10","15","20","25","30"]', value: '15', size: 'small', loop: true }) },
-        { label: 'medium', name: 'Medium (3 digits, 120 dp in specs / 144 dp in guidelines)', markup: m('scroll-field', { label: 'Medium', values: '["100","120","140","160","180"]', value: '140', size: 'medium' }) },
-        { label: 'large', name: 'Large (4 digits, 186 dp)', markup: m('scroll-field', { label: 'Large', values: '["1000","1250","1500","1750","2000"]', value: '1500', size: 'large' }) },
-      ],
-    },
-    {
-      key: 'placement',
-      title: 'Placement',
-      text: 'Place scroll fields inline whenever possible; use a non-modal dialog when space is short, and a modal dialog rarely.',
-      textHtml: 'Place scroll fields inline whenever possible so surrounding context stays visible. Use a non-modal dialog when space is short, and a modal dialog only rarely (<strong>Caution</strong>) when the UI is too cluttered for a non-modal container. See <a href="https://m3.material.io/components/scroll-fields/guidelines">M3 guidelines</a>.',
-      values: [
-        {
-          label: 'inline',
-          name: 'Inline (preferred): beside surrounding content',
-          markup: `<div style="width:260px">` + m('card', { variant: 'outlined' },
-            `<div style="padding:16px;display:flex;flex-direction:column;gap:12px;align-items:center">`
-            + `<div style="width:100%;display:flex;justify-content:space-between;font-size:13px;color:var(--mtrl-sys-color-on-surface-variant)"><span>f/2.8</span><span>1/250 s</span></div>`
-            + m('divider', {})
-            + m('scroll-field', { label: 'ISO', values: '["100","200","400","800","1600"]', value: '400', size: 'medium' })
-            + `</div>`) + `</div>`,
-        },
-        {
-          label: 'non-modal',
-          name: 'Non-modal dialog: compact popover when space is short',
-          markup: `<div style="width:280px">` + m('card', { variant: 'elevated' },
-            `<div style="padding:16px;display:flex;flex-direction:column;gap:12px">`
-            + `<div style="font:500 14px/20px var(--font-sans);color:var(--mtrl-sys-color-on-surface)">Custom amount</div>`
-            + `<div style="display:flex;gap:12px;justify-content:center">`
-            + m('scroll-field', { label: 'Value', values: '["1.5","2.0","2.5","2.7","3.0"]', value: '2.7', size: 'medium' })
-            + m('scroll-field', { label: 'Unit', values: '["L","oz"]', value: 'L', size: 'small' })
-            + `</div>`
-            + `<div style="display:flex;justify-content:flex-end;gap:8px">`
-            + m('button', { variant: 'text', size: 's' }, 'Cancel')
-            + m('button', { variant: 'filled', size: 's' }, 'Apply')
-            + `</div></div>`) + `</div>`,
-        },
-        {
-          label: 'modal',
-          name: 'Modal dialog (caution): use rarely',
-          markup: `<div style="width:280px">` + m('card', { variant: 'elevated' },
-            `<div style="padding:20px;display:flex;flex-direction:column;gap:14px">`
-            + `<div style="font:500 18px/24px var(--font-sans);color:var(--mtrl-sys-color-on-surface)">Set temperature</div>`
-            + `<div style="display:flex;gap:12px;justify-content:center">`
-            + m('scroll-field', { label: 'Temp', values: '["68","70","72","74","76"]', value: '72', size: 'small' })
-            + m('scroll-field', { label: 'Unit', values: '["°F","°C"]', value: '°F', size: 'small' })
-            + `</div>`
-            + m('divider', {})
-            + `<div style="display:flex;justify-content:flex-end;gap:8px">`
-            + m('button', { variant: 'text', size: 's' }, 'Cancel')
-            + m('button', { variant: 'text', size: 's' }, 'OK')
-            + `</div></div>`) + `</div>`,
-        },
-      ],
-    },
-    {
-      key: 'adaptive',
-      title: 'Adaptive design',
-      text: 'Increase field height and width on larger screens; keep inactive values cropped and corner radius at least 16 dp.',
-      textHtml: 'On larger screens, increase field width and height (for example with <code>sizing="fill"</code>) to fit the container comfortably. Customisations must keep inactive values visually cropped at the top and bottom edges and preserve a corner radius of at least 16 dp. See <a href="https://m3.material.io/components/scroll-fields/guidelines">M3 guidelines</a>.',
-      stack: true,
-      values: [
-        {
-          label: 'fill',
-          name: 'Fill container width (corner radius ≥ 16 dp, cropped inactive values)',
-          markup: `<div style="width:min(100%, 320px)">${m('scroll-field', { label: 'ISO', values: '["100","200","400","800","1600","3200"]', value: '800', sizing: 'fill' })}</div>`,
-        },
-      ],
-    },
-    {
-      key: 'accessibility',
-      title: 'Accessibility',
-      text: 'Provide both swipe and keyboard text input, keep inactive-value targets at least 48 dp tall, and support Tab, Space/Enter, and Up/Down.',
-      textHtml: 'Provide both swipe and keyboard text input (pair standalone fields with a nearby toggle button). Inactive-value tap targets must stay at least 48 dp tall. Keyboard navigation: <strong>Tab</strong> focuses the field; <strong>Space</strong> or <strong>Enter</strong> activates text input; <strong>Up</strong> / <strong>Down</strong> selects the value above or below. See <a href="https://m3.material.io/components/scroll-fields/accessibility">M3 accessibility</a>.',
-      values: [
-        {
-          label: 'targets',
-          name: '48 dp minimum tap targets on inactive values',
-          markup: `<div style="display:flex;align-items:center;gap:14px">`
-            + m('scroll-field', { label: 'Minutes', values: '["13","14","15","16","17"]', value: '15', size: 'small' })
-            + `<div style="display:flex;flex-direction:column;justify-content:space-between;height:184px;font:500 12px/16px var(--font-mono);color:var(--mtrl-sys-color-primary);margin-top:20px">`
-            + `<span style="display:flex;align-items:center;height:48px;border-inline-start:2px solid var(--mtrl-sys-color-primary);padding-inline-start:8px">≥ 48 dp inactive</span>`
-            + `<span style="display:flex;align-items:center;height:64px;border-inline-start:2px solid var(--mtrl-sys-color-outline);padding-inline-start:8px;color:var(--mtrl-sys-color-on-surface-variant)">Active value</span>`
-            + `<span style="display:flex;align-items:center;height:48px;border-inline-start:2px solid var(--mtrl-sys-color-primary);padding-inline-start:8px">≥ 48 dp inactive</span>`
-            + `</div></div>`,
-        },
-        {
-          label: 'keyboard-table',
-          name: 'Keyboard navigation',
-          markup: `<div style="width:min(100%, 420px)">` + m('card', { variant: 'outlined' },
-            `<table style="width:100%;border-collapse:collapse;font:400 14px/20px var(--font-sans);text-align:start">`
-            + `<thead><tr style="border-bottom:1px solid var(--mtrl-sys-color-outline-variant)">`
-            + `<th style="padding:10px 14px;font-weight:500;color:var(--mtrl-sys-color-on-surface-variant)">Key</th>`
-            + `<th style="padding:10px 14px;font-weight:500;color:var(--mtrl-sys-color-on-surface-variant)">Action</th></tr></thead>`
-            + `<tbody>`
-            + `<tr style="border-bottom:1px solid var(--mtrl-sys-color-outline-variant)"><td style="padding:10px 14px"><code>Tab</code></td><td style="padding:10px 14px">Focuses the scroll field</td></tr>`
-            + `<tr style="border-bottom:1px solid var(--mtrl-sys-color-outline-variant)"><td style="padding:10px 14px"><code>Space</code> / <code>Enter</code></td><td style="padding:10px 14px">Activates text-input mode (Enter commits, Escape cancels)</td></tr>`
-            + `<tr style="border-bottom:1px solid var(--mtrl-sys-color-outline-variant)"><td style="padding:10px 14px"><code>Up</code> / <code>Down</code></td><td style="padding:10px 14px">Selects the value above or below</td></tr>`
-            + `<tr><td style="padding:10px 14px"><code>PageUp</code> / <code>PageDown</code></td><td style="padding:10px 14px">Jumps by 10 items (Home / End jump to ends)</td></tr>`
-            + `</tbody></table>`) + `</div>`,
-        },
-      ],
-    },
-  ],
 };
 
 // A component at a glance, as m3.material.io's component pages open: a few points in our own
@@ -1177,11 +1062,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Three recommended sizes: small (1–2 digits), medium (3 digits), and large (4 digits).</li>'
       + '<li>Finite or infinitely looping lists.</li>'
       + '<li>Combine fields side by side to select a value and its unit of measurement.</li></ul>',
-    stage: `<div style="display:flex;gap:12px;align-items:flex-end;justify-content:center;padding:16px">`
-      + m('scroll-field', { label: 'Temp', values: JSON.stringify(Array.from({ length: 51 }, (_, i) => 50 + i)), value: '72', size: 'small' })
-      + m('scroll-field', { label: 'Unit', values: '["°F","°C"]', value: '°F', size: 'small' })
-      + `</div>`,
-    caption: 'Paired scroll fields for temperature and unit. Try the six-field factory demo at /preview/scroll-field/.',
+    caption: 'A glass of water: its amount, and the unit beside it.',
     kind: 'scroll-fields',
   },
   divider: {
@@ -1468,7 +1349,7 @@ const expressiveNote = (slug: string): string => {
     + `<section class="property-note" id="property-expressive" aria-label="Overview"><div class="property-note__body">`
     + `<div class="property-note__points">${note.points}</div>`
     // A page whose JSON declares its glance shows it as a playground; the others, their stage.
-    + `<figure class="property-note__figure">${playgroundFigure(slug, 'glance') ?? `<div class="catalog-visual catalog-visual--${note.kind ?? slug} property-note__stage">${note.stage ?? ''}</div>`}<figcaption>${note.caption}</figcaption></figure></div></section>`;
+    + `<figure class="property-note__figure">${playgroundFigure(slug, 'glance') ?? `<div class="catalog-visual catalog-visual--${note.kind ?? slug} property-note__stage">${serverRender(note.stage ?? '')}</div>`}<figcaption>${note.caption}</figcaption></figure></div></section>`;
 };
 
 // Known issues, at the end of a component's Overview: what M3 recommends that material does not do yet,
@@ -1573,16 +1454,32 @@ export interface PlaygroundCodePayload {
   json: string;
   frameworks: string[];
   codes: PlaygroundCodeItem[];
+  /** The element specs of the factories the JavaScript code names, so its edits apply (factory-edit.ts). */
+  metas: Record<string, ElementMeta>;
 }
 const playgroundCodeStore = new Map<string, Map<string, PlaygroundCodePayload>>();
 const codeIdSlug = (raw: string) => raw.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+/** Each `createX(` the JavaScript code calls, with its element's spec: what reading that code as data needs. */
+const factoryMetas = (codes: PlaygroundCodeItem[]): Record<string, ElementMeta> => {
+  const vanilla = codes.find(code => code.framework === 'vanilla');
+  if (!vanilla) return {};
+  const byFactory = new Map(Object.entries(components).map(([slug, component]) => [component.factory, slug]));
+  const metas: Record<string, ElementMeta> = {};
+  for (const [, factory] of vanilla.html.replace(/<[^>]+>/g, '').matchAll(/\b(create[A-Z]\w*)\s*\(/g)) {
+    const slug = byFactory.get(factory!);
+    const meta = slug ? elementMeta(slug) : null;
+    if (meta) metas[factory!] = meta;
+  }
+  return metas;
+};
 const registerPlaygroundCode = (slug: string, rawCodeId: string, codes: PlaygroundCodeItem[]): PlaygroundCodePayload => {
   const codeId = codeIdSlug(rawCodeId);
-  const json = JSON.stringify({ codes });
+  const metas = factoryMetas(codes);
+  const json = JSON.stringify({ codes, metas });
   const hash = createHash('sha256').update(json).digest('hex').slice(0, 10);
   const url = `/api/playground-code/${slug}/${codeId}.${hash}.json`;
   const frameworks = [...new Set(codes.map(code => code.framework))];
-  const entry: PlaygroundCodePayload = { slug, codeId, hash, url, json, frameworks, codes };
+  const entry: PlaygroundCodePayload = { slug, codeId, hash, url, json, frameworks, codes, metas };
   let byId = playgroundCodeStore.get(slug);
   if (!byId) playgroundCodeStore.set(slug, byId = new Map());
   byId.set(codeId, entry);
@@ -1601,7 +1498,7 @@ export function playgroundCodePayload(slug: string, codeId: string): PlaygroundC
 
 /** The Overview's sections and its On this page entries, for a component with properties. */
 export function propertyOverview(slug: string, links: { playground: string; develop: string; codeIcon: string; playIcon: string }, name: string) {
-  const sections = PROPERTIES[slug]!;
+  const sections = PROPERTIES[slug]!.filter(section => !section.hidden);
   const html = sections.map(section => {
     const id = `property-${section.key}`;
     const name = (value: PropertySection['values'][number]) => value.name ?? value.label.charAt(0).toUpperCase() + value.label.slice(1);
@@ -1631,8 +1528,9 @@ export function propertyOverview(slug: string, links: { playground: string; deve
         }),
       })
       : `<div class="catalog-visual catalog-visual--${slug} property-stage${section.stack ? ' property-stage--stack' : ''}${section.menus ? ' property-stage--menus' : ''}">`
-      // As M3's figures: a number under each value, and a legend below the stage.
-      + (section.anatomy || section.single ? section.values.map(value => value.markup).join('')
+      // Inline PROPERTIES sections (not backed by data/overview/*.json, so they bypass valueFigure)
+      // still need serverRender; as M3's figures: a number under each value, and a legend below the stage.
+      + serverRender(section.anatomy || section.single ? section.values.map(value => value.markup).join('')
         : section.values.map(figure).join('')) + `</div>`;
     const legend = section.single ? '' : section.anatomy
       ? `<ol class="property-legend">${section.anatomy.map((part, index) => `<li><span class="property-number" aria-hidden="true">${index + 1}</span>${escape(part)}</li>`).join('')}</ol>`

@@ -14,10 +14,12 @@ import { rewriteLocalPhotos } from './src/server/photos';
 import { HtmlCache, htmlCacheKey, isCacheableHtmlResponse } from './src/server/html-cache';
 import { root, componentName, documentMeta, docHref, guideAt, movedDoc, docSlugs, guideGroups, isGuide, renderDocument, renderInstall, developDrawer, developOrder, developOverviewGroups, stylesGuides, isStylesGuide, frameworkCards, frameworkGuides, frameworkGuideHref, frameworksPath, frameworkNavigationBoot } from './src/server/content';
 import { themes } from './src/shared/button';
+import { SCENE_WIDTH } from './src/shared/hero-scene';
 import { components, componentDeprecations, componentIcons, componentSlugs, isComponent } from './src/shared/components';
 import { addons, addonSlugs, addonsPublic, isAddon, playgroundHref } from './src/shared/addons';
 import { componentSpecsPublic, isHiddenComponent, isHiddenPath, playgroundPublic, scaffoldPublic, stylesPublic, specsPublic } from './src/shared/visibility';
 import { specsComponent, specsCoverage, specsCoverageRows, specsIndex, specsList, specsRows, specsSummary, specsVersions, loadMatrix } from './src/server/specs';
+import { handleSpecsApi } from './src/server/specs-api';
 import { isComposeShown } from './src/server/specs-tokens';
 import { idOf } from './src/server/specs-live';
 import { renderNavigationTabs } from './src/client/components/navigation-tabs/render';
@@ -25,6 +27,7 @@ import { componentDirectory } from './src/server/component-directory';
 import { componentOverview } from './src/server/component-overview';
 import { FIRST_FIT } from './src/client/components/playground/render';
 import { hasPropertyOverview, playgroundCodePayload, playgroundHero, propertyOverview } from './src/server/component-properties';
+import { serverRender } from './src/server/server-render';
 import { homeCode } from './src/server/home-code';
 import { componentTabMarkdown, documentMarkdown, llmsFullTxt, llmsTxt, markdownHref } from './src/server/markdown-docs';
 import { componentDrawerEntries, drawerItems, renderSectionDrawer } from './src/server/section-drawer';
@@ -252,10 +255,18 @@ function page(path: string, title: string, description: string, template: string
       // A component's Develop or Accessibility tab marks the component itself.
       : renderSectionDrawer(path.replace(/(?:develop|accessibility|specs)\/$/, ''), 'Component list', componentDrawerEntries(playgroundDirectory.entries))
     : '';
-  const onThisPage = renderOnThisPage({ path, title: typeof data.title === 'string' ? data.title : title.replace(/ — material$/, ''), toc: data.toc as ContentsItem[] | undefined, tocs: data.tocs as { framework: string; items: ContentsItem[] }[] | undefined, component: isComponentDetail });
+  const onThisPage = renderOnThisPage({ path, title: typeof data.title === 'string' ? data.title : title.replace(/ — material$/, ''), toc: data.toc as ContentsItem[] | undefined, tocs: data.tocs as { framework: string; items: ContentsItem[] }[] | undefined, component: isComponentDetail || path === '/specs/' });
   const content = eta.render(template, { ...data, preview, onThisPage, path, isStart, isCatalog, isAddons, icon, playgroundHref, linkable: (slug: string) => addonsPublic || !isAddon(slug), groups: path === '/styles/' ? stylesGroups : path === frameworksPath ? [{ label: 'Framework guides', items: frameworkCards }] : developOverviewGroups, components, componentDeprecations, playgroundDirectory: directory, componentDrawer, pager });
   const section = isStart ? 'Get started' : isDocs ? 'Develop' : isStyles ? 'Styles' : isAddons ? 'Add-ons' : path.startsWith('/specs/') ? 'Specs' : isComponents ? 'Components' : '';
   const sectionDrawer = sidebar.length ? renderSectionDrawer(path, `${section} links`, sidebar) : '';
+  // From 1600px the page's own section is docked beside the rail on arrival. It comes drawn, so it is there before any
+  // script (the owner, 2026-12-17: the drawer showed late on reload); the CSS shows it only docked, and
+  // site-navigation.ts takes it over. Its expand-all button gets the shell drawer's id.
+  const railHref = primaryDestinations.find(item => item.label === section)?.href ?? '';
+  const pageDrawer = componentDrawer || sectionDrawer;
+  const railDrawer = pageDrawer && railSectionHrefs().has(railHref)
+    ? `<div class="site-rail-drawer" data-section="${railHref}" data-arrival>${pageDrawer.replaceAll('site-drawer-expand-all', 'site-rail-drawer-expand-all')}</div>`
+    : '';
   // One built sheet per page type, the same files that page used to link. See stylesheetBundles.
   const catalogStyles = isAddons ? 'addons-catalog' : 'catalog';
   const panelStyles = isAddons ? 'addon-panel' : 'material-panel';
@@ -271,7 +282,7 @@ function page(path: string, title: string, description: string, template: string
     // The page's Markdown twin, for AI tools (a guide, or a component's Develop or Accessibility tab).
     frameworkBoot: guide || path === frameworksPath ? frameworkNavigationBoot(guide) : '',
     markdown: path === GET_STARTED_HREF ? '/get-started.md' : guideSlug ? markdownHref(guideSlug) : /^\/components\/[a-z-]+\/(develop|accessibility)\/$/.test(path) ? `${path.slice(0, -1)}.md` : null,
-    path, title: documentTitle(path, pageName), description, noindex: isHiddenPath(path), isHome, themes, appBar, primaryRail: primaryRail(path === '/' ? '/' : primaryDestinations.find(item => item.label === section)?.href ?? ''), colorButton, colorMenu, themeButton, themeMenu, modeButton, headerScope: HEADER_SCOPE, releases: JSON.stringify(offeredReleases().map(({ id }) => id)), homeIcon: HOME_ICON, themeSheets, appearanceBoot: themeBootScript(), releaseToolbar, isCatalog, heroScene: isComponentDetail || isHome, catalogTokens, firstFit: content.includes('data-playground') || content.includes('class="playground-group') ? FIRST_FIT : '', panelStylesheets: [...new Set([...[...new Set([...headerStylesheets, ...linkedStylesheets(primaryRail('/'))])], ...linkedStylesheets(content), ...(data.panel ? linkedStylesheets(panelMarkup(data.panel as ReturnType<typeof materialPanel>)) : []), ...linkedStylesheets(releaseToolbar)])], section, sectionDrawer, primaryDestinations, railSections: railSections(), jsonLd, css, script: template === 'styles-themes' ? 'theme-app' : template === 'styles-color-lab' ? 'colour-lab' : template === 'specs' || data.specs === true ? 'specs' : undefined,
+    path, title: documentTitle(path, pageName), description, noindex: isHiddenPath(path), isHome, themes, appBar, primaryRail: primaryRail(path === '/' ? '/' : primaryDestinations.find(item => item.label === section)?.href ?? ''), colorButton, colorMenu, themeButton, themeMenu, modeButton, headerScope: HEADER_SCOPE, releases: JSON.stringify(offeredReleases().map(({ id }) => id)), homeIcon: HOME_ICON, themeSheets, appearanceBoot: themeBootScript(), releaseToolbar, isCatalog, heroScene: isComponentDetail || isHome, catalogTokens, firstFit: content.includes('data-playground') || content.includes('class="playground-group') ? FIRST_FIT : '', panelStylesheets: [...new Set([...[...new Set([...headerStylesheets, ...linkedStylesheets(primaryRail('/'))])], ...linkedStylesheets(content), ...(data.panel ? linkedStylesheets(panelMarkup(data.panel as ReturnType<typeof materialPanel>)) : []), ...linkedStylesheets(releaseToolbar)])], section, sectionDrawer, primaryDestinations, railSections: railSections(), railDrawer, jsonLd, css, script: template === 'styles-themes' ? 'theme-app' : template === 'styles-color-lab' ? 'colour-lab' : template === 'specs' || data.specs === true ? 'specs' : undefined,
     // The pager takes the page's own content width: the overviews' inset body, or a component
     // page's side padding.
     roboto: (stylesheetBundles[css] as readonly string[]).includes('roboto'),
@@ -399,18 +410,24 @@ function specsHeader(current: SpecsTab): string {
     + tabs;
 }
 
+// Fit a non-playground hero scene to its tile at parse time (paired with the
+// ResizeObserver fit in src/client/site-content.ts; both use SCENE_WIDTH from
+// src/shared/hero-scene.ts) so its first paint already has its final scale.
+const heroSceneFitScript = `<script>(s=>{const{width:w,height:h}=s.getBoundingClientRect();if(!w||!h)return;const b=Math.min(${SCENE_WIDTH},w),k=w/b;s.style.setProperty('--scene-width',\`\${b}px\`);s.style.setProperty('--scene-height',\`\${h/k}px\`);s.style.setProperty('--scene-scale',String(k));})(document.currentScript.parentElement);</script>`;
+
 function componentHeader(slug: string, current: ComponentTab): string {
   const component = components[slug as keyof typeof components];
   const deprecation = componentDeprecations[slug as keyof typeof componentDeprecations];
   const note = deprecation ? `<p role="note"><strong>Deprecated.</strong> Use <a class="text-link" href="${escapeHtml(deprecation.href)}">${escapeHtml(deprecation.replacement)}</a> instead.</p>` : '';
   const hero = playgroundHero(slug);
   const tabs = renderNavigationTabs(`${component.name} pages`, componentTabs(slug).map(tab => ({ href: componentTabHref(slug, tab), label: componentTabLabels[tab], icon: icon(componentTabIcons[tab]), current: tab === current })));
+  const fallbackHero = catalogVisuals[slug as keyof typeof catalogVisuals];
   return `<header class="page-hero component-hero"><div class="page-hero__text"><h1>${escapeHtml(component.name)}</h1><p>${escapeHtml(component.description)}</p></div>`
     // The art is a stage: the generated waves, and over them the component's live scene from
     // its overview card (a demo app bar's headline is not a heading of this page).
     + `<div class="component-hero__visual"><div class="page-hero__art" aria-hidden="true" data-seed="${escapeHtml(slug)}"></div>`
     // A page whose JSON declares a hero shows it as a playground (data/overview/<slug>.json).
-    + `<div class="component-hero__scene${hero ? ' component-hero__scene--playground' : ''}">${hero ?? catalogVisuals[slug as keyof typeof catalogVisuals].replaceAll('<h1 part="headline"', '<h1 part="headline" role="presentation"')}</div></div></header>`
+    + `<div class="component-hero__scene${hero ? ' component-hero__scene--playground' : ''}">${hero ?? (slug === 'scroll-fields' ? serverRender(fallbackHero) : fallbackHero).replaceAll('<h1 part="headline"', '<h1 part="headline" role="presentation"')}</div>${hero ? '' : heroSceneFitScript}</div></header>`
     + tabs;
 }
 
@@ -480,6 +497,8 @@ function railSections(): string {
   // Safe inside a script element: no "</script" can survive the escape.
   return railSectionsJson = JSON.stringify(sections).replaceAll('<', '\\u003c');
 }
+let railHrefs: Set<string> | undefined;
+const railSectionHrefs = (): Set<string> => railHrefs ??= new Set(Object.keys(JSON.parse(railSections()) as Record<string, unknown>));
 /** The components overview, then every component in the drawer's order: a loop. */
 const componentsOrder: PagerItem[] = [{ name: 'Components overview', href: '/components/' }, ...playgroundDirectory.entries.flatMap(entry => 'items' in entry ? entry.items : [entry])
   // Each component's tabs in turn: "Button: Develop".
@@ -681,7 +700,7 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
   // on the Components page's layout, and each component's matrix on the component pages' layout.
   // Conformance was renamed Specs (the owner, 2026-11-26): the old addresses answer 301 to the new ones.
   else if (path.startsWith('/conformance/') || /^\/components\/[a-z-]+\/conformance\/$/.test(path)) response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: path.replace(/\/conformance\//, '/specs/') + url.search } });
-  else if (path === '/specs/') response = page(path, 'Specs — material', isComposeShown() ? 'How closely the material library follows the Material 3 guidelines and Compose Material 3, component by component.' : 'How closely the material library follows the Material 3 guidelines, component by component.', 'specs', { specs: specsIndex(playgroundDirectory.sections), header: specsHeader('overview') });
+  else if (path === '/specs/') response = page(path, 'Specs — material', isComposeShown() ? 'How closely the material library follows the Material 3 guidelines and Compose Material 3, component by component.' : 'How closely the material library follows the Material 3 guidelines, component by component.', 'specs', (() => { const specs = specsIndex(playgroundDirectory.sections); return { specs, toc: specs.toc, header: specsHeader('overview') }; })());
   else if (path === '/specs/coverage/') response = page(path, 'Specs coverage — material', isComposeShown() ? 'Every Compose Material 3 component token, and whether the material library\'s specs matrix measures it.' : 'How many of each component\'s Material 3 tokens the material library measures.', 'specs', { specs: specsCoverage(), header: specsHeader('coverage') });
   else if (path === '/specs/matrix/') response = page(path, 'Specs matrix — material', isComposeShown() ? 'Compare Material Design 3 tokens and component specs across material and Compose Material 3, grouped by component.' : 'Every Material Design 3 token and its value in material, grouped by component.', 'specs', { specs: specsList(), header: specsHeader('matrix') });
   // The list's pages, for vlist's data plugin; hidden with the page until the owner approves it.
@@ -691,6 +710,9 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
     const body = specsCoverageRows(url.searchParams);
     response = body ? Response.json(body, { headers: { 'Cache-Control': 'public, max-age=300', 'X-Robots-Tag': 'noindex', 'Access-Control-Allow-Origin': '*' } })
       : Response.json({ error: 'No coverage file' }, { status: 404, headers: { 'X-Robots-Tag': 'noindex' } });
+  }
+  else if (/^\/api\/specs\/[a-z0-9-]+\/(tokens|components|stats)\/?$/.test(path)) {
+    response = handleSpecsApi(path, url.searchParams) ?? new Response('Not found', { status: 404 });
   }
   else if (/^\/api\/specs(\/(versions|matrix|summary|rows))?\/?$/.test(path)) {
     const what = path.split('/')[3] || 'versions';

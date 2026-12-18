@@ -13,12 +13,12 @@ afterEach(() => {
 });
 
 /** A server-drawn playground: one custom element, its shadow sheets, and the page sheets in the head. */
-function page(options: { width: number; shadow: Link[] | null; head: Link[]; name?: string; photo?: boolean }) {
+function page(options: { width: number; shadow: Link[] | null; head: Link[]; name?: string; photo?: boolean; shadowPhoto?: boolean }) {
   const frames: FrameRequestCallback[] = [];
   const ready: (() => void)[] = [];
   const element = {
     localName: options.name ?? 'm-snackbar',
-    shadowRoot: options.shadow ? { querySelectorAll: () => options.shadow } : null,
+    shadowRoot: options.shadow ? { querySelectorAll: () => options.shadow, querySelector: (selector: string) => selector === 'img' && options.shadowPhoto ? {} : null } : null,
   };
   const dataset: Record<string, string | undefined> = {};
   const block = {
@@ -100,6 +100,22 @@ describe('first fit', () => {
     const { block, frames, dataset, ready } = page({
       width: 390,
       photo: true,
+      shadow: [{ isConnected: true, sheet: {} }],
+      head: [{ isConnected: true, sheet: {} }],
+    });
+    let fitted = 0;
+    firstFit(block as unknown as HTMLElement, () => { fitted++; });
+    expect(fitted).toBe(1);
+    expect(dataset.playgroundFitted).toBe('');
+    expect(frames).toHaveLength(0);
+    expect(ready).toHaveLength(0);
+  });
+
+  test('fits a drawn figure whose photos are in its shadow root (a carousel), before its script runs', () => {
+    const { block, frames, dataset, ready } = page({
+      width: 390,
+      name: 'm-carousel',
+      shadowPhoto: true,
       shadow: [{ isConnected: true, sheet: {} }],
       head: [{ isConnected: true, sheet: {} }],
     });

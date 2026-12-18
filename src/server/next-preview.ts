@@ -1,8 +1,39 @@
-import { readFileSync } from 'node:fs';
+import { lstatSync, readFileSync, realpathSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { sourcePreviewVersion } from './preview-version';
 
-export type PreviewMetadata = { version: string; sha: string; gitHead?: string; published?: string };
+export type PreviewMaterialManifest = { version: string; gitHead?: string; md3PreviewCommit?: string };
+export const validSourceCommit = (sha?: string): sha is string => typeof sha === 'string' && sha.length === 40 && /^[a-f0-9]{40}$/.test(sha);
+export function installedPreviewMaterial(root: string): PreviewMaterialManifest {
+  return JSON.parse(readFileSync(resolve(root, 'node_modules/material/package.json'), 'utf8')) as PreviewMaterialManifest;
+}
+
+function linkedMaterialCommit(root: string): string | undefined {
+  const pkg = resolve(root, 'node_modules/material');
+  if (!lstatSync(pkg).isSymbolicLink()) return;
+  try {
+    const linked = realpathSync(pkg);
+    if (execFileSync('git', ['rev-parse', '--show-toplevel'], { cwd: linked, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim() !== linked) return;
+    const commit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: linked, encoding: 'utf8' }).trim();
+    if (validSourceCommit(commit)) return commit;
+  } catch { /* A link can point at an extracted npm package. */ }
+}
+
+function previewMaterialSource(root: string, pkg: PreviewMaterialManifest): string | undefined {
+  return pkg.md3PreviewCommit ?? linkedMaterialCommit(root);
+}
+
+export function installedPreviewAddons(root: string): string | undefined {
+  try {
+    const pkg = JSON.parse(readFileSync(resolve(root, 'node_modules/material-addons/package.json'), 'utf8')) as PreviewMaterialManifest;
+    if (validSourceCommit(pkg.md3PreviewCommit)) return sourcePreviewVersion(pkg.version, pkg.md3PreviewCommit);
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+  }
+}
+
+export type PreviewMetadata = { addons?: string; version: string; sha: string; gitHead?: string; published?: string };
 /**
  * The version the preview names. A local build of material's next branch says a plain version (3.19.0): the -next.N
  * suffix is added only at publish. When npm's next tag is a prerelease of that version, the preview names the tag.
@@ -15,9 +46,12 @@ const escape = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', '
 export async function loadPreviewMetadata(mode: string | undefined, fetcher: typeof fetch = fetch): Promise<PreviewMetadata | null> {
   if (mode !== 'next') return null;
   const root = resolve(import.meta.dir, '../..');
-  const pkg = JSON.parse(readFileSync(resolve(root, 'node_modules/material/package.json'), 'utf8')) as { version: string; gitHead?: string };
+  const pkg = installedPreviewMaterial(root);
   const sha = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
-  const metadata: PreviewMetadata = { version: pkg.version, sha, .../^[a-f0-9]{40}$/i.test(pkg.gitHead ?? '') ? { gitHead: pkg.gitHead } : {} };
+  const source = previewMaterialSource(root, pkg);
+  const addons = installedPreviewAddons(root);
+  if (source !== undefined) return { version: sourcePreviewVersion(pkg.version, source), sha, gitHead: source, addons };
+  const metadata: PreviewMetadata = { version: pkg.version, sha, addons, .../^[a-f0-9]{40}$/i.test(pkg.gitHead ?? '') ? { gitHead: pkg.gitHead } : {} };
   try {
     const response = await fetcher('https://registry.npmjs.org/material', { signal: AbortSignal.timeout(5000), headers: { Accept: 'application/json' } });
     if (!response.ok) throw new Error(`npm HTTP ${response.status}`);
@@ -31,7 +65,7 @@ export async function loadPreviewMetadata(mode: string | undefined, fetcher: typ
 
 /** Stable machine-readable identity, independent of the visible page design. */
 export const previewMarker = (metadata: PreviewMetadata): string =>
-  `<meta name="md3-preview" content="material ${escape(metadata.version)}; next ${escape(metadata.sha)}">`;
+  `<meta name="md3-preview" content="material ${escape(metadata.version)}${metadata.addons ? `; material-addons ${escape(metadata.addons)}` : ''}; next ${escape(metadata.sha)}">`;
 
 /** An identity when unset: preserves the original response's status, headers and bytes. */
 export async function previewResponse(response: Response, metadata: PreviewMetadata | null, head = false): Promise<Response> {

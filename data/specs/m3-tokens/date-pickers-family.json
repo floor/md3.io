@@ -3,15 +3,15 @@
  "family": "date-pickers",
  "source": "material md3.io exports derived from the M3 dsdb (token ids, values, pointers only)",
  "snapshot": "conformance/m3-tokens-all-components-2026-12-08.json",
- "read": "2026-12-13",
+ "read": "2026-12-16",
  "page": "https://m3.material.io/components/date-pickers/specs",
  "activeTokens": 229,
- "materialRef": "v3.19.0",
+ "materialRef": "v3.20.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "81d113e8d03522b8d5450deb2b4858e430fec1ae",
-   "date": "2026-12-13"
+   "version": "f6f3728ebeb8171d2bc7eb3ba1959993f13c8caf",
+   "date": "2026-12-16"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
@@ -426,9 +426,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "HeadlineLarge",
+     "value": "\"Google Sans\", Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -718,9 +718,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Roboto, sans-serif",
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1224,9 +1224,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "400px",
+     "value": "48px",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1432,9 +1432,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "BodyLarge",
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2733,12 +2733,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurface",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1312"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2776,12 +2774,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.38",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1312"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -3388,9 +3384,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Roboto, sans-serif",
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4159,9 +4155,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "BodyLarge",
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -4848,9 +4844,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "BodyLarge",
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -5564,9 +5560,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "BodyLarge",
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -6213,8 +6209,8 @@
      "method": "measured"
     },
     "compose": {
-     "value": "DatePickerModalTokens.DateTodayContainerOutlineColor",
-     "status": "has-value",
+     "value": "Primary",
+     "status": "match",
      "method": "declared"
     },
     "flutter": {
@@ -6776,9 +6772,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "HeadlineLarge",
+     "value": "\"Google Sans\", Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -7068,9 +7064,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Roboto, sans-serif",
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -8002,9 +7998,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "TitleLarge",
+     "value": "\"Google Sans\", Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -8294,9 +8290,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "Roboto, sans-serif",
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -8586,9 +8582,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "BodyLarge",
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -8997,9 +8993,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "BodyLarge",
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -9799,13 +9795,19 @@
    "property": "Built-in confirmation footer",
    "materialValue": "Absent",
    "reason": "measured layout or behaviour row with no M3 token counterpart"
+  },
+  {
+   "row": "datepicker/container-height/docked-day/rest",
+   "property": "Docked day picker height",
+   "materialValue": "400px",
+   "reason": "measured layout or behaviour row with no M3 token counterpart"
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 210,
-  "mappedRows": 209,
-  "unmappedRows": 1,
-  "materialTokens": 206,
+  "rowsWithMaterialValue": 212,
+  "mappedRows": 210,
+  "unmappedRows": 2,
+  "materialTokens": 208,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {
@@ -9887,14 +9889,14 @@
   }
  ],
  "counts": {
-  "match": 176,
-  "candidate": 29,
-  "differs": 1,
+  "match": 192,
+  "candidate": 16,
+  "differs": 0,
   "notYetMeasured": 0,
   "notMeasurable": 0,
-  "notImplemented": 2,
+  "notImplemented": 0,
   "acceptedDeviation": 5,
-  "measured": 206,
+  "measured": 208,
   "denominator": 213,
   "excludedNotApplicable": 16,
   "excludedNoValue": 0

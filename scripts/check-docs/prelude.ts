@@ -62,7 +62,9 @@ declare global {
   function search(date: Date | [Date, Date] | null): void;
   function saveSettings(settings: Record<string, number>): void;
   function setFavorite(favorite: boolean): void;
+  function setMinutes(minutes: number | string): void;
   function setPriceRange(low: number, high: number): void;
+  function setQuantity(quantity: number | string): void;
   function setSize(size: string): void;
   function setSystemVolume(volume: number): void;
   function setWifi(on: boolean): void;
@@ -92,7 +94,7 @@ const noops = `
   acceptTerms addEvent addToFavorites applyFilters applyMarks applyThemeColor book choose commitArchive
   createItem deleteItem exportPdf filterByPrice hideExportPanel loadAllFilters
   logoutUser openMenu refreshResults removeFromFavorites runSearch saveColor search saveSettings
-  setFavorite setPriceRange setSize setSystemVolume setWifi showDetail showExportPanel showPanel showRange showSlide showView
+  setFavorite setMinutes setPriceRange setQuantity setSize setSystemVolume setWifi showDetail showExportPanel showPanel showRange showSlide showView
   startVoice track undoArchive unsend updateEqualizer watchLater
 `;
 const noop = () => {};

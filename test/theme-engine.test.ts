@@ -5,6 +5,7 @@
 import { describe, expect, test } from 'bun:test';
 import { createHash } from 'node:crypto';
 import { checkedThemeRoles } from '../scripts/theme-css-expectations';
+import { previewGit, requireOnMaterialNext } from '../scripts/material-next-ref';
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -30,8 +31,17 @@ interface ThemeGenerator {
 // The pinned upstream fixture runs from a temporary directory, so its imports
 // must resolve from this project's installed dependencies and Material package.
 const mtrl = resolve(import.meta.dir, '../node_modules/material');
-const installedVersion = (JSON.parse(readFileSync(join(mtrl, 'package.json'), 'utf8')) as { version: string }).version;
+const installed = JSON.parse(readFileSync(join(mtrl, 'package.json'), 'utf8')) as {
+  version: string; md3PreviewCommit?: string;
+};
+const installedVersion = installed.version;
 const loadGenerateThemesScript = (): string => {
+  if (installed.md3PreviewCommit) {
+    const clone = process.env.MD3_MATERIAL_GATE_CLONE;
+    if (!clone) throw new Error('Source theme parity needs MD3_MATERIAL_GATE_CLONE.');
+    const commit = requireOnMaterialNext(clone, installed.md3PreviewCommit);
+    return previewGit(clone, 'show', `${commit}:scripts/generate-themes.ts`);
+  }
   const fixture = join(import.meta.dir, 'fixtures', `material-${installedVersion}-generate-themes.ts.txt`);
   const metadataFile = join(import.meta.dir, 'fixtures', `material-${installedVersion}-generator.json`);
   if (!existsSync(fixture) || !existsSync(metadataFile)) {

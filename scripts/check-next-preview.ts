@@ -7,6 +7,7 @@ import { resolve, join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { chromium, type Browser } from 'playwright';
 import { handleRequest } from '../server';
+import { installedPreviewAddons } from '../src/server/next-preview';
 import { refreshReleases } from '../src/server/releases';
 
 const root = resolve(import.meta.dir, '..');
@@ -90,7 +91,12 @@ let browser: Browser | undefined;
 try {
   const previewOrigin = await ready; clearTimeout(timeout);
   browser = await chromium.launch();
-  const runningVersion = JSON.parse(readFileSync(resolve(root, 'node_modules/material/package.json'), 'utf8')).version as string;
+  const installed = JSON.parse(readFileSync(resolve(root, 'node_modules/material/package.json'), 'utf8')) as {
+    version: string; md3PreviewCommit?: string;
+  };
+  const runningVersion = installed.md3PreviewCommit
+    ? `${installed.version}${installed.version.includes('+') ? '.' : '+'}${installed.md3PreviewCommit.slice(0, 8)}`
+    : installed.version;
   for (const width of [1024, 390]) for (const mode of ['light', 'dark'] as const) {
     const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: mode });
     await context.addInitScript(({ mode, previewOrigin }) => {
@@ -132,7 +138,10 @@ try {
       assert.equal(await page.locator('.next-preview-banner').count(), 0);
       if (site === 'preview') {
         assert.equal(response!.headers()['x-robots-tag'], 'noindex');
-        assert.match(await page.locator('meta[name="md3-preview"]').getAttribute('content') ?? '', new RegExp(`^material ${runningVersion.replaceAll('.', '\\.')}\\; next [a-f0-9]{7,40}$`));
+        const marker = await page.locator('meta[name="md3-preview"]').getAttribute('content') ?? '';
+        const addons = installedPreviewAddons(root);
+        assert.ok(marker.startsWith(`material ${runningVersion}${addons ? `; material-addons ${addons}` : ''}; next `), marker);
+        assert.match(marker.split('; next ').at(-1) ?? '', /^[a-f0-9]{7,40}$/);
         assert.equal(await page.locator('.home-hero__preview-info').count(), 0);
         assert.equal((await page.locator('.hero__release [data-release="next"]').innerText()).trim(), runningVersion);
         assert.equal(await page.locator('.site-footer').getByRole('link', { name: 'Report an issue' }).getAttribute('href'), 'https://github.com/floor/material/issues/new/choose');

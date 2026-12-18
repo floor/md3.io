@@ -1,4 +1,6 @@
 import type { PageLifecycle } from './page-lifecycle';
+import { drawerGroups, wireDrawerExpandAll } from './drawer-expand';
+import { symbols } from '../shared/icons';
 const bar = document.querySelector<HTMLElement>('#site-primary-bar');
 const rail = document.querySelector<HTMLElement>('#site-primary-rail');
 const dialog = document.querySelector<HTMLDialogElement>('#site-nav-dialog');
@@ -98,13 +100,21 @@ function initRailDrawer(rail: HTMLElement, life: PageLifecycle) {
     if (!life.active || wanted !== href) return false;
     if (!section) { if (href !== homeSection()) hide(); return false; }
     defineSiteDrawer();
+    let wrap = drawerPanel.querySelector<HTMLElement>('.site-drawer-wrap');
     let drawer = drawerPanel.querySelector<HTMLElement & { value: string }>('m-drawer');
+    if (!wrap) {
+      wrap = document.createElement('div');
+      wrap.className = 'site-drawer-wrap';
+      drawerPanel.append(wrap);
+    }
     if (!drawer) {
       drawer = document.createElement('m-drawer') as HTMLElement & { value: string };
       drawer.className = 'site-drawer';
       drawer.toggleAttribute('open', true);
       drawer.toggleAttribute('dense', true);
-      drawerPanel.append(drawer);
+      wrap.append(drawer);
+    } else if (drawer.parentElement !== wrap) {
+      wrap.prepend(drawer);
     }
     const sameSection = drawerPanel.dataset.section === href;
     if (!sameSection) {
@@ -114,6 +124,28 @@ function initRailDrawer(rail: HTMLElement, life: PageLifecycle) {
       drawer.replaceChildren(rows.content);
       drawerPanel.dataset.section = href;
       drawerPanel.scrollTop = 0;
+    }
+    const existingBtn = wrap.querySelector<HTMLElement>('.site-drawer__expand-all');
+    const existingTip = wrap.querySelector<HTMLElement>('m-tooltip[for="site-rail-drawer-expand-all"]');
+    if (drawerGroups(drawer).length > 0) {
+      if (!existingBtn) {
+        const btn = document.createElement('m-icon-button');
+        btn.id = 'site-rail-drawer-expand-all';
+        btn.className = 'site-drawer__expand-all';
+        btn.setAttribute('variant', 'standard');
+        btn.setAttribute('size', 'xs');
+        btn.setAttribute('aria-label', 'Expand all');
+        btn.setAttribute('icon', symbols.unfoldMore);
+        const tip = document.createElement('m-tooltip');
+        tip.setAttribute('for', btn.id);
+        tip.setAttribute('text', 'Expand all');
+        tip.setAttribute('position', 'bottom');
+        wrap.append(btn, tip);
+      }
+      wireDrawerExpandAll(wrap);
+    } else {
+      existingBtn?.remove();
+      existingTip?.remove();
     }
     // The row this page belongs to: its own, or the closest one above it (a component's
     // Develop tab marks the component).
@@ -133,8 +165,10 @@ function initRailDrawer(rail: HTMLElement, life: PageLifecycle) {
     // then, and bring its row into view when the list is longer than the panel.
     if (!sameSection) {
       const current = drawer;
+      const currentWrap = wrap;
       requestAnimationFrame(() => {
         if (current.value !== marked) current.value = marked;
+        wireDrawerExpandAll(currentWrap);
         const row = current.shadowRoot?.querySelector<HTMLElement>('[aria-current="page"]');
         if (!row?.getClientRects().length) return;
         const pane = drawerPanel.getBoundingClientRect();
@@ -245,9 +279,16 @@ function initRailDrawer(rail: HTMLElement, life: PageLifecycle) {
   });
   if (docked() && !keptSection) {
     // Already docked on arrival: it is simply there, with no slide.
+    // The server sent it drawn (data-arrival): open now holds it, then the marker goes.
     if (!drawerPanel.hasAttribute('data-open')) drawerPanel.setAttribute('data-instant', '');
-    void show(homeSection()).then(() => requestAnimationFrame(() => drawerPanel.removeAttribute('data-instant')));
-  } else if (wide.matches && !keptSection) hide();
+    void show(homeSection()).then(() => requestAnimationFrame(() => {
+      drawerPanel.removeAttribute('data-instant');
+      drawerPanel.removeAttribute('data-arrival');
+    }));
+  } else {
+    drawerPanel.removeAttribute('data-arrival');
+    if (wide.matches && !keptSection) hide();
+  }
   // Arrived from a rail click: the drawer stays, as the page changed beside it.
   if (keptSection) {
     const kept = keptSection;
@@ -415,5 +456,8 @@ export function initSiteNavigation(content: HTMLElement, life: PageLifecycle) {
     };
     life.events(expanded).addEventListener('change', syncIndex);
     syncIndex();
+  }
+  for (const wrap of document.querySelectorAll<HTMLElement>('.site-drawer-wrap')) {
+    wireDrawerExpandAll(wrap);
   }
 }
