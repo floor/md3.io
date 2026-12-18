@@ -1,6 +1,6 @@
 ---
 created: 2026-12-13
-updated: 2026-12-14
+updated: 2026-12-18
 status: draft
 ---
 
@@ -8,106 +8,76 @@ status: draft
 
 A scroll field lets people choose a value from a finite or looping list by dragging, scrolling with a wheel, navigating with the keyboard, or switching to direct text input. Try the live [Playground](/components/scroll-fields/playground/) or the [six-field factory demo](/preview/scroll-field/). See the [M3 scroll fields overview](https://m3.material.io/components/scroll-fields/overview).
 
-## Installation and imports
+## Usage
 
-```js
-// Vanilla JS factory
-import createScrollField from 'material/components/scroll-field';
-import 'material/elements/css/scroll-field';
+`change` fires when a value settles: after a drag, a wheel step, an arrow key or typed text.
 
-// Web Component (<m-scroll-field>)
-import 'material/elements/css/scroll-field';
-import { defineScrollField } from 'material/components/scroll-field/element';
-defineScrollField();
-```
-
-Framework wrappers (`material/react`, `material/vue`, `material/svelte`, `material/solid`) come when the field joins the main exports in a later 3.19 preview. Until then, register `<m-scroll-field>` once and render it in your template or JSX:
-
-```tsx
-// React / Vue / Svelte / Solid — register the custom element once
-import 'material/elements/css/scroll-field';
-import { defineScrollField } from 'material/components/scroll-field/element';
-defineScrollField();
-
-// Then render <m-scroll-field> in your template or JSX
-// <m-scroll-field label="Minutes" values='[0,15,30,45]' value="15" loop />
+```example
+scroll-field:
+  label: Minutes
+  values: [0, 15, 30, 45]
+  value: 15
+  loop: true
+  on change: setMinutes(value)
 ```
 
 ## Examples
 
-### Numbers (0–59)
-
-```js
-import createScrollField from 'material/components/scroll-field';
-
-const minutes = createScrollField({
-  label: 'Minutes',
-  values: Array.from({ length: 60 }, (_, i) => i),
-  value: 15,
-  loop: true,
-  size: 'small',
-  format: (v) => String(v).padStart(2, '0'),
-  onChange: ({ value }) => console.log('Committed:', value),
-});
-
-document.body.append(minutes.element);
-```
-
 ### Value and unit
 
-Pair two fields side by side to select a measurement and its unit.
+Pair two fields side by side to choose a measurement and its unit.
 
-```html
-<m-scroll-field label="Temp" values='[68,69,70,71,72,73,74]' value="72" size="small"></m-scroll-field>
-<m-scroll-field label="Unit" values='["°F","°C"]' value="°F" size="small"></m-scroll-field>
+```example
+scroll-field:
+  ariaLabel: Temperature
+  values: [68, 69, 70, 71, 72, 73, 74]
+  value: 72
+  size: small
+```
+
+```example
+scroll-field:
+  ariaLabel: Unit
+  values: ["°F", "°C"]
+  value: °F
+  size: small
 ```
 
 ### Strings
 
-```html
-<m-scroll-field
-  label="Size"
-  values='["XS","S","M","L","XL"]'
-  value="M"
-  size="medium"
-  loop
-></m-scroll-field>
+```example
+scroll-field:
+  label: Size
+  values: [XS, S, M, L, XL]
+  value: M
+  size: medium
+  loop: true
 ```
 
 ### Long list with steps
 
-Use stepped intervals instead of five-digit consecutive numbers so scrolling stays fast.
+Use steps instead of five-digit consecutive numbers, so scrolling stays fast.
 
-```js
-import createScrollField from 'material/components/scroll-field';
-
-const calories = createScrollField({
-  label: 'Calories',
-  values: Array.from({ length: 40 }, (_, i) => (i + 1) * 50),
-  value: 450,
-  size: 'large',
-  format: (v) => Number(v).toLocaleString('en'),
-});
+```example
+scroll-field:
+  label: Calories
+  values: [50, 100, 150, 200, 250, 300, 350, 400, 450, 500, 550, 600]
+  value: 450
+  size: large
 ```
 
 ### Text input
 
-Clicking the active value or pressing `Space`/`Enter` opens inline text input when `textInput` is enabled. Pair standalone fields with a nearby toggle button for keyboard users.
+Clicking the active value, or pressing `Space` or `Enter`, opens text input when `textInput` is on. Pair standalone fields with a nearby toggle button for keyboard users.
 
-```js
-import createScrollField from 'material/components/scroll-field';
-
-const count = createScrollField({
-  label: 'Quantity',
-  values: Array.from({ length: 100 }, (_, i) => i),
-  value: 42,
-  textInput: true,
-  inputMode: 'numeric',
-  onChange: ({ value }) => console.log('Committed:', value),
-});
-
-// Toggle between scroll and text-input modes programmatically:
-count.toggleMode();
+```example
+scroll-field:
+  label: Quantity
+  values: [10, 20, 30, 40, 50]
+  value: 40
+  textInput: true
+  inputMode: numeric
+  on change: setQuantity(value)
 ```
 
 ## Server rendering

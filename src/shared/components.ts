@@ -142,7 +142,8 @@ export const components = { ...materialComponents, ...addons };
 export type ComponentSlug = keyof typeof components;
 /** Site status, independent of the installed Material factory/module names. */
 /** Components outside the `material` index, by the entry their factory is imported from. */
-export const optInFactories: Partial<Record<string, string>> = { 'segmented-button': 'segmented-button', 'scroll-fields': 'scroll-field', scaffold: 'scaffold' };
+// Keyed by page slug and by a docs example's element name (`scroll-field:` in docs/components/scroll-fields.md).
+export const optInFactories: Partial<Record<string, string>> = { 'segmented-button': 'segmented-button', 'scroll-fields': 'scroll-field', 'scroll-field': 'scroll-field', scaffold: 'scaffold' };
 export const componentDeprecations: Partial<Record<ComponentSlug, { replacement: string; href: string }>> = {
   // material 3.17 deprecates it: "Use the connected button group" (dist/components/segmented-button/element.d.ts).
   'segmented-button': { replacement: 'Button groups', href: '/components/button-group/' },
