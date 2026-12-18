@@ -21,6 +21,7 @@ import unfoldMore from '../../icons/unfold_more.svg' with { type: 'text' };
 import unfoldLess from '../../icons/unfold_less.svg' with { type: 'text' };
 import straighten from '../../icons/straighten.svg' with { type: 'text' };
 import keyboard from '../../icons/keyboard.svg' with { type: 'text' };
+import cancel from '../../icons/cancel.svg' with { type: 'text' };
 import animation from '../../icons/animation.svg' with { type: 'text' };
 import opacity from '../../icons/opacity.svg' with { type: 'text' };
 import moreHoriz from '../../icons/more_horiz.svg' with { type: 'text' };
@@ -305,6 +306,7 @@ export const symbols = {
   payments: trim(payments),
   stop: trim(stop),
   keyboard: trim(keyboard),
+  cancel: trim(cancel),
 };
 
 /** Each symbol's file in icons/, named as fonts.google.com/icons names the symbol (`-fill` when filled). */
@@ -313,6 +315,7 @@ const files: Record<keyof typeof symbols, string> = {
   unfoldLess: 'unfold_less',
   straighten: 'straighten',
   keyboard: 'keyboard',
+  cancel: 'cancel',
   animation: 'animation',
   opacity: 'opacity',
   moreHoriz: 'more_horiz',
