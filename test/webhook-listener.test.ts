@@ -9,6 +9,7 @@ import {
   DEFAULT_WEBHOOK_ROUTES,
   DeployQueue,
   matchWebhookRoute,
+  matchWebhookTagRoute,
   MAX_BODY_BYTES,
   verifyGithubSignature,
   ZERO_SHA,
@@ -262,6 +263,40 @@ describe('GitHub webhook HTTP handler', () => {
     expect(runs[0]!.argv).toEqual(['/bin/bash', '/home/floor/md3.io/scripts/deploy-stable.sh', SHA_1]);
     expect(logs.some(l => l.delivery === 'delivery-prod-42' && l.repo === 'floor/md3.io' && l.branch === 'main' && l.sha === SHA_1 && l.outcome === '202 started')).toBe(true);
     expect(JSON.stringify(logs)).not.toContain(SECRET);
+  });
+
+  test('pokes the material release webhook on floor/material refs/tags/v* with a static argv and no payload data', async () => {
+    const { handler, queue, runs, logs } = setup();
+
+    const makeTagPush = (repo: string, tag: string, after = SHA_1, extra: Record<string, unknown> = {}) =>
+      JSON.stringify({ ref: `refs/tags/${tag}`, after, repository: { full_name: repo }, ...extra });
+
+    // Matching tag push on floor/material
+    const res = await handler(makeRequest(makeTagPush('floor/material', 'v3.20.2', SHA_2), {
+      'x-github-delivery': 'delivery-tag-3202',
+    }));
+    expect(res.status).toBe(202);
+    await queue.drain();
+
+    expect(runs).toHaveLength(1);
+    expect(runs[0]!.argv).toEqual([
+      '/usr/bin/curl', '-fsS', '--max-time', '15', '-X', 'POST',
+      'https://hooks.floor.io/webhook/md3io-material-release',
+    ]);
+    // Never includes tag name, commit SHA, or any payload string in argv
+    expect(runs[0]!.argv.join(' ')).not.toContain('v3.20.2');
+    expect(runs[0]!.argv.join(' ')).not.toContain(SHA_2);
+    expect(matchWebhookTagRoute(DEFAULT_WEBHOOK_ROUTES, 'floor/material', 'v3.20.2')?.site).toBe('md3io-material-release');
+    expect(logs.some(l => l.delivery === 'delivery-tag-3202' && l.site === 'md3io-material-release' && l.outcome === '202 started')).toBe(true);
+
+    // Non-v* tag, bare 'v', deleted tag, and tags on other repos are ignored
+    expect((await handler(makeRequest(makeTagPush('floor/material', 'nightly-20261218', SHA_1)))).status).toBe(204);
+    expect((await handler(makeRequest(makeTagPush('floor/material', 'v', SHA_1)))).status).toBe(204);
+    expect((await handler(makeRequest(makeTagPush('floor/material', 'v3.20.2', ZERO_SHA, { deleted: true })))).status).toBe(204);
+    expect((await handler(makeRequest(makeTagPush('floor/md3.io', 'v3.20.2', SHA_1)))).status).toBe(204);
+    expect((await handler(makeRequest(makeTagPush('floor/material', 'v3.20.2', 'not-a-sha')))).status).toBe(400);
+    await queue.drain();
+    expect(runs).toHaveLength(1);
   });
 });
 
