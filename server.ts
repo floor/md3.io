@@ -51,9 +51,7 @@ import { minifyCss, stylesheetBundles, type StylesheetBundle } from './src/serve
 import { preloadLinkHeader } from './src/server/early-hints';
 import { AA_TEXT, contrastRatio } from './src/shared/color';
 import { colorGroups, missingGroups, mtrlVersion, pairFor, themeTokens, contrastThemeTokens, typescale, unloadedFonts, roleUsage, fontWeights, shapeUsage, themeBase } from './src/server/tokens';
-import { CORNER_MAX } from './src/shared/theme-state';
-import { M3_CORNER_SCALE, M3_SHAPE_COUNT } from './src/shared/m3-shape';
-import { SHAPE_LABELS, SHAPE_NAMES, shapePath } from './src/shared/shape-library';
+import { shapeDrawer, shapeOverview, shapeSection } from './src/server/shape-page';
 import { createHash } from 'node:crypto';
 import { readFileSync, existsSync } from 'node:fs';
 import { externalLinksInNewTab } from './src/server/external-links';
@@ -299,9 +297,11 @@ const styleDescription = (href: string) => stylePages.find(entry => entry.href =
 // Off the menu for now (the owner, 2026-12-01); their addresses still answer.
 const reviewPages = stylePages.filter(({ href }) => !['/styles/workbench/', '/styles/color/', '/styles/color-lab/'].includes(href));
 const stylesItems: { name: string; href: string }[] = [{ name: 'Styles overview', href: '/styles/' }, ...stylesGuides, ...(stylesPublic ? reviewPages.map(({ name, href }) => ({ name, href })) : [])];
-const stylesDrawer = stylesItems;
+// The patterns join the drawer where Styles' review pages show: locally, for now (the owner, 2026-12-19).
+// Shape opens onto its four pages, as the patterns open onto their groups.
+const stylesDrawer = [...stylesItems.map(item => item.href === '/styles/shape/' ? shapeDrawer() : item), ...(stylesPublic ? patternsDrawer() : [])];
 // A hidden page lists its siblings, for review; nothing public links to them.
-const reviewDrawer = [{ name: 'Styles overview', href: '/styles/' }, ...stylesGuides, ...stylePages.map(({ name, href }) => ({ name, href }))];
+const reviewDrawer = [{ name: 'Styles overview', href: '/styles/' }, ...stylesGuides, ...stylePages.map(({ name, href }) => href === '/styles/shape/' ? shapeDrawer() : { name, href })];
 const stylesGroups = [{ label: 'Guides', items: stylesGuides }, ...(stylesPublic ? [{ label: 'To review', items: reviewPages.map(({ name, href, description }) => ({ slug: href, name, href, summary: description })) }] : [])];
 // Get started has an overview; its three introductory guides retain their addresses.
 const startHref = GET_STARTED_HREF;
@@ -542,9 +542,6 @@ function styleClosure(names: string[]): string[] {
 
 /** The components in the Styles frames (src/client/styles-frame.ts): the preview's screen and the Shape gallery. */
 const STYLES_FRAME_COMPONENTS = ['app-bar', 'icon-button', 'chips', 'card', 'text-field', 'switch', 'slider', 'button', 'fab', 'dialog', 'checkbox'];
-/** The Shape page's expressive shapes, drawn by mtrl/core/shapes, and each theme's primary container to fill them. */
-const shapeLibrary = SHAPE_NAMES.map(name => ({ name, label: SHAPE_LABELS[name], path: shapePath(name) }));
-const libraryColors = Object.fromEntries(Object.entries(themeTokens).map(([theme, modes]) => [theme, Object.fromEntries((['light', 'dark'] as const).map(mode => [mode, [modes[mode]['primary-container']?.value, modes[mode]['on-primary-container']?.value]]))]));
 const mime: Record<string, string> = { '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.avif': 'image/avif', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8' };
 /** The files browsers and link previews ask for at the root, from public/. scripts/brand-images.ts draws the icons. The share image is the adopted card, committed as is. */
 const rootFiles = new Set(['/favicon.ico', '/favicon.svg', '/apple-touch-icon.png', '/og-image.png']);
@@ -701,7 +698,12 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
   else if (path === '/styles/color/') response = page(path, 'Color — material', styleDescription('/styles/color/'), 'styles-color', { themes, themeLabel, themeTokens, contrastThemeTokens, colorGroups, missingGroups, mtrlVersion, pairFor, contrastRatio, AA_TEXT, themeBase });
   else if (path === '/styles/color-lab/') response = page(path, 'Colour Lab — material', styleDescription('/styles/color-lab/'), 'styles-color-lab', { seeds: LAB_SEEDS, variants: LAB_VARIANTS, samples: LAB_SAMPLES, roleGroups: LAB_ROLE_GROUPS });
   else if (path === '/styles/typography/') response = page(path, 'Typography — material', styleDescription('/styles/typography/'), 'styles-typography', { typescale, unloadedFonts, mtrlVersion, roleUsage, fontWeights, components, themeBase });
-  else if (path === '/styles/shape/') response = page(path, 'Shape — material', styleDescription('/styles/shape/'), 'styles-shape', { shape: themeBase.shape, mtrlVersion, themeBase, cornerMax: CORNER_MAX, m3Scale: M3_CORNER_SCALE, m3ShapeCount: M3_SHAPE_COUNT, library: shapeLibrary, libraryColors });
+  // Shape: an overview and a page per part, laid out as the patterns are (src/server/shape-page.ts).
+  else if (path === '/styles/shape/') response = page(path, 'Shape — material', styleDescription('/styles/shape/'), 'document', { title: 'Shape', heading: '<h1>Shape</h1>', lead: 'Shape draws the eye, shows what changed and gives a product its character. Material 3 builds it from a corner radius scale, a library of 35 shapes, and shape morphing.', art: 'collage', html: shapeOverview().html, playground: null });
+  else if (/^\/styles\/shape\/[a-z-]+\/$/.test(path) && shapeSection(path.split('/')[3]!)) {
+    const part = shapeSection(path.split('/')[3]!)!;
+    response = page(path, `${part.title} — Shape — material`, part.summary, 'document', { title: part.title, heading: `<h1>${part.title}</h1>`, lead: part.summary, art: 'collage', html: part.html, toc: part.toc, playground: null });
+  }
   // The specs matrix (FLO-1607): hidden until the owner approves it (src/shared/visibility.ts).
   // Specs (FLO-1607), hidden until the owner approves it (src/shared/visibility.ts): the dedicated page
   // on the Components page's layout, and each component's matrix on the component pages' layout.
