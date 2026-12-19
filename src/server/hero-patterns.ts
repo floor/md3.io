@@ -3,6 +3,7 @@
 // by the page's own script from the data attributes shown under each: src/client/hero-3d.ts (3D),
 // src/client/blog-shapes.ts (M3 shapes) and src/client/hero-waves.ts (Layers).
 import { docCard } from './catalog';
+import { patternSvg } from '../client/pattern-svg';
 import { highlightCode } from './content';
 import { renderPlaygrounds } from '../client/components/playground/render';
 
@@ -134,24 +135,27 @@ export const PATTERN_GROUPS: Group[] = [
   ] },
 ];
 
-const art = (attributes: Attributes, slot = false) => `<div${slot ? ' slot="media"' : ''} class="mtrl-pattern pattern-art" aria-hidden="true"${Object.entries(attributes).map(([key, value]) => ` data-${key}="${escape(value)}"`).join('')}></div>`;
+// A tile, drawn here at the size it takes on its page (a 2D pattern; a 3D one is drawn in the browser).
+const art = (attributes: Attributes, size: readonly [number, number], slot = false) => `<div${slot ? ' slot="media"' : ''} class="mtrl-pattern pattern-art" aria-hidden="true"${Object.entries(attributes).map(([key, value]) => ` data-${key}="${escape(value)}"`).join('')}>${patternSvg(name => attributes[name], ...size) ?? ''}</div>`;
+// The tiles' sizes: a group's page (180px high, three or four to a row), a kind's (280px, two), the overview's cards.
+const SMALL = [306, 180] as const, LARGE = [504, 280] as const, CARD = [374, 220] as const;
 // The markup that draws a pattern: a tile and its attributes.
 const markup = (attributes: Attributes) => `<div class="mtrl-pattern" aria-hidden="true"${Object.entries(attributes).map(([key, value]) => ` data-${key}="${escape(value)}"`).join('')}></div>`;
 const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 // Each tile is a playground (the owner, 2026-12-19: the component playground renders the patterns): the tile, its
 // markup as its code, editable (an attribute edited redraws it, pattern-draw.ts), and its own light or dark mode.
-const tile = (base: Attributes, variation: Variation) => {
+const tile = (base: Attributes, variation: Variation, size: readonly [number, number] = SMALL) => {
   const all = { ...base, ...variation.attributes };
   const block = renderPlaygrounds({ id: `pattern-${slug(Object.values(base).join('-'))}`, slug: 'pattern', values: [{
     key: slug(variation.name), name: `${variation.name.toLowerCase()} pattern`, background: 'none',
-    figure: `<div class="pattern-figure">${art(all)}</div>`, codes: [{ framework: 'html', html: highlightCode(markup(all), 'xml') }],
+    figure: `<div class="pattern-figure">${art(all, size)}</div>`, codes: [{ framework: 'html', html: highlightCode(markup(all), 'xml') }],
   }] });
   return `<figure class="hero-patterns__item">${block}<figcaption><strong>${escape(variation.name)}</strong> ${Object.entries(all).map(([key, value]) => `<code>${escape(key)}=${escape(value)}</code>`).join(' ')}</figcaption></figure>`;
 };
 
 /** The overview: a card per group, its sample drawn as its media. */
 export const patternsOverview = () => ({
-  html: `<div class="docs-grid hero-patterns__groups">${PATTERN_GROUPS.map(group => docCard({ name: group.title, href: `/styles/patterns/${group.slug}/`, summary: `${group.summary} ${group.subgroups.length} kinds.`, media: art(group.sample, true) })).join('')}</div>`,
+  html: `<div class="docs-grid hero-patterns__groups">${PATTERN_GROUPS.map(group => docCard({ name: group.title, href: `/styles/patterns/${group.slug}/`, summary: `${group.summary} ${group.subgroups.length} kinds.`, media: art(group.sample, CARD, true) })).join('')}</div>`,
   toc: [] as { id: string; title: string }[],
 });
 
@@ -174,7 +178,7 @@ export function patternsSubgroup(slug: string, id: string) {
   if (!group || !sub) return null;
   return {
     title: sub.title, summary: sub.summary, group: group.title,
-    html: `<div class="hero-patterns hero-patterns--large">${sub.variations.map(variation => tile(sub.base, variation)).join('')}</div>`,
+    html: `<div class="hero-patterns hero-patterns--large">${sub.variations.map(variation => tile(sub.base, variation, LARGE)).join('')}</div>`,
   };
 }
 

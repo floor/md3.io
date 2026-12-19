@@ -99,10 +99,15 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 /* For now a plain field of the theme's primary container colour. */
 .mtrl-pattern { position: relative; min-height: 200px; border-radius: 28px; background: var(--mtrl-sys-color-primary-container); overflow: hidden; }
 /* Waves drawn in the theme's colours (src/client/hero-waves.ts) cover the tile without sizing it. */
-.mtrl-pattern__waves { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.mtrl-pattern__waves, .mtrl-pattern__svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+/* The flat patterns' palettes (hero-m3.ts): 1 on a light page or block, 0 on a dark one, which picks each fixed role's
+   tone for the mode in CSS. The nearest data-theme-mode wins, a playground block's own included. */
+:root { --mtrl-pattern-light: 0; }
+[data-theme-mode="light"] { --mtrl-pattern-light: 1; }
+[data-theme-mode="dark"] { --mtrl-pattern-light: 0; }
 /* Composite the art before the rounded clip so the waves' background and paths
    share one anti-aliased edge. The opaque mask also groups the paints in WebKit. */
-.mtrl-pattern:has(> .mtrl-pattern__waves) { transform: translateZ(0); mask-image: linear-gradient(black, black); }
+.mtrl-pattern:has(> .mtrl-pattern__waves, > .mtrl-pattern__svg) { transform: translateZ(0); mask-image: linear-gradient(black, black); }
 /* On a phone the title holds the tile's top: centred, it moved as the description rewrapped
    when the site font arrived. */
 @container (max-width: 759px) { .page-hero__text { justify-content: flex-start; } }
@@ -538,10 +543,10 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 .blog-art--first-use m-list { width: 100%; max-width: 340px; border-radius: 16px; overflow: hidden; background: var(--mtrl-sys-color-surface-container-lowest); }
 .blog-art--teams m-chips { justify-content: center; max-width: 360px; }
 /* In a post's hero the art stands on a surface over the shapes, as a card would. */
-.blog-hero__art > :not(.blog-shapes) { background: var(--mtrl-sys-color-surface-container-low); border-radius: 28px; height: auto; min-height: 200px; width: min(100%, 420px); padding: 32px; box-sizing: border-box; box-shadow: var(--mtrl-sys-elevation-level2, 0 2px 6px rgb(0 0 0 / 0.15)); }
+.blog-hero__art > :not(.blog-shapes, .mtrl-pattern__svg) { background: var(--mtrl-sys-color-surface-container-low); border-radius: 28px; height: auto; min-height: 200px; width: min(100%, 420px); padding: 32px; box-sizing: border-box; box-shadow: var(--mtrl-sys-elevation-level2, 0 2px 6px rgb(0 0 0 / 0.15)); }
 /* The Blog's shapes (src/client/blog-shapes.ts) fill the tile, under a post's own art. */
 .blog-shapes { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.blog-hero__art > :not(.blog-shapes) { position: relative; z-index: 1; }
+.blog-hero__art > :not(.blog-shapes, .mtrl-pattern__svg) { position: relative; z-index: 1; }
 /* The Blog's list (the owner, 2026-12-19, after m3.material.io/blog): its cards two by two, "On this page" beside. */
 .page-wrap > .page-hero + .blog-index > .blog-index__main { padding-top: clamp(48px, 7cqi, 96px); min-width: 0; }
 .blog-index .docs-group + .docs-group { margin-top: 48px; }

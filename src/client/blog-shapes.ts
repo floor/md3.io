@@ -3,25 +3,19 @@
 // (the owner: motion beside the text disturbs the reading). A post's own art stands over them.
 import { materialShape, type MaterialShapeName } from 'material/core/shapes';
 import { source } from './hero-waves';
-import { watchTheme } from './theme-watch';
+import { SvgPen, type Pen } from './svg-pen';
 
 const NAMES: MaterialShapeName[] = ['cookie9Sided', 'flower', 'clover4Leaf', 'pill', 'softBurst', 'sunny', 'gem', 'cookie4Sided', 'puffy', 'arch', 'clover8Leaf', 'heart', 'pentagon', 'oval'];
 const ROLES = ['primary', 'secondary', 'tertiary', 'primary-container', 'secondary-container', 'tertiary-container', 'inverse-primary'];
 
-/** A shape's outline as a Path2D in the unit square, centred on (0, 0). */
-const paths = new Map<MaterialShapeName, Path2D>();
-export const pathOf = (name: MaterialShapeName): Path2D => {
-  let path = paths.get(name);
-  if (!path) {
-    path = new Path2D();
-    const cubics = materialShape(name).cubics;
-    path.moveTo(cubics[0]![0] - 0.5, cubics[0]![1] - 0.5);
-    for (const c of cubics) path.bezierCurveTo(c[2] - 0.5, c[3] - 0.5, c[4] - 0.5, c[5] - 0.5, c[6] - 0.5, c[7] - 0.5);
-    path.closePath();
-    paths.set(name, path);
-  }
-  return path;
-};
+/** Traces a shape's outline in the unit square, centred on (0, 0): the pen's transform places and sizes it. */
+export function traceShape(pen: Pen, name: MaterialShapeName): void {
+  const cubics = materialShape(name).cubics;
+  pen.beginPath();
+  pen.moveTo(cubics[0]![0] - 0.5, cubics[0]![1] - 0.5);
+  for (const c of cubics) pen.bezierCurveTo(c[2] - 0.5, c[3] - 0.5, c[4] - 0.5, c[5] - 0.5, c[6] - 0.5, c[7] - 0.5);
+  pen.closePath();
+}
 
 interface Piece { name: MaterialShapeName; x: number; y: number; size: number; angle: number; role: string }
 
@@ -69,58 +63,33 @@ function layout(pattern: ShapeLayout, width: number, height: number, density = 1
   return pieces;
 }
 
-// Seeded per drawing (drawShapes sets it): the same drawing on every visit (the owner, 2026-12-19).
+// Seeded per drawing (shapesSvg sets it): the same drawing on every visit (the owner, 2026-12-19).
 let random: () => number = Math.random;
 
-/** Draws the shapes in the tile, under whatever it holds. Returns a cleanup. */
-export function drawShapes(tile: HTMLElement): () => void {
-  const asked = new URLSearchParams(location.search).get('hero-layout') ?? tile.dataset.layout ?? '';
+/**
+ * The shapes pattern as an SVG, for a tile about width × height pixels (the server's guess, or the tile's size in
+ * the browser): its attributes read through `read` (data-layout, data-roles, data-density, data-seed). The colours
+ * are the theme's roles as CSS variables, so the drawing follows the theme and the mode with no script.
+ */
+export function shapesSvg(read: (name: string) => string | undefined, width: number, height: number): string {
+  const asked = read('layout') ?? '';
   const pattern: ShapeLayout = (SHAPE_LAYOUTS as readonly string[]).includes(asked) ? asked as ShapeLayout : 'scattered';
-  const canvas = document.createElement('canvas');
-  canvas.className = 'blog-shapes';
-  canvas.setAttribute('aria-hidden', 'true');
-  tile.prepend(canvas);
-  const context = canvas.getContext('2d');
-  if (!context) return () => canvas.remove();
-  let pieces: Piece[] = [], colours = new Map<string, string>(), background = '';
-
-  const read = () => {
-    const style = getComputedStyle(tile);
-    background = style.getPropertyValue('--mtrl-sys-color-surface-container').trim() || style.backgroundColor;
-    colours = new Map([...new Set([...ROLES, ...(tile.dataset.roles?.split(',') ?? [])])].map(role => [role, style.getPropertyValue(`--mtrl-sys-color-${role}`).trim() || '#888']));
-  };
-  const size = () => {
-    const ratio = Math.min(2, devicePixelRatio || 1);
-    const { width, height } = tile.getBoundingClientRect();
-    if (!width || !height) return;
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
-    context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    if (!pieces.length) { random = source(new URLSearchParams(location.search).get('hero-seed') ?? tile.dataset.seed ?? `shapes-${pattern}`); roles = tile.dataset.roles?.split(',') ?? ROLES; pieces = layout(pattern, width, height, Number(tile.dataset.density) || 1); }
-    paint();
-  };
-  const paint = () => {
-    const { width, height } = canvas;
-    context.save();
-    context.setTransform(1, 0, 0, 1, 0, 0);
-    context.fillStyle = background;
-    context.fillRect(0, 0, width, height);
-    context.restore();
-    for (const piece of pieces) {
-      context.save();
-      context.translate(piece.x, piece.y);
-      context.rotate(piece.angle);
-      context.scale(piece.size, piece.size);
-      context.fillStyle = colours.get(piece.role)!;
-      context.fill(pathOf(piece.name));
-      context.restore();
-    }
-  };
-  read();
-  size();
-  const resize = new ResizeObserver(() => size());
-  resize.observe(tile);
-  // The theme, its colour, style, contrast or mode changed: its colours again.
-  const unwatch = watchTheme(tile, () => { read(); paint(); });
-  return () => { resize.disconnect(); unwatch(); canvas.remove(); };
+  random = source(read('seed') ?? `shapes-${pattern}`);
+  roles = read('roles')?.split(',').map(role => role.trim()).filter(Boolean) ?? ROLES;
+  const density = Math.min(4, Math.max(0.2, Number(read('density')) || 1));
+  const pieces = layout(pattern, width, height, density);
+  const pen = new SvgPen(width, height);
+  pen.fillStyle = 'var(--mtrl-sys-color-surface-container)';
+  pen.fillRect(0, 0, width, height);
+  for (const piece of pieces) {
+    pen.save();
+    pen.translate(piece.x, piece.y);
+    pen.rotate(piece.angle);
+    pen.scale(piece.size, piece.size);
+    pen.fillStyle = `var(--mtrl-sys-color-${piece.role}, #888)`;
+    traceShape(pen, piece.name);
+    pen.fill();
+    pen.restore();
+  }
+  return pen.svg();
 }

@@ -93,12 +93,10 @@ const range = (value: string | undefined, fallback: readonly [number, number], l
 const WAVES_LIMIT = 24, POINTS_LIMITS = [2, 32] as const, AMPLITUDE_LIMITS = [0, 400] as const;
 
 /**
- * The tile's options: its data attributes over the defaults, and the page address over
- * both, to try a look without editing anything: ?hero-shape=blobs&hero-seed=7&hero-amplitude=60-120.
+ * A tile's options: its data attributes over the defaults, read any way (a tile's in the browser, with the page
+ * address over them to try a look: ?hero-shape=blobs&hero-seed=7&hero-amplitude=60-120; its markup's on the server).
  */
-export function wavesOptions(tile: HTMLElement): WavesOptions {
-  const query = new URLSearchParams(location.search);
-  const read = (name: string) => query.get(`hero-${name}`) ?? tile.dataset[name];
+export function wavesOptionsFrom(read: (name: string) => string | undefined): WavesOptions {
   const [shape, waves, roles, depth, points, amplitude, seed, gradient] = ['shape', 'waves', 'roles', 'depth', 'points', 'amplitude', 'seed', 'gradient'].map(read);
   return {
     shape: (WAVES_SHAPES as readonly string[]).includes(shape ?? '') ? shape as WavesShape : WAVES_DEFAULTS.shape,
@@ -244,9 +242,4 @@ export function wavesMarkup(options: WavesOptions): string {
     }
   }
   return `<svg xmlns="${SVG}" viewBox="0 0 ${SIZE} ${SIZE}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" class="mtrl-pattern__waves"><defs>${defs}</defs><rect width="${SIZE}" height="${SIZE}" style="fill: ${escape(background)}"/>${paths}</svg>`;
-}
-
-/** A drawing for one tile, from its data attributes unless options are given. */
-export function drawWaves(tile: HTMLElement, options: WavesOptions = wavesOptions(tile)): void {
-  tile.innerHTML = wavesMarkup(options);
 }

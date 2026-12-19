@@ -15,9 +15,9 @@
 //   data-colors="colorful" with data-palette="violet|chartreuse|coral|pink": a fixed set of bold colours (COLORFUL),
 //                          the same whatever the theme
 import type { MaterialShapeName } from 'material/core/shapes';
-import { pathOf } from './blog-shapes';
+import { traceShape } from './blog-shapes';
 import { source } from './hero-waves';
-import { watchTheme } from './theme-watch';
+import { SvgPen, type Pen } from './svg-pen';
 
 export const M3_SCENES = ['meet', 'arrows', 'flow', 'focus', 'collage', 'pods', 'stroke', 'nest', 'cluster', 'splash', 'spine', 'bloom', 'valley', 'drop', 'split', 'beads'] as const;
 export type M3Scene = (typeof M3_SCENES)[number];
@@ -49,28 +49,28 @@ const mirror = (name: string) => {
   if (on) return end === '-variant' ? `${hue}-fixed` : `${hue}-fixed-dim`;
   return end === '-dim' ? hue : `on-${hue}-fixed-variant`;
 };
-// How light a colour is, 0 to 1, read through the canvas so any CSS colour works.
-const luminance = (context: CanvasRenderingContext2D, colour: string): number => {
-  context.fillStyle = '#000';
-  context.fillStyle = colour || '#000';
-  const hex = /^#([0-9a-f]{6})$/i.exec(context.fillStyle as string)?.[1];
-  if (!hex) return 0;
-  const [r, g, b] = [0, 2, 4].map(at => parseInt(hex.slice(at, at + 2), 16) / 255);
-  return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+// A palette place's colour, as CSS: the fixed role on a dark page, its mirror tone on a light one, chosen by
+// --mtrl-pattern-light (1 under data-theme-mode="light", 0 otherwise; site.css), so the drawing follows the mode, a
+// playground block's own mode too, with no script. The role after | stands in where the first is not defined.
+const roleColour = (names: string) => {
+  const [first, fallback] = names.split('|') as [string, string | undefined];
+  const of = (name: string) => `var(--mtrl-sys-color-${name}${fallback ? `, var(--mtrl-sys-color-${fallback})` : ''})`;
+  const dark = of(first), light = of(mirror(first));
+  return dark === light ? dark : `color-mix(in srgb, ${light} calc(var(--mtrl-pattern-light, 0) * 100%), ${dark})`;
 };
-// Seeded per drawing (drawM3 sets it): the same drawing on every visit (the owner, 2026-12-19).
+// Seeded per drawing (m3Svg sets it): the same drawing on every visit (the owner, 2026-12-19).
 let random: () => number = Math.random;
 const between = (low: number, high: number) => low + random() * (high - low);
 const jitter = (amount: number) => between(-amount, amount);
 
-type Draw = (c: CanvasRenderingContext2D, w: number, h: number, colour: (index: number) => string) => void;
+type Draw = (c: Pen, w: number, h: number, colour: (index: number) => string) => void;
 type Point = readonly [number, number];
 
-const shape = (c: CanvasRenderingContext2D, name: MaterialShapeName, x: number, y: number, size: number, angle = 0) => {
-  c.save(); c.translate(x, y); c.rotate(angle); c.scale(size, size); c.fill(pathOf(name)); c.restore();
+const shape = (c: Pen, name: MaterialShapeName, x: number, y: number, size: number, angle = 0) => {
+  c.save(); c.translate(x, y); c.rotate(angle); c.scale(size, size); traceShape(c, name); c.fill(); c.restore();
 };
 /** A smooth closed outline through the points (Catmull-Rom, as cubic curves). */
-function smooth(c: CanvasRenderingContext2D, points: readonly Point[]) {
+function smooth(c: Pen, points: readonly Point[]) {
   const n = points.length, at = (i: number) => points[(i + n) % n]!;
   c.beginPath(); c.moveTo(...at(0));
   for (let i = 0; i < n; i++) {
@@ -80,7 +80,7 @@ function smooth(c: CanvasRenderingContext2D, points: readonly Point[]) {
   c.closePath();
 }
 /** A polygon whose corners are rounded, each with its own radius, concave corners as well as convex ones. */
-function rounded(c: CanvasRenderingContext2D, points: readonly Point[], radii: readonly number[]) {
+function rounded(c: Pen, points: readonly Point[], radii: readonly number[]) {
   const n = points.length;
   const toward = (from: Point, to: Point, distance: number): Point => {
     const length = Math.hypot(to[0] - from[0], to[1] - from[1]) || 1;
@@ -97,7 +97,7 @@ function rounded(c: CanvasRenderingContext2D, points: readonly Point[], radii: r
   c.closePath();
 }
 /** A capsule whose two ends differ: the end at -x of radius r1, the end at +x of radius r2. */
-function capsule(c: CanvasRenderingContext2D, length: number, r1: number, r2: number) {
+function capsule(c: Pen, length: number, r1: number, r2: number) {
   const x1 = -length / 2 + r1, x2 = length / 2 - r2, s = (r1 - r2) / (x2 - x1), k = Math.sqrt(1 - s * s), turn = Math.atan2(k, s);
   c.beginPath();
   c.moveTo(x1 + r1 * s, -r1 * k); c.lineTo(x2 + r2 * s, -r2 * k);
@@ -124,7 +124,7 @@ const wobbly = (cx: number, cy: number, rx: number, ry: number, waves: readonly 
   return [cx + Math.cos(t) * rx * r, cy + Math.sin(t) * ry * r] as Point;
 });
 /** A superellipse: a rounded square at power 4, an ellipse at 2. */
-function squircle(c: CanvasRenderingContext2D, cx: number, cy: number, a: number, b: number, power: number) {
+function squircle(c: Pen, cx: number, cy: number, a: number, b: number, power: number) {
   c.beginPath();
   for (let i = 0; i <= 96; i++) {
     const t = i / 96 * Math.PI * 2, ct = Math.cos(t), st = Math.sin(t);
@@ -134,7 +134,7 @@ function squircle(c: CanvasRenderingContext2D, cx: number, cy: number, a: number
   c.closePath();
 }
 /** Each scene draws in a unit space: x a share of the width, y of the height; a random draw may mirror it. */
-const mirrored = (c: CanvasRenderingContext2D, w: number, flip: boolean) => { if (flip) { c.translate(w, 0); c.scale(-1, 1); } };
+const mirrored = (c: Pen, w: number, flip: boolean) => { if (flip) { c.translate(w, 0); c.scale(-1, 1); } };
 
 // Each scene's choices are made once, at its first draw, so a resize or a theme change draws the same picture.
 export const m3Scenes: Record<M3Scene, () => Draw> = {
@@ -425,40 +425,20 @@ export const m3Scenes: Record<M3Scene, () => Draw> = {
   },
 };
 
-/** Draws an M3 Design scene in the tile, under whatever it holds. Returns a cleanup. */
-export function drawM3(tile: HTMLElement, scene: M3Scene): () => void {
-  const canvas = document.createElement('canvas');
-  canvas.className = 'blog-shapes';
-  canvas.setAttribute('aria-hidden', 'true');
-  tile.prepend(canvas);
-  const context = canvas.getContext('2d');
-  if (!context) return () => canvas.remove();
-  const query = new URLSearchParams(location.search);
-  const palette = query.get('hero-palette') ?? tile.dataset.palette ?? 'a';
-  const colorful = (query.get('hero-colors') ?? tile.dataset.colors) === 'colorful' ? COLORFUL[palette] ?? COLORFUL.violet! : null;
-  const roles = PALETTES[palette] ?? PALETTES.a!;
-  const seed = query.get('hero-seed') ?? tile.dataset.seed ?? scene;
+/**
+ * An M3 Design scene as an SVG, for a tile about width × height pixels (the server's guess, or the tile's size in the
+ * browser): its attributes read through `read` (data-shape, data-palette, data-colors, data-seed).
+ */
+export function m3Svg(read: (name: string) => string | undefined, width: number, height: number): string {
+  const asked = read('shape') ?? '';
+  const scene: M3Scene = (M3_SCENES as readonly string[]).includes(asked) ? asked as M3Scene : 'meet';
+  const palette = read('palette') ?? 'a';
+  const colours = read('colors') === 'colorful' ? COLORFUL[palette] ?? COLORFUL.violet! : (PALETTES[palette] ?? PALETTES.a!).map(roleColour);
+  const seed = read('seed') ?? scene;
   random = source(seed);
   const draw = m3Scenes[scene]();
-  const paint = () => {
-    const { width, height } = tile.getBoundingClientRect();
-    if (!width || !height) return;
-    const scale = Math.min(2, devicePixelRatio || 1);
-    canvas.width = Math.round(width * scale); canvas.height = Math.round(height * scale);
-    context.setTransform(scale, 0, 0, scale, 0, 0);
-    const style = getComputedStyle(tile);
-    const value = (name: string) => style.getPropertyValue(`--mtrl-sys-color-${name}`).trim();
-    // The pattern follows the mode, as the site's other headers do (the owner, 2026-12-19). The palettes are drawn
-    // for a dark page; on a light one each fixed role takes its mirror tone, so the field turns light, a form darker
-    // than the field stays darker, and a light accent turns dark. The fallback after | follows the mode by itself.
-    const light = luminance(context, value('surface')) > 0.5;
-    const role = (names: string) => names.split('|').map((name, index) => value(index === 0 && light ? mirror(name) : name)).find(Boolean) || '#888';
-    random = source(`${seed}:paint`);
-    draw(context, width, height, index => colorful ? colorful[index]! : role(roles[index]!));
-  };
-  paint();
-  const resize = new ResizeObserver(() => paint());
-  resize.observe(tile);
-  const unwatch = watchTheme(tile, paint);
-  return () => { resize.disconnect(); unwatch(); canvas.remove(); };
+  random = source(`${seed}:paint`);
+  const pen = new SvgPen(width, height);
+  draw(pen, width, height, index => `var(--c${index})`);
+  return pen.svg(colours.map((colour, index) => `--c${index}:${colour}`).join(';'));
 }
