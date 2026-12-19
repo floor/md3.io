@@ -156,6 +156,7 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .component-card:not(.matrix-component-card) .component-card__body h3 a::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: 28px; }
 .component-card:not(.matrix-component-card) .catalog-visual { z-index: 2; pointer-events: none; }
 .component-card:not(.matrix-component-card) .catalog-visual :is(
+  button, input, select, textarea,
   m-app-bar, m-autocomplete, m-bottom-sheet, m-button, m-button-group, m-checkbox, m-chips,
   m-expansion-panel, m-extended-fab, m-fab, m-fab-menu, m-icon-button, m-list, m-navigation-bar,
   m-navigation-rail, m-radios, m-scroll-field, m-search, m-segmented-button, m-select, m-side-sheet,
