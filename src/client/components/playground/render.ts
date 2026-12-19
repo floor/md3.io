@@ -81,6 +81,9 @@ export interface PlaygroundValue {
   /** Its background: the dotted stage (default), or none, so the place it stands in keeps its own (the owner,
    *  2026-11-28: a page header's art, At a glance's tile). */
   background?: 'dots' | 'none';
+  /** Its figure is whole in the markup and fills the block (a pattern the server drew): shown at first paint, with
+   *  nothing to fit or wait for (the owner, 2026-12-19: "the header takes no time to be displayed, not the playground"). */
+  drawn?: boolean;
 }
 
 export interface PlaygroundsOptions {
@@ -143,7 +146,7 @@ export function renderPlayground(options: PlaygroundsOptions, value: PlaygroundV
     : value.codeUrl
       ? `<div class="playground__code" id="${codeId}" data-code-url="${escape(value.codeUrl)}"${value.developHref ? ` data-develop-href="${escape(value.developHref)}"` : ''} hidden>${menu}</div>`
       : '';
-  return `<div class="catalog-visual catalog-visual--${options.slug} property-stage playground${value.background === 'none' ? ' playground--no-background' : ''}">${buttons}${value.figure}${view}${FIRST_FIT_CALL}</div>`;
+  return `<div class="catalog-visual catalog-visual--${options.slug} property-stage playground${value.background === 'none' ? ' playground--no-background' : ''}"${value.drawn ? ' data-playground-fitted' : ''}>${buttons}${value.figure}${view}${value.drawn ? '' : FIRST_FIT_CALL}</div>`;
 }
 
 export function renderPlaygrounds(options: PlaygroundsOptions): string {

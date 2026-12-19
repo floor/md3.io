@@ -276,7 +276,7 @@ function page(path: string, title: string, description: string, template: string
   const catalogStyles = isAddons ? 'addons-catalog' : 'catalog';
   const panelStyles = isAddons ? 'addon-panel' : 'material-panel';
   // A blog post shows live components and Overview playgrounds: the component tabs' sheets.
-  const css: StylesheetBundle = template === 'blog-post' || path === '/blog/' ? 'component-tab' : template === 'get-started' ? 'get-started' : template === 'docs' || isStylesDoc ? 'page' : isHome ? 'home' : isCatalog ? catalogStyles : isComponentDetail && data.panel ? panelStyles : template === 'component-tab' && data.specs ? 'specs-tab' : template === 'component-tab' ? (isAddons ? 'addon-tab' : 'component-tab') : template === 'styles-themes' ? 'themes' : template === 'styles-color-lab' ? 'colour-lab' : isStyles ? 'styles' : template === 'specs' ? 'specs' : 'page';
+  const css: StylesheetBundle = template === 'blog-post' || path === '/blog/' ? 'component-tab' : template === 'get-started' ? 'get-started' : template === 'docs' || isStylesDoc ? 'page' : isHome ? 'home' : isCatalog ? catalogStyles : isComponentDetail && data.panel ? panelStyles : template === 'component-tab' && data.specs ? 'specs-tab' : template === 'component-tab' ? (isAddons ? 'addon-tab' : 'component-tab') : template === 'styles-themes' ? 'themes' : template === 'styles-color-lab' ? 'colour-lab' : isStyles && /^\/styles\/patterns\/[^/]+\/[^/]+\/$/.test(path) ? 'patterns' : isStyles ? 'styles' : template === 'specs' ? 'specs' : 'page';
   const pageName = title.replace(/ — material$/, '');
   const jsonLd = status === 200 ? structuredData(path, pageName, description, section, data.article as ArticleDates | undefined).map(jsonForScript) : [];
   const current = requestUrl.getStore() ?? new URL(path, 'https://next.md3.io');
@@ -760,7 +760,7 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
   }
   else if (/^\/styles\/patterns\/[a-z0-9]+\/[a-z0-9-]+\/$/.test(path) && stylesPublic && patternsSubgroup(path.split('/')[3]!, path.split('/')[4]!)) {
     const sub = patternsSubgroup(path.split('/')[3]!, path.split('/')[4]!)!;
-    response = page(path, `${sub.title} — ${sub.group} — Patterns — material`, sub.summary, 'document', { title: sub.title, heading: `<h1>${sub.title}</h1>`, lead: `${sub.summary} One of the ${sub.group} patterns: change it with the controls at its top left, and copy its markup from its code.`, html: sub.html, playground: null, docFigures: true });
+    response = page(path, `${sub.title} — ${sub.group} — Patterns — material`, sub.summary, 'document', { title: sub.title, heading: `<h1>${sub.title}</h1>`, lead: `${sub.summary} One of the ${sub.group} patterns: change it with the controls at its top left, and copy its markup from its code.`, html: sub.html, playground: null });
   }
   else if (path === '/blog/') response = page(path, 'Blog — material', 'News about material, Material Design 3 for the web, and the notes of each release.', 'docs', { docCard, blogIndex: true, title: 'Blog', toc: blogGroups().map(group => ({ id: group.id, title: group.label })) });
   else if (path === '/blog/feed.xml') response = new Response(blogFeed(), { headers: { ...commonHeaders, 'Content-Type': 'application/rss+xml; charset=utf-8', 'Cache-Control': 'public, max-age=300' } });

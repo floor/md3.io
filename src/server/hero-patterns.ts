@@ -5,6 +5,7 @@
 import { docCard } from './catalog';
 import { highlightCode } from './content';
 import { controlsScript, renderPlaygrounds, type PlaygroundControl, type PlaygroundControls } from '../client/components/playground/render';
+import { patternSvg } from '../client/pattern-svg';
 
 const escape = (text: string) => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 type Attributes = Record<string, string>;
@@ -183,11 +184,18 @@ const controlsId = (group: Group) => `pattern-controls-${group.slug}`;
 
 // Each tile is a playground (the owner, 2026-12-19: the component playground renders the patterns): the tile, its
 // markup as its code, editable (an attribute edited redraws it, pattern-draw.ts), and its own light or dark mode.
+// A kind's playground on a wide screen (site.css .hero-patterns-detail): its pattern is drawn for that box, and
+// covers a narrower one as a background image would.
+const DETAIL_SIZE = [960, 572] as const;
 const tile = (group: Group, base: Attributes, variation: Variation) => {
   const all = { ...base, ...variation.attributes };
+  // Drawn on the server, as SVG, like the page's header: shown at first paint (the browser draws a 3D one, and
+  // draws a canvas in its place once a control changes it, pattern-draw.ts).
+  const svg = patternSvg(name => all[name], ...DETAIL_SIZE);
+  const figure = svg ? `${markup(all).slice(0, -'</div>'.length)}${svg}</div>` : art(all);
   return renderPlaygrounds({ id: `pattern-${slug(Object.values(base).join('-'))}`, slug: 'pattern', values: [{
-    key: slug(variation.name), name: `${variation.name.toLowerCase()} pattern`, background: 'none',
-    figure: `<div class="pattern-figure">${art(all)}</div>`, codes: [{ framework: 'html', html: highlightCode(markup(all), 'xml') }],
+    key: slug(variation.name), name: `${variation.name.toLowerCase()} pattern`, background: 'none', drawn: svg !== null,
+    figure: `<div class="pattern-figure">${figure}</div>`, codes: [{ framework: 'html', html: highlightCode(markup(all), 'xml') }],
     tools: { controls: { ref: controlsId(group) } },
   }] });
 };

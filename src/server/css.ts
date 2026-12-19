@@ -38,8 +38,10 @@ export const stylesheetBundles = {
   catalog,
   'addons-catalog': [...catalog, 'mtrl:button', 'mtrl:text-field', 'mtrl:listbox', 'addons:styles'],
   // Examples add the device chooser's Material button group and frame styles.
-  // A pattern playground's controls (components/playground/controls.ts): material's buttons and menus.
-  styles: [...shell, 'site', 'component:navigation-tabs', 'search', 'styles-pages', 'mtrl:icon-button', 'mtrl:button', 'mtrl:menu'],
+  styles: [...shell, 'site', 'component:navigation-tabs', 'search', 'styles-pages'],
+  // A pattern's page: the Styles pages' sheet and its playground's (components/playground), with the icon buttons,
+  // menus and tooltips of its corners and controls. Not docs-figures: it has no catalog figures, so no catalog.js.
+  patterns: [...shell, 'site', 'component:navigation-tabs', 'search', 'styles-pages', 'roboto', 'mtrl:icon-button', 'mtrl:menu', 'mtrl:tooltip', 'component:playground'],
   // Colour Lab's real components, with colour scoped to its preview stage.
   'colour-lab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'mtrl-tokens', 'mtrl:button', 'mtrl:icon-button', 'mtrl:fab', 'mtrl:card', 'mtrl:text-field', 'mtrl:checkbox', 'mtrl:radios', 'mtrl:switch', 'mtrl:slider', 'mtrl:chips', 'mtrl:badge', 'colour-lab'],
   // The Themes app: the Styles sheet, mtrl's type and shape tokens and ripple, the mtrl
