@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { handleRequest } from '../server';
 import { renderDocument } from '../src/server/content';
-import { SECTIONS, nameForms, searchSite, tokenize } from '../src/server/search';
+import { SECTIONS, nameForms, searchSite, textSnippet, tokenize } from '../src/server/search';
 import { componentSlugs, components as componentRegistry } from '../src/shared/components';
 import { addonsPublic, isHiddenComponent, stylesPublic } from '../src/shared/visibility';
 
@@ -74,6 +74,15 @@ describe('site search', () => {
     // Controls: component name and component-only API name stay first
     expect(searchSite('button')[0]?.url).toBe('/components/button/');
     expect(searchSite('peek-height')[0]?.url).toBe('/components/bottom-sheet/');
+  });
+  test('heading matching treats hyphens and spaces alike, and textSnippet tolerates missing body', () => {
+    expect(searchSite('dark-mode')[0]).toMatchObject({ section: 'Styles', url: '/styles/theming/#dark-mode' });
+    // In Develop results for "peek-height", the exact "Peek height" heading ranks above unrelated Develop pages
+    const peekDevelop = searchSite('peek-height', 20).filter(r => r.section === 'Develop');
+    expect(peekDevelop[0]?.url).toBe('/components/bottom-sheet/develop/#peek-height');
+    // Missing/empty body (e.g. /styles/workbench/ in dev mode) falls back to description without throwing
+    expect(textSnippet(undefined, 'Theme workbench', ['workbench'])).toBe('Theme workbench');
+    expect(textSnippet('', 'Theme workbench', ['workbench'])).toBe('Theme workbench');
   });
   test('the Styles pages are found by what they list', () => {
     if (!stylesPublic) { expect(searchSite('typography', 50).some(result => result.url.startsWith('/styles/') && !result.url.startsWith('/styles/theming/'))).toBe(false); return; }
