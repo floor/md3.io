@@ -25,7 +25,37 @@ export interface PlaygroundTools {
   /** On and off buttons for the component's options (a carousel's `loop`): each sets its boolean attribute on the
    *  figure's element, and the code shown is the code with the options that are on (default top-start). */
   options?: readonly PlaygroundOption[];
+  /** The Tune button: material's controls for the figure's element in a sheet beside the page (default top-start). */
+  controls?: PlaygroundControls | (Placed & { ref: string });
 }
+
+/**
+ * A control in a block's Tune sheet (the owner, 2026-12-19): it sets an attribute of the figure's element, and the code
+ * shown follows. A select's option may set several attributes at once (null removes one).
+ */
+export interface PlaygroundControl {
+  label: string;
+  kind: 'select' | 'range' | 'text' | 'toggle';
+  /** The attribute it sets (`data-palette`); a select whose options all `set` needs none. */
+  attribute?: string;
+  /** A select's choices: the attribute's value (absent: none), or the attributes the choice sets. */
+  options?: readonly { label: string; value?: string; set?: Record<string, string | null> }[];
+  /** A range's bounds and step, and its value while the attribute is absent. */
+  min?: number;
+  max?: number;
+  step?: number;
+  initial?: number;
+  /** A range written low-high (`4-8`), the low end half the high one: the slider moves the high end. */
+  pair?: boolean;
+  /** A toggle's value when on (the attribute is removed when off). */
+  on?: string;
+}
+
+/** The Tune button's controls, for the element in the figure that `target` selects. */
+export interface PlaygroundControls extends Placed { target: string; items: readonly PlaygroundControl[] }
+/** Controls many blocks share, written once in the page: `<script type="application/json" id="…">`. */
+export const controlsScript = (id: string, controls: PlaygroundControls) =>
+  `<script type="application/json" id="${escape(id)}">${JSON.stringify(controls).replace(/</g, '\\u003c')}</script>`;
 
 /** An option's button: the element's attribute it sets, with the icon and label the button shows. */
 export interface PlaygroundOption extends Placed { attribute: string; icon: string; label: string }
@@ -98,6 +128,8 @@ export function renderPlayground(options: PlaygroundsOptions, value: PlaygroundV
     ...(openIcon ? [[cornerOf('open', tools.open), tool('open', openIcon, `Open the ${value.name}`, openExtra)]] as [PlaygroundCorner, string][] : []),
     ...(hasCode && tools.code !== false ? [[cornerOf('code', tools.code), tool('code', 'code', 'Show the code', ` aria-expanded="false" aria-controls="${codeId}"`)]] as [PlaygroundCorner, string][] : []),
     ...(tools.mode !== false ? [[cornerOf('mode', tools.mode), tool('mode', 'bedtime', 'Show this block in the other mode')]] as [PlaygroundCorner, string][] : []),
+    ...(tools.controls ? [[tools.controls.at ?? 'top-start', tool('controls', 'tune', `Tune the ${value.name}`,
+      ` aria-haspopup="dialog" aria-pressed="false" data-playground-controls="${escape('ref' in tools.controls ? `#${tools.controls.ref}` : JSON.stringify(tools.controls))}"`)]] as [PlaygroundCorner, string][] : []),
     ...(tools.options ?? []).map(option => [option.at ?? 'top-start', tool('option', option.icon, option.label,
       ` aria-pressed="false" data-playground-option="${escape(option.attribute)}" data-playground-target="m-${escape(options.slug)}"`)] as [PlaygroundCorner, string]),
   ];
