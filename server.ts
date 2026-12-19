@@ -34,6 +34,7 @@ import { componentDrawerEntries, drawerItems, renderSectionDrawer } from './src/
 import { elementMeta } from './src/server/elements-meta';
 import { catalogCard, docCard, catalogTokens, catalogVisuals } from './src/server/catalog';
 import { blogFeed, blogGroups, blogPostAt, formatShortDate, renderPost } from './src/server/blog';
+import { PATTERN_GROUPS, patternsDrawer, patternsGroup, patternsOrder, patternsOverview, patternsSubgroup } from './src/server/hero-patterns';
 import { blogArt } from './src/server/blog-art';
 import { withFigures } from './src/server/accessibility-figures';
 import { accessibilitySpec } from './src/server/accessibility';
@@ -739,6 +740,16 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
     });
   }
   // The Blog (src/server/blog.ts): the list, each post, and the RSS feed.
+  // The patterns (not only for headers, the owner, 2026-12-19): an overview, then a page per group (src/server/hero-patterns.ts). Hidden with Styles.
+  else if (path === '/styles/patterns/' && stylesPublic) response = page(path, 'Patterns — material', 'Patterns drawn from material\'s shapes and the theme\'s colours, by group.', 'document', { title: 'Patterns', heading: '<h1>Patterns</h1>', lead: `Patterns drawn from material's shapes and the theme's colours, for a page's header, a card's media or a background, in ${PATTERN_GROUPS.length} groups. Each tile is drawn anew on each visit.`, html: patternsOverview().html, playground: null });
+  else if (/^\/styles\/patterns\/[a-z0-9]+\/$/.test(path) && stylesPublic && patternsGroup(path.split('/')[3]!)) {
+    const group = patternsGroup(path.split('/')[3]!)!;
+    response = page(path, `${group.title} — Patterns — material`, group.summary, 'document', { title: group.title, heading: `<h1>${group.title}</h1>`, lead: `${group.summary} The attributes under a tile make it.`, html: group.html, toc: group.toc, playground: null });
+  }
+  else if (/^\/styles\/patterns\/[a-z0-9]+\/[a-z0-9-]+\/$/.test(path) && stylesPublic && patternsSubgroup(path.split('/')[3]!, path.split('/')[4]!)) {
+    const sub = patternsSubgroup(path.split('/')[3]!, path.split('/')[4]!)!;
+    response = page(path, `${sub.title} — ${sub.group} — Patterns — material`, sub.summary, 'document', { title: sub.title, heading: `<h1>${sub.title}</h1>`, lead: `${sub.summary} One of the ${sub.group} patterns; the attributes under a tile make it.`, html: sub.html, playground: null });
+  }
   else if (path === '/blog/') response = page(path, 'Blog — material', 'News about material, Material Design 3 for the web, and the notes of each release.', 'docs', { docCard, blogIndex: true, title: 'Blog', toc: blogGroups().map(group => ({ id: group.id, title: group.label })) });
   else if (path === '/blog/feed.xml') response = new Response(blogFeed(), { headers: { ...commonHeaders, 'Content-Type': 'application/rss+xml; charset=utf-8', 'Cache-Control': 'public, max-age=300' } });
   else if (blogPostAt(path)) {

@@ -1,14 +1,15 @@
 // The Blog's art tile (the owner, 2026-12-19: "another canvas visual effect, not the waves"): Material 3
-// Expressive shapes, material's own (material/core/shapes), scattered over the tile in the theme's colours and
-// turning slowly. A post's own art stands over them. Still for reduced motion, paused while hidden or off screen.
+// Expressive shapes, material's own (material/core/shapes), scattered over the tile in the theme's colours. Still
+// (the owner: motion beside the text disturbs the reading). A post's own art stands over them.
 import { materialShape, type MaterialShapeName } from 'material/core/shapes';
+import { watchTheme } from './theme-watch';
 
 const NAMES: MaterialShapeName[] = ['cookie9Sided', 'flower', 'clover4Leaf', 'pill', 'softBurst', 'sunny', 'gem', 'cookie4Sided', 'puffy', 'arch', 'clover8Leaf', 'heart', 'pentagon', 'oval'];
 const ROLES = ['primary', 'secondary', 'tertiary', 'primary-container', 'secondary-container', 'tertiary-container', 'inverse-primary'];
 
 /** A shape's outline as a Path2D in the unit square, centred on (0, 0). */
 const paths = new Map<MaterialShapeName, Path2D>();
-const pathOf = (name: MaterialShapeName): Path2D => {
+export const pathOf = (name: MaterialShapeName): Path2D => {
   let path = paths.get(name);
   if (!path) {
     path = new Path2D();
@@ -21,25 +22,47 @@ const pathOf = (name: MaterialShapeName): Path2D => {
   return path;
 };
 
-interface Piece { name: MaterialShapeName; x: number; y: number; size: number; angle: number; spin: number; role: string }
+interface Piece { name: MaterialShapeName; x: number; y: number; size: number; angle: number; role: string }
 
-/** Pieces on a jittered grid, so they spread over the tile without piling up: a new layout on each visit. */
-function layout(width: number, height: number): Piece[] {
-  const cell = Math.max(96, Math.min(width, height) / 3);
-  const columns = Math.max(2, Math.round(width / cell)), rows = Math.max(2, Math.round(height / cell));
+/** The shapes pattern's layouts, by data-layout (or ?hero-layout=): scattered (the default), tiles or orbit. */
+export const SHAPE_LAYOUTS = ['scattered', 'tiles', 'orbit'] as const;
+export type ShapeLayout = (typeof SHAPE_LAYOUTS)[number];
+let roles: readonly string[] = ROLES;
+const role = () => roles[Math.floor(Math.random() * roles.length)]!;
+const shuffled = () => [...NAMES].sort(() => Math.random() - 0.5);
+
+/** scattered: pieces on a jittered grid, of mixed sizes and turns. tiles: a tidy grid, one size, upright, the
+ *  colours alternating. orbit: one large shape, smaller ones around it on two rings. A new draw on each visit. */
+function layout(pattern: ShapeLayout, width: number, height: number, density = 1): Piece[] {
+  const names = shuffled();
   const pieces: Piece[] = [];
-  const names = [...NAMES].sort(() => Math.random() - 0.5);
+  if (pattern === 'orbit') {
+    const cx = width / 2, cy = height / 2, base = Math.min(width, height);
+    pieces.push({ name: names[0]!, x: cx, y: cy, size: base * 0.5, angle: 0, role: roles[0]! });
+    for (const [ring, many, size] of [[0.4, 8, 0.17], [0.7, 12, 0.13]] as const) {
+      const count = Math.round(many * density);
+      const turn = Math.random() * Math.PI * 2;
+      for (let index = 0; index < count; index++) {
+        const a = turn + (index / count) * Math.PI * 2;
+        pieces.push({ name: names[(pieces.length) % names.length]!, x: cx + Math.cos(a) * base * ring * (width / base > 1.3 ? 1.5 : 1), y: cy + Math.sin(a) * base * ring, size: base * size, angle: 0, role: role() });
+      }
+    }
+    return pieces;
+  }
+  const cell = (pattern === 'tiles' ? Math.max(72, Math.min(width, height) / 4) : Math.max(96, Math.min(width, height) / 3)) / density;
+  const columns = Math.max(2, Math.round(width / cell)), rows = Math.max(2, Math.round(height / cell));
+  const w = width / columns, h = height / rows;
+  const tones = ['primary-container', 'secondary-container', 'tertiary-container', 'primary', 'tertiary'];
   for (let row = 0; row < rows; row++) for (let column = 0; column < columns; column++) {
-    const w = width / columns, h = height / rows;
-    const size = Math.min(w, h) * (0.55 + Math.random() * 0.6);
+    if (pattern === 'tiles') {
+      pieces.push({ name: names[(row * 3 + column) % names.length]!, x: (column + 0.5) * w, y: (row + 0.5) * h, size: Math.min(w, h) * 0.78, angle: 0, role: roles === ROLES ? tones[(row + column) % tones.length]! : roles[(row + column) % roles.length]! });
+      continue;
+    }
     pieces.push({
       name: names[pieces.length % names.length]!,
       x: (column + 0.5) * w + (Math.random() - 0.5) * w * 0.35,
       y: (row + 0.5) * h + (Math.random() - 0.5) * h * 0.35,
-      size, angle: Math.random() * Math.PI * 2,
-      // A turn in 40 to 90 seconds, either way.
-      spin: (Math.random() < 0.5 ? -1 : 1) * (Math.PI * 2) / (40_000 + Math.random() * 50_000),
-      role: ROLES[Math.floor(Math.random() * ROLES.length)]!,
+      size: Math.min(w, h) * (0.55 + Math.random() * 0.6), angle: Math.random() * Math.PI * 2, role: role(),
     });
   }
   return pieces;
@@ -47,20 +70,20 @@ function layout(width: number, height: number): Piece[] {
 
 /** Draws the shapes in the tile, under whatever it holds. Returns a cleanup. */
 export function drawShapes(tile: HTMLElement): () => void {
+  const asked = new URLSearchParams(location.search).get('hero-layout') ?? tile.dataset.layout ?? '';
+  const pattern: ShapeLayout = (SHAPE_LAYOUTS as readonly string[]).includes(asked) ? asked as ShapeLayout : 'scattered';
   const canvas = document.createElement('canvas');
   canvas.className = 'blog-shapes';
   canvas.setAttribute('aria-hidden', 'true');
   tile.prepend(canvas);
   const context = canvas.getContext('2d');
   if (!context) return () => canvas.remove();
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
   let pieces: Piece[] = [], colours = new Map<string, string>(), background = '';
-  let frame = 0, last = performance.now(), visible = true;
 
   const read = () => {
     const style = getComputedStyle(tile);
     background = style.getPropertyValue('--mtrl-sys-color-surface-container').trim() || style.backgroundColor;
-    colours = new Map(ROLES.map(role => [role, style.getPropertyValue(`--mtrl-sys-color-${role}`).trim() || '#888']));
+    colours = new Map([...new Set([...ROLES, ...(tile.dataset.roles?.split(',') ?? [])])].map(role => [role, style.getPropertyValue(`--mtrl-sys-color-${role}`).trim() || '#888']));
   };
   const size = () => {
     const ratio = Math.min(2, devicePixelRatio || 1);
@@ -69,7 +92,7 @@ export function drawShapes(tile: HTMLElement): () => void {
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    if (!pieces.length) pieces = layout(width, height);
+    if (!pieces.length) { roles = tile.dataset.roles?.split(',') ?? ROLES; pieces = layout(pattern, width, height, Number(tile.dataset.density) || 1); }
     paint();
   };
   const paint = () => {
@@ -89,34 +112,11 @@ export function drawShapes(tile: HTMLElement): () => void {
       context.restore();
     }
   };
-  const tick = (now: number) => {
-    frame = 0;
-    const elapsed = Math.min(64, now - last);
-    last = now;
-    for (const piece of pieces) piece.angle += piece.spin * elapsed;
-    paint();
-    schedule();
-  };
-  const schedule = () => { if (!frame && visible && !still.matches && !document.hidden) { last = performance.now(); frame = requestAnimationFrame(tick); } };
-  const stop = () => { cancelAnimationFrame(frame); frame = 0; };
-
   read();
   size();
-  schedule();
   const resize = new ResizeObserver(() => size());
   resize.observe(tile);
-  const seen = new IntersectionObserver(([entry]) => { visible = !!entry?.isIntersecting; if (visible) schedule(); else stop(); });
-  seen.observe(tile);
-  // The theme or the mode changed: its colours again.
-  const theme = new MutationObserver(() => { read(); paint(); });
-  theme.observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'data-site-theme', 'data-theme-color', 'data-theme-style', 'data-theme-contrast', 'data-theme-mode'] });
-  const onVisibility = () => (document.hidden ? stop() : schedule());
-  document.addEventListener('visibilitychange', onVisibility);
-  still.addEventListener('change', schedule);
-  return () => {
-    stop(); resize.disconnect(); seen.disconnect(); theme.disconnect();
-    document.removeEventListener('visibilitychange', onVisibility);
-    still.removeEventListener('change', schedule);
-    canvas.remove();
-  };
+  // The theme, its colour, style, contrast or mode changed: its colours again.
+  const unwatch = watchTheme(tile, () => { read(); paint(); });
+  return () => { resize.disconnect(); unwatch(); canvas.remove(); };
 }

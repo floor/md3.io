@@ -1,0 +1,182 @@
+// The patterns (the owner, 2026-12-19; not only for headers, as named at first): an overview and a page per group, each group in subgroups, each
+// subgroup in variations, to choose a header, a card's media or a background from. Styles pages: hidden with Styles, out of search. The tiles are drawn
+// by the page's own script from the data attributes shown under each: src/client/hero-3d.ts (3D),
+// src/client/blog-shapes.ts (M3 shapes) and src/client/hero-waves.ts (Layers).
+import { docCard } from './catalog';
+
+const escape = (text: string) => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+type Attributes = Record<string, string>;
+type Variation = { name: string; attributes: Attributes };
+type Subgroup = { id: string; title: string; summary: string; base: Attributes; variations: Variation[] };
+type Group = { slug: string; title: string; summary: string; sample: Attributes; subgroups: Subgroup[] };
+
+const PRIMARY = 'primary,primary-container,inverse-primary';
+const TERTIARY = 'tertiary,tertiary-container,secondary-container';
+const CONTAINERS = 'primary-container,secondary-container,tertiary-container';
+const ACCENTS = 'primary,secondary,tertiary';
+
+const scene = (id: string, title: string, summary: string): Subgroup => ({ id, title, summary, base: { shape: id }, variations: [
+  { name: 'Containers', attributes: {} },
+  { name: 'Accents', attributes: { roles: ACCENTS } },
+  { name: 'Primary', attributes: { roles: PRIMARY } },
+  { name: 'Tertiary', attributes: { roles: TERTIARY } },
+  { name: 'Colorful, violet', attributes: { colors: 'colorful', palette: 'violet' } },
+  { name: 'Colorful, green', attributes: { colors: 'colorful', palette: 'green' } },
+  { name: 'Colorful, orange', attributes: { colors: 'colorful', palette: 'orange' } },
+  { name: 'Colorful, blue', attributes: { colors: 'colorful', palette: 'blue' } },
+] });
+// The sculptures: the theme's containers or its primary, then six colour sets, two of them black and white.
+const sculpture = (id: string, title: string, summary: string): Subgroup => ({ id, title, summary, base: { shape: id }, variations: [
+  { name: 'Containers', attributes: {} },
+  { name: 'Primary', attributes: { roles: PRIMARY } },
+  { name: 'Colorful, violet', attributes: { colors: 'colorful', palette: 'violet' } },
+  { name: 'Colorful, orange', attributes: { colors: 'colorful', palette: 'orange' } },
+  { name: 'Colorful, blue', attributes: { colors: 'colorful', palette: 'blue' } },
+  { name: 'Colorful, green', attributes: { colors: 'colorful', palette: 'green' } },
+  { name: 'Black', attributes: { colors: 'colorful', palette: 'black' } },
+  { name: 'White', attributes: { colors: 'colorful', palette: 'white' } },
+] });
+const layout = (id: string, title: string, summary: string, base: Attributes, dense: Variation): Subgroup => ({ id, title, summary, base: { shape: 'shapes', ...base }, variations: [
+  { name: 'Default', attributes: {} },
+  dense,
+  { name: 'Primary', attributes: { roles: PRIMARY } },
+  { name: 'Tertiary', attributes: { roles: TERTIARY } },
+  { name: 'Containers', attributes: { roles: CONTAINERS } },
+  { name: 'Accents', attributes: { roles: ACCENTS } },
+] });
+const layer = (id: string, summary: string): Subgroup => ({ id, title: id[0]!.toUpperCase() + id.slice(1), summary, base: { shape: id }, variations: [
+  { name: 'Default', attributes: {} },
+  { name: 'Calm', attributes: { waves: '4', points: '3-5', amplitude: '16-32' } },
+  { name: 'Busy', attributes: { waves: '11', points: '6-10', amplitude: '48-96' } },
+  { name: 'Gradient', attributes: { gradient: 'on' } },
+  { name: 'Primary', attributes: { roles: PRIMARY, depth: '2' } },
+  { name: 'Tertiary, light', attributes: { roles: 'tertiary-container,secondary-container,surface-container-highest', depth: '1' } },
+] });
+
+const m3 = (id: string, title: string, summary: string): Subgroup => ({ id, title, summary, base: { shape: id }, variations: [
+  { name: 'Theme, primary field', attributes: { palette: 'a' } },
+  { name: 'Theme, dark field', attributes: { palette: 'c' } },
+  { name: 'Colorful, violet', attributes: { colors: 'colorful', palette: 'violet' } },
+  { name: 'Colorful, chartreuse', attributes: { colors: 'colorful', palette: 'chartreuse' } },
+  { name: 'Colorful, coral', attributes: { colors: 'colorful', palette: 'coral' } },
+  { name: 'Colorful, pink', attributes: { colors: 'colorful', palette: 'pink' } },
+  { name: 'Colorful, green', attributes: { colors: 'colorful', palette: 'green' } },
+  { name: 'Colorful, orange', attributes: { colors: 'colorful', palette: 'orange' } },
+  { name: 'Colorful, blue', attributes: { colors: 'colorful', palette: 'blue' } },
+] });
+
+export const PATTERN_GROUPS: Group[] = [
+  { slug: 'm3', title: 'M3 Design', summary: 'Bold, flat compositions after the headers of Material Design 3\'s own site: a field and two or three strong forms.', sample: { shape: 'focus', colors: 'colorful', palette: 'violet' }, subgroups: [
+    m3('meet', 'Meet', 'Two large forms meeting, a narrow gap between them.'),
+    m3('arrows', 'Arrows', 'A bold motif repeated in rows, the next row shifted.'),
+    m3('flow', 'Flow', 'One broad band winding across the field.'),
+    m3('focus', 'Focus', 'One large shape at the centre, the field\'s corners cut.'),
+    m3('collage', 'Collage', 'Large shapes side by side, none over another, the outer ones cut by the edges.'),
+    m3('pods', 'Pods', 'Rounded capsules in tilted rows, each holding a round seed at one end.'),
+    m3('stroke', 'Stroke', 'One thick gesture across the field, a dot at its end.'),
+    m3('nest', 'Nest', 'One large rounded form holding an egg, a leaf and a dot at its edges.'),
+    m3('cluster', 'Cluster', 'Five of material\'s shapes heaped together, each its own colour.'),
+    m3('splash', 'Splash', 'A broad wavy blob holding a four-armed one, round forms in the corners.'),
+    m3('spine', 'Spine', 'A column of round-ended lobes down the middle, the two sides out of step.'),
+    m3('bloom', 'Bloom', 'A rounded square holding a flower, between two half ovals.'),
+    m3('valley', 'Valley', 'An egg resting in a steep valley.'),
+    m3('drop', 'Drop', 'Two broad shoulders under a thin stem that reaches the top.'),
+    m3('split', 'Split', 'Two halves: a tall oval, and a vase between two knobs.'),
+    m3('beads', 'Beads', 'Three large lobes pinched together, then a string of small beads.'),
+  ] },
+  { slug: 'abstract', title: '3D Abstract', summary: 'Abstract sculptures in three dimensions that fill the tile: translucent veils, a vortex of slats, contour layers, paper craft, chrome folds, marble and more; in the theme\'s colours, a colour set, or black and white.', sample: { shape: 'lattice', colors: 'colorful', palette: 'black' }, subgroups: [
+    sculpture('veils', 'Veils', 'Translucent ribbons fanned out, bending as they go, deeper in colour away from their bright edges.'),
+    sculpture('twist', 'Twist', 'A tunnel of thin slats wound into a vortex, the slats in runs of one colour.'),
+    sculpture('strata', 'Strata', 'Layers cut along the contours of a mound, each casting a soft shadow, down to a deep core.'),
+    sculpture('paper', 'Paper', 'Paper craft from above: curled strips, a ball, a card cut along a wavy line, long soft shadows.'),
+    sculpture('chrome', 'Chrome', 'Folds of liquid metal, mirroring a studio in the set\'s colours.'),
+    sculpture('marble', 'Marble', 'Glossy swirls of two colours and a thin third, like poured paint.'),
+    sculpture('stripes', 'Stripes', 'A wavy sheet in stripes, the light ones raised, each casting a fine shadow.'),
+    sculpture('frills', 'Frills', 'Ruffled sheets stacked one on another, each smaller, like a flower.'),
+    sculpture('lattice', 'Lattice', 'Two networks of tubes woven through each other, one light, one dark, fading into the depth.'),
+    sculpture('tubes', 'Tubes', 'Thick tubes winding across the tile, fine rings across them, their colour stepping along.'),
+    sculpture('slices', 'Slices', 'A block of thin upright slices, each waved a little more than the one before, its colour a step along the set.'),
+    sculpture('opal', 'Opal', 'A soft form with fine ridges, its colour shifting with the angle, and a smooth sphere.'),
+    sculpture('relief', 'Relief', 'Rounded ridges winding like a maze, seen from above in a raking light.'),
+  ] },
+  { slug: 'forms', title: '3D Forms', summary: 'Forms in three dimensions, in a studio: soft objects on a floor of the field\'s colour, one soft light and its shadows, in the theme\'s colours or a colour set.', sample: { shape: 'cookies', colors: 'colorful', palette: 'violet' }, subgroups: [
+    scene('cookies', 'Cookies', 'Material\'s scalloped shapes, cookies, clover and flowers, puffed into 3D and floating over the floor.'),
+    scene('pills', 'Pills', 'Capsules lying, leaning and standing on the floor.'),
+    scene('melt', 'Melt', 'Soft forms melting into one another, their colours blending where they meet.'),
+    scene('links', 'Links', 'A chain of interlocking rings over the floor.'),
+    scene('stones', 'Stones', 'Smooth flat stones lying on the floor.'),
+    scene('pillars', 'Pillars', 'A field of rounded columns of many heights, seen from above.'),
+    scene('crests', 'Crests', 'Ranges of sharp ridges, one colour each, fading into the distance.'),
+    scene('folds', 'Folds', 'A satin cloth of long folds, lit from the side.'),
+    scene('arches', 'Arches', 'Material\'s arch standing in a row, solid and open in turn.'),
+    scene('stack', 'Stack', 'Balanced stacks: a block, a disc and a ball.'),
+    scene('ripple', 'Ripple', 'A ball over water, each ring around it one colour.'),
+    scene('blocks', 'Blocks', 'Rounded cubes, some resting on the floor, some tumbling above it.'),
+    scene('clouds', 'Clouds', 'Soft clouds floating low over the floor, flat underneath.'),
+    scene('helix', 'Helix', 'Beads winding across the tile on a helix.'),
+  ] },
+  { slug: 'shapes', title: 'M3 shapes', summary: 'Material 3 Expressive shapes, material\'s own, laid out three ways.', sample: { shape: 'shapes' }, subgroups: [
+    layout('scattered', 'Scattered', 'Shapes of mixed sizes and turns, spread over the tile.', {}, { name: 'Dense', attributes: { density: '1.5' } }),
+    layout('tiles', 'Tiles', 'A tidy grid of upright shapes.', { layout: 'tiles' }, { name: 'Dense', attributes: { density: '1.4' } }),
+    layout('orbit', 'Orbit', 'One large shape, smaller ones around it.', { layout: 'orbit' }, { name: 'Sparse', attributes: { density: '0.6' } }),
+  ] },
+  { slug: 'layers', title: 'Layers', summary: 'Flat layers of colour over one another: the patterns md3.io\'s pages use today.', sample: { shape: 'ribbons' }, subgroups: [
+    layer('rings', 'Rings spreading from a corner. Component pages and Specs.'),
+    layer('dunes', 'Soft sloping dunes. Develop and the other overviews.'),
+    layer('pebbles', 'Rounded pebbles. Styles.'),
+    layer('petals', 'Petals. The text pages and the Color lab.'),
+    layer('waves', 'Diagonal bands.'),
+    layer('swell', 'Rolling hills.'),
+    layer('blobs', 'Free-form blobs.'),
+    layer('ribbons', 'Flowing ribbons.'),
+  ] },
+];
+
+const art = (attributes: Attributes, slot = false) => `<div${slot ? ' slot="media"' : ''} class="page-hero__art pattern-art" aria-hidden="true"${Object.entries(attributes).map(([key, value]) => ` data-${key}="${escape(value)}"`).join('')}></div>`;
+const tile = (base: Attributes, variation: Variation) => {
+  const all = { ...base, ...variation.attributes };
+  return `<figure class="hero-patterns__item">${art(all)}<figcaption><strong>${escape(variation.name)}</strong> ${Object.entries(all).map(([key, value]) => `<code>${escape(key)}=${escape(value)}</code>`).join(' ')}</figcaption></figure>`;
+};
+
+/** The overview: a card per group, its sample drawn as its media. */
+export const patternsOverview = () => ({
+  html: `<div class="docs-grid hero-patterns__groups">${PATTERN_GROUPS.map(group => docCard({ name: group.title, href: `/styles/patterns/${group.slug}/`, summary: `${group.summary} ${group.subgroups.length} kinds.`, media: art(group.sample, true) })).join('')}</div>`,
+  toc: [] as { id: string; title: string }[],
+});
+
+/** A group's page: a section per subgroup, its variations side by side. */
+export function patternsGroup(slug: string) {
+  const group = PATTERN_GROUPS.find(item => item.slug === slug);
+  if (!group) return null;
+  return {
+    title: group.title, summary: group.summary,
+    html: group.subgroups.map(sub => `<section class="hero-patterns__group"><h2 id="${sub.id}"><a href="/styles/patterns/${group.slug}/${sub.id}/">${escape(sub.title)}</a></h2><p>${escape(sub.summary)}</p>`
+      + `<div class="hero-patterns">${sub.variations.map(variation => tile(sub.base, variation)).join('')}</div></section>`).join(''),
+    toc: group.subgroups.map(sub => ({ id: sub.id, title: sub.title })),
+  };
+}
+
+/** A subgroup's page: its variations, larger, two by two. */
+export function patternsSubgroup(slug: string, id: string) {
+  const group = PATTERN_GROUPS.find(item => item.slug === slug);
+  const sub = group?.subgroups.find(item => item.id === id);
+  if (!group || !sub) return null;
+  return {
+    title: sub.title, summary: sub.summary, group: group.title,
+    html: `<div class="hero-patterns hero-patterns--large">${sub.variations.map(variation => tile(sub.base, variation)).join('')}</div>`,
+  };
+}
+
+/** Every patterns page in reading order: the overview, then each group and its kinds' pages. */
+export const patternsOrder = () => [
+  { name: 'Patterns', href: '/styles/patterns/' },
+  ...PATTERN_GROUPS.flatMap(group => [
+    { name: group.title, href: `/styles/patterns/${group.slug}/` },
+    ...group.subgroups.map(sub => ({ name: `${group.title}: ${sub.title}`, href: `/styles/patterns/${group.slug}/${sub.id}/` })),
+  ]),
+];
+
+/** The Styles drawer's patterns: one entry, its groups under it (the owner, 2026-12-19); a kind's page is reached from its group's. */
+export const patternsDrawer = () => [
+  { name: 'Patterns', id: 'patterns', href: '/styles/patterns/', items: PATTERN_GROUPS.map(group => ({ name: group.title, href: `/styles/patterns/${group.slug}/` })) },
+];

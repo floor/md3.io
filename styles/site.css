@@ -555,3 +555,14 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 .blog-index .docs-group > h2 { font-size: clamp(32px, 5vw, 52px); font-weight: 500; line-height: 1.15; margin: 0 0 24px; }
 @container (min-width: 580px) { .blog-grid.docs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
 .blog-grid .doc-card--post .catalog-visual { height: 240px; }
+/* The patterns: the overview's cards and each group's tiles (/styles/patterns/…). */
+.hero-patterns { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.hero-patterns__group + .hero-patterns__group { margin-top: 40px; }
+.hero-patterns__item figcaption { font-size: 13px; line-height: 20px; }
+.hero-patterns__item figcaption code { font-size: 11px; }
+.hero-patterns__item { margin: 0; display: grid; gap: 8px; }
+.pattern-art { position: relative; overflow: hidden; }
+.hero-patterns__groups .pattern-art { height: 220px; }
+.hero-patterns--large { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 24px; }
+.hero-patterns--large .page-hero__art { height: 280px; }
+.hero-patterns__item .page-hero__art { position: relative; overflow: hidden; height: 180px; border-radius: 28px; background: var(--mtrl-sys-color-surface-container); }

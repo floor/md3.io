@@ -3,6 +3,8 @@ import { copyText } from './site';
 import { registerPage, mountPage } from './page-lifecycle';
 import { drawWaves } from './hero-waves';
 import { drawShapes } from './blog-shapes';
+import { drawScene, THREE_D, type ThreeD } from './hero-3d';
+import { drawM3, M3_SCENES } from './hero-m3';
 import { createNavigationTabs, type NavigationTabsComponent } from './components/navigation-tabs';
 import { symbols } from '../shared/icons';
 import { SCENE_WIDTH } from '../shared/hero-scene';
@@ -17,7 +19,11 @@ registerPage('site-content', (content, life) => {
   // The overview heroes' art tile: a fresh drawing in the theme's colours on each visit.
   // The Blog's tiles take material's shapes, under a post's own art (blog-shapes.ts); the others, waves.
   for (const tile of content.querySelectorAll<HTMLElement>('.page-hero__art')) {
-    if (tile.dataset.art === 'shapes') life.add(drawShapes(tile));
+    // ?hero-shape=… previews any pattern in the tile's place; the shape patterns are drawn on a canvas.
+    const asked = new URLSearchParams(location.search).get('hero-shape') ?? tile.dataset.shape ?? (tile.dataset.art === 'shapes' ? 'shapes' : '');
+    if (asked === 'shapes') life.add(drawShapes(tile));
+    else if ((THREE_D as readonly string[]).includes(asked)) life.add(drawScene(tile, asked as ThreeD));
+    else if ((M3_SCENES as readonly string[]).includes(asked)) life.add(drawM3(tile, asked as (typeof M3_SCENES)[number]));
     else drawWaves(tile);
   }
   // Previous and next are tabs too: their ripple.
