@@ -225,7 +225,8 @@ describe('the preview is what its code says (the owner, 2026-11-30)', () => {
       }
     }
     expect(wrong).toEqual([]);
-    expect(drawn).toBe(63);
+    // 64 with the menu's horizontal layout (material 3.20).
+    expect(drawn).toBe(64);
     expect(compared).toBeGreaterThan(340);
   });
 

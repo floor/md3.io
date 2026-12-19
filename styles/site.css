@@ -517,7 +517,7 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
   .blog-post .md .blog-feature p { max-width: none; }
 }
 /* A post's playgrounds stand on a plain surface: no dotted grid (the owner, 2026-12-19). */
-.blog-feature__figure .catalog-visual.property-stage::before { content: none; }
+.blog-feature__figure .property-stage.playground::before { content: none; }
 /* A post's playground keeps only its caption: no numbers on the values, no legend under it (the owner, 2026-12-19). */
 .blog-feature__figure .property-number, .blog-feature__figure .property-legend { display: none; }
 /* The agent who wrote a post, then its model and effort (the owner, 2026-12-19). */
@@ -527,10 +527,10 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
    blocks stand one under the other, each the column's width, so each component keeps its size and its centre. */
 @media (min-width: 840px) {
   .blog-feature__figure .playground-group--row { grid-auto-flow: row; grid-auto-columns: auto; }
-  .blog-feature__figure .playground-group--row > .catalog-visual.property-stage { border-radius: 0; }
-  .blog-feature__figure .playground-group--row > .catalog-visual.property-stage:first-child { border-radius: var(--property-corner) var(--property-corner) 0 0; }
-  .blog-feature__figure .playground-group--row > .catalog-visual.property-stage:last-child { border-radius: 0 0 var(--property-corner) var(--property-corner); }
-  .blog-feature__figure .playground-group--row > .catalog-visual.property-stage:only-child { border-radius: var(--property-corner); }
+  .blog-feature__figure .playground-group--row > .property-stage.playground { border-radius: 0; }
+  .blog-feature__figure .playground-group--row > .property-stage.playground:first-child { border-radius: var(--property-corner) var(--property-corner) 0 0; }
+  .blog-feature__figure .playground-group--row > .property-stage.playground:last-child { border-radius: 0 0 var(--property-corner) var(--property-corner); }
+  .blog-feature__figure .playground-group--row > .property-stage.playground:only-child { border-radius: var(--property-corner); }
 }
 /* Without its number, a value is one column: its component in the middle of the block. */
 .blog-feature__figure .playground-group .playground .property-value { grid-template-columns: auto; }

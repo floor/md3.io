@@ -15,7 +15,7 @@ const output = resolve(import.meta.dir, '../analysis/browser/site-navigation');
 await mkdir(output, { recursive: true });
 const url = (path: string) => new URL(path, server.url).href;
 // Hidden sections (src/shared/visibility.ts) have no navigation entry.
-const destinations = ['Get started', 'Develop', 'Styles', 'Components', ...(addonsPublic ? ['Add-ons'] : [])];
+const destinations = ['Get started', 'Develop', 'Styles', 'Components', ...(addonsPublic ? ['Add-ons'] : []), 'Blog'];
 const widths = [360, 390, 412, 700, 840, 1024, 1440];
 const frameworkPaths = ['react', 'vue', 'svelte', 'solid'].map(name => `/develop/frameworks/${name}/`);
 const developLinks = ['/develop/', '/develop/architecture/', '/develop/factory/', '/develop/web-components/', '/develop/server-rendering/', '/develop/events-and-overlays/', '/develop/markup/',
