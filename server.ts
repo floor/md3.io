@@ -739,7 +739,7 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
     });
   }
   // The Blog (src/server/blog.ts): the list, each post, and the RSS feed.
-  else if (path === '/blog/') response = page(path, 'Blog — material', 'News about material, Material Design 3 for the web, and the notes of each release.', 'docs', { docCard, blogIndex: true });
+  else if (path === '/blog/') response = page(path, 'Blog — material', 'News about material, Material Design 3 for the web, and the notes of each release.', 'docs', { docCard, blogIndex: true, title: 'All posts', toc: blogGroups().map(group => ({ id: group.id, title: group.label })) });
   else if (path === '/blog/feed.xml') response = new Response(blogFeed(), { headers: { ...commonHeaders, 'Content-Type': 'application/rss+xml; charset=utf-8', 'Cache-Control': 'public, max-age=300' } });
   else if (blogPostAt(path)) {
     const post = blogPostAt(path)!;

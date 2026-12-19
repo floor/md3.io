@@ -5,7 +5,13 @@ import { resolve } from 'node:path';
 import { renderMarkdown, root } from './content';
 import { SITE } from './seo';
 
-export interface BlogPost { slug: string; title: string; date: string; summary: string; kind: 'post' | 'release'; canonical?: string; hero?: string; art?: string; author: string; model?: string; effort?: string; source: string }
+export interface BlogPost { slug: string; title: string; date: string; summary: string; kind: 'post' | 'release'; category: BlogCategory; canonical?: string; hero?: string; art?: string; author: string; role?: string; model?: string; effort?: string; source: string }
+
+/** The categories (the owner, 2026-12-19): a post's `category:`, in the list's order. A release's notes are Releases. */
+export const BLOG_CATEGORIES = [['releases', 'Releases'], ['components', 'Components'], ['engineering', 'Engineering'], ['team', 'Team']] as const;
+export type BlogCategory = (typeof BLOG_CATEGORIES)[number][0];
+const categoryOf = (category: string | undefined, kind: string | undefined): BlogCategory =>
+  BLOG_CATEGORIES.find(([id]) => id === category)?.[0] ?? (kind === 'release' ? 'releases' : 'engineering');
 
 const blogDir = resolve(root, 'docs/blog');
 const FILE = /^(\d{4}-\d{2}-\d{2})-([a-z0-9-]+)\.md$/;
@@ -26,7 +32,7 @@ export const blogPosts: BlogPost[] = (existsSync(blogDir) ? readdirSync(blogDir)
     const { meta, body } = frontMatter(readFileSync(resolve(blogDir, name), 'utf8'));
     return {
       slug: slug!, title: meta.title ?? slug!, date: meta.date ?? fileDate!, summary: meta.summary ?? '',
-      kind: meta.kind === 'release' ? 'release' as const : 'post' as const, canonical: meta.canonical, hero: meta.hero, art: meta.art, author: meta.author ?? 'md3.io', model: meta.model, effort: meta.effort, source: body,
+      kind: meta.kind === 'release' ? 'release' as const : 'post' as const, category: categoryOf(meta.category, meta.kind), canonical: meta.canonical, hero: meta.hero, art: meta.art, author: meta.author ?? 'md3.io', role: meta.role, model: meta.model, effort: meta.effort, source: body,
     };
   })
   .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
@@ -36,11 +42,12 @@ export const blogPostAt = (path: string) => blogPosts.find(post => blogHref(post
 export const formatPostDate = (date: string) => new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 /** The hero's short date, "Dec 18, 2026". */
 export const formatShortDate = (date: string) => new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-const kindLabel = (post: BlogPost) => post.kind === 'release' ? 'Release notes' : 'Post';
+const kindLabel = (post: BlogPost) => BLOG_CATEGORIES.find(([id]) => id === post.category)![1];
 
 /** The list page's groups, one per year, as the Develop overview's cards. */
-export const blogGroups = () => [...new Set(blogPosts.map(post => post.date.slice(0, 4)))]
-  .map(year => ({ label: year, items: blogPosts.filter(post => post.date.startsWith(year)).map(post => ({ name: post.title, href: blogHref(post), summary: post.summary, kicker: `${formatPostDate(post.date)} · ${kindLabel(post)}`, date: post.date, hero: post.hero, art: post.art })) }));
+/** The list page's groups, one per category with posts, newest first in each: what "On this page" filters by. */
+export const blogGroups = () => BLOG_CATEGORIES.filter(([id]) => blogPosts.some(post => post.category === id))
+  .map(([id, label]) => ({ id: `category-${id}`, label, items: blogPosts.filter(post => post.category === id).map(post => ({ name: post.title, href: blogHref(post), summary: post.summary, kicker: `${formatPostDate(post.date)} · ${label}`, date: post.date, hero: post.hero, art: post.art })) }));
 
 /** One section of a component's Overview (its live playground), without its heading: what a post shows beside its text. */
 function overviewSection(overview: string, key: string): string {

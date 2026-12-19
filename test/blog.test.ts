@@ -3,7 +3,7 @@ import { handleRequest } from '../server';
 import { blogFeed, blogGroups, blogHref, blogPosts, renderPost, type BlogPost } from '../src/server/blog';
 
 const get = (path: string) => handleRequest(new Request(`http://localhost${path}`));
-const post = (source: string): BlogPost => ({ slug: 'test', title: 'Test', date: '2026-12-19', summary: 'S', kind: 'post', author: 'md3.io', source });
+const post = (source: string): BlogPost => ({ slug: 'test', title: 'Test', date: '2026-12-19', summary: 'S', kind: 'post', category: 'engineering', author: 'md3.io', source });
 const overview = '<section class="property-section" aria-labelledby="property-variant"><div class="property-section__heading"><h3>Variant</h3><div></div></div><div class="stage">V</div></section>'
   + '<section class="property-section" aria-labelledby="property-link"><div class="property-section__heading"><h3>Link</h3><div></div></div><div class="stage">L</div></section>';
 
@@ -18,10 +18,12 @@ describe('Blog', () => {
     expect(blogPosts.map(item => item.date)).toEqual([...blogPosts.map(item => item.date)].sort().reverse());
   });
 
-  test('lists the posts by year, each card with its date and kind', () => {
-    const items = blogGroups().flatMap(group => group.items);
-    expect(items.map(item => item.href)).toEqual(blogPosts.map(blogHref));
-    expect(items.every(item => / · (Release notes|Post)$/.test(item.kicker))).toBe(true);
+  test('lists every post once, by category, each card with its date and category', () => {
+    const groups = blogGroups();
+    const items = groups.flatMap(group => group.items);
+    expect(items.map(item => item.href).sort()).toEqual(blogPosts.map(blogHref).sort());
+    for (const group of groups) expect(group.items.every(item => item.kicker.endsWith(` · ${group.label}`))).toBe(true);
+    expect(groups.map(group => group.id)).toEqual([...new Set(groups.map(group => group.id))]);
   });
 
   test('serves the list, each post and the feed', async () => {

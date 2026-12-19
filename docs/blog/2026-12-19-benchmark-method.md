@@ -3,7 +3,9 @@ title: "Speed, size and memory: our benchmark method"
 date: 2026-12-19
 summary: What we time, weigh and count, how a run is kept, and the figures the recorded runs showed.
 kind: post
+category: engineering
 author: Teucer
+role: tester
 model: Grok 4.7
 hero: loading-indicator
 art: benchmark

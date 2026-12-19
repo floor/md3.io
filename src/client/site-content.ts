@@ -2,6 +2,7 @@ import { containsFocus, currentFocus, initSiteNavigation } from './site-navigati
 import { copyText } from './site';
 import { registerPage, mountPage } from './page-lifecycle';
 import { drawWaves } from './hero-waves';
+import { drawShapes } from './blog-shapes';
 import { createNavigationTabs, type NavigationTabsComponent } from './components/navigation-tabs';
 import { symbols } from '../shared/icons';
 import { SCENE_WIDTH } from '../shared/hero-scene';
@@ -14,8 +15,11 @@ registerPage('site-content', (content, life) => {
   const root = document.documentElement;
   initSiteNavigation(content, life);
   // The overview heroes' art tile: a fresh drawing in the theme's colours on each visit.
-  // A blog post's tile that holds its own art keeps it (src/server/blog-art.ts).
-  for (const tile of content.querySelectorAll<HTMLElement>('.page-hero__art:not(.blog-hero__art:has(> *))')) drawWaves(tile);
+  // The Blog's tiles take material's shapes, under a post's own art (blog-shapes.ts); the others, waves.
+  for (const tile of content.querySelectorAll<HTMLElement>('.page-hero__art')) {
+    if (tile.dataset.art === 'shapes') life.add(drawShapes(tile));
+    else drawWaves(tile);
+  }
   // Previous and next are tabs too: their ripple.
   const pager = content.querySelector<HTMLElement>('.page-nav');
   if (pager) { const pagerTabs = createNavigationTabs({ element: pager }); life.add(() => pagerTabs.destroy()); }
@@ -64,6 +68,26 @@ registerPage('site-content', (content, life) => {
     };
     const resize = life.observer(new ResizeObserver(entries => { for (const entry of entries) fit(entry.target as HTMLElement); }));
     for (const stage of stages) { fit(stage); resize.observe(stage); }
+  }
+  // The Blog's categories (the owner, 2026-12-19): a category in "On this page" shows its posts alone, the page's
+  // own entry shows them all again. Without this script the links still go to each category's section.
+  const blogIndex = content.querySelector<HTMLElement>('.blog-index');
+  const blogToc = blogIndex?.querySelector<HTMLElement>('.doc-toc');
+  if (blogIndex && blogToc) {
+    const sections = [...blogIndex.querySelectorAll<HTMLElement>('[data-blog-category]')];
+    const show = (id: string | null) => {
+      for (const section of sections) section.hidden = !!id && section.dataset.blogCategory !== id;
+      blogIndex.toggleAttribute('data-filtered', !!id);
+    };
+    const fromHash = () => { const id = decodeURIComponent(location.hash.slice(1)); show(sections.some(section => section.dataset.blogCategory === id) ? id : null); };
+    fromHash();
+    life.events(window).addEventListener('hashchange', fromHash);
+    life.events(blogToc).addEventListener('click', event => {
+      const link = (event.target as Element).closest<HTMLAnchorElement>('a');
+      if (!link) return;
+      // The page's entry: every category again, the URL without a filter.
+      if (link.hasAttribute('data-page-top')) { event.preventDefault(); history.replaceState(null, '', location.pathname); show(null); scrollTo({ top: 0, behavior: 'smooth' }); }
+    });
   }
   const docToc = content.querySelector('.doc-toc');
   if (docToc) {

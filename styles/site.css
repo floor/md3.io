@@ -544,5 +544,14 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 .blog-art--benchmark m-progress { width: 100%; max-width: 280px; }
 .blog-art--first-use m-list { width: 100%; max-width: 340px; border-radius: 16px; overflow: hidden; background: var(--mtrl-sys-color-surface-container-lowest); }
 .blog-art--teams m-chips { justify-content: center; max-width: 360px; }
-/* In a post's hero the art fills the tile: no stage of its own. */
-.blog-hero__art > .catalog-visual--blog-art { background: none; height: auto; width: 100%; }
+/* In a post's hero the art stands on a surface over the shapes, as a card would. */
+.blog-hero__art > .catalog-visual { background: var(--mtrl-sys-color-surface-container-low); border-radius: 28px; height: auto; min-height: 200px; width: min(100%, 420px); padding: 32px; box-sizing: border-box; box-shadow: var(--mtrl-sys-elevation-level2, 0 2px 6px rgb(0 0 0 / 0.15)); }
+/* The Blog's shapes (src/client/blog-shapes.ts) fill the tile, under a post's own art. */
+.blog-shapes { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.blog-hero__art > :not(.blog-shapes) { position: relative; z-index: 1; }
+/* The Blog's list (the owner, 2026-12-19, after m3.material.io/blog): its cards two by two, "On this page" beside. */
+.page-wrap > .page-hero + .blog-index > .blog-index__main { padding-top: clamp(48px, 7cqi, 96px); min-width: 0; }
+.blog-index .docs-group + .docs-group { margin-top: 48px; }
+.blog-index .docs-group > h2 { font-size: clamp(32px, 5vw, 52px); font-weight: 500; line-height: 1.15; margin: 0 0 24px; }
+@container (min-width: 580px) { .blog-grid.docs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
+.blog-grid .doc-card--post .catalog-visual { height: 240px; }
