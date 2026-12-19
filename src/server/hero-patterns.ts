@@ -4,7 +4,7 @@
 // src/client/blog-shapes.ts (M3 shapes) and src/client/hero-waves.ts (Layers).
 import { docCard } from './catalog';
 import { highlightCode } from './content';
-import { renderPlaygrounds } from '../client/components/playground/render';
+import { controlsScript, renderPlaygrounds, type PlaygroundControl, type PlaygroundControls } from '../client/components/playground/render';
 
 const escape = (text: string) => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 type Attributes = Record<string, string>;
@@ -139,13 +139,48 @@ const art = (attributes: Attributes, slot = false) => `<div${slot ? ' slot="medi
 // The markup that draws a pattern: a tile and its attributes.
 const markup = (attributes: Attributes) => `<div class="mtrl-pattern" aria-hidden="true"${Object.entries(attributes).map(([key, value]) => ` data-${key}="${escape(value)}"`).join('')}></div>`;
 const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// Each group's Tune controls (the owner, 2026-12-19): its kinds, its colour sets (the first kind's variations, each
+// set once), the parameters its family reads (hero-waves.ts, blog-shapes.ts) and the seed. Written once per page.
+const COLOUR_KEYS = ['roles', 'colors', 'palette'];
+const SEED: PlaygroundControl = { label: 'Seed', kind: 'text', attribute: 'data-seed' };
+const PARAMETERS: Record<string, PlaygroundControl[]> = {
+  layers: [
+    { label: 'Waves', kind: 'range', attribute: 'data-waves', min: 1, max: 16, initial: 7 },
+    { label: 'Darker layers behind', kind: 'range', attribute: 'data-depth', min: 0, max: 8, initial: 3 },
+    { label: 'Points per wave', kind: 'range', attribute: 'data-points', min: 2, max: 16, initial: 8, pair: true },
+    { label: 'Amplitude', kind: 'range', attribute: 'data-amplitude', min: 0, max: 200, step: 4, initial: 64, pair: true },
+    { label: 'Gradients', kind: 'toggle', attribute: 'data-gradient', on: 'on' },
+  ],
+  shapes: [{ label: 'Density', kind: 'range', attribute: 'data-density', min: 0.4, max: 2, step: 0.1, initial: 1 }],
+};
+const controlsFor = (group: Group): PlaygroundControls => {
+  const names = [...new Set(group.subgroups.flatMap(sub => Object.keys(sub.base)))];
+  const kinds = group.subgroups.map(sub => ({ label: sub.title, set: Object.fromEntries(names.map(name => [`data-${name}`, sub.base[name] ?? null])) }));
+  const seen = new Set<string>();
+  const colours = group.subgroups[0]!.variations.flatMap(variation => {
+    const set = Object.fromEntries(COLOUR_KEYS.map(name => [`data-${name}`, variation.attributes[name] ?? null]));
+    const id = JSON.stringify(set);
+    if (seen.has(id)) return [];
+    seen.add(id);
+    return [{ label: variation.name, set }];
+  });
+  return { target: '.mtrl-pattern', items: [
+    { label: group.slug === 'shapes' ? 'Layout' : 'Kind', kind: 'select', options: kinds },
+    { label: 'Colours', kind: 'select', options: colours },
+    ...PARAMETERS[group.slug] ?? [],
+    SEED,
+  ] };
+};
+const controlsId = (group: Group) => `pattern-controls-${group.slug}`;
+
 // Each tile is a playground (the owner, 2026-12-19: the component playground renders the patterns): the tile, its
 // markup as its code, editable (an attribute edited redraws it, pattern-draw.ts), and its own light or dark mode.
-const tile = (base: Attributes, variation: Variation) => {
+const tile = (group: Group, base: Attributes, variation: Variation) => {
   const all = { ...base, ...variation.attributes };
   const block = renderPlaygrounds({ id: `pattern-${slug(Object.values(base).join('-'))}`, slug: 'pattern', values: [{
     key: slug(variation.name), name: `${variation.name.toLowerCase()} pattern`, background: 'none',
     figure: `<div class="pattern-figure">${art(all)}</div>`, codes: [{ framework: 'html', html: highlightCode(markup(all), 'xml') }],
+    tools: { controls: { ref: controlsId(group) } },
   }] });
   return `<figure class="hero-patterns__item">${block}<figcaption><strong>${escape(variation.name)}</strong> ${Object.entries(all).map(([key, value]) => `<code>${escape(key)}=${escape(value)}</code>`).join(' ')}</figcaption></figure>`;
 };
@@ -162,8 +197,8 @@ export function patternsGroup(slug: string) {
   if (!group) return null;
   return {
     title: group.title, summary: group.summary,
-    html: group.subgroups.map(sub => `<section class="hero-patterns__group"><h2 id="${sub.id}"><a href="/styles/patterns/${group.slug}/${sub.id}/">${escape(sub.title)}</a></h2><p>${escape(sub.summary)}</p>`
-      + `<div class="hero-patterns">${sub.variations.map(variation => tile(sub.base, variation)).join('')}</div></section>`).join(''),
+    html: controlsScript(controlsId(group), controlsFor(group)) + group.subgroups.map(sub => `<section class="hero-patterns__group"><h2 id="${sub.id}"><a href="/styles/patterns/${group.slug}/${sub.id}/">${escape(sub.title)}</a></h2><p>${escape(sub.summary)}</p>`
+      + `<div class="hero-patterns">${sub.variations.map(variation => tile(group, sub.base, variation)).join('')}</div></section>`).join(''),
     toc: group.subgroups.map(sub => ({ id: sub.id, title: sub.title })),
   };
 }
@@ -175,7 +210,7 @@ export function patternsSubgroup(slug: string, id: string) {
   if (!group || !sub) return null;
   return {
     title: sub.title, summary: sub.summary, group: group.title,
-    html: `<div class="hero-patterns hero-patterns--large">${sub.variations.map(variation => tile(sub.base, variation)).join('')}</div>`,
+    html: `${controlsScript(controlsId(group), controlsFor(group))}<div class="hero-patterns hero-patterns--large">${sub.variations.map(variation => tile(group, sub.base, variation)).join('')}</div>`,
   };
 }
 
