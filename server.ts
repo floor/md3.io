@@ -708,10 +708,10 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
   else if (path === '/styles/color-lab/') response = page(path, 'Colour Lab — material', styleDescription('/styles/color-lab/'), 'styles-color-lab', { seeds: LAB_SEEDS, variants: LAB_VARIANTS, samples: LAB_SAMPLES, roleGroups: LAB_ROLE_GROUPS });
   else if (path === '/styles/typography/') response = page(path, 'Typography — material', styleDescription('/styles/typography/'), 'styles-typography', { typescale, unloadedFonts, mtrlVersion, roleUsage, fontWeights, components, themeBase });
   // Shape: an overview and a page per part, laid out as the patterns are (src/server/shape-page.ts).
-  else if (path === '/styles/shape/') response = page(path, 'Shape — material', styleDescription('/styles/shape/'), 'document', { title: 'Shape', heading: '<h1>Shape</h1>', lead: 'Shape draws the eye, shows what changed and gives a product its character. Material 3 builds it from a corner radius scale, a library of 35 shapes, and shape morphing.', art: 'collage', html: shapeOverview().html, playground: null });
+  else if (path === '/styles/shape/') response = page(path, 'Shape — material', styleDescription('/styles/shape/'), 'document', { title: 'Shape', heading: '<h1>Shape</h1>', lead: 'Shape draws the eye, shows what changed and gives a product its character. Material 3 builds it from a corner radius scale, a library of 35 shapes, and shape morphing.', html: shapeOverview().html, playground: null });
   else if (/^\/styles\/shape\/[a-z-]+\/$/.test(path) && shapeSection(path.split('/')[3]!)) {
     const part = shapeSection(path.split('/')[3]!)!;
-    response = page(path, `${part.title} — Shape — material`, part.summary, 'document', { title: part.title, heading: `<h1>${part.title}</h1>`, lead: part.summary, art: 'collage', html: part.html, toc: part.toc, playground: null });
+    response = page(path, `${part.title} — Shape — material`, part.summary, 'document', { title: part.title, heading: `<h1>${part.title}</h1>`, lead: part.summary, html: part.html, toc: part.toc, playground: null });
   }
   // The specs matrix (FLO-1607): hidden until the owner approves it (src/shared/visibility.ts).
   // Specs (FLO-1607), hidden until the owner approves it (src/shared/visibility.ts): the dedicated page
@@ -752,7 +752,7 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
   }
   // The Blog (src/server/blog.ts): the list, each post, and the RSS feed.
   // The patterns (not only for headers, the owner, 2026-12-19): an overview, then a page per group (src/server/hero-patterns.ts). Hidden with Styles.
-  else if (path === '/styles/patterns/' && stylesPublic) response = page(path, 'Patterns — material', 'Patterns drawn from material\'s shapes and the theme\'s colours, by group.', 'document', { title: 'Patterns', heading: '<h1>Patterns</h1>', lead: `Patterns drawn from material's shapes and the theme's colours, for a page's header, a card's media or a background, in ${PATTERN_GROUPS.length} groups. Each tile is drawn anew on each visit.`, html: patternsOverview().html, playground: null });
+  else if (path === '/styles/patterns/' && stylesPublic) response = page(path, 'Patterns — material', 'Patterns drawn from material\'s shapes and the theme\'s colours, by group.', 'document', { title: 'Patterns', heading: '<h1>Patterns</h1>', lead: `Patterns drawn from material's shapes and the theme's colours, for a page's header, a card's media or a background, in ${PATTERN_GROUPS.length} groups. Each tile is the same drawing on every visit.`, html: patternsOverview().html, playground: null });
   else if (/^\/styles\/patterns\/[a-z0-9]+\/$/.test(path) && stylesPublic && patternsGroup(path.split('/')[3]!)) {
     const group = patternsGroup(path.split('/')[3]!)!;
     response = page(path, `${group.title} — Patterns — material`, group.summary, 'document', { title: group.title, heading: `<h1>${group.title}</h1>`, lead: `${group.summary} The attributes under a tile make it.`, html: group.html, toc: group.toc, playground: null });

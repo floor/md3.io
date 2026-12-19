@@ -3,7 +3,7 @@
 // drawn once (still, like every header pattern) with WebGL and no library. Each scene's composition (where its forms
 // stand, their sizes, turns and colours) is chosen here, in TypeScript, to fill the tile; the shader only draws it.
 // One shared WebGL canvas renders each tile in turn, then the picture is copied to the tile's own canvas, so a page with
-// many tiles holds one WebGL context. Each draw takes a new composition; data-seed keeps one.
+// many tiles holds one WebGL context. One composition per scene, seeded by its name; data-seed picks another.
 //   data-shape="melt"      soft forms melting into one another, their colours blending where they meet
 //              "folds"     a cloth of gentle folds, shaded from one colour to the next by height
 //              "links"     a chain of interlocking rings over the floor
@@ -330,7 +330,8 @@ export function drawScene(tile: HTMLElement, scene: ThreeD): () => void {
   canvas.className = 'blog-shapes';
   canvas.setAttribute('aria-hidden', 'true');
   tile.prepend(canvas);
-  const random = tile.dataset.seed ? seeded([...tile.dataset.seed].reduce((sum, c) => (sum * 31 + c.charCodeAt(0)) | 0, 7)) : Math.random;
+  // The same drawing on every visit (the owner, 2026-12-19): the scene's name is the seed when the tile names none.
+  const random = seeded([...(tile.dataset.seed ?? scene)].reduce((sum, c) => (sum * 31 + c.charCodeAt(0)) | 0, 7));
   const query = new URLSearchParams(location.search);
   const roles = (query.get('hero-roles') ?? tile.dataset.roles ?? 'primary-container,tertiary-container,secondary-container').split(',');
   // A bold set: its field as the floor; its main, accent and first extra colours as the forms; its dark one as the deep.

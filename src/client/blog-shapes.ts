@@ -2,6 +2,7 @@
 // Expressive shapes, material's own (material/core/shapes), scattered over the tile in the theme's colours. Still
 // (the owner: motion beside the text disturbs the reading). A post's own art stands over them.
 import { materialShape, type MaterialShapeName } from 'material/core/shapes';
+import { source } from './hero-waves';
 import { watchTheme } from './theme-watch';
 
 const NAMES: MaterialShapeName[] = ['cookie9Sided', 'flower', 'clover4Leaf', 'pill', 'softBurst', 'sunny', 'gem', 'cookie4Sided', 'puffy', 'arch', 'clover8Leaf', 'heart', 'pentagon', 'oval'];
@@ -28,11 +29,11 @@ interface Piece { name: MaterialShapeName; x: number; y: number; size: number; a
 export const SHAPE_LAYOUTS = ['scattered', 'tiles', 'orbit'] as const;
 export type ShapeLayout = (typeof SHAPE_LAYOUTS)[number];
 let roles: readonly string[] = ROLES;
-const role = () => roles[Math.floor(Math.random() * roles.length)]!;
-const shuffled = () => [...NAMES].sort(() => Math.random() - 0.5);
+const role = () => roles[Math.floor(random() * roles.length)]!;
+const shuffled = () => [...NAMES].sort(() => random() - 0.5);
 
 /** scattered: pieces on a jittered grid, of mixed sizes and turns. tiles: a tidy grid, one size, upright, the
- *  colours alternating. orbit: one large shape, smaller ones around it on two rings. A new draw on each visit. */
+ *  colours alternating. orbit: one large shape, smaller ones around it on two rings. The same drawing on every visit, seeded by the layout's name; data-seed picks another. */
 function layout(pattern: ShapeLayout, width: number, height: number, density = 1): Piece[] {
   const names = shuffled();
   const pieces: Piece[] = [];
@@ -41,7 +42,7 @@ function layout(pattern: ShapeLayout, width: number, height: number, density = 1
     pieces.push({ name: names[0]!, x: cx, y: cy, size: base * 0.5, angle: 0, role: roles[0]! });
     for (const [ring, many, size] of [[0.4, 8, 0.17], [0.7, 12, 0.13]] as const) {
       const count = Math.round(many * density);
-      const turn = Math.random() * Math.PI * 2;
+      const turn = random() * Math.PI * 2;
       for (let index = 0; index < count; index++) {
         const a = turn + (index / count) * Math.PI * 2;
         pieces.push({ name: names[(pieces.length) % names.length]!, x: cx + Math.cos(a) * base * ring * (width / base > 1.3 ? 1.5 : 1), y: cy + Math.sin(a) * base * ring, size: base * size, angle: 0, role: role() });
@@ -60,13 +61,16 @@ function layout(pattern: ShapeLayout, width: number, height: number, density = 1
     }
     pieces.push({
       name: names[pieces.length % names.length]!,
-      x: (column + 0.5) * w + (Math.random() - 0.5) * w * 0.35,
-      y: (row + 0.5) * h + (Math.random() - 0.5) * h * 0.35,
-      size: Math.min(w, h) * (0.55 + Math.random() * 0.6), angle: Math.random() * Math.PI * 2, role: role(),
+      x: (column + 0.5) * w + (random() - 0.5) * w * 0.35,
+      y: (row + 0.5) * h + (random() - 0.5) * h * 0.35,
+      size: Math.min(w, h) * (0.55 + random() * 0.6), angle: random() * Math.PI * 2, role: role(),
     });
   }
   return pieces;
 }
+
+// Seeded per drawing (drawShapes sets it): the same drawing on every visit (the owner, 2026-12-19).
+let random: () => number = Math.random;
 
 /** Draws the shapes in the tile, under whatever it holds. Returns a cleanup. */
 export function drawShapes(tile: HTMLElement): () => void {
@@ -92,7 +96,7 @@ export function drawShapes(tile: HTMLElement): () => void {
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    if (!pieces.length) { roles = tile.dataset.roles?.split(',') ?? ROLES; pieces = layout(pattern, width, height, Number(tile.dataset.density) || 1); }
+    if (!pieces.length) { random = source(new URLSearchParams(location.search).get('hero-seed') ?? tile.dataset.seed ?? `shapes-${pattern}`); roles = tile.dataset.roles?.split(',') ?? ROLES; pieces = layout(pattern, width, height, Number(tile.dataset.density) || 1); }
     paint();
   };
   const paint = () => {

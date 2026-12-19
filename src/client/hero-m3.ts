@@ -1,8 +1,8 @@
 // The M3 Design group of header patterns (the owner, 2026-12-19, after the headers of Material Design 3's own site,
 // m3.material.io): bold, flat compositions, a field and a few strong forms. Each kind is measured off one of those
 // headers (its forms' places, sizes and angles as shares of the tile) and drawn our own way, with material's shapes
-// (material/core/shapes) where a form is one. Still, like every header pattern; a new draw on each visit (a mirror,
-// small shifts), the same draw on a resize or a theme change.
+// (material/core/shapes) where a form is one. Still, like every header pattern, and the same drawing on every visit
+// (the owner, 2026-12-19): its small shifts and mirror are seeded by the kind's name; data-seed picks another.
 //   data-shape="meet"      two forms taller than the tile, their curved edges almost touching (after Android)
 //              "arrows"    rows of arrows: a tall tail, a narrow stem, a tall head (after Flutter)
 //              "flow"      a broad band of changing width winding down the middle (after Web)
@@ -16,6 +16,7 @@
 //                          the same whatever the theme
 import type { MaterialShapeName } from 'material/core/shapes';
 import { pathOf } from './blog-shapes';
+import { source } from './hero-waves';
 import { watchTheme } from './theme-watch';
 
 export const M3_SCENES = ['meet', 'arrows', 'flow', 'focus', 'collage', 'pods', 'stroke', 'nest', 'cluster', 'splash', 'spine', 'bloom', 'valley', 'drop', 'split', 'beads'] as const;
@@ -57,7 +58,9 @@ const luminance = (context: CanvasRenderingContext2D, colour: string): number =>
   const [r, g, b] = [0, 2, 4].map(at => parseInt(hex.slice(at, at + 2), 16) / 255);
   return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
 };
-const between = (low: number, high: number) => low + Math.random() * (high - low);
+// Seeded per drawing (drawM3 sets it): the same drawing on every visit (the owner, 2026-12-19).
+let random: () => number = Math.random;
+const between = (low: number, high: number) => low + random() * (high - low);
 const jitter = (amount: number) => between(-amount, amount);
 
 type Draw = (c: CanvasRenderingContext2D, w: number, h: number, colour: (index: number) => string) => void;
@@ -136,7 +139,7 @@ const mirrored = (c: CanvasRenderingContext2D, w: number, flip: boolean) => { if
 // Each scene's choices are made once, at its first draw, so a resize or a theme change draws the same picture.
 export const m3Scenes: Record<M3Scene, () => Draw> = {
   meet: () => {
-    const flip = Math.random() < 0.5, lean = jitter(0.05);
+    const flip = random() < 0.5, lean = jitter(0.05);
     return (c, w, h, colour) => {
       c.save(); mirrored(c, w, flip);
       c.fillStyle = colour(DARK); c.fillRect(0, 0, w, h);
@@ -147,7 +150,7 @@ export const m3Scenes: Record<M3Scene, () => Draw> = {
     };
   },
   arrows: () => {
-    const flip = Math.random() < 0.5, dx = Math.random(), dy = between(0.08, 0.18);
+    const flip = random() < 0.5, dx = random(), dy = between(0.08, 0.18);
     // One arrow, pointing to +x, its tail at x = 0, in heights: a tail block, a stem a third as tall, a head.
     const B = 0.28, S = 0.25, L = 0.27, H = 0.65, T = 0.2;
     const outline: Point[] = [[0, -H / 2], [B, -H / 2], [B, -T / 2], [B + S, -T / 2], [B + S, -H / 2], [B + S + L, 0], [B + S, H / 2], [B + S, T / 2], [B, T / 2], [B, H / 2], [0, H / 2]];
@@ -164,7 +167,7 @@ export const m3Scenes: Record<M3Scene, () => Draw> = {
     };
   },
   flow: () => {
-    const flip = Math.random() < 0.5, dx = jitter(0.03), dy = jitter(0.02), move = (points: Point[]) => points.map(([x, y]) => [x + dx, y + dy] as Point);
+    const flip = random() < 0.5, dx = jitter(0.03), dy = jitter(0.02), move = (points: Point[]) => points.map(([x, y]) => [x + dx, y + dy] as Point);
     // Few points, so its edges are long smooth curves: a narrow neck at the top, a shoulder to the right, a hip to the left.
     const band = move([[0.43, -0.12], [0.45, 0.17], [0.37, 0.46], [0.3, 0.66], [0.4, 0.83], [0.48, 1.12],
       [0.65, 1.12], [0.615, 0.8], [0.68, 0.53], [0.745, 0.34], [0.67, 0.2], [0.565, 0.15], [0.545, -0.12]]);
@@ -179,7 +182,7 @@ export const m3Scenes: Record<M3Scene, () => Draw> = {
     };
   },
   focus: () => {
-    const flip = Math.random() < 0.5, play = Math.random() < 0.35, angle = between(0, Math.PI), burst: MaterialShapeName = Math.random() < 0.5 ? 'softBurst' : 'verySunny';
+    const flip = random() < 0.5, play = random() < 0.35, angle = between(0, Math.PI), burst: MaterialShapeName = random() < 0.5 ? 'softBurst' : 'verySunny';
     const round = Array.from({ length: 10 }, (_, i) => { const a = i / 10 * Math.PI * 2, r = 0.44 * between(0.98, 1.02); return [Math.cos(a) * r, Math.sin(a) * r] as Point; });
     // The field's outline, its four corners cut by shallow curves.
     const field: Point[] = [[-0.02, 0.2], [0.14, 0.06], [0.32, -0.02], [0.62, -0.03], [0.88, -0.01], [1.02, 0.14], [1.03, 0.5], [1.02, 0.82], [0.8, 1.02], [0.45, 1.03], [0.16, 1.02], [-0.02, 0.9], [-0.03, 0.5]];
@@ -198,7 +201,7 @@ export const m3Scenes: Record<M3Scene, () => Draw> = {
     };
   },
   collage: () => {
-    const flip = Math.random() < 0.5;
+    const flip = random() < 0.5;
     // x, y as shares of the width and the height, size as a share of the height, the shape, its colour, its turn.
     const slots: [number, number, number, MaterialShapeName, number, number][] = [
       [0.12, 0.2, 0.58, 'bun', MAIN, -0.5],
@@ -218,7 +221,7 @@ export const m3Scenes: Record<M3Scene, () => Draw> = {
     };
   },
   pods: () => {
-    const flip = Math.random() < 0.5;
+    const flip = random() < 0.5;
     // x, y as shares of the width and the height; length and thickness as shares of the height; the tilt.
     const pods = [[0.14, 0.14, 0.62, 0.27, -0.08], [0.5, 0.03, 0.72, 0.3, -0.15], [0.82, 0.1, 0.5, 0.28, -0.6], [0.07, 0.58, 0.55, 0.3, 0.5], [0.32, 0.41, 0.7, 0.33, -0.45],
       [0.63, 0.3, 0.5, 0.27, 0.35], [0.95, 0.36, 0.48, 0.32, 0.1], [0.71, 0.7, 0.9, 0.42, 0.12], [0.38, 0.84, 0.7, 0.32, 0.55], [0.1, 0.95, 0.42, 0.2, -0.15], [0.9, 1.02, 0.5, 0.25, -0.05]]
@@ -237,7 +240,7 @@ export const m3Scenes: Record<M3Scene, () => Draw> = {
     };
   },
   stroke: () => {
-    const flip = Math.random() < 0.5;
+    const flip = random() < 0.5;
     // The gesture's path, as shares of the width and the height: down to a heavy bottom-left belly, then two peaks.
     const path = ([[0.22, 0.17], [0.17, 0.45], [0.12, 0.8], [0.145, 0.92], [0.21, 0.84], [0.33, 0.55], [0.44, 0.24], [0.475, 0.5], [0.52, 0.72], [0.62, 0.45], [0.68, 0.1]] as Point[])
       .map(([x, y]) => [x + jitter(0.01), y + jitter(0.02)] as Point);
@@ -256,7 +259,7 @@ export const m3Scenes: Record<M3Scene, () => Draw> = {
     };
   },
   nest: () => {
-    const flip = Math.random() < 0.5, dx = jitter(0.02), dy = jitter(0.02), move = (points: Point[]) => points.map(([x, y]) => [x + dx, y + dy] as Point);
+    const flip = random() < 0.5, dx = jitter(0.02), dy = jitter(0.02), move = (points: Point[]) => points.map(([x, y]) => [x + dx, y + dy] as Point);
     // A field holding one large rounded form, which holds an egg; a leaf, a dot and a strip with its own blob at the edges.
     const big = move([[-0.15, 0.2], [0, 0.167], [0.2, 0.128], [0.42, 0.104], [0.62, 0.108], [0.765, 0.135], [0.838, 0.28], [0.862, 0.55], [0.845, 0.82], [0.8, 1.2], [-0.15, 1.2]]);
     const leaf = move([[-0.1, 0.3], [0.08, 0.266], [0.19, 0.28], [0.256, 0.36], [0.24, 0.46], [0.15, 0.52], [0.02, 0.535], [-0.1, 0.53]]);
@@ -276,7 +279,7 @@ export const m3Scenes: Record<M3Scene, () => Draw> = {
     };
   },
   cluster: () => {
-    const flip = Math.random() < 0.5;
+    const flip = random() < 0.5;
     // Five shapes overlapping in a loose heap, each its own colour, back to front; x a share of the width, y and size of the height.
     const forms: [MaterialShapeName, number, number, number, number, number][] = [
       ['circle', 0.84, 0.64, 0.58, DARK, 0],
@@ -294,7 +297,7 @@ export const m3Scenes: Record<M3Scene, () => Draw> = {
     };
   },
   splash: () => {
-    const flip = Math.random() < 0.5, phase = () => between(0, Math.PI * 2);
+    const flip = random() < 0.5, phase = () => between(0, Math.PI * 2);
     const outer: Wave[] = [[5, 0.06, phase()], [3, 0.035, phase()], [8, 0.02, phase()]];
     const inner: Wave[] = [[4, 0.3, phase()], [3, 0.05, phase()], [7, 0.03, phase()]];
     const corners = [[0, 0, 0.09, 0.24], [0, 0.95, 0.07, 0.3], [0.86, -0.02, 0.06, 0.08], [1, 0.82, 0.09, 0.34]].map(([x, y, rx, ry]) => [x!, y!, rx! * between(0.85, 1.15), ry! * between(0.85, 1.15)]);
@@ -309,7 +312,7 @@ export const m3Scenes: Record<M3Scene, () => Draw> = {
     };
   },
   spine: () => {
-    const flip = Math.random() < 0.5, centre = 0.5 + jitter(0.03);
+    const flip = random() < 0.5, centre = 0.5 + jitter(0.03);
     // Each side a run of rounded lobes down the tile, the two sides out of step; reach as a share of the height.
     const side = () => {
       const lobes: [number, number, number][] = []; let y = -0.08;
@@ -336,7 +339,7 @@ export const m3Scenes: Record<M3Scene, () => Draw> = {
     };
   },
   bloom: () => {
-    const turn = between(0, Math.PI), name: MaterialShapeName = Math.random() < 0.6 ? 'flower' : Math.random() < 0.5 ? 'clover4Leaf' : 'softBoom';
+    const turn = between(0, Math.PI), name: MaterialShapeName = random() < 0.6 ? 'flower' : random() < 0.5 ? 'clover4Leaf' : 'softBoom';
     return (c, w, h, colour) => {
       c.fillStyle = colour(EXTRA2); c.fillRect(0, 0, w, h);
       c.fillStyle = colour(ACCENT); c.beginPath(); c.ellipse(-0.05 * w, h / 2, 0.2 * w, 0.62 * h, 0, 0, Math.PI * 2); c.fill();
@@ -363,7 +366,7 @@ export const m3Scenes: Record<M3Scene, () => Draw> = {
     };
   },
   drop: () => {
-    const flip = Math.random() < 0.5, dx = jitter(0.04), lift = jitter(0.04);
+    const flip = random() < 0.5, dx = jitter(0.04), lift = jitter(0.04);
     // Two broad shoulders meeting under a thin stem that reaches the top edge.
     const outline = ([[-0.15, 1.2], [-0.05, 0.56], [0.08, 0.42], [0.23, 0.34], [0.36, 0.36], [0.44, 0.42], [0.468, 0.3], [0.478, 0.15], [0.466, -0.15],
       [0.556, -0.15], [0.54, 0.15], [0.55, 0.3], [0.58, 0.42], [0.66, 0.36], [0.78, 0.34], [0.92, 0.42], [1.05, 0.6], [1.15, 1.2]] as Point[])
@@ -376,7 +379,7 @@ export const m3Scenes: Record<M3Scene, () => Draw> = {
     };
   },
   split: () => {
-    const flip = Math.random() < 0.5, swell = between(0.95, 1.05);
+    const flip = random() < 0.5, swell = between(0.95, 1.05);
     return (c, w, h, colour) => {
       c.save(); mirrored(c, w, flip);
       // One half: a tall ellipse cut by the top and the bottom edges, within its half.
@@ -399,7 +402,7 @@ export const m3Scenes: Record<M3Scene, () => Draw> = {
     };
   },
   beads: () => {
-    const flip = Math.random() < 0.5;
+    const flip = random() < 0.5;
     // Three large lobes, pinched where they meet; sizes in heights, from the left edge.
     const lobes = [[0.11, 0.51, 0.32, 0.4], [0.536, 0.5, 0.256, 0.43], [0.96, 0.5, 0.232, 0.42]].map(([x, y, rx, ry]) => [x! + jitter(0.02), y! + jitter(0.015), rx! * between(0.96, 1.04), ry! * between(0.97, 1.03)]);
     // Then a string of small beads to the far edge, along a thin line.
@@ -434,6 +437,8 @@ export function drawM3(tile: HTMLElement, scene: M3Scene): () => void {
   const palette = query.get('hero-palette') ?? tile.dataset.palette ?? 'a';
   const colorful = (query.get('hero-colors') ?? tile.dataset.colors) === 'colorful' ? COLORFUL[palette] ?? COLORFUL.violet! : null;
   const roles = PALETTES[palette] ?? PALETTES.a!;
+  const seed = query.get('hero-seed') ?? tile.dataset.seed ?? scene;
+  random = source(seed);
   const draw = m3Scenes[scene]();
   const paint = () => {
     const { width, height } = tile.getBoundingClientRect();
@@ -448,6 +453,7 @@ export function drawM3(tile: HTMLElement, scene: M3Scene): () => void {
     // than the field stays darker, and a light accent turns dark. The fallback after | follows the mode by itself.
     const light = luminance(context, value('surface')) > 0.5;
     const role = (names: string) => names.split('|').map((name, index) => value(index === 0 && light ? mirror(name) : name)).find(Boolean) || '#888';
+    random = source(`${seed}:paint`);
     draw(context, width, height, index => colorful ? colorful[index]! : role(roles[index]!));
   };
   paint();

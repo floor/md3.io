@@ -9,7 +9,7 @@
 //   data-depth="3"                      how many back waves are darkened
 //   data-points="4-8"                   points per wave, a range
 //   data-amplitude="32-64"              how far a point strays from its line, a range
-//   data-seed="md3"                     the same drawing on every visit (otherwise new each time)
+//   data-seed="md3"                     the drawing's seed (by default the shape's name: one drawing, every visit)
 //   data-gradient="on"                  gradients between two roles instead of flat fills (off by default)
 //   data-shape="rings"                  waves (diagonal bands), swell (rolling hills), blobs, dunes,
 //                                       rings, petals, ribbons or pebbles
@@ -46,7 +46,7 @@ export const WAVES_DEFAULTS: WavesOptions = {
 type Point = { x: number; y: number };
 
 /** A seeded random source (mulberry32 over a string hash), or Math.random. */
-function source(seed?: string): () => number {
+export function source(seed?: string): () => number {
   if (seed === undefined) return Math.random;
   let state = [...seed].reduce((hash, char) => Math.imul(hash ^ char.charCodeAt(0), 2654435761), 2166136261) >>> 0;
   return () => {
@@ -221,7 +221,8 @@ function shapePath(shape: WavesShape, i: number, count: number, steps: number, s
 /** The same still drawing on the server and in the browser, with theme colours left as CSS roles. */
 export function wavesMarkup(options: WavesOptions): string {
   const escape = (value: string) => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-  const random = source(options.seed);
+  // The same drawing on every visit and every page that shows it (the owner, 2026-12-19: "do not generate randomly").
+  const random = source(options.seed ?? options.shape);
   const between = (min: number, max: number) => min + random() * (max - min);
   const pick = <T>(items: readonly T[]): T => items[Math.floor(random() * items.length)]!;
   const turn = (name: string) => options.roles[(options.roles.indexOf(name) + 1) % options.roles.length]!;
