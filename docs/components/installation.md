@@ -1,6 +1,6 @@
 ---
 created: 2026-09-30
-updated: 2026-11-18
+updated: 2026-12-19
 status: published
 ---
 
@@ -127,7 +127,7 @@ it renders the first time it mounts.
 
 ## A first component
 
-A filled button that saves when it is clicked:
+A filled button that logs `Saved` when it is clicked:
 
 ```example
 button:

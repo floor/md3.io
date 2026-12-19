@@ -276,3 +276,48 @@ describe('payload fields the factory names differently', () => {
     expect(code(source, 'html')).toContain('showRange(event.detail.value)');
   });
 });
+
+describe('built-in globals and dotted handler roots', () => {
+  test('common globals like console, Math and localStorage generate no ./app import', () => {
+    for (const call of ["console.log('Saved')", 'Math.max(1, 2)', "localStorage.getItem('k')"]) {
+      const source = `button:\n  text: Run\n  on click: ${call}\n`;
+      const rendered = exampleCode(parseExample(source)).code;
+      for (const fw of ['react', 'vue', 'svelte', 'solid'] as const) {
+        expect(rendered[fw]).not.toContain("from './app'");
+        expect(rendered[fw]).toContain(call);
+      }
+    }
+  });
+
+  test('Vue binds non-allowlisted browser globals in script setup so templates do not read _ctx', async () => {
+    const { parse, compileScript, compileTemplate } = await import('@vue/compiler-sfc');
+    const source = "button:\n  text: Exit\n  on click: document.exitFullscreen()\n";
+    const vueSrc = code(source, 'vue');
+    expect(vueSrc).not.toContain("from './app'");
+    expect(vueSrc).toContain('const document = globalThis.document;');
+    const { descriptor } = parse(vueSrc, { filename: 'Example.vue' });
+    const script = compileScript(descriptor, { id: 'test-global' });
+    const tpl = compileTemplate({
+      source: descriptor.template!.content,
+      filename: 'Example.vue',
+      id: 'test-global',
+      compilerOptions: { bindingMetadata: script.bindings },
+    });
+    expect(tpl.errors).toEqual([]);
+    expect(tpl.code).not.toContain('_ctx.document');
+    expect(tpl.code).toContain('$setup.document');
+  });
+
+  test('Vue omits script bindings for globals on its template allowlist (console, Math)', () => {
+    expect(code("button:\n  text: Save\n  on click: console.log('Saved')\n", 'vue')).not.toContain('globalThis.console');
+    expect(code('button:\n  text: Max\n  on click: Math.max(1, 2)\n', 'vue')).not.toContain('globalThis.Math');
+  });
+
+  test('a dotted call whose root is an action name does not also import it from ./app', () => {
+    const source = 'button:\n  text: Reset\n  action reset:\n    set disabled: true\n  on click: reset.x()\n';
+    const rendered = exampleCode(parseExample(source)).code;
+    for (const fw of ['react', 'vue', 'svelte', 'solid'] as const) {
+      expect(rendered[fw]).not.toContain("import { reset } from './app'");
+    }
+  });
+});

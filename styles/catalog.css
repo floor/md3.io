@@ -151,11 +151,18 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .component-card__actions .mtrl-button { margin-right: 4px; padding: 0 16px; font-family: var(--font-sans); text-decoration: none; }
 .component-card__actions .mtrl-icon-button { color: var(--mtrl-sys-color-on-surface-variant); }
 .component-card__actions .mtrl-icon-button svg { width: 24px; height: 24px; }
-/* The title's link covers the whole card (media background and text body); live controls inside the stage sit above it. */
+/* The title's link covers the whole card (media background and text body); only real controls inside the stage catch pointer events. */
 .component-card__body h3 a { color: inherit; text-decoration: none; }
 .component-card:not(.matrix-component-card) .component-card__body h3 a::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: 28px; }
 .component-card:not(.matrix-component-card) .catalog-visual { z-index: 2; pointer-events: none; }
-.component-card:not(.matrix-component-card) .catalog-visual > *:not(.catalog-gesture) { pointer-events: auto; }
+.component-card:not(.matrix-component-card) .catalog-visual :is(
+  m-app-bar, m-autocomplete, m-bottom-sheet, m-button, m-button-group, m-checkbox, m-chips,
+  m-expansion-panel, m-extended-fab, m-fab, m-fab-menu, m-icon-button, m-list, m-navigation-bar,
+  m-navigation-rail, m-radios, m-scroll-field, m-search, m-segmented-button, m-select, m-side-sheet,
+  m-slider, m-split-button, m-stepper, m-switch, m-text-field,
+  md3-catalog-datepicker, md3-catalog-dialog, md3-catalog-drawer, md3-catalog-menu,
+  md3-catalog-snackbar, md3-catalog-tabs, md3-catalog-timepicker, md3-catalog-toolbar, md3-catalog-tooltip
+) { pointer-events: auto; }
 .component-card:not(.matrix-component-card) .component-card__body h3 a:focus-visible { outline: none; }
 .component-card:not(.matrix-component-card) .component-card__body h3 a:focus-visible::after { outline: 3px solid var(--mtrl-sys-color-secondary); outline-offset: -3px; }
 .component-card__body p { margin: 0; font-size: 16px; line-height: 24px; color: var(--text-muted); }

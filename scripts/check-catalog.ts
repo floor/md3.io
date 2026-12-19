@@ -251,7 +251,40 @@ try {
     assert(await page.evaluate(([px, py]) => document.elementFromPoint(px!, py!)?.closest('a')?.getAttribute('href'), [area.x + x, area.y + y]) === '/components/button-group/', `The card's lower part is not its link at ${x},${y}`);
   }
   assert(await page.locator('.catalog-visual--button-group').evaluate(element => { const box = element.getBoundingClientRect(); return !document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2)?.closest('a'); }), 'The stage control is not covered by the link');
-  assert(await page.locator('.catalog-visual--button-group').evaluate(element => { const box = element.getBoundingClientRect(); return document.elementFromPoint(box.left + 8, box.top + 8)?.closest('a')?.getAttribute('href') === '/components/button-group/'; }), 'The empty stage background navigates to the component page');
+  // Probe a 5x5 grid across every card's stage: empty stage space (including inside decorative
+  // frames and layout wrappers) must resolve to the card's own link, while only real controls catch clicks.
+  const INTERACTIVE_HOSTS = 'm-app-bar, m-autocomplete, m-bottom-sheet, m-button, m-button-group, m-checkbox, m-chips, m-expansion-panel, m-extended-fab, m-fab, m-fab-menu, m-icon-button, m-list, m-navigation-bar, m-navigation-rail, m-radios, m-scroll-field, m-search, m-segmented-button, m-select, m-side-sheet, m-slider, m-split-button, m-stepper, m-switch, m-text-field, md3-catalog-datepicker, md3-catalog-dialog, md3-catalog-drawer, md3-catalog-menu, md3-catalog-snackbar, md3-catalog-tabs, md3-catalog-timepicker, md3-catalog-toolbar, md3-catalog-tooltip';
+  for (const slug of publishedSlugs) {
+    const stage = page.locator(`.component-card .catalog-visual--${slug}`);
+    await stage.scrollIntoViewIfNeeded();
+    const probe = await stage.evaluate((element, { slug: s, interactive }) => {
+      const box = element.getBoundingClientRect();
+      const xs = [0.08, 0.28, 0.5, 0.72, 0.92];
+      const ys = [0.1, 0.3, 0.5, 0.7, 0.9];
+      let linkHits = 0;
+      const blockers: string[] = [];
+      for (const fx of xs) {
+        for (const fy of ys) {
+          const el = document.elementFromPoint(box.left + box.width * fx, box.top + box.height * fy);
+          if (!el) continue;
+          const a = el.closest('a');
+          if (a?.getAttribute('href') === `/components/${s}/`) {
+            linkHits++;
+          } else if (!el.closest(interactive)) {
+            blockers.push(`${el.tagName.toLowerCase()}${el.className ? '.' + String(el.className).trim().split(/\s+/).join('.') : ''}`);
+          }
+        }
+      }
+      return { linkHits, blockers };
+    }, { slug, interactive: INTERACTIVE_HOSTS });
+    assert(probe.blockers.length === 0, `${slug}: decorative wrapper blocked stage clicks: ${[...new Set(probe.blockers)].join(', ')}`);
+    assert(probe.linkHits > 0, `${slug}: no empty stage point resolved to /components/${slug}/`);
+  }
+  await page.locator('.component-card .catalog-visual--button').scrollIntoViewIfNeeded();
+  assert(await page.locator('.catalog-visual--button .catalog-frame__screen').evaluate(el => {
+    const box = el.getBoundingClientRect();
+    return document.elementFromPoint(box.left + 8, box.top + 8)?.closest('a')?.getAttribute('href') === '/components/button/';
+  }), 'Button framed stage background does not resolve to /components/button/');
   // From a title, Tab goes into the next card's preview.
   await titleLink('button-group').focus();
   await page.keyboard.press('Tab');
