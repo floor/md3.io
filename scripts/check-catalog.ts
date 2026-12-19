@@ -250,7 +250,8 @@ try {
   for (const [x, y] of [[4, 4], [area.width - 4, 4], [area.width / 2, area.height - 4]] as const) {
     assert(await page.evaluate(([px, py]) => document.elementFromPoint(px!, py!)?.closest('a')?.getAttribute('href'), [area.x + x, area.y + y]) === '/components/button-group/', `The card's lower part is not its link at ${x},${y}`);
   }
-  assert(await page.locator('.catalog-visual--button-group').evaluate(element => { const box = element.getBoundingClientRect(); return !document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2)?.closest('a'); }), 'The stage is not the link');
+  assert(await page.locator('.catalog-visual--button-group').evaluate(element => { const box = element.getBoundingClientRect(); return !document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2)?.closest('a'); }), 'The stage control is not covered by the link');
+  assert(await page.locator('.catalog-visual--button-group').evaluate(element => { const box = element.getBoundingClientRect(); return document.elementFromPoint(box.left + 8, box.top + 8)?.closest('a')?.getAttribute('href') === '/components/button-group/'; }), 'The empty stage background navigates to the component page');
   // From a title, Tab goes into the next card's preview.
   await titleLink('button-group').focus();
   await page.keyboard.press('Tab');

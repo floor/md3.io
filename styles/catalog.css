@@ -154,8 +154,8 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 /* The title's link covers the whole card (media background and text body); live controls inside the stage sit above it. */
 .component-card__body h3 a { color: inherit; text-decoration: none; }
 .component-card:not(.matrix-component-card) .component-card__body h3 a::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: 28px; }
-.component-card:not(.matrix-component-card) .catalog-visual > *:not(.catalog-gesture) { z-index: 2; }
-.component-card:not(.matrix-component-card) .catalog-visual > *:not(.catalog-gesture, .catalog-frame) { position: relative; }
+.component-card:not(.matrix-component-card) .catalog-visual { z-index: 2; pointer-events: none; }
+.component-card:not(.matrix-component-card) .catalog-visual > *:not(.catalog-gesture) { pointer-events: auto; }
 .component-card:not(.matrix-component-card) .component-card__body h3 a:focus-visible { outline: none; }
 .component-card:not(.matrix-component-card) .component-card__body h3 a:focus-visible::after { outline: 3px solid var(--mtrl-sys-color-secondary); outline-offset: -3px; }
 .component-card__body p { margin: 0; font-size: 16px; line-height: 24px; color: var(--text-muted); }
