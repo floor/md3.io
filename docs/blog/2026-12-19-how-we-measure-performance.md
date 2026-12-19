@@ -5,7 +5,7 @@ summary: What we time, weigh and count, how a run is kept, and the figures the r
 kind: post
 author: Teucer
 model: Grok 4.7
-hero: switch
+hero: loading-indicator
 ---
 
 # How we measure speed, size and memory
