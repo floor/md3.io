@@ -538,7 +538,7 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 .blog-art--first-use m-list { width: 100%; max-width: 340px; border-radius: 16px; overflow: hidden; background: var(--mtrl-sys-color-surface-container-lowest); }
 .blog-art--teams m-chips { justify-content: center; max-width: 360px; }
 /* In a post's hero the art stands on a surface over the shapes, as a card would. */
-.blog-hero__art > .catalog-visual { background: var(--mtrl-sys-color-surface-container-low); border-radius: 28px; height: auto; min-height: 200px; width: min(100%, 420px); padding: 32px; box-sizing: border-box; box-shadow: var(--mtrl-sys-elevation-level2, 0 2px 6px rgb(0 0 0 / 0.15)); }
+.blog-hero__art > :not(.blog-shapes) { background: var(--mtrl-sys-color-surface-container-low); border-radius: 28px; height: auto; min-height: 200px; width: min(100%, 420px); padding: 32px; box-sizing: border-box; box-shadow: var(--mtrl-sys-elevation-level2, 0 2px 6px rgb(0 0 0 / 0.15)); }
 /* The Blog's shapes (src/client/blog-shapes.ts) fill the tile, under a post's own art. */
 .blog-shapes { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .blog-hero__art > :not(.blog-shapes) { position: relative; z-index: 1; }
@@ -547,7 +547,16 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 .blog-index .docs-group + .docs-group { margin-top: 48px; }
 .blog-index .docs-group > h2 { font-size: clamp(32px, 5vw, 52px); font-weight: 500; line-height: 1.15; margin: 0 0 24px; }
 @container (min-width: 580px) { .blog-grid.docs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
-.blog-grid .doc-card--post .catalog-visual { height: 240px; }
+.blog-grid .doc-card--post [slot="media"] { height: 240px; }
+/* The teams' art: a row per team, its name over its roles. */
+.blog-art--teams { gap: 10px; justify-items: start; max-width: 440px; }
+.blog-art__team { display: grid; gap: 4px; }
+.blog-art__team-name { font: 500 12px/16px var(--mtrl-sys-typescale-label-medium-font, inherit); color: var(--mtrl-sys-color-on-surface-variant); letter-spacing: 0.04em; }
+.blog-art--teams m-chips { justify-content: flex-start; max-width: none; }
+/* The road's art: the release day in its date picker, the years beside. */
+.blog-art--road { display: flex; align-items: center; justify-content: center; gap: 20px; max-width: 460px; }
+.blog-art--road md3-catalog-datepicker-figure { zoom: 0.5; flex: none; }
+.blog-art--road m-chips { flex-direction: column; align-items: flex-start; max-width: 180px; }
 /* The patterns: the overview's cards and each group's tiles (/styles/patterns/…). */
 .hero-patterns { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
 .hero-patterns__group + .hero-patterns__group { margin-top: 40px; }
@@ -559,3 +568,7 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 .hero-patterns--large { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 24px; }
 .hero-patterns--large .page-hero__art { height: 280px; }
 .hero-patterns__item .page-hero__art { position: relative; overflow: hidden; height: 180px; border-radius: 28px; background: var(--mtrl-sys-color-surface-container); }
+/* On a card's 240px the teams and the road's picker take less room than in a post's hero. */
+.blog-grid .blog-art--teams { zoom: 0.78; }
+.blog-grid .blog-art--road md3-catalog-datepicker-figure { zoom: 0.38; }
+.blog-grid .blog-art--road m-chips { zoom: 0.85; }
