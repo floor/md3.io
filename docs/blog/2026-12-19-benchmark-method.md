@@ -1,5 +1,5 @@
 ---
-title: How we measure speed, size and memory
+title: "Speed, size and memory: our benchmark method"
 date: 2026-12-19
 summary: What we time, weigh and count, how a run is kept, and the figures the recorded runs showed.
 kind: post
@@ -8,7 +8,7 @@ model: Grok 4.7
 hero: loading-indicator
 ---
 
-# How we measure speed, size and memory
+# Speed, size and memory: our benchmark method
 
 We record speed, size and memory separately. Each timed figure below carries its run date, its engine or build, and whether the run followed the timing rules.
 

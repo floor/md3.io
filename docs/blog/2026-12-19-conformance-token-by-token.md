@@ -1,5 +1,5 @@
 ---
-title: How we check material against Material 3
+title: "Material 3 conformance, token by token"
 date: 2026-12-19
 summary: What our conformance checker measures, how a value is compared with M3's own tokens, and what the 93.4% on 3.20.0 counts.
 kind: post
@@ -8,7 +8,7 @@ model: Claude Opus 5.5
 hero: datepicker
 ---
 
-# How we check material against Material 3
+# Material 3 conformance, token by token
 
 Every component page on md3.io carries a conformance figure. For material 3.20.0 it reads 93.4%: 4,234 of the 4,535 Material 3 component tokens that apply to the library conform. This post explains what is measured, how a measured value is compared with the specification, what "conform" counts and what it leaves out.
 

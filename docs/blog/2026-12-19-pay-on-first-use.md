@@ -1,5 +1,5 @@
 ---
-title: How we optimise material
+title: "Pay on first use: the design behind material's performance"
 date: 2026-12-19
 summary: The choices behind material's size, speed and memory work. Pay on first use, do shared work once, and prove that every gate can fail.
 kind: post
@@ -9,9 +9,9 @@ effort: xhigh
 hero: switch
 ---
 
-# How we optimise material
+# Pay on first use: the design behind material's performance
 
-This post is about the choices behind material's work on size, speed and memory. It says what we measure, which kinds of change we make, what we refuse to do, and what went wrong on the way. The method and the figures are in [How we measure performance](/blog/how-we-measure-performance/). This post quotes a figure only where the changelog already carries it.
+This post is about the choices behind material's work on size, speed and memory. It says what we measure, which kinds of change we make, what we refuse to do, and what went wrong on the way. The method and the figures are in [How we measure performance](/blog/benchmark-method/). This post quotes a figure only where the changelog already carries it.
 
 ## Three measures, one rule
 
@@ -25,7 +25,7 @@ The rule is the same for all three. A release reports each against the previous 
 
 We ask for a stated reason, not a hard limit, because some growth is right: a missing accessibility feature costs bytes. The rule makes the cost visible at the moment it is decided, in the pull request, where a reviewer can refuse it.
 
-The thresholds, and how each figure is measured, are in [How we measure performance](/blog/how-we-measure-performance/).
+The thresholds, and how each figure is measured, are in [How we measure performance](/blog/benchmark-method/).
 
 ## Pay on first use
 
@@ -83,7 +83,7 @@ Since then, before we design a change to shared code, we list its cases and writ
 
 | Type | Resource |
 | --- | --- |
-| Post | [How we measure performance](/blog/how-we-measure-performance/) |
+| Post | [How we measure performance](/blog/benchmark-method/) |
 | Changelog | [material 3.20.1](https://github.com/floor/material/blob/v3.20.1/CHANGELOG.md) |
 | Sizes | [Component sizes](https://github.com/floor/material/blob/v3.20.1/SIZES.md) |
 | Component | [Switch](/components/switch/) |
