@@ -6,6 +6,7 @@ kind: post
 author: Priam
 model: Claude Opus 5.5
 hero: datepicker
+art: conformance
 ---
 
 # Material 3 conformance, token by token

@@ -534,3 +534,15 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 }
 /* Without its number, a value is one column: its component in the middle of the block. */
 .blog-feature__figure .playground-group .playground .property-value { grid-template-columns: auto; }
+/* A post's own art (src/server/blog-art.ts): material components that say what the post is about. */
+.blog-art { display: grid; justify-items: center; align-content: center; gap: 16px; width: 100%; max-width: 360px; }
+.blog-art__dial { position: relative; display: grid; place-items: center; }
+.blog-art__value { position: absolute; font: 500 32px/1 var(--font-sans, "Google Sans", sans-serif); letter-spacing: -0.02em; color: var(--mtrl-sys-color-on-surface); }
+.blog-art__value small { font-size: 16px; font-weight: 400; margin-left: 1px; }
+.blog-art__caption { font-size: 14px; color: var(--mtrl-sys-color-on-surface-variant); }
+.blog-art--benchmark { gap: 24px; }
+.blog-art--benchmark m-progress { width: 100%; max-width: 280px; }
+.blog-art--first-use m-list { width: 100%; max-width: 340px; border-radius: 16px; overflow: hidden; background: var(--mtrl-sys-color-surface-container-lowest); }
+.blog-art--teams m-chips { justify-content: center; max-width: 360px; }
+/* In a post's hero the art fills the tile: no stage of its own. */
+.blog-hero__art > .catalog-visual--blog-art { background: none; height: auto; width: 100%; }

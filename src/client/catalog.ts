@@ -91,7 +91,9 @@ registerPage('catalog', (content, life) => {
       if (!entry.isIntersecting || !pending.delete(entry.target)) continue;
       observer.unobserve(entry.target);
       const slug = slugOf(entry.target);
-      if (slug && Object.hasOwn(modules, slug)) modules[slug]().then(module => {
+      // A blog post's own art is a scene of several components (src/server/blog-art.ts).
+      const load = (slug as string) === 'blog-art' ? () => import('./catalog/blog-art') : slug && Object.hasOwn(modules, slug) ? modules[slug] : null;
+      if (load) load().then(module => {
         if (!life.active) return;
         const cleanup = module.define(entry.target);
         if (cleanup) life.add(cleanup);

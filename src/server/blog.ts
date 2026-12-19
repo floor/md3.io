@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import { renderMarkdown, root } from './content';
 import { SITE } from './seo';
 
-export interface BlogPost { slug: string; title: string; date: string; summary: string; kind: 'post' | 'release'; canonical?: string; hero?: string; author: string; model?: string; effort?: string; source: string }
+export interface BlogPost { slug: string; title: string; date: string; summary: string; kind: 'post' | 'release'; canonical?: string; hero?: string; art?: string; author: string; model?: string; effort?: string; source: string }
 
 const blogDir = resolve(root, 'docs/blog');
 const FILE = /^(\d{4}-\d{2}-\d{2})-([a-z0-9-]+)\.md$/;
@@ -26,7 +26,7 @@ export const blogPosts: BlogPost[] = (existsSync(blogDir) ? readdirSync(blogDir)
     const { meta, body } = frontMatter(readFileSync(resolve(blogDir, name), 'utf8'));
     return {
       slug: slug!, title: meta.title ?? slug!, date: meta.date ?? fileDate!, summary: meta.summary ?? '',
-      kind: meta.kind === 'release' ? 'release' as const : 'post' as const, canonical: meta.canonical, hero: meta.hero, author: meta.author ?? 'md3.io', model: meta.model, effort: meta.effort, source: body,
+      kind: meta.kind === 'release' ? 'release' as const : 'post' as const, canonical: meta.canonical, hero: meta.hero, art: meta.art, author: meta.author ?? 'md3.io', model: meta.model, effort: meta.effort, source: body,
     };
   })
   .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
@@ -40,7 +40,7 @@ const kindLabel = (post: BlogPost) => post.kind === 'release' ? 'Release notes' 
 
 /** The list page's groups, one per year, as the Develop overview's cards. */
 export const blogGroups = () => [...new Set(blogPosts.map(post => post.date.slice(0, 4)))]
-  .map(year => ({ label: year, items: blogPosts.filter(post => post.date.startsWith(year)).map(post => ({ name: post.title, href: blogHref(post), summary: post.summary, kicker: `${formatPostDate(post.date)} · ${kindLabel(post)}`, date: post.date, hero: post.hero })) }));
+  .map(year => ({ label: year, items: blogPosts.filter(post => post.date.startsWith(year)).map(post => ({ name: post.title, href: blogHref(post), summary: post.summary, kicker: `${formatPostDate(post.date)} · ${kindLabel(post)}`, date: post.date, hero: post.hero, art: post.art })) }));
 
 /** One section of a component's Overview (its live playground), without its heading: what a post shows beside its text. */
 function overviewSection(overview: string, key: string): string {

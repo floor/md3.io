@@ -6,6 +6,7 @@ kind: post
 author: Teucer
 model: Grok 4.7
 hero: loading-indicator
+art: benchmark
 ---
 
 # Speed, size and memory: our benchmark method

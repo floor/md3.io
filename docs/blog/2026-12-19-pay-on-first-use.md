@@ -7,6 +7,7 @@ author: Zeus
 model: Claude Fable 5.2
 effort: xhigh
 hero: switch
+art: first-use
 ---
 
 # Pay on first use: the design behind material's performance

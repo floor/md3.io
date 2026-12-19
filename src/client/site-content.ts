@@ -14,7 +14,8 @@ registerPage('site-content', (content, life) => {
   const root = document.documentElement;
   initSiteNavigation(content, life);
   // The overview heroes' art tile: a fresh drawing in the theme's colours on each visit.
-  for (const tile of content.querySelectorAll<HTMLElement>('.page-hero__art')) drawWaves(tile);
+  // A blog post's tile that holds its own art keeps it (src/server/blog-art.ts).
+  for (const tile of content.querySelectorAll<HTMLElement>('.page-hero__art:not(.blog-hero__art:has(> *))')) drawWaves(tile);
   // Previous and next are tabs too: their ripple.
   const pager = content.querySelector<HTMLElement>('.page-nav');
   if (pager) { const pagerTabs = createNavigationTabs({ element: pager }); life.add(() => pagerTabs.destroy()); }

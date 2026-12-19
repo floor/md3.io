@@ -34,6 +34,7 @@ import { componentDrawerEntries, drawerItems, renderSectionDrawer } from './src/
 import { elementMeta } from './src/server/elements-meta';
 import { catalogCard, docCard, catalogTokens, catalogVisuals } from './src/server/catalog';
 import { blogFeed, blogGroups, blogPostAt, formatShortDate, renderPost } from './src/server/blog';
+import { blogArt } from './src/server/blog-art';
 import { withFigures } from './src/server/accessibility-figures';
 import { accessibilitySpec } from './src/server/accessibility';
 import { HEADER_SCOPE, frameworkChipsRow, linkedStylesheets, materialPanel, panelMarkup, renderStyles, frameworkLogo } from './src/server/playground-panel';
@@ -746,8 +747,9 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
     const rendered = renderPost(post, slug => hasPropertyOverview(slug) && slug in components
       ? propertyOverview(slug, { playground: componentTabHref(slug, 'playground'), develop: componentTabHref(slug, 'develop'), codeIcon: icon('code'), playIcon: icon('play_circle') }, components[slug as keyof typeof components].name).html
       : null);
-    // Its art: the live component the post is about, as the Components page draws it.
-    const heroArt = post.hero && post.hero in catalogVisuals ? catalogVisuals[post.hero as keyof typeof catalogVisuals] : '';
+    // Its art: its own scene (src/server/blog-art.ts), or the live component it is about, as the Components page draws it.
+    const own = blogArt(post.art);
+    const heroArt = own ? `<div class="catalog-visual catalog-visual--blog-art">${own}</div>` : post.hero && post.hero in catalogVisuals ? catalogVisuals[post.hero as keyof typeof catalogVisuals] : '';
     response = page(path, `${post.title} — material`, post.summary, 'blog-post', { html: rendered.html, toc: rendered.toc, title: post.title, post, dateLabel: formatShortDate(post.date), heroArt });
   }
   else if (path === '/privacy/') response = page(path, 'Privacy — material', 'How md3.io counts visits, what it keeps in your browser, and how to reach us.', 'privacy');
