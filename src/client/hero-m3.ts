@@ -16,8 +16,8 @@
 //                          the same whatever the theme
 import type { MaterialShapeName } from 'material/core/shapes';
 import { traceShape } from './blog-shapes';
-import { source } from './hero-waves';
-import { SvgPen, type Pen } from './svg-pen';
+import { patternScale, source } from './hero-waves';
+import { SvgPen, zoomPen, type Pen } from './svg-pen';
 import { watchTheme } from './theme-watch';
 
 export const M3_SCENES = ['meet', 'arrows', 'flow', 'focus', 'collage', 'pods', 'stroke', 'nest', 'cluster', 'splash', 'spine', 'bloom', 'valley', 'drop', 'split', 'beads'] as const;
@@ -432,7 +432,7 @@ function settings(read: (name: string) => string | undefined) {
   const scene: M3Scene = (M3_SCENES as readonly string[]).includes(asked) ? asked as M3Scene : 'meet';
   const palette = read('palette') ?? 'a';
   const colorful = read('colors') === 'colorful' ? COLORFUL[palette] ?? COLORFUL.violet! : null;
-  return { scene, colorful, roles: PALETTES[palette] ?? PALETTES.a!, seed: read('seed') ?? scene };
+  return { scene, colorful, roles: PALETTES[palette] ?? PALETTES.a!, seed: read('seed') ?? scene, zoom: patternScale(read('scale')) };
 }
 
 /**
@@ -440,11 +440,12 @@ function settings(read: (name: string) => string | undefined) {
  * there at first paint (src/server/pattern-render.ts). Its colours are CSS variables, so the mode recolours it.
  */
 export function m3Svg(read: (name: string) => string | undefined, width: number, height: number): string {
-  const { scene, colorful, roles, seed } = settings(read);
+  const { scene, colorful, roles, seed, zoom } = settings(read);
   random = source(seed);
   const draw = m3Scenes[scene]();
   random = source(`${seed}:paint`);
   const pen = new SvgPen(width, height);
+  zoomPen(pen, width, height, zoom);
   draw(pen, width, height, index => `var(--c${index})`);
   return pen.svg((colorful ?? roles.map(roleColour)).map((colour, index) => `--c${index}:${colour}`).join(';'));
 }
@@ -471,7 +472,7 @@ export function drawM3(tile: HTMLElement, read: (name: string) => string | undef
   tile.prepend(canvas);
   const context = canvas.getContext('2d');
   if (!context) return () => canvas.remove();
-  const { scene, colorful, roles, seed } = settings(read);
+  const { scene, colorful, roles, seed, zoom } = settings(read);
   random = source(seed);
   const draw = m3Scenes[scene]();
   let size = { width: 0, height: 0 }, colours: string[] = [];
@@ -493,6 +494,7 @@ export function drawM3(tile: HTMLElement, read: (name: string) => string | undef
     context.setTransform(scale, 0, 0, scale, 0, 0);
     random = source(`${seed}:paint`);
     // A canvas's context is a pen: the scenes use only what both have.
+    zoomPen(context as unknown as Pen, width, height, zoom);
     draw(context as unknown as Pen, width, height, index => colours[index] ?? '#888');
   };
   // The size from the observer, measured in the browser's own layout pass: reading it here forces no layout.

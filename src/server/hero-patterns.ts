@@ -142,16 +142,24 @@ const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').re
 // Each group's Tune controls (the owner, 2026-12-19): its kinds, its colour sets (the first kind's variations, each
 // set once), the parameters its family reads (hero-waves.ts, blog-shapes.ts) and the seed. Written once per page.
 const COLOUR_KEYS = ['roles', 'colors', 'palette'];
-const SEED: PlaygroundControl = { label: 'Seed', kind: 'text', attribute: 'data-seed' };
+const SEED: PlaygroundControl = { label: 'New seed', kind: 'seed', attribute: 'data-seed' };
+/** A menu of values for one attribute; the default's choice removes it. */
+const values = (label: string, attribute: string, choices: readonly (readonly [string, string | null])[]): PlaygroundControl =>
+  ({ label, kind: 'menu', attribute, options: choices.map(([name, value]) => value === null ? { label: name } : { label: name, value }) });
+// A 2D pattern's scale (src/client/hero-waves.ts patternScale): it zooms in on the drawing's centre, so the
+// pattern always fills its tile.
+const SCALE = values('Scale', 'data-scale', [['1×', null], ['1.25×', '1.25'], ['1.5×', '1.5'], ['2×', '2'], ['3×', '3']]);
 const PARAMETERS: Record<string, PlaygroundControl[]> = {
   layers: [
-    { label: 'Waves', kind: 'range', attribute: 'data-waves', min: 1, max: 16, initial: 7 },
-    { label: 'Darker layers behind', kind: 'range', attribute: 'data-depth', min: 0, max: 8, initial: 3 },
-    { label: 'Points per wave', kind: 'range', attribute: 'data-points', min: 2, max: 16, initial: 8, pair: true },
-    { label: 'Amplitude', kind: 'range', attribute: 'data-amplitude', min: 0, max: 200, step: 4, initial: 64, pair: true },
-    { label: 'Gradients', kind: 'toggle', attribute: 'data-gradient', on: 'on' },
+    values('Waves', 'data-waves', [['3', '3'], ['5', '5'], ['7', null], ['10', '10'], ['16', '16']]),
+    values('Depth', 'data-depth', [['None', '0'], ['1', '1'], ['3', null], ['5', '5'], ['8', '8']]),
+    values('Points', 'data-points', [['2–4', '2-4'], ['3–6', '3-6'], ['4–8', null], ['6–12', '6-12'], ['8–16', '8-16']]),
+    values('Amplitude', 'data-amplitude', [['8–16', '8-16'], ['16–32', '16-32'], ['32–64', null], ['64–128', '64-128'], ['100–200', '100-200']]),
+    values('Gradients', 'data-gradient', [['Off', null], ['On', 'on']]),
+    SCALE,
   ],
-  shapes: [{ label: 'Density', kind: 'range', attribute: 'data-density', min: 0.4, max: 2, step: 0.1, initial: 1 }],
+  shapes: [values('Density', 'data-density', [['0.5', '0.5'], ['0.75', '0.75'], ['1', null], ['1.5', '1.5'], ['2', '2']]), SCALE],
+  m3: [SCALE],
 };
 const controlsFor = (group: Group): PlaygroundControls => {
   const names = [...new Set(group.subgroups.flatMap(sub => Object.keys(sub.base)))];
@@ -165,8 +173,8 @@ const controlsFor = (group: Group): PlaygroundControls => {
     return [{ label: variation.name, set }];
   });
   return { target: '.mtrl-pattern', items: [
-    { label: group.slug === 'shapes' ? 'Layout' : 'Kind', kind: 'select', options: kinds },
-    { label: 'Colours', kind: 'select', options: colours },
+    { label: group.slug === 'shapes' ? 'Layout' : 'Kind', kind: 'menu', options: kinds },
+    { label: 'Colours', kind: 'menu', options: colours },
     ...PARAMETERS[group.slug] ?? [],
     SEED,
   ] };

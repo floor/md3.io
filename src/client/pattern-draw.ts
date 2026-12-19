@@ -8,7 +8,7 @@ import { drawScene, THREE_D, type ThreeD } from './hero-3d';
 import { drawM3, M3_SCENES } from './hero-m3';
 import { wavesMarkup, wavesOptionsFrom } from './hero-waves';
 
-const ATTRIBUTES = ['shape', 'layout', 'colors', 'palette', 'roles', 'seed', 'waves', 'depth', 'points', 'amplitude', 'gradient', 'density', 'art'];
+const ATTRIBUTES = ['shape', 'layout', 'colors', 'palette', 'roles', 'seed', 'waves', 'depth', 'points', 'amplitude', 'gradient', 'density', 'scale', 'art'];
 const DRAWING = ':scope > .mtrl-pattern__svg, :scope > .mtrl-pattern__waves';
 
 export function drawPattern(tile: HTMLElement, again = false): (() => void) | undefined {

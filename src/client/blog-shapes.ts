@@ -2,8 +2,8 @@
 // Expressive shapes, material's own (material/core/shapes), scattered over the tile in the theme's colours. Still
 // (the owner: motion beside the text disturbs the reading). A post's own art stands over them.
 import { materialShape, type MaterialShapeName } from 'material/core/shapes';
-import { source } from './hero-waves';
-import { SvgPen, type Pen } from './svg-pen';
+import { patternScale, source } from './hero-waves';
+import { SvgPen, zoomPen, type Pen } from './svg-pen';
 import { watchTheme } from './theme-watch';
 
 const NAMES: MaterialShapeName[] = ['cookie9Sided', 'flower', 'clover4Leaf', 'pill', 'softBurst', 'sunny', 'gem', 'cookie4Sided', 'puffy', 'arch', 'clover8Leaf', 'heart', 'pentagon', 'oval'];
@@ -76,6 +76,7 @@ function settings(read: (name: string) => string | undefined) {
     roles: read('roles')?.split(',').map(role => role.trim()).filter(Boolean) ?? ROLES,
     density: Math.min(4, Math.max(0.2, Number(read('density')) || 1)),
     seed: read('seed') ?? `shapes-${pattern}`,
+    zoom: patternScale(read('scale')),
   };
 }
 
@@ -100,10 +101,11 @@ function paintPieces(pen: Pen, pieces: readonly Piece[], width: number, height: 
  * (src/server/pattern-render.ts). The colours are the theme's roles as CSS variables.
  */
 export function shapesSvg(read: (name: string) => string | undefined, width: number, height: number): string {
-  const { pattern, roles: asked, density, seed } = settings(read);
+  const { pattern, roles: asked, density, seed, zoom } = settings(read);
   random = source(seed);
   roles = asked;
   const pen = new SvgPen(width, height);
+  zoomPen(pen, width, height, zoom);
   paintPieces(pen, layout(pattern, width, height, density), width, height, 'var(--mtrl-sys-color-surface-container)', role => `var(--mtrl-sys-color-${role}, #888)`);
   return pen.svg();
 }
@@ -116,7 +118,7 @@ export function drawShapes(tile: HTMLElement, read: (name: string) => string | u
   tile.prepend(canvas);
   const context = canvas.getContext('2d');
   if (!context) return () => canvas.remove();
-  const { pattern, roles: asked, density, seed } = settings(read);
+  const { pattern, roles: asked, density, seed, zoom } = settings(read);
   let pieces: Piece[] = [], colours = new Map<string, string>(), background = '';
   const readColours = () => {
     const style = getComputedStyle(tile);
@@ -132,6 +134,7 @@ export function drawShapes(tile: HTMLElement, read: (name: string) => string | u
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
     // The layout is made once, at the first size: a resize or a theme change draws the same picture.
     if (!pieces.length) { random = source(seed); roles = asked; pieces = layout(pattern, width, height, density); }
+    zoomPen(context as unknown as Pen, width, height, zoom);
     paintPieces(context as unknown as Pen, pieces, width, height, background, role => colours.get(role) ?? '#888');
   };
   // The size from the observer, measured in the browser's own layout pass: reading it here forces no layout.

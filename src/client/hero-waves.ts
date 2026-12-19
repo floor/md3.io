@@ -30,6 +30,8 @@ export interface WavesOptions {
   seed?: string;
   /** Each layer a gradient between two roles; off, a flat fill of its role. */
   gradient: boolean;
+  /** Its scale (patternScale): 1 shows the whole drawing. */
+  scale?: number;
 }
 
 export const WAVES_DEFAULTS: WavesOptions = {
@@ -96,6 +98,11 @@ const WAVES_LIMIT = 24, POINTS_LIMITS = [2, 32] as const, AMPLITUDE_LIMITS = [0,
  * A tile's options: its data attributes over the defaults, read any way (a tile's in the browser, with the page
  * address over them to try a look: ?hero-shape=blobs&hero-seed=7&hero-amplitude=60-120; its markup's on the server).
  */
+/** A pattern's scale (`data-scale`), 1 to 3: it zooms in on the drawing's centre, so the pattern always fills its tile. */
+export const patternScale = (value: string | undefined): number => {
+  const number = Number(value);
+  return value !== undefined && Number.isFinite(number) ? Math.min(3, Math.max(1, number)) : 1;
+};
 export function wavesOptionsFrom(read: (name: string) => string | undefined): WavesOptions {
   const [shape, waves, roles, depth, points, amplitude, seed, gradient] = ['shape', 'waves', 'roles', 'depth', 'points', 'amplitude', 'seed', 'gradient'].map(read);
   return {
@@ -107,6 +114,7 @@ export function wavesOptionsFrom(read: (name: string) => string | undefined): Wa
     amplitude: range(amplitude, WAVES_DEFAULTS.amplitude, AMPLITUDE_LIMITS),
     seed,
     gradient: gradient === undefined ? WAVES_DEFAULTS.gradient : !['off', 'false', 'no', '0', 'none'].includes(gradient.trim().toLowerCase()),
+    scale: patternScale(read('scale')),
   };
 }
 
@@ -241,5 +249,6 @@ export function wavesMarkup(options: WavesOptions): string {
       paths += `<path d="${escape(d)}" fill="url(#${id}-${i})"/>`;
     }
   }
-  return `<svg xmlns="${SVG}" viewBox="0 0 ${SIZE} ${SIZE}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" class="mtrl-pattern__waves"><defs>${defs}</defs><rect width="${SIZE}" height="${SIZE}" style="fill: ${escape(background)}"/>${paths}</svg>`;
+  const view = SIZE / (options.scale ?? 1), offset = (SIZE - view) / 2;
+  return `<svg xmlns="${SVG}" viewBox="${offset} ${offset} ${view} ${view}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" class="mtrl-pattern__waves"><defs>${defs}</defs><rect width="${SIZE}" height="${SIZE}" style="fill: ${escape(background)}"/>${paths}</svg>`;
 }

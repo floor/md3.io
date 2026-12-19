@@ -128,3 +128,11 @@ export class SvgPen implements Pen {
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n(this.width)} ${n(this.height)}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" class="mtrl-pattern__svg"${style ? ` style="${style.replace(/"/g, '&quot;')}"` : ''}>${body}</svg>`;
   }
 }
+
+/** Zooms a pen (an SvgPen or a canvas's context) in on the centre of a width × height drawing, by `scale` ≥ 1. */
+export function zoomPen(pen: Pen, width: number, height: number, scale: number): void {
+  if (scale === 1) return;
+  pen.translate(width / 2, height / 2);
+  pen.scale(scale, scale);
+  pen.translate(-width / 2, -height / 2);
+}
