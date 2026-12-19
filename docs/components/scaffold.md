@@ -137,7 +137,10 @@ When the pane that holds focus goes, focus moves to the pane now selected. Nothi
 
 `top`, `bottom`, `leading` and `trailing` hold bars and rails: options in the factory, slots on the element. An
 app bar in `top` stands above the panes, not over them. `leading` and `trailing` are hidden under 600px, where a
-navigation bar goes in `bottom` instead. The scaffold does not switch between the two by itself in this preview.
+navigation bar goes in `bottom` instead. Automatic switching is off by default: opt in on `<m-scaffold>` with the
+`navigation="auto"` attribute (property `navigation = 'auto'`) to swap between a slotted `bottom` navigation bar and
+a `leading` navigation rail across breakpoints while keeping selection and focus in sync, or use the opt-in
+`createAdaptiveNavigation` helper from `material/components/scaffold/navigation` with `createScaffold`.
 
 ```typescript continued
 const toolbar = document.createElement('div');
