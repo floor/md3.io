@@ -1,10 +1,7 @@
 import { containsFocus, currentFocus, initSiteNavigation } from './site-navigation';
 import { copyText } from './site';
 import { registerPage, mountPage } from './page-lifecycle';
-import { drawWaves } from './hero-waves';
-import { drawShapes } from './blog-shapes';
-import { drawScene, THREE_D, type ThreeD } from './hero-3d';
-import { drawM3, M3_SCENES } from './hero-m3';
+import { drawPattern } from './pattern-draw';
 import { createNavigationTabs, type NavigationTabsComponent } from './components/navigation-tabs';
 import { symbols } from '../shared/icons';
 import { SCENE_WIDTH } from '../shared/hero-scene';
@@ -16,15 +13,10 @@ const playgrounds = new WeakMap<HTMLElement, { destroy(): void }>();
 registerPage('site-content', (content, life) => {
   const root = document.documentElement;
   initSiteNavigation(content, life);
-  // The overview heroes' art tile: a fresh drawing in the theme's colours on each visit.
-  // The Blog's tiles take material's shapes, under a post's own art (blog-shapes.ts); the others, waves.
+  // The headers' art tiles: each its section's pattern, the same drawing on every visit (pattern-draw.ts).
   for (const tile of content.querySelectorAll<HTMLElement>('.page-hero__art')) {
-    // ?hero-shape=… previews any pattern in the tile's place; the shape patterns are drawn on a canvas.
-    const asked = new URLSearchParams(location.search).get('hero-shape') ?? tile.dataset.shape ?? (tile.dataset.art === 'shapes' ? 'shapes' : '');
-    if (asked === 'shapes') life.add(drawShapes(tile));
-    else if ((THREE_D as readonly string[]).includes(asked)) life.add(drawScene(tile, asked as ThreeD));
-    else if ((M3_SCENES as readonly string[]).includes(asked)) life.add(drawM3(tile, asked as (typeof M3_SCENES)[number]));
-    else drawWaves(tile);
+    const cleanup = drawPattern(tile);
+    if (cleanup) life.add(cleanup);
   }
   // Previous and next are tabs too: their ripple.
   const pager = content.querySelector<HTMLElement>('.page-nav');

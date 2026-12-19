@@ -133,9 +133,10 @@ export const PATTERN_GROUPS: Group[] = [
 ];
 
 const art = (attributes: Attributes, slot = false) => `<div${slot ? ' slot="media"' : ''} class="page-hero__art pattern-art" aria-hidden="true"${Object.entries(attributes).map(([key, value]) => ` data-${key}="${escape(value)}"`).join('')}></div>`;
+// Each tile opens in the playground with its settings (the owner, 2026-12-19).
 const tile = (base: Attributes, variation: Variation) => {
   const all = { ...base, ...variation.attributes };
-  return `<figure class="hero-patterns__item">${art(all)}<figcaption><strong>${escape(variation.name)}</strong> ${Object.entries(all).map(([key, value]) => `<code>${escape(key)}=${escape(value)}</code>`).join(' ')}</figcaption></figure>`;
+  return `<figure class="hero-patterns__item"><a class="hero-patterns__open" href="/styles/patterns/playground/?${escape(new URLSearchParams(all).toString())}" aria-label="Open ${escape(variation.name)} in the playground">${art(all)}</a><figcaption><strong>${escape(variation.name)}</strong> ${Object.entries(all).map(([key, value]) => `<code>${escape(key)}=${escape(value)}</code>`).join(' ')}</figcaption></figure>`;
 };
 
 /** The overview: a card per group, its sample drawn as its media. */
@@ -170,6 +171,7 @@ export function patternsSubgroup(slug: string, id: string) {
 /** Every patterns page in reading order: the overview, then each group and its kinds' pages. */
 export const patternsOrder = () => [
   { name: 'Patterns', href: '/styles/patterns/' },
+  { name: 'Patterns: Playground', href: '/styles/patterns/playground/' },
   ...PATTERN_GROUPS.flatMap(group => [
     { name: group.title, href: `/styles/patterns/${group.slug}/` },
     ...group.subgroups.map(sub => ({ name: `${group.title}: ${sub.title}`, href: `/styles/patterns/${group.slug}/${sub.id}/` })),
@@ -178,5 +180,5 @@ export const patternsOrder = () => [
 
 /** The Styles drawer's patterns: one entry, its groups under it (the owner, 2026-12-19); a kind's page is reached from its group's. */
 export const patternsDrawer = () => [
-  { name: 'Patterns', id: 'patterns', href: '/styles/patterns/', items: PATTERN_GROUPS.map(group => ({ name: group.title, href: `/styles/patterns/${group.slug}/` })) },
+  { name: 'Patterns', id: 'patterns', href: '/styles/patterns/', items: [...PATTERN_GROUPS.map(group => ({ name: group.title, href: `/styles/patterns/${group.slug}/` })), { name: 'Playground', href: '/styles/patterns/playground/' }] },
 ];
