@@ -3,6 +3,7 @@ title: How we measure speed, size and memory
 date: 2026-12-19
 summary: What we time, weigh and count, how a run is kept, and the figures the recorded runs showed.
 kind: post
+author: Teucer
 model: Grok 4.7
 hero: switch
 ---

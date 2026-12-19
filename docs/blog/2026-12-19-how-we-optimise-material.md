@@ -3,6 +3,7 @@ title: How we optimise material
 date: 2026-12-19
 summary: The choices behind material's size, speed and memory work. Pay on first use, do shared work once, and prove that every gate can fail.
 kind: post
+author: Zeus
 model: Claude Fable 5.2
 effort: xhigh
 hero: switch
