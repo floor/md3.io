@@ -52,7 +52,6 @@ import { preloadLinkHeader } from './src/server/early-hints';
 import { AA_TEXT, contrastRatio } from './src/shared/color';
 import { colorGroups, missingGroups, mtrlVersion, pairFor, themeTokens, contrastThemeTokens, typescale, unloadedFonts, roleUsage, fontWeights, shapeUsage, themeBase } from './src/server/tokens';
 import { shapeDrawer, shapeOverview, shapeSection } from './src/server/shape-page';
-import { patternPlayground } from './src/server/pattern-playground';
 import { createHash } from 'node:crypto';
 import { readFileSync, existsSync } from 'node:fs';
 import { externalLinksInNewTab } from './src/server/external-links';
@@ -753,19 +752,14 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
   }
   // The Blog (src/server/blog.ts): the list, each post, and the RSS feed.
   // The patterns (not only for headers, the owner, 2026-12-19): an overview, then a page per group (src/server/hero-patterns.ts). Hidden with Styles.
-  else if (path === '/styles/patterns/' && stylesPublic) response = page(path, 'Patterns — material', 'Patterns drawn from material\'s shapes and the theme\'s colours, by group.', 'document', { title: 'Patterns', heading: '<h1>Patterns</h1>', lead: `Patterns drawn from material's shapes and the theme's colours, for a page's header, a card's media or a background, in ${PATTERN_GROUPS.length} groups. Each tile is the same drawing on every visit.`, html: patternsOverview().html, playground: null });
-  // The playground: any pattern, its settings from the address (src/server/pattern-playground.ts).
-  else if (path === '/styles/patterns/playground/' && stylesPublic) {
-    const play = patternPlayground(url.searchParams);
-    response = page(path, 'Pattern playground — Patterns — material', 'Make a pattern of your own: choose its group, kind, colours and seed, and copy its markup.', 'document', { title: 'Pattern playground', heading: '<h1>Pattern playground</h1>', lead: 'Open any pattern, change its kind, colours and seed, and copy the markup that draws it. The address keeps your settings.', html: play.html, toc: play.toc, playground: null });
-  }
+  else if (path === '/styles/patterns/' && stylesPublic) response = page(path, 'Patterns — material', 'Patterns drawn from material\'s shapes and the theme\'s colours, by group.', 'document', { title: 'Patterns', heading: '<h1>Patterns</h1>', lead: `Patterns drawn from material's shapes and the theme's colours, for a page's header, a card's media or a background, in ${PATTERN_GROUPS.length} groups. Each tile is the same drawing on every visit; its code shows the markup that draws it, and an edit of the code redraws it.`, html: patternsOverview().html, playground: null });
   else if (/^\/styles\/patterns\/[a-z0-9]+\/$/.test(path) && stylesPublic && patternsGroup(path.split('/')[3]!)) {
     const group = patternsGroup(path.split('/')[3]!)!;
-    response = page(path, `${group.title} — Patterns — material`, group.summary, 'document', { title: group.title, heading: `<h1>${group.title}</h1>`, lead: `${group.summary} The attributes under a tile make it.`, html: group.html, toc: group.toc, playground: null });
+    response = page(path, `${group.title} — Patterns — material`, group.summary, 'document', { title: group.title, heading: `<h1>${group.title}</h1>`, lead: `${group.summary} The attributes under a tile make it.`, html: group.html, toc: group.toc, playground: null, docFigures: true });
   }
   else if (/^\/styles\/patterns\/[a-z0-9]+\/[a-z0-9-]+\/$/.test(path) && stylesPublic && patternsSubgroup(path.split('/')[3]!, path.split('/')[4]!)) {
     const sub = patternsSubgroup(path.split('/')[3]!, path.split('/')[4]!)!;
-    response = page(path, `${sub.title} — ${sub.group} — Patterns — material`, sub.summary, 'document', { title: sub.title, heading: `<h1>${sub.title}</h1>`, lead: `${sub.summary} One of the ${sub.group} patterns; the attributes under a tile make it.`, html: sub.html, playground: null });
+    response = page(path, `${sub.title} — ${sub.group} — Patterns — material`, sub.summary, 'document', { title: sub.title, heading: `<h1>${sub.title}</h1>`, lead: `${sub.summary} One of the ${sub.group} patterns; the attributes under a tile make it.`, html: sub.html, playground: null, docFigures: true });
   }
   else if (path === '/blog/') response = page(path, 'Blog — material', 'News about material, Material Design 3 for the web, and the notes of each release.', 'docs', { docCard, blogIndex: true, title: 'Blog', toc: blogGroups().map(group => ({ id: group.id, title: group.label })) });
   else if (path === '/blog/feed.xml') response = new Response(blogFeed(), { headers: { ...commonHeaders, 'Content-Type': 'application/rss+xml; charset=utf-8', 'Cache-Control': 'public, max-age=300' } });

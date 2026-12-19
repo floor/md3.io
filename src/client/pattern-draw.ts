@@ -14,3 +14,12 @@ export function drawPattern(tile: HTMLElement): (() => void) | undefined {
   drawWaves(tile);
   return undefined;
 }
+
+const ATTRIBUTES = ['shape', 'layout', 'colors', 'palette', 'roles', 'seed', 'waves', 'depth', 'points', 'amplitude', 'gradient', 'density'];
+/** Draws the tile, and draws it again when one of its attributes changes (its playground's code, edited). */
+export function livePattern(tile: HTMLElement): () => void {
+  let cleanup = drawPattern(tile);
+  const observer = new MutationObserver(() => { cleanup?.(); cleanup = drawPattern(tile); });
+  observer.observe(tile, { attributes: true, attributeFilter: ATTRIBUTES.map(name => `data-${name}`) });
+  return () => { observer.disconnect(); cleanup?.(); };
+}

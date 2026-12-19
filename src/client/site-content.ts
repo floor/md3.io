@@ -1,7 +1,7 @@
 import { containsFocus, currentFocus, initSiteNavigation } from './site-navigation';
 import { copyText } from './site';
 import { registerPage, mountPage } from './page-lifecycle';
-import { drawPattern } from './pattern-draw';
+import { livePattern } from './pattern-draw';
 import { createNavigationTabs, type NavigationTabsComponent } from './components/navigation-tabs';
 import { symbols } from '../shared/icons';
 import { SCENE_WIDTH } from '../shared/hero-scene';
@@ -14,10 +14,7 @@ registerPage('site-content', (content, life) => {
   const root = document.documentElement;
   initSiteNavigation(content, life);
   // The headers' art tiles: each its section's pattern, the same drawing on every visit (pattern-draw.ts).
-  for (const tile of content.querySelectorAll<HTMLElement>('.page-hero__art')) {
-    const cleanup = drawPattern(tile);
-    if (cleanup) life.add(cleanup);
-  }
+  for (const tile of content.querySelectorAll<HTMLElement>('.page-hero__art')) life.add(livePattern(tile));
   // Previous and next are tabs too: their ripple.
   const pager = content.querySelector<HTMLElement>('.page-nav');
   if (pager) { const pagerTabs = createNavigationTabs({ element: pager }); life.add(() => pagerTabs.destroy()); }

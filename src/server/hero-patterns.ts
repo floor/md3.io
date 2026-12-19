@@ -3,6 +3,8 @@
 // by the page's own script from the data attributes shown under each: src/client/hero-3d.ts (3D),
 // src/client/blog-shapes.ts (M3 shapes) and src/client/hero-waves.ts (Layers).
 import { docCard } from './catalog';
+import { highlightCode } from './content';
+import { renderPlaygrounds } from '../client/components/playground/render';
 
 const escape = (text: string) => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 type Attributes = Record<string, string>;
@@ -133,10 +135,18 @@ export const PATTERN_GROUPS: Group[] = [
 ];
 
 const art = (attributes: Attributes, slot = false) => `<div${slot ? ' slot="media"' : ''} class="page-hero__art pattern-art" aria-hidden="true"${Object.entries(attributes).map(([key, value]) => ` data-${key}="${escape(value)}"`).join('')}></div>`;
-// Each tile opens in the playground with its settings (the owner, 2026-12-19).
+// The markup that draws a pattern: a tile and its attributes.
+const markup = (attributes: Attributes) => `<div class="page-hero__art" aria-hidden="true"${Object.entries(attributes).map(([key, value]) => ` data-${key}="${escape(value)}"`).join('')}></div>`;
+const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// Each tile is a playground (the owner, 2026-12-19: the component playground renders the patterns): the tile, its
+// markup as its code, editable (an attribute edited redraws it, pattern-draw.ts), and its own light or dark mode.
 const tile = (base: Attributes, variation: Variation) => {
   const all = { ...base, ...variation.attributes };
-  return `<figure class="hero-patterns__item"><a class="hero-patterns__open" href="/styles/patterns/playground/?${escape(new URLSearchParams(all).toString())}" aria-label="Open ${escape(variation.name)} in the playground">${art(all)}</a><figcaption><strong>${escape(variation.name)}</strong> ${Object.entries(all).map(([key, value]) => `<code>${escape(key)}=${escape(value)}</code>`).join(' ')}</figcaption></figure>`;
+  const block = renderPlaygrounds({ id: `pattern-${slug(Object.values(base).join('-'))}`, slug: 'pattern', values: [{
+    key: slug(variation.name), name: `${variation.name.toLowerCase()} pattern`, background: 'none',
+    figure: `<div class="pattern-figure">${art(all)}</div>`, codes: [{ framework: 'html', html: highlightCode(markup(all), 'xml') }],
+  }] });
+  return `<figure class="hero-patterns__item">${block}<figcaption><strong>${escape(variation.name)}</strong> ${Object.entries(all).map(([key, value]) => `<code>${escape(key)}=${escape(value)}</code>`).join(' ')}</figcaption></figure>`;
 };
 
 /** The overview: a card per group, its sample drawn as its media. */
@@ -171,7 +181,6 @@ export function patternsSubgroup(slug: string, id: string) {
 /** Every patterns page in reading order: the overview, then each group and its kinds' pages. */
 export const patternsOrder = () => [
   { name: 'Patterns', href: '/styles/patterns/' },
-  { name: 'Patterns: Playground', href: '/styles/patterns/playground/' },
   ...PATTERN_GROUPS.flatMap(group => [
     { name: group.title, href: `/styles/patterns/${group.slug}/` },
     ...group.subgroups.map(sub => ({ name: `${group.title}: ${sub.title}`, href: `/styles/patterns/${group.slug}/${sub.id}/` })),
@@ -180,5 +189,5 @@ export const patternsOrder = () => [
 
 /** The Styles drawer's patterns: one entry, its groups under it (the owner, 2026-12-19); a kind's page is reached from its group's. */
 export const patternsDrawer = () => [
-  { name: 'Patterns', id: 'patterns', href: '/styles/patterns/', items: [...PATTERN_GROUPS.map(group => ({ name: group.title, href: `/styles/patterns/${group.slug}/` })), { name: 'Playground', href: '/styles/patterns/playground/' }] },
+  { name: 'Patterns', id: 'patterns', href: '/styles/patterns/', items: PATTERN_GROUPS.map(group => ({ name: group.title, href: `/styles/patterns/${group.slug}/` })) },
 ];

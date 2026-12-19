@@ -7,7 +7,6 @@ import { themeBase, themeStore } from './theme-store';
 import { announce, changes, copy, themeName } from './styles-panel';
 import { registerPage } from './page-lifecycle';
 import { setupShape } from './styles-shape';
-import { setupPatternPlayground } from './pattern-playground';
 registerPage('styles', (content, life) => {
   life.events(document).addEventListener('click', async event => {
     const button = (event.target as Element | null)?.closest<HTMLButtonElement>('button[data-copy]');
@@ -119,5 +118,4 @@ registerPage('styles', (content, life) => {
   // ─── Shape (styles-shape.ts) ───────────────────────────────────────
 
   setupShape(content, life);
-  setupPatternPlayground(content, life);
 });

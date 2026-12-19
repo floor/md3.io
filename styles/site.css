@@ -568,23 +568,10 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 .hero-patterns--large { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 24px; }
 .hero-patterns--large .page-hero__art { height: 280px; }
 .hero-patterns__item .page-hero__art { position: relative; overflow: hidden; height: 180px; border-radius: 28px; background: var(--mtrl-sys-color-surface-container); }
-/* A tile opens in the playground. */
-.hero-patterns__open { display: block; border-radius: 28px; }
-.hero-patterns__open:focus-visible { outline: 3px solid var(--mtrl-sys-color-primary); outline-offset: 2px; }
-/* The playground: the tile large, its settings beside it on a wide screen, under it on a phone; then its markup. */
-.pattern-playground { display: grid; gap: 24px 32px; grid-template-columns: minmax(0, 1fr); container-type: inline-size; }
-.pattern-playground__stage .page-hero__art { position: relative; overflow: hidden; height: clamp(240px, 40vw, 420px); border-radius: 28px; background: var(--mtrl-sys-color-surface-container); }
-.pattern-playground__form, .pattern-playground__group, .pattern-playground__params { display: grid; gap: 16px; align-content: start; }
-.pattern-playground__group[hidden], .pattern-playground__params[hidden] { display: none; }
-.pattern-playground__field { display: grid; gap: 4px; }
-.pattern-playground__label { font-size: 13px; line-height: 20px; color: var(--mtrl-sys-color-on-surface-variant); }
-.pattern-playground__seed { display: flex; gap: 8px; align-items: center; }
-.pattern-playground__seed m-text-field { flex: 1; min-width: 0; }
-.pattern-playground__code { white-space: pre-wrap; word-break: break-all; }
-@media (min-width: 1100px) {
-  .pattern-playground { grid-template-columns: minmax(0, 1fr) 280px; }
-  .pattern-playground__output { grid-column: 1 / -1; }
-}
+/* Each tile is a playground (components/playground): its code in its place, its own mode. */
+.catalog-visual--pattern { position: relative; display: block; padding: 0; height: 180px; border-radius: 28px; overflow: hidden; contain: layout paint; }
+.hero-patterns--large .catalog-visual--pattern { height: 280px; }
+.catalog-visual--pattern .pattern-figure, .catalog-visual--pattern .pattern-figure > .page-hero__art { position: absolute; inset: 0; height: 100%; border-radius: 0; }
 /* On a card's 240px the teams and the road's picker take less room than in a post's hero. */
 .blog-grid .blog-art--teams { zoom: 0.78; }
 .blog-grid .blog-art--road md3-catalog-datepicker-figure { zoom: 0.38; }
