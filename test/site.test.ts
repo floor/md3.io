@@ -64,6 +64,7 @@ describe('site routes and documentation', () => {
     const text = html.replace(/<[^>]+>/g, '');
     const specifier = installSpecifier(JSON.parse(readFileSync('node_modules/material/package.json', 'utf8')).version as string);
     for (const { command } of PACKAGE_MANAGERS) expect(text).toContain(`${command} ${specifier}`);
+    expect(text).not.toContain('material@next');
     // One material button group per manager, each with its own selected and all four in order.
     const groups = [...html.matchAll(/<m-button-group ([^>]*)>([\s\S]*?)<\/m-button-group>/g)];
     expect(groups.map(m => [/data-package-manager="(\w+)"/.exec(m[1]!)?.[1], /\bvalue="(\w+)"/.exec(m[1]!)?.[1]]))
