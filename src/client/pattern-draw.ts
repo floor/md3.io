@@ -1,9 +1,12 @@
-// Draws a pattern tile from its data attributes (the patterns: src/server/hero-patterns.ts). The server has drawn the
-// 2D ones already (pattern-render.ts): they stay as they are. The browser draws a 3D scene (WebGL), a tile the server
-// left empty, a tile previewed with ?hero-shape=… (any hero-* setting), and a tile whose attributes change (its
-// playground's code, edited). Returns the drawing's cleanup when it has one (only a 3D scene does).
+// Draws a pattern tile from its data attributes (the patterns: src/server/hero-patterns.ts). A page's header tile comes
+// drawn by the server (an SVG, pattern-render.ts): it stays as it is. The browser draws every other tile, a gallery's
+// 145 included: M3 Design and M3 shapes on a canvas (a bitmap, quick however many), Layers as an SVG, 3D with WebGL;
+// and it draws again a tile previewed with ?hero-shape=… (any hero-* setting) or whose attributes change (its
+// playground's code, edited). Returns the drawing's cleanup when it has one.
+import { drawShapes } from './blog-shapes';
 import { drawScene, THREE_D, type ThreeD } from './hero-3d';
-import { patternSvg } from './pattern-svg';
+import { drawM3, M3_SCENES } from './hero-m3';
+import { wavesMarkup, wavesOptionsFrom } from './hero-waves';
 
 const ATTRIBUTES = ['shape', 'layout', 'colors', 'palette', 'roles', 'seed', 'waves', 'depth', 'points', 'amplitude', 'gradient', 'density', 'art'];
 const DRAWING = ':scope > .mtrl-pattern__svg, :scope > .mtrl-pattern__waves';
@@ -15,10 +18,10 @@ export function drawPattern(tile: HTMLElement, again = false): (() => void) | un
   const shape = read('shape') ?? '';
   if ((THREE_D as readonly string[]).includes(shape)) { tile.querySelector(DRAWING)?.remove(); return drawScene(tile, shape as ThreeD); }
   if (tile.querySelector(DRAWING) && !previewed && !again) return undefined;
-  const { width, height } = tile.getBoundingClientRect();
-  const svg = patternSvg(read, Math.round(width) || 468, Math.round(height) || 360);
   tile.querySelector(DRAWING)?.remove();
-  if (svg) tile.insertAdjacentHTML('afterbegin', svg);
+  if (shape === 'shapes' || (!shape && read('art') === 'shapes')) return drawShapes(tile, read);
+  if ((M3_SCENES as readonly string[]).includes(shape)) return drawM3(tile, read);
+  tile.insertAdjacentHTML('afterbegin', wavesMarkup(wavesOptionsFrom(read)));
   return undefined;
 }
 

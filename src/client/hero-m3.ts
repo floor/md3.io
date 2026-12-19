@@ -18,6 +18,7 @@ import type { MaterialShapeName } from 'material/core/shapes';
 import { traceShape } from './blog-shapes';
 import { source } from './hero-waves';
 import { SvgPen, type Pen } from './svg-pen';
+import { watchTheme } from './theme-watch';
 
 export const M3_SCENES = ['meet', 'arrows', 'flow', 'focus', 'collage', 'pods', 'stroke', 'nest', 'cluster', 'splash', 'spine', 'bloom', 'valley', 'drop', 'split', 'beads'] as const;
 export type M3Scene = (typeof M3_SCENES)[number];
@@ -425,20 +426,73 @@ export const m3Scenes: Record<M3Scene, () => Draw> = {
   },
 };
 
-/**
- * An M3 Design scene as an SVG, for a tile about width × height pixels (the server's guess, or the tile's size in the
- * browser): its attributes read through `read` (data-shape, data-palette, data-colors, data-seed).
- */
-export function m3Svg(read: (name: string) => string | undefined, width: number, height: number): string {
+/** A tile's scene, palette and seed, from its attributes. */
+function settings(read: (name: string) => string | undefined) {
   const asked = read('shape') ?? '';
   const scene: M3Scene = (M3_SCENES as readonly string[]).includes(asked) ? asked as M3Scene : 'meet';
   const palette = read('palette') ?? 'a';
-  const colours = read('colors') === 'colorful' ? COLORFUL[palette] ?? COLORFUL.violet! : (PALETTES[palette] ?? PALETTES.a!).map(roleColour);
-  const seed = read('seed') ?? scene;
+  const colorful = read('colors') === 'colorful' ? COLORFUL[palette] ?? COLORFUL.violet! : null;
+  return { scene, colorful, roles: PALETTES[palette] ?? PALETTES.a!, seed: read('seed') ?? scene };
+}
+
+/**
+ * An M3 Design scene as an SVG, for a tile about width × height pixels: the server's drawing of a page's header tile,
+ * there at first paint (src/server/pattern-render.ts). Its colours are CSS variables, so the mode recolours it.
+ */
+export function m3Svg(read: (name: string) => string | undefined, width: number, height: number): string {
+  const { scene, colorful, roles, seed } = settings(read);
   random = source(seed);
   const draw = m3Scenes[scene]();
   random = source(`${seed}:paint`);
   const pen = new SvgPen(width, height);
   draw(pen, width, height, index => `var(--c${index})`);
-  return pen.svg(colours.map((colour, index) => `--c${index}:${colour}`).join(';'));
+  return pen.svg((colorful ?? roles.map(roleColour)).map((colour, index) => `--c${index}:${colour}`).join(';'));
+}
+
+// How light a colour is, 0 to 1, read through the canvas so any CSS colour works.
+const luminance = (context: CanvasRenderingContext2D, colour: string): number => {
+  context.fillStyle = '#000';
+  context.fillStyle = colour || '#000';
+  const hex = /^#([0-9a-f]{6})$/i.exec(context.fillStyle as string)?.[1];
+  if (!hex) return 0;
+  const [r, g, b] = [0, 2, 4].map(at => parseInt(hex.slice(at, at + 2), 16) / 255);
+  return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+};
+
+/**
+ * Draws an M3 Design scene on a canvas in the tile, under whatever it holds: the browser's way, a bitmap, quick
+ * however many tiles a page has (a gallery's 145). Drawn again at its size and in the theme's colours when either
+ * changes. Returns a cleanup.
+ */
+export function drawM3(tile: HTMLElement, read: (name: string) => string | undefined): () => void {
+  const canvas = document.createElement('canvas');
+  canvas.className = 'blog-shapes';
+  canvas.setAttribute('aria-hidden', 'true');
+  tile.prepend(canvas);
+  const context = canvas.getContext('2d');
+  if (!context) return () => canvas.remove();
+  const { scene, colorful, roles, seed } = settings(read);
+  random = source(seed);
+  const draw = m3Scenes[scene]();
+  const paint = () => {
+    const { width, height } = tile.getBoundingClientRect();
+    if (!width || !height) return;
+    const scale = Math.min(2, devicePixelRatio || 1);
+    canvas.width = Math.round(width * scale); canvas.height = Math.round(height * scale);
+    context.setTransform(scale, 0, 0, scale, 0, 0);
+    const style = getComputedStyle(tile);
+    const value = (name: string) => style.getPropertyValue(`--mtrl-sys-color-${name}`).trim();
+    // The palettes are drawn for a dark page; on a light one each fixed role takes its mirror tone (the SVG's
+    // --mtrl-pattern-light does the same in CSS).
+    const light = luminance(context, value('surface')) > 0.5;
+    const role = (names: string) => names.split('|').map((name, index) => value(index === 0 && light ? mirror(name) : name)).find(Boolean) || '#888';
+    random = source(`${seed}:paint`);
+    // A canvas's context is a pen: the scenes use only what both have.
+    draw(context as unknown as Pen, width, height, index => colorful ? colorful[index]! : role(roles[index]!));
+  };
+  paint();
+  const resize = new ResizeObserver(() => paint());
+  resize.observe(tile);
+  const unwatch = watchTheme(tile, paint);
+  return () => { resize.disconnect(); unwatch(); canvas.remove(); };
 }

@@ -4,6 +4,7 @@
 import { materialShape, type MaterialShapeName } from 'material/core/shapes';
 import { source } from './hero-waves';
 import { SvgPen, type Pen } from './svg-pen';
+import { watchTheme } from './theme-watch';
 
 const NAMES: MaterialShapeName[] = ['cookie9Sided', 'flower', 'clover4Leaf', 'pill', 'softBurst', 'sunny', 'gem', 'cookie4Sided', 'puffy', 'arch', 'clover8Leaf', 'heart', 'pentagon', 'oval'];
 const ROLES = ['primary', 'secondary', 'tertiary', 'primary-container', 'secondary-container', 'tertiary-container', 'inverse-primary'];
@@ -63,33 +64,79 @@ function layout(pattern: ShapeLayout, width: number, height: number, density = 1
   return pieces;
 }
 
-// Seeded per drawing (shapesSvg sets it): the same drawing on every visit (the owner, 2026-12-19).
+// Seeded per drawing (shapesSvg and drawShapes set it): the same drawing on every visit (the owner, 2026-12-19).
 let random: () => number = Math.random;
 
-/**
- * The shapes pattern as an SVG, for a tile about width × height pixels (the server's guess, or the tile's size in
- * the browser): its attributes read through `read` (data-layout, data-roles, data-density, data-seed). The colours
- * are the theme's roles as CSS variables, so the drawing follows the theme and the mode with no script.
- */
-export function shapesSvg(read: (name: string) => string | undefined, width: number, height: number): string {
+/** A tile's layout, roles, density and seed, from its attributes. */
+function settings(read: (name: string) => string | undefined) {
   const asked = read('layout') ?? '';
   const pattern: ShapeLayout = (SHAPE_LAYOUTS as readonly string[]).includes(asked) ? asked as ShapeLayout : 'scattered';
-  random = source(read('seed') ?? `shapes-${pattern}`);
-  roles = read('roles')?.split(',').map(role => role.trim()).filter(Boolean) ?? ROLES;
-  const density = Math.min(4, Math.max(0.2, Number(read('density')) || 1));
-  const pieces = layout(pattern, width, height, density);
-  const pen = new SvgPen(width, height);
-  pen.fillStyle = 'var(--mtrl-sys-color-surface-container)';
+  return {
+    pattern,
+    roles: read('roles')?.split(',').map(role => role.trim()).filter(Boolean) ?? ROLES,
+    density: Math.min(4, Math.max(0.2, Number(read('density')) || 1)),
+    seed: read('seed') ?? `shapes-${pattern}`,
+  };
+}
+
+/** The pieces on one pen: the field, then each shape in its role's colour. */
+function paintPieces(pen: Pen, pieces: readonly Piece[], width: number, height: number, background: string, colour: (role: string) => string) {
+  pen.fillStyle = background;
   pen.fillRect(0, 0, width, height);
   for (const piece of pieces) {
     pen.save();
     pen.translate(piece.x, piece.y);
     pen.rotate(piece.angle);
     pen.scale(piece.size, piece.size);
-    pen.fillStyle = `var(--mtrl-sys-color-${piece.role}, #888)`;
+    pen.fillStyle = colour(piece.role);
     traceShape(pen, piece.name);
     pen.fill();
     pen.restore();
   }
+}
+
+/**
+ * The shapes pattern as an SVG, for a tile about width × height pixels: the server's drawing of a page's header tile
+ * (src/server/pattern-render.ts). The colours are the theme's roles as CSS variables.
+ */
+export function shapesSvg(read: (name: string) => string | undefined, width: number, height: number): string {
+  const { pattern, roles: asked, density, seed } = settings(read);
+  random = source(seed);
+  roles = asked;
+  const pen = new SvgPen(width, height);
+  paintPieces(pen, layout(pattern, width, height, density), width, height, 'var(--mtrl-sys-color-surface-container)', role => `var(--mtrl-sys-color-${role}, #888)`);
   return pen.svg();
+}
+
+/** Draws the shapes on a canvas in the tile, under whatever it holds: the browser's way, a bitmap. Returns a cleanup. */
+export function drawShapes(tile: HTMLElement, read: (name: string) => string | undefined): () => void {
+  const canvas = document.createElement('canvas');
+  canvas.className = 'blog-shapes';
+  canvas.setAttribute('aria-hidden', 'true');
+  tile.prepend(canvas);
+  const context = canvas.getContext('2d');
+  if (!context) return () => canvas.remove();
+  const { pattern, roles: asked, density, seed } = settings(read);
+  let pieces: Piece[] = [], colours = new Map<string, string>(), background = '';
+  const readColours = () => {
+    const style = getComputedStyle(tile);
+    background = style.getPropertyValue('--mtrl-sys-color-surface-container').trim() || style.backgroundColor;
+    colours = new Map([...new Set([...ROLES, ...asked])].map(role => [role, style.getPropertyValue(`--mtrl-sys-color-${role}`).trim() || '#888']));
+  };
+  const paint = () => {
+    const { width, height } = tile.getBoundingClientRect();
+    if (!width || !height) return;
+    const ratio = Math.min(2, devicePixelRatio || 1);
+    canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    // The layout is made once, at the first size: a resize or a theme change draws the same picture.
+    if (!pieces.length) { random = source(seed); roles = asked; pieces = layout(pattern, width, height, density); }
+    paintPieces(context as unknown as Pen, pieces, width, height, background, role => colours.get(role) ?? '#888');
+  };
+  readColours();
+  paint();
+  const resize = new ResizeObserver(() => paint());
+  resize.observe(tile);
+  const unwatch = watchTheme(tile, () => { readColours(); paint(); });
+  return () => { resize.disconnect(); unwatch(); canvas.remove(); };
 }

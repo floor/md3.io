@@ -25,6 +25,11 @@ describe('pattern tiles drawn on the server', () => {
     expect(drawPatterns(code)).toBe(code);
   });
 
+  test("a gallery's tile is left to the browser's canvas", () => {
+    const tile = '<div class="mtrl-pattern pattern-art" aria-hidden="true" data-shape="arrows"></div>';
+    expect(drawPatterns(tile)).toBe(tile);
+  });
+
   test('the palettes follow the mode in CSS: a fixed role and its mirror tone', () => {
     const drawn = drawPatterns('<div class="mtrl-pattern" data-shape="meet" data-palette="a"></div>');
     expect(drawn).toContain('calc(var(--mtrl-pattern-light, 0) * 100%)');
