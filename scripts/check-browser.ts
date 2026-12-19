@@ -36,7 +36,7 @@ try {
     await carousel.goto(new URL('/components/carousel/', base).href);
     await carousel.evaluate(() => document.fonts.ready.then(() => undefined));
     const hero = carousel.locator('.component-hero__visual');
-    await hero.locator('.page-hero__waves').waitFor();
+    await hero.locator('.mtrl-pattern__waves').waitFor();
     const box = await hero.boundingBox();
     assert(box, 'The Carousel hero has no visible art tile');
     const radius = await hero.evaluate(node => parseFloat(getComputedStyle(node).borderBottomLeftRadius));

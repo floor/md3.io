@@ -39,7 +39,7 @@ try {
       await page.goto(`${server.url}get-started/`, { waitUntil: 'commit' });
       await page.locator('.start-page h1').waitFor();
       await page.evaluate(() => document.fonts.ready);
-      assert.equal(await page.locator('.start-page svg.page-hero__waves').count(), 6, 'all art exists before scripts');
+      assert.equal(await page.locator('.start-page svg.mtrl-pattern__waves').count(), 6, 'all art exists before scripts');
       assert.equal(await page.locator('#section-index').count(), 0);
       const boxes = () => page.locator('.start-page h1, .start-section, .start-section__picture, .start-card').evaluateAll(nodes => nodes.map(node => {
         const box = node.getBoundingClientRect();return { x: box.x + scrollX, y: box.y + scrollY, width: box.width, height: box.height };
@@ -130,7 +130,7 @@ try {
   const page = await plain.newPage();
   await page.goto(`${server.url}get-started/`);
   assert.equal(await page.locator('.start-section').count(), 5);
-  assert.equal(await page.locator('.page-hero__waves').count(), 6);
+  assert.equal(await page.locator('.mtrl-pattern__waves').count(), 6);
   for (const section of getStartedSections) assert(await page.locator(`#${section.id}`).isVisible());
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await plain.close();

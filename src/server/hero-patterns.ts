@@ -134,9 +134,9 @@ export const PATTERN_GROUPS: Group[] = [
   ] },
 ];
 
-const art = (attributes: Attributes, slot = false) => `<div${slot ? ' slot="media"' : ''} class="page-hero__art pattern-art" aria-hidden="true"${Object.entries(attributes).map(([key, value]) => ` data-${key}="${escape(value)}"`).join('')}></div>`;
+const art = (attributes: Attributes, slot = false) => `<div${slot ? ' slot="media"' : ''} class="mtrl-pattern pattern-art" aria-hidden="true"${Object.entries(attributes).map(([key, value]) => ` data-${key}="${escape(value)}"`).join('')}></div>`;
 // The markup that draws a pattern: a tile and its attributes.
-const markup = (attributes: Attributes) => `<div class="page-hero__art" aria-hidden="true"${Object.entries(attributes).map(([key, value]) => ` data-${key}="${escape(value)}"`).join('')}></div>`;
+const markup = (attributes: Attributes) => `<div class="mtrl-pattern" aria-hidden="true"${Object.entries(attributes).map(([key, value]) => ` data-${key}="${escape(value)}"`).join('')}></div>`;
 const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 // Each tile is a playground (the owner, 2026-12-19: the component playground renders the patterns): the tile, its
 // markup as its code, editable (an attribute edited redraws it, pattern-draw.ts), and its own light or dark mode.

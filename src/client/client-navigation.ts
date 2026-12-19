@@ -115,7 +115,7 @@ function drawerSignature(drawer: Element) {
  * body under them changes.
  */
 function sameComponentTabs(next: Document): boolean {
-  const seed = (doc: Document | Element) => doc.querySelector<HTMLElement>('.component-hero .page-hero__art')?.dataset.seed;
+  const seed = (doc: Document | Element) => doc.querySelector<HTMLElement>('.component-hero .mtrl-pattern')?.dataset.seed;
   const here = content ? seed(content) : undefined;
   return !!here && here === seed(next) && !!content?.querySelector('.navigation-tabs') && !!next.querySelector('.navigation-tabs');
 }

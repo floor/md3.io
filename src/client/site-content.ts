@@ -14,7 +14,7 @@ registerPage('site-content', (content, life) => {
   const root = document.documentElement;
   initSiteNavigation(content, life);
   // The headers' art tiles: each its section's pattern, the same drawing on every visit (pattern-draw.ts).
-  for (const tile of content.querySelectorAll<HTMLElement>('.page-hero__art')) life.add(livePattern(tile));
+  for (const tile of content.querySelectorAll<HTMLElement>('.mtrl-pattern')) life.add(livePattern(tile));
   // Previous and next are tabs too: their ripple.
   const pager = content.querySelector<HTMLElement>('.page-nav');
   if (pager) { const pagerTabs = createNavigationTabs({ element: pager }); life.add(() => pagerTabs.destroy()); }

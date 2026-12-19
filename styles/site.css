@@ -97,12 +97,12 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 .page-hero__text .text-link { font-size: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
 .page-hero__text p { margin: 0; max-width: 34em; font-size: clamp(18px, 4.2cqi, 24px); line-height: 1.45; color: var(--mtrl-sys-color-on-surface); }
 /* For now a plain field of the theme's primary container colour. */
-.page-hero__art { position: relative; min-height: 200px; border-radius: 28px; background: var(--mtrl-sys-color-primary-container); overflow: hidden; }
+.mtrl-pattern { position: relative; min-height: 200px; border-radius: 28px; background: var(--mtrl-sys-color-primary-container); overflow: hidden; }
 /* Waves drawn in the theme's colours (src/client/hero-waves.ts) cover the tile without sizing it. */
-.page-hero__waves { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.mtrl-pattern__waves { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 /* Composite the art before the rounded clip so the waves' background and paths
    share one anti-aliased edge. The opaque mask also groups the paints in WebKit. */
-.page-hero__art:has(> .page-hero__waves) { transform: translateZ(0); mask-image: linear-gradient(black, black); }
+.mtrl-pattern:has(> .mtrl-pattern__waves) { transform: translateZ(0); mask-image: linear-gradient(black, black); }
 /* On a phone the title holds the tile's top: centred, it moved as the description rewrapped
    when the site font arrived. */
 @container (max-width: 759px) { .page-hero__text { justify-content: flex-start; } }
@@ -566,12 +566,12 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 .pattern-art { position: relative; overflow: hidden; }
 .hero-patterns__groups .pattern-art { height: 220px; }
 .hero-patterns--large { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 24px; }
-.hero-patterns--large .page-hero__art { height: 280px; }
-.hero-patterns__item .page-hero__art { position: relative; overflow: hidden; height: 180px; border-radius: 28px; background: var(--mtrl-sys-color-surface-container); }
+.hero-patterns--large .mtrl-pattern { height: 280px; }
+.hero-patterns__item .mtrl-pattern { position: relative; overflow: hidden; height: 180px; border-radius: 28px; background: var(--mtrl-sys-color-surface-container); }
 /* Each tile is a playground (components/playground): its code in its place, its own mode. */
 .catalog-visual--pattern { position: relative; display: block; padding: 0; height: 180px; border-radius: 28px; overflow: hidden; contain: layout paint; }
 .hero-patterns--large .catalog-visual--pattern { height: 280px; }
-.catalog-visual--pattern .pattern-figure, .catalog-visual--pattern .pattern-figure > .page-hero__art { position: absolute; inset: 0; height: 100%; border-radius: 0; }
+.catalog-visual--pattern .pattern-figure, .catalog-visual--pattern .pattern-figure > .mtrl-pattern { position: absolute; inset: 0; height: 100%; border-radius: 0; }
 /* On a card's 240px the teams and the road's picker take less room than in a post's hero. */
 .blog-grid .blog-art--teams { zoom: 0.78; }
 .blog-grid .blog-art--road md3-catalog-datepicker-figure { zoom: 0.38; }

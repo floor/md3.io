@@ -243,7 +243,7 @@ export function wavesMarkup(options: WavesOptions): string {
       paths += `<path d="${escape(d)}" fill="url(#${id}-${i})"/>`;
     }
   }
-  return `<svg xmlns="${SVG}" viewBox="0 0 ${SIZE} ${SIZE}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" class="page-hero__waves"><defs>${defs}</defs><rect width="${SIZE}" height="${SIZE}" style="fill: ${escape(background)}"/>${paths}</svg>`;
+  return `<svg xmlns="${SVG}" viewBox="0 0 ${SIZE} ${SIZE}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" class="mtrl-pattern__waves"><defs>${defs}</defs><rect width="${SIZE}" height="${SIZE}" style="fill: ${escape(background)}"/>${paths}</svg>`;
 }
 
 /** A drawing for one tile, from its data attributes unless options are given. */

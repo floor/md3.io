@@ -413,7 +413,7 @@ function specsHeader(current: SpecsTab): string {
     ? `How material follows ${escapeHtml(guidelinesFullName)} and ${escapeHtml(composeFullName)}, component by component and property by property.`
     : `How material follows ${escapeHtml(guidelinesFullName)}, component by component and token by token.`;
   return `<header class="page-hero component-hero specs-hero"><div class="page-hero__text"><h1>Specs</h1><p>${heroText}</p></div>`
-    + `<div class="component-hero__visual"><div class="page-hero__art" aria-hidden="true" data-seed="specs"></div></div></header>`
+    + `<div class="component-hero__visual"><div class="mtrl-pattern" aria-hidden="true" data-seed="specs"></div></div></header>`
     + tabs;
 }
 
@@ -432,7 +432,7 @@ function componentHeader(slug: string, current: ComponentTab): string {
   return `<header class="page-hero component-hero"><div class="page-hero__text"><h1>${escapeHtml(component.name)}</h1><p>${escapeHtml(component.description)}</p></div>`
     // The art is a stage: the generated waves, and over them the component's live scene from
     // its overview card (a demo app bar's headline is not a heading of this page).
-    + `<div class="component-hero__visual"><div class="page-hero__art" aria-hidden="true" data-seed="${escapeHtml(slug)}"></div>`
+    + `<div class="component-hero__visual"><div class="mtrl-pattern" aria-hidden="true" data-seed="${escapeHtml(slug)}"></div>`
     // A page whose JSON declares a hero shows it as a playground (data/overview/<slug>.json).
     + `<div class="component-hero__scene${hero ? ' component-hero__scene--playground' : ''}">${hero ?? (slug === 'scroll-fields' ? serverRender(fallbackHero) : fallbackHero).replaceAll('<h1 part="headline"', '<h1 part="headline" role="presentation"')}</div>${hero ? '' : heroSceneFitScript}</div></header>`
     + tabs;
