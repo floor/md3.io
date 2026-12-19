@@ -29,6 +29,14 @@ import roundedCorner from '../../icons/rounded_corner.svg' with { type: 'text' }
 import spaceBar from '../../icons/space_bar.svg' with { type: 'text' };
 import textFields from '../../icons/text_fields.svg' with { type: 'text' };
 import palette from '../../icons/palette.svg' with { type: 'text' };
+import category from '../../icons/category.svg' with { type: 'text' };
+import zoomIn from '../../icons/zoom_in.svg' with { type: 'text' };
+import casino from '../../icons/casino.svg' with { type: 'text' };
+import waves from '../../icons/waves.svg' with { type: 'text' };
+import scatterPlot from '../../icons/scatter_plot.svg' with { type: 'text' };
+import height from '../../icons/height.svg' with { type: 'text' };
+import gradient from '../../icons/gradient.svg' with { type: 'text' };
+import grain from '../../icons/grain.svg' with { type: 'text' };
 import notifications from '../../icons/notifications.svg' with { type: 'text' };
 import lightMode from '../../icons/light_mode.svg' with { type: 'text' };
 import formatClear from '../../icons/format_clear.svg' with { type: 'text' };
@@ -161,6 +169,14 @@ export const symbols = {
   spaceBar: trim(spaceBar),
   textFields: trim(textFields),
   palette: trim(palette),
+  category: trim(category),
+  zoomIn: trim(zoomIn),
+  casino: trim(casino),
+  waves: trim(waves),
+  scatterPlot: trim(scatterPlot),
+  height: trim(height),
+  gradient: trim(gradient),
+  grain: trim(grain),
   accountCircle: trim(accountCircle),
   accessibilityNew: trim(accessibilityNew),
   language: trim(language),
@@ -323,6 +339,14 @@ const files: Record<keyof typeof symbols, string> = {
   spaceBar: 'space_bar',
   textFields: 'text_fields',
   palette: 'palette',
+  category: 'category',
+  zoomIn: 'zoom_in',
+  casino: 'casino',
+  waves: 'waves',
+  scatterPlot: 'scatter_plot',
+  height: 'height',
+  gradient: 'gradient',
+  grain: 'grain',
   accountCircle: 'account_circle-fill',
   accessibilityNew: 'accessibility_new',
   language: 'language',
