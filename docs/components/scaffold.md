@@ -1,6 +1,6 @@
 ---
 created: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-19
 status: draft
 lead: A frame for a screen: layouts by width, panes and regions.
 ---
@@ -12,8 +12,7 @@ optional: a second pane beside the first, bars at the top and bottom, rails at t
 it is given, following its own box and not the window, so a whole app's page can be one, and so can a card, a dialog's
 content or a phone-sized preview.
 
-The scaffold is a preview in 3.17.0: it is in `material@next` from 3.17.0-next.4 (its single pane and its widths
-from 3.17.0-next.7), and its names and options may still change before 3.17.0. It is opt-in: nothing in `material`, `material/styles` or `material/elements`
+The scaffold ships in `material` (from 3.17.0 onward, including 3.20.1). It is opt-in: nothing in `material`, `material/styles` or `material/elements`
 includes it, so each use imports its own entry and its own stylesheet.
 
 ## Use it
