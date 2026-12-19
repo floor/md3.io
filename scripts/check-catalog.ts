@@ -283,7 +283,7 @@ try {
   await page.locator('.component-card .catalog-visual--button').scrollIntoViewIfNeeded();
   assert(await page.locator('.catalog-visual--button .catalog-frame__screen').evaluate(el => {
     const box = el.getBoundingClientRect();
-    return document.elementFromPoint(box.left + 8, box.top + 8)?.closest('a')?.getAttribute('href') === '/components/button/';
+    return document.elementFromPoint(box.left + box.width / 2, box.top + 24)?.closest('a')?.getAttribute('href') === '/components/button/';
   }), 'Button framed stage background does not resolve to /components/button/');
   // From a title, Tab goes into the next card's preview.
   await titleLink('button-group').focus();
