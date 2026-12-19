@@ -69,26 +69,6 @@ registerPage('site-content', (content, life) => {
     const resize = life.observer(new ResizeObserver(entries => { for (const entry of entries) fit(entry.target as HTMLElement); }));
     for (const stage of stages) { fit(stage); resize.observe(stage); }
   }
-  // The Blog's categories (the owner, 2026-12-19): a category in "On this page" shows its posts alone, the page's
-  // own entry shows them all again. Without this script the links still go to each category's section.
-  const blogIndex = content.querySelector<HTMLElement>('.blog-index');
-  const blogToc = blogIndex?.querySelector<HTMLElement>('.doc-toc');
-  if (blogIndex && blogToc) {
-    const sections = [...blogIndex.querySelectorAll<HTMLElement>('[data-blog-category]')];
-    const show = (id: string | null) => {
-      for (const section of sections) section.hidden = !!id && section.dataset.blogCategory !== id;
-      blogIndex.toggleAttribute('data-filtered', !!id);
-    };
-    const fromHash = () => { const id = decodeURIComponent(location.hash.slice(1)); show(sections.some(section => section.dataset.blogCategory === id) ? id : null); };
-    fromHash();
-    life.events(window).addEventListener('hashchange', fromHash);
-    life.events(blogToc).addEventListener('click', event => {
-      const link = (event.target as Element).closest<HTMLAnchorElement>('a');
-      if (!link) return;
-      // The page's entry: every category again, the URL without a filter.
-      if (link.hasAttribute('data-page-top')) { event.preventDefault(); history.replaceState(null, '', location.pathname); show(null); scrollTo({ top: 0, behavior: 'smooth' }); }
-    });
-  }
   const docToc = content.querySelector('.doc-toc');
   if (docToc) {
     const links = [...docToc.querySelectorAll<HTMLAnchorElement>('a')];
