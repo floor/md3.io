@@ -105,7 +105,8 @@
 
 /* ─── The framework menu (features.ts): material's dense menu, logo and name ──────────── */
 /* A page's reset (* { padding: 0; margin: 0 }) would win over material's layered styles: its own values again. */
-.playground__framework-menu, .playground__framework-menu * { padding: revert-layer; margin: revert-layer; }
+/* The site's reset strips padding and margins: a menu of the block's (its framework's, a control's) takes back its own. */
+.playground__framework-menu, .playground__framework-menu *, .playground__control-menu, .playground__control-menu * { padding: revert-layer; margin: revert-layer; }
 .playground__framework-menu .mtrl-menu__item-icon { display: grid; place-items: center; width: 20px; height: 20px; }
 .playground__framework-menu .mtrl-menu__item-icon svg { width: 20px; height: 20px; }
 

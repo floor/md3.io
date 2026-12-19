@@ -74,13 +74,18 @@ export const withControls = (config: ResolvedPlaygroundConfig) => <T extends Par
       continue;
     }
     const options = item.options ?? [];
-    // M3's baseline menu, the one that densifies (the expressive vertical one drops its items' spacing when dense).
+    button.element.setAttribute('aria-haspopup', 'menu');
+    // The code view's framework menu's make (withFrameworkMenu, the owner, 2026-12-19: "use the same menu as in the
+    // components"): material's menu, dense, the current choice selected; its class gives back the menu's own spacing.
     const menu = createMenu({
-      opener: button.element, variant: 'baseline', density: -3, selectedIndicator: 'check', position: 'bottom-start', ariaLabel: item.label,
+      opener: button.element, class: C.MENU, position: 'bottom-start', dense: true, ariaLabel: item.label,
       items: options.map((option, index) => ({ id: String(index), text: option.label })),
-      on: { select: ({ item: picked }) => { const option = options[Number(picked.id)]; if (option) set(changesOf(item, option)); } },
+    } as never);
+    menu.on('select', (event: { itemId?: string; item?: { id?: string } }) => {
+      const option = options[Number(event?.itemId ?? event?.item?.id)];
+      if (option) set(changesOf(item, option));
     });
-    // The current choice checked when the menu opens (another control may have changed the element), and the
+    // The current choice selected when the menu opens (another control may have changed the element), and the
     // buttons kept in view while the pointer is over the menu, outside the block (as the framework menu does).
     menu.on('open', () => { menu.setSelected(chosen(target(), item)); block.setAttribute('data-playground-menu', ''); });
     menu.on('close', () => block.removeAttribute('data-playground-menu'));
