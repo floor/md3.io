@@ -177,12 +177,11 @@ const controlsId = (group: Group) => `pattern-controls-${group.slug}`;
 // markup as its code, editable (an attribute edited redraws it, pattern-draw.ts), and its own light or dark mode.
 const tile = (group: Group, base: Attributes, variation: Variation) => {
   const all = { ...base, ...variation.attributes };
-  const block = renderPlaygrounds({ id: `pattern-${slug(Object.values(base).join('-'))}`, slug: 'pattern', values: [{
+  return renderPlaygrounds({ id: `pattern-${slug(Object.values(base).join('-'))}`, slug: 'pattern', values: [{
     key: slug(variation.name), name: `${variation.name.toLowerCase()} pattern`, background: 'none',
     figure: `<div class="pattern-figure">${art(all)}</div>`, codes: [{ framework: 'html', html: highlightCode(markup(all), 'xml') }],
     tools: { controls: { ref: controlsId(group) } },
   }] });
-  return `<figure class="hero-patterns__item">${block}<figcaption><strong>${escape(variation.name)}</strong> ${Object.entries(all).map(([key, value]) => `<code>${escape(key)}=${escape(value)}</code>`).join(' ')}</figcaption></figure>`;
 };
 
 /** The overview: a card per group, its sample drawn as its media. */
@@ -195,11 +194,13 @@ export const patternsOverview = () => ({
 export function patternsGroup(slug: string) {
   const group = PATTERN_GROUPS.find(item => item.slug === slug);
   if (!group) return null;
+  // A card per kind (the owner, 2026-12-19: "just have 16 but without playground. Just the canvas"), its tile drawn
+  // like a page's header, opening the kind's page.
   return {
     title: group.title, summary: group.summary,
-    html: controlsScript(controlsId(group), controlsFor(group)) + group.subgroups.map(sub => `<section class="hero-patterns__group"><h2 id="${sub.id}"><a href="/styles/patterns/${group.slug}/${sub.id}/">${escape(sub.title)}</a></h2><p>${escape(sub.summary)}</p>`
-      + `<div class="hero-patterns">${sub.variations.map(variation => tile(group, sub.base, variation)).join('')}</div></section>`).join(''),
-    toc: group.subgroups.map(sub => ({ id: sub.id, title: sub.title })),
+    html: `<div class="docs-grid hero-patterns__groups">${group.subgroups.map(sub => docCard({ name: sub.title, href: `/styles/patterns/${group.slug}/${sub.id}/`, summary: sub.summary,
+      media: art({ ...sub.base, ...sub.variations[0]!.attributes }, true) })).join('')}</div>`,
+    toc: [] as { id: string; title: string }[],
   };
 }
 
@@ -210,7 +211,9 @@ export function patternsSubgroup(slug: string, id: string) {
   if (!group || !sub) return null;
   return {
     title: sub.title, summary: sub.summary, group: group.title,
-    html: `${controlsScript(controlsId(group), controlsFor(group))}<div class="hero-patterns hero-patterns--large">${sub.variations.map(variation => tile(group, sub.base, variation)).join('')}</div>`,
+    // One large playground (the owner, 2026-12-19: "only one big playground, same size as the nine small ones"), its
+    // controls in a toolbar at its top left: the kind's first variation to start.
+    html: `${controlsScript(controlsId(group), controlsFor(group))}<div class="hero-patterns-detail">${tile(group, sub.base, sub.variations[0]!)}</div>`,
   };
 }
 

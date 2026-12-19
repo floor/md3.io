@@ -562,20 +562,14 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 .blog-art--road { display: flex; align-items: center; justify-content: center; gap: 20px; max-width: 460px; }
 .blog-art--road md3-catalog-datepicker-figure { zoom: 0.5; flex: none; }
 .blog-art--road m-chips { flex-direction: column; align-items: flex-start; max-width: 180px; }
-/* The patterns: the overview's cards and each group's tiles (/styles/patterns/…). */
-.hero-patterns { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
-.hero-patterns__group + .hero-patterns__group { margin-top: 40px; }
-.hero-patterns__item figcaption { font-size: 13px; line-height: 20px; }
-.hero-patterns__item figcaption code { font-size: 11px; }
-.hero-patterns__item { margin: 0; display: grid; gap: 8px; }
+/* The patterns: the overview's and each group's cards (/styles/patterns/…), their tiles drawn like a header's. */
 .pattern-art { position: relative; overflow: hidden; }
 .hero-patterns__groups .pattern-art { height: 220px; }
-.hero-patterns--large { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 24px; }
-.hero-patterns--large .mtrl-pattern { height: 280px; }
-.hero-patterns__item .mtrl-pattern { position: relative; overflow: hidden; height: 180px; border-radius: 28px; background: var(--mtrl-sys-color-surface-container); }
-/* Each tile is a playground (components/playground): its code in its place, its own mode. */
-.catalog-visual--pattern { position: relative; display: block; padding: 0; height: 180px; border-radius: 28px; overflow: hidden; contain: layout paint; }
-.hero-patterns--large .catalog-visual--pattern { height: 280px; }
+/* A kind's page: one large playground (components/playground), as high as a group's three rows of 180px tiles
+   and their two 16px gaps were; its controls in a toolbar at its top left, its code in its place, its own mode. */
+.catalog-visual--pattern { position: relative; display: block; padding: 0; border-radius: 28px; overflow: hidden; contain: layout paint; }
+.hero-patterns-detail .catalog-visual--pattern { height: 572px; }
+@media (max-width: 599px) { .hero-patterns-detail .catalog-visual--pattern { height: 420px; } }
 .catalog-visual--pattern .pattern-figure, .catalog-visual--pattern .pattern-figure > .mtrl-pattern { position: absolute; inset: 0; height: 100%; border-radius: 0; }
 /* On a card's 240px the teams and the road's picker take less room than in a post's hero. */
 .blog-grid .blog-art--teams { zoom: 0.78; }
