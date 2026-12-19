@@ -689,7 +689,14 @@ function bindExample(meta: ElementMeta, p: Plan, config: Config, parts: ExampleP
     if (readsPayload(handler) && !meta.events.includes(handler.event)) throw new Error(`<m-${meta.name}>'s ${handler.event} event has no detail to read ${handler.args.filter(isField).join(', ')} from`);
   }
   // The app's identifiers: placeholders, and the icons anywhere in the config or the actions.
-  const refs = new Set<string>(parts.handlers.map(h => h.call).filter(call => !names.has(call)));
+  const BUILTIN_GLOBALS = new Set(['console', 'window', 'document', 'history', 'location', 'navigator']);
+  const refs = new Set<string>(
+    parts.handlers
+      .map(h => h.call)
+      .filter(call => !names.has(call))
+      .map(call => call.split('.')[0]!)
+      .filter(root => !BUILTIN_GLOBALS.has(root))
+  );
   const scan = (value: unknown): void => {
     const app = appName(value);
     if (app) refs.add(app);
