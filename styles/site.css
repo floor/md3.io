@@ -532,3 +532,5 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
   .blog-feature__figure .playground-group--row > .catalog-visual.property-stage:last-child { border-radius: 0 0 var(--property-corner) var(--property-corner); }
   .blog-feature__figure .playground-group--row > .catalog-visual.property-stage:only-child { border-radius: var(--property-corner); }
 }
+/* Without its number, a value is one column: its component in the middle of the block. */
+.blog-feature__figure .playground-group .playground .property-value { grid-template-columns: auto; }

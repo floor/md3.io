@@ -240,8 +240,8 @@ const openMenu = (options: Record<string, unknown>, { kind = 'button', selected,
     const zoom = (host as HTMLElement & { currentCSSZoom?: number }).currentCSSZoom ?? 1;
     const rect = (node: Element) => { const r = node.getBoundingClientRect(); return { top: r.top / zoom, right: r.right / zoom, bottom: r.bottom / zoom, left: r.left / zoom }; };
     // A menu that opens from its button's end stays in the figure's box: the button at the box's end, the box
-    // as wide as the menu, so a row of figures centres what it shows (the 3.20.0 post, 2026-12-19).
-    if (kind === 'icon' || kind === 'split') Object.assign(host.style, { alignItems: 'flex-end', minWidth: `${Math.max(240, element.offsetWidth)}px` });
+    // as wide as the menu, so its block centres what it shows (the 3.20.0 post, 2026-12-19).
+    if (kind === 'icon' || kind === 'split') Object.assign(host.style, { alignItems: 'flex-end', minWidth: `${element.offsetWidth}px` });
     const button = rect(opener), box = rect(host);
     // An absolute offset starts inside the frame's border, a rect outside it.
     const frameBorder = parseFloat(getComputedStyle(host).borderBottomWidth) || 0;
