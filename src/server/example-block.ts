@@ -42,9 +42,11 @@ const references = (value: unknown): unknown =>
     : isRecord(value) ? Object.fromEntries(Object.entries(value).map(([k, v]) => [k, references(v)]))
     : value;
 
-/** `setWifi(checked)`, `track('wifi', checked)`: the function and its arguments. */
+const CALL_TARGET = /^[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*$/;
+
+/** `setWifi(checked)`, `track('wifi', checked)`, `console.log('Saved')`: the function and its arguments. */
 function parseCall(text: string, where: string): { call: string; args: string[] } {
-  const match = /^([A-Za-z_$][\w$]*)\((.*)\)$/.exec(text.trim());
+  const match = /^([A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*)\((.*)\)$/.exec(text.trim());
   if (!match) throw new Error(`${where}: "${text}" is not a call like setWifi(checked)`);
   const args = [...match[2]!.matchAll(/'[^']*'|"[^"]*"|[^,\s][^,]*/g)].map(arg => arg[0].trim());
   for (const arg of args) {
@@ -210,7 +212,7 @@ export interface ExampleCode {
 export function exampleCode(block: ExampleBlock): ExampleCode {
   const handlerCalls = new Set(block.actions.map(a => a.name));
   for (const handler of block.handlers) {
-    if (!handlerCalls.has(handler.call) && !IDENTIFIER.test(handler.call)) throw new Error(`on ${handler.event}: ${handler.call} is not a function name`);
+    if (!handlerCalls.has(handler.call) && !CALL_TARGET.test(handler.call)) throw new Error(`on ${handler.event}: ${handler.call} is not a function name`);
   }
   const meta = elementMeta(block.slug);
   const code: ExampleCode['code'] = { vanilla: vanillaCode(block) };
