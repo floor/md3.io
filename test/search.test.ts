@@ -46,11 +46,34 @@ describe('site search', () => {
       section: 'Add-ons', group: 'Add-on', title: 'Avatar',
     });
   });
-  test('results come one per page, grouped Components, Add-ons, Styles, Develop', () => {
+  test('results come one per page, grouped contiguously by section', () => {
     const results = searchSite('dialog', 50);
     expect(new Set(results.map(result => result.url.split('#')[0])).size).toBe(results.length);
-    const order = results.map(result => SECTIONS.indexOf(result.section));
-    expect(order).toEqual([...order].sort((a, b) => a - b));
+    const seen = new Set<string>();
+    let prev = '';
+    for (const { section } of results) {
+      if (section !== prev) {
+        expect(seen.has(section)).toBe(false);
+        seen.add(section);
+        prev = section;
+      }
+    }
+  });
+  test('obvious guides and exact headings rank first without regressing component/API controls', () => {
+    // "install": Installation or Get started in top two
+    const installTop2 = searchSite('install').slice(0, 2).map(r => r.url.split('#')[0]);
+    expect(installTop2.some(u => u === '/get-started/installation/' || u === '/get-started/')).toBe(true);
+    expect(installTop2[0] === '/get-started/installation/' || installTop2[0] === '/get-started/').toBe(true);
+
+    // "dark mode": Theming › Dark mode is first (beats component API substring match input-mode)
+    expect(searchSite('dark mode')[0]).toMatchObject({ section: 'Styles', url: '/styles/theming/#dark-mode' });
+
+    // "theme": the Theming page itself comes before its sections (not #theme-origins)
+    expect(searchSite('theme')[0]).toMatchObject({ section: 'Styles', url: '/styles/theming/' });
+
+    // Controls: component name and component-only API name stay first
+    expect(searchSite('button')[0]?.url).toBe('/components/button/');
+    expect(searchSite('peek-height')[0]?.url).toBe('/components/bottom-sheet/');
   });
   test('the Styles pages are found by what they list', () => {
     if (!stylesPublic) { expect(searchSite('typography', 50).some(result => result.url.startsWith('/styles/') && !result.url.startsWith('/styles/theming/'))).toBe(false); return; }

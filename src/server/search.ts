@@ -269,23 +269,82 @@ export function searchSite(query: string, limit = DEFAULT_LIMIT): SearchResult[]
   return ordered;
 }
 
+/** True when a page's title matches the query directly, by prefix ("install" -> "installation"), or by -e/-ing stem ("theme" -> "theming"). */
+function titleMatchesQuery(docTitle: string, query: string): boolean {
+  if (!docTitle || !query) return false;
+  if (docTitle === query || docTitle.startsWith(query)) return true;
+  if (!query.includes(' ') && query.length >= 4 && query.endsWith('e') && docTitle.startsWith(`${query.slice(0, -1)}ing`)) return true;
+  return false;
+}
+
+/** True when a component's API or tag list contains the exact query token (e.g. "peek-height", "MDialog", "m-menu-item"). */
+function hasExactApiOrTag(hit: Hit, queryLower: string): boolean {
+  if (!queryLower || queryLower.includes(' ')) return false;
+  const tokens = `${hit.api as string} ${hit.tags as string}`.toLowerCase().split(/\s+/);
+  return tokens.includes(queryLower);
+}
+
+/** Match tier (higher is stronger): exact title > title stem / exact component API > exact heading > API prefix > heading substring > page root > body. */
+function hitTier(hit: Hit, queryLower: string): number {
+  const heading = ((hit.heading as string) || '').toLowerCase();
+  const isRoot = !heading;
+  const docTitle = (titles.get(hit.page as string) ?? '').toLowerCase();
+  if (isRoot && docTitle === queryLower) return 6;
+  if (isRoot && titleMatchesQuery(docTitle, queryLower)) return 5;
+  if ((hit.section as Section) === 'Components' && hasExactApiOrTag(hit, queryLower)) return 5;
+  if (!isRoot && heading === queryLower) return 4;
+  if ((hit.section as Section) === 'Components' && !queryLower.includes(' ') && queryLower.length >= 3 && `${hit.api as string} ${hit.tags as string}`.toLowerCase().split(/\s+/).some(t => t.startsWith(queryLower))) return 3;
+  if (!isRoot && heading.includes(queryLower)) return 2;
+  if (isRoot) return 1;
+  return 0;
+}
+
+function compareHits(a: { hit: Hit; tier: number }, b: { hit: Hit; tier: number }): number {
+  if (b.tier !== a.tier) return b.tier - a.tier;
+  // Within exact-heading matches (e.g. Styles "Theming › Dark mode" vs Develop "Tailwind CSS › Dark mode"),
+  // prefer the more primary section order before falling back to raw TF-IDF score.
+  if (a.tier >= 4) {
+    const secDiff = SECTIONS.indexOf(a.hit.section as Section) - SECTIONS.indexOf(b.hit.section as Section);
+    if (secDiff !== 0) return secDiff;
+  }
+  return b.hit.score - a.hit.score;
+}
+
 function ranked(query: string, limit: number): SearchResult[] {
-  const seen = new Set<string>();
-  const results: SearchResult[] = [];
+  const queryLower = query.toLowerCase();
+  const bestByPage = new Map<string, { hit: Hit; tier: number }>();
   for (const hit of index.search(query)) {
-    if (seen.has(hit.page as string)) continue;
-    seen.add(hit.page as string);
+    const page = hit.page as string;
+    const candidate = { hit, tier: hitTier(hit, queryLower) };
+    const prev = bestByPage.get(page);
+    if (!prev || compareHits(candidate, prev) < 0) bestByPage.set(page, candidate);
+  }
+  const top = [...bestByPage.values()]
+    .sort(compareHits)
+    .slice(0, limit);
+
+  // Order sections by their highest-ranked result so the best match comes first while keeping each section contiguous.
+  const sectionFirst = new Map<Section, number>();
+  top.forEach(({ hit }, idx) => {
+    const section = hit.section as Section;
+    if (!sectionFirst.has(section)) sectionFirst.set(section, idx);
+  });
+  top.sort((a, b) => {
+    const sa = sectionFirst.get(a.hit.section as Section)!;
+    const sb = sectionFirst.get(b.hit.section as Section)!;
+    return sa - sb || compareHits(a, b);
+  });
+
+  return top.map(({ hit }) => {
     const terms = [...new Set([...hit.terms, ...hit.queryTerms])];
     const section = hit.section as Section;
     const title = titles.get(hit.page as string) ?? '';
-    results.push({
+    return {
       title: hit.heading ? `${title} › ${hit.heading as string}` : title,
       url: hit.url as string, section, group: hit.group as string,
       snippet: section === 'Components' ? componentSnippet(hit, terms) : textSnippet(hit.body as string, hit.description as string, terms),
       // A prefix match marks what was typed: `peek` in `peek-height`.
       terms: [...new Set(terms.map(term => hit.queryTerms.find(typed => term.startsWith(typed)) ?? term))],
-    });
-    if (results.length === limit) break;
-  }
-  return results.sort((a, b) => SECTIONS.indexOf(a.section) - SECTIONS.indexOf(b.section));
+    };
+  });
 }
