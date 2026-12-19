@@ -1,9 +1,11 @@
-// A block's controls (the owner, 2026-12-19: "just a button kind, colours, that open a menu dense. and also a button
-// for the seed"): material's buttons in the block's top-left corner, each opening material's dense menu of choices;
-// a choice sets attributes of the figure's element (render.ts, `controls`), the figure changes, and the Web
-// Components code shown follows. The seed's button draws the same pattern again with another seed.
-import createButton from 'material/components/button';
+// A block's controls (the owner, 2026-12-19: "a button kind, colours, that open a menu dense. and also a button for the
+// seed"; "use the icon buttons like in the other playgrounds, they disappear on mouse leave, same size"): material's
+// icon buttons in the block's top-left corner, made like its other corner buttons (withTools), each opening material's
+// dense menu of choices; a choice sets attributes of the figure's element (render.ts, `controls`), the figure
+// changes, and the Web Components code shown follows. The seed's button draws the pattern again with another seed.
+import createIconButton from 'material/components/icon-button';
 import createMenu from 'material/components/menu';
+import type { ResolvedPlaygroundConfig } from './config';
 import { PLAYGROUND_CLASSES as C } from './constants';
 import type { PlaygroundControl, PlaygroundControls } from './render';
 
@@ -30,8 +32,8 @@ const chosen = (element: HTMLElement | null, item: PlaygroundControl): string | 
 /** A seed of six letters and digits, for the seed's button. */
 const newSeed = () => Math.random().toString(36).slice(2, 8);
 
-/** The controls' buttons (render.ts `controls`, their place a `.playground__controls` in the top-start corner). */
-export const withControls = <T extends Parts>(component: T): T => {
+/** The controls' buttons, in the place render.ts left for them (`.playground__controls`, top-start by default). */
+export const withControls = (config: ResolvedPlaygroundConfig) => <T extends Parts>(component: T): T => {
   const block = component.element;
   const place = block.querySelector<HTMLElement>(`:scope > .${C.CORNER} > .${C.CONTROLS}`);
   // The controls themselves, or `#id`: those written once in the page for many blocks (render.ts controlsScript).
@@ -59,10 +61,12 @@ export const withControls = <T extends Parts>(component: T): T => {
     rewriteCode(changes);
   };
 
+  const buttons: HTMLElement[] = [];
   const destroys: (() => void)[] = [];
   for (const item of spec.items) {
-    const button = createButton({ text: item.label, variant: 'tonal', size: 'xs' });
-    place.append(button.element);
+    // The corner's other buttons' make: standard, the block's button size, shown while the pointer is over the block.
+    const button = createIconButton({ icon: config.icons[item.icon] ?? '', ariaLabel: item.label, variant: 'standard', size: config.buttonSize, class: `${C.TOOL} ${C.CONTROL} ${C.REVEAL}` });
+    buttons.push(button.element);
     if (item.kind === 'seed') {
       const shuffle = () => set({ [item.attribute ?? 'data-seed']: newSeed() });
       button.element.addEventListener('click', shuffle);
@@ -70,15 +74,19 @@ export const withControls = <T extends Parts>(component: T): T => {
       continue;
     }
     const options = item.options ?? [];
+    // M3's baseline menu, the one that densifies (the expressive vertical one drops its items' spacing when dense).
     const menu = createMenu({
-      opener: button.element, density: -3, selectedIndicator: 'check', ariaLabel: item.label,
+      opener: button.element, variant: 'baseline', density: -3, selectedIndicator: 'check', position: 'bottom-start', ariaLabel: item.label,
       items: options.map((option, index) => ({ id: String(index), text: option.label })),
       on: { select: ({ item: picked }) => { const option = options[Number(picked.id)]; if (option) set(changesOf(item, option)); } },
     });
-    // The current choice checked when the menu opens: another control may have changed the element.
-    menu.on('open', () => menu.setSelected(chosen(target(), item)));
+    // The current choice checked when the menu opens (another control may have changed the element), and the
+    // buttons kept in view while the pointer is over the menu, outside the block (as the framework menu does).
+    menu.on('open', () => { menu.setSelected(chosen(target(), item)); block.setAttribute('data-playground-menu', ''); });
+    menu.on('close', () => block.removeAttribute('data-playground-menu'));
     destroys.push(() => { menu.destroy(); button.destroy(); });
   }
-  component.cleanups.push(() => { for (const destroy of destroys) destroy(); place.replaceChildren(); });
+  place.replaceWith(...buttons);
+  component.cleanups.push(() => { for (const destroy of destroys) destroy(); for (const button of buttons) button.remove(); });
   return component;
 };

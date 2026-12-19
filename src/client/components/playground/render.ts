@@ -25,7 +25,7 @@ export interface PlaygroundTools {
   /** On and off buttons for the component's options (a carousel's `loop`): each sets its boolean attribute on the
    *  figure's element, and the code shown is the code with the options that are on (default top-start). */
   options?: readonly PlaygroundOption[];
-  /** The controls: material's buttons and menus for the figure's element, always shown (default top-start). */
+  /** The controls: icon buttons opening menus for the figure's element (default top-start). */
   controls?: PlaygroundControls | (Placed & { ref: string });
 }
 
@@ -34,7 +34,10 @@ export interface PlaygroundTools {
  * setting attributes of the figure's element, the code shown following; or the seed's button, which sets a new seed.
  */
 export interface PlaygroundControl {
+  /** Its icon button's label, and its menu's. */
   label: string;
+  /** Its icon button's icon: a key of the playground's icons (`palette`). */
+  icon: string;
   kind: 'menu' | 'seed';
   /** The attribute it sets (`data-palette`, the seed's `data-seed`); a menu whose choices all `set` needs none. */
   attribute?: string;
@@ -119,7 +122,7 @@ export function renderPlayground(options: PlaygroundsOptions, value: PlaygroundV
     ...(openIcon ? [[cornerOf('open', tools.open), tool('open', openIcon, `Open the ${value.name}`, openExtra)]] as [PlaygroundCorner, string][] : []),
     ...(hasCode && tools.code !== false ? [[cornerOf('code', tools.code), tool('code', 'code', 'Show the code', ` aria-expanded="false" aria-controls="${codeId}"`)]] as [PlaygroundCorner, string][] : []),
     ...(tools.mode !== false ? [[cornerOf('mode', tools.mode), tool('mode', 'bedtime', 'Show this block in the other mode')]] as [PlaygroundCorner, string][] : []),
-    // The controls' place: controls.ts fills it with material's buttons. Always shown, not only on hover.
+    // The controls' place: controls.ts puts the controls' icon buttons in it, made as the corner's other buttons.
     ...(tools.controls ? [[tools.controls.at ?? 'top-start', `<div class="playground__controls" data-playground-controls="${escape('ref' in tools.controls ? `#${tools.controls.ref}` : JSON.stringify(tools.controls))}"></div>`]] as [PlaygroundCorner, string][] : []),
     ...(tools.options ?? []).map(option => [option.at ?? 'top-start', tool('option', option.icon, option.label,
       ` aria-pressed="false" data-playground-option="${escape(option.attribute)}" data-playground-target="m-${escape(options.slug)}"`)] as [PlaygroundCorner, string]),

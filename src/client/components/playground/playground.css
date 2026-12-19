@@ -155,8 +155,5 @@
 .playground__code > .playground__source::-webkit-scrollbar-thumb { border-radius: 1px; background: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 50%, transparent); }
 @supports not selector(::-webkit-scrollbar) { .playground__code > .playground__source { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 50%, transparent) transparent; } }
 
-/* A block's controls (controls.ts): material's small buttons in the top-left corner, each opening a dense menu,
-   in a row that wraps clear of the code button; hidden while the code shows in the figure's place. */
-.playground > .playground__corner--top-start:has(> .playground__controls) { inset-inline-end: calc(var(--playground-edge) + 56px); }
-.playground__controls { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
-.playground.playground--code .playground__controls { display: none; }
+/* A block's controls (controls.ts): icon buttons like the corner's others, hidden while the code shows in the figure's place. */
+.playground.playground--code .playground__tool--control { display: none; }
