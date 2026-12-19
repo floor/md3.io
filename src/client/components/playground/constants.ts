@@ -12,7 +12,7 @@ export const PLAYGROUND_CLASSES = {
   MODE: 'playground__tool--mode',
   TURN: 'playground__tool--turn',
   OPTION: 'playground__tool--option',
-  /** The place of a block's controls' toolbar (controls.ts). */
+  /** The place of a block's controls (controls.ts). */
   CONTROLS: 'playground__controls',
   FRAMEWORK: 'playground__tool--framework',
   CODE_VIEW: 'playground__code',
