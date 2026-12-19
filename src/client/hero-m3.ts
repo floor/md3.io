@@ -41,6 +41,22 @@ export const COLORFUL: Record<string, Palette> = {
   blue: ['#4865f0', '#77f2fd', '#bcf94d', '#38360b', '#f6bd3f', '#9fcefb'],
 };
 const FIELD = 0, MAIN = 1, ACCENT = 2, DARK = 3, EXTRA = 4, EXTRA2 = 5;
+// A fixed role's mirror tone for a light page: 30 ↔ 90, 10 → 80, 80 → the role itself (40 on a light page).
+const mirror = (name: string) => {
+  const [, on, hue, end] = /^(on-)?(\w+)-fixed(-variant|-dim)?$/.exec(name) ?? [];
+  if (!hue) return name;
+  if (on) return end === '-variant' ? `${hue}-fixed` : `${hue}-fixed-dim`;
+  return end === '-dim' ? hue : `on-${hue}-fixed-variant`;
+};
+// How light a colour is, 0 to 1, read through the canvas so any CSS colour works.
+const luminance = (context: CanvasRenderingContext2D, colour: string): number => {
+  context.fillStyle = '#000';
+  context.fillStyle = colour || '#000';
+  const hex = /^#([0-9a-f]{6})$/i.exec(context.fillStyle as string)?.[1];
+  if (!hex) return 0;
+  const [r, g, b] = [0, 2, 4].map(at => parseInt(hex.slice(at, at + 2), 16) / 255);
+  return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+};
 const between = (low: number, high: number) => low + Math.random() * (high - low);
 const jitter = (amount: number) => between(-amount, amount);
 
@@ -426,7 +442,12 @@ export function drawM3(tile: HTMLElement, scene: M3Scene): () => void {
     canvas.width = Math.round(width * scale); canvas.height = Math.round(height * scale);
     context.setTransform(scale, 0, 0, scale, 0, 0);
     const style = getComputedStyle(tile);
-    const role = (names: string) => names.split('|').map(name => style.getPropertyValue(`--mtrl-sys-color-${name}`).trim()).find(Boolean) || '#888';
+    const value = (name: string) => style.getPropertyValue(`--mtrl-sys-color-${name}`).trim();
+    // The pattern follows the mode, as the site's other headers do (the owner, 2026-12-19). The palettes are drawn
+    // for a dark page; on a light one each fixed role takes its mirror tone, so the field turns light, a form darker
+    // than the field stays darker, and a light accent turns dark. The fallback after | follows the mode by itself.
+    const light = luminance(context, value('surface')) > 0.5;
+    const role = (names: string) => names.split('|').map((name, index) => value(index === 0 && light ? mirror(name) : name)).find(Boolean) || '#888';
     draw(context, width, height, index => colorful ? colorful[index]! : role(roles[index]!));
   };
   paint();
