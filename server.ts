@@ -249,7 +249,10 @@ function page(path: string, title: string, description: string, template: string
   const pager = status !== 200 ? ''
     : isComponents ? pagerHtml(isAddons ? addonsOrder : componentsOrder, path, true)
     : isStart ? pagerHtml(startReadingOrder, path, true)
-    : sidebar.length && template !== 'styles-themes' && template !== 'styles-color-lab' ? pagerHtml(readingOrder, path, true) : '';
+    // Every Styles page, sub-pages and review pages included, as the components (the owner, 2026-12-19).
+    // A page off the menu (Color, Workbench, Colour Lab) reads among its review siblings.
+    : isStyles ? (isHiddenPath(path) ? '' : pagerHtml(readingOrder, path, true)) || pagerHtml(reviewReadingOrder, path, true)
+    : sidebar.length ? pagerHtml(readingOrder, path, true) : '';
   const componentDrawer = isComponents
     ? isAddons
       ? renderSectionDrawer(path.replace(/(?:develop|accessibility|playground)\/$/, ''), 'Add-ons list', [{ name: 'Add-ons overview', href: '/addons/' }, ...addonEntries])
@@ -516,10 +519,16 @@ const addonsOrder: PagerItem[] = [{ name: 'Add-ons overview', href: '/addons/' }
   .flatMap(({ name, slug }) => componentTabs(slug).map(tab => ({ name: tab === 'overview' ? name : `${name}: ${componentTabLabels[tab]}`, href: componentTabHref(slug, tab) })))]
   .map(({ name, href }) => ({ name, href, section: 'Add-ons' }));
 const startReadingOrder: PagerItem[] = [{ name: 'Get started', href: GET_STARTED_HREF, section: 'Get started' }, ...startItems.map(item => ({ ...item, section: 'Get started' }))];
+// Styles reads in its drawer's order: an entry, then the pages under it (Shape's four, each pattern group's kinds).
+const stylesOrder = (entries: { name: string; href: string; items?: { name: string; href: string }[] }[]): PagerItem[] => entries
+  .flatMap(entry => entry.href === '/styles/patterns/' ? patternsOrder() : [{ name: entry.name, href: entry.href }, ...(entry.items ?? []).map(item => ({ name: `${entry.name}: ${item.name}`, href: item.href }))])
+  .map(item => ({ ...item, section: 'Styles' }));
 const readingOrder: PagerItem[] = [
   ...developOrder.map(item => ({ ...item, section: 'Develop' })),
-  ...stylesItems.map(item => ({ ...item, section: 'Styles' })),
+  ...stylesOrder(stylesDrawer),
 ];
+// A hidden page reads among its review siblings, as its drawer lists them.
+const reviewReadingOrder: PagerItem[] = stylesOrder(reviewDrawer);
 
 // material's light-DOM stylesheets for a set of components, dependencies first: each
 // dist/material/styles/<name>.js imports the stylesheets its component needs.

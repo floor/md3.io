@@ -112,20 +112,13 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
   /* Every header is 544px tall (the owner, 2026-12-01). */
   .page-hero__text { min-height: 544px; padding: 56px 48px; }
 }
-/* A guide's small header (the owner, 2026-12-03): the overviews' two tiles at their inset, corners and
-   breakpoint, 200px tall; the title and status, and the section's waves. */
-.page-hero--small .page-hero__text { min-height: 0; gap: 16px; padding: 32px 24px; }
+/* A guide's header: the overviews' and the components' tiles, at their height (the owner, 2026-12-19: "the same
+   height for the header in all page, same as the component pages"); its own title size, a sentence under the title
+   (its front matter's lead), and the status and date at the right (the owner, 2026-12-03). */
+.page-hero--small .page-hero__text { gap: 16px; }
 .page-hero--small .page-hero__text h1 { font-size: clamp(40px, 8cqi, 64px); line-height: 1.1; font-weight: 600; letter-spacing: -0.015em; }
-/* A sentence under the title (its front matter's lead), and the status and date at the right (the owner,
-   2026-12-03). */
 .page-hero--small .page-hero__text .page-hero__lead { order: 1; margin: 0; max-width: 34em; font-size: 18px; line-height: 1.5; }
 .page-hero--small .meta { order: 2; align-self: flex-end; margin: 0; }
-/* On a phone a strip of waves under the title, as the overviews' art under theirs. */
-.page-hero--small .page-hero__art { min-height: 96px; }
-@container (min-width: 760px) {
-  .page-hero--small .page-hero__text { min-height: 200px; padding: 40px 48px; }
-  .page-hero--small .page-hero__art { min-height: 0; }
-}
 .page-hero-body {
   box-sizing: border-box; max-width: calc(1208px + 2 * clamp(12px, 5cqi, 64px)); margin-inline: auto;
   padding: clamp(48px, 7cqi, 96px) clamp(12px, 5cqi, 64px) 0;

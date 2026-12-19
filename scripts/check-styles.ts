@@ -128,6 +128,11 @@ try {
       assert(!await page.locator('#styles-preview').count(), `${path} has no preview`);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       assert(overflow <= 0, `${path} scrolls sideways at ${width} px by ${overflow} px`);
+      // Every header is a component page's height (the owner, 2026-12-19).
+      const header = Math.round((await page.locator('header.page-hero').boundingBox())!.height);
+      await page.goto(`${base}/components/button/`);
+      const component = Math.round((await page.locator('header.page-hero').boundingBox())!.height);
+      assert(Math.abs(header - component) <= 1, `${path}'s header is ${header} px, a component page's ${component} px, at ${width} px`);
     }
   }
   await page.setViewportSize({ width: 1440, height: 900 });

@@ -40,6 +40,16 @@ describe('Styles pages', () => {
     expect(html).toContain('<a class="styles-card ui-card ui-card--interactive" href="/styles/shape/">');
     expect(html).toContain('id="styles-summary"');
   });
+  test('every Styles page in the drawer ends with a previous and a next link, as the components', async () => {
+    // The public drawer, and the review drawer the hidden pages show when Styles is not public.
+    const drawers = (await (await get('/styles/')).text()) + (await (await get('/styles/shape/')).text());
+    const hrefs = [...new Set([...drawers.matchAll(/href="(\/styles\/[a-z0-9/-]*)"/g)].map(match => match[1]!))];
+    expect(hrefs).toContain('/styles/shape/principles/');
+    for (const href of hrefs) {
+      const html = await (await get(href)).text();
+      expect(html, href).toMatch(/<nav class="page-nav"[^>]*>.*rel="prev".*rel="next".*<\/nav>/s);
+    }
+  });
 
   test('Shape is an overview and four pages of tiles, with no preview', async () => {
     const overview = await (await get('/styles/shape/')).text();
