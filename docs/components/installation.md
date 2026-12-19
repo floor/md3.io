@@ -15,6 +15,16 @@ For coverage, measured sizes, browser support and the current limits, see [Why m
 
 ## Install
 
+`material` uses bare module specifiers (`import { createButton } from 'material'`), so it needs a
+bundler such as [Vite](https://vite.dev/). In a new project:
+
+```bash
+npm create vite@latest my-app
+cd my-app
+```
+
+Then install `material`:
+
 ```install
 material
 ```
@@ -38,10 +48,8 @@ components, so they all look and behave alike. Pick yours with the chips at the 
 below follow it, and [Frameworks](frameworks.md) has its guide.
 
 Each web component styles its own shadow root, which costs more on a first render than the same
-component as a factory: 1,000 text fields mount in about 290 ms as elements against about
-150 ms as factories, and with the CPU slowed four times in about 1.4 s against about 0.63 s
-(`material` 3.0.0-next.0, Chromium 153, medians of 15 runs). A form or a page has far fewer. For hundreds of instances at once, such as a long editable table, use the Vanilla
-factories. See [Web Components](web-components.md#many-instances).
+component as a factory. A form or a page has far fewer; for hundreds of instances at once, such as
+a long editable table, use the Vanilla factories. See [Web Components](web-components.md#many-instances).
 
 ## Add the styles
 
@@ -125,7 +133,7 @@ A filled button that saves when it is clicked:
 button:
   text: Save
   variant: filled
-  on click: save()
+  on click: console.log('Saved')
 ```
 
 Every component page has the same kind of example, and a playground to try the options.
