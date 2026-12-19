@@ -155,6 +155,11 @@
 .playground__code > .playground__source::-webkit-scrollbar-thumb { border-radius: 1px; background: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 50%, transparent); }
 @supports not selector(::-webkit-scrollbar) { .playground__code > .playground__source { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 50%, transparent) transparent; } }
 
-/* The Tune sheet's controls (controls.ts): one under the other, each the sheet's width. */
-.playground-controls { display: flex; flex-direction: column; gap: 20px; padding: 8px 0 24px; }
-.playground-controls > .mtrl-select, .playground-controls > .mtrl-textfield, .playground-controls > .mtrl-text-field, .playground-controls > .mtrl-slider { width: 100%; }
+/* A block's controls (controls.ts): material's floating toolbar in the top-left corner, its controls in a row that
+   wraps within the block, clear of the code button; hidden while the code shows in the figure's place. */
+.playground > .playground__corner--top-start:has(> .playground__controls) { inset-inline-end: calc(var(--playground-edge) + 56px); }
+.playground__controls { min-width: 0; }
+.playground__controls .playground__toolbar { flex-wrap: wrap; width: fit-content; max-width: 100%; height: auto; row-gap: 8px; padding: 8px 12px; align-items: center; }
+.playground__controls .mtrl-select, .playground__controls .mtrl-text-field { width: 180px; }
+.playground__controls .mtrl-slider { width: 160px; }
+.playground.playground--code .playground__controls { display: none; }

@@ -16,7 +16,7 @@ type IconButton = ReturnType<typeof createIconButton>;
 /** What the features share: the element, what to undo on destroy, and the block's icon buttons by kind. */
 export interface Parts extends ElementComponent {
   cleanups: (() => void)[];
-  tools: Partial<Record<'open' | 'code' | 'mode' | 'turn' | 'controls', IconButton>>;
+  tools: Partial<Record<'open' | 'code' | 'mode' | 'turn', IconButton>>;
   emit?: (event: string, data?: unknown) => void;
   on?: (event: 'code', handler: (data: { shown: boolean }) => void) => unknown;
 }
@@ -39,14 +39,14 @@ export const withAdoptedElement = (config: PlaygroundConfig) => <T extends BaseC
 export const withTools = (config: ResolvedPlaygroundConfig) => <T extends Parts>(component: T): T => {
   for (const placeholder of component.element.querySelectorAll<HTMLButtonElement>(`:scope > .${C.CORNER} > button.${C.TOOL}`)) {
     const kind = placeholder.classList.contains(C.OPEN) ? 'open' : placeholder.classList.contains(C.CODE) ? 'code' : placeholder.classList.contains(C.TURN) ? 'turn'
-      : placeholder.classList.contains(C.OPTION) ? 'option' : placeholder.classList.contains(C.CONTROLS) ? 'controls' : 'mode';
+      : placeholder.classList.contains(C.OPTION) ? 'option' : 'mode';
     const button = createIconButton({
       icon: config.icons[placeholder.dataset.icon ?? ''] ?? '', ariaLabel: placeholder.getAttribute('aria-label') ?? '',
       // The open button is the block's main action: tonal (the owner, 2026-11-28); an option's, filled, so on and
       // off read apart on any stage (M3's filled toggle: primary when on); the others standard.
-      variant: kind === 'open' ? 'tonal' : kind === 'option' ? 'filled' : 'standard', size: config.buttonSize, toggle: kind === 'code' || kind === 'turn' || kind === 'option' || kind === 'controls', class: placeholder.className, disabled: placeholder.disabled,
+      variant: kind === 'open' ? 'tonal' : kind === 'option' ? 'filled' : 'standard', size: config.buttonSize, toggle: kind === 'code' || kind === 'turn' || kind === 'option', class: placeholder.className, disabled: placeholder.disabled,
     });
-    for (const name of ['aria-controls', 'aria-expanded', 'aria-pressed', 'aria-haspopup', 'data-playground-steps', 'data-playground-option', 'data-playground-target', 'data-playground-controls']) {
+    for (const name of ['aria-controls', 'aria-expanded', 'aria-pressed', 'data-playground-steps', 'data-playground-option', 'data-playground-target']) {
       const value = placeholder.getAttribute(name);
       if (value !== null) button.element.setAttribute(name, value);
     }

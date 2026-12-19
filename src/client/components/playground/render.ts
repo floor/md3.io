@@ -25,12 +25,12 @@ export interface PlaygroundTools {
   /** On and off buttons for the component's options (a carousel's `loop`): each sets its boolean attribute on the
    *  figure's element, and the code shown is the code with the options that are on (default top-start). */
   options?: readonly PlaygroundOption[];
-  /** The Tune button: material's controls for the figure's element in a sheet beside the page (default top-start). */
+  /** The controls: material's floating toolbar of controls for the figure's element, always shown (default top-start). */
   controls?: PlaygroundControls | (Placed & { ref: string });
 }
 
 /**
- * A control in a block's Tune sheet (the owner, 2026-12-19): it sets an attribute of the figure's element, and the code
+ * A control in a block's toolbar (the owner, 2026-12-19): it sets an attribute of the figure's element, and the code
  * shown follows. A select's option may set several attributes at once (null removes one).
  */
 export interface PlaygroundControl {
@@ -51,7 +51,7 @@ export interface PlaygroundControl {
   on?: string;
 }
 
-/** The Tune button's controls, for the element in the figure that `target` selects. */
+/** A block's controls, for the element in the figure that `target` selects. */
 export interface PlaygroundControls extends Placed { target: string; items: readonly PlaygroundControl[] }
 /** Controls many blocks share, written once in the page: `<script type="application/json" id="…">`. */
 export const controlsScript = (id: string, controls: PlaygroundControls) =>
@@ -128,8 +128,8 @@ export function renderPlayground(options: PlaygroundsOptions, value: PlaygroundV
     ...(openIcon ? [[cornerOf('open', tools.open), tool('open', openIcon, `Open the ${value.name}`, openExtra)]] as [PlaygroundCorner, string][] : []),
     ...(hasCode && tools.code !== false ? [[cornerOf('code', tools.code), tool('code', 'code', 'Show the code', ` aria-expanded="false" aria-controls="${codeId}"`)]] as [PlaygroundCorner, string][] : []),
     ...(tools.mode !== false ? [[cornerOf('mode', tools.mode), tool('mode', 'bedtime', 'Show this block in the other mode')]] as [PlaygroundCorner, string][] : []),
-    ...(tools.controls ? [[tools.controls.at ?? 'top-start', tool('controls', 'tune', `Tune the ${value.name}`,
-      ` aria-haspopup="dialog" aria-pressed="false" data-playground-controls="${escape('ref' in tools.controls ? `#${tools.controls.ref}` : JSON.stringify(tools.controls))}"`)]] as [PlaygroundCorner, string][] : []),
+    // The controls' place: controls.ts makes it material's toolbar. Always shown, not only on hover.
+    ...(tools.controls ? [[tools.controls.at ?? 'top-start', `<div class="playground__controls" data-playground-controls="${escape('ref' in tools.controls ? `#${tools.controls.ref}` : JSON.stringify(tools.controls))}"></div>`]] as [PlaygroundCorner, string][] : []),
     ...(tools.options ?? []).map(option => [option.at ?? 'top-start', tool('option', option.icon, option.label,
       ` aria-pressed="false" data-playground-option="${escape(option.attribute)}" data-playground-target="m-${escape(options.slug)}"`)] as [PlaygroundCorner, string]),
   ];

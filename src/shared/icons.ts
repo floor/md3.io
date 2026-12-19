@@ -29,7 +29,6 @@ import roundedCorner from '../../icons/rounded_corner.svg' with { type: 'text' }
 import spaceBar from '../../icons/space_bar.svg' with { type: 'text' };
 import textFields from '../../icons/text_fields.svg' with { type: 'text' };
 import palette from '../../icons/palette.svg' with { type: 'text' };
-import tune from '../../icons/tune.svg' with { type: 'text' };
 import notifications from '../../icons/notifications.svg' with { type: 'text' };
 import lightMode from '../../icons/light_mode.svg' with { type: 'text' };
 import formatClear from '../../icons/format_clear.svg' with { type: 'text' };
@@ -162,7 +161,6 @@ export const symbols = {
   spaceBar: trim(spaceBar),
   textFields: trim(textFields),
   palette: trim(palette),
-  tune: trim(tune),
   accountCircle: trim(accountCircle),
   accessibilityNew: trim(accessibilityNew),
   language: trim(language),
@@ -325,7 +323,6 @@ const files: Record<keyof typeof symbols, string> = {
   spaceBar: 'space_bar',
   textFields: 'text_fields',
   palette: 'palette',
-  tune: 'tune',
   accountCircle: 'account_circle-fill',
   accessibilityNew: 'accessibility_new',
   language: 'language',
