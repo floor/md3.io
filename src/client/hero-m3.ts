@@ -474,25 +474,35 @@ export function drawM3(tile: HTMLElement, read: (name: string) => string | undef
   const { scene, colorful, roles, seed } = settings(read);
   random = source(seed);
   const draw = m3Scenes[scene]();
-  const paint = () => {
-    const { width, height } = tile.getBoundingClientRect();
-    if (!width || !height) return;
-    const scale = Math.min(2, devicePixelRatio || 1);
-    canvas.width = Math.round(width * scale); canvas.height = Math.round(height * scale);
-    context.setTransform(scale, 0, 0, scale, 0, 0);
+  let size = { width: 0, height: 0 }, colours: string[] = [];
+  // The theme's colours, read when the drawing starts and when the theme changes, not on every paint.
+  const readColours = () => {
     const style = getComputedStyle(tile);
     const value = (name: string) => style.getPropertyValue(`--mtrl-sys-color-${name}`).trim();
     // The palettes are drawn for a dark page; on a light one each fixed role takes its mirror tone (the SVG's
     // --mtrl-pattern-light does the same in CSS).
     const light = luminance(context, value('surface')) > 0.5;
     const role = (names: string) => names.split('|').map((name, index) => value(index === 0 && light ? mirror(name) : name)).find(Boolean) || '#888';
+    colours = colorful ? [...colorful] : roles.map(role);
+  };
+  const paint = () => {
+    const { width, height } = size;
+    if (!width || !height) return;
+    const scale = Math.min(2, devicePixelRatio || 1);
+    canvas.width = Math.round(width * scale); canvas.height = Math.round(height * scale);
+    context.setTransform(scale, 0, 0, scale, 0, 0);
     random = source(`${seed}:paint`);
     // A canvas's context is a pen: the scenes use only what both have.
-    draw(context as unknown as Pen, width, height, index => colorful ? colorful[index]! : role(roles[index]!));
+    draw(context as unknown as Pen, width, height, index => colours[index] ?? '#888');
   };
-  paint();
-  const resize = new ResizeObserver(() => paint());
+  // The size from the observer, measured in the browser's own layout pass: reading it here forces no layout.
+  const resize = new ResizeObserver(([entry]) => {
+    if (!entry) return;
+    size = { width: entry.contentRect.width, height: entry.contentRect.height };
+    if (!colours.length) readColours();
+    paint();
+  });
   resize.observe(tile);
-  const unwatch = watchTheme(tile, paint);
+  const unwatch = watchTheme(tile, () => { readColours(); paint(); });
   return () => { resize.disconnect(); unwatch(); canvas.remove(); };
 }

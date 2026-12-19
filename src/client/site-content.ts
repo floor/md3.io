@@ -232,11 +232,21 @@ registerPage('site-content', (content, life) => {
   const blocks = content.querySelectorAll<HTMLElement>('.playground:not(.playground--material)');
   if (blocks.length) void Promise.all([import('./components/playground'), import('./site-playground')]).then(([{ createPlayground }, { sitePlayground }]) => {
     if (!life.active) return;
-    for (const element of blocks) {
+    const make = (element: HTMLElement) => {
       // A tab switch keeps the header and its figure (client-navigation): its block stays too, as the tab bar's.
       const block = playgrounds.get(element) ?? createPlayground(sitePlayground(element));
       playgrounds.set(element, block);
       life.add(() => requestAnimationFrame(() => { if (!element.isConnected) { block.destroy(); playgrounds.delete(element); } }));
+    };
+    // A pattern gallery's blocks (145 to a page) are made as they come near the view: making them all at once, each
+    // measuring its figure after its buttons went in, took seconds. Their buttons show only on hover or focus.
+    const near = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) { near.unobserve(entry.target); make(entry.target as HTMLElement); }
+    }, { rootMargin: '100% 0px' });
+    life.add(() => near.disconnect());
+    for (const element of blocks) {
+      if (element.classList.contains('catalog-visual--pattern') && !playgrounds.has(element)) near.observe(element);
+      else make(element);
     }
   });
 

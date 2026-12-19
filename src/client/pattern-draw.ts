@@ -25,10 +25,22 @@ export function drawPattern(tile: HTMLElement, again = false): (() => void) | un
   return undefined;
 }
 
-/** Draws the tile, and draws it again when one of its attributes changes (its playground's code, edited). */
+/**
+ * Draws the tile once it comes near the view (a gallery has 145: drawing them all at once, each forcing a layout of
+ * the page, took seconds), and draws it again when one of its attributes changes (its playground's code, edited).
+ * The observer's first report comes from the browser's own layout pass: nothing here forces one.
+ */
 export function livePattern(tile: HTMLElement): () => void {
-  let cleanup = drawPattern(tile);
-  const observer = new MutationObserver(() => { cleanup?.(); cleanup = drawPattern(tile, true); });
+  let cleanup: (() => void) | undefined;
+  let drawn = false;
+  const draw = (again: boolean) => { cleanup?.(); cleanup = drawPattern(tile, again); drawn = true; };
+  const near = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    near.disconnect();
+    draw(false);
+  }, { rootMargin: '100% 0px' });
+  near.observe(tile);
+  const observer = new MutationObserver(() => { if (drawn) draw(true); });
   observer.observe(tile, { attributes: true, attributeFilter: ATTRIBUTES.map(name => `data-${name}`) });
-  return () => { observer.disconnect(); cleanup?.(); };
+  return () => { near.disconnect(); observer.disconnect(); cleanup?.(); };
 }

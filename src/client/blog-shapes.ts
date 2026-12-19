@@ -123,8 +123,9 @@ export function drawShapes(tile: HTMLElement, read: (name: string) => string | u
     background = style.getPropertyValue('--mtrl-sys-color-surface-container').trim() || style.backgroundColor;
     colours = new Map([...new Set([...ROLES, ...asked])].map(role => [role, style.getPropertyValue(`--mtrl-sys-color-${role}`).trim() || '#888']));
   };
+  let size = { width: 0, height: 0 };
   const paint = () => {
-    const { width, height } = tile.getBoundingClientRect();
+    const { width, height } = size;
     if (!width || !height) return;
     const ratio = Math.min(2, devicePixelRatio || 1);
     canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);
@@ -133,9 +134,13 @@ export function drawShapes(tile: HTMLElement, read: (name: string) => string | u
     if (!pieces.length) { random = source(seed); roles = asked; pieces = layout(pattern, width, height, density); }
     paintPieces(context as unknown as Pen, pieces, width, height, background, role => colours.get(role) ?? '#888');
   };
-  readColours();
-  paint();
-  const resize = new ResizeObserver(() => paint());
+  // The size from the observer, measured in the browser's own layout pass: reading it here forces no layout.
+  const resize = new ResizeObserver(([entry]) => {
+    if (!entry) return;
+    size = { width: entry.contentRect.width, height: entry.contentRect.height };
+    if (!colours.size) readColours();
+    paint();
+  });
   resize.observe(tile);
   const unwatch = watchTheme(tile, () => { readColours(); paint(); });
   return () => { resize.disconnect(); unwatch(); canvas.remove(); };
