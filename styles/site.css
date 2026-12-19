@@ -487,3 +487,39 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 .hero__framework-menu, .hero__framework-menu * { padding: revert-layer; margin: revert-layer; }
 .hero__framework-menu .mtrl-menu__item-icon { display: grid; place-items: center; width: 20px; height: 20px; }
 .hero__framework-menu .mtrl-menu__item-icon svg { width: 20px; height: 20px; }
+
+/* The Blog (the owner, 2026-12-19, after m3.material.io/blog/2026-wrapped). A post's hero: the date over the title,
+   and the live component it is about, centred in the art tile. */
+.blog-hero__date { font-size: 14px; line-height: 20px; color: var(--mtrl-sys-color-on-surface-variant); }
+.blog-hero .page-hero__text h1 { font-size: clamp(36px, 9cqi, 64px); line-height: 1.1; }
+.blog-hero__art { display: grid; place-items: center; padding: 24px; box-sizing: border-box; }
+/* Who posted it, then a divider, before the post. */
+.blog-byline { display: flex; flex-direction: column; gap: 16px; margin: 8px 0 24px; }
+.blog-byline__label { font-size: 14px; color: var(--mtrl-sys-color-on-surface-variant); }
+.blog-byline__author { display: inline-flex; align-items: center; gap: 16px; font-weight: 500; }
+.blog-byline__mark { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--mtrl-sys-color-outline-variant); }
+.blog-post m-divider { margin-bottom: 32px; }
+/* A post's card on the list: its date and kind over the title. */
+.doc-card__kicker { margin: 0 0 4px; font-size: 14px; color: var(--mtrl-sys-color-on-surface-variant); }
+/* A post's sections: display-size headings without a rule, and title-size subheadings, as m3.material.io's posts. */
+.blog-post .md h2 { font-size: clamp(32px, 5vw, 52px); line-height: 1.15; font-weight: 500; letter-spacing: -0.01em; border-bottom: 0; padding-bottom: 0; margin: 64px 0 24px; }
+.blog-post .md h3 { font-size: 24px; line-height: 32px; font-weight: 500; margin: 40px 0 12px; }
+.blog-post .md p, .blog-post .md li { max-width: 40em; }
+/* A component update in a post: the heading, text and link at the left, the component's live playground at the
+   right with its caption under it (the owner, 2026-12-19, after m3.material.io's posts). One column on a phone. */
+.blog-feature { display: grid; gap: 24px; margin: 48px 0; }
+.blog-post .md .blog-feature__text h3 { margin-top: 0; }
+.blog-feature__figure { margin: 0; min-width: 0; }
+.blog-feature__figure .property-section { margin: 0; }
+.blog-feature__figure figcaption { margin-top: 12px; padding: 0 16px; font-size: 14px; line-height: 20px; color: var(--mtrl-sys-color-on-surface-variant); }
+@media (min-width: 1100px) {
+  .blog-feature { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; gap: 32px; }
+  .blog-post .md .blog-feature p { max-width: none; }
+}
+/* A post's playgrounds stand on a plain surface: no dotted grid (the owner, 2026-12-19). */
+.blog-feature__figure .catalog-visual.property-stage::before { content: none; }
+/* A post's playground keeps only its caption: no numbers on the values, no legend under it (the owner, 2026-12-19). */
+.blog-feature__figure .property-number, .blog-feature__figure .property-legend { display: none; }
+/* The agent who wrote a post, then its model and effort (the owner, 2026-12-19). */
+.blog-byline__who { display: grid; gap: 2px; }
+.blog-byline__model { font-size: 14px; font-weight: 400; color: var(--mtrl-sys-color-on-surface-variant); }

@@ -1,0 +1,8 @@
+<%/* A blog post (the owner, 2026-12-19, after m3.material.io/blog/2026-wrapped): the overviews' two tiles, the date,
+   title and summary in the first and a live component in the second; then who posted it, and the post. */%>
+<div class="page-wrap blog-post"><header class="page-hero blog-hero"><div class="page-hero__text"><time class="blog-hero__date" datetime="<%= it.post.date %>"><%= it.dateLabel %></time><h1><%= it.post.title %></h1><p><%= it.post.summary %></p></div><div class="page-hero__art blog-hero__art"><%~ it.heroArt %></div></header>
+<div class="document-layout"><article class="md">
+  <div class="blog-byline"><span class="blog-byline__label">Posted by</span><span class="blog-byline__author"><span class="blog-byline__mark" aria-hidden="true"><%= it.post.author.charAt(0) %></span><span class="blog-byline__who"><span class="blog-byline__name"><%= it.post.author %></span><% if (it.post.model) { %><span class="blog-byline__model"><%= it.post.model %><% if (it.post.effort) { %> · <%= it.post.effort %> effort<% } %></span><% } %></span></span></div>
+  <m-divider></m-divider>
+  <%~ it.html %>
+</article><%~ it.onThisPage %></div></div>

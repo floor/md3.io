@@ -175,9 +175,13 @@ export function catalogCard(slug: ComponentSlug, href: string, deprecated: boole
 }
 
 /** A docs overview card: the same <m-card> as a component's, without the visual. */
-export function docCard({ name, href, summary }: { name: string; href: string; summary: string }): string {
-  const body = `<div class="doc-card__body"><h3><a href="${escape(href)}">${escape(name)}</a></h3><p>${escape(summary)}</p></div>`;
-  return renderElement('m-card', { variant: 'filled', class: 'doc-card' }, body, renderStyles);
+export function docCard({ name, href, summary, kicker, date, hero }: { name: string; href: string; summary: string; kicker?: string; date?: string; hero?: string }): string {
+  // A blog post's card carries its date over the title.
+  const over = kicker ? `<p class="doc-card__kicker">${date ? `<time datetime="${escape(date)}">${escape(kicker)}</time>` : escape(kicker)}</p>` : '';
+  const body = `<div class="doc-card__body">${over}<h3><a href="${escape(href)}">${escape(name)}</a></h3><p>${escape(summary)}</p></div>`;
+  // A blog post's card: the live component it is about as its media, as a component's card (catalogCard).
+  const visual = hero && hero in catalogVisuals ? catalogVisuals[hero as ComponentSlug].replace('<div class="', '<div slot="media" class="') : '';
+  return renderElement('m-card', { variant: 'filled', class: visual ? 'doc-card doc-card--post' : 'doc-card' }, visual + body, renderStyles);
 }
 
 /** Every visual, for the checks. */

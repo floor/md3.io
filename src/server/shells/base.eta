@@ -8,6 +8,7 @@
   <meta name="description" content="<%= it.description %>" />
   <link rel="canonical" href="https://md3.io<%= it.path %>" />
   <% if (it.markdown) { %><link rel="alternate" type="text/markdown" href="<%= it.markdown %>" /><% } %>
+  <link rel="alternate" type="application/rss+xml" title="md3.io blog" href="/blog/feed.xml" />
   <% if (it.noindex) { %><meta name="robots" content="noindex" /><% } %>
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
