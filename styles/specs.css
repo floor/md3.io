@@ -486,7 +486,7 @@
 .specs-status .token-colhead { grid-template-columns: var(--specs-cols) 32px; padding-block: 4px; padding-inline-end: 12px; }
 .specs-status .token-colhead .token-unfold { justify-self: end; }
 /* The Overview's On this page (the owner, 2026-12-16), the component tabs' column (site.css leaves .specs-tab-page out). */
-@media (min-width: 1200px) { .specs-tab-page > .component-overview--toc { display: grid; grid-template-columns: minmax(0, 1fr) 190px; } }
+@media (min-width: 1200px) { .specs-tab-page > .component-overview--toc { display: grid; grid-template-columns: minmax(0, 1fr) 190px; reading-flow: grid-order; } }
 .specs-prose { margin: 48px 0 0; }
 .specs-prose > h2 { margin: 0 0 16px; padding: 0; border: 0; font: 400 var(--mtrl-sys-typescale-headline-large-size, 32px)/var(--mtrl-sys-typescale-headline-large-line-height, 40px) var(--font-sans); color: var(--mtrl-sys-color-on-surface); }
 .specs-prose :is(p, li) { max-width: 70ch; font: 400 var(--mtrl-sys-typescale-body-large-size, 16px)/var(--mtrl-sys-typescale-body-large-line-height, 24px) var(--font-sans); color: var(--mtrl-sys-color-on-surface); }

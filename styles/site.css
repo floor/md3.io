@@ -332,12 +332,16 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 .component-lede > .framework-chips-row, .component-tab-page .component-frameworks { max-width: 100%; min-width: 0; }
 /* A component's Overview: its sections, and "On this page" at the right, as on Develop. */
 .component-overview { display: flex; gap: 32px; min-width: 0; }
+/* On this page is first in the markup, for the first paint, and drawn last in its row: keyboard focus and screen
+   readers follow the drawn order, so the page's content comes before the list (the framework chips right after the
+   tabs). A grid from 1200px follows its items' order the same way. */
+.component-overview--toc, .document-layout { reading-flow: flex-flow; }
 .component-overview__main { flex: 1; min-width: 0; }
-/* The list's column is declared, not taken by the list: it comes last in the page, and the content
-   would first be laid out without it, then move. The server marks the layout (--toc), since :has()
+/* The list's column is declared, not taken by the list: without it the content would first be laid out
+   alone, then move. The server marks the layout (--toc), since :has()
    only matches once the list is parsed, after the first paint. */
 @media (min-width: 1200px) {
-  .component-tab-page:not(.specs-tab-page) > .component-overview--toc { display: grid; grid-template-columns: minmax(0, 1fr) 190px; }
+  .component-tab-page:not(.specs-tab-page) > .component-overview--toc { display: grid; grid-template-columns: minmax(0, 1fr) 190px; reading-flow: grid-order; }
 }
 .component-overview__toc { margin: 32px 0 0; }
 /* On a component's tabs the list starts 64px below the content's top (the owner, 2026-11-28). */
