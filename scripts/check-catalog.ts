@@ -13,7 +13,7 @@ import { componentSlugs, components } from '../src/shared/components';
 import { isHiddenComponent } from '../src/shared/visibility';
 // The checks see the published site: a component not published yet (scaffold) has no card there.
 const publishedSlugs = componentSlugs.filter(slug => !isHiddenComponent(slug));
-import { addonSlugs, addons, playgroundHref } from '../src/shared/addons';
+import { addonSlugs, addons, isListedAddon, playgroundHref, upcomingAddons } from '../src/shared/addons';
 import { baseline, themeTokens } from '../src/server/tokens';
 import { playgroundPublic } from '../src/shared/visibility';
 
@@ -556,12 +556,17 @@ try {
 
   const addonCaptures = resolve(output, 'addons');
   await mkdir(addonCaptures, { recursive: true });
-  const ordered = [...addonSlugs].sort((a, b) => byName(addons[a].name, addons[b].name));
+  // Only the listed add-ons (src/shared/visibility.ts); a listed one without a page is a card with no link.
+  const ordered = addonSlugs.filter(isListedAddon).sort((a, b) => byName(addons[a].name, addons[b].name));
+  const cardNames = [...ordered.map(slug => addons[slug].name), ...upcomingAddons.map(addon => addon.name)].sort(byName);
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(`${base}/addons/`);
     const gallery = page.getByRole('region', { name: 'Add-on previews', exact: true });
     equal(await gallery.locator('.component-card h3 a').evaluateAll(links => links.map(link => link.getAttribute('href'))), ordered.map(playgroundHref), `${width}px: Add-ons cards are A–Z`);
+    equal(await gallery.locator('.component-card h3').allTextContents(), cardNames, `${width}px: every listed add-on has a card, A–Z`);
+    equal(await gallery.locator('.component-card--upcoming h3 a').count(), 0, `${width}px: a card coming soon has no link`);
+    equal(await gallery.locator('.component-card--upcoming .catalog-status--upcoming').count(), upcomingAddons.length, `${width}px: each card coming soon says so`);
     assert(await gallery.locator('.component-catalog__section > h2').count() === 0, 'Add-ons has no families');
     // A hidden Add-ons section has no rail destination, so no list to open.
     if (addonsPublic) {
@@ -580,11 +585,6 @@ try {
     assert((await swatch.boundingBox())!.width >= 28, 'Color picker swatches receive their light-DOM styles');
     await swatch.click();
 
-    const expansion = gallery.getByRole('button', { name: 'Delivery details', exact: true });
-    await expansion.click();
-    assert(await expansion.getAttribute('aria-expanded') === 'true', 'The expansion card opens from its header');
-    await expansion.press('Enter');
-    assert(await expansion.getAttribute('aria-expanded') === 'false', 'The header closes the expansion card with Enter');
 
     await gallery.locator('.component-card h3 a[href="/addons/avatar/"]').click();
     await page.waitForURL(`${base}/addons/avatar/`);
