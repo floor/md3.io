@@ -27,6 +27,15 @@ html[data-theme-mode="light"] { color-scheme: light; }
 .eyebrow, .feature-index { color: var(--text-dim); font-family: var(--font-mono); font-size: var(--fs-2xs); letter-spacing: 1.2px; }
 .text-link, .doc-toolbar a { color: var(--accent-text); text-decoration: none; font-size: var(--fs-ui); }
 .text-link:hover, .doc-toolbar a:hover { text-decoration: underline; }
+:is(p, li, td, dd) a.text-link, .component-intro :is(p, li) a:not(.mtrl-button) {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+:is(p, li, td, dd) a.text-link:hover, .component-intro :is(p, li) a:not(.mtrl-button):hover {
+  text-decoration-color: currentColor;
+}
 .playground.playground--material { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
 .preview-panel { border: 1px solid var(--border); background: var(--bg-card); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
 /* The playground panel clips its rounded corners but is not a scroll container: a control that
@@ -155,12 +164,12 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 .doc-card:hover::part(card) { background: var(--mtrl-sys-color-surface-container-high); }
 .doc-card::part(content) { flex: 1; padding: 0; }
 .doc-card__body { position: relative; height: 100%; box-sizing: border-box; padding: 20px 24px 24px; }
-.doc-card__body h3 { margin: 0 0 8px; font-size: 24px; line-height: 32px; font-weight: 400; }
-.doc-card__body h3 a { color: inherit; text-decoration: none; }
+.doc-card__body :is(h2, h3) { margin: 0 0 8px; font-size: 24px; line-height: 32px; font-weight: 400; }
+.doc-card__body :is(h2, h3) a { color: inherit; text-decoration: none; }
 /* The whole card is the link. */
-.doc-card__body h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 28px; }
-.doc-card__body h3 a:focus-visible { outline: none; }
-.doc-card__body h3 a:focus-visible::after { outline: 3px solid var(--mtrl-sys-color-secondary); outline-offset: -3px; }
+.doc-card__body :is(h2, h3) a::after { content: ""; position: absolute; inset: 0; border-radius: 28px; }
+.doc-card__body :is(h2, h3) a:focus-visible { outline: none; }
+.doc-card__body :is(h2, h3) a:focus-visible::after { outline: 3px solid var(--mtrl-sys-color-secondary); outline-offset: -3px; }
 .doc-card__body p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; margin: 0; font-size: 16px; line-height: 24px; color: var(--text-muted); }
 .document-layout { display: flex; min-width: 0; }
 .document-layout .md { min-width: 0; flex: 1; width: 100%; padding: var(--document-padding); }

@@ -34,7 +34,7 @@
 .start-card:is(:hover, :focus-within) .start-card__badge { color: var(--mtrl-sys-color-secondary); }
 .start-card:is(:hover, :focus-within) .start-card__icon { color: var(--mtrl-sys-color-on-secondary); }
 .start-card .doc-card__body { padding: 24px; padding-inline-end: 88px; }
-.start-card .doc-card__body h3 { font-size: 22px; line-height: 28px; overflow-wrap: anywhere; }
+.start-card .doc-card__body :is(h2, h3) { font-size: 22px; line-height: 28px; overflow-wrap: anywhere; }
 .start-section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: clamp(32px, 5vw, 88px); padding: 96px 40px 32px; }
 .start-section__content { grid-column: 1; grid-row: 1; min-width: 0; }
 .start-section__picture { grid-column: 2; grid-row: 1; position: sticky; top: 96px; height: min(580px, calc(100dvh - 128px)); min-height: 320px; border-radius: 28px; overflow: hidden; background: var(--mtrl-sys-color-primary-container); }

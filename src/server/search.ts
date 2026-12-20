@@ -166,7 +166,7 @@ function styleDocuments(): IndexDocument[] {
   };
   return stylePages.map(page => ({
     id: `styles:${page.href}`, section: 'Styles', title: page.title, heading: '', group: 'Styles',
-    description: page.description, tags: page.title.toLowerCase(), ...extra[page.href]!,
+    description: page.description, tags: page.title.toLowerCase(), ...(extra[page.href] ?? { api: '', body: '' }),
     url: page.href, page: page.href,
   }));
 }
@@ -198,22 +198,24 @@ function componentSnippet(hit: Hit, terms: string[]): string {
 }
 
 /** About 120 characters of the body around the first matched term, else the description. */
-function textSnippet(body: string, description: string, terms: string[]): string {
-  const lower = body.toLowerCase();
+export function textSnippet(body: string | undefined, description: string | undefined, terms: string[]): string {
+  const safeBody = body ?? '';
+  const safeDescription = description ?? '';
+  const lower = safeBody.toLowerCase();
   const position = terms.map(term => lower.search(new RegExp(`(?<![\\p{L}\\p{N}])${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'u')))
     .filter(found => found !== -1).sort((a, b) => a - b)[0];
-  if (position === undefined) return description || body.slice(0, SNIPPET_LENGTH);
-  let start = Math.max(0, Math.min(position - SNIPPET_LENGTH / 2, body.length - SNIPPET_LENGTH));
-  let end = Math.min(body.length, start + SNIPPET_LENGTH);
+  if (position === undefined) return safeDescription || safeBody.slice(0, SNIPPET_LENGTH);
+  let start = Math.max(0, Math.min(position - SNIPPET_LENGTH / 2, safeBody.length - SNIPPET_LENGTH));
+  let end = Math.min(safeBody.length, start + SNIPPET_LENGTH);
   if (start > 0) {
-    const space = body.indexOf(' ', start);
+    const space = safeBody.indexOf(' ', start);
     if (space !== -1 && space < position) start = space + 1;
   }
-  if (end < body.length) {
-    const space = body.lastIndexOf(' ', end);
+  if (end < safeBody.length) {
+    const space = safeBody.lastIndexOf(' ', end);
     if (space > position) end = space;
   }
-  return `${start > 0 ? '…' : ''}${body.slice(start, end).trim()}${end < body.length ? '…' : ''}`;
+  return `${start > 0 ? '…' : ''}${safeBody.slice(start, end).trim()}${end < safeBody.length ? '…' : ''}`;
 }
 
 /**
@@ -269,23 +271,87 @@ export function searchSite(query: string, limit = DEFAULT_LIMIT): SearchResult[]
   return ordered;
 }
 
+/** True when a page's title matches the query directly, by prefix ("install" -> "installation"), or by -e/-ing stem ("theme" -> "theming"). */
+function titleMatchesQuery(docTitle: string, query: string): boolean {
+  if (!docTitle || !query) return false;
+  if (docTitle === query || docTitle.startsWith(query)) return true;
+  if (!query.includes(' ') && query.length >= 4 && query.endsWith('e') && docTitle.startsWith(`${query.slice(0, -1)}ing`)) return true;
+  return false;
+}
+
+/** True when a component's API or tag list contains the exact query token (e.g. "peek-height", "MDialog", "m-menu-item"). */
+function hasExactApiOrTag(hit: Hit, queryLower: string): boolean {
+  if (!queryLower || queryLower.includes(' ')) return false;
+  const tokens = `${hit.api as string} ${hit.tags as string}`.toLowerCase().split(/\s+/);
+  return tokens.includes(queryLower);
+}
+
+/** Normalize hyphens and whitespace alike so "peek-height" matches "Peek height". */
+const normalizeHeading = (value: string): string => value.toLowerCase().replace(/[-\s]+/g, ' ').trim();
+
+/** Match tier (higher is stronger): exact title > title stem / exact component API > exact heading > API prefix > heading substring > page root > body. */
+function hitTier(hit: Hit, queryLower: string): number {
+  const heading = ((hit.heading as string) || '').toLowerCase();
+  const isRoot = !heading;
+  const docTitle = (titles.get(hit.page as string) ?? '').toLowerCase();
+  const normHeading = normalizeHeading(heading);
+  const normQuery = normalizeHeading(queryLower);
+  if (isRoot && docTitle === queryLower) return 6;
+  if (isRoot && titleMatchesQuery(docTitle, queryLower)) return 5;
+  if ((hit.section as Section) === 'Components' && hasExactApiOrTag(hit, queryLower)) return 5;
+  if (!isRoot && normHeading === normQuery) return 4;
+  if ((hit.section as Section) === 'Components' && !queryLower.includes(' ') && queryLower.length >= 3 && `${hit.api as string} ${hit.tags as string}`.toLowerCase().split(/\s+/).some(t => t.startsWith(queryLower))) return 3;
+  if (!isRoot && normHeading.includes(normQuery)) return 2;
+  if (isRoot) return 1;
+  return 0;
+}
+
+function compareHits(a: { hit: Hit; tier: number }, b: { hit: Hit; tier: number }): number {
+  if (b.tier !== a.tier) return b.tier - a.tier;
+  // Within exact-heading matches (e.g. Styles "Theming › Dark mode" vs Develop "Tailwind CSS › Dark mode"),
+  // prefer the more primary section order before falling back to raw TF-IDF score.
+  if (a.tier >= 4) {
+    const secDiff = SECTIONS.indexOf(a.hit.section as Section) - SECTIONS.indexOf(b.hit.section as Section);
+    if (secDiff !== 0) return secDiff;
+  }
+  return b.hit.score - a.hit.score;
+}
+
 function ranked(query: string, limit: number): SearchResult[] {
-  const seen = new Set<string>();
-  const results: SearchResult[] = [];
+  const queryLower = query.toLowerCase();
+  const bestByPage = new Map<string, { hit: Hit; tier: number }>();
   for (const hit of index.search(query)) {
-    if (seen.has(hit.page as string)) continue;
-    seen.add(hit.page as string);
+    const page = hit.page as string;
+    const candidate = { hit, tier: hitTier(hit, queryLower) };
+    const prev = bestByPage.get(page);
+    if (!prev || compareHits(candidate, prev) < 0) bestByPage.set(page, candidate);
+  }
+  const top = [...bestByPage.values()]
+    .sort(compareHits)
+    .slice(0, limit);
+
+  // Order sections by their highest-ranked result so the best match comes first while keeping each section contiguous.
+  const sectionFirst = new Map<Section, number>();
+  top.forEach(({ hit }, idx) => {
+    const section = hit.section as Section;
+    if (!sectionFirst.has(section)) sectionFirst.set(section, idx);
+  });
+  top.sort((a, b) => {
+    const sa = sectionFirst.get(a.hit.section as Section)!;
+    const sb = sectionFirst.get(b.hit.section as Section)!;
+    return sa - sb || compareHits(a, b);
+  });
+
+  return top.map(({ hit }) => {
     const terms = [...new Set([...hit.terms, ...hit.queryTerms])];
     const section = hit.section as Section;
     const title = titles.get(hit.page as string) ?? '';
-    results.push({
+    return {
       title: hit.heading ? `${title} › ${hit.heading as string}` : title,
       url: hit.url as string, section, group: hit.group as string,
       snippet: section === 'Components' ? componentSnippet(hit, terms) : textSnippet(hit.body as string, hit.description as string, terms),
       // A prefix match marks what was typed: `peek` in `peek-height`.
       terms: [...new Set(terms.map(term => hit.queryTerms.find(typed => term.startsWith(typed)) ?? term))],
-    });
-    if (results.length === limit) break;
-  }
-  return results.sort((a, b) => SECTIONS.indexOf(a.section) - SECTIONS.indexOf(b.section));
+    };
+  });
 }

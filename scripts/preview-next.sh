@@ -2,8 +2,9 @@
 # Run only in the dedicated preview checkout. Never start a PM2 daemon or app.
 # Operator setup, through the guarded systemd-owned PM2 daemon only, from the preview checkout:
 #   pm2 start ecosystem.next.config.cjs && pm2 save
-# That file starts the preview app (bun server.ts, as production, on 127.0.0.1:4301 with MD3_PREVIEW=next) and the
-# updater, a loop that tracks md3.io's next branch every two minutes.
+# That file starts the preview app (bun server.ts, as production, on 127.0.0.1:4301 with MD3_PREVIEW=next).
+# Updates run on signed GitHub webhooks (src/server/webhook-listener.ts) plus the hourly check
+# (scripts/webhook-hourly-check.sh).
 set -euo pipefail
 
 # Bash parses this entire block before executing it: reset may replace this file.

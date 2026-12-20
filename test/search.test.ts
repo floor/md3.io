@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { handleRequest } from '../server';
 import { renderDocument } from '../src/server/content';
-import { SECTIONS, nameForms, searchSite, tokenize } from '../src/server/search';
+import { SECTIONS, nameForms, searchSite, textSnippet, tokenize } from '../src/server/search';
 import { componentSlugs, components as componentRegistry } from '../src/shared/components';
 import { addonsPublic, isHiddenComponent, stylesPublic } from '../src/shared/visibility';
 
@@ -46,11 +46,43 @@ describe('site search', () => {
       section: 'Add-ons', group: 'Add-on', title: 'Avatar',
     });
   });
-  test('results come one per page, grouped Components, Add-ons, Styles, Develop', () => {
+  test('results come one per page, grouped contiguously by section', () => {
     const results = searchSite('dialog', 50);
     expect(new Set(results.map(result => result.url.split('#')[0])).size).toBe(results.length);
-    const order = results.map(result => SECTIONS.indexOf(result.section));
-    expect(order).toEqual([...order].sort((a, b) => a - b));
+    const seen = new Set<string>();
+    let prev = '';
+    for (const { section } of results) {
+      if (section !== prev) {
+        expect(seen.has(section)).toBe(false);
+        seen.add(section);
+        prev = section;
+      }
+    }
+  });
+  test('obvious guides and exact headings rank first without regressing component/API controls', () => {
+    // "install": Installation or Get started in top two
+    const installTop2 = searchSite('install').slice(0, 2).map(r => r.url.split('#')[0]);
+    expect(installTop2.some(u => u === '/get-started/installation/' || u === '/get-started/')).toBe(true);
+    expect(installTop2[0] === '/get-started/installation/' || installTop2[0] === '/get-started/').toBe(true);
+
+    // "dark mode": Theming › Dark mode is first (beats component API substring match input-mode)
+    expect(searchSite('dark mode')[0]).toMatchObject({ section: 'Styles', url: '/styles/theming/#dark-mode' });
+
+    // "theme": the Theming page itself comes before its sections (not #theme-origins)
+    expect(searchSite('theme')[0]).toMatchObject({ section: 'Styles', url: '/styles/theming/' });
+
+    // Controls: component name and component-only API name stay first
+    expect(searchSite('button')[0]?.url).toBe('/components/button/');
+    expect(searchSite('peek-height')[0]?.url).toBe('/components/bottom-sheet/');
+  });
+  test('heading matching treats hyphens and spaces alike, and textSnippet tolerates missing body', () => {
+    expect(searchSite('dark-mode')[0]).toMatchObject({ section: 'Styles', url: '/styles/theming/#dark-mode' });
+    // In Develop results for "peek-height", the exact "Peek height" heading ranks above unrelated Develop pages
+    const peekDevelop = searchSite('peek-height', 20).filter(r => r.section === 'Develop');
+    expect(peekDevelop[0]?.url).toBe('/components/bottom-sheet/develop/#peek-height');
+    // Missing/empty body (e.g. /styles/workbench/ in dev mode) falls back to description without throwing
+    expect(textSnippet(undefined, 'Theme workbench', ['workbench'])).toBe('Theme workbench');
+    expect(textSnippet('', 'Theme workbench', ['workbench'])).toBe('Theme workbench');
   });
   test('the Styles pages are found by what they list', () => {
     if (!stylesPublic) { expect(searchSite('typography', 50).some(result => result.url.startsWith('/styles/') && !result.url.startsWith('/styles/theming/'))).toBe(false); return; }

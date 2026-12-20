@@ -5,7 +5,8 @@ import { resolve } from 'node:path';
 // them before it listens, then refreshes them periodically.
 export const RELEASES = [
   { id: 'latest', label: 'Latest', specifier: 'material', icon: 'verified' },
-  { id: 'next', label: 'Preview', specifier: 'material@next', icon: 'science' },
+  // Use `material` until a newer preview dist-tag supersedes the current stable release.
+  { id: 'next', label: 'Preview', specifier: 'material', icon: 'science' },
 ] as const;
 
 const versions: Partial<Record<string, string>> = {};
