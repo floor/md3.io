@@ -212,6 +212,8 @@ const quoted = (text: string) => `'${text.replace(/\\/g, '\\\\').replace(/'/g, "
  * at most, alone as M3's are (each named by its alt text), `height` tall (200px), then what the screen adds below. Its code is the whole
  * screen: the carousel's own generated code first, then the parts below, appended in order.
  */
+/** A contained carousel strip's widest, `.property-carousel`'s in styles/catalog.css. */
+const STRIP_WIDTH = 880;
 function carouselScreen(slug: string, settings: Record<string, unknown>, below: { markup: string; code: string; imports: string[]; parts: string[] }, frame?: PlaygroundLayout) {
   const { layout, photos, count, height = 200, ...options } = settings as { layout: CarouselVariant; photos?: number[]; count?: number; height?: number };
   const { markup, config } = elementOf(slug, { ...options, ...(layout === 'multi-browse' ? {} : { variant: layout }), ariaLabel: 'Places to explore',
@@ -479,7 +481,13 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
     const { layout, photos, count, ...options } = settings as { layout: CarouselVariant; photos?: number[]; count?: number };
     const { markup, config } = elementOf(slug, { ...options, ...(layout === 'multi-browse' ? {} : { variant: layout }), ariaLabel: 'Places to explore',
       slides: overviewPhotos(layout, photos).slice(0, count).map(photo => ({ image: carouselPhotoUrl(layout, photo.id), alt: `${photo.title}, ${photo.location}`, title: photo.title, description: photo.location })) });
-    const strip = markup.replace(/ style="[^"]*"/, '');
+    // A contained strip is written at its widest, the 880px catalog.css gives `.property-carousel`: the server lays its
+    // items out at that width (material/ssr, the carousel's authored-width preview), which is the width it has on a
+    // desktop, so the first paint is the upgraded one (the owner, 2026-12-20: the multi-browse items moved on load).
+    // Narrower, it takes its strip's width and lays out again. An uncontained strip's items keep one size at any width.
+    const contained = layout !== 'uncontained' && layout !== 'full-screen';
+    const bare = markup.replace(/ style="[^"]*"/, '');
+    const strip = contained ? bare.replace(/<m-carousel(?=[\s>])/, `<m-carousel style="width: ${STRIP_WIDTH}px; max-width: 100%"`) : bare;
     return { config, markup: layout === 'full-screen' ? `<div class="property-device"><div class="property-device__screen">${strip}</div></div>` : `<div class="property-carousel${layout === 'uncontained' ? ' property-carousel--bleed' : ''}">${strip}</div>` };
   },
   // A maps app's saved places (as M3's carousel figure): a carousel of photos over the visitor's lists, each a material
