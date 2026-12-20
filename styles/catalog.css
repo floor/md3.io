@@ -398,6 +398,9 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .property-screen { position: relative; overflow: hidden; border-radius: 12px; background: var(--mtrl-sys-color-surface); box-shadow: 0 0 0 1px var(--mtrl-sys-color-outline-variant); }
 .property-screen--wide { width: 360px; }
 .property-screen--tall { height: 320px; display: flex; }
+/* A rail with its menu button, its FAB and four destinations, whole; as wide as it is expanded, so expanding it
+   moves nothing around it. */
+.property-screen--rail { width: 360px; height: 520px; display: flex; }
 .property-screen--drawer { width: 280px; height: 260px; }
 .property-surface { display: block; }
 .property-screen--wider { width: 600px; }

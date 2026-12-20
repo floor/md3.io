@@ -269,17 +269,16 @@
     {
       "key": "fab",
       "title": "FAB",
-      "text": "A FAB at its top holds the main action: its icon while the rail is collapsed, its icon and label once it is expanded.",
+      "text": "A FAB at its top holds the main action; its menu button expands and collapses the rail.",
       "layout": "stage",
       "set": true,
       "values": [
         {
-          "label": "collapsed",
-          "name": "Collapsed, with a FAB",
+          "label": "fab",
+          "name": "With a FAB",
           "content": {
             "template": "in-screen",
-            "screen": "tall",
-            "showToggle": false,
+            "screen": "rail",
             "ariaLabel": "Clock",
             "headerFab": {
               "icon": "hourglassBottom",
@@ -307,47 +306,8 @@
                 "label": "Stopwatch",
                 "icon": "timer"
               }
-            ]
-          }
-        },
-        {
-          "label": "expanded",
-          "name": "Expanded, with an extended FAB",
-          "content": {
-            "template": "in-screen",
-            "screen": "tall",
-            "showToggle": false,
-            "ariaLabel": "Clock",
-            "expanded": true,
-            "expandedWidth": 220,
-            "headerExtended": {
-              "icon": "hourglassBottom",
-              "text": "Add timer",
-              "ariaLabel": "Add timer"
-            },
-            "items": [
-              {
-                "id": "alarm",
-                "label": "Alarm",
-                "icon": "alarm"
-              },
-              {
-                "id": "clock",
-                "label": "Clock",
-                "icon": "schedule"
-              },
-              {
-                "id": "timer",
-                "label": "Timer",
-                "icon": "hourglassBottom",
-                "active": true
-              },
-              {
-                "id": "stopwatch",
-                "label": "Stopwatch",
-                "icon": "timer"
-              }
-            ]
+            ],
+            "expandedWidth": 220
           }
         }
       ]
