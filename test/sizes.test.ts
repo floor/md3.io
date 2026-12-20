@@ -42,7 +42,8 @@ test('add-on sizes match the installed package and available flavours', () => {
   };
   // A from-source install keeps its repo version and carries the commit it was
   // built from: the data file then names the published pin, as for material.
-  const publishedPin = JSON.parse(readFileSync('package.json', 'utf8')).dependencies['material-addons'];
+  const pkg = JSON.parse(readFileSync('package.json', 'utf8')) as { dependencies?: Record<string, string>; devDependencies?: Record<string, string> };
+  const publishedPin = pkg.dependencies?.['material-addons'] ?? pkg.devDependencies?.['material-addons'];
   expect(addonSizes?.addons).toBe(md3PreviewCommit ? publishedPin : version);
   expect(Object.keys(addonSizes?.components ?? {}).sort()).toEqual([...addonSlugs].sort());
   for (const slug of addonSlugs) {

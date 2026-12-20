@@ -144,7 +144,7 @@ describe('opt-in preview responses', () => {
       const addonsLabel = installedPreviewAddons(resolve(import.meta.dir, '..'));
       expect(addonsLabel).toBeDefined();
       expect(value?.addons).toBe(addonsLabel);
-      expect(previewMarker(value!)).toBe(`material ${label}; material-addons ${addonsLabel}; next ${value!.sha}`);
+      expect(previewMarker(value!)).toBe(`<meta name="md3-preview" content="material ${label}; material-addons ${addonsLabel}; next ${value!.sha}">`);
       return;
     }
     expect(calls).toBe(1);
