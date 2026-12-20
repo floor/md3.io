@@ -161,6 +161,7 @@ const themeMenu = `<template id="theme-menu-template" data-filled="${railAttr(re
 ${THEME_STYLES.map(style => `<m-menu-item value="style:${style.id}">${style.label}</m-menu-item>`).join('')}
 <m-menu-item divider></m-menu-item>
 <m-menu-item value="group-contrast" supporting-text="Standard">Contrast${THEME_CONTRASTS.map(c => `<m-menu-item value="contrast:${c}">${c[0]!.toUpperCase()+c.slice(1)}</m-menu-item>`).join('')}</m-menu-item>
+<m-menu-item value="group-direction" supporting-text="Left to right">Direction<m-menu-item value="direction:ltr">Left to right</m-menu-item><m-menu-item value="direction:rtl">Right to left</m-menu-item></m-menu-item>
 </m-menu></template>`;
 // The mode button, material's icon button too: both Material Symbols in its icon slot,
 // each shown by a root variable the mode sets (shell.css), so it is right at first
