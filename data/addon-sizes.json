@@ -81,6 +81,13 @@
         "lazy": 0,
         "added": 16472
       }
+    },
+    "virtual-list": {
+      "factory": {
+        "alone": 58196,
+        "lazy": 14316,
+        "added": 54349
+      }
     }
   }
 }
