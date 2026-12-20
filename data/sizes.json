@@ -1,6 +1,6 @@
 {
-  "material": "3.20.1",
-  "measured": "2026-12-18",
+  "material": "3.20.2",
+  "measured": "2026-12-20",
   "gzip": 9,
   "core": {
     "factory": 17726,
@@ -458,9 +458,9 @@
         "added": 3950
       },
       "element": {
-        "alone": 18858,
+        "alone": 18864,
         "lazy": 97,
-        "added": 6196
+        "added": 6202
       }
     }
   }
