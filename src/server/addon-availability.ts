@@ -6,19 +6,24 @@ import { resolve } from 'node:path';
 
 const root = resolve(import.meta.dir, '../..');
 
-let virtualList: boolean | undefined;
-/** Resolved once, at server start: does `material-addons/virtual-list` resolve? */
-export const virtualListAvailable = (): boolean => {
-  if (virtualList === undefined) {
+const resolved = new Map<string, boolean>();
+/** Resolved once, at server start: does an add-ons subpath resolve? Reusable by any add-on. */
+export const addonSubpathAvailable = (subpath: string): boolean => {
+  let available = resolved.get(subpath);
+  if (available === undefined) {
     try {
-      Bun.resolveSync('material-addons/virtual-list', root);
-      virtualList = true;
+      Bun.resolveSync(`material-addons/${subpath}`, root);
+      available = true;
     } catch {
-      virtualList = false;
+      available = false;
     }
+    resolved.set(subpath, available);
   }
-  return virtualList;
+  return available;
 };
+
+/** Does `material-addons/virtual-list` resolve in the installed package? */
+export const virtualListAvailable = (): boolean => addonSubpathAvailable('virtual-list');
 
 /** An add-on the installed package provides; every other add-on always resolves. */
 export const addonAvailable = (slug: string): boolean => slug !== 'virtual-list' || virtualListAvailable();
