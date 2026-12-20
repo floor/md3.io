@@ -37,8 +37,13 @@ describe('component sizes', () => {
 });
 
 test('add-on sizes match the installed package and available flavours', () => {
-  const { version } = JSON.parse(readFileSync('node_modules/material-addons/package.json', 'utf8')) as { version: string };
-  expect(addonSizes?.addons).toBe(version);
+  const { version, md3PreviewCommit } = JSON.parse(readFileSync('node_modules/material-addons/package.json', 'utf8')) as {
+    version: string; md3PreviewCommit?: string;
+  };
+  // A from-source install keeps its repo version and carries the commit it was
+  // built from: the data file then names the published pin, as for material.
+  const publishedPin = JSON.parse(readFileSync('package.json', 'utf8')).dependencies['material-addons'];
+  expect(addonSizes?.addons).toBe(md3PreviewCommit ? publishedPin : version);
   expect(Object.keys(addonSizes?.components ?? {}).sort()).toEqual([...addonSlugs].sort());
   for (const slug of addonSlugs) {
     const size = componentSize(slug)!;
