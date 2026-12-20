@@ -402,19 +402,21 @@ try {
   // The card shows the calendar itself: a day is chosen in place.
   await visual('datepicker').getByRole('gridcell').nth(12).click();
   await staysOnOverview('datepicker');
-  // The carousel card is live: a drag moves its scroller (it must not fall
-  // through to the card's link, which would leave scrollLeft at 0).
+  // The carousel card is live: a drag moves its strip (the windowed engine
+  // positions the slides; it must not fall through to the card's link).
   await visual('carousel').scrollIntoViewIfNeeded();
-  const carouselScrollLeft = () => visual('carousel').locator('md3-catalog-carousel').evaluate(host =>
-    host.shadowRoot!.querySelector('.mtrl-carousel__scroller')!.scrollLeft);
-  const carouselBefore = await carouselScrollLeft();
+  const carouselSlides = () => visual('carousel').locator('md3-catalog-carousel').evaluate(host =>
+    [...host.shadowRoot!.querySelectorAll('.mtrl-carousel__item')].slice(0, 3)
+      .map(item => new DOMMatrixReadOnly(getComputedStyle(item).transform).m41));
+  const carouselBefore = await carouselSlides();
   const carouselBox = (await visual('carousel').boundingBox())!;
   await page.mouse.move(carouselBox.x + carouselBox.width / 2, carouselBox.y + carouselBox.height / 2);
   await page.mouse.down();
   await page.mouse.move(carouselBox.x + carouselBox.width / 2 - 140, carouselBox.y + carouselBox.height / 2, { steps: 10 });
   await page.mouse.up();
   await page.waitForTimeout(300);
-  assert(Math.abs(await carouselScrollLeft() - carouselBefore) > 20, 'carousel: a drag did not move its scroller');
+  const carouselAfter = await carouselSlides();
+  assert(carouselAfter.some((left, index) => Math.abs(left - carouselBefore[index]!) > 20), 'carousel: a drag did not move its slides');
   await staysOnOverview('carousel');
 
   // Light and dark follow the site, from mtrl's baseline.
