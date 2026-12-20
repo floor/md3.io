@@ -1,4 +1,4 @@
-import { fetchAddonsMain, materialSha, readPreviewState, refreshMaterialRecord, replacePreviewState } from '../../scripts/material-next-ref';
+import { fetchAddonsNext, materialSha, readPreviewState, refreshMaterialRecord, replacePreviewState } from '../../scripts/material-next-ref';
 
 /** Strict SemVer: reject registry text before it becomes an install argument. */
 export const semver = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*)(?:\.(?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*))*))?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/;
@@ -92,7 +92,7 @@ if (import.meta.main) {
     if (mode === 'addons') {
       const [clone, head, dryRun] = args;
       if (!file || !clone || !head) throw new Error('Expected add-ons state file, clone and SHA.');
-      const input = refreshMaterialRecord(file, clone, head, dryRun === '1', fetchAddonsMain);
+      const input = refreshMaterialRecord(file, clone, head, dryRun === '1', fetchAddonsNext);
       if (!input) throw new Error('The material-addons revision was not recorded.');
       console.log(input.sha);
       process.exit(0);
