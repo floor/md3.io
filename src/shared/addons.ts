@@ -16,7 +16,7 @@ export const addons = {
   stepper: stepperComponent,
 };
 
-export { addonsPublic, isAddonPath } from './visibility';
+export { addonsPublic, isAddonPath, isListedAddon, isUnlistedAddonPath } from './visibility';
 
 export type AddonSlug = keyof typeof addons;
 export const addonSlugs = Object.keys(addons) as AddonSlug[];

@@ -915,6 +915,28 @@ test('hidden sections are served for review but never linked or indexed', async 
   expect(components).not.toContain('content="noindex"');
 });
 
+test('the add-ons overview lists only the add-ons the site starts with', async () => {
+  // The owner, 2026-12-20: Virtual list, Accordion, Avatar, Stepper, Color picker and Form; the others are served, unlisted.
+  const { isListedAddon, isUnlistedAddonPath } = await import('../src/shared/visibility');
+  const { addonSlugs } = await import('../src/shared/addons');
+  const get = async (path: string) => (await handleRequest(new Request(`http://localhost${path}`))).text();
+  const listed = addonSlugs.filter(isListedAddon);
+  const unlisted = addonSlugs.filter(slug => !isListedAddon(slug));
+  expect(listed).toEqual(expect.arrayContaining(['avatar', 'colorpicker', 'form', 'stepper']));
+  expect(unlisted.sort()).toEqual(['autocomplete', 'expansion-panel', 'skeleton']);
+  const overview = await get('/addons/');
+  const stepper = await get('/addons/stepper/');
+  for (const slug of listed) expect(overview).toContain(`href="/addons/${slug}/"`);
+  for (const slug of unlisted) {
+    for (const html of [overview, stepper]) expect(html).not.toContain(`href="/addons/${slug}/`);
+    expect(isUnlistedAddonPath(`/addons/${slug}/develop/`)).toBe(true);
+    const page = await handleRequest(new Request(`http://localhost/addons/${slug}/`));
+    expect(page.status).toBe(200);
+    expect(await page.text()).toContain('<meta name="robots" content="noindex" />');
+  }
+  expect(isUnlistedAddonPath('/addons/')).toBe(false);
+});
+
 test('the autocomplete preview loads the listbox sheet its popup is drawn with', async () => {
   // .mtrl-listbox's sheet is optional (outside material's full stylesheet); without it the
   // popup rendered as a bare browser popover.
