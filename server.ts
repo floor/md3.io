@@ -147,10 +147,13 @@ const themeSheets = JSON.stringify(Object.fromEntries(themes
 // The header's Themes control, material's own: an icon button server-rendered on every
 // page (styled before any script, from the shared element sheets it links), and the
 // menu's items inert in a template until the first click loads the menu (site.ts).
-// The Color button shows the color itself, a dot in the theme's primary, since the rail's Styles
-// destination already has the palette icon (the owner, 2026-12-03); open, a ring circles it.
-const colorDot = (open: boolean) => `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="${open ? 7 : 9}" style="fill: var(--mtrl-sys-color-primary)"/>${open ? '<circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/>' : ''}</svg>`;
-const colorButton = renderElement('m-icon-button', { id: 'color-picker', 'aria-label': 'Color', 'aria-haspopup': 'menu', 'aria-expanded': 'false', icon: colorDot(false) }, '', renderStyles);
+// The Color button shows the color itself, a dot, since the rail's Styles destination already has the palette icon
+// (the owner, 2026-12-03); open, a ring circles it. The dot is the chosen color's seed, not the theme's primary: a style
+// such as Expressive moves the primary to another hue, and the button still shows the color picked (the owner,
+// 2026-12-20). The head script marks the color on the root (data-theme-color), so the dot is right at first paint.
+const colorDot = (open: boolean) => `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="${open ? 7 : 9}" style="fill: var(--site-color-seed, ${THEME_COLORS[0]!.seed})"/>${open ? '<circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/>' : ''}</svg>`;
+const colorSeeds = `<style>${THEME_COLORS.map(c => `:root[data-theme-color="${c.id}"]{--site-color-seed:${c.seed}}`).join('')}</style>`;
+const colorButton = colorSeeds + renderElement('m-icon-button', { id: 'color-picker', 'aria-label': 'Color', 'aria-haspopup': 'menu', 'aria-expanded': 'false', icon: colorDot(false) }, '', renderStyles);
 const themeButton = renderElement('m-icon-button', { id: 'theme-picker', 'aria-label': 'Style and contrast', 'aria-haspopup': 'menu', 'aria-expanded': 'false', icon: readFileSync(resolve(import.meta.dir, 'icons/tune.svg'), 'utf8') }, '', renderStyles);
 const checkIcon = readFileSync(resolve(import.meta.dir, 'icons/check.svg'), 'utf8').trim().replaceAll('"', '&quot;');
 const swatch = (seed: string) => `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="${seed}"/></svg>`.replaceAll('"', '&quot;');
