@@ -9,6 +9,7 @@ import { segmentDeclaration, segmentedButtonElement } from 'material/components/
 import { scaffoldSpec } from 'material/components/scaffold/element';
 import { scrollFieldElement } from 'material/components/scroll-field/element';
 import { isAddon } from '../shared/addons';
+import { isOptionalAddonAvailable } from '../shared/addon-availability';
 import type { AttributeType, ChildrenMeta, ConfigKey, ElementMeta, OpenMeta, SlottedMeta, TriggerMeta } from '../shared/frameworks';
 
 type Spec = {
@@ -22,10 +23,17 @@ type Spec = {
   form?: unknown;
 };
 
-const registry = { ...elements, avatar: avatarElement, skeleton: skeletonElement, stepper: stepperElement, segmentedButton: segmentedButtonElement, scaffold: { spec: scaffoldSpec }, scrollFields: scrollFieldElement } as Record<string, { spec: Spec } | undefined>;
+const addonsPkg = 'material-addons';
+const accordionElement = isOptionalAddonAvailable('accordion')
+  ? ((await import(`${addonsPkg}/elements/accordion`)) as { accordionListElement: { spec: Spec } }).accordionListElement
+  : undefined;
+
+const registry = { ...elements, ...(accordionElement ? { accordion: accordionElement } : {}), avatar: avatarElement, skeleton: skeletonElement, stepper: stepperElement, segmentedButton: segmentedButtonElement, scaffold: { spec: scaffoldSpec }, scrollFields: scrollFieldElement } as Record<string, { spec: Spec } | undefined>;
 // Elements outside material/elements and its registry, each imported from its own entry
-// (material/components/<entry>/element, material/<framework>/<entry>).
-const entries: Record<string, string> = { segmentedButton: 'segmented-button', scaffold: 'scaffold' };
+// (material/components/<entry>/element, material/<framework>/<entry>, or material-addons/elements/<entry>).
+const entries: Record<string, string> = { accordion: 'accordion', segmentedButton: 'segmented-button', scaffold: 'scaffold' };
+// Elements without framework adapters yet (Factory + Web Components only).
+const noAdapters = new Set(['accordion']);
 const allDeclarations = { ...declarations, segment: segmentDeclaration };
 const camel = (name: string): string => name.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase());
 
@@ -329,6 +337,7 @@ export function elementMeta(slug: string): ElementMeta | null {
     name: spec.name,
     ...(isAddon(slug) ? { library: 'material-addons' as const } : {}),
     ...(entries[key] ? { entry: entries[key] } : {}),
+    ...(noAdapters.has(slug) ? { adapters: false as const } : {}),
     attributes,
     properties: Object.fromEntries(Object.entries(spec.properties ?? {}).map(([name, p]) => [name, {
       ...(p.config ? { config: p.config } : {}),

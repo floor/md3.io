@@ -38,6 +38,7 @@ const destinations = [{ value: 'inbox', label: 'Inbox', icon: symbols.inbox }, {
 const card = components.card.config({ title: 'A little time outside', subtitle: 'Find your next escape', content: '', media: false, actions: true, variant: 'elevated' });
 
 const visuals: Record<ComponentSlug, string> = {
+  accordion: m('accordion-list', { 'data-accordion-preset': 'card', variant: 'surface', dividers: 'full' }),
   avatar: m('avatar', { variant: 'text', text: 'AL', label: 'Ada Lovelace', 'supporting-text': 'Editor' }),
   colorpicker: '<div class="catalog-addon-fallback">Violet · Ocean · Forest · Rose</div>',
   form: '<div class="catalog-addon-fallback">Event registration</div>',

@@ -1,5 +1,6 @@
 import './carousel-engine';
 import { applyTheme } from './theme-sheets';
+import { createAccordion } from './optional-addons/accordion-factory';
 import { createAvatar } from 'material-addons/components/avatar';
 import { createColorPicker } from 'material-addons';
 import { createSkeleton } from 'material-addons/components/skeleton';
@@ -170,6 +171,12 @@ function create(state: ComponentState) {
   const message = (value: string) => { if (instance === generation) report(value); };
   const sync = (values: ComponentState) => { if (instance === generation) syncValues(values); };
   switch (slug) {
+    case 'accordion': return createAccordion({
+      ...components.accordion.config(state),
+      onOpen: ({ id }) => message(`Opened ${id}`),
+      onClose: ({ id }) => message(`Closed ${id}`),
+      onSort: ({ key, direction }) => message(`Sorted by ${key} (${direction})`),
+    });
     case 'avatar': return createAvatar(components.avatar.config(state));
     case 'colorpicker': return createColorPicker(components.colorpicker.config(state));
     case 'form': return createFormPreview(components.form.config(state), message);

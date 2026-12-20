@@ -32,7 +32,7 @@ export function treeShaking(names: Record<string, string>, groups: readonly (rea
 
 type AddonSizesFile = Omit<SizesFile, 'components'> & {
   addons: string;
-  components: Record<string, Omit<ComponentSize, 'material' | 'addons'>>;
+  components: Record<string, Omit<ComponentSize, 'material' | 'addons'> & Partial<Pick<ComponentSize, 'material' | 'addons'>>>;
 };
 const addonFile = resolve(root, 'data/addon-sizes.json');
 export const addonSizes: AddonSizesFile | undefined = existsSync(addonFile) ? JSON.parse(readFileSync(addonFile, 'utf8')) : undefined;

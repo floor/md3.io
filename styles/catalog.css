@@ -174,8 +174,12 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 
 .catalog-visual--form { flex-direction: column; }
 .catalog-visual--form > .mtrl-form { width: min(100%, 280px); }
+.catalog-visual--accordion > m-accordion-list,
 .catalog-visual--skeleton > m-skeleton,
 .catalog-visual--stepper > m-stepper { width: min(100%, 320px); min-width: 0; }
+/* Accordion's element is client-upgraded (ssr: false): reserve its footprint before define. */
+m-accordion-list { display: block; width: 100%; min-width: 0; min-height: 112px; }
+m-accordion-list[layout="table"] { min-height: 220px; }
 
 .catalog-row { display: flex; align-items: center; justify-content: center; gap: 12px; }
 .catalog-row--tight { gap: 6px; }

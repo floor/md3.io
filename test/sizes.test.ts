@@ -4,7 +4,7 @@ import { handleRequest } from '../server';
 import { componentSlugs } from '../src/shared/components';
 import { isHiddenComponent } from '../src/shared/visibility';
 import { addonSizes, componentSize, sizes } from '../src/server/sizes';
-import { addonSlugs } from '../src/shared/addons';
+import { addonSlugs, allAddonSlugs } from '../src/shared/addons';
 import { elementMeta } from '../src/server/elements-meta';
 
 // data/sizes.json is written by `bun run sizes`: re-run it when mtrl changes version.
@@ -45,8 +45,10 @@ test('add-on sizes match the installed package and available flavours', () => {
   const pkg = JSON.parse(readFileSync('package.json', 'utf8')) as { dependencies?: Record<string, string>; devDependencies?: Record<string, string> };
   const publishedPin = pkg.dependencies?.['material-addons'] ?? pkg.devDependencies?.['material-addons'];
   expect(addonSizes?.addons).toBe(md3PreviewCommit ? publishedPin : version);
-  expect(Object.keys(addonSizes?.components ?? {}).sort()).toEqual([...addonSlugs].sort());
+  const measured = Object.keys(addonSizes?.components ?? {});
+  for (const slug of measured) expect(allAddonSlugs as readonly string[]).toContain(slug);
   for (const slug of addonSlugs) {
+    expect(measured).toContain(slug);
     const size = componentSize(slug)!;
     expect(size.factory.added).toBeGreaterThan(0);
     expect(size.factory.alone).toBeGreaterThan(size.factory.added);

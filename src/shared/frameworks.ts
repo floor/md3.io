@@ -23,7 +23,7 @@ export const FRAMEWORKS: { id: Framework; label: string; language: 'xml' | 'type
   { id: 'solid', label: 'Solid', language: 'typescript' },
 ];
 
-export type AttributeType = 'string' | 'boolean' | 'number' | 'tokens';
+export type AttributeType = 'string' | 'boolean' | 'boolean-value' | 'number' | 'tokens';
 
 /** Children declared as elements of their own (tabs' `<m-tab>`), read from a config array. */
 export interface ChildrenMeta {
@@ -144,6 +144,8 @@ export interface ElementMeta {
   library?: 'material-addons';
   /** An opt-in element outside material/elements: its entry, `material/components/<entry>/element` and `material/<framework>/<entry>`. */
   entry?: string;
+  /** False when the element has no React/Vue/Svelte/Solid framework adapters yet (Factory + Web Components only). */
+  adapters?: false;
   attributes: Record<string, { type: AttributeType; config?: string }>;
   /** Live properties; those with a config key are written when the config differs from `default`. */
   properties: Record<string, { config?: string; default?: unknown }>;
@@ -208,7 +210,7 @@ type Config = Record<string, unknown>;
 /** `state`: bound to the state of that name (an example's action sets it); `unset`: no first value to write. */
 type Attr = { name: string; value: string | number | true; ref?: string; state?: string; unset?: true };
 /** A live property: set in script for HTML, a prop in the frameworks. */
-type Prop = { name: string; value: string | number | boolean; state?: string; ref?: string };
+type Prop = { name: string; value: unknown; state?: string; ref?: string };
 /** A child element in one of the parent's slots; `closes` when a click on it closes the parent. */
 type Slotted = { element: string; native: boolean; attrs: Attr[]; text: string; after: boolean; closes: boolean; children: NestedChild[] };
 /** A child inside a slotted element: the overflow menu's items, or a native tree's nodes. */
@@ -283,6 +285,7 @@ interface ExampleBinding {
 }
 
 const valueOf = (type: AttributeType, raw: unknown): string | number | true | undefined => {
+  if (type === 'boolean-value') return raw === false ? 'false' : undefined;
   if (raw === undefined || raw === null || raw === '' || raw === false) return undefined;
   if (type === 'boolean') return raw ? true : undefined;
   if (type === 'number') return typeof raw === 'number' ? raw : Number(raw);
@@ -413,7 +416,7 @@ function plan(meta: ElementMeta, config: Config): Plan {
     const raw = config[property.config];
     const fallback = property.default ?? false;
     if (raw === undefined || raw === null || raw === fallback || (raw === '' && fallback === false)) continue;
-    if (typeof raw === 'string' || typeof raw === 'number' || typeof raw === 'boolean') props.push({ name, value: raw });
+    if (typeof raw === 'string' || typeof raw === 'number' || typeof raw === 'boolean' || typeof raw === 'object') props.push({ name, value: raw });
   }
   let text: string | undefined;
   if (meta.slot && typeof config[meta.slot.config] === 'string') {
@@ -1023,7 +1026,7 @@ function html(meta: ElementMeta, p: Plan, context: CodeContext): string {
   }
   const define = `define${pascal(meta.name)}`;
   const imports = meta.library
-    ? `import 'material-addons/elements/css/${meta.name}';\n  import { ${define} } from 'material-addons/elements/${meta.name}';`
+    ? `import 'material-addons/elements/css/${meta.entry ?? meta.name}';\n  import { ${define} } from 'material-addons/elements/${meta.entry ?? meta.name}';`
     : meta.entry
       ? `import 'material/elements/css/ripple';\n  import 'material/elements/css/${meta.entry}';\n  import { ${define} } from 'material/components/${meta.entry}/element';`
       : "import 'material/elements/css';\n  import { defineAll } from 'material/elements';";

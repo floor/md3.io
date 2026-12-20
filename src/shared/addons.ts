@@ -1,10 +1,13 @@
+import { accordionComponent } from './content/accordion';
 import { colorpickerComponent } from './content/colorpicker';
 import { formComponent } from './content/form';
 import { skeletonComponent } from './content/skeleton';
 import { stepperComponent } from './content/stepper';
 import { avatarComponent } from './content/avatar';
+import { isOptionalAddonAvailable } from './addon-availability';
 
-export const addons = {
+const allAddons = {
+  accordion: accordionComponent,
   avatar: avatarComponent,
   colorpicker: colorpickerComponent,
   form: formComponent,
@@ -12,10 +15,17 @@ export const addons = {
   stepper: stepperComponent,
 };
 
+export type AddonSlug = keyof typeof allAddons;
+export const allAddonSlugs = Object.keys(allAddons) as AddonSlug[];
+
+/** Installed add-ons: optional ones are present only when the installed material-addons provides them. */
+export const addons = Object.fromEntries(
+  Object.entries(allAddons).filter(([slug]) => isOptionalAddonAvailable(slug)),
+) as typeof allAddons;
+
 export { addonsPublic, isAddonPath, isListedAddon, isUnlistedAddonPath } from './visibility';
 import { isListedAddon } from './visibility';
 
-export type AddonSlug = keyof typeof addons;
 export const addonSlugs = Object.keys(addons) as AddonSlug[];
 /**
  * Add-ons material removed: their addresses answer 301 to the Add-ons overview, and the site never imports them again.

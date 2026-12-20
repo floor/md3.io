@@ -55,6 +55,7 @@ import { FRAMEWORKS } from '../src/shared/frameworks';
 import { compileFramework, errorLine } from './check-docs/compile';
 import { docsFigures, docsFigureCode, type DocsFigure } from '../src/server/docs-figures';
 import { checkDocsPages } from './check-docs-pages';
+import { isOptionalAddonAvailable } from '../src/shared/addon-availability';
 import { svelteToTs, vueToTs, type Generated } from './check-docs/templates';
 
 const root = resolve(import.meta.dir, '..');
@@ -81,7 +82,8 @@ const fail = (page: string, line: number, level: string, message: string) => fai
 const FLAGS = new Set(['fragment', 'continued', 'react', 'solid']);
 const MARKUP = new Set(['vue', 'svelte', 'tsx', 'jsx']);
 const pages = docsDirs.flatMap(dir => readdirSync(dir).filter(name => name.endsWith('.md') && !name.startsWith('_'))
-  .map(name => ({ slug: name.slice(0, -3), path: resolve(dir, name) })))
+  .map(name => ({ slug: name.slice(0, -3), path: resolve(dir, name), isAddonDoc: dir.endsWith('/addons') })))
+  .filter(({ slug, isAddonDoc }) => !isAddonDoc || isOptionalAddonAvailable(slug))
   .filter(({ slug }) => only.length === 0 || only.includes(slug)).sort((a, b) => a.slug.localeCompare(b.slug));
 const blocks: Block[] = [];
 for (const { slug: page, path } of pages) {

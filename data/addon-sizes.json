@@ -8,6 +8,20 @@
     "element": 20076
   },
   "components": {
+    "accordion": {
+      "material": "3.21.0",
+      "addons": "3.3.0",
+      "factory": {
+        "alone": 27575,
+        "lazy": 0,
+        "added": 22866
+      },
+      "element": {
+        "alone": 21279,
+        "lazy": 0,
+        "added": 9561
+      }
+    },
     "avatar": {
       "factory": {
         "alone": 18591,
