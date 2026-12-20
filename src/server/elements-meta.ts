@@ -3,7 +3,6 @@
 // which imports safely there; the browser gets JSON, not the elements.
 import { elements, declarations } from 'material/elements';
 import { avatarElement } from 'material-addons/elements/avatar';
-import { expansionPanelElement } from 'material-addons/elements/expansion-panel';
 import { skeletonElement } from 'material-addons/elements/skeleton';
 import { stepperElement, stepDeclaration } from 'material-addons/elements/stepper';
 import { segmentDeclaration, segmentedButtonElement } from 'material/components/segmented-button/element';
@@ -29,7 +28,7 @@ const accordionElement = isOptionalAddonAvailable('accordion')
   ? ((await import(`${addonsPkg}/elements/accordion`)) as { accordionListElement: { spec: Spec } }).accordionListElement
   : undefined;
 
-const registry = { ...elements, ...(accordionElement ? { accordion: accordionElement } : {}), avatar: avatarElement, expansionPanel: expansionPanelElement, skeleton: skeletonElement, stepper: stepperElement, segmentedButton: segmentedButtonElement, scaffold: { spec: scaffoldSpec }, scrollFields: scrollFieldElement } as Record<string, { spec: Spec } | undefined>;
+const registry = { ...elements, ...(accordionElement ? { accordion: accordionElement } : {}), avatar: avatarElement, skeleton: skeletonElement, stepper: stepperElement, segmentedButton: segmentedButtonElement, scaffold: { spec: scaffoldSpec }, scrollFields: scrollFieldElement } as Record<string, { spec: Spec } | undefined>;
 // Elements outside material/elements and its registry, each imported from its own entry
 // (material/components/<entry>/element, material/<framework>/<entry>, or material-addons/elements/<entry>).
 const entries: Record<string, string> = { accordion: 'accordion', segmentedButton: 'segmented-button', scaffold: 'scaffold' };
@@ -94,7 +93,6 @@ const children: Record<string, Omit<ChildrenMeta, 'attributes'> & { declaration:
 
 // Config keys the spec does not map to an attribute, or maps otherwise.
 const keys: Record<string, Record<string, ConfigKey>> = {
-  'expansion-panel': { content: { text: true } },
   chips: { multiSelect: { attribute: 'selection', values: { true: 'multi', false: 'single' } } },
   list: {
     trackSelection: { attribute: 'selection', values: { false: 'none' }, ignore: [true] },

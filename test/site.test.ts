@@ -923,7 +923,7 @@ test('the add-ons overview lists only the add-ons the site starts with', async (
   const listed = addonSlugs.filter(isListedAddon);
   const unlisted = addonSlugs.filter(slug => !isListedAddon(slug));
   expect(listed).toEqual(expect.arrayContaining(['avatar', 'colorpicker', 'form', 'stepper']));
-  expect(unlisted.sort()).toEqual(['expansion-panel', 'skeleton']);
+  expect(unlisted.sort()).toEqual(['skeleton']);
   const overview = await get('/addons/');
   const stepper = await get('/addons/stepper/');
   for (const slug of listed) expect(overview).toContain(`href="/addons/${slug}/"`);
@@ -938,8 +938,8 @@ test('the add-ons overview lists only the add-ons the site starts with', async (
 });
 
 test('a retired add-on answers 301 to the Add-ons overview', async () => {
-  // Autocomplete left material-addons on 2026-11-27; its published addresses keep answering.
-  for (const path of ['/addons/autocomplete/', '/addons/autocomplete/develop/', '/docs/addons/autocomplete/']) {
+  // Autocomplete left material-addons on 2026-11-27, Expansion panel on 2026-12-20; their published addresses keep answering.
+  for (const path of ['/addons/autocomplete/', '/addons/autocomplete/develop/', '/docs/addons/autocomplete/', '/addons/expansion-panel/', '/addons/expansion-panel/accessibility/', '/docs/addons/expansion-panel/']) {
     const response = await handleRequest(new Request(`http://localhost${path}`));
     expect(response.status, path).toBe(301);
     expect(response.headers.get('Location'), path).toBe('/addons/');

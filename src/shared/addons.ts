@@ -1,6 +1,5 @@
 import { accordionComponent } from './content/accordion';
 import { colorpickerComponent } from './content/colorpicker';
-import { expansionPanelComponent } from './content/expansion-panel';
 import { formComponent } from './content/form';
 import { skeletonComponent } from './content/skeleton';
 import { stepperComponent } from './content/stepper';
@@ -11,7 +10,6 @@ const allAddons = {
   accordion: accordionComponent,
   avatar: avatarComponent,
   colorpicker: colorpickerComponent,
-  'expansion-panel': expansionPanelComponent,
   form: formComponent,
   skeleton: skeletonComponent,
   stepper: stepperComponent,
@@ -30,11 +28,12 @@ import { isListedAddon } from './visibility';
 
 export const addonSlugs = Object.keys(addons) as AddonSlug[];
 /**
- * Add-ons material removed: their addresses answer 301 to the Add-ons overview. Autocomplete left material-addons on
- * 2026-11-27 (119c7a6, "remove the component"); the owner, 2026-12-20: "it has been moved (or will be) in the material
- * library".
+ * Add-ons material removed: their addresses answer 301 to the Add-ons overview, and the site never imports them again.
+ * Autocomplete left material-addons on 2026-11-27 (119c7a6, "remove the component"); the owner, 2026-12-20: "it has been
+ * moved (or will be) in the material library". Expansion panel: the owner, 2026-12-20, through material: add-ons drops
+ * it and the Accordion replaces it.
  */
-export const retiredAddons: ReadonlySet<string> = new Set(['autocomplete']);
+export const retiredAddons: ReadonlySet<string> = new Set(['autocomplete', 'expansion-panel']);
 export const isAddon = (slug: string): slug is AddonSlug => Object.hasOwn(addons, slug);
 export const playgroundHref = (slug: string): string => `/${isAddon(slug) ? 'addons' : 'components'}/${slug}/`;
 /** The page with the playground itself: a component's or an add-on's Playground tab. */

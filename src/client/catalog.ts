@@ -17,7 +17,6 @@ registerPage('catalog', (content, life) => {
     accordion: () => import('./catalog/accordion'),
     avatar: () => import('./catalog/avatar'),
     colorpicker: () => import('./catalog/colorpicker'),
-    'expansion-panel': () => import('./catalog/expansion-panel'),
     form: () => import('./catalog/form'),
     skeleton: () => import('./catalog/skeleton'),
     stepper: () => import('./catalog/stepper'),
