@@ -14,6 +14,7 @@ import { isHiddenComponent } from '../src/shared/visibility';
 // The checks see the published site: a component not published yet (scaffold) has no card there.
 const publishedSlugs = componentSlugs.filter(slug => !isHiddenComponent(slug));
 import { addonSlugs, addons, playgroundHref } from '../src/shared/addons';
+import { addonAvailable } from '../src/server/addon-availability';
 import { baseline, themeTokens } from '../src/server/tokens';
 import { playgroundPublic } from '../src/shared/visibility';
 
@@ -556,7 +557,8 @@ try {
 
   const addonCaptures = resolve(output, 'addons');
   await mkdir(addonCaptures, { recursive: true });
-  const ordered = [...addonSlugs].sort((a, b) => byName(addons[a].name, addons[b].name));
+  // Only the add-ons the installed package provides have cards.
+  const ordered = addonSlugs.filter(slug => addonAvailable(slug)).sort((a, b) => byName(addons[a].name, addons[b].name));
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(`${base}/addons/`);
@@ -586,6 +588,13 @@ try {
     assert(await expansion.getAttribute('aria-expanded') === 'true', 'The expansion card opens from its header');
     await expansion.press('Enter');
     assert(await expansion.getAttribute('aria-expanded') === 'false', 'The header closes the expansion card with Enter');
+
+    // The Virtual list card is live where it stands: its rows are drawn.
+    if (ordered.includes('virtual-list')) {
+      const virtualCard = gallery.locator('.catalog-visual--virtual-list');
+      await virtualCard.scrollIntoViewIfNeeded();
+      await virtualCard.locator('.mtrl-list__item').first().waitFor();
+    }
 
     await gallery.locator('.component-card h3 a[href="/addons/avatar/"]').click();
     await page.waitForURL(`${base}/addons/avatar/`);
