@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { renderSectionDrawer } from '../src/server/section-drawer';
 import { symbols } from '../src/shared/icons';
-import { toggleDrawerExpandAll, type ExpandableDrawer } from '../src/client/drawer-expand';
+import { toggleDrawerExpandAll, type ExpandableDrawer } from '../src/client/site/drawer-expand';
 
 const sampleFamilies = [
   { name: 'Components overview', href: '/components/' },

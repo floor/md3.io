@@ -3,10 +3,10 @@
 // come from the JSON the server embeds, read from mtrl's CSS; theme changes go
 // through the store (theme-store.ts), which the preview and the export follow.
 import { AA_TEXT, contrastRatio, pairOf } from '../shared/color';
-import { themeBase, themeStore } from './theme-store';
-import { announce, changes, copy, themeName } from './styles-panel';
+import { themeBase, themeStore } from './theme/theme-store';
+import { announce, changes, copy, themeName } from './styles/styles-panel';
 import { registerPage } from './page-lifecycle';
-import { setupShape } from './styles-shape';
+import { setupShape } from './styles/styles-shape';
 registerPage('styles', (content, life) => {
   life.events(document).addEventListener('click', async event => {
     const button = (event.target as Element | null)?.closest<HTMLButtonElement>('button[data-copy]');

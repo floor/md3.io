@@ -21,9 +21,9 @@ import { frameworkLogo } from './playground-panel';
 import { serverRender } from './server-render';
 import { carouselPhoto, carouselPhotoUrl, carouselPhotos, type CarouselVariant } from '../shared/carousel-photos';
 import { photoFilter } from '../shared/photo-filter';
-import { renderPlaygrounds, type PlaygroundTools } from '../client/components/playground/render';
-import { renderFrame, resolveLayout, type PlaygroundLayout } from '../client/components/playground/layouts';
-import { validatePlaygroundPage, type PlaygroundPageSpec, type PlaygroundValueSpec } from '../client/components/playground/schema';
+import { renderPlaygrounds, type PlaygroundTools } from '../client/playground/render';
+import { renderFrame, resolveLayout, type PlaygroundLayout } from '../client/playground/layouts';
+import { validatePlaygroundPage, type PlaygroundPageSpec, type PlaygroundValueSpec } from '../client/playground/schema';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { ADDON_NOTES, ADDON_PROPERTIES } from './addon-properties';
@@ -69,7 +69,7 @@ export interface PropertySection {
   hidden?: boolean;
   /** Apart blocks side by side rather than one under the other (values narrow enough to share the width). */
   row?: boolean;
-  /** An apart block's icon buttons (open again, code, mode): components/playground/render.ts. */
+  /** An apart block's icon buttons (open again, code, mode): playground/render.ts. */
   tools?: PlaygroundTools;
 }
 
@@ -259,7 +259,7 @@ const scrim = '<div class="property-sheet-scrim" data-playground-scrim aria-hidd
 const lamps = [['Arc floor lamp', '€189'], ['Linen table lamp', '€69'], ['Brass reading lamp', '€119'], ['Paper pendant', '€45']];
 const shopPage = (beside = '') => `<div class="property-shop${beside ? ` property-shop--beside-${beside}` : ''}"><h3>Lamps</h3>${m('list', { 'aria-label': 'Lamps', selection: 'none' }, lamps.map(([name, price]) => m('list-item', { headline: name, 'supporting-text': price })).join(''))}</div>`;
 const filters = () => `<div class="property-shop__filters">${m('checkbox', { checked: true }, 'Floor lamps')}${m('checkbox', { checked: true }, 'Table lamps')}${m('checkbox', {}, 'Pendants')}${m('checkbox', {}, 'Under €100')}</div>`;
-// data-playground-surface: the property block follows the sheet's open attribute (components/playground).
+// data-playground-surface: the property block follows the sheet's open attribute (playground).
 const sideOf = (attrs: Attributes, modal = false) => screen(`${shopPage(modal ? "" : String(attrs.position ?? "end"))}${modal ? scrim : ''}` + m('side-sheet', { open: true, 'data-playground-surface': 'attribute', headline: 'Filters', width: 220, ...attrs }, filters()), 'sheet');
 // A sheet value's code: the factory's options for what the figure shows.
 const sideCode = (options: Record<string, unknown>) => ({ config: { title: 'Filters', width: 220, ...options } });
@@ -287,10 +287,10 @@ const musicContent = m('list', { 'aria-label': 'Album', selection: 'none', class
   + sheetRows([['Add to playlist…', symbols.playlistAdd], ['Go to album', symbols.album], ['Go to artist', symbols.personSearch], ['Sleep timer', symbols.bedtime]]);
 const photosContent = () => sheetGrid([['Share', symbols.share], ['Add to', symbols.add], ['Trash', symbols.delete], ['Archive', symbols.archive]])
   + `${sheetDivider()}<p class="property-sheet-label">Send</p><div class="property-sheet-people" role="group" aria-label="Send to">${people.map(([name, id]) => m('card', { clickable: true, variant: 'filled', 'aria-label': `Send to ${name}`, class: 'property-sheet-tile property-sheet-person' }, `<img src="https://picsum.photos/id/${id}/96/96" alt="" width="48" height="48"><span>${name.split(' ')[0]}</span>`)).join('')}</div>`;
-// Sheets in property blocks (components/playground): each closes as itself (its close button, its scrim,
+// Sheets in property blocks (playground): each closes as itself (its close button, its scrim,
 // Escape), and the block's button opens it again.
 
-// Menus, each open in a block of its own under its button (components/playground): a catalog surface per
+// Menus, each open in a block of its own under its button (playground): a catalog surface per
 // value (src/client/catalog/menu.ts), since <m-menu> opens in the top layer, one at a time. Its button opens
 // and closes it; its code comes from the same values (src/shared/content/menu-properties.ts).
 const menuOf = (suffix: string, label: string, name: string) => {
@@ -313,9 +313,9 @@ const snack = (config: Record<string, unknown>) => `<div class="property-snackba
 
 // An add-on's Overview follows a component's (the owner, 2026-11-27): ./addon-properties.ts.
 
-// ─── Playgrounds from JSON (data/overview/<slug>.json, components/playground/schema.ts) ─────────────────
+// ─── Playgrounds from JSON (data/overview/<slug>.json, playground/schema.ts) ─────────────────
 // A page's playgrounds are data: each group a property, each value its content (a named template, below), its
-// layout (components/playground/layouts.ts, the frame drawn around the content) and its config, from which its
+// layout (playground/layouts.ts, the frame drawn around the content) and its config, from which its
 // code comes. A template makes the markup, and may give the config and the vanilla code it implies.
 type Made = { markup: string; config?: Record<string, unknown>; vanilla?: string; slug?: string; after?: string; items?: { label: string; config: Record<string, unknown>; slug?: string }[] };
 /** An icon named in the JSON (`"icon": "edit"`) is its symbol's markup. */
@@ -381,7 +381,7 @@ const alarmsScreen = (config: Record<string, unknown>) => `<div class="property-
       + `<li><span class="alarm-list__icon" aria-hidden="true">${symbols.alarm}</span><span class="alarm-list__text"><strong>9:30 AM</strong><span>Weekends</span></span>${m('switch', { 'aria-label': '9:30 AM' })}</li>`
       + `</ul>${m('fab', { icon: symbols.add, 'aria-label': 'New alarm', 'aria-haspopup': 'dialog', class: 'alarm-fab property-dialog-screen__open' })}`
       + `${figureOf('dialog', config, { in: 'alarm' })}</div></div>`;
-/** A sheet as its code writes it, around the figure's own content. The block follows its open attribute (components/playground). */
+/** A sheet as its code writes it, around the figure's own content. The block follows its open attribute (playground). */
 const sheetElement = (slug: string, options: Record<string, unknown>, content: string) => {
   const open = /^<m-[^>]*>/.exec(elementOf(slug, { ...options, content: '<p></p>' }).markup)![0];
   return `${open.slice(0, -1)} data-playground-surface="attribute">${content}</m-${slug}>`;

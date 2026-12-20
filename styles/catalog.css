@@ -973,16 +973,16 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
 .catalog-visual--skeleton :is(.property-value, .property-scene) > m-skeleton:not([variant="circle"]) { display: block; width: 100%; }
 .catalog-visual--skeleton.property-stage m-skeleton[variant="rect"] { height: 96px; }
 .catalog-visual--avatar.property-note__stage .property-scene { display: grid; gap: 12px; justify-items: start; }
-/* A closed sheet's scrim goes with it (components/playground follows the sheet's open attribute). */
+/* A closed sheet's scrim goes with it (playground follows the sheet's open attribute). */
 .property-sheet-scrim { transition: opacity 200ms linear; }
 :is(.property-screen, .playground__screen):has([data-playground-surface="attribute"]:not([open])) > .property-sheet-scrim { opacity: 0; pointer-events: none; }
 
-/* The playgrounds' success colour is the site's (src/client/success-color.ts). */
+/* The playgrounds' success colour is the site's (src/client/site/success-color.ts). */
 .playground { --playground-success: var(--md3-success, #1b873f); }
-/* A layout's frame (components/playground) holds the Overview's contents: they fill its screen. */
+/* A layout's frame (playground) holds the Overview's contents: they fill its screen. */
 .playground__screen > .property-bottom { height: 100%; }
 .playground__screen > .property-map__photo { position: absolute; inset: 0; }
-/* The layers view (components/playground): a card's device frame is decoration, not a component; it goes, and
+/* The layers view (playground): a card's device frame is decoration, not a component; it goes, and
    only the components' side views stay on the card. */
 .playground--scene.is-layers .catalog-frame { border-color: transparent; background: transparent; }
 .playground--scene.is-layers .catalog-frame__screen::after, .playground--scene.is-layers .catalog-frame__status { visibility: hidden; }

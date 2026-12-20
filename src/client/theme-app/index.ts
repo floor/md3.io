@@ -1,6 +1,6 @@
 // The Themes page owns its app and all overlays through destroy().
 import { createThemeApp, type ThemeApp } from './app';
-import { enterThemePage } from '../theme-store';
+import { enterThemePage } from '../theme/theme-store';
 import { registerPage } from '../page-lifecycle';
 registerPage('theme-app', (content, life) => {
   enterThemePage();

@@ -12,7 +12,7 @@ import { barActiveOptions } from '../shared/content/navigation-bar';
 import { railActiveOptions } from '../shared/content/navigation-rail';
 import { tabActiveOptions } from '../shared/content/tabs';
 import { selectValueOptions } from '../shared/content/select';
-import { applyTheme } from './theme-sheets';
+import { applyTheme } from './theme/theme-sheets';
 import { FRAMEWORKS, frameworkCode, type ElementMeta, type Framework } from '../shared/frameworks';
 import { registerPage, replacePageURL } from './page-lifecycle';
 registerPage('playground', (content, life) => {

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { buttonSceneId } from '../src/client/button-scene';
+import { buttonSceneId } from '../src/client/scenes/button';
 import { componentCode, components, initialComponentState, normalizeComponentState } from '../src/shared/components';
 
 const scenario = (id: string) => {

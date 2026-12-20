@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { segmentedSceneId } from '../src/client/segmented-scene';
+import { segmentedSceneId } from '../src/client/scenes/segmented';
 import { componentCode, components, initialComponentState, normalizeComponentState } from '../src/shared/components';
 
 const stateFor = (id: string) => {

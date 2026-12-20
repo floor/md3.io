@@ -5,7 +5,7 @@ import { frameworkCards, ownApiCards, escapeHTML, PACKAGE_MANAGERS, installSpeci
 import { mtrlVersion } from './tokens';
 import { renderStyles } from './playground-panel';
 import { shapePath } from '../shared/shape-library';
-import { WAVES_DEFAULTS, wavesMarkup, type WavesShape } from '../client/hero-waves';
+import { WAVES_DEFAULTS, wavesMarkup, type WavesShape } from '../client/site/hero-waves';
 
 export const GET_STARTED_HREF = '/get-started/';
 export const START_GUIDES = ['installation'];

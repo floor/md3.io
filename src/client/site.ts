@@ -1,9 +1,9 @@
-import './search-launcher';
-import './client-navigation';
-import './release-toolbar';
-import { startClocks } from './clock';
-import { applyTheme } from './theme-sheets';
-import { currentAppearance, onAppearance, setAppearance } from './appearance';
+import './site/search-launcher';
+import './site/client-navigation';
+import './site/release-toolbar';
+import { startClocks } from './site/clock';
+import { applyTheme } from './theme/theme-sheets';
+import { currentAppearance, onAppearance, setAppearance } from './site/appearance';
 const root = document.documentElement;
 // The mode button is material's icon button (base.eta): its label goes on the host and,
 // until the element is defined, on the inner button that carries it.
@@ -71,8 +71,8 @@ document.addEventListener('focusin', event => {
   const host = [...pickerHosts, themeToggle].find(candidate => candidate && candidate.contains(event.target as Node)) ?? null;
   focusedIconHost = host;
 });
-let loadingMenu: Promise<typeof import('./theme-menu')> | null = null;
-const loadMenu = () => (loadingMenu ??= import('./theme-menu').then(module => {
+let loadingMenu: Promise<typeof import('./theme/theme-menu')> | null = null;
+const loadMenu = () => (loadingMenu ??= import('./theme/theme-menu').then(module => {
   markPopup();
   const active = document.activeElement;
   if (focusedIconHost && (!active || active === document.body)) focusedIconHost.focus();
@@ -119,5 +119,5 @@ export async function copyText(text: string): Promise<boolean> {
   catch { return false; }
 }
 
-// The drawn phones' status bars show the visitor's time (src/client/clock.ts).
+// The drawn phones' status bars show the visitor's time (src/client/site/clock.ts).
 startClocks();

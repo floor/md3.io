@@ -5,7 +5,7 @@ import { type ComponentState, type Scenario, bool, choose, disabled, pick, range
 
 /**
  * The progress indicator's scenarios, each rendered in a small real scene
- * built from material components (src/client/progress-scene.ts).
+ * built from material components (src/client/scenes/progress.ts).
  * Figures from https://m3.material.io/components/progress-indicators/guidelines,
  * read 9 October 2026 (content build 2026-09-23_06-10-05, page
  * 9a92bb46-ccc8-4752-a144-b770d47fe1dd).

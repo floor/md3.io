@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { fabSceneId } from '../src/client/fab-scene';
+import { fabSceneId } from '../src/client/scenes/fab';
 import { componentCode, components, initialComponentState, normalizeComponentState } from '../src/shared/components';
 
 const stateFor = (id: string) => {

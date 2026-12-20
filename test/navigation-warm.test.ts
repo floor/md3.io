@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { createWarmCache, shouldWarm, warmKey, type WarmEntry } from '../src/client/navigation-warm';
+import { createWarmCache, shouldWarm, warmKey, type WarmEntry } from '../src/client/site/navigation-warm';
 
 describe('navigation warm-up cache', () => {
   test('reuses an existing warm promise across repeated warms and consumes it on take()', async () => {

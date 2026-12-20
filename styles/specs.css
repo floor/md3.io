@@ -230,7 +230,7 @@
    One status style for the Matrix and Coverage tabs (the owner, 2026-11-27: "we could share the styles"): a dot,
    the theme's primary for a match or a measured token, its tertiary for a drift, grey for no value or an unmeasured
    token, a grey ring for not applicable (the owner, 2026-11-27; theme colours, not green and red: the owner, 2026-12-06).
-   The green is an M3 custom colour harmonized to the theme (src/client/success-color.ts); a fixed green until then. */
+   The green is an M3 custom colour harmonized to the theme (src/client/site/success-color.ts); a fixed green until then. */
 :root { --md3-success: #1b873f; --md3-on-success: #fff; --md3-success-container: #a3f5b1; --md3-on-success-container: #00210b; }
 .status-dot { flex: none; display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
 .status-dot--match { background: var(--mtrl-sys-color-primary); }

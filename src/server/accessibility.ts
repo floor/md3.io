@@ -4,7 +4,7 @@
 // where the Markdown has their comment (accessibility-figures.ts).
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import type { PlaygroundValueSpec } from '../client/components/playground/schema';
+import type { PlaygroundValueSpec } from '../client/playground/schema';
 
 /** A part's state after the keys: an attribute (`aria-checked`), a property (`value`), or its `description`, as text. */
 export interface AccessibilityState { part: string; of: string; is: string }

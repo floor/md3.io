@@ -39,7 +39,7 @@ export const stylesheetBundles = {
   'addons-catalog': [...catalog, 'mtrl:button', 'mtrl:text-field', 'mtrl:listbox', 'mtrl:list', 'addons:styles'],
   // Examples add the device chooser's Material button group and frame styles.
   styles: [...shell, 'site', 'component:navigation-tabs', 'search', 'styles-pages'],
-  // A pattern's page: the Styles pages' sheet and its playground's (components/playground), with the icon buttons,
+  // A pattern's page: the Styles pages' sheet and its playground's (playground), with the icon buttons,
   // menus and tooltips of its corners and controls. Not docs-figures: it has no catalog figures, so no catalog.js.
   patterns: [...shell, 'site', 'component:navigation-tabs', 'search', 'styles-pages', 'roboto', 'mtrl:icon-button', 'mtrl:menu', 'mtrl:tooltip', 'component:playground'],
   // Colour Lab's real components, with colour scoped to its preview stage.
@@ -81,6 +81,9 @@ const fileFor = (name: string) => name === 'preupgrade'
   : name.startsWith('mtrl:') ? resolve(root, 'node_modules/material/dist/styles', `${name.slice(5)}.css`)
   : name === 'vlist' ? resolve(root, 'node_modules/vlist/dist/vlist.css')
   : name === 'addons:styles' ? resolve(root, 'node_modules/material-addons/dist/styles.css')
+  : name === 'component:playground' ? resolve(root, 'src/client/playground', 'playground.css')
+  : name === 'component:navigation-tabs' ? resolve(root, 'src/client/site/navigation-tabs', 'navigation-tabs.css')
+  : name === 'component:code-copy' ? resolve(root, 'src/client/site/code-copy', 'code-copy.css')
   : name.startsWith('component:') ? resolve(root, 'src/client/components', name.slice(10), `${name.slice(10)}.css`)
   : style(name);
 

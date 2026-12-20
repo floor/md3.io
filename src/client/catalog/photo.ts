@@ -1,5 +1,5 @@
 // Local content-hashed photo helpers for client-rendered catalog figures.
-import catalogPhotos, { type CatalogPhotoEntry } from '../photo-catalog-map';
+import catalogPhotos, { type CatalogPhotoEntry } from './photo-catalog-map';
 
 const PICSUM_URL = /^https:\/\/picsum\.photos\/id\/(\d+)\/(\d+)\/(\d+)$/;
 

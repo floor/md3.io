@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import { renderScaffold } from 'material/components/scaffold/server';
 import { renderElement } from 'material/ssr';
 import { FRAMEWORKS, type Framework } from '../shared/frameworks';
-import { renderPlaygrounds } from '../client/components/playground/render';
+import { renderPlaygrounds } from '../client/playground/render';
 import { frameworkLogo, renderStyles } from './playground-panel';
 import { escapeHTML, highlightCode } from './content';
 
