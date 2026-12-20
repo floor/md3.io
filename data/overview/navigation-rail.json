@@ -269,7 +269,7 @@
     {
       "key": "fab",
       "title": "FAB",
-      "text": "A FAB at its top holds the main action; its menu button expands and collapses the rail.",
+      "text": "An extended FAB at its top holds the main action: its icon while the rail is collapsed, its label too once the menu button expands it.",
       "layout": "stage",
       "set": true,
       "values": [
@@ -280,9 +280,9 @@
             "template": "in-screen",
             "screen": "rail",
             "ariaLabel": "Clock",
-            "headerFab": {
+            "headerExtended": {
               "icon": "hourglassBottom",
-              "ariaLabel": "Add timer"
+              "text": "Add timer"
             },
             "items": [
               {
