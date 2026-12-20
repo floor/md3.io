@@ -1092,3 +1092,20 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
    2026-12-17: the camera's three fields were cropped). */
 .property-card--form:has(.property-form--scroll-fields) { width: fit-content; min-width: 400px; }
 .property-scroll-days, .property-scroll-toggle { display: flex; align-items: center; gap: 16px; }
+
+/* A listed add-on's card before its page exists (src/server/catalog.ts, upcomingCard): a drawn preview, no link. */
+.catalog-status--upcoming { align-self: flex-start; margin-block-start: 12px; padding: 4px 12px; border-radius: 8px;
+  font-size: var(--fs-xs); font-weight: 500; letter-spacing: 0.04em; color: var(--mtrl-sys-color-on-secondary-container);
+  background: var(--mtrl-sys-color-secondary-container); }
+.catalog-upcoming { box-sizing: border-box; width: min(100%, 360px); overflow: hidden; border-radius: 16px;
+  background: var(--mtrl-sys-color-surface-container-lowest); color: var(--mtrl-sys-color-on-surface); font-size: 14px; }
+.catalog-upcoming--virtual-list { height: 176px; mask-image: linear-gradient(to bottom, #000 70%, transparent); }
+.catalog-upcoming__row { display: flex; align-items: center; gap: 12px; height: 44px; padding-inline: 16px;
+  border-block-end: 1px solid var(--mtrl-sys-color-outline-variant); }
+.catalog-upcoming__avatar { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%;
+  font-size: 11px; font-weight: 500; color: var(--mtrl-sys-color-on-primary-container); background: var(--mtrl-sys-color-primary-container); }
+.catalog-upcoming__meta { margin-inline-start: auto; font-size: 12px; color: var(--mtrl-sys-color-on-surface-variant); }
+.catalog-upcoming__section + .catalog-upcoming__section { border-block-start: 1px solid var(--mtrl-sys-color-outline-variant); }
+.catalog-upcoming__header { display: flex; align-items: center; justify-content: space-between; height: 48px; padding-inline: 16px; font-weight: 500; }
+.catalog-upcoming__header svg { color: var(--mtrl-sys-color-on-surface-variant); }
+.catalog-upcoming__section p { margin: 0; padding: 0 16px 16px; color: var(--mtrl-sys-color-on-surface-variant); }

@@ -175,6 +175,21 @@ export function catalogCard(slug: ComponentSlug, href: string, deprecated: boole
     .replaceAll('<h1 part="headline"', '<h1 part="headline" role="presentation"');
 }
 
+/** A listed add-on's preview while its page is not built (src/shared/addons.ts, upcomingAddons): drawn, not live. */
+const upcomingVisuals: Record<string, string> = {
+  'virtual-list': `<div class="catalog-upcoming catalog-upcoming--virtual-list" aria-hidden="true">${['Ada Lovelace', 'Alan Turing', 'Grace Hopper', 'Hedy Lamarr', 'Katherine Johnson']
+    .map((name, index) => `<div class="catalog-upcoming__row"><span class="catalog-upcoming__avatar">${name.split(' ').map(word => word[0]).join('')}</span><span>${name}</span><span class="catalog-upcoming__meta">${(index + 1).toLocaleString('en')} of 10,000</span></div>`).join('')}</div>`,
+  accordion: `<div class="catalog-upcoming catalog-upcoming--accordion" aria-hidden="true">${[['Workshop details', true], ['Venue', false], ['Schedule', false]]
+    .map(([label, open]) => `<div class="catalog-upcoming__section${open ? ' catalog-upcoming__section--open' : ''}"><div class="catalog-upcoming__header"><span>${label}</span><svg viewBox="0 0 24 24" width="24" height="24"><path d="${open ? 'm7.4 15.4 4.6-4.6 4.6 4.6L18 14l-6-6-6 6Z' : 'M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6Z'}" fill="currentColor"/></svg></div>${open ? '<p>Saturday, 10:00 to 16:00. Bring a laptop.</p>' : ''}</div>`).join('')}</div>`,
+};
+
+/** A listed add-on's card before its page exists: the same <m-card>, its title not a link, marked Coming soon. */
+export function upcomingCard(slug: string, name: string, summary: string): string {
+  const visual = `<div slot="media" class="${CATALOG_SCOPE} ${CATALOG_SCOPE}--${slug}">${upcomingVisuals[slug] ?? ''}</div>`;
+  const body = `<div class="component-card__body"><h3>${escape(name)}</h3><p>${escape(summary)}</p><span class="catalog-status catalog-status--upcoming">Coming soon</span></div>`;
+  return renderElement('m-card', { variant: 'filled', class: 'component-card component-card--upcoming' }, visual + body, renderStyles);
+}
+
 /** A docs overview card: the same <m-card> as a component's, without the visual. */
 export function docCard({ name, href, summary, kicker, date, hero, art, media }: { name: string; href: string; summary: string; kicker?: string; date?: string; hero?: string; art?: string; media?: string }): string {
   // A blog post's card carries its date over the title.
