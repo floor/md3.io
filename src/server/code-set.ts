@@ -57,14 +57,13 @@ function mergeImports(lines: string[]): string[] {
   }).filter(Boolean));
 }
 
-/** A script's top: its package imports, then its icons under their credit, then its state. */
+/** A script's top: its package imports, then its icons, then its state. */
 function scriptOf(texts: string[]): string {
   const lines = texts.flatMap(text => text.split('\n').map(line => line.trim()).filter(Boolean));
   const imports = mergeImports(lines.filter(line => line.startsWith('import ') && !line.includes('?raw')));
   const icons = unique(lines.filter(line => line.startsWith('import ') && line.includes('?raw')));
-  const credit = lines.find(line => line.startsWith('// Material Symbols'));
-  const rest = unique(lines.filter(line => !line.startsWith('import ') && line !== credit));
-  return [imports.join('\n'), icons.length ? [credit, ...icons].filter(Boolean).join('\n') : '', rest.join('\n')].filter(Boolean).join('\n\n');
+  const rest = unique(lines.filter(line => !line.startsWith('import ')));
+  return [imports.join('\n'), icons.join('\n'), rest.join('\n')].filter(Boolean).join('\n\n');
 }
 
 function jsx(pieces: { label: string; text: string }[]): string {
@@ -96,11 +95,10 @@ function html(pieces: { label: string; text: string }[]): string {
   const markup = parts.map(part => part.body).join('\n');
   const tag = parts.find(part => part.tag)?.tag;
   if (!tag) return `${markup}\n`;
-  // The icons its script sets, imported once, under their credit.
+  // The icons its script sets, imported once.
   const lines = pieces.flatMap(({ text }) => text.split('\n').map(line => line.trim()));
   const icons = unique(lines.filter(line => /^import \w+ from '.*\?raw';$/.test(line)));
-  const credit = lines.find(line => line.startsWith('// Material Symbols'));
-  const imports = icons.length ? `${[credit, ...icons].filter(Boolean).map(line => `  ${line}\n`).join('')}\n` : '';
+  const imports = icons.length ? `${icons.map(line => `  ${line}\n`).join('')}\n` : '';
   const variable = parts.find(part => part.name)!.name!;
   const same = parts.every(part => part.statements.join() === parts[0]!.statements.join());
   const script = same
@@ -114,7 +112,7 @@ function vanilla(pieces: { label: string; text: string }[]): string {
   for (const { label, text } of pieces) {
     const lines = text.split('\n');
     imports.push(...lines.filter(line => line.startsWith('import ')));
-    const body = lines.filter(line => !line.startsWith('import ') && !line.startsWith('// Material Symbols')).join('\n').trim();
+    const body = lines.filter(line => !line.startsWith('import ')).join('\n').trim();
     const variable = /^const (\w+) = create/m.exec(body)![1]!;
     const name = `${camel(label)}${capital(variable)}`;
     names.push(name);
