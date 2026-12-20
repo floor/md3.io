@@ -262,6 +262,7 @@ try {
       const xs = [0.08, 0.28, 0.5, 0.72, 0.92];
       const ys = [0.1, 0.3, 0.5, 0.7, 0.9];
       let linkHits = 0;
+      let interactiveHits = 0;
       const blockers: string[] = [];
       for (const fx of xs) {
         for (const fy of ys) {
@@ -270,15 +271,20 @@ try {
           const a = el.closest('a');
           if (a?.getAttribute('href') === `/components/${s}/`) {
             linkHits++;
-          } else if (!el.closest(interactive)) {
+          } else if (el.closest(interactive)) {
+            interactiveHits++;
+          } else {
             blockers.push(`${el.tagName.toLowerCase()}${el.className ? '.' + String(el.className).trim().split(/\s+/).join('.') : ''}`);
           }
         }
       }
-      return { linkHits, blockers };
+      return { linkHits, interactiveHits, blockers };
     }, { slug, interactive: INTERACTIVE_HOSTS });
     assert(probe.blockers.length === 0, `${slug}: decorative wrapper blocked stage clicks: ${[...new Set(probe.blockers)].join(', ')}`);
-    assert(probe.linkHits > 0, `${slug}: no empty stage point resolved to /components/${slug}/`);
+    // The carousel fills its stage and takes the pointer itself, like any live
+    // control; every other card keeps empty stage points on its link.
+    assert(slug === 'carousel' ? probe.interactiveHits > 0 : probe.linkHits > 0,
+      slug === 'carousel' ? 'carousel: no stage point landed on the live carousel' : `${slug}: no empty stage point resolved to /components/${slug}/`);
   }
   await page.locator('.component-card .catalog-visual--button').scrollIntoViewIfNeeded();
   assert(await page.locator('.catalog-visual--button .catalog-frame__screen').evaluate(el => {
