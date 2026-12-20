@@ -156,7 +156,7 @@ export const accordionComponent: ComponentDefinition<AccordionConfig> = {
   variable: 'accordion',
   description: 'Group related sections in a table-shaped disclosure list with Drawer reveal motion.',
   summary: 'Disclose grouped sections or table rows in place.',
-  styles: [],
+  styles: ['drawer'],
   previewLayout: 'fill',
   controls: [
     ...section('Content', [
