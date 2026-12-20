@@ -22,4 +22,4 @@
 - `styles/` — the Styles section's helpers (patterns, pen).
 - `playground/` — the playground itself: features, rendering, its API.
 - `catalog/` — the per-component figures the overview cards draw.
-- `colour-lab/`, `theme-app/` — those pages' own modules; `optional-addons/` — the fallbacks an install without material-addons builds against.
+- `colour-lab/`, `theme-app/` — those pages' own modules; `optional-addons/` — stand-ins for add-ons the installed material-addons may lack; `scripts/build.ts` swaps each for the real package entry when the add-on is installed.
