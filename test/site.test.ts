@@ -923,7 +923,7 @@ test('the add-ons overview lists only the add-ons the site starts with', async (
   const listed = addonSlugs.filter(isListedAddon);
   const unlisted = addonSlugs.filter(slug => !isListedAddon(slug));
   expect(listed).toEqual(expect.arrayContaining(['avatar', 'colorpicker', 'form', 'stepper']));
-  expect(unlisted.sort()).toEqual(['autocomplete', 'expansion-panel', 'skeleton']);
+  expect(unlisted.sort()).toEqual(['expansion-panel', 'skeleton']);
   const overview = await get('/addons/');
   const stepper = await get('/addons/stepper/');
   for (const slug of listed) expect(overview).toContain(`href="/addons/${slug}/"`);
@@ -937,11 +937,13 @@ test('the add-ons overview lists only the add-ons the site starts with', async (
   expect(isUnlistedAddonPath('/addons/')).toBe(false);
 });
 
-test('the autocomplete preview loads the listbox sheet its popup is drawn with', async () => {
-  // .mtrl-listbox's sheet is optional (outside material's full stylesheet); without it the
-  // popup rendered as a bare browser popover.
-  const html = await (await handleRequest(new Request('http://localhost/preview/autocomplete/'))).text();
-  expect(html).toMatch(/href="\/dist\/material\/styles\/listbox(\.[a-f0-9]{10})?\.css"/);
+test('a retired add-on answers 301 to the Add-ons overview', async () => {
+  // Autocomplete left material-addons on 2026-11-27; its published addresses keep answering.
+  for (const path of ['/addons/autocomplete/', '/addons/autocomplete/develop/', '/docs/addons/autocomplete/']) {
+    const response = await handleRequest(new Request(`http://localhost${path}`));
+    expect(response.status, path).toBe(301);
+    expect(response.headers.get('Location'), path).toBe('/addons/');
+  }
 });
 
 test('documents do not link into hidden sections', async () => {

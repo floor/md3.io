@@ -56,15 +56,6 @@ const expansionPanel: PropertySection[] = [
     values: ['default', 'compact'].map(density => ({ label: density, markup: delivery({ density }) })), stack: true },
 ];
 
-// Autocomplete: a destination, as the document's example.
-const cities = ['Athens', 'Lisbon', 'Rome'].map(city => m('autocomplete-option', { value: city.toLowerCase() }, city)).join('');
-const autocomplete: PropertySection[] = [
-  { key: 'variant', title: 'Variant', text: 'The field is a text field: filled or outlined.',
-    values: ['filled', 'outlined'].map(variant => ({ label: variant, markup: m('autocomplete', { label: 'Destination', variant }, cities) })) },
-  { key: 'supporting-text', title: 'Supporting text', text: 'A line under the field, as a text field has.',
-    values: [{ label: 'supporting text', markup: m('autocomplete', { label: 'Destination', 'supporting-text': 'Type a city' }, cities) }], single: true },
-];
-
 // Stepper: an order pickup, as the document's example.
 const pickup = (attrs: Attributes) => m('stepper', { value: 'store', 'aria-label': 'Order pickup', ...attrs },
   m('step', { value: 'store', label: 'Store' }, '<p>Choose a shop near you.</p>') + m('step', { value: 'time', label: 'Time' }, '<p>Select a collection time.</p>')
@@ -77,7 +68,7 @@ const stepper: PropertySection[] = [
 ];
 
 export const ADDON_PROPERTIES: Partial<Record<string, PropertySection[]>> = {
-  avatar, skeleton, 'expansion-panel': expansionPanel, autocomplete, stepper,
+  avatar, skeleton, 'expansion-panel': expansionPanel, stepper,
 };
 
 const team = [['AL', 'Ada Lovelace', 'Editor'], ['GH', 'Grace Hopper', 'Reviewer'], ['KJ', 'Katherine Johnson', 'Viewer']];
@@ -104,14 +95,6 @@ export const ADDON_NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Several panels make an accordion; <code>multiSelect</code> keeps more than one open.</li></ul>',
     stage: `<div class="property-scene">${delivery({ open: true })}${m('expansion-panel', { label: 'Returns' }, '<p>Return any item within 30 days.</p>')}</div>`,
     caption: 'An order\'s details: delivery open, returns closed.',
-  },
-  autocomplete: {
-    points: '<ul><li>A text field that suggests options as people type.</li>'
-      + '<li>Options are text, or text with a value and supporting text.</li>'
-      + '<li><code>strict</code> keeps the field to a suggestion; without it, typed text is accepted.</li>'
-      + '<li>Arrow keys move through the suggestions, Enter chooses, Escape dismisses.</li></ul>',
-    stage: m('autocomplete', { label: 'Destination', 'supporting-text': 'Type a city' }, cities),
-    caption: 'A destination field with three cities to choose from.',
   },
   stepper: {
     points: '<ul><li>A workflow in steps, each with a clear label and its own panel.</li>'

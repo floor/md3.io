@@ -572,7 +572,6 @@ try {
       await dismissSectionList(page);
     }
     await gallery.locator('m-avatar:defined').waitFor();
-    await gallery.locator('m-autocomplete:defined').waitFor();
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Add-ons overview fits the viewport');
     await page.screenshot({ animations: 'disabled', path: `${addonCaptures}/overview-${width}.png` });
 

@@ -174,13 +174,9 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 
 .catalog-visual--form { flex-direction: column; }
 .catalog-visual--form > .mtrl-form { width: min(100%, 280px); }
-.catalog-visual--autocomplete > m-autocomplete,
 .catalog-visual--expansion-panel > m-expansion-panel,
 .catalog-visual--skeleton > m-skeleton,
 .catalog-visual--stepper > m-stepper { width: min(100%, 320px); min-width: 0; }
-.catalog-visual--autocomplete:focus-within { contain: layout; overflow: visible; z-index: 1; }
-.component-card:has(.catalog-visual--autocomplete:focus-within) { position: relative; z-index: 1; }
-.component-card:has(.catalog-visual--autocomplete:focus-within)::part(card), .component-card:has(.catalog-visual--autocomplete:focus-within)::part(media) { overflow: visible; }
 
 .catalog-row { display: flex; align-items: center; justify-content: center; gap: 12px; }
 .catalog-row--tight { gap: 6px; }
@@ -962,7 +958,7 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
 /* The tooltip's glance, as M3's figure: the phone's corner runs off the stage's left edge. */
 .catalog-visual--tooltip.property-note__stage:has(.property-corner) { padding-block: 40px 0; padding-inline: 0 40px; place-items: start stretch; }
 .property-corner--tooltip { width: 100%; max-width: none; height: 260px; justify-self: stretch; }
-/* Add-ons' property stages (src/server/addon-properties.ts): a stepper and an autocomplete take a working
+/* Add-ons' property stages (src/server/addon-properties.ts): a stepper takes a working
    width, so their labels do not break; the glance's people stand in a column. */
 .catalog-visual--stepper.property-stage .property-value { width: min(100%, 640px); }
 .catalog-visual--stepper :is(.property-value, .property-note__stage) > m-stepper, .catalog-visual--stepper.property-note__stage > m-stepper { display: block; width: 100%; }
@@ -970,7 +966,6 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
 .catalog-visual--skeleton.property-stage .property-value:has(> m-skeleton:not([variant="circle"])) { width: min(100%, 240px); }
 .catalog-visual--skeleton :is(.property-value, .property-scene) > m-skeleton:not([variant="circle"]) { display: block; width: 100%; }
 .catalog-visual--skeleton.property-stage m-skeleton[variant="rect"] { height: 96px; }
-.catalog-visual--autocomplete m-autocomplete { width: min(100%, 280px); }
 .catalog-visual--avatar.property-note__stage .property-scene { display: grid; gap: 12px; justify-items: start; }
 /* A closed sheet's scrim goes with it (components/playground follows the sheet's open attribute). */
 .property-sheet-scrim { transition: opacity 200ms linear; }

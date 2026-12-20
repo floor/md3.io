@@ -1,4 +1,3 @@
-import { autocompleteComponent } from './content/autocomplete';
 import { colorpickerComponent } from './content/colorpicker';
 import { expansionPanelComponent } from './content/expansion-panel';
 import { formComponent } from './content/form';
@@ -7,7 +6,6 @@ import { stepperComponent } from './content/stepper';
 import { avatarComponent } from './content/avatar';
 
 export const addons = {
-  autocomplete: autocompleteComponent,
   avatar: avatarComponent,
   colorpicker: colorpickerComponent,
   'expansion-panel': expansionPanelComponent,
@@ -21,6 +19,12 @@ import { isListedAddon } from './visibility';
 
 export type AddonSlug = keyof typeof addons;
 export const addonSlugs = Object.keys(addons) as AddonSlug[];
+/**
+ * Add-ons material removed: their addresses answer 301 to the Add-ons overview. Autocomplete left material-addons on
+ * 2026-11-27 (119c7a6, "remove the component"); the owner, 2026-12-20: "it has been moved (or will be) in the material
+ * library".
+ */
+export const retiredAddons: ReadonlySet<string> = new Set(['autocomplete']);
 export const isAddon = (slug: string): slug is AddonSlug => Object.hasOwn(addons, slug);
 export const playgroundHref = (slug: string): string => `/${isAddon(slug) ? 'addons' : 'components'}/${slug}/`;
 /** The page with the playground itself: a component's or an add-on's Playground tab. */

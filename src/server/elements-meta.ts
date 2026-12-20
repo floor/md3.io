@@ -3,7 +3,6 @@
 // which imports safely there; the browser gets JSON, not the elements.
 import { elements, declarations } from 'material/elements';
 import { avatarElement } from 'material-addons/elements/avatar';
-import { autocompleteElement, autocompleteOptionDeclaration } from 'material-addons/elements/autocomplete';
 import { expansionPanelElement } from 'material-addons/elements/expansion-panel';
 import { skeletonElement } from 'material-addons/elements/skeleton';
 import { stepperElement, stepDeclaration } from 'material-addons/elements/stepper';
@@ -24,7 +23,7 @@ type Spec = {
   form?: unknown;
 };
 
-const registry = { ...elements, autocomplete: autocompleteElement, avatar: avatarElement, expansionPanel: expansionPanelElement, skeleton: skeletonElement, stepper: stepperElement, segmentedButton: segmentedButtonElement, scaffold: { spec: scaffoldSpec }, scrollFields: scrollFieldElement } as Record<string, { spec: Spec } | undefined>;
+const registry = { ...elements, avatar: avatarElement, expansionPanel: expansionPanelElement, skeleton: skeletonElement, stepper: stepperElement, segmentedButton: segmentedButtonElement, scaffold: { spec: scaffoldSpec }, scrollFields: scrollFieldElement } as Record<string, { spec: Spec } | undefined>;
 // Elements outside material/elements and its registry, each imported from its own entry
 // (material/components/<entry>/element, material/<framework>/<entry>).
 const entries: Record<string, string> = { segmentedButton: 'segmented-button', scaffold: 'scaffold' };
@@ -321,11 +320,9 @@ export function elementMeta(slug: string): ElementMeta | null {
   // `twoPaneMinWidth`; material/components/scaffold/types.d.ts).
   const configOf = (name: string, a: { config?: string }) => a.config ?? (slug === 'scaffold' ? camel(name) : undefined);
   const attributes = Object.fromEntries(Object.entries(spec.attributes ?? {}).map(([name, a]) => [name, { type: a.type, ...(configOf(name, a) ? { config: configOf(name, a) } : {}) }]));
-  const addonChildren: ChildrenMeta | undefined = slug === 'autocomplete'
-    ? { name: 'autocomplete-option', from: 'options', text: 'text', attributes: Object.fromEntries(Object.entries(autocompleteOptionDeclaration.attributes).map(([name, a]) => [name, a.type])) }
-    : slug === 'stepper'
-      ? { name: 'step', from: 'steps', text: 'content', attributes: Object.fromEntries(Object.entries(stepDeclaration.attributes).map(([name, a]) => [name, a.type])) }
-      : undefined;
+  const addonChildren: ChildrenMeta | undefined = slug === 'stepper'
+    ? { name: 'step', from: 'steps', text: 'content', attributes: Object.fromEntries(Object.entries(stepDeclaration.attributes).map(([name, a]) => [name, a.type])) }
+    : undefined;
   const kids = children[slug];
   const declared = kids ? allDeclarations[kids.declaration] : undefined;
   // The text is the child's label (or headline): not written again as an attribute.
