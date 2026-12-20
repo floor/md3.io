@@ -313,6 +313,16 @@ describe('built-in globals and dotted handler roots', () => {
     expect(code('button:\n  text: Max\n  on click: Math.max(1, 2)\n', 'vue')).not.toContain('globalThis.Math');
   });
 
+  test('globalThis is a built-in root: no binding and no ./app import in any framework', () => {
+    const source = "button:\n  text: Alert\n  on click: globalThis.alert('Hi')\n";
+    const rendered = exampleCode(parseExample(source)).code;
+    for (const fw of ['react', 'vue', 'svelte', 'solid'] as const) {
+      expect(rendered[fw]).not.toContain("from './app'");
+      expect(rendered[fw]).toContain("globalThis.alert('Hi')");
+    }
+    expect(rendered.vue).not.toContain('const globalThis = globalThis.globalThis');
+  });
+
   test('a dotted call whose root is an action name does not also import it from ./app', () => {
     const source = 'button:\n  text: Reset\n  action reset:\n    set disabled: true\n  on click: reset.x()\n';
     const rendered = exampleCode(parseExample(source)).code;

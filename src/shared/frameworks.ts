@@ -706,7 +706,7 @@ function bindExample(meta: ElementMeta, p: Plan, config: Config, parts: ExampleP
     'Infinity', 'undefined', 'NaN', 'isFinite', 'isNaN', 'parseFloat', 'parseInt',
     'decodeURI', 'decodeURIComponent', 'encodeURI', 'encodeURIComponent',
     'Math', 'Number', 'Date', 'Array', 'Object', 'Boolean', 'String', 'RegExp',
-    'Map', 'Set', 'JSON', 'Intl', 'BigInt', 'console', 'Error', 'Symbol',
+    'Map', 'Set', 'JSON', 'Intl', 'BigInt', 'console', 'Error', 'Symbol', 'globalThis',
   ]);
   const roots = parts.handlers.map(h => h.call.split('.')[0]!);
   const refs = new Set<string>(roots.filter(root => !names.has(root) && !BUILTIN_GLOBALS.has(root)));
