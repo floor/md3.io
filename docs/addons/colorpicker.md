@@ -13,7 +13,7 @@ this one is built from M3 parts (a [text field](text-field.md), an
 [M3 color system](https://m3.material.io/styles/color/system/overview).
 
 From **material-addons**, checked against 3.2.0. Color picker is factory-only; the package's
-Autocomplete, Avatar, Expansion panel, Skeleton and Stepper also have web components.
+Accordion, Avatar, Skeleton and Stepper also have web components.
 These examples use the vanilla factory, which works in any framework.
 
 ## Usage
