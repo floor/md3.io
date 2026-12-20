@@ -140,11 +140,11 @@ describe('opt-in preview responses', () => {
       const label = `${pkg.version}${pkg.version.includes('+') ? '.' : '+'}${pkg.md3PreviewCommit.slice(0, 8)}`;
       expect(value?.version).toBe(label);
       // The add-ons label is whatever this install defines, read the way the
-      // server reads it: a from-source add-ons carries its source commit.
+      // server reads it: a from-source add-ons carries its source commit, and
+      // an npm add-ons the reader cannot name defines none.
       const addonsLabel = installedPreviewAddons(resolve(import.meta.dir, '..'));
-      expect(addonsLabel).toBeDefined();
       expect(value?.addons).toBe(addonsLabel);
-      expect(previewMarker(value!)).toBe(`<meta name="md3-preview" content="material ${label}; material-addons ${addonsLabel}; next ${value!.sha}">`);
+      expect(previewMarker(value!)).toBe(`<meta name="md3-preview" content="material ${label}; ${addonsLabel ? `material-addons ${addonsLabel}; ` : ''}next ${value!.sha}">`);
       return;
     }
     expect(calls).toBe(1);
