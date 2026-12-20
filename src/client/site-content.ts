@@ -66,6 +66,10 @@ registerPage('site-content', (content, life) => {
   }
   const docToc = content.querySelector('.doc-toc');
   if (docToc) {
+    // First in the markup for the first paint, drawn last in its row (styles/site.css), and reached last through its
+    // row's reading-flow. Without reading-flow (Firefox and Safari, 2026-12) it moves to the end of its row once drawn:
+    // nothing moves on screen, and the keyboard and screen readers reach the content first.
+    if (!CSS.supports('reading-flow', 'grid-order')) docToc.parentElement?.append(docToc);
     const links = [...docToc.querySelectorAll<HTMLAnchorElement>('a')];
     const targetOf = (link: HTMLAnchorElement) => link.hasAttribute('data-page-top')
       ? content.querySelector<HTMLElement>('h1') : document.getElementById(decodeURIComponent(link.hash.slice(1)));
