@@ -87,9 +87,11 @@ const container = document.createElement('div');
 container.style.height = '320px';
 document.body.append(container);
 
+const firstNames = ${JSON.stringify(firstNames)};
+const lastNames = ${JSON.stringify(lastNames)};
 const items = Array.from({ length: ${count} }, (_, index) => ({
   id: \`contact-\${index + 1}\`,
-  headline: \`Contact \${index + 1}\`,
+  headline: \`\${firstNames[index % firstNames.length]} \${lastNames[(index * 7) % lastNames.length]}\`,
   supportingText: \`Contact \${index + 1} of ${count}\`,
 }));
 
