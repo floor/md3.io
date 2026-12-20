@@ -38,6 +38,7 @@ const destinations = [{ value: 'inbox', label: 'Inbox', icon: symbols.inbox }, {
 const card = components.card.config({ title: 'A little time outside', subtitle: 'Find your next escape', content: '', media: false, actions: true, variant: 'elevated' });
 
 const visuals: Record<ComponentSlug, string> = {
+  accordion: m('accordion-list', { 'data-accordion-preset': 'card', variant: 'surface', dividers: 'full' }),
   autocomplete: m('autocomplete', { label: 'Destination', 'open-on-focus': true },
     ['Athens', 'Lisbon', 'Rome'].map(city => m('autocomplete-option', { value: city.toLowerCase() }, city)).join('')),
   avatar: m('avatar', { variant: 'text', text: 'AL', label: 'Ada Lovelace', 'supporting-text': 'Editor' }),

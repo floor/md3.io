@@ -150,11 +150,11 @@ html[data-component="toolbar"] #stage { width: 100%; min-width: 0; }
 .nav-scene__doc--pane { flex: 1; min-width: 0; padding: 4px 0; }
 .nav-scene__rail { flex: none; display: flex; align-items: center; }
 
-html:is([data-component="autocomplete"], [data-component="colorpicker"], [data-component="expansion-panel"], [data-component="form"], [data-component="skeleton"], [data-component="stepper"]) #stage {
+html:is([data-component="accordion"], [data-component="autocomplete"], [data-component="colorpicker"], [data-component="expansion-panel"], [data-component="form"], [data-component="skeleton"], [data-component="stepper"]) #stage {
   width: 100%;
   min-width: 0;
 }
-#stage > :is(.mtrl-autocomplete, .mtrl-expansion-panel, .mtrl-form, .mtrl-stepper) {
+#stage > :is(.mtrl-accordion, .mtrl-autocomplete, .mtrl-expansion-panel, .mtrl-form, .mtrl-stepper) {
   width: min(100%, 460px);
   min-width: 0;
 }

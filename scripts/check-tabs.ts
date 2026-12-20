@@ -601,7 +601,8 @@ let componentIndex = 0;
 try {
   for (const slug of targetSlugs) {
     componentIndex++;
-    const tabs: Tab[] = elementMeta(slug) ? TABS : ['vanilla'];
+    const meta = elementMeta(slug);
+    const tabs: Tab[] = !meta ? ['vanilla'] : meta.adapters === false ? ['vanilla', 'html'] : TABS;
     const scenarios = [null, ...components[slug].scenarios];
     let componentScenarios = 0;
     let componentMounts = 0;

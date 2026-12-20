@@ -5,6 +5,7 @@
 // (material-addons/dist/elements/<slug>.d.ts). Color picker and Form have no element: they keep their
 // scenario Overview for now.
 import { symbols } from '../shared/icons';
+import { ACCORDION_README_URL } from '../shared/content/accordion';
 import type { ExpressiveNote, PropertySection } from './component-properties';
 
 const escape = (text: string) => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -76,12 +77,39 @@ const stepper: PropertySection[] = [
     values: ['end', 'bottom'].map(placement => ({ label: placement, markup: pickup({ orientation: 'horizontal', 'label-placement': placement }) })), stack: true },
 ];
 
+// Accordion: Workshop details and Quarterly budget, from the README at d86f28bc9.
+const accordionStage = (attrs: Attributes, preset = 'compact') =>
+  m('accordion-list', { 'data-accordion-preset': preset, ...attrs });
+const accordion: PropertySection[] = [
+  { key: 'layout', title: 'Layout', text: 'Sections renders a one-column disclosure table; table renders a CSS-grid table with columns, expandable sub-rows and an optional total row.',
+    values: [
+      { label: 'sections', markup: accordionStage({ layout: 'sections' }, 'sections') },
+      { label: 'table', markup: accordionStage({ layout: 'table', sort: 'auto' }, 'table') },
+    ], stack: true },
+  { key: 'variant', title: 'Variant', text: 'Plain is transparent, surface uses the table surface, and surface-container wraps the list in a surface-container-low shell with an open panel on surface.',
+    values: ['plain', 'surface', 'surface-container'].map(variant => ({ label: variant, markup: accordionStage({ variant }) })), stack: true },
+  { key: 'dividers', title: 'Dividers', text: 'Full-width outline-variant dividers, 16 px logical-start inset dividers, or none.',
+    values: ['full', 'inset', 'none'].map(dividers => ({ label: dividers, markup: accordionStage({ dividers }) })), stack: true },
+  { key: 'density', title: 'Density', text: 'Material density steps 0 to -3 scale row height down 4 px per step to a 44 px floor.',
+    values: ['0', '-1', '-2', '-3'].map(density => ({ label: density, markup: accordionStage({ density }) })), stack: true },
+  { key: 'chevron', title: 'Chevron', text: 'The expand-more chevron sits at the trailing end by default, or at the logical start.',
+    values: ['end', 'start'].map(chevron => ({ label: chevron, markup: accordionStage({ chevron }) })), stack: true },
+];
+
 export const ADDON_PROPERTIES: Partial<Record<string, PropertySection[]>> = {
-  avatar, skeleton, 'expansion-panel': expansionPanel, autocomplete, stepper,
+  accordion, avatar, skeleton, 'expansion-panel': expansionPanel, autocomplete, stepper,
 };
 
 const team = [['AL', 'Ada Lovelace', 'Editor'], ['GH', 'Grace Hopper', 'Reviewer'], ['KJ', 'Katherine Johnson', 'Viewer']];
 export const ADDON_NOTES: Partial<Record<string, ExpressiveNote>> = {
+  accordion: {
+    points: '<ul><li>Groups related sections in a table-shaped disclosure list with Drawer reveal motion.</li>'
+      + '<li>Use Accordion for a cohesive set of sections or expandable table rows; use an Expansion panel for standalone panels, or a List when items navigate or select without disclosing panels.</li>'
+      + `<li>Material Design 3 has no dedicated Accordion component, so this add-on makes no component-level conformance claim (<a href="${ACCORDION_README_URL}">README</a>).</li>`
+      + '<li>Composes core Drawer motion, state layers, ripple and outline-variant dividers with general Material tokens.</li></ul>',
+    stage: accordionStage({ variant: 'surface', dividers: 'full' }, 'sections'),
+    caption: 'Workshop details: Schedule open with supporting text, Venue closed with a badge.',
+  },
   avatar: {
     points: '<ul><li>Identifies a person with a monogram, an image or an icon.</li>'
       + '<li>A name and supporting text beside it when the avatar has to identify its subject on its own.</li>'

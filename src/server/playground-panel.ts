@@ -208,7 +208,7 @@ export function materialControl(control: Control, slug: string, initial: Record<
 }
 
 /** The panel's markup, piece by piece, for the component template to place. */
-export function materialPanel(component: ComponentDefinition, slug: string, themes: readonly string[], hasElement: boolean): { frameworks: string; tabs: string; appearance: string; scenario: string; sections: PanelSection[]; copy: string; codepen: string; settings: string; code: string } {
+export function materialPanel(component: ComponentDefinition, slug: string, themes: readonly string[], hasElement: boolean, hasAdapters = hasElement): { frameworks: string; tabs: string; appearance: string; scenario: string; sections: PanelSection[]; copy: string; codepen: string; settings: string; code: string } {
   // The framework picker above the heading: a single-select filter chip set.
   // Six choices are past the five a segmented button (now the connected button
   // group) takes, and M3 points to chips beyond that; single choice is a filter
@@ -223,7 +223,7 @@ export function materialPanel(component: ComponentDefinition, slug: string, them
   // The vanilla entry reads Factory here: what it gives is the library's
   // factories (createButton()), the size readout's own word for it. Its id stays
   // 'vanilla', so a choice saved on another page still applies.
-  const frameworks = frameworkChips(id => hasElement || id === 'vanilla');
+  const frameworks = frameworkChips(id => id === 'vanilla' || (hasElement && (id === 'html' || hasAdapters)));
   // Preview / Code.
   const tabs = renderElement('m-tabs', { value: 'live', 'aria-label': 'Playground view' },
     declaration('tab', 'live', 'Preview') + declaration('tab', 'code', 'Code'), renderStyles);

@@ -16,7 +16,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { gzipSync } from "node:zlib";
-import { components, componentSlugs, optInFactories } from "../src/shared/components";
+import { components, componentSlugs, optInAddonFactories, optInFactories } from "../src/shared/components";
 import { addonSlugs, isAddon } from "../src/shared/addons";
 import { isHiddenComponent } from "../src/shared/visibility";
 import { elementMeta } from "../src/server/elements-meta";
@@ -34,11 +34,13 @@ const pascal = (slug: string): string => slug.replace(/(^|-)(\w)/g, (_, __, c: s
 function imports(slug: string, flavour: Flavour, id: string): string {
   if (isAddon(slug)) {
     if (flavour === "element") {
-      const define = `define${pascal(slug)}`;
+      const elementName = elementMeta(slug)?.name ?? slug;
+      const define = `define${pascal(elementName)}`;
       return `import "material-addons/elements/css/${slug}";\nimport { ${define} as ${id} } from "material-addons/elements/${slug}";\n${id}();\n`;
     }
     const styles = components[slug].styles.map(style => `import "material/styles/${style}";\n`).join("");
-    return `${styles}import "material-addons/styles";\nimport { ${components[slug].factory} as ${id} } from "material-addons";\nglobalThis.${id} = ${id};\n`;
+    const from = optInAddonFactories[slug] ? `material-addons/${optInAddonFactories[slug]}` : "material-addons";
+    return `${styles}import "material-addons/styles";\nimport { ${components[slug].factory} as ${id} } from "${from}";\nglobalThis.${id} = ${id};\n`;
   }
   // The library keeps these module paths under the new component names.
   const moduleSlug = slug === "app-bar" ? "top-app-bar" : slug === "navigation-drawer" ? "drawer" : slug === "scroll-fields" ? "scroll-field" : slug;

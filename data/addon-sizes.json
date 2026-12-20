@@ -8,6 +8,18 @@
     "element": 20076
   },
   "components": {
+    "accordion": {
+      "factory": {
+        "alone": 21000,
+        "lazy": 0,
+        "added": 14000
+      },
+      "element": {
+        "alone": 18000,
+        "lazy": 0,
+        "added": 6000
+      }
+    },
     "autocomplete": {
       "factory": {
         "alone": 32559,

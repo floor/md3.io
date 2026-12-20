@@ -174,10 +174,14 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 
 .catalog-visual--form { flex-direction: column; }
 .catalog-visual--form > .mtrl-form { width: min(100%, 280px); }
+.catalog-visual--accordion > m-accordion-list,
 .catalog-visual--autocomplete > m-autocomplete,
 .catalog-visual--expansion-panel > m-expansion-panel,
 .catalog-visual--skeleton > m-skeleton,
 .catalog-visual--stepper > m-stepper { width: min(100%, 320px); min-width: 0; }
+/* Accordion's element is client-upgraded (ssr: false): reserve its footprint before define. */
+m-accordion-list { display: block; width: 100%; min-width: 0; min-height: 112px; }
+m-accordion-list[layout="table"] { min-height: 220px; }
 .catalog-visual--autocomplete:focus-within { contain: layout; overflow: visible; z-index: 1; }
 .component-card:has(.catalog-visual--autocomplete:focus-within) { position: relative; z-index: 1; }
 .component-card:has(.catalog-visual--autocomplete:focus-within)::part(card), .component-card:has(.catalog-visual--autocomplete:focus-within)::part(media) { overflow: visible; }
