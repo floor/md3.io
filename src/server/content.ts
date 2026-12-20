@@ -66,7 +66,7 @@ export const isGuide = (slug: string) => GUIDES.includes(slug);
 const markdownSlugs = (dir: string) => readdirSync(dir)
   .filter(name => name.endsWith('.md') && !name.startsWith('_'))
   .map(name => name.slice(0, -3));
-export const addonDocSlugs = markdownSlugs(addonDocsDir);
+export const addonDocSlugs: string[] = markdownSlugs(addonDocsDir).filter(slug => isAddon(slug));
 const addonDocuments = new Set(addonDocSlugs);
 /** A document's canonical URL and the markdown that backs it. */
 // A component's documentation is its Develop tab (and its Accessibility tab). A guide is under
