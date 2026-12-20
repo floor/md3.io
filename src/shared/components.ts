@@ -6,6 +6,7 @@ import { symbols } from './icons';
 import { addons, isAddon } from './addons';
 import { stepperDemoCode } from './content/stepper-demo';
 import { formSnippet } from './content/form';
+import { virtualListSnippet } from './content/virtual-list';
 import { nameIcons } from './icon-code';
 import { icons as buttonIcons, themes } from './button';
 
@@ -393,6 +394,7 @@ function trailingHandler(slug: ComponentSlug, state: ComponentState): { code: st
 
 function buildComponentCode(slug: ComponentSlug, state: ComponentState): string {
   if (slug === 'form') return formSnippet(components.form.config(state));
+  if (slug === 'virtual-list') return virtualListSnippet(components['virtual-list'].config(state));
   if (slug === 'stepper') return stepperDemoCode('vanilla', components.stepper.config(state), { theme: String(state.theme), mode: String(state.mode) });
   if (components[slug].group === 'Navigation') return navigationCode(slug, state);
   if (components[slug].group === 'Containment') return containmentCode(slug, state);

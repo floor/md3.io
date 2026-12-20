@@ -21,6 +21,7 @@ registerPage('catalog', (content, life) => {
     form: () => import('./catalog/form'),
     skeleton: () => import('./catalog/skeleton'),
     stepper: () => import('./catalog/stepper'),
+    'virtual-list': () => import('./catalog/virtual-list'),
     button: () => import('./catalog/button'),
     'icon-button': () => import('./catalog/icon-button'),
     'button-group': () => import('./catalog/button-group'),

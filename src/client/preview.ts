@@ -177,6 +177,19 @@ function create(state: ComponentState) {
     case 'colorpicker': return createColorPicker(components.colorpicker.config(state));
     case 'expansion-panel': return createExpansionPanel({ ...components['expansion-panel'].config(state), onChange: ({ open }) => message(open ? 'Panel expanded' : 'Panel collapsed') });
     case 'form': return createFormPreview(components.form.config(state), message);
+    case 'virtual-list': {
+      // No element and no server rendering: a sized container the factory
+      // fills, loaded on demand so a package without it breaks nothing.
+      const container = document.createElement('div');
+      container.style.height = '320px';
+      let destroyed = false;
+      let list: { destroy: () => void } | undefined;
+      void import('material-addons/virtual-list').then(({ createVirtualList }) => {
+        if (destroyed) return;
+        list = createVirtualList({ container, ...components['virtual-list'].config(state) });
+      }).catch(() => { /* The installed package has no Virtual list: the sized container stays. */ });
+      return { element: container, destroy: () => { destroyed = true; list?.destroy(); } };
+    }
     case 'skeleton': return createSkeleton(components.skeleton.config(state));
     case 'stepper': {
       const control = createStepper({ ...components.stepper.config(state), onChange: ({ value }) => message(`Step: ${value}`) });

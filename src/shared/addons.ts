@@ -5,6 +5,7 @@ import { formComponent } from './content/form';
 import { skeletonComponent } from './content/skeleton';
 import { stepperComponent } from './content/stepper';
 import { avatarComponent } from './content/avatar';
+import { virtualListComponent } from './content/virtual-list';
 
 export const addons = {
   autocomplete: autocompleteComponent,
@@ -14,7 +15,9 @@ export const addons = {
   form: formComponent,
   skeleton: skeletonComponent,
   stepper: stepperComponent,
+  'virtual-list': virtualListComponent,
 };
+
 
 export { addonsPublic, isAddonPath } from './visibility';
 
