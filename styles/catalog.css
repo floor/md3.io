@@ -161,7 +161,7 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
   m-expansion-panel, m-extended-fab, m-fab, m-fab-menu, m-icon-button, m-list, m-navigation-bar,
   m-navigation-rail, m-radios, m-scroll-field, m-search, m-segmented-button, m-select, m-side-sheet,
   m-slider, m-split-button, m-stepper, m-switch, m-text-field,
-  md3-catalog-datepicker, md3-catalog-dialog, md3-catalog-drawer, md3-catalog-menu,
+  md3-catalog-carousel, md3-catalog-datepicker, md3-catalog-dialog, md3-catalog-drawer, md3-catalog-menu,
   md3-catalog-snackbar, md3-catalog-tabs, md3-catalog-timepicker, md3-catalog-toolbar, md3-catalog-tooltip
 ) { pointer-events: auto; }
 .component-card:not(.matrix-component-card) .component-card__body h3 a:focus-visible { outline: none; }

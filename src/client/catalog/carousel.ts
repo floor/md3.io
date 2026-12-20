@@ -3,19 +3,15 @@
 import '../carousel-engine';
 import 'material/elements/css/carousel';
 import createCarousel from 'material/components/carousel';
-import { defineCarousel, registerStyles } from 'material/elements';
+import { defineCarousel } from 'material/elements';
 import { carouselPlaces, picsum } from '../../shared/carousel-places';
 import { localCatalogPhotoUrl } from './photo';
 import { surface } from './surface';
 
 const slides = () => carouselPlaces.map(place => ({ image: localCatalogPhotoUrl(picsum(place.id)), alt: `${place.title}, ${place.location}`, title: place.title, description: place.location }));
 
-registerStyles({
-  'catalog-carousel': '.mtrl-carousel__content>*{pointer-events:inherit}',
-});
-
 export const define = (visual?: Element): void => {
-  surface('md3-catalog-carousel', ['carousel', 'catalog-carousel'], () => {
+  surface('md3-catalog-carousel', ['carousel'], () => {
     const carousel = createCarousel({ ariaLabel: 'Places to explore', itemWidth: 200, gap: 8, cornerRadius: 28, snap: false, loop: true, slides: slides() });
     return { element: carousel.element, destroy: () => carousel.destroy() };
   });
