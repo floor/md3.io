@@ -40,7 +40,6 @@ const card = components.card.config({ title: 'A little time outside', subtitle: 
 const visuals: Record<ComponentSlug, string> = {
   avatar: m('avatar', { variant: 'text', text: 'AL', label: 'Ada Lovelace', 'supporting-text': 'Editor' }),
   colorpicker: '<div class="catalog-addon-fallback">Violet · Ocean · Forest · Rose</div>',
-  'expansion-panel': m('expansion-panel', { label: 'Delivery details' }, '<p>Your order arrives in two to four business days.</p>'),
   form: '<div class="catalog-addon-fallback">Event registration</div>',
   skeleton: m('skeleton', { variant: 'text', lines: 3, motion: 'wave' }),
   stepper: m('stepper', { value: 'store', 'label-placement': 'bottom', 'aria-label': 'Order pickup' },
