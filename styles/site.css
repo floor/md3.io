@@ -107,9 +107,12 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 .page-hero__text p { margin: 0; max-width: 34em; font-size: clamp(18px, 4.2cqi, 24px); line-height: 1.45; color: var(--mtrl-sys-color-on-surface); }
 /* For now a plain field of the theme's primary container colour. */
 .mtrl-pattern { position: relative; min-height: 200px; border-radius: 28px; background: var(--mtrl-sys-color-primary-container); overflow: hidden; }
-/* A header's tile is a component page's height on a phone too, as tall as its preview (the owner, 2026-12-19: the same
-   header height on every page, as the component pages). From 760px the text's 544px sets the row. */
-.page-hero > .mtrl-pattern { min-height: 280px; }
+/* On a phone a header is a component page's height too (the owner, 2026-12-19: the same header height on every page,
+   as the component pages): its 280px text and 280px preview. The pattern tile takes what the text leaves, never under
+   200px, so a longer title or lead keeps the header's height. From 760px the text's 544px sets the row. */
+@container (max-width: 759px) {
+  .page-hero:has(> .mtrl-pattern) { grid-template-rows: auto minmax(200px, 1fr); min-height: calc(2 * 280px + 8px); }
+}
 /* Waves drawn in the theme's colours (src/client/hero-waves.ts) cover the tile without sizing it. */
 .mtrl-pattern__waves, .mtrl-pattern__svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 /* The flat patterns' palettes (hero-m3.ts): 1 on a light page or block, 0 on a dark one, which picks each fixed role's
