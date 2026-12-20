@@ -170,6 +170,17 @@
     text-decoration: none;
 }
 
+.md :is(p, li, td, th, dd, blockquote) a:not(.mtrl-button, .anchor, .matrix-row__anchor) {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+}
+
+.md :is(p, li, td, th, dd, blockquote) a:not(.mtrl-button, .anchor, .matrix-row__anchor):hover {
+    text-decoration-color: currentColor;
+}
+
 .md ul,
 .md ol {
     margin-bottom: 16px;
