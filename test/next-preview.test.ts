@@ -1,10 +1,10 @@
 import { describe, test, expect } from 'bun:test';
 import { readFileSync, mkdirSync, mkdtempSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { previewDecision } from '../src/server/preview-version';
 import { isNewer } from '../src/server/releases';
-import { loadPreviewMetadata, previewMarker, previewResponse, previewVersion, type PreviewMetadata } from '../src/server/next-preview';
+import { installedPreviewAddons, loadPreviewMetadata, previewMarker, previewResponse, previewVersion, type PreviewMetadata } from '../src/server/next-preview';
 import { releaseSiteUrl } from '../src/shared/release-site';
 import { handleRequest, createRequestHandler } from '../server';
 
@@ -139,11 +139,17 @@ describe('opt-in preview responses', () => {
       expect(value?.gitHead).toBe(pkg.md3PreviewCommit);
       const label = `${pkg.version}${pkg.version.includes('+') ? '.' : '+'}${pkg.md3PreviewCommit.slice(0, 8)}`;
       expect(value?.version).toBe(label);
-      expect(previewMarker(value!)).toContain(`material ${label}; next ${value!.sha}`);
+      // The add-ons label is whatever this install defines, read the way the
+      // server reads it: a from-source add-ons carries its source commit, and
+      // an npm add-ons the reader cannot name defines none.
+      const addonsLabel = installedPreviewAddons(resolve(import.meta.dir, '..'));
+      expect(value?.addons).toBe(addonsLabel);
+      expect(previewMarker(value!)).toBe(`<meta name="md3-preview" content="material ${label}; ${addonsLabel ? `material-addons ${addonsLabel}; ` : ''}next ${value!.sha}">`);
       return;
     }
     expect(calls).toBe(1);
     expect(value?.version).toBe(pkg.version);
+    expect(value?.addons).toBe(installedPreviewAddons(resolve(import.meta.dir, '..')));
     expect(value?.published).toBe(metadata.published);
     if (!pkg.gitHead) expect(value?.gitHead).toBeUndefined();
     const handler = createRequestHandler(value);
