@@ -122,12 +122,14 @@ const assetManifest = loadAssetManifest();
 // The site's small icons, inline SVG instead of text glyphs (↗, ←): a Material Symbol from
 // icons/ or a brand mark from icons/brands/, sized by .inline-icon and hidden from
 // assistive technology (the link text, or the link's aria-label, carries the meaning).
+const DIRECTIONAL_ICONS = new Set(['arrow_back', 'arrow_forward']);
 const iconCache = new Map<string, string>();
 const icon = (name: string): string => {
   let svg = iconCache.get(name);
   if (!svg) {
     svg = readFileSync(resolve(root, 'icons', `${name}.svg`), 'utf8').trim()
-      .replace(/^<svg /, '<svg class="inline-icon" focusable="false" ')
+      // An arrow along the line points the other way right to left (shell.css).
+      .replace(/^<svg /, `<svg class="inline-icon${DIRECTIONAL_ICONS.has(name) ? ' inline-icon--directional' : ''}" focusable="false" `)
       .replace(/ width="24" height="24"/, '');
     if (!svg.includes('aria-hidden')) svg = svg.replace('<svg ', '<svg aria-hidden="true" ');
     iconCache.set(name, svg);

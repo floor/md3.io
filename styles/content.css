@@ -118,7 +118,7 @@
 .md h4 .anchor {
     color: var(--text-dim);
     text-decoration: none;
-    margin-left: 6px;
+    margin-inline-start: 6px;
     opacity: 0;
     transition: opacity 0.15s;
     font-weight: var(--fw-normal);
@@ -173,7 +173,7 @@
 .md ul,
 .md ol {
     margin-bottom: 16px;
-    padding-left: 24px;
+    padding-inline-start: 24px;
     color: var(--text-muted);
 }
 
@@ -318,7 +318,7 @@
 }
 
 .md thead th {
-    text-align: left;
+    text-align: start;
     font-weight: var(--fw-bold);
     color: var(--text-dim);
     padding: 8px 12px;
@@ -343,7 +343,7 @@
 .md :is(th, td)[align="right"] {
     width: 1%;
     white-space: nowrap;
-    text-align: right;
+    text-align: end;
 }
 
 .md tbody td {
@@ -528,7 +528,7 @@ pre.doc-install__command[data-package-manager="npm"],
 .pager-wrap--overview { padding: 0 8px 64px; container-type: inline-size; }
 .pager-wrap--overview .page-hero-body { padding-top: 0; }
 .page-wrap.pager-wrap--component { padding-inline: clamp(18px, 2.4vw, 40px); }
-.page-nav .page-nav__link--next { grid-column: 2; align-items: flex-end; text-align: right; }
+.page-nav .page-nav__link--next { grid-column: 2; align-items: flex-end; text-align: end; }
 .page-nav .page-nav__label .inline-icon { display: block; width: 16px; height: 16px; }
 .page-nav__label { display: inline-flex; align-items: center; gap: 6px; color: var(--text-dim); font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: .5px; text-transform: uppercase; }
 .page-nav__title { color: var(--accent-text); font-size: var(--fs-md); font-weight: var(--fw-bold); overflow-wrap: anywhere; }
@@ -571,8 +571,8 @@ pre.doc-install__command[data-package-manager="npm"],
 
 /* Every table as the home page's: a rounded outline, a tinted header, thin lines between cells. */
 .md table { border-collapse: separate; border-spacing: 0; border: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); border-radius: 24px; overflow: hidden; font-size: var(--fs-ui); }
-.md thead th, .md tbody td { padding: 16px 24px; border: 0; border-right: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); border-bottom: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); }
-.md tr > :last-child { border-right: 0; }
+.md thead th, .md tbody td { padding: 16px 24px; border: 0; border-inline-end: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); border-bottom: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); }
+.md tr > :last-child { border-inline-end: 0; }
 .md tbody tr:last-child > * { border-bottom: 0; }
 .md thead th { font-weight: 400; color: var(--text-muted); font-size: inherit; text-transform: none; letter-spacing: 0; background: var(--mtrl-sys-color-surface-container-low, var(--surface-2)); }
 .md tbody td { color: var(--text); }
@@ -581,8 +581,8 @@ pre.doc-install__command[data-package-manager="npm"],
 
 /* A copy button on every code block, at its top right; it turns to a check in the success colour once copied. */
 .code-block { position: relative; }
-.code-block > pre { padding-right: 64px; }
-.code-block__copy.mtrl-icon-button { position: absolute; top: 8px; right: 8px; }
+.code-block > pre { padding-inline-end: 64px; }
+.code-block__copy.mtrl-icon-button { position: absolute; top: 8px; inset-inline-end: 8px; }
 /* As the playground's buttons: the copy button shows when the block is entered or focused within; on touch
    screens it stays. Its acknowledgement stays while it shows; a click's focus does not keep it. */
 @media (hover: hover) {
@@ -602,7 +602,7 @@ pre.doc-install__command[data-package-manager="npm"],
 /* Under a framework's label, the button sits in the panel's corner, beside the label (the owner, 2026-11-29). */
 .doc-example__panel { position: relative; }
 .doc-example__panel > .code-block { position: static; }
-.doc-example__panel > .code-block > .code-block__copy.mtrl-icon-button { top: 6px; right: 6px; }
+.doc-example__panel > .code-block > .code-block__copy.mtrl-icon-button { top: 6px; inset-inline-end: 6px; }
 @media (hover: hover) { .doc-example__panel:hover > .code-block > .code-block__copy { opacity: 1; } }
 
 /* The Architecture page's layer diagram (src/server/docs-figures.ts, stackFigure): the core first,

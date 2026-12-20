@@ -136,7 +136,7 @@
     font-weight: var(--fw-normal);
     color: var(--text-muted);
     opacity: 0.7;
-    margin-left: 6px;
+    margin-inline-start: 6px;
 }
 
 /* ============================================================================
@@ -183,7 +183,7 @@
     font-size: var(--fs-xs);
     color: var(--text);
     font-variant-numeric: tabular-nums;
-    text-align: right;
+    text-align: end;
     font-family: var(--font-mono);
 }
 
@@ -241,7 +241,7 @@
 
 .ui-select {
     min-height: var(--site-target-size);
-    padding: 5px 24px 5px 8px;
+    padding-block: 5px; padding-inline: 8px 24px;
     border: 1px solid var(--border);
     border-radius: var(--radius);
     font-size: var(--fs-sm);
@@ -257,6 +257,7 @@
     background-repeat: no-repeat;
     background-position: right 6px center;
 }
+:root[dir="rtl"] .ui-select { background-position: left 6px center; }
 
 .ui-select:focus {
     outline: none;
@@ -451,7 +452,7 @@
 }
 
 .ui-segmented__btn:last-child {
-    border-right: none;
+    border-inline-end: none;
 }
 
 .ui-segmented__btn:hover {
@@ -597,7 +598,7 @@
 .ui-chips {
     position: absolute;
     top: 10px;
-    right: 12px;
+    inset-inline-end: 12px;
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
@@ -729,7 +730,7 @@
     gap: 16px;
     padding: 0 16px;
     border-bottom: 1px solid var(--border);
-    border-radius: 0 8px 0 0;
+    border-start-start-radius: 0; border-start-end-radius: 8px; border-end-end-radius: 0; border-end-start-radius: 0;
     background: var(--bg-card);
     flex-shrink: 0;
     height: 41px;
@@ -762,7 +763,7 @@
     cursor: pointer;
     border-radius: 16px;
     flex-shrink: 0;
-    margin-left: auto;
+    margin-inline-start: auto;
     transition:
         color 0.15s ease,
         background 0.15s ease,
@@ -1136,5 +1137,5 @@ html[data-theme] .source__panel pre {
 /* A component's bundle size, at the right of the playground footer: the factory's
    on the Vanilla tab, the web component's on the others. The theme controls sit in
    the playground heading and the copy button over the code. */
-.component-size { margin-left: auto; color: var(--text-dim); font-size: var(--fs-xs); white-space: nowrap; cursor: help; }
+.component-size { margin-inline-start: auto; color: var(--text-dim); font-size: var(--fs-xs); white-space: nowrap; cursor: help; }
 .component-size strong { color: var(--text-muted); font-family: var(--font-mono); font-weight: var(--fw-bold, 600); }
