@@ -13,6 +13,7 @@ import hljs from 'highlight.js';
 import { renderExample } from './example-block';
 import { FRAMEWORKS } from '../shared/frameworks';
 import { addons, addonsPublic, isAddon } from '../shared/addons';
+import { addonAvailable } from './addon-availability';
 import { components } from '../shared/components';
 import { isHiddenComponent, isHiddenPath, scaffoldPublic } from '../shared/visibility';
 import { withAccessibility } from './accessibility';
@@ -195,7 +196,7 @@ export const guideGroups = [
   { label: 'Styles', items: stylesGuides },
   { label: 'Why material', items: [entry('why-material')] },
 ];
-export const addonDocGroup = { label: 'Add-ons', items: addonDocSlugs.map(entry).sort((a, b) => a.name.localeCompare(b.name, 'en')) };
+export const addonDocGroup = { label: 'Add-ons', items: addonDocSlugs.filter(slug => addonAvailable(slug)).map(entry).sort((a, b) => a.name.localeCompare(b.name, 'en')) };
 /** The components' documents, by group: their Develop tabs now, no longer Docs pages. */
 export const componentDocGroups = Object.entries(groups).map(([label, items]) => ({ label, items: items.filter(slug => slugs.has(slug) && !isHiddenComponent(slug)).map(entry) })).filter(group => group.items.length);
 /** Docs' own groups after the guides: none, an add-on's documentation is its own tabs (the owner, 2026-11-29). */

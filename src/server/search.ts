@@ -15,6 +15,7 @@ import { elementMeta } from './elements-meta';
 import { isHiddenComponent } from '../shared/visibility';
 import { components, componentDeprecations, componentSlugs, isComponent } from '../shared/components';
 import { addonSlugs, addonsPublic, isAddon, isAddonPath, playgroundHref } from '../shared/addons';
+import { addonAvailable } from './addon-availability';
 import { stylesPublic } from '../shared/visibility';
 import { stylePages } from './styles';
 import { colorGroups, shapeScale, typescale } from './tokens';
@@ -86,7 +87,7 @@ function plainText(source: string): string {
 }
 
 function componentDocuments(): IndexDocument[] {
-  return [...componentSlugs.filter(slug => !isHiddenComponent(slug)), ...(addonsPublic ? addonSlugs : [])].map(slug => {
+  return [...componentSlugs.filter(slug => !isHiddenComponent(slug)), ...(addonsPublic ? addonSlugs.filter(slug => addonAvailable(slug)) : [])].map(slug => {
     const addon = isAddon(slug);
     const href = playgroundHref(slug);
     const component = components[slug];
@@ -112,7 +113,7 @@ function componentDocuments(): IndexDocument[] {
 /** One entry for a document's introduction, one for each section, with its anchor. */
 function docDocuments(): IndexDocument[] {
   const lexer = new Marked();
-  const sources = docSlugs.filter(slug => addonsPublic || !isAddonPath(docHref(slug))).map(slug => ({
+  const sources = docSlugs.filter(slug => (addonsPublic && addonAvailable(slug)) || !isAddonPath(docHref(slug))).map(slug => ({
     key: slug, title: componentName(slug), page: docHref(slug),
     group: isComponent(slug) && componentDeprecations[slug] ? 'Deprecated' : isGuide(slug) ? 'Docs' : isAddon(slug) ? 'Add-on' : componentFamilyOf(slug)?.name ?? 'Component',
     source: documentSource(slug),
