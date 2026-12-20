@@ -10,12 +10,15 @@ describe('the Virtual list availability guard', () => {
     if (isOptionalAddonAvailable('virtual-list')) {
       expect((await at('/addons/virtual-list/')).status).toBe(200);
       expect((await at('/addons/virtual-list/develop/')).status).toBe(200);
+      expect((await at('/addons/virtual-list/accessibility/')).status).toBe(200);
+      expect((await at('/addons/virtual-list/playground/')).status).toBe(200);
       expect((await at('/preview/virtual-list/')).status).toBe(200);
       const catalog = await (await at('/addons/')).text();
       expect(catalog).toContain('href="/addons/virtual-list/"');
     } else {
       expect((await at('/addons/virtual-list/')).status).toBe(404);
       expect((await at('/addons/virtual-list/develop/')).status).toBe(404);
+      expect((await at('/addons/virtual-list/accessibility/')).status).toBe(404);
       expect((await at('/addons/virtual-list/playground/')).status).toBe(404);
       expect((await at('/preview/virtual-list/')).status).toBe(404);
       const catalog = await (await at('/addons/')).text();

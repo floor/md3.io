@@ -34,13 +34,13 @@ export const virtualListComponent: ComponentDefinition<VirtualListOptions> = {
   group: 'Add-ons', name: 'Virtual list', factory: 'createVirtualList', variable: 'list',
   description: 'Render only the rows in view from a list of thousands.',
   summary: 'A Material list that draws only the rows on screen, however long it gets.',
-  styles: [],
+  styles: ['list'],
   previewLayout: 'fill',
   controls: [
     ...section('Appearance', [
       choose('variant', 'Variant', variants, 'standard'),
       choose('orientation', 'Orientation', orientations, 'vertical'),
-      { ...range('height', 'Item height', '56'), min: 40, max: 96, step: 8 },
+      { ...range('height', 'Item height', '72'), min: 40, max: 96, step: 8 },
       { ...range('gap', 'Gap', '0'), min: 0, max: 16, step: 2 },
       toggle('striped', 'Striped rows', false),
     ]),
@@ -50,14 +50,14 @@ export const virtualListComponent: ComponentDefinition<VirtualListOptions> = {
     ]),
   ],
   scenarios: [
-    { id: 'long-directory', name: 'A long directory', description: 'Ten thousand contacts; only the rows in view are drawn.', options: { count: '10000' }, source: 'https://github.com/floor/material-addons/blob/d86f28bc955c0049b2590e6b7742c0571150ee5d/src/components/virtual-list/README.md' },
-    { id: 'segmented-contacts', name: 'Segmented contacts', description: 'The segmented variant: a gap, row corners and selection shapes.', options: { variant: 'segmented', count: '1000' }, source: 'https://github.com/floor/material-addons/blob/d86f28bc955c0049b2590e6b7742c0571150ee5d/src/components/virtual-list/README.md' },
-    { id: 'horizontal-strip', name: 'Horizontal strip', description: 'The list scrolls along the inline axis.', options: { orientation: 'horizontal', count: '1000' }, source: 'https://github.com/floor/material-addons/blob/d86f28bc955c0049b2590e6b7742c0571150ee5d/src/components/virtual-list/README.md' },
-    { id: 'striped-rows', name: 'Striped rows', description: 'Alternate rows shaded, for scanning a long list.', options: { striped: true, count: '5000' }, source: 'https://github.com/floor/material-addons/blob/d86f28bc955c0049b2590e6b7742c0571150ee5d/src/components/virtual-list/README.md' },
+    { id: 'long-directory', name: 'A long directory', description: 'Ten thousand contacts; only the rows in view are drawn.', options: { count: '10000' }, source: 'https://github.com/floor/material-addons/blob/b666093eef1b0e2890cf59e5ce1b3c4b3fb2be53/src/components/virtual-list/README.md' },
+    { id: 'segmented-contacts', name: 'Segmented contacts', description: 'The segmented variant: a gap, row corners and selection shapes.', options: { variant: 'segmented', count: '1000' }, source: 'https://github.com/floor/material-addons/blob/b666093eef1b0e2890cf59e5ce1b3c4b3fb2be53/src/components/virtual-list/README.md' },
+    { id: 'horizontal-strip', name: 'Horizontal strip', description: 'The list scrolls along the inline axis.', options: { orientation: 'horizontal', count: '1000' }, source: 'https://github.com/floor/material-addons/blob/b666093eef1b0e2890cf59e5ce1b3c4b3fb2be53/src/components/virtual-list/README.md' },
+    { id: 'striped-rows', name: 'Striped rows', description: 'Alternate rows shaded, for scanning a long list.', options: { striped: true, count: '5000' }, source: 'https://github.com/floor/material-addons/blob/b666093eef1b0e2890cf59e5ce1b3c4b3fb2be53/src/components/virtual-list/README.md' },
   ],
   config: state => {
     const orientation = pick(state, 'orientation', orientations, 'vertical');
-    const height = Number(state.height) || 56;
+    const height = Number(state.height) || 72;
     const count = Number(pick(state, 'count', counts, '1000')) || 1000;
     return {
       ariaLabel: 'Contacts',
@@ -80,6 +80,7 @@ export function virtualListSnippet(options: VirtualListOptions): string {
   const count = options.items?.length ?? 100;
   return `import { createVirtualList } from 'material-addons/virtual-list';
 import 'material/styles/base';
+import 'material/styles/list';
 import 'material-addons/styles';
 
 const container = document.createElement('div');

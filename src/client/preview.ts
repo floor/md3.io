@@ -184,6 +184,7 @@ function create(state: ComponentState) {
     case 'virtual-list': {
       // No element and no server rendering: a sized container the factory fills.
       const container = document.createElement('div');
+      container.style.width = '100%';
       container.style.height = '320px';
       const list = createVirtualList({ container, ...components['virtual-list'].config(state) });
       return { element: container, destroy: () => list.destroy() };

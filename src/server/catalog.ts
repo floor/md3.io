@@ -44,7 +44,7 @@ const visuals: Record<ComponentSlug, string> = {
   form: '<div class="catalog-addon-fallback">Event registration</div>',
   skeleton: m('skeleton', { variant: 'text', lines: 3, motion: 'wave' }),
   // No server rendering: a sized host the card's script fills with the live list.
-  'virtual-list': '<div class="catalog-virtual-list-host" style="height:240px" role="img" aria-label="A long list of contacts, drawn a window at a time"></div>',
+  'virtual-list': '<div class="catalog-virtual-list-host" style="height:168px"></div>',
   stepper: m('stepper', { value: 'store', 'label-placement': 'bottom', 'aria-label': 'Order pickup' },
     m('step', { value: 'store', label: 'Store' }, 'Choose a shop.') +
     m('step', { value: 'time', label: 'Pickup' }, 'Choose a time.')),
