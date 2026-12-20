@@ -267,6 +267,92 @@
       ]
     },
     {
+      "key": "fab",
+      "title": "FAB",
+      "text": "A FAB at its top holds the main action: its icon while the rail is collapsed, its icon and label once it is expanded.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "collapsed",
+          "name": "Collapsed, with a FAB",
+          "content": {
+            "template": "in-screen",
+            "screen": "tall",
+            "showToggle": false,
+            "ariaLabel": "Clock",
+            "headerFab": {
+              "icon": "hourglassBottom",
+              "ariaLabel": "Add timer"
+            },
+            "items": [
+              {
+                "id": "alarm",
+                "label": "Alarm",
+                "icon": "alarm"
+              },
+              {
+                "id": "clock",
+                "label": "Clock",
+                "icon": "schedule"
+              },
+              {
+                "id": "timer",
+                "label": "Timer",
+                "icon": "hourglassBottom",
+                "active": true
+              },
+              {
+                "id": "stopwatch",
+                "label": "Stopwatch",
+                "icon": "timer"
+              }
+            ]
+          }
+        },
+        {
+          "label": "expanded",
+          "name": "Expanded, with an extended FAB",
+          "content": {
+            "template": "in-screen",
+            "screen": "tall",
+            "showToggle": false,
+            "ariaLabel": "Clock",
+            "expanded": true,
+            "expandedWidth": 220,
+            "headerExtended": {
+              "icon": "hourglassBottom",
+              "text": "Add timer",
+              "ariaLabel": "Add timer"
+            },
+            "items": [
+              {
+                "id": "alarm",
+                "label": "Alarm",
+                "icon": "alarm"
+              },
+              {
+                "id": "clock",
+                "label": "Clock",
+                "icon": "schedule"
+              },
+              {
+                "id": "timer",
+                "label": "Timer",
+                "icon": "hourglassBottom",
+                "active": true
+              },
+              {
+                "id": "stopwatch",
+                "label": "Stopwatch",
+                "icon": "timer"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
       "key": "badges",
       "title": "Badges",
       "text": "A destination can carry a badge, a count or a dot.",
