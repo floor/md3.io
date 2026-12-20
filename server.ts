@@ -17,7 +17,7 @@ import { root, componentName, documentMeta, docHref, guideAt, movedDoc, docSlugs
 import { themes } from './src/shared/button';
 import { SCENE_WIDTH } from './src/shared/hero-scene';
 import { components, componentDeprecations, componentIcons, componentSlugs, isComponent } from './src/shared/components';
-import { addons, addonSlugs, addonsPublic, isAddon, playgroundHref } from './src/shared/addons';
+import { addons, addonSlugs, addonsPublic, isAddon, isListedAddon, playgroundHref, retiredAddons, upcomingAddons } from './src/shared/addons';
 import { componentSpecsPublic, isHiddenComponent, isHiddenPath, playgroundPublic, scaffoldPublic, stylesPublic, specsPublic } from './src/shared/visibility';
 import { specsComponent, specsCoverage, specsCoverageRows, specsIndex, specsList, specsRows, specsSummary, specsVersions, loadMatrix } from './src/server/specs';
 import { handleSpecsApi } from './src/server/specs-api';
@@ -33,7 +33,7 @@ import { homeCode } from './src/server/home-code';
 import { componentTabMarkdown, documentMarkdown, llmsFullTxt, llmsTxt, markdownHref } from './src/server/markdown-docs';
 import { componentDrawerEntries, drawerItems, renderSectionDrawer } from './src/server/section-drawer';
 import { elementMeta } from './src/server/elements-meta';
-import { catalogCard, docCard, catalogTokens, catalogVisuals } from './src/server/catalog';
+import { catalogCard, docCard, catalogTokens, catalogVisuals, upcomingCard } from './src/server/catalog';
 import { blogFeed, blogGroups, blogPostAt, formatShortDate, renderPost } from './src/server/blog';
 import { PATTERN_GROUPS, patternsDrawer, patternsGroup, patternsOrder, patternsOverview, patternsSubgroup } from './src/server/hero-patterns';
 import { blogArt } from './src/server/blog-art';
@@ -235,9 +235,12 @@ const internalHtml = (body: string) => hinted(versionAssets(rewriteLocalPhotos(e
 const playgroundDirectory = componentDirectory(componentSlugs.filter(slug => !isHiddenComponent(slug)).map(slug => ({
   slug, name: components[slug].name, href: `/components/${slug}/`,
 })));
-const addonEntries = addonSlugs.map(slug => ({ slug, name: addons[slug].name, href: playgroundHref(slug) }))
+// Only the listed add-ons: the overview, its drawer and its pager (src/shared/visibility.ts).
+const addonEntries = addonSlugs.filter(isListedAddon).map(slug => ({ slug, name: addons[slug].name, href: playgroundHref(slug) }))
   .sort((a, b) => a.name.localeCompare(b.name, 'en'));
-const addonDirectory = { entries: addonEntries, sections: [{ id: 'addons', name: 'Add-ons', items: addonEntries }] };
+// The overview also shows the listed add-ons not built yet, as cards without a link; the drawer and the pager do not.
+const addonDirectory = { entries: addonEntries, sections: [{ id: 'addons', name: 'Add-ons', items: [...addonEntries, ...upcomingAddons.map(addon => ({ ...addon, href: '', upcoming: true }))]
+  .sort((a, b) => a.name.localeCompare(b.name, 'en')) }] };
 function page(path: string, title: string, description: string, template: string, data: Record<string, unknown> = {}, status = 200) {
   const preview = previewContext.getStore() ?? null;
   const isStylesDoc = isStylesGuide(path);
@@ -645,6 +648,8 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
   }
   // Docs became Get started, Develop and Styles (the owner, 2026-12-01). The browser carries the
   // fragment, and a framework asked of the old Frameworks page is in the new address.
+  // A retired add-on's pages, every tab, move to the Add-ons overview (src/shared/addons.ts).
+  if (retiredAddons.has(/^\/addons\/([a-z-]+)\//.exec(path)?.[1] ?? '')) return new Response(null, { status: 301, headers: { ...commonHeaders, Location: '/addons/' } });
   const moved = movedDoc(path, url.searchParams.get('framework'));
   if (moved) {
     const query = new URLSearchParams(url.search);
@@ -678,7 +683,7 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
   else if (path === '/components/bottom-app-bar/' || path === '/preview/bottom-app-bar/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: path.replace('bottom-app-bar', 'toolbar') + url.search } });
   else if (path === '/components/') response = page(path, 'Components — material', 'Material 3 Expressive components for the web, Material Design 3\'s latest: try each one live, then copy its code for React, Vue, Svelte, Solid or vanilla JS.', 'catalog', { catalogCard, catalogVisuals });
   // The add-ons overview is the components overview (the owner, 2026-11-27): cards with their tabs' actions.
-  else if (path === '/addons/') response = page(path, 'Add-ons — material', 'Explore add-on components built on Material design tokens.', 'catalog', { catalogCard, catalogVisuals });
+  else if (path === '/addons/') response = page(path, 'Add-ons — material', 'Explore add-on components built on Material design tokens.', 'catalog', { catalogCard, catalogVisuals, upcomingCard });
   else if (path === '/preview/scroll-field/') {
     const slug = 'scroll-fields' as const;
     response = internalHtml(eta.render('preview', { themes, themeSheets, appearanceBoot: themeBootScript(), slug, component: components[slug], addonStyles: [] }));

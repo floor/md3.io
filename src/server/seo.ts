@@ -7,7 +7,7 @@ import { resolve } from 'node:path';
 import { root, docSlugs, docHref, documentFile, frameworksPath, isGuide } from './content';
 import { componentSlugs } from '../shared/components';
 import { isHiddenComponent } from '../shared/visibility';
-import { addonSlugs, addonsPublic, isAddonPath, playgroundHref } from '../shared/addons';
+import { addonSlugs, addonsPublic, isAddonPath, isListedAddon, isUnlistedAddonPath, playgroundHref } from '../shared/addons';
 import { playgroundPublic, stylesPublic } from '../shared/visibility';
 import { stylePages } from './styles';
 import { mtrlVersion } from './tokens';
@@ -62,13 +62,13 @@ export function sitemapPages(): SitemapPage[] {
   }
   if (addonsPublic) {
     add('/addons/', '0.9', shell('catalog'), 'src/shared/addons.ts', 'src/server/catalog.ts');
-    for (const slug of addonSlugs) add(playgroundHref(slug), '0.8', `src/shared/content/${slug}.ts`, shell('component'));
+    for (const slug of addonSlugs.filter(isListedAddon)) add(playgroundHref(slug), '0.8', `src/shared/content/${slug}.ts`, shell('component'));
   }
   add('/get-started/', '0.9', shell('get-started'), 'src/server/get-started.ts');
   add('/develop/', '0.9', shell('docs'));
   add('/styles/', '0.8', shell('docs'));
   // Guides first, then the component references; docHref gives each its one URL.
-  for (const slug of [...docSlugs].filter(slug => addonsPublic || !isAddonPath(docHref(slug))).sort((a, b) => Number(isGuide(b)) - Number(isGuide(a)))) add(docHref(slug), isGuide(slug) ? '0.8' : '0.7', documentFile(slug));
+  for (const slug of [...docSlugs].filter(slug => (addonsPublic || !isAddonPath(docHref(slug))) && !isUnlistedAddonPath(docHref(slug))).sort((a, b) => Number(isGuide(b)) - Number(isGuide(a)))) add(docHref(slug), isGuide(slug) ? '0.8' : '0.7', documentFile(slug));
   if (stylesPublic) for (const { href } of stylePages) add(href, '0.7', shell(STYLE_SHELLS[href] ?? 'styles-overview'), 'src/server/tokens.ts');
   add('/privacy/', '0.3', shell('privacy'));
   add('/credits/', '0.3', shell('credits'));
