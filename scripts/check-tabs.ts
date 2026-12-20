@@ -464,7 +464,7 @@ const secondsSinceStart = () => ((performance.now() - startedAt) / 1000).toFixed
 
 for (const slug of targetSlugs) {
   const meta = elementMeta(slug);
-  const tabs: Tab[] = meta ? TABS : ['vanilla'];
+  const tabs: Tab[] = !meta ? ['vanilla'] : meta.adapters === false ? ['vanilla', 'html'] : TABS;
   const scenarios = [null, ...components[slug].scenarios];
   for (const scenario of scenarios) {
     const scenarioId = scenario?.id ?? 'default';

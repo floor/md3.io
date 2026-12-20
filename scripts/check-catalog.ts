@@ -564,7 +564,7 @@ try {
     await page.goto(`${base}/addons/`);
     const gallery = page.getByRole('region', { name: 'Add-on previews', exact: true });
     equal(await gallery.locator('.component-card h3 a').evaluateAll(links => links.map(link => link.getAttribute('href'))), ordered.map(playgroundHref), `${width}px: Add-ons cards are A–Z`);
-    equal(await gallery.locator('.component-card h3').allTextContents(), cardNames, `${width}px: every listed add-on has a card, A–Z`);
+    equal(await gallery.locator('.component-card__body > h3').allTextContents(), cardNames, `${width}px: every listed add-on has a card, A–Z`);
     equal(await gallery.locator('.component-card--upcoming h3 a').count(), 0, `${width}px: a card coming soon has no link`);
     equal(await gallery.locator('.component-card--upcoming .catalog-status--upcoming').count(), upcomingAddons.length, `${width}px: each card coming soon says so`);
     assert(await gallery.locator('.component-catalog__section > h2').count() === 0, 'Add-ons has no families');

@@ -23,7 +23,7 @@ export interface AccordionRowConfig {
   expanded?: boolean;
   disabled?: boolean;
   cells?: Record<string, string | number>;
-  children?: readonly { cells: Record<string, string | number> }[];
+  children?: readonly { id: string; cells: Record<string, string | number> }[];
   content?: string;
 }
 
@@ -120,16 +120,16 @@ export const accordionTableRows: readonly AccordionRowConfig[] = [
     expanded: true,
     cells: { category: 'Design', items: 4, budget: '$12,400' },
     children: [
-      { cells: { category: 'Typography audit', items: 2, budget: '$4,200' } },
-      { cells: { category: 'Component tokens', items: 2, budget: '$8,200' } },
+      { id: 'design-typography', cells: { category: 'Typography audit', items: 2, budget: '$4,200' } },
+      { id: 'design-tokens', cells: { category: 'Component tokens', items: 2, budget: '$8,200' } },
     ],
   },
   {
     id: 'engineering',
     cells: { category: 'Engineering', items: 6, budget: '$18,600' },
     children: [
-      { cells: { category: 'Core runtime', items: 4, budget: '$12,100' } },
-      { cells: { category: 'Accessibility tests', items: 2, budget: '$6,500' } },
+      { id: 'engineering-runtime', cells: { category: 'Core runtime', items: 4, budget: '$12,100' } },
+      { id: 'engineering-accessibility', cells: { category: 'Accessibility tests', items: 2, budget: '$6,500' } },
     ],
   },
 ];
