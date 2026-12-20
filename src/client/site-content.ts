@@ -1,7 +1,7 @@
 import { containsFocus, currentFocus, initSiteNavigation } from './site-navigation';
 import { copyText } from './site';
 import { registerPage, mountPage } from './page-lifecycle';
-import { drawWaves } from './hero-waves';
+import { livePattern } from './pattern-draw';
 import { createNavigationTabs, type NavigationTabsComponent } from './components/navigation-tabs';
 import { symbols } from '../shared/icons';
 import { SCENE_WIDTH } from '../shared/hero-scene';
@@ -13,8 +13,8 @@ const playgrounds = new WeakMap<HTMLElement, { destroy(): void }>();
 registerPage('site-content', (content, life) => {
   const root = document.documentElement;
   initSiteNavigation(content, life);
-  // The overview heroes' art tile: a fresh drawing in the theme's colours on each visit.
-  for (const tile of content.querySelectorAll<HTMLElement>('.page-hero__art')) drawWaves(tile);
+  // The headers' art tiles: each its section's pattern, the same drawing on every visit (pattern-draw.ts).
+  for (const tile of content.querySelectorAll<HTMLElement>('.mtrl-pattern')) life.add(livePattern(tile));
   // Previous and next are tabs too: their ripple.
   const pager = content.querySelector<HTMLElement>('.page-nav');
   if (pager) { const pagerTabs = createNavigationTabs({ element: pager }); life.add(() => pagerTabs.destroy()); }
@@ -66,6 +66,10 @@ registerPage('site-content', (content, life) => {
   }
   const docToc = content.querySelector('.doc-toc');
   if (docToc) {
+    // First in the markup for the first paint, drawn last in its row (styles/site.css), and reached last through its
+    // row's reading-flow. Without reading-flow (Firefox and Safari, 2026-12) it moves to the end of its row once drawn:
+    // nothing moves on screen, and the keyboard and screen readers reach the content first.
+    if (!CSS.supports('reading-flow', 'grid-order')) docToc.parentElement?.append(docToc);
     const links = [...docToc.querySelectorAll<HTMLAnchorElement>('a')];
     const targetOf = (link: HTMLAnchorElement) => link.hasAttribute('data-page-top')
       ? content.querySelector<HTMLElement>('h1') : document.getElementById(decodeURIComponent(link.hash.slice(1)));
@@ -232,11 +236,21 @@ registerPage('site-content', (content, life) => {
   const blocks = content.querySelectorAll<HTMLElement>('.playground:not(.playground--material)');
   if (blocks.length) void Promise.all([import('./components/playground'), import('./site-playground')]).then(([{ createPlayground }, { sitePlayground }]) => {
     if (!life.active) return;
-    for (const element of blocks) {
+    const make = (element: HTMLElement) => {
       // A tab switch keeps the header and its figure (client-navigation): its block stays too, as the tab bar's.
       const block = playgrounds.get(element) ?? createPlayground(sitePlayground(element));
       playgrounds.set(element, block);
       life.add(() => requestAnimationFrame(() => { if (!element.isConnected) { block.destroy(); playgrounds.delete(element); } }));
+    };
+    // A pattern gallery's blocks (145 to a page) are made as they come near the view: making them all at once, each
+    // measuring its figure after its buttons went in, took seconds. Their buttons show only on hover or focus.
+    const near = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) { near.unobserve(entry.target); make(entry.target as HTMLElement); }
+    }, { rootMargin: '100% 0px' });
+    life.add(() => near.disconnect());
+    for (const element of blocks) {
+      if (element.classList.contains('catalog-visual--pattern') && !playgrounds.has(element)) near.observe(element);
+      else make(element);
     }
   });
 

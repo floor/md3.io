@@ -115,7 +115,7 @@ function drawerSignature(drawer: Element) {
  * body under them changes.
  */
 function sameComponentTabs(next: Document): boolean {
-  const seed = (doc: Document | Element) => doc.querySelector<HTMLElement>('.component-hero .page-hero__art')?.dataset.seed;
+  const seed = (doc: Document | Element) => doc.querySelector<HTMLElement>('.component-hero .mtrl-pattern')?.dataset.seed;
   const here = content ? seed(content) : undefined;
   return !!here && here === seed(next) && !!content?.querySelector('.navigation-tabs') && !!next.querySelector('.navigation-tabs');
 }
@@ -233,10 +233,10 @@ function swapHead(next: Document, url: URL) {
   document.title = next.title;
   document.querySelectorAll(`head > :is(${headSelector})`).forEach(node => node.remove());
   for (const node of next.head.querySelectorAll(headSelector)) document.head.append(document.importNode(node, true));
-  // Keep runtime theme, package-manager and release choices. Server attributes such as lang,
-  // dir and framework still follow the destination, then its URL/storage preference.
+  // Keep runtime theme, direction (the Style and contrast menu's), package-manager and release choices.
+  // Server attributes such as lang and framework still follow the destination, then its URL/storage preference.
   for (const attribute of [...document.documentElement.attributes]) {
-    if (!attribute.name.startsWith('data-theme') && !['data-nav-drawer-leaving', 'data-site-theme', 'data-preview-mode', 'data-package-manager', 'data-release', 'style'].includes(attribute.name)) document.documentElement.removeAttribute(attribute.name);
+    if (!attribute.name.startsWith('data-theme') && !['data-nav-drawer-leaving', 'data-site-theme', 'data-preview-mode', 'data-package-manager', 'data-release', 'dir', 'style'].includes(attribute.name)) document.documentElement.removeAttribute(attribute.name);
   }
   for (const attribute of next.documentElement.attributes) document.documentElement.setAttribute(attribute.name, attribute.value);
   let saved: string | null = null;

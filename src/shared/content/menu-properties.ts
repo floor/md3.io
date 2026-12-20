@@ -13,6 +13,7 @@ const vertical = (between: 'gap' | 'divider'): Entries => [item('Item 1', { icon
   item('Item 3', { icon: symbols.edit }), { type: between }, item('Item 4', { icon: symbols.cloud, hasSubmenu: true, submenu: sub })] as Entries;
 const baseline: Entries = [item('Menu item', { hasSubmenu: true, submenu: sub }), item('Selected item', { supportingText: 'Supporting text' }),
   item('Plain item'), { type: 'divider' }, item('Cut', { icon: symbols.contentCut, hasSubmenu: true, submenu: sub })] as Entries;
+const horizontal: Entries = [item('Cut', { icon: symbols.contentCut }), item('Copy', { icon: symbols.contentCopy }), item('Paste', { icon: symbols.contentPaste }), item('Share', { icon: symbols.share })];
 const standard: Entries = [item('Refresh'), item('Settings'), item('Help'), item('More')];
 const grouped: Entries = [item('Item 1', { icon: symbols.visibility }), item('Item 2', { icon: symbols.contentCopy, shortcut: '⌘C' }), item('Item 3', { icon: symbols.check }),
   { type: 'gap' }, item('Item 4', { icon: symbols.person, hasSubmenu: true, submenu: sub }), item('Item 5', { icon: symbols.settings })] as Entries;
@@ -35,7 +36,9 @@ export const MENU_PROPERTIES: Record<string, { config?: Partial<MenuConfig>; ent
   submenu: { entries: format, trigger: 'format', submenu: 'line-paragraph-spacing', selected: 'line-paragraph-spacing' },
   'variant-gap': { entries: vertical('gap'), selected: 'item-3' }, 'variant-divider': { entries: vertical('divider'), selected: 'item-3' },
   'variant-baseline': { config: { variant: 'baseline' }, entries: baseline, selected: 'selected-item' },
-  'layout-standard': { config: { position: 'bottom-end' }, entries: standard, trigger: 'icon' }, 'layout-grouped': { config: { position: 'bottom-end' }, entries: grouped, selected: 'item-3', trigger: 'split' },
+  'layout-standard': { config: { position: 'bottom-end' }, entries: standard, trigger: 'icon' },
+  // The horizontal variant (material 3.20): icon-only items in a row.
+  'layout-horizontal': { config: { position: 'bottom-end', variant: 'horizontal' }, entries: horizontal, trigger: 'icon' }, 'layout-grouped': { config: { position: 'bottom-end' }, entries: grouped, selected: 'item-3', trigger: 'split' },
   'color-standard': { config: { color: 'standard' }, entries: vertical('gap'), selected: 'item-3' }, 'color-vibrant': { config: { color: 'vibrant' }, entries: vertical('gap'), selected: 'item-3' },
   'density-default': { entries: vertical('divider') }, 'density-dense': { config: { dense: true }, entries: vertical('divider') },
   glance: { config: { position: 'left-end' }, entries: editor, trigger: 'fab' },

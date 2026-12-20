@@ -121,6 +121,26 @@
             "ariaLabel": "Compose",
             "variant": "tertiary"
           }
+        },
+        {
+          "label": "surface",
+          "name": "Surface",
+          "content": {
+            "template": "element",
+            "icon": "edit",
+            "ariaLabel": "Compose",
+            "variant": "surface"
+          }
+        },
+        {
+          "label": "branded",
+          "name": "Branded",
+          "content": {
+            "template": "element",
+            "icon": "edit",
+            "ariaLabel": "Compose",
+            "variant": "branded"
+          }
         }
       ]
     },

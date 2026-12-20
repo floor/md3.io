@@ -64,7 +64,7 @@
 .md3-scheme-grid__inverse .md3-scheme-row { --scheme-row-gap: 8px; }
 .md3-scheme-tile {
   display: flex; align-items: flex-start; min-width: var(--site-target-size); margin: 0; padding: 8px 10px; border: 0; border-radius: 0;
-  font: 400 12px/16px var(--mtrl-ref-typeface-plain); letter-spacing: 0.4px; text-align: left; overflow-wrap: anywhere; cursor: copy;
+  font: 400 12px/16px var(--mtrl-ref-typeface-plain); letter-spacing: 0.4px; text-align: start; overflow-wrap: anywhere; cursor: copy;
 }
 .md3-scheme-tile--tall { min-height: 88px; }
 .md3-scheme-tile--short { min-height: var(--site-target-size); }
@@ -92,7 +92,7 @@
 
 /* A tile's copy icon, as MTB shows it: on hover and keyboard focus. */
 .md3-scheme-tile { position: relative; }
-.md3-scheme-tile__copy { position: absolute; top: 6px; right: 6px; display: grid; opacity: 0; transition: opacity .12s ease; pointer-events: none; }
+.md3-scheme-tile__copy { position: absolute; top: 6px; inset-inline-end: 6px; display: grid; opacity: 0; transition: opacity .12s ease; pointer-events: none; }
 .md3-scheme-tile__copy svg { width: 18px; height: 18px; }
 .md3-scheme-tile:hover .md3-scheme-tile__copy, .md3-scheme-tile:focus-visible .md3-scheme-tile__copy { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .md3-scheme-tile__copy { transition: none; } }

@@ -37,7 +37,7 @@
     min-height: var(--site-target-size);
     position: absolute;
     top: -100vh;
-    left: 0;
+    inset-inline-start: 0;
     padding: 4px 48px;
     background: var(--bg, #111);
     color: var(--accent, #6e9eff);
@@ -52,7 +52,7 @@
 .skip-link:focus {
     position: fixed;
     top: 12px;
-    left: 12px;
+    inset-inline-start: 12px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
 }
 
@@ -94,8 +94,8 @@ samp {
 .header {
     position: fixed;
     top: 0;
-    left: 0;
-    right: 0;
+    inset-inline-start: 0;
+    inset-inline-end: 0;
     height: var(--header-height);
     background: var(--header-bg);
     backdrop-filter: blur(12px);
@@ -217,7 +217,7 @@ samp {
     flex-shrink: 0;
     padding: 32px 20px;
     overflow-y: auto;
-    border-left: 1px solid var(--border);
+    border-inline-start: 1px solid var(--border);
 }
 
 .toc::-webkit-scrollbar {
@@ -258,9 +258,9 @@ samp {
     text-decoration: none;
     padding: 2px 0;
     transition: color 0.15s;
-    border-left: 2px solid transparent;
-    padding-left: 10px;
-    margin-left: -10px;
+    border-inline-start: 2px solid transparent;
+    padding-inline-start: 10px;
+    margin-inline-start: -10px;
 }
 
 .toc__link:hover {
@@ -269,7 +269,7 @@ samp {
 
 .toc__link--active {
     color: var(--accent-text);
-    border-left-color: var(--accent);
+    border-inline-start-color: var(--accent);
 }
 
 .toc__sublist {
@@ -280,8 +280,8 @@ samp {
 
 .toc__link--sub {
     font-size: var(--fs-xs);
-    padding-left: 20px;
-    margin-left: -10px;
+    padding-inline-start: 20px;
+    margin-inline-start: -10px;
     color: var(--text-dim);
 }
 
@@ -399,7 +399,7 @@ samp {
 .variant-switcher {
     position: absolute;
     top: 10px;
-    left: 36px;
+    inset-inline-start: 36px;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -438,9 +438,13 @@ samp {
    mode button carries both icons; these variables, inherited into its shadow root,
    show the one for the current mode before any script runs. */
 :root {
+    /* The reading direction's sign, for what moves along a line: 1 left to right, -1 right to left. */
+    --site-inline: 1;
     --site-mode-icon-dark: block;
     --site-mode-icon-light: none;
 }
+:root[dir="rtl"] { --site-inline: -1; }
+:root[dir="rtl"] .inline-icon--directional { scale: -1 1; }
 
 :root[data-theme-mode="light"] {
     --site-mode-icon-dark: none;
@@ -491,7 +495,7 @@ html[data-theme-mode] .badge {
     }
 
     .content {
-        margin-right: 0;
+        margin-inline-end: 0;
     }
 }
 
@@ -596,11 +600,11 @@ html[data-theme-mode] .badge {
 }
 
 .doc-nav__link--prev {
-    text-align: left;
+    text-align: start;
 }
 
 .doc-nav__link--next {
-    text-align: right;
+    text-align: end;
     grid-column: 2;
 }
 

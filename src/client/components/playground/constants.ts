@@ -12,6 +12,11 @@ export const PLAYGROUND_CLASSES = {
   MODE: 'playground__tool--mode',
   TURN: 'playground__tool--turn',
   OPTION: 'playground__tool--option',
+  /** The place of a block's controls (controls.ts), and each control's icon button. */
+  CONTROLS: 'playground__controls',
+  CONTROL: 'playground__tool--control',
+  /** A control's menu: the framework menu's spacing (playground.css). */
+  MENU: 'playground__control-menu',
   FRAMEWORK: 'playground__tool--framework',
   CODE_VIEW: 'playground__code',
   FRAMEWORKS: 'playground__frameworks',

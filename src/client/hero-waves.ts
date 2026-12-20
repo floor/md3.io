@@ -9,7 +9,7 @@
 //   data-depth="3"                      how many back waves are darkened
 //   data-points="4-8"                   points per wave, a range
 //   data-amplitude="32-64"              how far a point strays from its line, a range
-//   data-seed="md3"                     the same drawing on every visit (otherwise new each time)
+//   data-seed="md3"                     the drawing's seed (by default the shape's name: one drawing, every visit)
 //   data-gradient="on"                  gradients between two roles instead of flat fills (off by default)
 //   data-shape="rings"                  waves (diagonal bands), swell (rolling hills), blobs, dunes,
 //                                       rings, petals, ribbons or pebbles
@@ -30,6 +30,8 @@ export interface WavesOptions {
   seed?: string;
   /** Each layer a gradient between two roles; off, a flat fill of its role. */
   gradient: boolean;
+  /** Its scale (patternScale): 1 shows the whole drawing. */
+  scale?: number;
 }
 
 export const WAVES_DEFAULTS: WavesOptions = {
@@ -46,7 +48,7 @@ export const WAVES_DEFAULTS: WavesOptions = {
 type Point = { x: number; y: number };
 
 /** A seeded random source (mulberry32 over a string hash), or Math.random. */
-function source(seed?: string): () => number {
+export function source(seed?: string): () => number {
   if (seed === undefined) return Math.random;
   let state = [...seed].reduce((hash, char) => Math.imul(hash ^ char.charCodeAt(0), 2654435761), 2166136261) >>> 0;
   return () => {
@@ -93,12 +95,15 @@ const range = (value: string | undefined, fallback: readonly [number, number], l
 const WAVES_LIMIT = 24, POINTS_LIMITS = [2, 32] as const, AMPLITUDE_LIMITS = [0, 400] as const;
 
 /**
- * The tile's options: its data attributes over the defaults, and the page address over
- * both, to try a look without editing anything: ?hero-shape=blobs&hero-seed=7&hero-amplitude=60-120.
+ * A tile's options: its data attributes over the defaults, read any way (a tile's in the browser, with the page
+ * address over them to try a look: ?hero-shape=blobs&hero-seed=7&hero-amplitude=60-120; its markup's on the server).
  */
-export function wavesOptions(tile: HTMLElement): WavesOptions {
-  const query = new URLSearchParams(location.search);
-  const read = (name: string) => query.get(`hero-${name}`) ?? tile.dataset[name];
+/** A pattern's scale (`data-scale`), 1 to 3: it zooms in on the drawing's centre, so the pattern always fills its tile. */
+export const patternScale = (value: string | undefined): number => {
+  const number = Number(value);
+  return value !== undefined && Number.isFinite(number) ? Math.min(3, Math.max(1, number)) : 1;
+};
+export function wavesOptionsFrom(read: (name: string) => string | undefined): WavesOptions {
   const [shape, waves, roles, depth, points, amplitude, seed, gradient] = ['shape', 'waves', 'roles', 'depth', 'points', 'amplitude', 'seed', 'gradient'].map(read);
   return {
     shape: (WAVES_SHAPES as readonly string[]).includes(shape ?? '') ? shape as WavesShape : WAVES_DEFAULTS.shape,
@@ -109,6 +114,7 @@ export function wavesOptions(tile: HTMLElement): WavesOptions {
     amplitude: range(amplitude, WAVES_DEFAULTS.amplitude, AMPLITUDE_LIMITS),
     seed,
     gradient: gradient === undefined ? WAVES_DEFAULTS.gradient : !['off', 'false', 'no', '0', 'none'].includes(gradient.trim().toLowerCase()),
+    scale: patternScale(read('scale')),
   };
 }
 
@@ -221,7 +227,8 @@ function shapePath(shape: WavesShape, i: number, count: number, steps: number, s
 /** The same still drawing on the server and in the browser, with theme colours left as CSS roles. */
 export function wavesMarkup(options: WavesOptions): string {
   const escape = (value: string) => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-  const random = source(options.seed);
+  // The same drawing on every visit and every page that shows it (the owner, 2026-12-19: "do not generate randomly").
+  const random = source(options.seed ?? options.shape);
   const between = (min: number, max: number) => min + random() * (max - min);
   const pick = <T>(items: readonly T[]): T => items[Math.floor(random() * items.length)]!;
   const turn = (name: string) => options.roles[(options.roles.indexOf(name) + 1) % options.roles.length]!;
@@ -242,10 +249,6 @@ export function wavesMarkup(options: WavesOptions): string {
       paths += `<path d="${escape(d)}" fill="url(#${id}-${i})"/>`;
     }
   }
-  return `<svg xmlns="${SVG}" viewBox="0 0 ${SIZE} ${SIZE}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" class="page-hero__waves"><defs>${defs}</defs><rect width="${SIZE}" height="${SIZE}" style="fill: ${escape(background)}"/>${paths}</svg>`;
-}
-
-/** A drawing for one tile, from its data attributes unless options are given. */
-export function drawWaves(tile: HTMLElement, options: WavesOptions = wavesOptions(tile)): void {
-  tile.innerHTML = wavesMarkup(options);
+  const view = SIZE / (options.scale ?? 1), offset = (SIZE - view) / 2;
+  return `<svg xmlns="${SVG}" viewBox="${offset} ${offset} ${view} ${view}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" class="mtrl-pattern__waves"><defs>${defs}</defs><rect width="${SIZE}" height="${SIZE}" style="fill: ${escape(background)}"/>${paths}</svg>`;
 }

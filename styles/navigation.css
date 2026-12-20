@@ -145,7 +145,7 @@ body {
 
 .site-nav-dialog {
     position: fixed;
-    inset: 0 auto 0 0;
+    inset-block: 0; inset-inline: 0 auto;
     width: min(360px, 100%);
     height: 100dvh;
     max-height: none;
@@ -154,7 +154,7 @@ body {
     overflow: auto;
     overscroll-behavior: contain;
     border: 0;
-    border-radius: 0 var(--mtrl-sys-shape-corner-large, 16px) var(--mtrl-sys-shape-corner-large, 16px) 0;
+    border-start-start-radius: 0; border-start-end-radius: var(--mtrl-sys-shape-corner-large, 16px); border-end-end-radius: var(--mtrl-sys-shape-corner-large, 16px); border-end-start-radius: 0;
     background: var(--bg-sidebar);
     color: var(--text);
 }
@@ -167,8 +167,8 @@ body {
     ::view-transition-old(site-nav-drawer) { animation: site-nav-drawer-out 200ms cubic-bezier(0.3, 0, 0.8, 0.15) both; }
     :root[data-nav-drawer-leaving]::view-transition { background: var(--overlay-bg); animation: site-nav-scrim-out 200ms linear both; }
 }
-@keyframes site-nav-drawer-in { from { transform: translateX(-100%); } }
-@keyframes site-nav-drawer-out { to { transform: translateX(-100%); } }
+@keyframes site-nav-drawer-in { from { transform: translateX(calc(-100% * var(--site-inline, 1))); } }
+@keyframes site-nav-drawer-out { to { transform: translateX(calc(-100% * var(--site-inline, 1))); } }
 @keyframes site-nav-scrim-in { from { opacity: 0; } }
 @keyframes site-nav-scrim-out { to { background: transparent; } }
 .site-nav-dialog .site-nav-button { margin-inline: 12px auto; }
@@ -307,7 +307,7 @@ body {
         flex: none;
         height: calc(100dvh - var(--header-height));
         width: var(--sidebar-width);
-        border-right: 1px solid var(--border);
+        border-inline-end: 1px solid var(--border);
         border-bottom: none;
         background: transparent;
     }
@@ -328,7 +328,7 @@ body {
 @media (min-width: 600px) {
     .site-primary-rail {
         position: fixed;
-        inset: var(--header-height) auto 0 0;
+        inset-block: var(--header-height) 0; inset-inline: 0 auto;
         z-index: 1001;
         align-self: stretch;
         height: auto;
@@ -363,21 +363,21 @@ body {
     .site-rail-drawer {
         position: fixed;
         z-index: 1000;
-        inset: var(--header-height) auto 0 var(--site-nav-rail-width);
+        inset-block: var(--header-height) 0; inset-inline: var(--site-nav-rail-width) auto;
         display: block;
         box-sizing: border-box;
         width: var(--sidebar-width);
         padding-block: 16px;
         overflow-y: auto;
         overscroll-behavior: contain;
-        border-radius: 0 var(--mtrl-sys-shape-corner-large, 16px) var(--mtrl-sys-shape-corner-large, 16px) 0;
+        border-start-start-radius: 0; border-start-end-radius: var(--mtrl-sys-shape-corner-large, 16px); border-end-end-radius: var(--mtrl-sys-shape-corner-large, 16px); border-end-start-radius: 0;
         /* A hairline that separates it from the rail without drawing the eye. */
-        border-left: 1px solid color-mix(in srgb, var(--border) 45%, transparent);
+        border-inline-start: 1px solid color-mix(in srgb, var(--border) 45%, transparent);
         background: var(--mtrl-sys-color-surface-container-low);
         /* Its shadow comes with the pointer, over it or the rail, and goes with it (the owner, 2026-12-01). */
         box-shadow: 0 1px 2px transparent, 0 2px 6px 2px transparent;
         visibility: hidden;
-        transform: translateX(-100%);
+        transform: translateX(calc(-100% * var(--site-inline, 1)));
         transition: transform 200ms cubic-bezier(0.3, 0, 0.8, 0.15), visibility 0s linear 200ms, box-shadow 250ms ease;
     }
     .site-rail-drawer .site-drawer::part(drawer),
@@ -435,10 +435,10 @@ body {
     #site-primary-rail m-navigation-rail::part(items) { width: 100%; align-items: stretch; }
     #site-primary-rail m-navigation-rail::part(item) { width: 100%; max-width: none; margin-inline: 0; }
     #site-primary-rail m-navigation-rail::part(content) { width: 100%; padding-inline: 0; align-items: center; }
-    #site-primary-rail m-navigation-rail::part(label) { inset-inline: 50% auto; width: max-content; max-width: none; translate: -50% 0; overflow: visible; text-overflow: clip; text-align: center; white-space: nowrap; }
+    #site-primary-rail m-navigation-rail::part(label) { left: 50%; right: auto; width: max-content; max-width: none; translate: -50% 0; overflow: visible; text-overflow: clip; text-align: center; white-space: nowrap; }
     /* The component places these for its own 96px; in this narrower rail they keep its middle. */
-    #site-primary-rail m-navigation-rail::part(indicator) { left: calc(50% - 28px); }
-    #site-primary-rail m-navigation-rail::part(icon) { left: calc(50% - 12px); }
+    #site-primary-rail m-navigation-rail::part(indicator) { inset-inline-start: calc(50% - 28px); }
+    #site-primary-rail m-navigation-rail::part(icon) { inset-inline-start: calc(50% - 12px); }
     #site-primary-rail .site-rail-top { width: 100%; }
 }
 /* A tab page too: without scripts there is no drawer, so its own list shows, in a column beside the tabs. */

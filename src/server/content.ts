@@ -302,7 +302,7 @@ function metaHtml(meta: Record<string, string>): string {
   return parts.length > 1 ? `<div class="meta">${parts.join('')}</div>` : '';
 }
 /** Markdown to HTML, with examples, heading ids and links to the documents' pages. */
-function renderMarkdown(source: string, guide?: FrameworkGuide) {
+export function renderMarkdown(source: string, guide?: FrameworkGuide) {
   const toc: { title: string; id: string }[] = [];
   const headingId = headingIds();
   const parser = new Marked();

@@ -1,9 +1,9 @@
-// Native Color and Style menus; Contrast is the Style menu’s only submenu.
+// Native Color and Style menus; Contrast and Direction are the Style menu’s submenus.
 import 'material/elements/css/menu';
 import 'material/elements/css/icon-button';
 import menuCss from 'material/elements/css/menu.css' with { type: 'text' };
 import { defineIconButton, defineMenu, registerStyles } from 'material/elements';
-import { THEME_COLORS, THEME_STYLES, THEME_CONTRASTS, resolveTheme, isMoreColor } from '../shared/theme-choice';
+import { THEME_COLORS, THEME_STYLES, THEME_CONTRASTS, DIRECTION_KEY, resolveTheme, isMoreColor } from '../shared/theme-choice';
 import type { Appearance } from './appearance';
 // Until material 3.17.0 (floor/material#816, FLO-1942): a dense item's second line at body-small, as the
 // owner asked twice (2026-12-03). The menu's own sheet, registered again through material's registerStyles
@@ -39,11 +39,19 @@ export function themeMenu(picker: Picker, onSelect: (choice: Partial<Appearance>
     if (kind === 'color' && THEME_COLORS.some(c => c.id === value)) onSelect(document.documentElement.dataset.themeStyle === 'monochrome' ? { color: value, style: 'baseline' } : { color: value });
     if (kind === 'style' && THEME_STYLES.some(s => s.id === value)) onSelect({ style: value });
     if (kind === 'contrast' && THEME_CONTRASTS.includes(value as never)) onSelect({ contrast: value as Appearance['contrast'] });
+    if (kind === 'direction' && (value === 'ltr' || value === 'rtl')) setDirection(value);
   });
   return made;
 }
+/** The page's direction, at once and on every later page (the head script reads it before the first paint). */
+function setDirection(direction: 'ltr' | 'rtl'): void {
+  if (direction === 'rtl') document.documentElement.dir = 'rtl'; else document.documentElement.removeAttribute('dir');
+  try { localStorage.setItem(DIRECTION_KEY, direction); } catch { /* This page only, without storage. */ }
+  markTheme(document.documentElement.dataset.siteTheme ?? 'baseline');
+}
 export function markTheme(theme: string): void {
   const choice = resolveTheme({ theme, contrast: document.documentElement.dataset.themeContrast });
+  const rtl = document.documentElement.dir === 'rtl';
   const set = (item: Element, key: string, value: string | null) => {
     if (value === null) { if (item.hasAttribute(key)) item.removeAttribute(key); }
     else if (item.getAttribute(key) !== value) item.setAttribute(key, value);
@@ -52,6 +60,14 @@ export function markTheme(theme: string): void {
     const value = item.getAttribute('value') ?? '';
     if (value === 'group-contrast') {
       set(item, 'supporting-text', choice.contrast[0]!.toUpperCase()+choice.contrast.slice(1));
+      continue;
+    }
+    if (value === 'group-direction') {
+      set(item, 'supporting-text', rtl ? 'Right to left' : 'Left to right');
+      continue;
+    }
+    if (value === 'direction:ltr' || value === 'direction:rtl') {
+      set(item, 'icon', (value === 'direction:rtl') === rtl ? check : null);
       continue;
     }
     if (value === 'group-more') {

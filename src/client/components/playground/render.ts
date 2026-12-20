@@ -25,7 +25,31 @@ export interface PlaygroundTools {
   /** On and off buttons for the component's options (a carousel's `loop`): each sets its boolean attribute on the
    *  figure's element, and the code shown is the code with the options that are on (default top-start). */
   options?: readonly PlaygroundOption[];
+  /** The controls: icon buttons opening menus for the figure's element (default top-start). */
+  controls?: PlaygroundControls | (Placed & { ref: string });
 }
+
+/**
+ * A control in a block's top-left corner (the owner, 2026-12-19): a button opening a dense menu of choices, each
+ * setting attributes of the figure's element, the code shown following; or the seed's button, which sets a new seed.
+ */
+export interface PlaygroundControl {
+  /** Its icon button's label, and its menu's. */
+  label: string;
+  /** Its icon button's icon: a key of the playground's icons (`palette`). */
+  icon: string;
+  kind: 'menu' | 'seed';
+  /** The attribute it sets (`data-palette`, the seed's `data-seed`); a menu whose choices all `set` needs none. */
+  attribute?: string;
+  /** A menu's choices: the attribute's value (absent: none), or the attributes the choice sets (null removes one). */
+  options?: readonly { label: string; value?: string; set?: Record<string, string | null> }[];
+}
+
+/** A block's controls, for the element in the figure that `target` selects. */
+export interface PlaygroundControls extends Placed { target: string; items: readonly PlaygroundControl[] }
+/** Controls many blocks share, written once in the page: `<script type="application/json" id="…">`. */
+export const controlsScript = (id: string, controls: PlaygroundControls) =>
+  `<script type="application/json" id="${escape(id)}">${JSON.stringify(controls).replace(/</g, '\\u003c')}</script>`;
 
 /** An option's button: the element's attribute it sets, with the icon and label the button shows. */
 export interface PlaygroundOption extends Placed { attribute: string; icon: string; label: string }
@@ -57,6 +81,9 @@ export interface PlaygroundValue {
   /** Its background: the dotted stage (default), or none, so the place it stands in keeps its own (the owner,
    *  2026-11-28: a page header's art, At a glance's tile). */
   background?: 'dots' | 'none';
+  /** Its figure is whole in the markup and fills the block (a pattern the server drew): shown at first paint, with
+   *  nothing to fit or wait for (the owner, 2026-12-19: "the header takes no time to be displayed, not the playground"). */
+  drawn?: boolean;
 }
 
 export interface PlaygroundsOptions {
@@ -98,6 +125,8 @@ export function renderPlayground(options: PlaygroundsOptions, value: PlaygroundV
     ...(openIcon ? [[cornerOf('open', tools.open), tool('open', openIcon, `Open the ${value.name}`, openExtra)]] as [PlaygroundCorner, string][] : []),
     ...(hasCode && tools.code !== false ? [[cornerOf('code', tools.code), tool('code', 'code', 'Show the code', ` aria-expanded="false" aria-controls="${codeId}"`)]] as [PlaygroundCorner, string][] : []),
     ...(tools.mode !== false ? [[cornerOf('mode', tools.mode), tool('mode', 'bedtime', 'Show this block in the other mode')]] as [PlaygroundCorner, string][] : []),
+    // The controls' place: controls.ts puts the controls' icon buttons in it, made as the corner's other buttons.
+    ...(tools.controls ? [[tools.controls.at ?? 'top-start', `<div class="playground__controls" data-playground-controls="${escape('ref' in tools.controls ? `#${tools.controls.ref}` : JSON.stringify(tools.controls))}"></div>`]] as [PlaygroundCorner, string][] : []),
     ...(tools.options ?? []).map(option => [option.at ?? 'top-start', tool('option', option.icon, option.label,
       ` aria-pressed="false" data-playground-option="${escape(option.attribute)}" data-playground-target="m-${escape(options.slug)}"`)] as [PlaygroundCorner, string]),
   ];
@@ -117,7 +146,7 @@ export function renderPlayground(options: PlaygroundsOptions, value: PlaygroundV
     : value.codeUrl
       ? `<div class="playground__code" id="${codeId}" data-code-url="${escape(value.codeUrl)}"${value.developHref ? ` data-develop-href="${escape(value.developHref)}"` : ''} hidden>${menu}</div>`
       : '';
-  return `<div class="catalog-visual catalog-visual--${options.slug} property-stage playground${value.background === 'none' ? ' playground--no-background' : ''}">${buttons}${value.figure}${view}${FIRST_FIT_CALL}</div>`;
+  return `<div class="catalog-visual catalog-visual--${options.slug} property-stage playground${value.background === 'none' ? ' playground--no-background' : ''}"${value.drawn ? ' data-playground-fitted' : ''}>${buttons}${value.figure}${view}${value.drawn ? '' : FIRST_FIT_CALL}</div>`;
 }
 
 export function renderPlaygrounds(options: PlaygroundsOptions): string {
