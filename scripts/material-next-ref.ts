@@ -7,8 +7,10 @@ import { dirname, join, resolve } from 'node:path';
 
 export const materialNextClone = '/home/floor/material-next';
 export const materialNextState = '/home/floor/.md3io-next-material';
-export const addonsMainClone = '/home/floor/material-addons-main';
-const addonsRef = 'refs/remotes/origin/main';
+// material-addons has a next branch as material does (the owner, 2026-12-20: "merge the current work in material-addons
+// next (the same way we do for the material library now)"): the preview follows it. The clone keeps its directory.
+export const addonsClone = '/home/floor/material-addons-main';
+const addonsRef = 'refs/remotes/origin/next';
 const addonsOrigins = /^(https:\/\/github\.com\/floor\/material-addons|git@github\.com:floor\/material-addons)(\.git)?$/;
 const nextRef = 'refs/remotes/origin/next';
 const materialOrigins = /^(https:\/\/github\.com\/floor\/material|git@github\.com:floor\/material)(\.git)?$/;
@@ -57,15 +59,15 @@ function requireOnRef(directory: string, input: unknown, ref: string, label: str
   return sha;
 }
 
-export function requireOnAddonsMain(directory: string, input: unknown): string {
-  return requireOnRef(directory, input, addonsRef, 'material-addons main');
+export function requireOnAddonsNext(directory: string, input: unknown): string {
+  return requireOnRef(directory, input, addonsRef, 'material-addons next');
 }
 
-export function fetchAddonsMain(directory: string, input: unknown): string {
+export function fetchAddonsNext(directory: string, input: unknown): string {
   const sha = materialSha(input);
   requireClone(directory, addonsOrigins);
-  previewGit(directory, 'fetch', '--no-tags', '--no-recurse-submodules', 'origin', `+refs/heads/main:${addonsRef}`);
-  return requireOnAddonsMain(directory, sha);
+  previewGit(directory, 'fetch', '--no-tags', '--no-recurse-submodules', 'origin', `+refs/heads/next:${addonsRef}`);
+  return requireOnAddonsNext(directory, sha);
 }
 
 export function fetchMaterialNext(directory: string, input: unknown): string {

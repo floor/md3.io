@@ -12,7 +12,7 @@ import { Marked, Renderer, type Tokens } from 'marked';
 import hljs from 'highlight.js';
 import { renderExample } from './example-block';
 import { FRAMEWORKS } from '../shared/frameworks';
-import { addons, addonsPublic, isAddon } from '../shared/addons';
+import { addons, addonsPublic, isAddon, retiredAddons } from '../shared/addons';
 import { components } from '../shared/components';
 import { isHiddenComponent, isHiddenPath, scaffoldPublic } from '../shared/visibility';
 import { withAccessibility } from './accessibility';
@@ -92,6 +92,7 @@ export function movedDoc(path: string, framework: string | null = null): string 
   const match = /^\/docs\/(?:(components|addons|frameworks)\/)?([a-z0-9-]+)(\/|\.md)?$/.exec(path);
   if (!match) return null;
   const [, section, name, ending] = match;
+  if (section === 'addons' && retiredAddons.has(name!)) return '/addons/';
   const guide = section === 'frameworks' ? frameworkGuides.find(item => item.route === name)
     : name === 'frameworks' && !section && ending !== '.md' ? frameworkGuides.find(item => item.id === framework) : undefined;
   const slug = guide?.slug ?? (section === 'frameworks' ? '' : renamedDocs.get(name!) ?? name!);

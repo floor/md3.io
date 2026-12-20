@@ -32,6 +32,16 @@ export const isHiddenComponent = (slug: string): boolean => hiddenComponents.has
 const isHiddenComponentPath = (path: string): boolean => isHiddenComponent(/^\/components\/([a-z-]+)\//.exec(path)?.[1] ?? '');
 
 export const isAddonPath = (path: string): boolean => path.startsWith('/addons/');
+// The add-ons the site starts with (the owner, 2026-12-20: "we will have 3 component at start: the virtual list, the
+// accordeon, the avatar", then "the stepper and the color picker", "and the form"). The others stay served for review,
+// never listed, linked or indexed, even under `bun run dev`. A slug here without a page yet is listed once it has one.
+const listedAddons: ReadonlySet<string> = new Set(['accordion', 'avatar', 'colorpicker', 'form', 'stepper', 'virtual-list']);
+export const isListedAddon = (slug: string): boolean => listedAddons.has(slug);
+/** An add-on's page, any tab, whose add-on is not listed. */
+export const isUnlistedAddonPath = (path: string): boolean => {
+  const slug = /^\/addons\/([a-z-]+)\//.exec(path)?.[1];
+  return slug !== undefined && !isListedAddon(slug);
+};
 /** An older Styles page: the overview and Theming are published, and /styles/*.css are the site's own stylesheets. */
 export const isStylesPath = (path: string): boolean => path.startsWith('/styles/') && !['/styles/', '/styles/theming/'].includes(path) && !path.endsWith('.css');
 export const isComponentSpecsPath = (path: string): boolean => /^\/components\/[a-z-]+\/specs\/$/.test(path);
@@ -40,5 +50,5 @@ export const isPlaygroundPath = (path: string): boolean => /^\/components\/[a-z-
 /** A page of a hidden section: served, never linked, not indexed. */
 export const isHiddenPath = (href: string): boolean => {
   const path = href.replace(/[?#].*$/, '');
-  return (!addonsPublic && isAddonPath(path)) || (!stylesPublic && isStylesPath(path)) || (!specsPublic && isSpecsPath(path) && !isComponentSpecsPath(path)) || (!componentSpecsPublic && isComponentSpecsPath(path)) || (!playgroundPublic && isPlaygroundPath(path)) || isHiddenComponentPath(path);
+  return (!addonsPublic && isAddonPath(path)) || isUnlistedAddonPath(path) || (!stylesPublic && isStylesPath(path)) || (!specsPublic && isSpecsPath(path) && !isComponentSpecsPath(path)) || (!componentSpecsPublic && isComponentSpecsPath(path)) || (!playgroundPublic && isPlaygroundPath(path)) || isHiddenComponentPath(path);
 };

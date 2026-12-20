@@ -2,7 +2,6 @@ import './carousel-engine';
 import { applyTheme } from './theme-sheets';
 import { createAccordion } from './optional-addons/accordion-factory';
 import { createAvatar } from 'material-addons/components/avatar';
-import { createAutocomplete } from 'material-addons/components/autocomplete';
 import { createColorPicker } from 'material-addons';
 import { createExpansionPanel } from 'material-addons/components/expansion-panel';
 import { createSkeleton } from 'material-addons/components/skeleton';
@@ -179,7 +178,6 @@ function create(state: ComponentState) {
       onClose: ({ id }) => message(`Closed ${id}`),
       onSort: ({ key, direction }) => message(`Sorted by ${key} (${direction})`),
     });
-    case 'autocomplete': return createAutocomplete({ ...components.autocomplete.config(state), onSelect: ({ text }) => message(`Selected ${text}`) });
     case 'avatar': return createAvatar(components.avatar.config(state));
     case 'colorpicker': return createColorPicker(components.colorpicker.config(state));
     case 'expansion-panel': return createExpansionPanel({ ...components['expansion-panel'].config(state), onChange: ({ open }) => message(open ? 'Panel expanded' : 'Panel collapsed') });

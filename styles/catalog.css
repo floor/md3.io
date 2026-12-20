@@ -175,16 +175,12 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .catalog-visual--form { flex-direction: column; }
 .catalog-visual--form > .mtrl-form { width: min(100%, 280px); }
 .catalog-visual--accordion > m-accordion-list,
-.catalog-visual--autocomplete > m-autocomplete,
 .catalog-visual--expansion-panel > m-expansion-panel,
 .catalog-visual--skeleton > m-skeleton,
 .catalog-visual--stepper > m-stepper { width: min(100%, 320px); min-width: 0; }
 /* Accordion's element is client-upgraded (ssr: false): reserve its footprint before define. */
 m-accordion-list { display: block; width: 100%; min-width: 0; min-height: 112px; }
 m-accordion-list[layout="table"] { min-height: 220px; }
-.catalog-visual--autocomplete:focus-within { contain: layout; overflow: visible; z-index: 1; }
-.component-card:has(.catalog-visual--autocomplete:focus-within) { position: relative; z-index: 1; }
-.component-card:has(.catalog-visual--autocomplete:focus-within)::part(card), .component-card:has(.catalog-visual--autocomplete:focus-within)::part(media) { overflow: visible; }
 
 .catalog-row { display: flex; align-items: center; justify-content: center; gap: 12px; }
 .catalog-row--tight { gap: 6px; }
@@ -966,7 +962,7 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
 /* The tooltip's glance, as M3's figure: the phone's corner runs off the stage's left edge. */
 .catalog-visual--tooltip.property-note__stage:has(.property-corner) { padding-block: 40px 0; padding-inline: 0 40px; place-items: start stretch; }
 .property-corner--tooltip { width: 100%; max-width: none; height: 260px; justify-self: stretch; }
-/* Add-ons' property stages (src/server/addon-properties.ts): a stepper and an autocomplete take a working
+/* Add-ons' property stages (src/server/addon-properties.ts): a stepper takes a working
    width, so their labels do not break; the glance's people stand in a column. */
 .catalog-visual--stepper.property-stage .property-value { width: min(100%, 640px); }
 .catalog-visual--stepper :is(.property-value, .property-note__stage) > m-stepper, .catalog-visual--stepper.property-note__stage > m-stepper { display: block; width: 100%; }
@@ -974,7 +970,6 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
 .catalog-visual--skeleton.property-stage .property-value:has(> m-skeleton:not([variant="circle"])) { width: min(100%, 240px); }
 .catalog-visual--skeleton :is(.property-value, .property-scene) > m-skeleton:not([variant="circle"]) { display: block; width: 100%; }
 .catalog-visual--skeleton.property-stage m-skeleton[variant="rect"] { height: 96px; }
-.catalog-visual--autocomplete m-autocomplete { width: min(100%, 280px); }
 .catalog-visual--avatar.property-note__stage .property-scene { display: grid; gap: 12px; justify-items: start; }
 /* A closed sheet's scrim goes with it (components/playground follows the sheet's open attribute). */
 .property-sheet-scrim { transition: opacity 200ms linear; }
@@ -1096,3 +1091,20 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
    2026-12-17: the camera's three fields were cropped). */
 .property-card--form:has(.property-form--scroll-fields) { width: fit-content; min-width: 400px; }
 .property-scroll-days, .property-scroll-toggle { display: flex; align-items: center; gap: 16px; }
+
+/* A listed add-on's card before its page exists (src/server/catalog.ts, upcomingCard): a drawn preview, no link. */
+.catalog-status--upcoming { align-self: flex-start; margin-block-start: 12px; padding: 4px 12px; border-radius: 8px;
+  font-size: var(--fs-xs); font-weight: 500; letter-spacing: 0.04em; color: var(--mtrl-sys-color-on-secondary-container);
+  background: var(--mtrl-sys-color-secondary-container); }
+.catalog-upcoming { box-sizing: border-box; width: min(100%, 360px); overflow: hidden; border-radius: 16px;
+  background: var(--mtrl-sys-color-surface-container-lowest); color: var(--mtrl-sys-color-on-surface); font-size: 14px; }
+.catalog-upcoming--virtual-list { height: 176px; mask-image: linear-gradient(to bottom, #000 70%, transparent); }
+.catalog-upcoming__row { display: flex; align-items: center; gap: 12px; height: 44px; padding-inline: 16px;
+  border-block-end: 1px solid var(--mtrl-sys-color-outline-variant); }
+.catalog-upcoming__avatar { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%;
+  font-size: 11px; font-weight: 500; color: var(--mtrl-sys-color-on-primary-container); background: var(--mtrl-sys-color-primary-container); }
+.catalog-upcoming__meta { margin-inline-start: auto; font-size: 12px; color: var(--mtrl-sys-color-on-surface-variant); }
+.catalog-upcoming__section + .catalog-upcoming__section { border-block-start: 1px solid var(--mtrl-sys-color-outline-variant); }
+.catalog-upcoming__header { display: flex; align-items: center; justify-content: space-between; height: 48px; padding-inline: 16px; font-weight: 500; }
+.catalog-upcoming__header svg { color: var(--mtrl-sys-color-on-surface-variant); }
+.catalog-upcoming__section p { margin: 0; padding: 0 16px 16px; color: var(--mtrl-sys-color-on-surface-variant); }

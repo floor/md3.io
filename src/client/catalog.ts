@@ -15,7 +15,6 @@ import { registerPage } from './page-lifecycle';
 registerPage('catalog', (content, life) => {
   const modules: Record<ComponentSlug, () => Promise<{ define: (visual: Element) => void | (() => void) }>> = {
     accordion: () => import('./catalog/accordion'),
-    autocomplete: () => import('./catalog/autocomplete'),
     avatar: () => import('./catalog/avatar'),
     colorpicker: () => import('./catalog/colorpicker'),
     'expansion-panel': () => import('./catalog/expansion-panel'),

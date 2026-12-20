@@ -20,18 +20,6 @@
         "added": 6000
       }
     },
-    "autocomplete": {
-      "factory": {
-        "alone": 32559,
-        "lazy": 0,
-        "added": 24181
-      },
-      "element": {
-        "alone": 26654,
-        "lazy": 0,
-        "added": 14168
-      }
-    },
     "avatar": {
       "factory": {
         "alone": 18591,
