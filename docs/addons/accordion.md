@@ -6,9 +6,9 @@ status: published
 
 # Accordion
 
-Group related sections in a table-shaped disclosure list with the Material Drawer reveal motion. Use Accordion for a cohesive set of sections or expandable table rows; use an expansion panel for standalone panels, or [List](/components/list/) when items navigate or select without disclosing panels.
+Group related sections in a table-shaped disclosure list with the Material Drawer reveal motion. Use Accordion for a cohesive set of sections or expandable table rows, or [List](/components/list/) when items navigate or select without disclosing panels.
 
-Material Design 3 has no dedicated Accordion component, so this Accordion makes no component-level conformance claim. It composes core Material Drawer motion and state styles with general Material tokens. See the [Accordion README](https://github.com/floor/material-addons/blob/d86f28bc955c0049b2590e6b7742c0571150ee5d/src/components/accordion/README.md) in `material-addons`.
+Material Design 3 has no dedicated Accordion component, so this Accordion makes no component-level conformance claim. It composes core Material Drawer motion and state styles with general Material tokens. See the [Accordion README](https://github.com/floor/material-addons/blob/9a47dd80e43e79d46268ca84adec6bbb232e7bf8/src/components/accordion/README.md) in `material-addons`.
 
 ## Install
 
@@ -48,7 +48,7 @@ document.body.append(details.element);
 
 ## Web Component
 
-The element form is `<m-accordion-list>` from `material-addons/elements/accordion`, with its shadow styles in `material-addons/elements/css/accordion`. The legacy `<m-accordion>` element belongs to the expansion panel and stays unchanged.
+The element form is `<m-accordion-list>` from `material-addons/elements/accordion`, with its shadow styles in `material-addons/elements/css/accordion`.
 
 ```html
 <script type="module">

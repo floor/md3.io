@@ -53,7 +53,7 @@ const chevrons = ['end', 'start'] as const;
 const densities = ['0', '-1', '-2', '-3'] as const;
 
 export const ACCORDION_README_URL =
-  'https://github.com/floor/material-addons/blob/d86f28bc955c0049b2590e6b7742c0571150ee5d/src/components/accordion/README.md';
+  'https://github.com/floor/material-addons/blob/9a47dd80e43e79d46268ca84adec6bbb232e7bf8/src/components/accordion/README.md';
 
 export const accordionSectionRows: readonly AccordionRowConfig[] = [
   {

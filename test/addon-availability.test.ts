@@ -10,6 +10,7 @@ import { docSlugs } from '../src/server/content';
 import { elementMeta } from '../src/server/elements-meta';
 import { searchSite } from '../src/server/search';
 import { sitemapPages } from '../src/server/seo';
+import { componentSize } from '../src/server/sizes';
 
 const get = (path: string) => handleRequest(new Request(`http://localhost${path}`));
 
@@ -68,8 +69,9 @@ describe('optional add-on availability guard', () => {
       const overviewHtml = await overview.text();
       expect(overviewHtml).toContain('Accordion');
       expect(overviewHtml).toContain('no component-level conformance claim');
-      expect(overviewHtml).toContain('d86f28bc955c0049b2590e6b7742c0571150ee5d/src/components/accordion/README.md');
+      expect(overviewHtml).toContain('9a47dd80e43e79d46268ca84adec6bbb232e7bf8/src/components/accordion/README.md');
       expect(overviewHtml).toContain('<m-accordion-list');
+      expect(componentSize('accordion')?.addons).toBe('3.3.0');
       const developHtml = await develop.text();
       expect(developHtml).toContain('material-addons/components/accordion');
       expect(developHtml).toContain('m-accordion-list');

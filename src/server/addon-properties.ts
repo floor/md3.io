@@ -53,7 +53,7 @@ const stepper: PropertySection[] = [
     values: ['end', 'bottom'].map(placement => ({ label: placement, markup: pickup({ orientation: 'horizontal', 'label-placement': placement }) })), stack: true },
 ];
 
-// Accordion: Workshop details and Quarterly budget, from the README at d86f28bc9.
+// Accordion: Workshop details and Quarterly budget, from the README at 9a47dd80.
 const accordionStage = (attrs: Attributes, preset = 'compact') =>
   m('accordion-list', { 'data-accordion-preset': preset, ...attrs });
 const accordion: PropertySection[] = [
@@ -80,7 +80,7 @@ const team = [['AL', 'Ada Lovelace', 'Editor'], ['GH', 'Grace Hopper', 'Reviewer
 export const ADDON_NOTES: Partial<Record<string, ExpressiveNote>> = {
   accordion: {
     points: '<ul><li>Groups related sections in a table-shaped disclosure list with Drawer reveal motion.</li>'
-      + '<li>Use Accordion for a cohesive set of sections or expandable table rows; use an Expansion panel for standalone panels, or a List when items navigate or select without disclosing panels.</li>'
+      + '<li>Use Accordion for a cohesive set of sections or expandable table rows, or a List when items navigate or select without disclosing panels.</li>'
       + `<li>Material Design 3 has no dedicated Accordion component, so this add-on makes no component-level conformance claim (<a href="${ACCORDION_README_URL}">README</a>).</li>`
       + '<li>Composes core Drawer motion, state layers, ripple and outline-variant dividers with general Material tokens.</li></ul>',
     stage: accordionStage({ variant: 'surface', dividers: 'full' }, 'sections'),

@@ -12,8 +12,8 @@ this one is built from M3 parts (a [text field](text-field.md), an
 [icon button](icon-button.md)) and the
 [M3 color system](https://m3.material.io/styles/color/system/overview).
 
-From **material-addons**, checked against 3.2.0. Color picker is factory-only; the package's
-Accordion, Avatar, Skeleton and Stepper also have web components.
+From **material-addons**. Color picker is factory-only; Avatar, Skeleton and Stepper
+also have web components in 3.2.0, and Accordion adds one in 3.3.0.
 These examples use the vanilla factory, which works in any framework.
 
 ## Usage
