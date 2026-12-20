@@ -14,10 +14,9 @@ import type { ComponentSlug } from '../shared/components';
 import { registerPage } from './page-lifecycle';
 registerPage('catalog', (content, life) => {
   const modules: Record<ComponentSlug, () => Promise<{ define: (visual: Element) => void | (() => void) }>> = {
-    autocomplete: () => import('./catalog/autocomplete'),
+    accordion: () => import('./catalog/accordion'),
     avatar: () => import('./catalog/avatar'),
     colorpicker: () => import('./catalog/colorpicker'),
-    'expansion-panel': () => import('./catalog/expansion-panel'),
     form: () => import('./catalog/form'),
     skeleton: () => import('./catalog/skeleton'),
     stepper: () => import('./catalog/stepper'),

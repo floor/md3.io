@@ -12,8 +12,7 @@ import { Marked, Renderer, type Tokens } from 'marked';
 import hljs from 'highlight.js';
 import { renderExample } from './example-block';
 import { FRAMEWORKS } from '../shared/frameworks';
-import { addons, addonsPublic, isAddon } from '../shared/addons';
-import { addonAvailable } from './addon-availability';
+import { addons, addonsPublic, isAddon, retiredAddons } from '../shared/addons';
 import { components } from '../shared/components';
 import { isHiddenComponent, isHiddenPath, scaffoldPublic } from '../shared/visibility';
 import { withAccessibility } from './accessibility';
@@ -67,7 +66,7 @@ export const isGuide = (slug: string) => GUIDES.includes(slug);
 const markdownSlugs = (dir: string) => readdirSync(dir)
   .filter(name => name.endsWith('.md') && !name.startsWith('_'))
   .map(name => name.slice(0, -3));
-export const addonDocSlugs = markdownSlugs(addonDocsDir);
+export const addonDocSlugs: string[] = markdownSlugs(addonDocsDir).filter(slug => isAddon(slug));
 const addonDocuments = new Set(addonDocSlugs);
 /** A document's canonical URL and the markdown that backs it. */
 // A component's documentation is its Develop tab (and its Accessibility tab). A guide is under
@@ -93,6 +92,7 @@ export function movedDoc(path: string, framework: string | null = null): string 
   const match = /^\/docs\/(?:(components|addons|frameworks)\/)?([a-z0-9-]+)(\/|\.md)?$/.exec(path);
   if (!match) return null;
   const [, section, name, ending] = match;
+  if (section === 'addons' && retiredAddons.has(name!)) return '/addons/';
   const guide = section === 'frameworks' ? frameworkGuides.find(item => item.route === name)
     : name === 'frameworks' && !section && ending !== '.md' ? frameworkGuides.find(item => item.id === framework) : undefined;
   const slug = guide?.slug ?? (section === 'frameworks' ? '' : renamedDocs.get(name!) ?? name!);
@@ -196,7 +196,7 @@ export const guideGroups = [
   { label: 'Styles', items: stylesGuides },
   { label: 'Why material', items: [entry('why-material')] },
 ];
-export const addonDocGroup = { label: 'Add-ons', items: addonDocSlugs.filter(slug => addonAvailable(slug)).map(entry).sort((a, b) => a.name.localeCompare(b.name, 'en')) };
+export const addonDocGroup = { label: 'Add-ons', items: addonDocSlugs.map(entry).sort((a, b) => a.name.localeCompare(b.name, 'en')) };
 /** The components' documents, by group: their Develop tabs now, no longer Docs pages. */
 export const componentDocGroups = Object.entries(groups).map(([label, items]) => ({ label, items: items.filter(slug => slugs.has(slug) && !isHiddenComponent(slug)).map(entry) })).filter(group => group.items.length);
 /** Docs' own groups after the guides: none, an add-on's documentation is its own tabs (the owner, 2026-11-29). */

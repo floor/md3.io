@@ -1,5 +1,21 @@
-import type { VirtualListConfig } from 'material-addons/virtual-list';
 import { bool, choose, pick, range, section, toggle, type ComponentDefinition } from './types';
+
+/** One demo row: the Material row fields the factory draws, keyed by a stable id. */
+export interface VirtualListItem {
+  id: string;
+  headline: string;
+  supportingText?: string;
+}
+
+/** The factory's options besides its container, which only the live sites have. */
+export interface VirtualListOptions {
+  ariaLabel?: string;
+  variant?: 'standard' | 'segmented';
+  orientation?: 'vertical' | 'horizontal';
+  reverse?: boolean;
+  items?: VirtualListItem[];
+  item?: { height?: number; width?: number; gap?: number; striped?: boolean };
+}
 
 const variants = ['standard', 'segmented'] as const;
 const orientations = ['vertical', 'horizontal'] as const;
@@ -13,8 +29,6 @@ export const virtualListItems = (count: number) => Array.from({ length: count },
   const name = `${firstNames[index % firstNames.length]} ${lastNames[(index * 7) % lastNames.length]}`;
   return { id: `contact-${index + 1}`, headline: name, supportingText: `Contact ${index + 1} of ${count}` };
 });
-
-export type VirtualListOptions = Omit<VirtualListConfig, 'container'>;
 
 export const virtualListComponent: ComponentDefinition<VirtualListOptions> = {
   group: 'Add-ons', name: 'Virtual list', factory: 'createVirtualList', variable: 'list',

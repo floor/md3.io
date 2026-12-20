@@ -1,9 +1,9 @@
 import './carousel-engine';
 import { applyTheme } from './theme-sheets';
+import { createAccordion } from './optional-addons/accordion-factory';
+import { createVirtualList } from './optional-addons/virtual-list-factory';
 import { createAvatar } from 'material-addons/components/avatar';
-import { createAutocomplete } from 'material-addons/components/autocomplete';
 import { createColorPicker } from 'material-addons';
-import { createExpansionPanel } from 'material-addons/components/expansion-panel';
 import { createSkeleton } from 'material-addons/components/skeleton';
 import { wireStepperDemo } from '../shared/content/stepper-demo-runtime';
 import 'material/elements/css/button';
@@ -172,23 +172,21 @@ function create(state: ComponentState) {
   const message = (value: string) => { if (instance === generation) report(value); };
   const sync = (values: ComponentState) => { if (instance === generation) syncValues(values); };
   switch (slug) {
-    case 'autocomplete': return createAutocomplete({ ...components.autocomplete.config(state), onSelect: ({ text }) => message(`Selected ${text}`) });
+    case 'accordion': return createAccordion({
+      ...components.accordion.config(state),
+      onOpen: ({ id }) => message(`Opened ${id}`),
+      onClose: ({ id }) => message(`Closed ${id}`),
+      onSort: ({ key, direction }) => message(`Sorted by ${key} (${direction})`),
+    });
     case 'avatar': return createAvatar(components.avatar.config(state));
     case 'colorpicker': return createColorPicker(components.colorpicker.config(state));
-    case 'expansion-panel': return createExpansionPanel({ ...components['expansion-panel'].config(state), onChange: ({ open }) => message(open ? 'Panel expanded' : 'Panel collapsed') });
     case 'form': return createFormPreview(components.form.config(state), message);
     case 'virtual-list': {
-      // No element and no server rendering: a sized container the factory
-      // fills, loaded on demand so a package without it breaks nothing.
+      // No element and no server rendering: a sized container the factory fills.
       const container = document.createElement('div');
       container.style.height = '320px';
-      let destroyed = false;
-      let list: { destroy: () => void } | undefined;
-      void import('material-addons/virtual-list').then(({ createVirtualList }) => {
-        if (destroyed) return;
-        list = createVirtualList({ container, ...components['virtual-list'].config(state) });
-      }).catch(() => { /* The installed package has no Virtual list: the sized container stays. */ });
-      return { element: container, destroy: () => { destroyed = true; list?.destroy(); } };
+      const list = createVirtualList({ container, ...components['virtual-list'].config(state) });
+      return { element: container, destroy: () => list.destroy() };
     }
     case 'skeleton': return createSkeleton(components.skeleton.config(state));
     case 'stepper': {
