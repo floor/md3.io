@@ -46,6 +46,12 @@ export const DEFAULT_WEBHOOK_ROUTES: readonly WebhookRoute[] = [
     site: 'next.md3.io',
     command: ['/usr/bin/env', 'PREVIEW_LOCK_WAIT=1', '/bin/bash', '/home/floor/md3.io-next/scripts/preview-next.sh'],
   },
+  {
+    repo: 'floor/material-addons',
+    branch: 'next',
+    site: 'next.md3.io',
+    command: ['/usr/bin/env', 'PREVIEW_LOCK_WAIT=1', '/bin/bash', '/home/floor/md3.io-next/scripts/preview-next.sh'],
+  },
 ];
 
 /** Constant-time verification of GitHub's X-Hub-Signature-256 header against raw request bytes. */
