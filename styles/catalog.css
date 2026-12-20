@@ -174,7 +174,6 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 
 .catalog-visual--form { flex-direction: column; }
 .catalog-visual--form > .mtrl-form { width: min(100%, 280px); }
-.catalog-visual--expansion-panel > m-expansion-panel,
 .catalog-visual--skeleton > m-skeleton,
 .catalog-visual--stepper > m-stepper { width: min(100%, 320px); min-width: 0; }
 
