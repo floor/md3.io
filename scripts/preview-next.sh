@@ -136,7 +136,7 @@ fi
 
 addons_commit=$running_addons
 if [[ -d "${addons_clone:-}" ]]; then
-  if remote_addons=$(git ls-remote --exit-code https://github.com/floor/material-addons refs/heads/main) &&
+  if remote_addons=$(git ls-remote --exit-code https://github.com/floor/material-addons refs/heads/next) &&
     addons_head=$("$runtime" "$version_tool" addons "$addons_state" "$addons_clone" "${remote_addons%%$'\t'*}" "${DRY_RUN:-}"); then
     if blocked=$("$runtime" "$version_tool" addons-failure "$addons_failure" "$addons_head" "$next_sha" "$material_key") && [[ -z "$blocked" ]]; then
       addons_commit=$addons_head
@@ -144,7 +144,7 @@ if [[ -d "${addons_clone:-}" ]]; then
       echo "skip: material-addons $addons_head failed (${blocked:-state}); retaining the last good add-ons package" >&2
     fi
   else
-    echo 'Could not refresh material-addons main; using the last verified installation.' >&2
+    echo 'Could not refresh material-addons next; using the last verified installation.' >&2
   fi
 fi
 [[ "$addons_commit" = "$running_addons" ]] || action=build

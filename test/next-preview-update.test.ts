@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { fetchAddonsMain, readMaterialRecord, refreshMaterialRecord, requireOnAddonsMain } from '../scripts/material-next-ref';
+import { fetchAddonsNext, readMaterialRecord, refreshMaterialRecord, requireOnAddonsNext } from '../scripts/material-next-ref';
 import { addonsFailurePhase, previewDecision, previewSourceDecision, sourcePreviewVersion, writeAddonsFailure, writeSourceFailure } from '../src/server/preview-version';
 
 const sha = 'a'.repeat(40), other = 'b'.repeat(40);
@@ -188,8 +188,8 @@ test('a symlink cannot be used as a material failure marker', () => {
   expect(readFileSync(target, 'utf8')).toBe('untouched');
 });
 
-test('only full commits reachable from the approved add-ons main are eligible', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'addons-main-'));
+test('only full commits reachable from the approved add-ons next are eligible', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'addons-next-'));
   const git = (...args: string[]) => {
     const result = Bun.spawnSync(['git', ...args], { cwd: dir, stdout: 'pipe', stderr: 'pipe' });
     expect(result.exitCode, result.stderr.toString()).toBe(0);
@@ -198,16 +198,20 @@ test('only full commits reachable from the approved add-ons main are eligible', 
   const commit = (message: string) => git('-c', 'user.name=Preview test', '-c', 'user.email=preview@example.invalid',
     'commit', '--quiet', '--allow-empty', '-m', message);
   git('init', '--quiet');
-  commit('on main');
-  const main = git('rev-parse', 'HEAD');
-  git('update-ref', 'refs/remotes/origin/main', main);
-  commit('off main');
-  const offMain = git('rev-parse', 'HEAD');
-  expect(requireOnAddonsMain(dir, main)).toBe(main);
-  expect(() => requireOnAddonsMain(dir, main.slice(0, 8))).toThrow('full lowercase');
-  expect(() => requireOnAddonsMain(dir, offMain)).toThrow('outside material-addons main');
+  commit('on next');
+  const next = git('rev-parse', 'HEAD');
+  git('update-ref', 'refs/remotes/origin/next', next);
+  commit('off next');
+  const offNext = git('rev-parse', 'HEAD');
+  expect(requireOnAddonsNext(dir, next)).toBe(next);
+  expect(() => requireOnAddonsNext(dir, next.slice(0, 8))).toThrow('full lowercase');
+  expect(() => requireOnAddonsNext(dir, offNext)).toThrow('outside material-addons next');
+  // main alone is not the approved ref any more.
+  git('update-ref', '-d', 'refs/remotes/origin/next');
+  git('update-ref', 'refs/remotes/origin/main', next);
+  expect(() => requireOnAddonsNext(dir, next)).toThrow();
   git('remote', 'add', 'origin', 'https://github.com/floor/material');
-  expect(() => fetchAddonsMain(dir, main)).toThrow('approved origin');
+  expect(() => fetchAddonsNext(dir, next)).toThrow('approved origin');
 });
 
 test('add-ons and material failures are tracked independently', () => {
@@ -291,7 +295,7 @@ test('the installed add-ons tarball resolves its material peer to the verified s
 
 test('the preview probes build inputs independently and only records a healthy candidate', () => {
   const script = readFileSync('scripts/preview-next.sh', 'utf8');
-  expect(script).toContain('ls-remote --exit-code https://github.com/floor/material-addons refs/heads/main');
+  expect(script).toContain('ls-remote --exit-code https://github.com/floor/material-addons refs/heads/next');
   expect(script).toContain('[[ "$addons_commit" = "$running_addons" ]] || action=build');
   const stage = script.indexOf('stage=$(mktemp');
   const material = script.indexOf('if ! install_source_material', stage);

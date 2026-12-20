@@ -78,7 +78,7 @@ describe('GitHub webhook signature verification', () => {
 });
 
 describe('GitHub webhook routing table', () => {
-  test('maps md3.io main, md3.io next, and material next to the right sites', () => {
+  test('maps md3.io main, md3.io next, material next and material-addons next to the right sites', () => {
     const prod = matchWebhookRoute(DEFAULT_WEBHOOK_ROUTES, 'floor/md3.io', 'main');
     expect(prod?.site).toBe('md3.io');
     expect(prod?.passSha).toBe(true);
@@ -92,6 +92,11 @@ describe('GitHub webhook routing table', () => {
     const previewMaterial = matchWebhookRoute(DEFAULT_WEBHOOK_ROUTES, 'floor/material', 'next');
     expect(previewMaterial?.site).toBe('next.md3.io');
     expect(previewMaterial?.command.at(-1)).toContain('preview-next.sh');
+
+    const previewAddons = matchWebhookRoute(DEFAULT_WEBHOOK_ROUTES, 'floor/material-addons', 'next');
+    expect(previewAddons?.site).toBe('next.md3.io');
+    expect(previewAddons?.command.at(-1)).toContain('preview-next.sh');
+    expect(matchWebhookRoute(DEFAULT_WEBHOOK_ROUTES, 'floor/material-addons', 'main')).toBeNull();
 
     // Case-insensitive repo, exact branch
     expect(matchWebhookRoute(DEFAULT_WEBHOOK_ROUTES, 'Floor/MD3.io', 'main')?.site).toBe('md3.io');
