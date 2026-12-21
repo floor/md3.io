@@ -23,9 +23,10 @@ text-field:
   on change: save(value)
 ```
 
-`variant` is `filled` (the default) or `outlined`; `density: 'compact'` lowers the field from
-56 to 40dp. `type: 'multiline'` renders a `<textarea>`. Without a width from the page, a text
-field is 280dp wide; any width you give it, or a stretching layout, wins.
+`variant` is `filled` (the default), `outlined`, or `baseline`, the filled field with a line under
+it and 4dp top corners. `density: 'compact'` lowers the field from 56 to 40dp.
+`type: 'multiline'` renders a `<textarea>`. Without a width from the page, a text field is 280dp
+wide; any width you give it, or a stretching layout, wins.
 
 A multi-line field starts at the single-line height and grows with its content. `maxRows`
 caps that growth at a number of lines, and `rows` fixes the field at a number of lines from
@@ -83,8 +84,6 @@ text-field:
 
 ### Text field suggestions
 
-**New in Material 3.20 (unreleased).**
-
 Pass a local list of suggestions to a filled or outlined field of type `text`,
 `search`, `email`, `url` or `tel`. A string supplies both the label and the value.
 An object can set a different value or disable an option.
@@ -131,7 +130,7 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
 | `type` | `'text' \| 'password' \| 'email' \| 'number' \| 'tel' \| 'url' \| 'search' \| 'multiline'` | `'text'` | Input type; `multiline` renders a `<textarea>` |
-| `variant` | `'filled' \| 'outlined'` | `'filled'` | Container style |
+| `variant` | `'filled' \| 'outlined' \| 'baseline'` | `'filled'` | Container style |
 | `density` | `'default' \| 'compact'` | `'default'` | Field height: 56dp, or 40dp when compact (step `-4` on the `--mtrl-density` scale; type and 24dp icons stay unchanged) |
 | `label` | `string` | `undefined` | The floating label |
 | `controlLabelOnly` | `boolean` | `false` | Puts `ariaLabel` on the input alone, not on the wrapper too |
@@ -145,6 +144,8 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 | `rows` | `number` | `undefined` | Multi-line only: the fixed visible line count; the text scrolls inside beyond it (`rows` on `<m-text-field>`) |
 | `maxRows` | `number` | `undefined` | Multi-line only: the most lines the field grows to before it scrolls inside; ignored when `rows` is set (`max-rows` on `<m-text-field>`) |
 | `pattern` | `string` | `undefined` | The input's validation `pattern` |
+| `suggestions` | `(string \| { text, value?, disabled? })[]` | `undefined` | A local list of suggestions for a single-line field |
+| `filter` | `(row, query) => boolean` | `undefined` | Replaces the suggestions' case-insensitive substring match |
 | `autocomplete` | `string` | `undefined` | The input's `autocomplete` token |
 | `inputMode` | `'none' \| 'text' \| 'decimal' \| 'numeric' \| 'tel' \| 'search' \| 'email' \| 'url'` | `undefined` | The input's `inputmode` virtual-keyboard hint (`<m-text-field inputmode>`) |
 | `enterKeyHint` | `'enter' \| 'done' \| 'go' \| 'next' \| 'previous' \| 'search' \| 'send'` | `undefined` | The input's `enterkeyhint` key label (`<m-text-field enterkeyhint>`) |
@@ -182,7 +183,7 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 
 | Method | Parameters | Returns | Description |
 |--------|------------|---------|-------------|
-| `setVariant(variant)` / `getVariant()` | `variant: 'filled' \| 'outlined'` | `TextFieldComponent` / `'filled' \| 'outlined'` | The container style |
+| `setVariant(variant)` / `getVariant()` | `variant: 'filled' \| 'outlined' \| 'baseline'` | `TextFieldComponent` / `'filled' \| 'outlined' \| 'baseline'` | The container style |
 | `setDensity(density)` / `getDensity()` | `density: 'default' \| 'compact'` | `TextFieldComponent` / `string` | The field height |
 | `setLabel(text)` / `getLabel()` | `text: string` | `TextFieldComponent` / `string` | The floating label |
 
@@ -243,12 +244,12 @@ it holds a helper or a counter.
 The row is in the flow: a helper that wraps pushes what follows down, and a field without one
 is 56dp tall. Since mtrl 0.10 the label, input and slots are inside `__field`, not
 direct children of the root: CSS written as `.mtrl-text-field > .mtrl-text-field__input` now goes
-through the field, `.mtrl-text-field__field > …`. The filled indicator is
+through the field, `.mtrl-text-field__field > …`. The `baseline` variant's focused line is
 `.mtrl-text-field__field::before`.
 
 ```css
 .mtrl-text-field { }
-.mtrl-text-field--filled, .mtrl-text-field--outlined { }
+.mtrl-text-field--filled, .mtrl-text-field--outlined, .mtrl-text-field--baseline { }
 .mtrl-text-field--density-compact, .mtrl-text-field--multiline { }
 .mtrl-text-field--focused, .mtrl-text-field--empty, .mtrl-text-field--error, .mtrl-text-field--disabled { }
 .mtrl-text-field__field, .mtrl-text-field__input, .mtrl-text-field__label { }
@@ -260,9 +261,10 @@ through the field, `.mtrl-text-field__field > …`. The filled indicator is
 ```
 
 The label has no `--floating` class: it rises with the root's `--focused` and `--empty` classes
-and the input's own state. The outlined border is an `__outline` of three segments
-(`__outline-leading`, `__outline-notch`, `__outline-trailing`), whose notch is sized from the
-label and opened by `__outline--notched`. The icon inset is in the stylesheet. An affix's
+and the input's own state. The outlined border is an `__outline`, whose `__outline-notch` draws the
+whole ring, with the label inside it. The 3.16 compatibility stylesheet shows the other two
+segments, `__outline-leading` and `__outline-trailing`, and opens the notch around the label with
+`__outline--notched`. The icon inset is in the stylesheet. An affix's
 width is measured into `--mtrl-text-field-prefix-width` and `--mtrl-text-field-suffix-width`,
 which is why `updatePositions()` exists.
 
@@ -286,22 +288,23 @@ CSS:
 
 ## Measurements
 
-From `_text-field.scss` in material, which names no M3 token for them.
+From `_text-field.scss` in material, which names no M3 token for them, and measured in a browser
+with 3.21.1.
 
 | Attribute | Value | Source |
 |-----------|-------|--------|
 | Field height | 56dp | `.mtrl-text-field__input { height }` |
 | Field height, compact | 40dp | `--density-compact` (`--mtrl-density: -4`) |
-| Container corner | 4dp | `f.get-shape('extra-small')` |
-| Filled corner | 4dp, top only | the filled variant's `border-radius` |
-| Input padding | 13dp 16dp | `.mtrl-text-field__input { padding }` |
-| Filled input padding | 24dp 16dp 7dp | the filled variant's input rule |
+| Container corner | 16dp | `f.get-shape('large')` |
+| Container corner, `baseline` | 4dp, top only | the `--baseline` appearance |
+| Input padding | 24dp above, 16dp each side, 8dp below, the outlined border included | the `--filled` and `--outlined` input rules |
+| Input padding, `baseline` | 24dp above, 12dp each side, 7dp below and its 1dp line | the `--baseline` appearance |
 | Icon | 24dp | the leading and trailing icon rules |
 | Input padding beside an icon | 52dp | the `--with-leading-icon` and `--with-trailing-icon` input rules |
 | Input padding beside an affix | 16dp, plus the affix width and 2dp (the width is 32dp until measured) | `--with-prefix` and `--with-suffix`, `beside-affix` |
-| Active indicator | 1dp at rest, 2dp focused | the filled input's `border-bottom` and `.mtrl-text-field__field::before` |
+| Active indicator, `baseline` only | 1dp at rest, 2dp focused | the input's `border-bottom` and `.mtrl-text-field__field::before` |
 | Input type | Body Large | `m.typography('body-large')` |
-| Supporting text type | Body Small | `m.typography('body-small')` |
-| Supporting text row | 4dp above, 16dp each side | `TextFieldDefaults.supportingTextPadding` |
+| Supporting text type | Label Small; Body Small in `baseline` | `m.typography('label-small')` |
+| Supporting text row | 2dp above, 16dp each side; 4dp and 12dp in `baseline` | `.mtrl-text-field__supporting { padding }` |
 | Multiline height | Starts at 56dp (40dp compact) and grows with the content | the `--multiline` input rule |
 | Width, unsized | 280dp | Compose `TextFieldDefaults.MinWidth` |
