@@ -303,5 +303,5 @@ From `_text-field.scss` in material, which names no M3 token for them.
 | Input type | Body Large | `m.typography('body-large')` |
 | Supporting text type | Body Small | `m.typography('body-small')` |
 | Supporting text row | 4dp above, 16dp each side | `TextFieldDefaults.supportingTextPadding` |
-| Multiline minimum height | 100dp (84dp floor when compact) | the `--multiline` input rule |
+| Multiline height | Starts at 56dp (40dp compact) and grows with the content | the `--multiline` input rule |
 | Width, unsized | 280dp | Compose `TextFieldDefaults.MinWidth` |

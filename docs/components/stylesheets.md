@@ -60,7 +60,7 @@ already bring that one; the small sheet is then only extra.
 | `material/styles/utilities` | The utility classes |
 | `material/styles/<component>` | One component, with what it depends on |
 | `material/styles` | The standard components, typography, and the twelve themes with their contrast levels |
-| `material/styles/m` | The baseline, high contrast, element and pre-upgrade CSS under the `m-` prefix |
+| `material/styles/m` | The main sheet under the `m-` prefix, with the baseline and high contrast themes under `--m-*` |
 | `material/elements/styles-m` | The element stylesheets under the `m-` prefix, after the element stylesheets |
 
 - **One base per page.** `base` works everywhere. A page of web components only can take `base-elements`, since each
@@ -72,9 +72,10 @@ already bring that one; the small sheet is then only extra.
 
 ## The `m-` prefix
 
-Every class and token above carries the `mtrl-` prefix (`.mtrl-button`, `--mtrl-sys-color-primary`).
-That prefix is deprecated: in 4.0 the default becomes `m-` (`.m-button`, `--m-sys-color-primary`).
-Nothing breaks until then, and a page can opt in now in either of two ways.
+Apart from the last two rows, every class and token above carries the `mtrl-` prefix
+(`.mtrl-button`, `--mtrl-sys-color-primary`). That prefix is deprecated: in 4.0 the default
+becomes `m-` (`.m-button`, `--m-sys-color-primary`). Nothing breaks until then, and a page can
+opt in now in either of two ways.
 
 For the elements, import the `m-` sheet after the element stylesheets:
 
@@ -90,12 +91,13 @@ import { setPrefix } from 'material/core';
 setPrefix('m');
 ```
 
-Setting it after the first component exists throws. `material/styles/m` holds the baseline, the
-high contrast sheets, the element CSS and the pre-upgrade CSS under `--m-*`. A theme compiled with
-Sass takes the prefix from its configuration (`$prefix: "m"`, see [Theming](theming.md#sass-configuration));
-the ready-made theme files keep the default prefix, and `preupgradeStyles()` follows the active one.
-Server rendering with inline styles, the default, emits `m-` CSS; link mode serves the `mtrl-`
-stylesheets and throws when the prefix has been changed.
+Setting it after the first component exists throws. `material/styles/m` is the main sheet under
+`--m-*`, the baseline and high contrast themes included; the pre-upgrade CSS is not in it, and
+follows the prefix set in code through `preupgradeStyles()`. A theme compiled with Sass takes the
+prefix from its configuration (`$prefix: "m"`, see [Theming](theming.md#sass-configuration));
+the ready-made theme files keep the default prefix. Server rendering with inline styles, the
+default, emits `m-` CSS; link mode serves the `mtrl-` stylesheets and throws when the prefix has
+been changed.
 
 ## Your CSS wins
 
