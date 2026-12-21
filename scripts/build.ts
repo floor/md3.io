@@ -25,14 +25,12 @@ if (!materialOnly || !hasPhotoMaps) {
   if (photos.exitCode !== 0) process.exit(1);
 }
 const options = { outdir, naming: { entry: '[name].[ext]', chunk: 'chunk-[hash].[ext]' }, target: 'browser', splitting: true, minify: true, sourcemap: 'external' } as const;
-// A single lifecycle registry is shared even by independently bundled page entries.
-// Keeping the catalog and material-panel groups separate avoids pulling their full
-// component tables into other pages' initial chunks.
+// Every page script is bundled together, so material is there once: in separate groups each had its own copy, and a page
+// that used two of them loaded both and found its elements "already defined by another script".
+// The lifecycle registry stays a file of its own.
 const groups = [
   ...(!materialOnly || !existsSync(resolve(outdir, 'page-lifecycle.js')) ? [['page-lifecycle']] : []),
-  ['site', 'playground', 'preview', 'styles', 'styles-frame', 'theme-app', 'colour-lab', 'specs'],
-  ['playground-material'],
-  ['catalog'],
+  ['site', 'playground', 'preview', 'styles', 'styles-frame', 'theme-app', 'colour-lab', 'specs', 'playground-material', 'catalog'],
 ];
 for (const names of groups) {
   const result = await Bun.build({ ...options,

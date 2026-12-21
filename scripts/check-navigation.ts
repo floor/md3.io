@@ -58,7 +58,8 @@ try {
     page.setDefaultTimeout(12000);
     const errors: string[] = [];
     page.on('pageerror', error => errors.push(error.message));
-    page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+    // An element "already defined by another script" is a second copy of material on the page: a warning, and a fault here.
+    page.on('console', message => { if (message.type() === 'error' || message.text().includes('is already defined by another script')) errors.push(message.text()); });
     await page.goto(href('/components/button/'));
     await settled(page);
     await page.locator(RAIL_DRAWER + ':defined').waitFor();
