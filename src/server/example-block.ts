@@ -19,7 +19,7 @@
 // A component without an element renders in Vanilla only, with a note.
 import hljs from 'highlight.js';
 import { components, isComponent, optInFactories } from '../shared/components';
-import { appName, appRef, FRAMEWORKS, frameworkCode, handlerCall, isField, type ExampleAction, type ExampleHandler, type ExampleStep, type Framework } from '../shared/frameworks';
+import { appName, appRef, FRAMEWORKS, frameworkCode, handlerCall, isField, rangeExpression, type ExampleAction, type ExampleHandler, type ExampleStep, type Framework } from '../shared/frameworks';
 import { elementMeta } from './elements-meta';
 import { codeLabel, componentName, escapeHTML } from './content';
 
@@ -93,6 +93,9 @@ export function parseExample(source: string): ExampleBlock {
 /** A value as vanilla code: single quotes, and short objects on one line. */
 function vanillaValue(value: unknown, indent = ''): string {
   if (appName(value)) return appName(value)!;
+  // An evenly spaced number list is the expression that builds it, as in every other framework.
+  const range = rangeExpression(value);
+  if (range) return range;
   if (typeof value === 'string') return `'${value.replaceAll('\\', '\\\\').replaceAll("'", "\\'").replaceAll('\n', '\\n')}'`;
   if (Array.isArray(value) || isRecord(value)) {
     const inner = `${indent}  `;

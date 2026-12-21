@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { elementMeta } from '../src/server/elements-meta';
+import { exampleCode } from '../src/server/example-block';
 import { frameworkCode, rangeExpression } from '../src/shared/frameworks';
 
 const seq = (start: number, step: number, length: number) => Array.from({ length }, (_, i) => start + i * step);
@@ -58,5 +59,11 @@ describe('an evenly spaced list in each framework', () => {
     const html = code('html');
     expect(html).toContain('scrollField.values = Array.from({ length: 24 }, (_, i) => i + 1);');
     expect(html).not.toContain('values="1,2,3');
+  });
+
+  test('Vanilla passes the expression to the factory', () => {
+    const vanilla = exampleCode({ slug: 'scroll-fields', config: { label: 'Calories', values: seq(100, 10, 81), value: '100' }, handlers: [], actions: [] }).code.vanilla!;
+    expect(vanilla).toContain('values: Array.from({ length: 81 }, (_, i) => 100 + i * 10)');
+    expect(vanilla).not.toContain('100, 110');
   });
 });
