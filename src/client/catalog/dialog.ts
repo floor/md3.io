@@ -4,6 +4,7 @@
 // the Alarm sound row, Cancel leaves it, and the row opens the dialog again on that sound.
 import 'material/elements/css/dialog';
 import 'material/elements/css/button';
+import 'material/elements/css/icon-button';
 import { registerStyles } from 'material/elements';
 import createDialog from 'material/components/dialog';
 import createRadios from 'material/components/radios';
@@ -124,7 +125,7 @@ const dialogSurface = (config: DialogConfig = {}, sized = false) => {
   return { element: host, destroy: () => { active = false; cancelAnimationFrame(frame); clearTimeout(timer); current?.destroy(); } };
 };
 
-const styles = ['progress', 'button', 'divider', 'dialog', 'radios', 'text-field', 'select', 'catalog-dialog', SETTLE_STYLES];
+const styles = ['progress', 'button', 'icon-button', 'divider', 'dialog', 'radios', 'text-field', 'select', 'catalog-dialog', SETTLE_STYLES];
 export const define = (): void => {
   // The glance's alarm screen has a switch (Snooze); the dialog's content, radios.
   defineSwitch();

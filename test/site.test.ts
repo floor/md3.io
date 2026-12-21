@@ -1,6 +1,6 @@
 import { isHiddenComponent } from '../src/shared/visibility';
 import { describe, expect, test } from 'bun:test';
-import { mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { handleRequest } from '../server';
 import { ELEMENT_CSS } from '../src/server/assets';
@@ -752,6 +752,25 @@ test('scripts and stylesheets are the hashed files from the manifest', async () 
   const map = JSON.parse(/<script type="importmap">(.*?)<\/script>/.exec(preview)![1]!) as { imports: Record<string, string> };
   expect(map.imports['/dist/preview.js']).toBe(manifest['/dist/preview.js']);
   expect(preview.indexOf('type="importmap"')).toBeLessThan(preview.indexOf('type="module"'));
+});
+
+// A component can start to use another one in a material release: its style module says so.
+test('a playground frame links every stylesheet material brings with the component, before it', async () => {
+  const wrong: string[] = [];
+  for (const slug of componentSlugs) {
+    const html = await (await get(`/preview/${slug}/`)).text();
+    const linked = [...html.matchAll(/href="\/dist\/material\/styles\/([a-z-]+)\.[a-f0-9]*\.?css/g)].map(match => match[1]!);
+    for (const [index, name] of linked.entries()) {
+      const module = resolve(import.meta.dir, `../dist/material/styles/${name}.js`);
+      if (!existsSync(module)) continue;
+      for (const [, needs] of readFileSync(module, 'utf8').matchAll(/import "\.\/([a-z-]+)\.js"/g)) {
+        const at = linked.indexOf(needs!);
+        if (at < 0 || at > index) wrong.push(`${slug}: ${name} needs ${needs}`);
+      }
+    }
+    if (new Set(linked).size !== linked.length) wrong.push(`${slug}: a sheet linked twice`);
+  }
+  expect(wrong).toEqual([]);
 });
 
 describe('drawer files scenario', () => {
