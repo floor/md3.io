@@ -193,7 +193,8 @@
     "example": "dialog:\n  title: Delete the album?\n  content: Its 24 photos stay in your library.\n  buttons:\n    - { text: Keep, variant: text }\n    - { text: Delete, variant: text }",
     "points": [
       "Give `ariaLabel` when there is no title.",
-      "A click outside the dialog closes it too. `closeOnOverlayClick` and `closeOnEscape` turn each off."
+      "A click outside the dialog closes it too. `closeOnOverlayClick` and `closeOnEscape` turn each off.",
+      "An element you name in `aria-describedby` must be inside the dialog. While a modal dialog is open the rest of the page is inert, and inert text can be left out of the description."
     ]
   },
   "targets": {
