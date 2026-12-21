@@ -120,10 +120,11 @@ function initRailDrawer(rail: HTMLElement, life: PageLifecycle) {
     if (!sameSection) {
       const rows = document.createElement('template');
       rows.innerHTML = section.rows;
+      // Before the new rows: after them, the browser lays them all out to scroll.
+      if (drawerPanel.dataset.section) drawerPanel.scrollTop = 0;
       drawer.setAttribute('aria-label', section.label);
       drawer.replaceChildren(rows.content);
       drawerPanel.dataset.section = href;
-      drawerPanel.scrollTop = 0;
     }
     const existingBtn = wrap.querySelector<HTMLElement>('.site-drawer__expand-all');
     const existingTip = wrap.querySelector<HTMLElement>('m-tooltip[for="site-rail-drawer-expand-all"]');
@@ -154,7 +155,7 @@ function initRailDrawer(rail: HTMLElement, life: PageLifecycle) {
     const marked = rowsHrefs.includes(here) ? here : rowsHrefs.filter(href => href !== '/' && here.startsWith(href)).sort((a, b) => b.length - a.length)[0] ?? here;
     if (drawer.value !== marked) {
       // Moving the selection must not move the list the person is looking at.
-      const top = drawerPanel.scrollTop;
+      const top = sameSection ? drawerPanel.scrollTop : 0;
       drawer.value = marked;
       if (sameSection) {
         drawerPanel.scrollTop = top;
