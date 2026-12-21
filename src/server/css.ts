@@ -14,26 +14,31 @@ const shell = ['tokens', 'shell', 'navigation', 'ui', 'content', 'syntax', 'mtrl
 const catalog = [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'component-list', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'mtrl:tooltip'] as const;
 // A component page's hero shows its overview card's scene: the catalog's pre-upgrade and
 // visual rules come too.
-const materialPanel = [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'component-list', 'playground-material', 'preupgrade', 'catalog', 'mtrl:icon-button', 'mtrl:menu', 'component:playground', 'mtrl:tooltip'] as const;
+const materialPanel = [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'component-list', 'playground-material', 'preupgrade', 'catalog', 'component-pages', 'mtrl:icon-button', 'mtrl:menu', 'component:playground', 'mtrl:tooltip'] as const;
+
+// The home page's own elements, and the drawer a phone's menu button opens: material's pre-upgrade rules for these only
+// (test/css.test.ts holds the list against the page). Every element's together are 57 KB, for a page that waits for its sheet.
+export const homeElements = ['button', 'button-group', 'card', 'drawer', 'fab-menu', 'icon-button', 'loading-indicator', 'navigation-rail', 'progress', 'split-button', 'toolbar', 'tooltip', 'top-app-bar'] as const;
 
 export const stylesheetBundles = {
   'docs-figures': ['mtrl-tokens', 'roboto', 'mtrl:menu', 'component:playground', 'docs-figures', 'mtrl:tooltip'],
   // homepage.css sits between syntax.css and site.css, as the home page's links did.
-  // The home's calls to action are material's buttons (links with its button classes).
+  // The home's calls to action are material's buttons (links with its button classes). A code
+  // block's copy button is material's icon button, made by the page's script (src/client/site).
   // The Expressive carousel's cards are the catalog's (catalog.css, their live visuals).
-  home: [...shell, 'homepage', 'site', 'search', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'mtrl:card'],
+  home: [...shell, 'homepage', 'site', 'search', ...homeElements.map(name => `preupgrade:${name}` as const), 'catalog', 'mtrl:button', 'mtrl:icon-button', 'mtrl:card'],
   // Docs, a component playground, and every other page: the shell, without the homepage.
   'get-started': [...shell, 'site', 'component:navigation-tabs', 'search', 'preupgrade', 'get-started', 'mtrl:card', 'mtrl:icon-button', 'mtrl:menu'],
   page: [...shell, 'site', 'component:navigation-tabs', 'search', 'mtrl:icon-button'],
   // The specs matrix (src/server/specs.ts).
-  specs: [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'vlist', 'specs'],
+  specs: [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'component-pages', 'mtrl:button', 'mtrl:icon-button', 'vlist', 'specs'],
   'material-panel': materialPanel,
   'addon-panel': [...materialPanel, 'mtrl:list', 'addons:styles'],
-  'component-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'component:playground', 'mtrl:tooltip'],
+  'component-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'component-pages', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'component:playground', 'mtrl:tooltip'],
   // An add-on's Overview, Develop and Accessibility: a component tab's sheets, with the add-ons' own.
-  'addon-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'mtrl:list', 'component:playground', 'addons:styles', 'mtrl:tooltip'],
+  'addon-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'component-pages', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'mtrl:list', 'component:playground', 'addons:styles', 'mtrl:tooltip'],
   // A component's specs matrix: the component pages' layout, with the matrix's sheet.
-  'specs-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'component:playground', 'specs', 'mtrl:tooltip'],
+  'specs-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'component-pages', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'component:playground', 'specs', 'mtrl:tooltip'],
   // Add-on visuals that use factories need their light-DOM styles.
   catalog,
   'addons-catalog': [...catalog, 'mtrl:button', 'mtrl:text-field', 'mtrl:listbox', 'mtrl:list', 'addons:styles'],
@@ -78,6 +83,7 @@ export function mtrlTokens(css = readFileSync(resolve(root, 'node_modules/materi
 
 const fileFor = (name: string) => name === 'preupgrade'
   ? resolve(root, 'node_modules/material/dist/elements/preupgrade.css')
+  : name.startsWith('preupgrade:') ? resolve(root, 'node_modules/material/dist/elements/preupgrade', `${name.slice(11)}.css`)
   : name.startsWith('mtrl:') ? resolve(root, 'node_modules/material/dist/styles', `${name.slice(5)}.css`)
   : name === 'vlist' ? resolve(root, 'node_modules/vlist/dist/vlist.css')
   : name === 'addons:styles' ? resolve(root, 'node_modules/material-addons/dist/styles.css')
