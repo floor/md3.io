@@ -113,6 +113,9 @@ describe('opt-in preview responses', () => {
       const home = await (await handler(request('/'))).text(), start = await (await handler(request('/get-started/'))).text();
       expect(home).toContain(`content="material ${version}; next 123abcd"`);
       expect(home).toContain(`aria-label="Preview ${version}"`);
+      expect(home).toContain(`>${releaseVersion('latest')}</m-button>`);
+      expect(home).toMatch(/<m-button[^>]*aria-label="Stable \d+\.\d+\.\d+"/);
+      expect(home).toMatch(/<m-button[^>]*aria-label="Preview 99\.18"/);
       for (const written of [/<div class="hero__release"[^]*?<\/m-toolbar>/.exec(home), /<m-chips[^>]*hero__release[^]*?<\/m-chips>/.exec(start)]) {
         expect(written?.[0]).toContain('99.18');
         expect(written?.[0]).not.toContain('99.18.0');

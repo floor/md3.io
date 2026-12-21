@@ -106,10 +106,10 @@ const heroReleaseToolbar = (): string => {
   const current = preview ? 'next' : 'latest';
   const buttons = offeredReleases().map(({ id, icon }) => {
     const version = switchVersion(id, id === 'next' && preview ? previewNumber(preview.version, releaseVersion('latest')) : releaseVersion(id));
-    const name = [id === 'latest' ? 'Stable' : 'Preview', version].filter(Boolean).join(' ');
-    // The preview button shows its version alone, without the word (the owner, 2026-12-09).
-    const text = id === 'next' && version ? version : name;
-    return renderElement('m-button', { variant: id === current ? 'tonal' : 'text', size: 'xs', icon: readFileSync(resolve(root, `icons/${icon}.svg`), 'utf8').trim(), 'data-release': id, ...(id === current ? { 'data-current': '', 'aria-current': 'page' } : {}) }, escapeHtml(text), renderStyles).replace('shadowrootdelegatesfocus="">', () => `shadowrootdelegatesfocus=""><style data-even>.mtrl-button--icon{padding-inline:12px!important}</style>`);
+    const word = id === 'latest' ? 'Stable' : 'Preview';
+    // Each button shows its icon and its number alone (the owner, 2026-12-09 and 2026-12-21); the word stays in its accessible name.
+    const text = version ?? word, name = [word, version].filter(Boolean).join(' ');
+    return renderElement('m-button', { variant: id === current ? 'tonal' : 'text', size: 'xs', icon: readFileSync(resolve(root, `icons/${icon}.svg`), 'utf8').trim(), 'aria-label': name, 'data-release': id, ...(id === current ? { 'data-current': '', 'aria-current': 'page' } : {}) }, escapeHtml(text), renderStyles).replace('shadowrootdelegatesfocus="">', () => `shadowrootdelegatesfocus=""><style data-even>.mtrl-button--icon{padding-inline:12px!important}</style>`);
   }).join('');
   return `<div class="hero__release" data-site-release="${current}">${evenToolbar(renderElement('m-toolbar', { variant: 'floating', 'aria-label': 'Release site' }, 'HERO_RELEASE_ACTIONS', renderStyles)).replace('HERO_RELEASE_ACTIONS', () => buttons)}${EVEN_TOOLBAR_SCRIPT}</div>`;
 };

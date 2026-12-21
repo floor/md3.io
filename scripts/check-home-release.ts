@@ -33,7 +33,8 @@ try {
         assert.deepEqual(state.shown, [expected], `${where} (${when}): the install command shown is ${state.shown.join(', ') || 'none'}`);
       }
       const label = (await page.locator('.hero__release [data-release="latest"]').innerText()).trim();
-      assert.match(label, /^Stable( \d+\.\d+\.\d+)?$/, `${where}: the Stable button reads ${label}`);
+      assert.match(label, /^(\d+\.\d+\.\d+|Stable)$/, `${where}: the Stable button reads ${label}`);
+      assert.equal(await page.locator('.hero__release').getByRole('button', { name: /^Stable( \d+\.\d+\.\d+)?$/ }).count(), 1, `${where}: the Stable button's accessible name keeps the word`);
       await context.close();
     }
   }
