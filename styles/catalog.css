@@ -591,8 +591,9 @@ m-accordion-list[layout="table"] { min-height: 220px; }
 .property-app.property-app--downloads > m-segmented-button { display: grid; margin: 0 16px; }
 .property-app.property-app--downloads > m-list { margin: 0 16px; }
 .property-app.property-app--carousel { display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding-top: 16px; }
-/* Its height is the screen's setting, on the element (carouselScreen). */
-.property-app.property-app--carousel > m-carousel { flex: none; margin: 0 16px; }
+/* As wide as the screen: its own 16dp padding puts its photos under the title's edge (the owner, 2026-12-21).
+   Its height is the screen's setting, on the element (carouselScreen). */
+.property-app.property-app--carousel > m-carousel { flex: none; }
 .property-app.property-app--carousel > .property-app__actions { display: flex; justify-content: flex-end; margin: 0 16px; }
 .property-app.property-app--carousel > h3 { margin: 16px 16px 0; font: 400 22px/28px var(--font-sans); letter-spacing: 0; color: var(--mtrl-sys-color-on-surface); }
 .property-app.property-app--usage { display: flex; flex-direction: column; align-items: stretch; gap: 12px; padding: 8px 16px 0; }

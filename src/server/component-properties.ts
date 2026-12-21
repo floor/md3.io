@@ -226,8 +226,8 @@ function carouselScreen(slug: string, settings: Record<string, unknown>, below: 
     + below.code + `\ndocument.body.append(${['carousel.element', ...below.parts].join(', ')});\n`);
   // Its width on the element: the server lays its items out at the width it is written (material/ssr, the carousel's
   // authored-width preview), so the first paint is the upgraded one (the owner, 2026-12-17: the header's photos moved
-  // on load). The phone's screen, less its 8px frame each side and the carousel's 16px margins (catalog.css).
-  const width = frame?.frame === 'phone' && frame.width ? frame.width - 2 * 8 - 2 * 16 : 0;
+  // on load). The phone's screen, less its 8px frame each side.
+  const width = frame?.frame === 'phone' && frame.width ? frame.width - 2 * 8 : 0;
   return { config, vanilla, markup: `<div class="property-app property-app--carousel">${markup.replace(/ style="[^"]*"/, ` style="${width ? `width: ${width}px; ` : ''}height: ${height}px"`)}${below.markup}</div>` };
 }
 /** A figure drawn by a catalog script (src/client/catalog), from its code's options; its scene is what is no option. */
