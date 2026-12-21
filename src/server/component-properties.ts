@@ -339,7 +339,7 @@ const elementOf = (slug: string, settings: Record<string, unknown>): { markup: s
     if (selector?.startsWith('#')) selector = `${new RegExp(`<([a-z-]+)(?=[^>]* id="${selector.slice(1)}")`).exec(markup)?.[1] ?? selector}[id="${selector.slice(1)}"]`;
     const match = selector ? /^([a-z-]+)((?:\[[\w-]+="[^"]*"\])*)(?::nth-of-type\((\d+)\))?$/.exec(selector) : null;
     if (selector && !match) throw new Error(`${slug}: no place for ${attribute.slice(0, 30)} (${selector})`);
-    const tag = match ? new RegExp(`<${match[1]}(?=[\\s>])${[...match[2]!.matchAll(/\[([^\]]+)\]/g)].map(([, part]) => `(?=[^>]* ${part!.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`).join('')}`) : new RegExp(`<m-${slug}(?=[\\s>])`);
+    const tag = match ? new RegExp(`<${match[1]}(?=[\\s>])${[...match[2]!.matchAll(/\[([^\]]+)\]/g)].map(([, part]) => `(?=[^>]* ${part!.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`).join('')}`) : new RegExp(`<${/^<([a-z-]+)/.exec(markup)?.[1] ?? `m-${slug}`}(?=[\\s>])`);
     if (!tag.test(markup)) throw new Error(`${slug}: ${selector ?? 'its element'} is not in its code`);
     let nth = Number(match?.[3] ?? 1);
     markup = markup.replace(new RegExp(tag, 'g'), open => --nth === 0 ? `${open} ${attribute}` : open);
@@ -347,6 +347,18 @@ const elementOf = (slug: string, settings: Record<string, unknown>): { markup: s
   for (const line of script.split('\n')) {
     const set = /^\s*\w+(?:\.querySelector\('([^']+)'\))?\.setAttribute\('([\w-]+)', (\w+)\);/.exec(line);
     if (set) add(set[1], `${set[2]}="${escape(iconConstants.get(set[3]!) ?? '')}"`);
+    // An evenly spaced list the code sets as a property (frameworks.ts): the drawn figure keeps
+    // it as the attribute the server draws from, with the same values the expression builds.
+    const ranged = /^\s*\w+(?:\.querySelector\('([^']+)'\))?\.([\w-]+) = Array\.from\(\{ length: (\d+) \}, \(_, i\) => (.+)\);$/.exec(line);
+    if (ranged) {
+      const step = /^i \* (-?[\d.]+)$/.exec(ranged[4]!);
+      const from = /^i(?: \+ (-?[\d.]+)| - ([\d.]+))?$/.exec(ranged[4]!);
+      const scaled = /^(-?[\d.]+) \+ i \* (-?[\d.]+)$/.exec(ranged[4]!);
+      const start = scaled ? Number(scaled[1]) : from ? Number(from[1] ?? (from[2] ? -Number(from[2]) : 0)) : 0;
+      const by = scaled ? Number(scaled[2]) : step ? Number(step[1]) : 1;
+      const values = Array.from({ length: Number(ranged[3]) }, (_, i) => start + i * by);
+      add(ranged[1], `${ranged[2]}="${values.join(',')}"`);
+    }
     if (/^\s*\w+\.indeterminate = true;/.test(line)) add(undefined, 'data-indeterminate');
   }
   return { config, markup };
