@@ -17,7 +17,7 @@ describe('the material v3.21.0 owned-keys token export', () => {
     expect(family).toHaveLength(37);
     const hash = createHash('sha256');
     for (const file of family) hash.update(readFileSync(new URL(file, dir)));
-    expect(hash.digest('hex')).toBe('24775b035505bd82739525e8eccc798afad645a651d510091aad18b5aea2bc7f');
+    expect(hash.digest('hex')).toBe('9912737e80308248bb6dcc4352a1b42acb63d58daa588578561754781a31e41c');
     expect(files).not.toContain('select-family.json');
     expect(files).not.toContain('bottom-app-bar-family.json');
     expect(files).not.toContain('buttons-family-all.json');
