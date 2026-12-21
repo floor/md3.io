@@ -14,7 +14,7 @@ describe('stylesheets', () => {
     const ui = minifyCss(readFileSync(resolve(import.meta.dir, '../styles/ui.css'), 'utf8'));
     expect(ui).not.toContain('/*');
     expect(ui).toContain('.ui-card');
-    expect(ui).toContain('viewBox="0 0 24 24"');
+    expect(ui).toContain("viewBox='0 0 24 24'");
     expect(minifyCss(readFileSync(resolve(import.meta.dir, '../styles/site.css'), 'utf8'))).toContain("content:''");
     const search = minifyCss(readFileSync(resolve(import.meta.dir, '../styles/search.css'), 'utf8'));
     // `.search-overlay .search-overlay__place` is a descendant. Dropping the space would match nothing.
@@ -43,7 +43,7 @@ describe('stylesheets', () => {
   test('each page bundle is that page\'s old links, in that order, minified', () => {
     const home = bundleCss('home');
     expect(home).not.toMatch(/\/\*(?!\!)/);
-    const order = ['Google Sans', '.skip-link', '.ui-card', '.doc-install', '.hljs-keyword', '.hero__tagline', '.header__mark', '.header__search'];
+    const order = ['Google Sans', '.skip-link', '.ui-btn', '.doc-install', '.hljs-keyword', '.hero__tagline', '.header__mark', '.header__search'];
     order.reduce((prev, needle) => { const index = at(home, needle); expect(index).toBeGreaterThan(prev); return index; }, -1);
     // The home's Expressive cards are the catalog's live cards (catalog.css), after the site's sheets. The rule itself:
     // site.css names `.catalog-visual--pattern` (the pattern gallery's playground), earlier in the bundle.
@@ -54,15 +54,15 @@ describe('stylesheets', () => {
     expect(page).toContain('.site-drawer::part(sheet)');
     expect(page).not.toContain('.mtrl-drawer__item{display:flex');
     expect(page).not.toContain('Roboto-latin-wght.woff2');
-    // .hero__tagline also lives in site.css. .hero__frameworks is homepage.css only.
-    expect(page).not.toContain('.hero__frameworks');
-    expect(home).toContain('.hero__frameworks');
+    // .hero__tagline also lives in site.css. .home-hero__visual is homepage.css only.
+    expect(page).not.toContain('.home-hero__visual');
+    expect(home).toContain('.home-hero__visual');
 
     const catalog = bundleCss('catalog');
     // "Roboto" also appears in the token font stack. The self-hosted file is roboto.css only.
     const catalogOrder = ['.site-drawer::part(sheet)', '.header__search', 'Roboto-latin-wght.woff2', 'm-button:not(:defined)', '.catalog-visual{'];
     catalogOrder.reduce((prev, needle) => { const index = at(catalog, needle); expect(index).toBeGreaterThan(prev); return index; }, -1);
-    expect(catalog).not.toContain('.hero__frameworks');
+    expect(catalog).not.toContain('.home-hero__visual');
 
     const styles = bundleCss('styles');
     expect(at(styles, '.header__search')).toBeLessThan(at(styles, '.styles-page'));
