@@ -14,6 +14,7 @@ const { bundleCss, stylesheetBundles } = await import(resolve(root, 'src/server/
 const { installedOptionalAddons, OPTIONAL_ADDON_ENTRIES, resolveAddonsDir } = await import(resolve(root, 'src/shared/addon-availability.ts')) as typeof import('../src/shared/addon-availability');
 const availableAddons = [...installedOptionalAddons(resolveAddonsDir(root))];
 const hasAccordion = availableAddons.includes('accordion');
+const hasVirtualList = availableAddons.includes('virtual-list');
 const outdir = resolve(root, 'dist');
 await mkdir(outdir, { recursive: true });
 // Build content-hashed local AVIF/WebP/JPEG photos before bundling client scripts
@@ -57,6 +58,14 @@ for (const names of groups) {
         build.onResolve({ filter: /(?:^|\/)optional-addons\/accordion-element$/ }, () => ({ path: 'accordion-element', namespace: 'optional-addons' }));
         build.onLoad({ filter: /^accordion-element$/, namespace: 'optional-addons' }, () => ({
           contents: `import 'material-addons/elements/css/accordion';\nexport { defineAccordionList } from 'material-addons/elements/accordion';\n`,
+          loader: 'js',
+          resolveDir: root,
+        }));
+      }
+      if (hasVirtualList) {
+        build.onResolve({ filter: /(?:^|\/)optional-addons\/virtual-list-factory$/ }, () => ({ path: 'virtual-list-factory', namespace: 'optional-addons' }));
+        build.onLoad({ filter: /^virtual-list-factory$/, namespace: 'optional-addons' }, () => ({
+          contents: `export { createVirtualList } from 'material-addons/virtual-list';\n`,
           loader: 'js',
           resolveDir: root,
         }));

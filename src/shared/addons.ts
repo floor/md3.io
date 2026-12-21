@@ -4,6 +4,7 @@ import { formComponent } from './content/form';
 import { skeletonComponent } from './content/skeleton';
 import { stepperComponent } from './content/stepper';
 import { avatarComponent } from './content/avatar';
+import { virtualListComponent } from './content/virtual-list';
 import { isOptionalAddonAvailable } from './addon-availability';
 
 const allAddons = {
@@ -13,6 +14,7 @@ const allAddons = {
   form: formComponent,
   skeleton: skeletonComponent,
   stepper: stepperComponent,
+  'virtual-list': virtualListComponent,
 };
 
 export type AddonSlug = keyof typeof allAddons;

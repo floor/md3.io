@@ -586,6 +586,20 @@ try {
     await swatch.click();
 
 
+    // The Virtual list card is live where it stands: its rows are drawn with real width.
+    // When Virtual list is absent from the installed package, its Coming soon card stands untouched.
+    if (ordered.includes('virtual-list')) {
+      const virtualCard = gallery.locator('.catalog-visual--virtual-list');
+      await virtualCard.scrollIntoViewIfNeeded();
+      await virtualCard.locator('.mtrl-list__item').first().waitFor();
+      assert((await virtualCard.locator('.mtrl-list__item').first().boundingBox())!.width > 100, 'Virtual list card renders visible rows');
+    } else {
+      const virtualCard = gallery.locator('.catalog-visual--virtual-list');
+      await virtualCard.scrollIntoViewIfNeeded();
+      await page.waitForTimeout(100);
+      assert(await virtualCard.locator('.catalog-upcoming--virtual-list .catalog-upcoming__row').count() === 5, 'Coming soon Virtual list card stands untouched');
+    }
+
     await gallery.locator('.component-card h3 a[href="/addons/avatar/"]').click();
     await page.waitForURL(`${base}/addons/avatar/`);
     await page.getByRole('heading', { name: 'Avatar', level: 1, exact: true }).waitFor();

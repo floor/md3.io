@@ -28,15 +28,15 @@ export const stylesheetBundles = {
   // The specs matrix (src/server/specs.ts).
   specs: [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'vlist', 'specs'],
   'material-panel': materialPanel,
-  'addon-panel': materialPanel,
+  'addon-panel': [...materialPanel, 'mtrl:list', 'addons:styles'],
   'component-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'component:playground', 'mtrl:tooltip'],
   // An add-on's Overview, Develop and Accessibility: a component tab's sheets, with the add-ons' own.
-  'addon-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'component:playground', 'addons:styles', 'mtrl:tooltip'],
+  'addon-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'mtrl:list', 'component:playground', 'addons:styles', 'mtrl:tooltip'],
   // A component's specs matrix: the component pages' layout, with the matrix's sheet.
   'specs-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'component:playground', 'specs', 'mtrl:tooltip'],
   // Add-on visuals that use factories need their light-DOM styles.
   catalog,
-  'addons-catalog': [...catalog, 'mtrl:button', 'mtrl:text-field', 'mtrl:listbox', 'addons:styles'],
+  'addons-catalog': [...catalog, 'mtrl:button', 'mtrl:text-field', 'mtrl:listbox', 'mtrl:list', 'addons:styles'],
   // Examples add the device chooser's Material button group and frame styles.
   styles: [...shell, 'site', 'component:navigation-tabs', 'search', 'styles-pages'],
   // A pattern's page: the Styles pages' sheet and its playground's (components/playground), with the icon buttons,

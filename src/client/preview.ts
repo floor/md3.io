@@ -1,6 +1,7 @@
 import './carousel-engine';
 import { applyTheme } from './theme-sheets';
 import { createAccordion } from './optional-addons/accordion-factory';
+import { createVirtualList } from './optional-addons/virtual-list-factory';
 import { createAvatar } from 'material-addons/components/avatar';
 import { createColorPicker } from 'material-addons';
 import { createSkeleton } from 'material-addons/components/skeleton';
@@ -180,6 +181,14 @@ function create(state: ComponentState) {
     case 'avatar': return createAvatar(components.avatar.config(state));
     case 'colorpicker': return createColorPicker(components.colorpicker.config(state));
     case 'form': return createFormPreview(components.form.config(state), message);
+    case 'virtual-list': {
+      // No element and no server rendering: a sized container the factory fills.
+      const container = document.createElement('div');
+      container.style.width = '100%';
+      container.style.height = '320px';
+      const list = createVirtualList({ container, ...components['virtual-list'].config(state) });
+      return { element: container, destroy: () => list.destroy() };
+    }
     case 'skeleton': return createSkeleton(components.skeleton.config(state));
     case 'stepper': {
       const control = createStepper({ ...components.stepper.config(state), onChange: ({ value }) => message(`Step: ${value}`) });

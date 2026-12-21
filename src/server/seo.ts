@@ -9,6 +9,7 @@ import { componentSlugs } from '../shared/components';
 import { isHiddenComponent } from '../shared/visibility';
 import { addonSlugs, addonsPublic, isAddonPath, isListedAddon, isUnlistedAddonPath, playgroundHref } from '../shared/addons';
 import { playgroundPublic, stylesPublic } from '../shared/visibility';
+import { isOptionalAddonAvailable } from '../shared/addon-availability';
 import { stylePages } from './styles';
 import { mtrlVersion } from './tokens';
 
@@ -68,7 +69,7 @@ export function sitemapPages(): SitemapPage[] {
   add('/develop/', '0.9', shell('docs'));
   add('/styles/', '0.8', shell('docs'));
   // Guides first, then the component references; docHref gives each its one URL.
-  for (const slug of [...docSlugs].filter(slug => (addonsPublic || !isAddonPath(docHref(slug))) && !isUnlistedAddonPath(docHref(slug))).sort((a, b) => Number(isGuide(b)) - Number(isGuide(a)))) add(docHref(slug), isGuide(slug) ? '0.8' : '0.7', documentFile(slug));
+  for (const slug of [...docSlugs].filter(slug => (addonsPublic || !isAddonPath(docHref(slug))) && !isUnlistedAddonPath(docHref(slug)) && (!isAddonPath(docHref(slug)) || isOptionalAddonAvailable(slug))).sort((a, b) => Number(isGuide(b)) - Number(isGuide(a)))) add(docHref(slug), isGuide(slug) ? '0.8' : '0.7', documentFile(slug));
   if (stylesPublic) for (const { href } of stylePages) add(href, '0.7', shell(STYLE_SHELLS[href] ?? 'styles-overview'), 'src/server/tokens.ts');
   add('/privacy/', '0.3', shell('privacy'));
   add('/credits/', '0.3', shell('credits'));

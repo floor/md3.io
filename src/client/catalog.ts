@@ -20,6 +20,7 @@ registerPage('catalog', (content, life) => {
     form: () => import('./catalog/form'),
     skeleton: () => import('./catalog/skeleton'),
     stepper: () => import('./catalog/stepper'),
+    'virtual-list': () => import('./catalog/virtual-list'),
     button: () => import('./catalog/button'),
     'icon-button': () => import('./catalog/icon-button'),
     'button-group': () => import('./catalog/button-group'),
@@ -65,7 +66,8 @@ registerPage('catalog', (content, life) => {
   const scope = 'catalog-visual';
   const prefix = `${scope}--`;
   const slugOf = (visual: Element) => [...visual.classList].find(name => name.startsWith(prefix))?.slice(prefix.length) as ComponentSlug | undefined;
-  const pending = new Set(content.querySelectorAll(`.${scope}`));
+  // Upcoming ("Coming soon") cards show static previews and must never load or define a live module.
+  const pending = new Set([...content.querySelectorAll(`.${scope}`)].filter(visual => !visual.closest('.component-card--upcoming')));
 
   // Sheets start closed: their card's own button opens them (and they close
   // normally). The button is in the card's markup; the wiring waits for the

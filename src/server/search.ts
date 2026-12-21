@@ -16,6 +16,7 @@ import { isHiddenComponent } from '../shared/visibility';
 import { components, componentDeprecations, componentSlugs, isComponent } from '../shared/components';
 import { addonSlugs, addonsPublic, isAddon, isAddonPath, isListedAddon, isUnlistedAddonPath, playgroundHref } from '../shared/addons';
 import { stylesPublic } from '../shared/visibility';
+import { isOptionalAddonAvailable } from '../shared/addon-availability';
 import { stylePages } from './styles';
 import { colorGroups, shapeScale, typescale } from './tokens';
 import { themes } from '../shared/button';
@@ -112,7 +113,7 @@ function componentDocuments(): IndexDocument[] {
 /** One entry for a document's introduction, one for each section, with its anchor. */
 function docDocuments(): IndexDocument[] {
   const lexer = new Marked();
-  const sources = docSlugs.filter(slug => (addonsPublic || !isAddonPath(docHref(slug))) && !isUnlistedAddonPath(docHref(slug))).map(slug => ({
+  const sources = docSlugs.filter(slug => (addonsPublic || !isAddonPath(docHref(slug))) && !isUnlistedAddonPath(docHref(slug)) && (!isAddonPath(docHref(slug)) || isOptionalAddonAvailable(slug))).map(slug => ({
     key: slug, title: componentName(slug), page: docHref(slug),
     group: isComponent(slug) && componentDeprecations[slug] ? 'Deprecated' : isGuide(slug) ? 'Docs' : isAddon(slug) ? 'Add-on' : componentFamilyOf(slug)?.name ?? 'Component',
     source: documentSource(slug),

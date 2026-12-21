@@ -177,6 +177,9 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .catalog-visual--accordion > m-accordion-list,
 .catalog-visual--skeleton > m-skeleton,
 .catalog-visual--stepper > m-stepper { width: min(100%, 320px); min-width: 0; }
+.catalog-visual--virtual-list > .catalog-virtual-list-host { width: min(100%, 320px); min-width: 0; border-radius: 16px; overflow: hidden; }
+/* shell.css's unlayered `* { padding: 0 }` beats `@layer mtrl.list`: restore the Material list row padding on the card. */
+.catalog-visual--virtual-list .mtrl-list__item { padding: max(0px, 8px + 2px * var(--mtrl-density, 0)) 16px; }
 /* Accordion's element is client-upgraded (ssr: false): reserve its footprint before define. */
 m-accordion-list { display: block; width: 100%; min-width: 0; min-height: 112px; }
 m-accordion-list[layout="table"] { min-height: 220px; }

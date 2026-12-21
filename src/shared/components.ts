@@ -6,6 +6,7 @@ import { symbols } from './icons';
 import { addons, isAddon } from './addons';
 import { stepperDemoCode } from './content/stepper-demo';
 import { formSnippet } from './content/form';
+import { virtualListSnippet } from './content/virtual-list';
 import { nameIcons } from './icon-code';
 import { icons as buttonIcons, themes } from './button';
 
@@ -145,7 +146,10 @@ export type ComponentSlug = keyof typeof components;
 // Keyed by page slug and by a docs example's element name (`scroll-field:` in docs/components/scroll-fields.md).
 export const optInFactories: Partial<Record<string, string>> = { 'segmented-button': 'segmented-button', 'scroll-fields': 'scroll-field', 'scroll-field': 'scroll-field', scaffold: 'scaffold' };
 /** Add-ons imported from their own sub-entry instead of the material-addons barrel. */
-export const optInAddonFactories: Partial<Record<string, string>> = { accordion: 'components/accordion' };
+export const optInAddonFactories: Partial<Record<string, string>> = {
+  accordion: 'components/accordion',
+  'virtual-list': 'virtual-list',
+};
 export const componentDeprecations: Partial<Record<ComponentSlug, { replacement: string; href: string }>> = {
   // material 3.17 deprecates it: "Use the connected button group" (dist/components/segmented-button/element.d.ts).
   'segmented-button': { replacement: 'Button groups', href: '/components/button-group/' },
@@ -395,6 +399,7 @@ function trailingHandler(slug: ComponentSlug, state: ComponentState): { code: st
 
 function buildComponentCode(slug: ComponentSlug, state: ComponentState): string {
   if (slug === 'form') return formSnippet(components.form.config(state));
+  if (slug === 'virtual-list') return virtualListSnippet(components['virtual-list'].config(state));
   if (slug === 'stepper') return stepperDemoCode('vanilla', components.stepper.config(state), { theme: String(state.theme), mode: String(state.mode) });
   if (components[slug].group === 'Navigation') return navigationCode(slug, state);
   if (components[slug].group === 'Containment') return containmentCode(slug, state);
