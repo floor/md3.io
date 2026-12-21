@@ -85,14 +85,6 @@
             "template": "menu",
             "figure": "layout-grouped"
           }
-        },
-        {
-          "label": "horizontal",
-          "name": "Horizontal",
-          "content": {
-            "template": "menu",
-            "figure": "layout-horizontal"
-          }
         }
       ]
     },
