@@ -5,7 +5,7 @@ import { frameworkBookmarkHref, frameworksPath } from '../shared/framework-bookm
 export { frameworksPath };
 import { readdirSync, readFileSync } from 'node:fs';
 import { materialSizes, sizeTableMarkdown } from './material-sizes';
-import { installedPreviewMaterial, validSourceCommit } from './next-preview';
+import { installedPreviewMaterial, measuredMaterial } from './next-preview';
 import { withHeapBudgets } from './material-heap-budgets';
 import { resolve } from 'node:path';
 import { Marked, Renderer, type Tokens } from 'marked';
@@ -222,10 +222,7 @@ const libraryFacts = (): Record<string, string> => {
   const stylesheet = /^\|\s*`material\/styles`, the full stylesheet\s*\|\s*([\d.]+) kB\s*\|$/m.exec(sizes)?.[1];
   if (!stylesheet) throw new Error('The material README size table has no full stylesheet row');
   // material's per-component measurement (src/server/material-sizes.ts): the Bundle size guide.
-  const installed = installedPreviewMaterial(root);
-  // A source build has no release measurement. Keep the table labeled with the release it measures.
-  const preview = process.env.MD3_PREVIEW === 'next' || validSourceCommit(installed.md3PreviewCommit);
-  const measured = materialSizes(preview ? undefined : installed.version);
+  const measured = materialSizes(measuredMaterial(root));
   const row = (name: string) => measured.rows.find(entry => entry.name === name)!;
   // The home page's three figures, as sizes.ts has them: the components shown, the core, and the least one adds.
   const shown = measured.rows.filter(entry => entry.slug);
