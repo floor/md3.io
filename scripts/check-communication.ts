@@ -208,8 +208,8 @@ try {
       await rich.getByRole('button', { name: 'Dismiss', exact: true }).waitFor();
       await corner.scrollIntoViewIfNeeded();
       await opacity('Notifications', '1');
-      const gaps = await corner.evaluate(node => { const own = node.getBoundingClientRect(), block = node.parentElement!.getBoundingClientRect(); return [own.left - block.left, block.bottom - own.bottom]; });
-      assert(gaps.every(gap => gap < 1), `The tooltip page's phone stands ${gaps.join(' and ')}px inside its block`);
+      const gaps = await corner.evaluate(node => { node.scrollIntoView({ block: 'center' }); const own = node.getBoundingClientRect(), block = node.parentElement!.getBoundingClientRect(); return [own.left - block.left, block.bottom - own.bottom]; });
+      assert(gaps.every(gap => Math.abs(gap) < 1), `The tooltip page's phone stands ${gaps.join(' and ')}px inside its block`);
       await corner.getByRole('button', { name: 'Settings', exact: true }).hover();
       await opacity('Settings', '1');
       await opacity('Notifications', '0');

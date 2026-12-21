@@ -969,8 +969,9 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
 .property-scene--divided h3 { padding: 0 16px; }
 .property-divider-label, .md .property-divider-label { margin: 8px 16px 0; font: 500 14px/20px Roboto, sans-serif; color: var(--mtrl-sys-color-primary); }
 .property-scene p.property-divider-label, .md .property-scene p.property-divider-label { margin: 12px 16px 4px; }
-/* The tooltip's glance, as M3's figure: the phone's corner runs off the block's start and bottom edges (the owner, 2026-12-21). */
-.property-note__figure > .playground-group > .catalog-visual--tooltip.property-stage.playground:has(> .property-corner) { padding-block: 40px 0; padding-inline: 0 24px; flex-wrap: nowrap; align-items: stretch; justify-content: flex-start; overflow: hidden; }
+/* The tooltip's glance, as M3's figure: the phone's corner runs off the block's start and bottom edges (the owner, 2026-12-21).
+   Clipped, not hidden: the block's icon buttons have targets 4px past its edge, which a hidden one scrolls to. */
+.property-note__figure > .playground-group > .catalog-visual--tooltip.property-stage.playground:has(> .property-corner) { padding-block: 40px 0; padding-inline: 0 24px; flex-wrap: nowrap; align-items: stretch; justify-content: flex-start; overflow: clip; }
 .property-corner--tooltip { display: grid; width: 100%; max-width: none; height: auto; min-height: 260px; }
 .property-corner--tooltip > .property-corner__screen { height: auto; }
 /* Beside its points the block has a height, which the phone takes: its icons keep their size. */
