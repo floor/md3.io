@@ -6,7 +6,7 @@ import { previewDecision } from '../src/server/preview-version';
 import { isNewer } from '../src/server/releases';
 import { installedPreviewAddons, loadPreviewMetadata, measuredMaterial, previewMarker, previewResponse, previewVersion, type PreviewMetadata } from '../src/server/next-preview';
 import { releaseSiteUrl } from '../src/shared/release-site';
-import { setPreviewBuild } from '../src/server/releases';
+import { releaseVersion, setPreviewBuild } from '../src/server/releases';
 import { handleRequest, createRequestHandler } from '../server';
 
 // Ahead of any stable release: a preview behind it shows no number (releases.ts, previewNumber).
@@ -106,7 +106,7 @@ describe('opt-in preview responses', () => {
     expect(body).toContain('3.18.0-next.1&lt;img src=x onerror=alert(1)&gt;');
     expect(body).not.toContain('<img src=x onerror=alert(1)>');
   });
-  test('the release switches write the number alone, without a commit or a prerelease tag; the marker and the release toolbar name the full build', async () => {
+  test('the release switches write the preview as its minor alone and Stable in full; the marker and the release toolbar name the full build', async () => {
     for (const version of ['99.18.0+9fe6802d', '99.18.0-next.12']) try {
       const handler = createRequestHandler({ ...metadata, version });
       setPreviewBuild(version);
@@ -114,8 +114,9 @@ describe('opt-in preview responses', () => {
       expect(home).toContain(`content="material ${version}; next 123abcd"`);
       expect(home).toContain(`aria-label="Preview ${version}"`);
       for (const written of [/<div class="hero__release"[^]*?<\/m-toolbar>/.exec(home), /<m-chips[^>]*hero__release[^]*?<\/m-chips>/.exec(start)]) {
-        expect(written?.[0]).toContain('99.18.0');
-        expect(written?.[0]).not.toContain(version);
+        expect(written?.[0]).toContain('99.18');
+        expect(written?.[0]).not.toContain('99.18.0');
+        expect(written?.[0]).toContain(releaseVersion('latest')!);
       }
     } finally { setPreviewBuild(undefined); }
   });
@@ -245,7 +246,7 @@ test('home site selection does not follow a saved or refreshed npm dist-tag', as
       expect(stable).toContain('data-site-release="latest"');
       expect(stable).not.toContain('See the site on this version');
       expect(nextBody).toContain('data-site-release="next"');
-      expect(nextBody).toContain('>99.18.0</m-button>');
+      expect(nextBody).toContain('>99.18</m-button>');
     }
   } finally { globalThis.fetch = originalFetch; }
 });
