@@ -29,7 +29,8 @@ select:
 
 `variant` is `filled` (the default), `outlined` or `baseline`, and `density: 'compact'` lowers the
 field, as on a [text field](text-field.md). From 3.22 the filled and outlined fields have the text
-field's Expressive look; `baseline` keeps the earlier filled one, and its list. A select fills its
+field's Expressive look; `baseline` keeps the earlier filled field. Its list then takes the baseline
+surface, with 4dp corners; `popupSurface: 'expressive'` keeps the rounded list. A select fills its
 container's width, and joins text fields in a [connected group](text-field.md#connected-fields).
 
 ## Examples

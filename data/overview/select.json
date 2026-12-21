@@ -450,7 +450,7 @@
     {
       "key": "popup",
       "title": "List surface",
-      "text": "Open each one. The list follows the field: rounded, or squarer under a baseline field. popupSurface sets either one.",
+      "text": "Open each one: the baseline list has squarer corners, the Expressive one is rounded. By default the list follows the field's variant; popupSurface sets either one.",
       "layout": "stage",
       "set": true,
       "values": [

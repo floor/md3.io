@@ -84,10 +84,11 @@ text-field:
 
 ### Connected fields
 
-From 3.22, a group joins text fields and [selects](select.md) into one block: 16dp corners at its
-ends, 4dp corners where two fields meet, and a 2dp gap between them. The fields stack, or sit side
-by side with `orientation: 'horizontal'`. A field in error stands apart, all its corners at 16dp,
-until the error clears.
+From 3.22, a group joins text fields and [selects](select.md) into one block, 2dp apart. Where two
+fields meet, their corners are 4dp; the ends keep the variant's own corners: 16dp for filled and
+outlined fields, 4dp at the top and square at the bottom for `baseline` ones. The fields stack, or
+sit side by side with `orientation: 'horizontal'`. A field in error stands apart, with its own
+corners all round, until the error clears.
 
 ```typescript fragment
 import { createTextField, createTextFieldGroup } from 'material/components/text-field';
@@ -341,7 +342,7 @@ CSS:
 ## Measurements
 
 From `_text-field.scss` in material, which names no M3 token for them, and measured in a browser
-with 3.21.1.
+with 3.21.1; the connected fields, with 3.22.0.
 
 | Attribute | Value | Source |
 |-----------|-------|--------|
