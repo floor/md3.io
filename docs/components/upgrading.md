@@ -104,7 +104,7 @@ An app that needs the whole row to be the keyboard's control, as in 3.16, stays 
 The dialog's `large` size is deprecated and leaves in 4.0. `medium` has the same 560px cap.
 
 The `mtrl-` class and token prefix is deprecated from 3.21 and becomes `m-` in 4.0. A page can
-opt in now: [Stylesheets](stylesheets.md#the-m-prefix) has the imports and `setPrefix("m")`.
+opt in now: [Stylesheets](stylesheets.md#the-m--prefix) has the imports and `setPrefix("m")`.
 
 ## New in 3.17
 
