@@ -206,8 +206,8 @@ describe('the preview is what its code says (the owner, 2026-11-30)', () => {
           continue;
         }
         if (markup.includes('<md3-catalog-')) { wrong.push(`${slug} ${at}: drawn by a script from options of its own`); continue; }
-        // What the code's script sets (an icon) is not in its markup.
-        const byScript = new Set([...html.matchAll(/setAttribute\('([\w-]+)'/g)].map(match => match[1]!));
+        // What the code's script sets (an icon, or a property like an evenly spaced list) is not in its markup.
+        const byScript = new Set([...html.matchAll(/setAttribute\('([\w-]+)'/g), ...html.matchAll(/\.([\w-]+) = /g)].map(match => match[1]!));
         const found: string[] = [];
         for (const name of names) {
           const code = tagsOf(html, name), shown = tagsOf(markup, name);

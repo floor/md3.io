@@ -207,8 +207,9 @@ export const handlerCall = (handler: ExampleHandler, field: (name: string) => st
 const readsPayload = (handler: ExampleHandler): boolean => handler.args.some(isField);
 
 type Config = Record<string, unknown>;
-/** `state`: bound to the state of that name (an example's action sets it); `unset`: no first value to write. */
-type Attr = { name: string; value: string | number | true; ref?: string; state?: string; unset?: true };
+/** `state`: bound to the state of that name (an example's action sets it); `unset`: no first value to write.
+ * `range`: an evenly spaced list's `Array.from`, written as an expression where a framework binds one. */
+type Attr = { name: string; value: string | number | true; ref?: string; state?: string; unset?: true; range?: string };
 /** A live property: set in script for HTML, a prop in the frameworks. */
 type Prop = { name: string; value: unknown; state?: string; ref?: string };
 /** A child element in one of the parent's slots; `closes` when a click on it closes the parent. */
@@ -283,6 +284,23 @@ interface ExampleBinding {
   /** The app's identifiers the code uses: the handlers' placeholders and the icons. */
   app: string[];
 }
+
+/**
+ * An evenly spaced list of numbers, written the short way (the owner, 2026-12-21):
+ * at least eight values stepping by a constant amount become the `Array.from`
+ * that builds them, never the enumeration. Decimals only count when every value
+ * is exactly its step from the start.
+ */
+export const rangeExpression = (raw: unknown): string | undefined => {
+  if (!Array.isArray(raw) || raw.length < 8 || raw.some(value => typeof value !== 'number' || !Number.isFinite(value))) return undefined;
+  const start = raw[0] as number;
+  const step = (raw[1] as number) - start;
+  if (step === 0 || !raw.every((value, index) => value === start + index * step)) return undefined;
+  const length = raw.length;
+  if (step === 1) return `Array.from({ length: ${length} }, (_, i) => ${start === 0 ? 'i' : start > 0 ? `i + ${start}` : `i - ${-start}`})`;
+  if (start === 0) return `Array.from({ length: ${length} }, (_, i) => i * ${step})`;
+  return `Array.from({ length: ${length} }, (_, i) => ${start} + i * ${step})`;
+};
 
 const valueOf = (type: AttributeType, raw: unknown): string | number | true | undefined => {
   if (type === 'boolean-value') return raw === false ? 'false' : undefined;
@@ -406,7 +424,7 @@ function plan(meta: ElementMeta, config: Config): Plan {
     // A default the element has: nothing to write.
     if (stateNames.has(name) || (meta.keys?.[attribute.config]?.ignore as unknown[] | undefined)?.includes(raw)) continue;
     const value = valueOf(attribute.type, raw);
-    if (value !== undefined) attrs.push({ name, value });
+    if (value !== undefined) attrs.push({ name, value, range: rangeExpression(raw) });
   }
   const props: Prop[] = [];
   const attributeNames = new Set(Object.keys(meta.attributes).map(camel));
@@ -478,7 +496,7 @@ function plan(meta: ElementMeta, config: Config): Plan {
         // The selected item is the parent's model, not an attribute of its own.
         if (itemKeys[name] === kids.selected?.key) continue;
         const value = valueOf(type, item[itemKeys[name]!]);
-        if (value !== undefined) childAttrs.push({ name, value });
+        if (value !== undefined) childAttrs.push({ name, value, range: rangeExpression(item[itemKeys[name]!]) });
       }
       for (const [key, types] of Object.entries(kids.typed ?? {})) {
         const slot = item[key];
@@ -757,9 +775,9 @@ const omittedNote = (p: Plan, comment: (text: string) => string): string =>
 const callsNote = (meta: ElementMeta, p: Plan, comment: (text: string) => string): string =>
   p.calls.length ? `${comment(`Once mounted, call ${p.calls.map(c => `${hostVariable(meta)}.${c.method}(${c.argument === undefined ? '' : literal(c.argument)})`).join(' and ')} on the element.`)}\n` : '';
 
-/** HTML attributes; an imported icon (`ref`) is set by the script instead. */
+/** HTML attributes; an imported icon (`ref`) or an evenly spaced list (`range`) is set by the script instead. */
 const htmlAttrs = (attrs: Attr[]): string =>
-  attrs.filter(a => !a.ref && !a.unset).map(a => (a.value === true ? ` ${a.name}` : ` ${a.name}="${escapeAttr(String(a.value))}"`)).join('');
+  attrs.filter(a => !a.ref && !a.range && !a.unset).map(a => (a.value === true ? ` ${a.name}` : ` ${a.name}="${escapeAttr(String(a.value))}"`)).join('');
 
 /** A native node's JSX attribute names: verbatim `aria-*` and `data-*` (the DOM takes them dashed), the rest camelCase. */
 const jsxName = (name: string): string => (/^(aria|data)-/.test(name) ? name : camel(name));
@@ -777,6 +795,7 @@ const jsxAttrs = (attrs: Attr[], react = false, native = false, tag = ''): strin
     // A custom property keeps its name, quoted: React sets it with setProperty.
     if (react && a.name === 'style') return ` style={{ ${String(a.value).split('; ').map(rule => rule.replace(/^([\w-]+): (.*)$/, (_, p: string, v: string) => `${p.startsWith('--') ? `'${p}'` : camel(p)}: ${quoteJs(v).replaceAll('"', "'")}`)).join(', ')} }}`;
     if (a.ref) return ` ${name}={${a.ref}}`;
+    if (a.range) return ` ${name}={${a.range}}`;
     if (a.value === true) return ` ${name}`;
     // A string attribute takes no escapes, and Svelte reads braces in it: such a value is an expression.
     if (typeof a.value === 'number' || /["\\{}]/.test(a.value)) return ` ${name}={${typeof a.value === 'number' ? a.value : quoteJs(a.value)}}`;
@@ -796,11 +815,11 @@ const svelteAttrs = (attrs: Attr[], native = false): string => {
 
 /** Svelte native-element attributes: names verbatim (svg's `aria-label`), values as JSX quotes them. */
 const svelteNativeAttrs = (attrs: Attr[]): string =>
-  attrs.map(a => (a.value === true ? ` ${a.name}` : typeof a.value === 'number' || /["\\{}]/.test(a.value) ? ` ${a.name}={${typeof a.value === 'number' ? a.value : quoteJs(a.value)}}` : ` ${a.name}=${quoteJs(a.value)}`)).join('');
+  attrs.map(a => (a.range ? ` ${a.name}={${a.range}}` : a.value === true ? ` ${a.name}` : typeof a.value === 'number' || /["\\{}]/.test(a.value) ? ` ${a.name}={${typeof a.value === 'number' ? a.value : quoteJs(a.value)}}` : ` ${a.name}=${quoteJs(a.value)}`)).join('');
 
 /** Vue props: kebab-case attributes, numbers bound. */
 const vueAttrs = (attrs: Attr[]): string =>
-  attrs.map(a => (a.ref ? ` :${a.name}="${a.ref}"` : a.value === true ? ` ${a.name}` : typeof a.value === 'number' ? ` :${a.name}="${a.value}"` : ` ${a.name}="${escapeAttr(a.value)}"`)).join('');
+  attrs.map(a => (a.ref ? ` :${a.name}="${a.ref}"` : a.range ? ` :${a.name}="${a.range}"` : a.value === true ? ` ${a.name}` : typeof a.value === 'number' ? ` :${a.name}="${a.value}"` : ` ${a.name}="${escapeAttr(a.value)}"`)).join('');
 
 /** Live properties as JSX / Svelte props: `true` bare, anything else in braces. */
 const jsxProps = (props: Prop[]): string =>
@@ -812,7 +831,7 @@ const vueProps = (props: Prop[]): string =>
 
 const kebab = (name: string): string => name.replace(/[A-Z]/g, c => `-${c.toLowerCase()}`);
 
-const literal = (value: unknown): string => (typeof value === 'string' ? quoteJs(value) : JSON.stringify(value));
+const literal = (value: unknown): string => rangeExpression(value) ?? (typeof value === 'string' ? quoteJs(value) : JSON.stringify(value));
 
 const element = (name: string, attributes: string, body: string): string =>
   body ? `<${name}${attributes}>${body}</${name}>` : `<${name}${attributes} />`;
@@ -1004,12 +1023,19 @@ function html(meta: ElementMeta, p: Plan, context: CodeContext): string {
   const handler = shown !== undefined ? `document.querySelector('#${p.trigger!.id}').textContent = ${quoteJs(shown)} + event.detail.${p.model!.name};` : 'console.log(event.detail);';
   const hostLine = `  const ${variable} = document.querySelector('${tag}');\n`;
   const props = p.props.map(prop => `  ${variable}.${prop.name} = ${literal(prop.value)};\n`).join('');
+  // An evenly spaced list cannot live in an attribute: the script sets it as a property.
+  const ranges = p.attrs.filter(a => a.range).map(a => `  ${variable}.${camel(a.name)} = ${a.range};\n`).join('') +
+    iconChildren.flatMap((c, index) => c.attrs.filter(a => a.range).map(a => {
+      const base = iconBases[index]!;
+      const selector = (iconTallies.get(base) ?? 0) > 1 ? `${childName}:nth-of-type(${index + 1})` : base;
+      return `  ${variable}.querySelector('${selector}').${camel(a.name)} = ${a.range};\n`;
+    })).join('');
   const calls = p.calls.map(call => `  ${variable}.${call.method}(${call.argument === undefined ? '' : literal(call.argument)});\n`).join('');
   // Children's icons are set before the elements are defined: a parent reads complete
   // children when it upgrades (a rail leaves out an item without an icon, and its
   // `value` with it).
   const early = iconAttrs && p.children.some(c => c.attrs.some(a => a.ref));
-  const host = !early && (event || p.props.length || iconAttrs || p.calls.length || opening || closing || startOpen) ? `\n${hostLine}` : '';
+  const host = !early && (event || p.props.length || ranges || iconAttrs || p.calls.length || opening || closing || startOpen) ? `\n${hostLine}` : '';
   const triggerText = escapeText(shown !== undefined ? `${shown}${String(modelValue ?? '')}` : p.trigger?.text ?? '');
   const trigger = p.trigger
     ? `${p.trigger.native ? `<${p.trigger.element}${htmlAttrs(p.trigger.attrs)}>${triggerText}</${p.trigger.element}>` : `<m-${p.trigger.element}${htmlAttrs(p.trigger.attrs)}>${triggerText}</m-${p.trigger.element}>`}\n` : '';
@@ -1020,7 +1046,7 @@ function html(meta: ElementMeta, p: Plan, context: CodeContext): string {
     const listeners = (shown !== undefined ? `  ${variable}.addEventListener('${event}', (event) => {\n    ${handler}\n  });\n` : '') +
       handlers.map(h => `  ${variable}.addEventListener('${h.event}', (${readsPayload(h) ? 'event' : ''}) => ${handlerCall(h, field => `event.detail.${field}`)});\n`).join('');
     const functions = actions.map(action => `\n  function ${action.name}() {\n${action.steps.map(step => `    ${step.html}\n`).join('')}  }\n`).join('');
-    const hosted = iconAttrs + props + opening + closing + startOpen + calls + listeners + functions;
+    const hosted = iconAttrs + props + ranges + opening + closing + startOpen + calls + listeners + functions;
     const script = triggerIcons + (hosted ? hostLine + hosted : '');
     return `${markup}${script ? `\n<script type="module">\n${icons ? `${icons}\n` : ''}${script}</script>\n` : ''}`;
   }
@@ -1034,7 +1060,7 @@ function html(meta: ElementMeta, p: Plan, context: CodeContext): string {
     (early ? `${hostLine}${iconAttrs}\n` : '') + `  ${meta.library || meta.entry ? define : 'defineAll'}();\n` +
     `  document.documentElement.dataset.theme = '${context.theme}';\n  document.documentElement.dataset.themeMode = '${context.mode}';\n` +
     (triggerIcons ? `\n${triggerIcons}` : '') +
-    host + (early ? '' : iconAttrs) + props + opening + closing + startOpen + calls +
+    host + (early ? '' : iconAttrs) + props + ranges + opening + closing + startOpen + calls +
     (event ? `  ${variable}.addEventListener('${event}', (event) => {\n    ${handler}\n  });\n` : '') +
     `</script>\n\n${omittedNote(p, t => `<!-- ${t} -->`)}${markup}`;
 }
