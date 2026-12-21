@@ -6,12 +6,12 @@
  "read": "2026-12-16",
  "page": "https://m3.material.io/components/loading-indicator/specs",
  "activeTokens": 8,
- "materialRef": "v3.20.0",
+ "materialRef": "v3.21.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "f6f3728ebeb8171d2bc7eb3ba1959993f13c8caf",
-   "date": "2026-12-16"
+   "version": "b03d023a9aecbdc0d35040001c2ecac982e1bae6",
+   "date": "2026-12-20"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
@@ -222,9 +222,9 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-implemented",
+     "status": "accepted-deviation",
      "method": "declared",
-     "reason": "the library does not implement this variant or API",
+     "reason": "Accepted deviation (conflicts with the catalogue): the M3 Loading indicator guidelines make the container optional and unnecessary on a surface (https://m3.material.io/components/loading-indicator/guidelines, read 2026-12-20), and the specs Color legend lists only Primary for Default and On primary container / Primary container for Contained (https://m3.material.io/components/loading-indicator/specs, read 2026-12-20), which the library matches via md.comp.loading-indicator.contained.container.color. Recorded in #1150.",
      "issue": "floor/material#1150"
     },
     "compose": {
@@ -404,8 +404,8 @@
   "differs": 0,
   "notYetMeasured": 0,
   "notMeasurable": 0,
-  "notImplemented": 1,
-  "acceptedDeviation": 0,
+  "notImplemented": 0,
+  "acceptedDeviation": 1,
   "measured": 7,
   "denominator": 8,
   "excludedNotApplicable": 0,

@@ -6,12 +6,12 @@
  "read": "2026-12-16",
  "page": "https://m3.material.io/components/menus/specs",
  "activeTokens": 262,
- "materialRef": "v3.20.0",
+ "materialRef": "v3.21.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "f6f3728ebeb8171d2bc7eb3ba1959993f13c8caf",
-   "date": "2026-12-16"
+   "version": "b03d023a9aecbdc0d35040001c2ecac982e1bae6",
+   "date": "2026-12-20"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
@@ -2296,9 +2296,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "4px",
+     "value": "2px",
      "resolved": null,
-     "status": "differs",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -12407,9 +12407,9 @@
   }
  ],
  "counts": {
-  "match": 259,
+  "match": 260,
   "candidate": 0,
-  "differs": 1,
+  "differs": 0,
   "notYetMeasured": 0,
   "notMeasurable": 0,
   "notImplemented": 0,

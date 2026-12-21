@@ -6,12 +6,12 @@
  "read": "2026-12-16",
  "page": "https://m3.material.io/components/side-sheets/specs",
  "activeTokens": 31,
- "materialRef": "v3.20.0",
+ "materialRef": "v3.21.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "f6f3728ebeb8171d2bc7eb3ba1959993f13c8caf",
-   "date": "2026-12-16"
+   "version": "b03d023a9aecbdc0d35040001c2ecac982e1bae6",
+   "date": "2026-12-20"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
