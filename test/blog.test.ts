@@ -43,7 +43,6 @@ describe('Blog', () => {
     for (const path of [...pages, ...files]) expect({ path, status: site[path]!.status }).toEqual({ path, status: 200 });
     // m3.material.io has a blog of its own, which the home page links to.
     for (const [path, { body }] of Object.entries(site)) {
-      if (blogPaths.includes(path)) continue;
       expect({ path, named: body.match(/(?<!m3\.material\.io)\/blog\b[^"\s<]*/g) }).toEqual({ path, named: null });
     }
     for (const item of blogPosts) for (const path of files) expect(site[path]!.body).not.toContain(item.summary);
