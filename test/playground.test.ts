@@ -154,6 +154,43 @@ describe('an edit in a framework\'s code, as the element (playground/edit.ts)', 
     }
   });
 
+  test('a parented set wraps children inside the parent in all six frameworks and reads back as elements', async () => {
+    const { componentMarkup } = await import('../src/client/playground/edit');
+    const { exampleCode } = await import('../src/server/example-block');
+    const { codeSet } = await import('../src/server/code-set');
+    const parent = {
+      code: exampleCode({ slug: 'text-field-group', config: { ariaLabel: 'Address' }, handlers: [], actions: [] }).code,
+      childrenKey: 'fields',
+    };
+    const items = [
+      { label: 'street', config: { label: 'Street' } },
+      { label: 'city', config: { label: 'City' } },
+      { label: 'postcode', config: { label: 'Postcode' } },
+    ];
+    const codes = codeSet(items.map(item => ({ label: item.label, code: exampleCode({ slug: 'text-field', config: item.config, handlers: [], actions: [] }).code })), parent);
+    expect(codes.html).toBe(
+      '<m-text-field-group aria-label="Address">\n'
+      + '  <m-text-field label="Street"></m-text-field>\n'
+      + '  <m-text-field label="City"></m-text-field>\n'
+      + '  <m-text-field label="Postcode"></m-text-field>\n'
+      + '</m-text-field-group>\n',
+    );
+    expect(codes.vanilla).toContain("import { createTextField, createTextFieldGroup } from 'material';");
+    expect(codes.vanilla).toContain('fields: [street, city, postcode]');
+    expect(codes.vanilla).toContain('document.body.append(textFieldGroup.element);');
+    expect(codes.react).toContain("import { TextFieldGroup, TextField } from 'material/react';");
+    expect(codes.react).toContain('<TextFieldGroup ariaLabel="Address">');
+    expect(codes.vue).toContain("import { MTextFieldGroup, MTextField } from 'material/vue';");
+    expect(codes.vue).toContain('<MTextFieldGroup aria-label="Address">');
+    expect(codes.svelte).toContain("import { TextFieldGroup, TextField } from 'material/svelte';");
+    expect(codes.solid).toContain("import { TextFieldGroup, TextField } from 'material/solid';");
+    for (const framework of ['react', 'solid', 'svelte', 'vue'] as const) {
+      expect(codes[framework]!.match(/from 'material\//g)).toHaveLength(1);
+      const markup = componentMarkup(codes[framework]!).replace(/>\s+</g, '><');
+      expect(markup).toContain('<m-text-field-group aria-label="Address"><m-text-field label="Street"></m-text-field><m-text-field label="City"></m-text-field><m-text-field label="Postcode"></m-text-field></m-text-field-group>');
+    }
+  });
+
   test('handlers and values that are not plain are left out', async () => {
     const { componentMarkup } = await import('../src/client/playground/edit');
     expect(componentMarkup('<Button variant="filled" onClick={save} disabled={false} icon={icon}>Save</Button>'))
