@@ -24,6 +24,16 @@ function previewMaterialSource(root: string, pkg: PreviewMaterialManifest): stri
   return pkg.md3PreviewCommit ?? linkedMaterialCommit(root);
 }
 
+/**
+ * The release whose measurements the site must hold: the installed npm package's. A build from source (the preview's, or
+ * a linked checkout, as localhost:4300 runs) has no measurement of its own, so it gives undefined and the site shows the
+ * table it has, labelled with that table's release. Without this, 4300 stops at each material release until md3.io pins it.
+ */
+export function measuredMaterial(root: string, mode = process.env.MD3_PREVIEW): string | undefined {
+  const pkg = installedPreviewMaterial(root);
+  return mode === 'next' || validSourceCommit(previewMaterialSource(root, pkg)) ? undefined : pkg.version;
+}
+
 export function installedPreviewAddons(root: string): string | undefined {
   try {
     const pkg = JSON.parse(readFileSync(resolve(root, 'node_modules/material-addons/package.json'), 'utf8')) as PreviewMaterialManifest;

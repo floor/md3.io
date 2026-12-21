@@ -4,13 +4,52 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { previewDecision } from '../src/server/preview-version';
 import { isNewer } from '../src/server/releases';
-import { installedPreviewAddons, loadPreviewMetadata, previewMarker, previewResponse, previewVersion, type PreviewMetadata } from '../src/server/next-preview';
+import { installedPreviewAddons, loadPreviewMetadata, measuredMaterial, previewMarker, previewResponse, previewVersion, type PreviewMetadata } from '../src/server/next-preview';
 import { releaseSiteUrl } from '../src/shared/release-site';
 import { handleRequest, createRequestHandler } from '../server';
 
 const metadata: PreviewMetadata = { version: '3.18.0-next.10', published: '2026-12-06T09:00:00.000Z', gitHead: 'a'.repeat(40), sha: '123abcd' };
 const preview = createRequestHandler(metadata);
 const request = (path: string, method = 'GET') => new Request(`http://localhost${path}`, { method });
+
+describe('the release the size table must match', () => {
+  const site = () => {
+    const root = mkdtempSync(join(tmpdir(), 'md3-measured-'));
+    mkdirSync(join(root, 'node_modules'));
+    return root;
+  };
+  const write = (dir: string, manifest: object) => {
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, 'package.json'), JSON.stringify({ name: 'material', ...manifest }));
+  };
+
+  test("is the npm package's own, linked or not", () => {
+    const installed = site();
+    write(join(installed, 'node_modules/material'), { version: '3.21.0' });
+    expect(measuredMaterial(installed, 'latest')).toBe('3.21.0');
+    const linked = site();
+    write(join(linked, 'package'), { version: '3.21.0' });
+    symlinkSync(join(linked, 'package'), join(linked, 'node_modules/material'), 'dir');
+    expect(measuredMaterial(linked, 'latest')).toBe('3.21.0');
+  });
+
+  test('is none for a build from source: a linked checkout, a source package, the preview', () => {
+    const linked = site();
+    const checkout = join(linked, 'material');
+    write(checkout, { version: '3.22.0' });
+    for (const args of [['init', '-q'], ['add', '.'], ['-c', 'user.name=t', '-c', 'user.email=t@example.com', 'commit', '-q', '-m', 'x']]) {
+      expect(Bun.spawnSync(['git', '-C', checkout, ...args]).exitCode).toBe(0);
+    }
+    symlinkSync(checkout, join(linked, 'node_modules/material'), 'dir');
+    expect(measuredMaterial(linked, 'latest')).toBeUndefined();
+    const built = site();
+    write(join(built, 'node_modules/material'), { version: '3.22.0', md3PreviewCommit: 'a'.repeat(40) });
+    expect(measuredMaterial(built, 'latest')).toBeUndefined();
+    const npm = site();
+    write(join(npm, 'node_modules/material'), { version: '3.22.0' });
+    expect(measuredMaterial(npm, 'next')).toBeUndefined();
+  });
+});
 
 describe('preview update decision', () => {
   test('the shell refuses unsafe paths and production aliases even in dry run', async () => {

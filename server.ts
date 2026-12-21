@@ -18,7 +18,7 @@ import { themes } from './src/shared/button';
 import { SCENE_WIDTH } from './src/shared/hero-scene';
 import { components, componentDeprecations, componentIcons, componentSlugs, isComponent } from './src/shared/components';
 import { addons, addonSlugs, addonsPublic, isAddon, isListedAddon, playgroundHref, retiredAddons, upcomingAddons } from './src/shared/addons';
-import { componentSpecsPublic, isHiddenComponent, isHiddenPath, playgroundPublic, scaffoldPublic, stylesPublic, specsPublic } from './src/shared/visibility';
+import { blogPublic, componentSpecsPublic, isBlogPath, isHiddenComponent, isHiddenPath, playgroundPublic, scaffoldPublic, stylesPublic, specsPublic } from './src/shared/visibility';
 import { specsComponent, specsCoverage, specsCoverageRows, specsIndex, specsList, specsRows, specsSummary, specsVersions, loadMatrix } from './src/server/specs';
 import { handleSpecsApi } from './src/server/specs-api';
 import { isComposeShown } from './src/server/specs-tokens';
@@ -254,6 +254,7 @@ function page(path: string, title: string, description: string, template: string
   const isAddons = path.startsWith('/addons/');
   const directory = isAddons ? addonDirectory : playgroundDirectory;
   const sidebar = isStart ? [] : isDocs ? developDrawer : isStyles ? (isHiddenPath(path) ? reviewDrawer : stylesDrawer) : [];
+  const isBlogList = blogPublic && path === '/blog/';
   const guide = frameworkGuides.find(item => frameworkGuideHref(item) === path);
   const guideSlug = guideAt(path);
   const pager = status !== 200 ? ''
@@ -270,7 +271,7 @@ function page(path: string, title: string, description: string, template: string
       : renderSectionDrawer(path.replace(/(?:develop|accessibility|specs)\/$/, ''), 'Component list', componentDrawerEntries(playgroundDirectory.entries))
     : '';
   const onThisPage = renderOnThisPage({ path, title: typeof data.title === 'string' ? data.title : title.replace(/ — material$/, ''), toc: data.toc as ContentsItem[] | undefined, tocs: data.tocs as { framework: string; items: ContentsItem[] }[] | undefined, component: isComponentDetail || path === '/specs/' });
-  const content = eta.render(template, { ...data, preview, onThisPage, path, isStart, isCatalog, isAddons, icon, playgroundHref, linkable: (slug: string) => addonsPublic || !isAddon(slug), groups: path === '/blog/' ? blogGroups() : path === '/styles/' ? stylesGroups : path === frameworksPath ? [{ label: 'Framework guides', items: frameworkCards }] : developOverviewGroups, components, componentDeprecations, playgroundDirectory: directory, componentDrawer, pager });
+  const content = eta.render(template, { ...data, preview, onThisPage, path, isStart, isCatalog, isAddons, icon, playgroundHref, linkable: (slug: string) => addonsPublic || !isAddon(slug), groups: isBlogList ? blogGroups() : path === '/styles/' ? stylesGroups : path === frameworksPath ? [{ label: 'Framework guides', items: frameworkCards }] : developOverviewGroups, components, componentDeprecations, playgroundDirectory: directory, componentDrawer, pager });
   const section = isStart ? 'Get started' : isDocs ? 'Develop' : isStyles ? 'Styles' : isAddons ? 'Add-ons' : path.startsWith('/specs/') ? 'Specs' : isComponents ? 'Components' : '';
   const sectionDrawer = sidebar.length ? renderSectionDrawer(path, `${section} links`, sidebar) : '';
   // From 1600px the page's own section is docked beside the rail on arrival. It comes drawn, so it is there before any
@@ -285,19 +286,22 @@ function page(path: string, title: string, description: string, template: string
   const catalogStyles = isAddons ? 'addons-catalog' : 'catalog';
   const panelStyles = isAddons ? 'addon-panel' : 'material-panel';
   // A blog post shows live components and Overview playgrounds: the component tabs' sheets.
-  const css: StylesheetBundle = template === 'blog-post' || path === '/blog/' ? 'component-tab' : template === 'get-started' ? 'get-started' : template === 'docs' || isStylesDoc ? 'page' : isHome ? 'home' : isCatalog ? catalogStyles : isComponentDetail && data.panel ? panelStyles : template === 'component-tab' && data.specs ? 'specs-tab' : template === 'component-tab' ? (isAddons ? 'addon-tab' : 'component-tab') : template === 'styles-themes' ? 'themes' : template === 'styles-color-lab' ? 'colour-lab' : isStyles && /^\/styles\/patterns\/[^/]+\/[^/]+\/$/.test(path) ? 'patterns' : isStyles ? 'styles' : template === 'specs' ? 'specs' : 'page';
+  const css: StylesheetBundle = template === 'blog-post' || isBlogList ? 'component-tab' : template === 'get-started' ? 'get-started' : template === 'docs' || isStylesDoc ? 'page' : isHome ? 'home' : isCatalog ? catalogStyles : isComponentDetail && data.panel ? panelStyles : template === 'component-tab' && data.specs ? 'specs-tab' : template === 'component-tab' ? (isAddons ? 'addon-tab' : 'component-tab') : template === 'styles-themes' ? 'themes' : template === 'styles-color-lab' ? 'colour-lab' : isStyles && /^\/styles\/patterns\/[^/]+\/[^/]+\/$/.test(path) ? 'patterns' : isStyles ? 'styles' : template === 'specs' ? 'specs' : 'page';
   const pageName = title.replace(/ — material$/, '');
   const jsonLd = status === 200 ? structuredData(path, pageName, description, section, data.article as ArticleDates | undefined).map(jsonForScript) : [];
   const current = requestUrl.getStore() ?? new URL(path, 'https://next.md3.io');
-  const releaseToolbar = previewToolbar(current.href, preview ? 'next' : 'latest');
+  // While the blog is hidden, its 404 page neither names its address nor leads to it on the other site.
+  const hiddenBlog = !blogPublic && isBlogPath(path);
+  const releaseToolbar = previewToolbar(hiddenBlog ? new URL('/', current).href : current.href, preview ? 'next' : 'latest');
   return html(eta.render('base', {
-    preview, shareImage,
+    address: hiddenBlog ? null : `https://md3.io${path}`,
+    preview, shareImage, blogFeedHref: blogPublic ? '/blog/feed.xml' : null,
     icon, docFigures: data.docFigures === true,
     skipTarget: isComponentDetail ? 'component-content' : 'content',
     // The page's Markdown twin, for AI tools (a guide, or a component's Develop or Accessibility tab).
     frameworkBoot: guide || path === frameworksPath ? frameworkNavigationBoot(guide) : '',
     markdown: path === GET_STARTED_HREF ? '/get-started.md' : guideSlug ? markdownHref(guideSlug) : /^\/components\/[a-z-]+\/(develop|accessibility)\/$/.test(path) ? `${path.slice(0, -1)}.md` : null,
-    path, title: documentTitle(path, pageName), description, noindex: isHiddenPath(path), isHome, themes, appBar, primaryRail: primaryRail(path === '/' ? '/' : primaryDestinations.find(item => item.label === section)?.href ?? ''), colorButton, colorMenu, themeButton, themeMenu, modeButton, headerScope: HEADER_SCOPE, releases: JSON.stringify(offeredReleases().map(({ id }) => id)), homeIcon: HOME_ICON, themeSheets, appearanceBoot: themeBootScript(), releaseToolbar, isCatalog, heroScene: isComponentDetail || isHome || template === 'blog-post' || path === '/blog/', catalogTokens, firstFit: content.includes('data-playground') || content.includes('class="playground-group') ? FIRST_FIT : '', panelStylesheets: [...new Set([...[...new Set([...headerStylesheets, ...linkedStylesheets(primaryRail('/'))])], ...linkedStylesheets(content), ...(data.panel ? linkedStylesheets(panelMarkup(data.panel as ReturnType<typeof materialPanel>)) : []), ...linkedStylesheets(releaseToolbar)])], section, sectionDrawer, primaryDestinations, railSections: railSections(), railDrawer, jsonLd, css, script: template === 'styles-themes' ? 'theme-app' : template === 'styles-color-lab' ? 'colour-lab' : template === 'specs' || data.specs === true ? 'specs' : undefined,
+    path, title: documentTitle(path, pageName), description, noindex: isHiddenPath(path), isHome, themes, appBar, primaryRail: primaryRail(path === '/' ? '/' : primaryDestinations.find(item => item.label === section)?.href ?? ''), colorButton, colorMenu, themeButton, themeMenu, modeButton, headerScope: HEADER_SCOPE, releases: JSON.stringify(offeredReleases().map(({ id }) => id)), homeIcon: HOME_ICON, themeSheets, appearanceBoot: themeBootScript(), releaseToolbar, isCatalog, heroScene: isComponentDetail || isHome || template === 'blog-post' || isBlogList, catalogTokens, firstFit: content.includes('data-playground') || content.includes('class="playground-group') ? FIRST_FIT : '', panelStylesheets: [...new Set([...[...new Set([...headerStylesheets, ...linkedStylesheets(primaryRail('/'))])], ...linkedStylesheets(content), ...(data.panel ? linkedStylesheets(panelMarkup(data.panel as ReturnType<typeof materialPanel>)) : []), ...linkedStylesheets(releaseToolbar)])], section, sectionDrawer, primaryDestinations, railSections: railSections(), railDrawer, jsonLd, css, script: template === 'styles-themes' ? 'theme-app' : template === 'styles-color-lab' ? 'colour-lab' : template === 'specs' || data.specs === true ? 'specs' : undefined,
     // The pager takes the page's own content width: the overviews' inset body, or a component
     // page's side padding.
     roboto: (stylesheetBundles[css] as readonly string[]).includes('roboto'),
@@ -482,9 +486,9 @@ const primaryDestinations: { label: string; href: string; icon: string; selected
   { label: 'Styles', href: '/styles/', icon: 'palette', selectedIcon: 'palette-fill' },
   { label: 'Components', href: '/components/', icon: 'add_circle', selectedIcon: 'add_circle-fill' },
   ...(addonsPublic ? [{ label: 'Add-ons', href: '/addons/', icon: 'add' }] : []),
-  // The owner, 2026-12-19: a Blog, last.
+  // The owner, 2026-12-19: a Blog, last; not on md3.io yet (visibility.ts).
   // m3.material.io's rail icon for its Blog (the Material Symbol `pages`, read from its script on 2026-12-19).
-  { label: 'Blog', href: '/blog/', icon: 'pages', selectedIcon: 'pages-fill' },
+  ...(blogPublic ? [{ label: 'Blog', href: '/blog/', icon: 'pages', selectedIcon: 'pages-fill' }] : []),
 ];
 // The site's rail is material's navigation rail. The header slot holds search, which the
 // page moves in from the phone's bar, and the button that opens the modal drawer on a tablet.
@@ -656,7 +660,8 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
     if (moved === frameworksPath || frameworkGuides.some(guide => frameworkGuideHref(guide) === moved)) query.delete('framework');
     return new Response(null, { status: 301, headers: { ...commonHeaders, Location: moved + (query.size ? '?' + query : '') } });
   }
-  if (!path.endsWith('/') && !extname(path)) return new Response(null, { status: 308, headers: { Location: `${url.pathname}/${url.search}` } });
+  // A hidden blog answers 404 at every address, so /blog does not redirect to its list.
+  if (!path.endsWith('/') && !extname(path) && (blogPublic || !isBlogPath(path))) return new Response(null, { status: 308, headers: { Location: `${url.pathname}/${url.search}` } });
   const frameworkPage = frameworkGuides.find(guide => frameworkGuideHref(guide) === path);
   // The combined Frameworks page's address for one framework.
   const asked = path === frameworksPath ? frameworkGuides.find(guide => guide.id === url.searchParams.get('framework')) : undefined;
@@ -773,9 +778,9 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
     const sub = patternsSubgroup(path.split('/')[3]!, path.split('/')[4]!)!;
     response = page(path, `${sub.title} — ${sub.group} — Patterns — material`, sub.summary, 'document', { title: sub.title, heading: `<h1>${sub.title}</h1>`, lead: `${sub.summary} One of the ${sub.group} patterns: change it with the controls at its top left, and copy its markup from its code.`, html: sub.html, playground: null });
   }
-  else if (path === '/blog/') response = page(path, 'Blog — material', 'News about material, Material Design 3 for the web, and the notes of each release.', 'docs', { docCard, blogIndex: true, title: 'Blog', toc: blogGroups().map(group => ({ id: group.id, title: group.label })) });
-  else if (path === '/blog/feed.xml') response = new Response(blogFeed(), { headers: { ...commonHeaders, 'Content-Type': 'application/rss+xml; charset=utf-8', 'Cache-Control': 'public, max-age=300' } });
-  else if (blogPostAt(path)) {
+  else if (blogPublic && path === '/blog/') response = page(path, 'Blog — material', 'News about material, Material Design 3 for the web, and the notes of each release.', 'docs', { docCard, blogIndex: true, title: 'Blog', toc: blogGroups().map(group => ({ id: group.id, title: group.label })) });
+  else if (blogPublic && path === '/blog/feed.xml') response = new Response(blogFeed(), { headers: { ...commonHeaders, 'Content-Type': 'application/rss+xml; charset=utf-8', 'Cache-Control': 'public, max-age=300' } });
+  else if (blogPublic && blogPostAt(path)) {
     const post = blogPostAt(path)!;
     // A post's playgrounds are the components' own Overview sections (component-properties.ts).
     const rendered = renderPost(post, slug => hasPropertyOverview(slug) && slug in components

@@ -1,6 +1,6 @@
 import { components } from '../src/shared/components';
 import assert from 'node:assert/strict';
-import { addonsPublic, stylesPublic } from '../src/shared/visibility';
+import { addonsPublic, blogPublic, stylesPublic } from '../src/shared/visibility';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import type { Browser, Frame, Locator, Page } from 'playwright';
@@ -190,7 +190,7 @@ export async function checkPageLayout(browser: Browser, base: string, output: st
     ...stylePages.map(({ href }) => ({ name: href.replace(/^\/|\/$/g, '').replaceAll('/', '-'), path: href })),
   ];
   // Hidden sections (src/shared/visibility.ts) have no navigation entry.
-  const destinations = ['/get-started/', '/develop/', '/styles/', '/components/', ...(addonsPublic ? ['/addons/'] : []), '/blog/'];
+  const destinations = ['/get-started/', '/develop/', '/styles/', '/components/', ...(addonsPublic ? ['/addons/'] : []), ...(blogPublic ? ['/blog/'] : [])];
   const measurements: { viewport: typeof viewports[number]; path: string; cold: Geometry; settled: Geometry; delayed: { fonts: number; scripts: number } }[] = [];
   const context = await browser.newContext({ hasTouch: true, reducedMotion: 'reduce', deviceScaleFactor: 1 });
   try {
