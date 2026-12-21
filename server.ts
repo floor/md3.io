@@ -41,7 +41,7 @@ import { withFigures } from './src/server/accessibility-figures';
 import { accessibilitySpec } from './src/server/accessibility';
 import { HEADER_SCOPE, frameworkChipsRow, linkedStylesheets, materialPanel, panelMarkup, renderStyles, frameworkLogo } from './src/server/playground-panel';
 import { renderElement } from 'material/ssr';
-import { offeredReleases, refreshPreviewBuild, refreshReleases, releaseVersion, setPreviewBuild, watchReleases } from './src/server/releases';
+import { offeredReleases, previewNumber, refreshPreviewBuild, refreshReleases, releaseVersion, setPreviewBuild, watchReleases } from './src/server/releases';
 import { searchSite } from './src/server/search';
 import { componentSize, treeShaking } from './src/server/sizes';
 import { LAB_SEEDS, LAB_VARIANTS, LAB_SAMPLES, LAB_ROLE_GROUPS } from './src/shared/colour-lab';
@@ -105,7 +105,7 @@ const heroReleaseToolbar = (): string => {
   const preview = previewContext.getStore();
   const current = preview ? 'next' : 'latest';
   const buttons = offeredReleases().map(({ id, icon }) => {
-    const version = id === 'latest' ? releaseVersion('latest') : preview?.version ?? releaseVersion('next');
+    const version = id === 'next' && preview ? previewNumber(preview.version, releaseVersion('latest')) : releaseVersion(id);
     const name = [id === 'latest' ? 'Stable' : 'Preview', version].filter(Boolean).join(' ');
     // The preview button shows its version alone, without the word (the owner, 2026-12-09).
     const text = id === 'next' && version ? version : name;

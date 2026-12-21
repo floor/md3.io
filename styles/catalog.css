@@ -594,6 +594,8 @@ m-accordion-list[layout="table"] { min-height: 220px; }
 /* As wide as the screen: its own 16dp padding puts its photos under the title's edge (the owner, 2026-12-21).
    Its height is the screen's setting, on the element (carouselScreen). */
 .property-app.property-app--carousel > m-carousel { flex: none; }
+/* On a phone the whole screen is zoomed to its block (fit.ts): squeezed, it cut its carousel off. */
+.playground > .playground__frame:has(> .playground__screen > .property-app--carousel) { flex: none; }
 .property-app.property-app--carousel > .property-app__actions { display: flex; justify-content: flex-end; margin: 0 16px; }
 .property-app.property-app--carousel > h3 { margin: 16px 16px 0; font: 400 22px/28px var(--font-sans); letter-spacing: 0; color: var(--mtrl-sys-color-on-surface); }
 .property-app.property-app--usage { display: flex; flex-direction: column; align-items: stretch; gap: 12px; padding: 8px 16px 0; }
