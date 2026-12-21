@@ -87,7 +87,7 @@ and a `target` property that wins over `for`.
 
 An action's `onClick` runs when the button is pressed, with the click event; the tooltip
 stays open unless the handler closes it. Give the action an `href` instead and it renders as
-a link to that address.
+a link to that address. From 3.22 each action is a text [button](button.md), ripple included.
 
 ```typescript fragment
 import { createTooltip } from 'material/components/tooltip';
