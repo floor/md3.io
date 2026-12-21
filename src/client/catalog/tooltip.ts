@@ -17,7 +17,9 @@ registerStyles({
     + '.catalog-tooltips__item{display:flex;flex-direction:column;align-items:center;gap:8px}'
     + '.catalog-tooltips .mtrl-tooltip{position:relative!important;inset:auto!important;transform:none!important;translate:none!important;margin:0!important;opacity:1!important;visibility:visible!important;pointer-events:auto}'
     + '.catalog-tooltips .mtrl-tooltip--plain{white-space:nowrap;max-width:none}'
-    + '.catalog-tooltips .mtrl-tooltip--rich{width:200px;max-width:200px}'
+    // The overview card only: a page figure keeps the width material gives a rich tooltip (320px at most),
+    // so its action row fits on one line.
+    + '.catalog-tooltips--card .mtrl-tooltip--rich{width:200px;max-width:200px}'
     + '.catalog-tooltips .mtrl-tooltip__arrow{display:none}'
     + '.catalog-tooltips--scene{justify-content:flex-end;align-items:flex-start}.catalog-tooltips__row{display:flex;align-items:flex-start;gap:8px}'
     + '.catalog-tooltips--scene .mtrl-tooltip{opacity:0!important;visibility:visible!important;position:absolute!important;top:52px!important;left:50%!important;translate:-50% 0!important;white-space:nowrap;transition:opacity 150ms}'
@@ -90,7 +92,7 @@ export const define = (): void => {
 };
 const defineCard = (): void => surface('md3-catalog-tooltip', ['icon-button', 'tooltip', 'catalog-tooltips'], () => {
   const host = document.createElement('div');
-  host.className = 'catalog-tooltips';
+  host.className = 'catalog-tooltips catalog-tooltips--card';
   const parts = items.map(({ icon, label, text, variant }) => {
     const item = document.createElement('div');
     item.className = 'catalog-tooltips__item';

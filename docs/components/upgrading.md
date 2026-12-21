@@ -1,6 +1,6 @@
 ---
 created: 2026-11-30
-updated: 2026-12-19
+updated: 2026-12-21
 status: published
 lead: What changes from 3.16 to 3.17, and how to keep the 3.16 look.
 ---
@@ -102,6 +102,9 @@ An app that needs the whole row to be the keyboard's control, as in 3.16, stays 
 ## Deprecated
 
 The dialog's `large` size is deprecated and leaves in 4.0. `medium` has the same 560px cap.
+
+The `mtrl-` class and token prefix is deprecated from 3.21 and becomes `m-` in 4.0. A page can
+opt in now: [Stylesheets](stylesheets.md#the-m--prefix) has the imports and `setPrefix("m")`.
 
 ## New in 3.17
 

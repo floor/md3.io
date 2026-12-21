@@ -1,13 +1,14 @@
 ---
 created: 2026-09-21
-updated: 2026-11-30
+updated: 2026-12-21
 status: published
 ---
 
 # Tooltips
 
 A tooltip adds a short description to another element, shown on hover and on focus. It says
-what a control does in a few words. It holds nothing to act on. See the
+what a control does in a few words. A plain tooltip holds nothing to act on; a rich one can
+carry a subhead and action buttons. See the
 [M3 tooltips guidelines](https://m3.material.io/components/tooltips/overview).
 
 ## Usage
@@ -66,6 +67,8 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
 | `text` | `string` | `undefined` | The label |
+| `subhead` | `string` | `undefined` | Rich only: a Title Small heading above the text |
+| `actions` | `TooltipAction[]` | `undefined` | Rich only: buttons below the text; each is `{ label, href?, onClick? }`, and renders as a link when `href` is set |
 | `target` | `HTMLElement` | `undefined` | The element it describes |
 | `position` | `TooltipPosition` | `'bottom'` | Where it sits against the target |
 | `variant` | `'default' \| 'plain' \| 'rich'` | `'default'` | `default` and `plain` are M3's plain tooltip, on `inverse-surface`; `rich` is M3's rich tooltip, on `surface-container` |
@@ -78,9 +81,28 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 | `class` | `string` | `undefined` | Additional CSS classes |
 | `prefix` | `string` | `'mtrl'` | Prefix for CSS class names |
 
-The web component takes `for`, `text` (or its own text), `position`, `variant`, `show-delay`,
-`hide-delay`, `no-show-on-hover` and `no-show-on-focus`, and a `target` property that wins over
-`for`.
+The web component takes `for`, `text` (or its own text), `subhead`, `position`, `variant`,
+`show-delay`, `hide-delay`, `no-show-on-hover` and `no-show-on-focus`, an `actions` property,
+and a `target` property that wins over `for`.
+
+An action's `onClick` runs when the button is pressed, with the click event; the tooltip
+stays open unless the handler closes it. Give the action an `href` instead and it renders as
+a link to that address.
+
+```typescript fragment
+import { createTooltip } from 'material/components/tooltip';
+
+const tooltip = createTooltip({
+  variant: 'rich',
+  subhead: 'Upload quality',
+  text: 'Photos upload in full quality. Change it any time in Settings.',
+  actions: [
+    { label: 'Open settings', onClick: () => openSettings() },
+    { label: 'Dismiss', onClick: () => tooltip.hide() },
+  ],
+  target: button,
+});
+```
 
 ### Methods
 
@@ -89,6 +111,8 @@ The web component takes `for`, `text` (or its own text), `position`, `variant`, 
 | `show(immediate?)` / `hide(immediate?)` | `immediate?: boolean` | `TooltipComponent` | Shows or hides it, at once when `immediate` |
 | `isVisible()` | none | `boolean` | Whether it is shown |
 | `getText()` / `setText(text)` | `text: string` | `string` / `TooltipComponent` | The label |
+| `setSubhead(subhead?)` | `subhead?: string` | `TooltipComponent` | The rich subhead; empty or omitted clears it |
+| `setActions(actions?)` | `actions?: TooltipAction[]` | `TooltipComponent` | The rich action buttons; empty or omitted clears them |
 | `getPosition()` / `setPosition(position)` | `position: TooltipPosition` | `string` / `TooltipComponent` | Where it sits |
 | `setTarget(target)` | `target: HTMLElement` | `TooltipComponent` | Describes another element |
 | `updatePosition()` | none | `TooltipComponent` | Places it again against its target |

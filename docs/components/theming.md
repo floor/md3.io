@@ -1,6 +1,6 @@
 ---
 created: 2026-09-30
-updated: 2026-12-04
+updated: 2026-12-21
 status: published
 lead: Built-in themes, generated schemes and contrast.
 ---
@@ -257,7 +257,7 @@ the same value as `{ prefix: 'your-prefix' }`.
 
 ### Variant factories and names
 
-The seven factories are individual exports from `material/theme`, so unused factories can be
+The nine factories are individual exports from `material/theme`, so unused factories can be
 tree-shaken. Pass one as `variant`, for example `createScheme('#984061', { variant: expressive })`
 after importing `expressive` from that entry.
 
@@ -270,9 +270,12 @@ after importing `expressive` from that entry.
 | `content` | `'content'` |
 | `neutral` | `'neutral'` |
 | `monochrome` | `'monochrome'` |
+| `rainbow` | `'rainbow'` |
+| `fruitSalad` | `'fruit-salad'` |
 
-When a control supplies a name instead of a factory, `material/theme/variants` provides
-`createSchemeByName` with the same seed, mode and contrast options:
+The string names are the `ThemeVariant` type. When a control supplies a name instead of a
+factory, `material/theme/variants` provides `createSchemeByName` with the same seed, mode and
+contrast options:
 
 ```typescript
 import { createSchemeByName } from 'material/theme/variants';
@@ -524,6 +527,7 @@ plain `@use` without another `with (...)` clause:
 | Switch | Default | Documented behavior |
 |--------|---------|---------------------|
 | `$contrast-emit` | `all` | Selects `all`, `explicit`, `preference` or `none` contrast-rule emission. |
+| `$prefix` | `"mtrl"` | Sets the prefix of every class and token. `"m"` emits `.m-*` and `--m-*` only; set the same prefix in JavaScript, see [The `m-` prefix](stylesheets.md#the-m--prefix). |
 | `$tag-prefix` | `"m"` | Sets the tag prefix for undefined custom-element rules. |
 | `$direction-arms` | `false` | When truthy, emits physical direction arms for a bundler's CSS pipeline. |
 | `$typescale-tokens` | `false` | Enables the application typography profile above. |
