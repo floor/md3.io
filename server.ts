@@ -563,6 +563,10 @@ function styleClosure(names: string[]): string[] {
   return order;
 }
 
+/** A playground's frame: its component's styles, and those material's own modules bring with them. */
+const previewStyles = (component: { styles: readonly string[]; previewStyles?: readonly string[] }): string[] =>
+  styleClosure([...component.styles, ...(component.previewStyles ?? [])]);
+
 /** The components in the Styles frames (src/client/styles-frame.ts): the preview's screen and the Shape gallery. */
 const STYLES_FRAME_COMPONENTS = ['app-bar', 'icon-button', 'chips', 'card', 'text-field', 'switch', 'slider', 'button', 'fab', 'dialog', 'checkbox'];
 const mime: Record<string, string> = { '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.avif': 'image/avif', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8' };
@@ -691,7 +695,7 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
   else if (path === '/addons/') response = page(path, 'Add-ons — material', 'Explore add-on components built on Material design tokens.', 'catalog', { catalogCard, catalogVisuals, upcomingCard });
   else if (path === '/preview/scroll-field/') {
     const slug = 'scroll-fields' as const;
-    response = internalHtml(eta.render('preview', { themes, themeSheets, appearanceBoot: themeBootScript(), slug, component: components[slug], addonStyles: [] }));
+    response = internalHtml(eta.render('preview', { themes, themeSheets, appearanceBoot: themeBootScript(), slug, component: components[slug], styles: previewStyles(components[slug]), addonStyles: [] }));
   }
   else if (componentMatch && isComponent(componentMatch[2]!) &&
     (componentMatch[1] === 'preview' || path === playgroundHref(componentMatch[2]!))
@@ -700,7 +704,7 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
     const component = components[slug];
     const onPlayground = !!playgroundMatch;
     response = componentMatch?.[1] === 'preview'
-      ? internalHtml(eta.render('preview', { themes, themeSheets, appearanceBoot: themeBootScript(), slug, component, addonStyles: isAddon(slug) ? ['styles'] : [] }))
+      ? internalHtml(eta.render('preview', { themes, themeSheets, appearanceBoot: themeBootScript(), slug, component, styles: previewStyles(component), addonStyles: isAddon(slug) ? ['styles'] : [] }))
       // The Overview: one section per scenario, each live (component-overview.ts).
       : !onPlayground ? page(path, `${component.name} — material`, `The Material 3 Expressive ${component.name.toLowerCase()} for the web: each way to use this component, live, with the code for React, Vue, Svelte, Solid or vanilla JS. ${component.description}`, 'component-tab', {
         // The component's intro leads the Overview; the framework chips stay on the Playground.
