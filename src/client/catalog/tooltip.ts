@@ -1,5 +1,6 @@
 // The tooltip card: the real plain and rich tooltips, shown in the card above the icon
 // buttons they describe.
+import 'material/elements/css/button';
 import 'material/elements/css/icon-button';
 import 'material/elements/css/tooltip';
 import { registerStyles } from 'material/elements';
@@ -90,10 +91,10 @@ const tooltipFigure = (options: TooltipOptions, scene: boolean) => {
 
 export const define = (): void => {
   defineTooltipElement();
-  figure('md3-catalog-tooltip-figure', ['icon-button', 'tooltip', 'catalog-tooltips'], (options, scene) => tooltipFigure(options as never, scene.in === 'corner'));
+  figure('md3-catalog-tooltip-figure', ['button', 'icon-button', 'tooltip', 'catalog-tooltips'], (options, scene) => tooltipFigure(options as never, scene.in === 'corner'));
   defineCard();
 };
-const defineCard = (): void => surface('md3-catalog-tooltip', ['icon-button', 'tooltip', 'catalog-tooltips'], () => {
+const defineCard = (): void => surface('md3-catalog-tooltip', ['button', 'icon-button', 'tooltip', 'catalog-tooltips'], () => {
   const host = document.createElement('div');
   host.className = 'catalog-tooltips catalog-tooltips--card';
   const parts = items.map(({ icon, label, text, variant }) => {
