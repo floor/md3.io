@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 import { chromium, type Browser } from 'playwright';
 import { handleRequest } from '../server';
 import { installedPreviewAddons } from '../src/server/next-preview';
-import { previewNumber, refreshReleases, releaseVersion } from '../src/server/releases';
+import { previewNumber, refreshReleases, releaseVersion, switchVersion } from '../src/server/releases';
 
 const root = resolve(import.meta.dir, '..');
 const artifacts = resolve(root, 'analysis/preview-site-switch/captures');
@@ -143,7 +143,7 @@ try {
         assert.ok(marker.startsWith(`material ${runningVersion}${addons ? `; material-addons ${addons}` : ''}; next `), marker);
         assert.match(marker.split('; next ').at(-1) ?? '', /^[a-f0-9]{7,40}$/);
         assert.equal(await page.locator('.home-hero__preview-info').count(), 0);
-        assert.equal((await page.locator('.hero__release [data-release="next"]').innerText()).trim(), previewNumber(runningVersion, releaseVersion('latest')) ?? 'Preview');
+        assert.equal((await page.locator('.hero__release [data-release="next"]').innerText()).trim(), switchVersion('next', previewNumber(runningVersion, releaseVersion('latest'))) ?? 'Preview');
         assert.equal(await page.locator('.site-footer').getByRole('link', { name: 'Report an issue' }).getAttribute('href'), 'https://github.com/floor/material/issues/new/choose');
       } else {
         assert.equal(await page.locator('meta[name="md3-preview"]').count(), 0);

@@ -46,6 +46,9 @@ export function previewNumber(build: string | undefined, stable: string | undefi
 export const releaseVersion = (id: string): string | undefined => id === 'next' ? previewNumber(previewBuild ?? versions.next, releaseVersion('latest'))
   : versions[id] ?? (id === 'latest' && installed && /^\d+\.\d+\.\d+$/.test(installed) ? installed : undefined);
 
+/** The number a release switch writes out. The preview is its minor alone (the owner, 2026-12-21: "we just want 3.22 as simple as this"); the release toolbar's label names the full build. */
+export const switchVersion = (id: string, version: string | undefined): string | undefined => id === 'next' ? /^\d+\.\d+/.exec(version ?? '')?.[0] : version;
+
 /** Reads the build next.md3.io runs. Not on the preview site itself, which knows it. */
 export async function refreshPreviewBuild(onChange?: () => void): Promise<void> {
   if (process.env.MD3_PREVIEW) return;

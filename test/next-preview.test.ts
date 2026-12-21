@@ -6,6 +6,7 @@ import { previewDecision } from '../src/server/preview-version';
 import { isNewer } from '../src/server/releases';
 import { installedPreviewAddons, loadPreviewMetadata, measuredMaterial, previewMarker, previewResponse, previewVersion, type PreviewMetadata } from '../src/server/next-preview';
 import { releaseSiteUrl } from '../src/shared/release-site';
+import { releaseVersion, setPreviewBuild } from '../src/server/releases';
 import { handleRequest, createRequestHandler } from '../server';
 
 // Ahead of any stable release: a preview behind it shows no number (releases.ts, previewNumber).
@@ -104,6 +105,23 @@ describe('opt-in preview responses', () => {
     const body = await (await handler(request('/'))).text();
     expect(body).toContain('3.18.0-next.1&lt;img src=x onerror=alert(1)&gt;');
     expect(body).not.toContain('<img src=x onerror=alert(1)>');
+  });
+  test('the release switches write the preview as its minor alone and Stable in full; the marker and the release toolbar name the full build', async () => {
+    for (const version of ['99.18.0+9fe6802d', '99.18.0-next.12']) try {
+      const handler = createRequestHandler({ ...metadata, version });
+      setPreviewBuild(version);
+      const home = await (await handler(request('/'))).text(), start = await (await handler(request('/get-started/'))).text();
+      expect(home).toContain(`content="material ${version}; next 123abcd"`);
+      expect(home).toContain(`aria-label="Preview ${version}"`);
+      expect(home).toContain(`>${releaseVersion('latest')}</m-button>`);
+      expect(home).toMatch(/<m-button[^>]*aria-label="Stable \d+\.\d+\.\d+"/);
+      expect(home).toMatch(/<m-button[^>]*aria-label="Preview 99\.18"/);
+      for (const written of [/<div class="hero__release"[^]*?<\/m-toolbar>/.exec(home), /<m-chips[^>]*hero__release[^]*?<\/m-chips>/.exec(start)]) {
+        expect(written?.[0]).toContain('99.18');
+        expect(written?.[0]).not.toContain('99.18.0');
+        expect(written?.[0]).toContain(releaseVersion('latest')!);
+      }
+    } finally { setPreviewBuild(undefined); }
   });
   test('preview pages have a stable identity but no banner; shell pages have a footer link', async () => {
     for (const path of ['/', '/get-started/', '/components/button/', '/components/button/develop/', '/preview/button/', '/not-a-page/']) {
@@ -231,7 +249,7 @@ test('home site selection does not follow a saved or refreshed npm dist-tag', as
       expect(stable).toContain('data-site-release="latest"');
       expect(stable).not.toContain('See the site on this version');
       expect(nextBody).toContain('data-site-release="next"');
-      expect(nextBody).toContain('>99.18.0-next.10</m-button>');
+      expect(nextBody).toContain('>99.18</m-button>');
     }
   } finally { globalThis.fetch = originalFetch; }
 });
