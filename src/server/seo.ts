@@ -7,7 +7,8 @@ import { root, docSlugs, docHref, documentFile, frameworksPath, isGuide } from '
 import { componentSlugs } from '../shared/components';
 import { isHiddenComponent } from '../shared/visibility';
 import { addonSlugs, addonsPublic, isAddonPath, isListedAddon, isUnlistedAddonPath, playgroundHref } from '../shared/addons';
-import { playgroundPublic, stylesPublic } from '../shared/visibility';
+import { blogPublic, playgroundPublic, stylesPublic } from '../shared/visibility';
+import { blogHref, blogPosts } from './blog';
 import { isOptionalAddonAvailable } from '../shared/addon-availability';
 import { stylePages } from './styles';
 import { mtrlVersion } from './tokens';
@@ -75,6 +76,10 @@ export function sitemapPages(): SitemapPage[] {
   // Guides first, then the component references; docHref gives each its one URL.
   for (const slug of [...docSlugs].filter(slug => (addonsPublic || !isAddonPath(docHref(slug))) && !isUnlistedAddonPath(docHref(slug)) && (!isAddonPath(docHref(slug)) || isOptionalAddonAvailable(slug))).sort((a, b) => Number(isGuide(b)) - Number(isGuide(a)))) add(docHref(slug), isGuide(slug) ? '0.8' : '0.7', documentFile(slug));
   if (stylesPublic) for (const { href } of stylePages) add(href, '0.7', shell(STYLE_SHELLS[href] ?? 'styles-overview'), 'src/server/tokens.ts');
+  if (blogPublic) {
+    add('/blog/', '0.7', 'docs/blog/');
+    for (const post of blogPosts) add(blogHref(post), '0.6', post.file);
+  }
   add('/privacy/', '0.3', shell('privacy'));
   add('/credits/', '0.3', shell('credits'));
   return pages;
