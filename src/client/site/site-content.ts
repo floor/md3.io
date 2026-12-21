@@ -196,7 +196,6 @@ registerPage('site-content', (content, life) => {
   // Every code block has a copy button (site/code-copy). The install blocks keep their own Copy; a
   // property block's code view has its own (playground).
   const codeBlocks = content.querySelectorAll<HTMLPreElement>('.md pre:not(.doc-install__command, .playground__source)');
-  if (codeBlocks.length || content.querySelector('.playground__source')) mountSuccessColor(life);
   for (const pre of codeBlocks) {
     if (pre.parentElement?.classList.contains('code-block')) continue;
     const block = document.createElement('div');
@@ -219,8 +218,9 @@ registerPage('site-content', (content, life) => {
     const copy = createCodeCopy({ text: () => shown()?.textContent ?? '', size: 'xs' });
     host.append(copy.element);
     life.add(() => copy.destroy());
-    mountSuccessColor(life);
   }
+  // The green of "copied", once for the page.
+  if (content.querySelector('.code-block, .playground__source')) mountSuccessColor(life);
 
   // The home page's framework tiles share the site's framework choice (docs, examples, playgrounds): they show the
   // one saved, and a tile chosen is saved for every page.

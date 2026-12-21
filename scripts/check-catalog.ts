@@ -176,11 +176,7 @@ try {
   page.setDefaultTimeout(10000);
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
-  // Known: the shell's rail and buttons are material elements from the site bundle, and the
-  // cards' lazy chunks carry their own copy (a separate build group, kept so the other pages
-  // do not load the cards' code). The second copy cannot register; the first serves both.
-  const duplicateDefinition = /^<m-[a-z-]+> is already defined by another script; keeping the first definition\.$/;
-  page.on('console', message => { if ((message.type() === 'error' || message.type() === 'warning') && !duplicateDefinition.test(message.text())) errors.push(message.text()); });
+  page.on('console', message => { if ((message.type() === 'error' || message.type() === 'warning')) errors.push(message.text()); });
   page.on('response', response => { if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`); });
 
   // Before the script: the pre-upgrade rules and the fixed visual keep every card's box.

@@ -697,6 +697,25 @@ describe('documentation front matter', () => {
   });
 });
 
+// Two copies of material on a page load twice, and the second finds its elements "already defined by another script".
+test('the page scripts share one copy of material', () => {
+  const dist = resolve(import.meta.dir, '../dist');
+  const manifest = JSON.parse(readFileSync(resolve(dist, 'asset-manifest.json'), 'utf8')) as Record<string, string>;
+  const queue = Object.values(manifest).filter(url => /^\/dist\/[^/]+\.js$/.test(url)).map(url => url.slice('/dist/'.length));
+  const files = new Set<string>();
+  const copies: string[] = [];
+  while (queue.length) {
+    const name = queue.pop()!;
+    if (files.has(name)) continue;
+    files.add(name);
+    const code = readFileSync(resolve(dist, name), 'utf8');
+    if (code.includes('is already defined by another script')) copies.push(name);
+    queue.push(...[...code.matchAll(/(?:from|import)\s*\(?"\.\/([^"]+\.js)"/g)].map(match => match[1]!));
+  }
+  expect(files.size).toBeGreaterThan(50);
+  expect(copies).toHaveLength(1);
+});
+
 test('scripts and stylesheets are the hashed files from the manifest', async () => {
   const manifest = JSON.parse(readFileSync(resolve(import.meta.dir, '../dist/asset-manifest.json'), 'utf8')) as Record<string, string>;
   const page = await (await get('/components/button/playground/')).text();

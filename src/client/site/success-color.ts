@@ -34,11 +34,14 @@ export function mountSuccessColor(life: PageLifecycle): void {
     root.style.setProperty('--md3-success-container', hexFromArgb(palette.tone(container)));
     root.style.setProperty('--md3-on-success-container', hexFromArgb(palette.tone(onContainer)));
   };
-  apply();
-  // A theme or mode change touches the root's attributes or the head's theme sheets.
-  const observer = new MutationObserver(() => requestAnimationFrame(apply));
+  // The styles are read in the next frame, when the page's start is over: read at once, they made the browser lay the
+  // page out in the middle of it. A theme or mode change touches the root's attributes or the head's theme sheets.
+  let frame = 0;
+  const applySoon = () => { frame ||= requestAnimationFrame(() => { frame = 0; apply(); observer.takeRecords(); }); };
+  const observer = new MutationObserver(applySoon);
+  applySoon();
   observer.observe(root, { attributes: true });
   observer.observe(document.head, { childList: true, subtree: true, characterData: true });
-  life.events(matchMedia('(prefers-color-scheme: dark)'))?.addEventListener('change', apply);
-  life.add(() => observer.disconnect());
+  life.events(matchMedia('(prefers-color-scheme: dark)'))?.addEventListener('change', applySoon);
+  life.add(() => { observer.disconnect(); cancelAnimationFrame(frame); });
 }
