@@ -76,6 +76,14 @@ describe('site routes and documentation', () => {
     expect(html).not.toContain('doc-install__option');
     expect(html).not.toContain('language-install');
   });
+  test('a page tells the CDN to leave its addresses alone: material@3.21.1 is a command, not an email', async () => {
+    for (const path of ['/', '/components/chips/develop/', '/components/text-field/', '/blog/material-3-21-0/', '/no-such-page/']) {
+      const html = await (await get(path)).text(), body = html.slice(html.indexOf('<body')), from = body.indexOf('<!--email_off-->'), to = body.indexOf('<!--/email_off-->');
+      expect(body.slice(0, from), path).toMatch(/^<body[^>]*>\s*$/);
+      expect(body.slice(to), path).toMatch(/^<!--\/email_off-->\s*<\/body>\s*<\/html>\s*$/);
+      expect(body.match(/email_off/g)?.length, path).toBe(2);
+    }
+  });
   test('the homepage and getting started install the specifier for the installed version', async () => {
     const specifier = installSpecifier(JSON.parse(readFileSync('node_modules/material/package.json', 'utf8')).version as string);
     const visible = (html: string) => html.replace(/<[^>]+>/g, '');

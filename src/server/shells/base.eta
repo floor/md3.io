@@ -64,6 +64,9 @@
   <script type="module" src="/dist/site.js"></script>
 </head>
 <body class="<%= it.isHome ? 'home' : '' %>">
+<%/* Cloudflare takes material@3.21.1 for an email address and hides it behind a script of its own, which in-page
+  navigation doesn't run. These two comments turn that off for the body:
+  https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation/ (read 2026-12-21). */%><!--email_off-->
   <a class="skip-link" href="#<%= it.skipTarget %>">Skip to content</a>
   <%~ it.appBar %>
   <div class="site-primary-bar" id="site-primary-bar">
@@ -96,4 +99,5 @@
   </dialog>
   <%~ include('search', { icon: it.icon }) %>
   <% if (it.releaseToolbar) { %><%~ it.releaseToolbar %><% } %>
+<!--/email_off-->
 </body></html>
