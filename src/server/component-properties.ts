@@ -1500,7 +1500,8 @@ const codeIdSlug = (raw: string) => raw.toLowerCase().replace(/[^a-z0-9]+/g, '-'
 const factoryMetas = (codes: PlaygroundCodeItem[]): Record<string, ElementMeta> => {
   const vanilla = codes.find(code => code.framework === 'vanilla');
   if (!vanilla) return {};
-  const byFactory = new Map(Object.entries(components).map(([slug, component]) => [component.factory, slug]));
+  // A group of fields has no page of its own.
+  const byFactory = new Map<string, string>([...Object.entries(components).map(([slug, component]) => [component.factory, slug] as const), ['createTextFieldGroup', 'text-field-group']]);
   const metas: Record<string, ElementMeta> = {};
   for (const [, factory] of vanilla.html.replace(/<[^>]+>/g, '').matchAll(/\b(create[A-Z]\w*)\s*\(/g)) {
     const slug = byFactory.get(factory!);

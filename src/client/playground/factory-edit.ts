@@ -17,6 +17,12 @@ function refuse(reason: string): never {
   throw new Refused(reason);
 }
 
+/** A component the code itself made, named where a group takes it (`fields: [street, city]`). */
+class Made { constructor(readonly name: string) {} }
+/** The first name of a made component in a value, where none can stand. */
+const madeIn = (value: unknown): string | undefined => value instanceof Made ? value.name
+  : value && typeof value === 'object' ? Object.values(value).map(madeIn).find(name => name !== undefined) : undefined;
+
 const isObject = (value: unknown): value is Record<string, unknown> => !!value && typeof value === 'object' && !Array.isArray(value);
 const escapeAttribute = (text: string) => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
@@ -109,6 +115,7 @@ const readValue = (text: string, start: number, icons: ReadonlyMap<string, strin
     return { value: appRef(`${word[0]}.element`), end: end + '.element'.length };
   }
   if (member) refuse(`a member value (${word[0]}.${member[1]})`);
+  if (locals.has(word[0]!)) return { value: new Made(word[0]!), end };
   refuse(`an unknown identifier (${word[0]})`);
 };
 
@@ -246,7 +253,7 @@ function elementMarkup(generated: string, host: string): string {
 
 /**
  * The JavaScript code as the element markup of its factory calls, in call order — what the html pre is
- * generated from, so an edit applies through the same diff as the Web Components code's. `metas` are the
+ * generated from, so an edit applies through the same diff as the Web Components code's. A group's fields are inside it. `metas` are the
  * factories' element specs, as the code payload carries them.
  */
 export function factoryMarkup(code: string, metas: Readonly<Record<string, ElementMeta>>): FactoryCode {
@@ -255,22 +262,37 @@ export function factoryMarkup(code: string, metas: Readonly<Record<string, Eleme
     const locals = new Set([...code.matchAll(/^const\s+([\w$]+)\s*=\s*create[A-Z]\w*\s*\(/gm)].map(match => match[1]!));
     const calls = scanCalls(code);
     if (!calls.length) return { reason: 'no createX({ … }) call to apply' };
-    return {
-      calls: calls.length,
-      markup: calls.map(({ factory, argument }) => {
-        const meta = metas[factory];
-        if (!meta) refuse(`an unsupported factory (${factory})`);
-        if (code[skipBlank(code, argument)] !== '{') refuse(`a call of ${factory}(…) without an object literal`);
-        const read = readValue(code, argument, icons, locals);
-        if (!isObject(read.value)) refuse(`a call of ${factory}(…) without an object literal`);
-        if (code[skipBlank(code, read.end)] !== ')') refuse('a syntax error');
-        try {
-          return elementMarkup(frameworkCode('html', meta, read.value, { example: { handlers: [], actions: [] } }), meta.name);
-        } catch {
-          refuse(`a value ${factory} cannot show as markup`);
+    // The markup of each call, and by the name the code gives it: a group takes its fields' into its own.
+    const made: { name?: string; markup: string }[] = [];
+    for (const { factory, argument } of calls) {
+      const meta = metas[factory];
+      if (!meta) refuse(`an unsupported factory (${factory})`);
+      if (code[skipBlank(code, argument)] !== '{') refuse(`a call of ${factory}(…) without an object literal`);
+      const read = readValue(code, argument, icons, locals);
+      if (!isObject(read.value)) refuse(`a call of ${factory}(…) without an object literal`);
+      if (code[skipBlank(code, read.end)] !== ')') refuse('a syntax error');
+      const config = { ...read.value }, inside: string[] = [];
+      for (const [key, value] of Object.entries(config)) {
+        if (!Array.isArray(value) || !value.length || !value.every(item => item instanceof Made)) continue;
+        for (const { name } of value) {
+          const at = made.findIndex(one => one.name === name);
+          if (at < 0) refuse(`an unknown identifier (${name})`);
+          inside.push(made.splice(at, 1)[0]!.markup);
         }
-      }).join('\n'),
-    };
+        delete config[key];
+      }
+      const stray = madeIn(config);
+      if (stray) refuse(`an unknown identifier (${stray})`);
+      let markup: string;
+      try {
+        markup = elementMarkup(frameworkCode('html', meta, config, { example: { handlers: [], actions: [] } }), meta.name);
+      } catch {
+        refuse(`a value ${factory} cannot show as markup`);
+      }
+      if (inside.length) markup = markup.replace(/(?=<\/[\w-]+>$)/, () => inside.join('\n'));
+      made.push({ name: /const\s+([\w$]+)\s*=\s*\w+\s*\($/.exec(code.slice(0, argument))?.[1], markup });
+    }
+    return { calls: calls.length, markup: made.map(one => one.markup).join('\n') };
   } catch (error) {
     return { reason: error instanceof Refused ? error.message : 'a syntax error' };
   }
