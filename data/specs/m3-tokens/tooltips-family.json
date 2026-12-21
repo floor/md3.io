@@ -6,11 +6,11 @@
  "read": "2026-12-16",
  "page": "https://m3.material.io/components/tooltips/specs",
  "activeTokens": 51,
- "materialRef": "v3.20.0",
+ "materialRef": "v3.21.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "f6f3728ebeb8171d2bc7eb3ba1959993f13c8caf",
+   "version": "b03d023a9aecbdc0d35040001c2ecac982e1bae6",
    "date": "2026-12-16"
   }
  },
@@ -711,12 +711,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1159"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "RichTooltipTokens.ActionFocusLabelTextColor",
@@ -758,12 +756,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1159"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -801,12 +797,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1159"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -848,12 +842,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1159"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "RichTooltipTokens.ActionHoverLabelTextColor",
@@ -895,12 +887,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1159"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -938,12 +928,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.08",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1159"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -985,12 +973,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1159"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "RichTooltipTokens.ActionLabelTextColor",
@@ -1028,12 +1014,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1159"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "RichTooltipTokens.ActionLabelTextFont",
@@ -1071,12 +1055,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "20px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1159"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1114,12 +1096,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "14px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1159"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1157,12 +1137,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1159"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1241,12 +1219,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "500",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1159"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1288,12 +1264,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1159"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "RichTooltipTokens.ActionPressedLabelTextColor",
@@ -1335,12 +1309,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "Primary",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1159"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1378,12 +1350,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1159"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1647,12 +1617,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "OnSurfaceVariant",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1158"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "RichTooltipTokens.SubheadColor",
@@ -1690,12 +1658,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "\"Google Sans Text\", Roboto, sans-serif",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1158"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": "RichTooltipTokens.SubheadFont",
@@ -1733,12 +1699,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "20px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1158"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1776,12 +1740,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "14px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1158"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1819,12 +1781,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "0.1px",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1158"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -1903,12 +1863,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "500",
      "resolved": null,
-     "status": "not-implemented",
-     "method": "declared",
-     "reason": "the library does not implement this variant or API",
-     "issue": "floor/material#1158"
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -2283,10 +2241,10 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 39,
-  "mappedRows": 28,
+  "rowsWithMaterialValue": 60,
+  "mappedRows": 49,
   "unmappedRows": 11,
-  "materialTokens": 26,
+  "materialTokens": 47,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {
@@ -2300,14 +2258,14 @@
   }
  },
  "counts": {
-  "match": 26,
+  "match": 47,
   "candidate": 0,
   "differs": 0,
   "notYetMeasured": 0,
   "notMeasurable": 0,
-  "notImplemented": 21,
+  "notImplemented": 0,
   "acceptedDeviation": 1,
-  "measured": 26,
+  "measured": 47,
   "denominator": 48,
   "excludedNotApplicable": 0,
   "excludedNoValue": 3

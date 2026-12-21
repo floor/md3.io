@@ -6,11 +6,11 @@
  "read": "2026-12-16",
  "page": "https://m3.material.io/components/buttons/specs",
  "activeTokens": 362,
- "materialRef": "v3.20.0",
+ "materialRef": "v3.21.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "f6f3728ebeb8171d2bc7eb3ba1959993f13c8caf",
+   "version": "b03d023a9aecbdc0d35040001c2ecac982e1bae6",
    "date": "2026-12-16"
   }
  },
@@ -5789,11 +5789,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "LabelLarge",
      "resolved": null,
-     "status": "not-measurable",
-     "method": "measured",
-     "reason": "The measured pair is Roboto, 14px, weight 500, line-height 20px, tracking 0.1px. LabelLarge and TitleSmall share it on every pinned property (Compose Plain, 14sp, 20sp, 0.1sp, WeightMedium; site pin Google Sans Text, 14pt, 20pt, 500, 0pt)."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -10644,11 +10643,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "LabelLarge",
      "resolved": null,
-     "status": "not-measurable",
-     "method": "measured",
-     "reason": "The measured pair is Roboto, 14px, weight 500, line-height 20px, tracking 0.1px. LabelLarge and TitleSmall share it on every pinned property (Compose Plain, 14sp, 20sp, 0.1sp, WeightMedium; site pin Google Sans Text, 14pt, 20pt, 500, 0pt)."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -15490,11 +15488,10 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": null,
+     "value": "LabelLarge",
      "resolved": null,
-     "status": "not-measurable",
-     "method": "measured",
-     "reason": "The measured pair is Roboto, 14px, weight 500, line-height 20px, tracking 0.1px. LabelLarge and TitleSmall share it on every pinned property (Compose Plain, 14sp, 20sp, 0.1sp, WeightMedium; site pin Google Sans Text, 14pt, 20pt, 500, 0pt)."
+     "status": "match",
+     "method": "measured"
     },
     "compose": {
      "value": null,
@@ -16097,10 +16094,10 @@
   }
  ],
  "check": {
-  "rowsWithMaterialValue": 463,
-  "mappedRows": 422,
+  "rowsWithMaterialValue": 466,
+  "mappedRows": 425,
   "unmappedRows": 41,
-  "materialTokens": 347,
+  "materialTokens": 350,
   "note": "mappedRows + unmappedRows == rowsWithMaterialValue; materialTokens can exceed mappedRows only when one row binds several alias tokens"
  },
  "compose": {
@@ -17040,14 +17037,14 @@
   }
  ],
  "counts": {
-  "match": 347,
+  "match": 350,
   "candidate": 0,
   "differs": 0,
   "notYetMeasured": 0,
-  "notMeasurable": 15,
+  "notMeasurable": 12,
   "notImplemented": 0,
   "acceptedDeviation": 0,
-  "measured": 347,
+  "measured": 350,
   "denominator": 362,
   "excludedNotApplicable": 0,
   "excludedNoValue": 0

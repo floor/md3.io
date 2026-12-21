@@ -2,19 +2,19 @@
  "schema": 1,
  "note": "unique md.comp.* token keys across the per-family files; each key is owned and counted once",
  "material": {
-  "commit": "f6f3728ebeb8171d2bc7eb3ba1959993f13c8caf",
-  "branch": "v3.20.0"
+  "commit": "b03d023a9aecbdc0d35040001c2ecac982e1bae6",
+  "branch": "v3.21.0"
  },
- "generatedAt": "2026-12-18T06:17:23Z",
+ "generatedAt": "2026-12-21T03:07:04Z",
  "totals": {
-  "match": 4200,
-  "candidate": 68,
-  "differs": 12,
+  "match": 4244,
+  "candidate": 49,
+  "differs": 11,
   "notYetMeasured": 1,
-  "notMeasurable": 90,
-  "notImplemented": 130,
-  "acceptedDeviation": 34,
-  "measured": 4280,
+  "notMeasurable": 86,
+  "notImplemented": 108,
+  "acceptedDeviation": 36,
+  "measured": 4304,
   "denominator": 4535,
   "excludedNotApplicable": 142,
   "excludedNoValue": 54
@@ -63,8 +63,8 @@
    "excludedNoValue": 1
   },
   "bottom-sheets": {
-   "match": 11,
-   "candidate": 1,
+   "match": 12,
+   "candidate": 0,
    "differs": 0,
    "notYetMeasured": 0,
    "notMeasurable": 0,
@@ -89,21 +89,21 @@
    "excludedNoValue": 0
   },
   "buttons": {
-   "match": 347,
+   "match": 350,
    "candidate": 0,
    "differs": 0,
    "notYetMeasured": 0,
-   "notMeasurable": 15,
+   "notMeasurable": 12,
    "notImplemented": 0,
    "acceptedDeviation": 0,
-   "measured": 347,
+   "measured": 350,
    "denominator": 362,
    "excludedNotApplicable": 0,
    "excludedNoValue": 0
   },
   "cards": {
-   "match": 66,
-   "candidate": 12,
+   "match": 78,
+   "candidate": 0,
    "differs": 0,
    "notYetMeasured": 0,
    "notMeasurable": 0,
@@ -115,8 +115,8 @@
    "excludedNoValue": 0
   },
   "carousel": {
-   "match": 23,
-   "candidate": 1,
+   "match": 24,
+   "candidate": 0,
    "differs": 0,
    "notYetMeasured": 0,
    "notMeasurable": 1,
@@ -263,17 +263,17 @@
    "differs": 0,
    "notYetMeasured": 0,
    "notMeasurable": 0,
-   "notImplemented": 1,
-   "acceptedDeviation": 0,
+   "notImplemented": 0,
+   "acceptedDeviation": 1,
    "measured": 7,
    "denominator": 8,
    "excludedNotApplicable": 0,
    "excludedNoValue": 0
   },
   "menus": {
-   "match": 259,
+   "match": 260,
    "candidate": 0,
-   "differs": 1,
+   "differs": 0,
    "notYetMeasured": 0,
    "notMeasurable": 0,
    "notImplemented": 0,
@@ -297,13 +297,13 @@
    "excludedNoValue": 0
   },
   "navigation-drawer": {
-   "match": 60,
-   "candidate": 2,
+   "match": 62,
+   "candidate": 0,
    "differs": 0,
    "notYetMeasured": 0,
-   "notMeasurable": 1,
+   "notMeasurable": 0,
    "notImplemented": 0,
-   "acceptedDeviation": 1,
+   "acceptedDeviation": 2,
    "measured": 62,
    "denominator": 64,
    "excludedNotApplicable": 0,
@@ -336,8 +336,8 @@
    "excludedNoValue": 0
   },
   "radio-button": {
-   "match": 25,
-   "candidate": 1,
+   "match": 26,
+   "candidate": 0,
    "differs": 0,
    "notYetMeasured": 0,
    "notMeasurable": 0,
@@ -375,8 +375,8 @@
    "excludedNoValue": 4
   },
   "segmented-buttons": {
-   "match": 44,
-   "candidate": 1,
+   "match": 45,
+   "candidate": 0,
    "differs": 0,
    "notYetMeasured": 0,
    "notMeasurable": 0,
@@ -492,8 +492,8 @@
    "excludedNoValue": 10
   },
   "toolbars": {
-   "match": 110,
-   "candidate": 1,
+   "match": 111,
+   "candidate": 0,
    "differs": 0,
    "notYetMeasured": 0,
    "notMeasurable": 0,
@@ -505,14 +505,14 @@
    "excludedNoValue": 0
   },
   "tooltips": {
-   "match": 26,
+   "match": 47,
    "candidate": 0,
    "differs": 0,
    "notYetMeasured": 0,
    "notMeasurable": 0,
-   "notImplemented": 21,
+   "notImplemented": 0,
    "acceptedDeviation": 1,
-   "measured": 26,
+   "measured": 47,
    "denominator": 48,
    "excludedNotApplicable": 0,
    "excludedNoValue": 3

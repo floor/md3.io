@@ -6,11 +6,11 @@
  "read": "2026-12-16",
  "page": "https://m3.material.io/components/cards/specs",
  "activeTokens": 81,
- "materialRef": "v3.20.0",
+ "materialRef": "v3.21.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "f6f3728ebeb8171d2bc7eb3ba1959993f13c8caf",
+   "version": "b03d023a9aecbdc0d35040001c2ecac982e1bae6",
    "date": "2026-12-16"
   }
  },
@@ -688,9 +688,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "transparent",
+     "value": "OnSurface",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -729,9 +729,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0",
+     "value": "0.1",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1069,9 +1069,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0.08",
+     "value": "0.1",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1336,9 +1336,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "SurfaceVariant",
+     "value": "OnSurface",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1758,9 +1758,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "transparent",
+     "value": "OnSurface",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -1799,9 +1799,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0",
+     "value": "0.1",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2139,9 +2139,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0.08",
+     "value": "0.1",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2488,9 +2488,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0.05",
+     "value": "0.12",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2574,9 +2574,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "OnSurface",
+     "value": "OutlineVariant",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2918,9 +2918,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "transparent",
+     "value": "OnSurface",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2959,9 +2959,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0",
+     "value": "0.1",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3475,9 +3475,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0.08",
+     "value": "0.1",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -3531,8 +3531,8 @@
   }
  },
  "counts": {
-  "match": 66,
-  "candidate": 12,
+  "match": 78,
+  "candidate": 0,
   "differs": 0,
   "notYetMeasured": 0,
   "notMeasurable": 0,
