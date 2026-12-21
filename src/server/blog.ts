@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import { renderMarkdown, root } from './content';
 import { SITE } from './seo';
 
-export interface BlogPost { slug: string; title: string; date: string; summary: string; kind: 'post' | 'release'; category: BlogCategory; canonical?: string; hero?: string; art?: string; author: string; role?: string; model?: string; effort?: string; source: string }
+export interface BlogPost { slug: string; title: string; date: string; summary: string; kind: 'post' | 'release'; category: BlogCategory; canonical?: string; hero?: string; art?: string; author: string; role?: string; model?: string; effort?: string; file: string; source: string }
 
 /** The categories (the owner, 2026-12-19): a post's `category:`, in the list's order. A release's notes are Releases. */
 export const BLOG_CATEGORIES = [['releases', 'Releases'], ['components', 'Components'], ['engineering', 'Engineering'], ['team', 'Team']] as const;
@@ -32,7 +32,7 @@ export const blogPosts: BlogPost[] = (existsSync(blogDir) ? readdirSync(blogDir)
     const { meta, body } = frontMatter(readFileSync(resolve(blogDir, name), 'utf8'));
     return {
       slug: slug!, title: meta.title ?? slug!, date: meta.date ?? fileDate!, summary: meta.summary ?? '',
-      kind: meta.kind === 'release' ? 'release' as const : 'post' as const, category: categoryOf(meta.category, meta.kind), canonical: meta.canonical, hero: meta.hero, art: meta.art, author: meta.author ?? 'md3.io', role: meta.role, model: meta.model, effort: meta.effort, source: body,
+      kind: meta.kind === 'release' ? 'release' as const : 'post' as const, category: categoryOf(meta.category, meta.kind), canonical: meta.canonical, hero: meta.hero, art: meta.art, author: meta.author ?? 'md3.io', role: meta.role, model: meta.model, effort: meta.effort, file: `docs/blog/${name}`, source: body,
     };
   })
   .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));

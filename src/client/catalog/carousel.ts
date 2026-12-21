@@ -1,4 +1,5 @@
-// The carousel card (and a component page's hero): the factory, so it can scroll freely, and loops (the owner, 2026-12-05).
+// The overview's carousel card: the factory, so it can scroll freely, and loops (the owner, 2026-12-05). It has no
+// padding: its photos meet the card's edges (the owner, 2026-12-21).
 // <m-carousel> takes no snap attribute (material 3.16.4), and snapping is on by default.
 import './carousel-engine';
 import 'material/elements/css/carousel';
@@ -12,7 +13,7 @@ const slides = () => carouselPlaces.map(place => ({ image: localCatalogPhotoUrl(
 
 export const define = (visual?: Element): void => {
   surface('md3-catalog-carousel', ['carousel'], () => {
-    const carousel = createCarousel({ ariaLabel: 'Places to explore', itemWidth: 200, gap: 8, cornerRadius: 28, snap: false, loop: true, slides: slides() });
+    const carousel = createCarousel({ ariaLabel: 'Places to explore', itemWidth: 200, gap: 8, padding: 0, cornerRadius: 28, snap: false, loop: true, slides: slides() });
     return { element: carousel.element, destroy: () => carousel.destroy() };
   });
   // The Overview's playgrounds: the element itself.

@@ -193,6 +193,32 @@ try {
     assert.deepEqual(await state(), { selected: ['next'], shown: ['next'] });
     await context.close();
   }
+  // The Blog shows on the preview only, so its navigation is checked here: the content changes in place (the marker on
+  // the window stays), and the rail marks the section on the list and on a post. From 1600px a docked drawer leaves too.
+  for (const width of [1440, 1920]) {
+    const context = await browser.newContext({ viewport: { width, height: 900 } });
+    const page = await context.newPage();
+    const warnings: string[] = [];
+    page.on('console', message => { if (message.type() === 'warning' || message.type() === 'error') warnings.push(message.text()); });
+    const rail = page.locator('#site-primary-rail m-navigation-rail');
+    const visit = async (path: string, click: () => Promise<void>) => {
+      const navigated = page.waitForFunction(path => location.pathname === path && (document.querySelector('#site-primary-rail m-navigation-rail') as HTMLElement & { value?: string } | null)?.value === '/blog/', path, { timeout: 15000 });
+      await click();
+      await navigated.catch(() => {});
+      await page.waitForTimeout(500);
+      assert.deepEqual({ path: new URL(page.url()).pathname, inPlace: await page.evaluate(() => 'md3Check' in window), rail: await rail.getAttribute('value') },
+        { path, inPlace: true, rail: '/blog/' }, `${width}px: the blog opens in place and is marked in the rail (${warnings.join(' | ')})`);
+    };
+    for (const from of ['/', '/styles/', '/components/button/']) {
+      await page.goto(previewOrigin + from); await page.waitForLoadState('networkidle');
+      await page.evaluate(() => { Object.assign(window, { md3Check: true }); });
+      await visit('/blog/', () => rail.locator('a[href="/blog/"]').click());
+      const post = page.locator('#content a[href^="/blog/"]:not([href$=".xml"])').first();
+      const href = await post.getAttribute('href');
+      await visit(href!, () => post.click());
+    }
+    await context.close();
+  }
   console.log('Preview site: no banner; own release and command before/after upgrades; cross-site switch preserves location; marker, footer, rail search and toolbar switch pass at 1024/390 in light/dark.');
 } finally {
   clearTimeout(timeout); await browser?.close(); stable.stop(true); child.kill('SIGTERM'); await child.exited; await drain; await stderr;
