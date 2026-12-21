@@ -973,6 +973,8 @@ m-search::part(avatar) { border: 0; background: none; padding: 0; border-radius:
 .property-note__figure > .playground-group > .catalog-visual--tooltip.property-stage.playground:has(> .property-corner) { padding-block: 40px 0; padding-inline: 0 24px; flex-wrap: nowrap; align-items: stretch; justify-content: flex-start; overflow: hidden; }
 .property-corner--tooltip { display: grid; width: 100%; max-width: none; height: auto; min-height: 260px; }
 .property-corner--tooltip > .property-corner__screen { height: auto; }
+/* Beside its points the block has a height, which the phone takes: its icons keep their size. */
+@media (min-width: 900px) { .property-corner--tooltip { min-height: 0; } }
 /* Add-ons' property stages (src/server/addon-properties.ts): a stepper takes a working
    width, so their labels do not break; the glance's people stand in a column. */
 .catalog-visual--stepper.property-stage .property-value { width: min(100%, 640px); }

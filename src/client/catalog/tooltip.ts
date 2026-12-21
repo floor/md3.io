@@ -23,9 +23,10 @@ registerStyles({
     + '.catalog-tooltips .mtrl-tooltip__arrow{display:none}'
     + '.catalog-tooltips--scene{justify-content:flex-end;align-items:flex-start}.catalog-tooltips__row{display:flex;align-items:flex-start;gap:8px}'
     + '.catalog-tooltips--scene .mtrl-tooltip{opacity:0!important;visibility:visible!important;position:absolute!important;top:52px!important;left:50%!important;translate:-50% 0!important;white-space:nowrap;transition:opacity 150ms}'
-    + '.catalog-tooltips--scene .mtrl-tooltip.mtrl-tooltip--visible{opacity:1!important}'
+    + '.catalog-tooltips--scene :is(.mtrl-tooltip.mtrl-tooltip--visible,.catalog-tooltips__cell--rest .mtrl-tooltip){opacity:1!important}'
     + '.catalog-tooltips--caret .mtrl-tooltip__arrow{display:block}.catalog-tooltips--nocaret .catalog-tooltips__item{gap:4px}'
-    + '.catalog-tooltips__cell{position:relative;display:flex;flex-direction:column;align-items:center}'
+    // A 48dp target each, so the icons and the avatar share one centre line.
+    + '.catalog-tooltips__cell{position:relative;height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center}'
     + '.catalog-tooltips__account{width:48px;height:48px;padding:4px;border:0;border-radius:50%;background:none;cursor:pointer}'
     + '.catalog-tooltips__avatar{display:block;border-radius:50%;object-fit:cover}',
 });
@@ -49,7 +50,8 @@ const tooltipFigure = (options: TooltipOptions, scene: boolean) => {
   const tooltip = createTooltip({ ...options, target: target.element, showOnHover: scene, showOnFocus: scene } as never);
   if (scene) {
     // As M3's figure: the screen's top corner, Settings, Notifications and the account, each named by its
-    // own plain tooltip, shown on hover and keyboard focus; Notifications' shows at rest, as in the figure.
+    // own plain tooltip, shown on hover and keyboard focus; Notifications' shows at rest, as in the figure. The
+    // figure holds it: material keeps one tooltip open in a page, so the page's other figures would close it.
     const settings = createIconButton({ icon: symbols.settings, ariaLabel: 'Settings', variant: 'standard' } as never);
     const settingsTip = createTooltip({ text: 'Settings', variant: 'plain', target: settings.element, position: 'bottom' });
     const account = document.createElement('button');
@@ -61,27 +63,28 @@ const tooltipFigure = (options: TooltipOptions, scene: boolean) => {
     const row = document.createElement('div');
     row.className = 'catalog-tooltips__row';
     const slot = (button: HTMLElement, tip: { element: HTMLElement }) => { const cell = document.createElement('div'); cell.className = 'catalog-tooltips__item catalog-tooltips__cell'; cell.append(button, tip.element); return cell; };
-    item.classList.add('catalog-tooltips__cell');
+    item.classList.add('catalog-tooltips__cell', 'catalog-tooltips__cell--rest');
     item.append(target.element, tooltip.element);
     row.append(slot(settings.element, settingsTip), item, slot(account, accountTip));
     host.append(row);
     const tips = [settingsTip, tooltip, accountTip];
     // One at a time: a tooltip shown by the pointer or focus hides the resting one.
-    const only = (shown: typeof tooltip) => () => { for (const tip of tips) if (tip !== shown) tip.hide(true); };
+    const only = (shown: typeof tooltip) => () => {
+      if (shown !== tooltip) item.classList.remove('catalog-tooltips__cell--rest');
+      for (const tip of tips) if (tip !== shown) tip.hide(true);
+    };
     for (const [button, tip] of [[settings.element, settingsTip], [target.element, tooltip], [account, accountTip]] as const) {
       button.addEventListener('pointerenter', only(tip));
       button.addEventListener('focusin', only(tip));
     }
-    let active = true;
-    const frame = requestAnimationFrame(() => { if (active) tooltip.show(true); });
-    return { element: host, destroy: () => { active = false; cancelAnimationFrame(frame); for (const tip of tips) tip.destroy(); target.destroy(); settings.destroy(); } };
+    return { element: host, destroy: () => { for (const tip of tips) tip.destroy(); target.destroy(); settings.destroy(); } };
   }
   {
     item.append(tooltip.element, target.element);
     host.append(item);
   }
   let active = true;
-  const frame = requestAnimationFrame(() => { if (!active) return; tooltip.show?.(); item.insertBefore(tooltip.element, scene ? null : target.element); });
+  const frame = requestAnimationFrame(() => { if (!active) return; tooltip.show?.(); item.insertBefore(tooltip.element, target.element); });
   return { element: host, destroy: () => { active = false; cancelAnimationFrame(frame); tooltip.destroy(); target.destroy(); } };
 };
 
