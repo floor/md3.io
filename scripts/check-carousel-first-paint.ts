@@ -2,7 +2,8 @@
 // scripts run (the owner, 2026-12-17: the header's stage showed empty, then its photos moved on load). With the
 // page's scripts held: each screen's carousel is visible and its items have their final sizes, which the server lays
 // out at the width written on the element; let through, nothing moves. A fluid carousel, whose width the server
-// cannot know, is material's (floor/material#955) and is not measured here.
+// cannot know, is material's (floor/material#955) and is not measured here. Each fills its screen, so its own 16dp
+// padding is all that stands beside its first photo (the owner, 2026-12-21).
 import { chromium } from 'playwright';
 import { handleRequest } from '../server';
 
@@ -59,6 +60,13 @@ try {
     screen.items.forEach((width, k) => assert(Math.abs(width - (now.items[k] ?? 0)) <= 1,
       `${PATH}: screen #${i + 1}'s item ${k + 1} is ${width}px drawn, ${now.items[k]}px once upgraded: ${JSON.stringify(screen.items)} → ${JSON.stringify(now.items)}`));
   });
+  const edges = await page.evaluate(() => [...document.querySelectorAll('.property-app--carousel > m-carousel')].map(element => {
+    const screen = element.parentElement!.getBoundingClientRect(), own = element.getBoundingClientRect(), zoom = own.width / (element as HTMLElement).offsetWidth;
+    const first = Math.min(...[...element.shadowRoot!.querySelectorAll('[part~="item"]')].map(item => item.getBoundingClientRect()).filter(box => box.width > 0 && box.right > own.left + 16 * zoom + 1).map(box => box.left));
+    return { left: (own.left - screen.left) / zoom, right: (screen.right - own.right) / zoom, photo: (first - screen.left) / zoom };
+  }));
+  edges.forEach((edge, i) => assert(Math.abs(edge.left) < 1 && Math.abs(edge.right) < 1 && Math.abs(edge.photo - 16) < 1.5,
+    `${PATH}: screen #${i + 1}'s carousel does not fill it, its first photo 16px in: ${JSON.stringify(edge)}`));
   assert(!errors.length, `${PATH}: page errors: ${errors.join('; ')}`);
   console.log(`check-carousel-first-paint: ${before.length} phone screens shown at first paint, items ${before.map(screen => screen.items.join('/')).join(' and ')}, unchanged on upgrade`);
 } finally {
