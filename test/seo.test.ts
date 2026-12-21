@@ -36,10 +36,10 @@ describe('sitemap and robots', () => {
     expect(xml.match(/<lastmod>/g)!.length).toBe(paths.length);
   });
   test('a page\'s lastmod is its source file\'s last commit, and no git means no dates, not an error', async () => {
-    const dates = gitDates();
+    const dates = await gitDates();
     const xml = await (await get('/sitemap.xml')).text();
     expect(xml).toContain(`<loc>https://md3.io/components/button/develop/</loc><lastmod>${dates.get('docs/components/button.md')}</lastmod>`);
-    expect(gitDates(mkdtempSync(join(tmpdir(), 'md3-seo-'))).size).toBe(0);
+    expect((await gitDates(mkdtempSync(join(tmpdir(), 'md3-seo-')))).size).toBe(0);
   });
   test('robots.txt allows everything and names the sitemap; the internal routes answer noindex', async () => {
     // Nothing is blocked: the internal routes answer noindex, which a crawler must fetch to see.
