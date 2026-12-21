@@ -500,8 +500,9 @@ async function navigate(url: URL, position: [number, number] | undefined, commit
       const incoming = tabSwitch ? [...content!.querySelectorAll<HTMLElement>('.navigation-tabs ~ *')] : [content!];
       if (motion && swapped) for (const element of incoming) element.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 210, easing: 'cubic-bezier(0, 0, 0.2, 1)' });
     }
-  } catch {
+  } catch (error) {
     if (request === controller && !superseded) {
+      console.warn(`${url.pathname} could not load in place; loading the whole page.`, error);
       // The API has already committed the destination entry; reload that entry.
       // A failed click fallback has not pushed yet, so preserve its source entry.
       if (api) location.replace(url.href);

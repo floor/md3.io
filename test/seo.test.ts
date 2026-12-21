@@ -10,7 +10,8 @@ import { addonSlugs, playgroundHref } from '../src/shared/addons';
 import { stylePages } from '../src/server/styles';
 import { mtrlVersion } from '../src/server/tokens';
 import { gitDates, jsonForScript } from '../src/server/seo';
-import { addonsPublic, isHiddenComponent, isListedAddon, playgroundPublic, stylesPublic } from '../src/shared/visibility';
+import { addonsPublic, blogPublic, isHiddenComponent, isListedAddon, playgroundPublic, stylesPublic } from '../src/shared/visibility';
+import { blogHref, blogPosts } from '../src/server/blog';
 
 
 const get = (path: string) => handleRequest(new Request(`http://localhost${path}`));
@@ -29,17 +30,17 @@ describe('sitemap and robots', () => {
     // Hidden sections (src/shared/visibility.ts) are left out of the sitemap.
     const expected = ['/', '/get-started/', '/components/', ...(addonsPublic ? ['/addons/'] : []), '/develop/', '/styles/', '/privacy/', '/credits/',
       ...[...componentSlugs.filter(slug => !isHiddenComponent(slug)), ...(addonsPublic ? addonSlugs.filter(isListedAddon) : [])].map(playgroundHref), ...(playgroundPublic ? componentSlugs.map(slug => `/components/${slug}/playground/`) : []), ...docSlugs.map(docHref).filter(href => addonsPublic || !href.startsWith('/addons/')),
-      ...(stylesPublic ? stylePages.map(page => page.href) : [])];
+      ...(stylesPublic ? stylePages.map(page => page.href) : []), ...(blogPublic ? ['/blog/', ...blogPosts.map(blogHref)] : [])];
     expect([...paths].sort()).toEqual([...new Set(expected)].sort());
     expect(paths.filter(path => /^\/(preview|api)\/|\/frame\//.test(path))).toEqual([]);
     expect([...xml.matchAll(/<lastmod>([^<]*)<\/lastmod>/g)].every(match => /^\d{4}-\d{2}-\d{2}$/.test(match[1]!))).toBe(true);
     expect(xml.match(/<lastmod>/g)!.length).toBe(paths.length);
   });
   test('a page\'s lastmod is its source file\'s last commit, and no git means no dates, not an error', async () => {
-    const dates = gitDates();
+    const dates = await gitDates();
     const xml = await (await get('/sitemap.xml')).text();
     expect(xml).toContain(`<loc>https://md3.io/components/button/develop/</loc><lastmod>${dates.get('docs/components/button.md')}</lastmod>`);
-    expect(gitDates(mkdtempSync(join(tmpdir(), 'md3-seo-'))).size).toBe(0);
+    expect((await gitDates(mkdtempSync(join(tmpdir(), 'md3-seo-')))).size).toBe(0);
   });
   test('robots.txt allows everything and names the sitemap; the internal routes answer noindex', async () => {
     // Nothing is blocked: the internal routes answer noindex, which a crawler must fetch to see.

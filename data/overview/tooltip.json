@@ -72,7 +72,12 @@
               "ariaLabel": "Upload settings",
               "variant": "tonal"
             },
+            "subhead": "Upload quality",
             "text": "Photos upload in full quality. Change it any time in Settings.",
+            "actions": [
+              { "label": "Open settings" },
+              { "label": "Dismiss" }
+            ],
             "variant": "rich",
             "position": "top"
           }

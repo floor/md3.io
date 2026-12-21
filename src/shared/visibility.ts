@@ -26,9 +26,9 @@ export const playgroundPublic = false;
 // The owner, 2026-12-06: "hide scaffold for the production, keep it visible locally". Its page shows only under
 // `bun run dev`; md3.io, the tests and the browser checks see the site without it.
 export const scaffoldPublic = typeof process !== 'undefined' && !!process.env?.MD3_LIVE_RELOAD_PORT;
-// The owner, 2026-12-21: the blog stays hidden on md3.io; next.md3.io (MD3_PREVIEW=next) and `bun run dev` show it. While
-// it is hidden its pages and its feed answer 404 and nothing names them. To publish it on md3.io, set this to true.
-const blogOnStableSite: boolean = false;
+// The owner, 2026-12-21: "let's make the blog visible on md3.io". Set to false, md3.io hides it again: its pages and
+// its feed answer 404 and nothing names them, while next.md3.io (MD3_PREVIEW=next) and `bun run dev` still show it.
+const blogOnStableSite: boolean = true;
 export const showsBlog = (env: Record<string, string | undefined>): boolean => blogOnStableSite || env.MD3_PREVIEW === 'next' || !!env.MD3_LIVE_RELOAD_PORT;
 export const blogPublic = typeof process !== 'undefined' && showsBlog(process.env);
 /** The blog's list, a post or the feed. */
