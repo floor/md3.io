@@ -61,7 +61,7 @@ already bring that one; the small sheet is then only extra.
 | `material/styles/<component>` | One component, with what it depends on |
 | `material/styles` | The standard components, typography, and the twelve themes with their contrast levels |
 | `material/styles/m` | The main sheet under the `m-` prefix, with the baseline and high contrast themes under `--m-*` |
-| `material/elements/styles-m` | The element stylesheets under the `m-` prefix, after the element stylesheets |
+| `material/elements/styles-m` | For the web components: the element stylesheets and the `m-` prefix, in one import |
 
 - **One base per page.** `base` works everywhere. A page of web components only can take `base-elements`, since each
   shadow root has its own ripple, or `base-lite`, without the reset and the contrast modes. Factories, and `data-ripple`
@@ -77,16 +77,20 @@ Apart from the last two rows, every class and token above carries the `mtrl-` pr
 becomes `m-` (`.m-button`, `--m-sys-color-primary`). Nothing breaks until then, and a page can
 opt in now in either of two ways.
 
-For the elements, import the `m-` sheet after the element stylesheets:
+For the web components, one import is enough: it brings the element stylesheets and sets the
+prefix.
 
 ```typescript
 import 'material/elements/styles-m';
 ```
 
-Or set the prefix in code, before any component or element is created:
+For the factories, set the prefix in code, before any component or element is created, and
+build the page's styles from the `m-` Sass entry. `setPrefix` alone changes only what the
+factories write; their CSS keeps `mtrl-` unless it is built with the `m-` prefix.
 
 ```typescript
 import { setPrefix } from 'material/core';
+import 'material/styles/m';
 
 setPrefix('m');
 ```
