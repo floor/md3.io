@@ -619,7 +619,7 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
   }
   if (path === '/robots.txt') return text(request.method === 'HEAD' ? null : (preview ? 'User-agent: *\nDisallow: /\n' : robotsTxt()), 'text/plain');
   if (path === '/sitemap.xml' && preview) return new Response('Not found', { status: 404 });
-  if (path === '/sitemap.xml') return text(request.method === 'HEAD' ? null : sitemapXml(), 'application/xml');
+  if (path === '/sitemap.xml') return text(request.method === 'HEAD' ? null : await sitemapXml(), 'application/xml');
   // The documentation as Markdown, for AI tools and crawlers (markdown-docs.ts).
   if (path === '/llms.txt') return text(request.method === 'HEAD' ? null : llmsTxt(), 'text/plain');
   if (path === '/llms-full.txt') return text(request.method === 'HEAD' ? null : llmsFullTxt(), 'text/plain');

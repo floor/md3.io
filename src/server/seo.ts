@@ -1,7 +1,6 @@
 // What search engines and link previews read: the public pages with their lastmod
 // (sitemap.xml), robots.txt, and each page's JSON-LD. The pages come from the data the
 // routes serve, so a new component, document, style page or example is listed at once.
-import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { root, docSlugs, docHref, documentFile, frameworksPath, isGuide } from './content';
@@ -23,13 +22,15 @@ export const INTERNAL_PREFIXES = ['/api/', '/preview/'];
 
 const today = new Date().toISOString().slice(0, 10);
 /**
- * Every file's last commit date from one `git log` at startup (newest first, so a file's
- * first date is its latest). Empty without git or history: every page then gets today.
+ * Every file's last commit date from one `git log` (newest first, so a file's first date is
+ * its latest). Empty without git or history: every page then gets today.
  */
-export function gitDates(dir = root): Map<string, string> {
+export async function gitDates(dir = root): Promise<Map<string, string>> {
   const dates = new Map<string, string>();
   try {
-    const log = execFileSync('git', ['log', '--format=%cd', '--date=short', '--name-only', 'HEAD'], { cwd: dir, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] });
+    const git = Bun.spawn(['git', 'log', '--format=%cd', '--date=short', '--name-only', 'HEAD'], { cwd: dir, stdin: 'ignore', stdout: 'pipe', stderr: 'ignore' });
+    const log = await new Response(git.stdout).text();
+    if (await git.exited !== 0) return dates;
     let date = '';
     for (const line of log.split('\n')) {
       if (/^\d{4}-\d{2}-\d{2}$/.test(line)) date = line;
@@ -38,7 +39,10 @@ export function gitDates(dir = root): Map<string, string> {
   } catch {}
   return dates;
 }
-const dates = gitDates();
+// Read for the first sitemap request, without holding up any other. It was read at startup, where a busy disk
+// kept the whole site from answering for two minutes (2026-12-21).
+let dates = new Map<string, string>();
+let datesRead: Promise<void> | undefined;
 /** The latest date of some files; a path ending in / stands for everything under it. */
 const lastmod = (...files: string[]): string => files.reduce((latest, file) => {
   const found = file.endsWith('/') ? [...dates].filter(([name]) => name.startsWith(file)).map(([, date]) => date) : [dates.get(file) ?? ''];
@@ -77,7 +81,8 @@ export function sitemapPages(): SitemapPage[] {
 }
 
 const escapeXml = (text: string) => text.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c]!);
-export function sitemapXml(): string {
+export async function sitemapXml(): Promise<string> {
+  await (datesRead ??= gitDates().then(read => { dates = read; }));
   const urls = sitemapPages().map(page => `  <url><loc>${escapeXml(SITE + page.path)}</loc><lastmod>${page.lastmod}</lastmod><priority>${page.priority}</priority></url>`);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
 }
