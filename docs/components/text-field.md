@@ -1,6 +1,6 @@
 ---
 created: 2026-09-21
-updated: 2026-11-09
+updated: 2026-12-21
 status: published
 ---
 
@@ -26,6 +26,11 @@ text-field:
 `variant` is `filled` (the default) or `outlined`; `density: 'compact'` lowers the field from
 56 to 40dp. `type: 'multiline'` renders a `<textarea>`. Without a width from the page, a text
 field is 280dp wide; any width you give it, or a stretching layout, wins.
+
+A multi-line field starts at the single-line height and grows with its content. `maxRows`
+caps that growth at a number of lines, and `rows` fixes the field at a number of lines from
+the start; `rows` wins when both are set. Past the cap or the fixed height, the text scrolls
+inside the field, below the floated label.
 
 ## Examples
 
@@ -137,6 +142,8 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 | `disabled` | `boolean` | `false` | Renders the field non-interactive |
 | `readonly` | `boolean` | `false` | The input's `readonly` |
 | `maxLength` | `number` | `undefined` | The input's `maxlength`, and a character counter |
+| `rows` | `number` | `undefined` | Multi-line only: the fixed visible line count; the text scrolls inside beyond it (`rows` on `<m-text-field>`) |
+| `maxRows` | `number` | `undefined` | Multi-line only: the most lines the field grows to before it scrolls inside; ignored when `rows` is set (`max-rows` on `<m-text-field>`) |
 | `pattern` | `string` | `undefined` | The input's validation `pattern` |
 | `autocomplete` | `string` | `undefined` | The input's `autocomplete` token |
 | `inputMode` | `'none' \| 'text' \| 'decimal' \| 'numeric' \| 'tel' \| 'search' \| 'email' \| 'url'` | `undefined` | The input's `inputmode` virtual-keyboard hint (`<m-text-field inputmode>`) |
