@@ -1403,7 +1403,7 @@ const KNOWN_ISSUES: Partial<Record<string, { missing?: string[]; bugs?: string[]
   // Side sheet (checked against material 3.18.6 and 3.19.0-next.5 on 2026-12-14).
   'side-sheet': { missing: ['A back icon in the header, to go back from another region within the sheet.', 'The detached variant, with 16dp corners all round, apart from the window\'s edge.', 'A built-in row of actions at the bottom of the sheet.'] },
   // Surfaces (checked against material 3.18.6 and 3.19.0-next.5 on 2026-12-14).
-  tooltip: { missing: ['A rich tooltip\'s subhead and its one or two buttons; planned for the next minor release.'], bugs: [
+  tooltip: { missing: [], bugs: [
     'Tooltips keep their 150ms fade when the system asks for reduced motion.',
   ] },
   'bottom-sheet': { bugs: [

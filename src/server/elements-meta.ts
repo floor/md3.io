@@ -306,6 +306,12 @@ const propertyDefaults: Record<string, Record<string, unknown>> = {
   badge: { visible: true },
 };
 
+// Properties whose factory option the element's spec leaves unnamed: the
+// tooltip's rich actions are a property in every framework (material 3.21).
+const propertyConfigs: Record<string, Record<string, string>> = {
+  tooltip: { actions: 'actions' },
+};
+
 /** A slotted mtrl element's attributes by config key, and its text's key, from its spec. */
 function slottedMeta<T extends Slotted | Trigger>(entry: T): Omit<T, 'attributes'> & Pick<SlottedMeta, 'attributes' | 'text'> {
   if (entry.native) return { ...entry, attributes: entry.attributes ?? {} };
@@ -340,7 +346,7 @@ export function elementMeta(slug: string): ElementMeta | null {
     ...(noAdapters.has(slug) ? { adapters: false as const } : {}),
     attributes,
     properties: Object.fromEntries(Object.entries(spec.properties ?? {}).map(([name, p]) => [name, {
-      ...(p.config ? { config: p.config } : {}),
+      ...(p.config ?? propertyConfigs[slug]?.[name] ? { config: p.config ?? propertyConfigs[slug]![name] } : {}),
       ...(name in (propertyDefaults[key] ?? {}) ? { default: propertyDefaults[key]![name] } : {}),
     }])),
     ...(spec.model ? { model: spec.model } : {}),
