@@ -93,4 +93,25 @@ describe('the JavaScript code read as data', () => {
     const payload = await (await handleRequest(new Request(`http://localhost${url}`))).json() as { metas?: Record<string, ElementMeta> };
     expect(payload.metas && 'createSlider' in payload.metas).toBe(true);
   });
+
+  test('a group of fields reads with its fields inside it, as the Web Components code has them, and takes their edits', async () => {
+    const page = await (await handleRequest(new Request('http://localhost/components/text-field/'))).text();
+    const urls = [...page.matchAll(/data-code-url="([^"]+)"/g)].map(match => match[1]!).filter(href => href.includes('property-connected-'));
+    expect(urls.length).toBe(3);
+    const entities: Record<string, string> = { '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#x27;': "'", '&amp;': '&' };
+    for (const url of urls) {
+      const { codes, metas: specs } = await (await handleRequest(new Request(`http://localhost${url}`))).json() as { codes: { framework: string; html: string }[]; metas: Record<string, ElementMeta> };
+      const text = (id: string) => codes.find(code => code.framework === id)!.html.replace(/<[^>]+>/g, '').replace(/&(?:lt|gt|quot|#x27|amp);/g, entity => entities[entity]!);
+      const plain = (markup: string) => markup.replace(/>\s+</g, '><').trim();
+      const served = factoryMarkup(text('vanilla'), specs);
+      if ('reason' in served) throw new Error(served.reason);
+      expect(plain(served.markup)).toBe(plain(text('html')));
+      const label = /label: '([^']+)'/.exec(text('vanilla'))![1]!;
+      const edited = factoryMarkup(text('vanilla').replace(`label: '${label}'`, "label: 'Edited'"), specs);
+      expect('markup' in edited && plain(edited.markup)).toBe(plain(text('html')).replace(`label="${label}"`, 'label="Edited"'));
+      // Only a list of what the code made is a group's fields: a name it did not make, or one standing alone, refuses.
+      expect(factoryMarkup(text('vanilla').replace(/fields: \[(\w+)/, 'fields: [nobody'), specs)).toEqual({ reason: 'an unknown identifier (nobody)' });
+      expect(factoryMarkup(text('vanilla').replace(/fields: \[(\w+)[^\]]*\]/, 'fields: $1'), specs)).toHaveProperty('reason');
+    }
+  });
 });

@@ -243,6 +243,10 @@ try {
   const quiet = async () => {
     await until(() => page.locator('.mtrl-ripple-wave').count(), 0, 'Ripple waves end');
     await until(() => page.locator('.mtrl-snackbar').count(), 0, 'Snackbars end');
+    // The scheme card's one tooltip stays on the last tile the pointer met (three listeners),
+    // and a pick may end over a tile or not: each count meets the same tile, then leaves it.
+    await lightPrimary.hover();
+    await page.mouse.move(0, 0);
   };
   await menuGone();
   await quiet();

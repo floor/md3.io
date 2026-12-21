@@ -1,7 +1,7 @@
 /* =============================================================================
    content.css
    Shared styles for markdown content pages (docs + tutorials).
-   Covers: markdown body, code blocks, tables, syntax highlighting, errors.
+   Covers: markdown body, code blocks, tables, syntax highlighting.
    ============================================================================= */
 
 /* ─── Page metadata ─────────────────────────────────────────────────────── */
@@ -108,31 +108,6 @@
 
 .md h2:first-child {
     margin-top: 0;
-}
-
-/* Anchor links on headings */
-
-.md h1 .anchor,
-.md h2 .anchor,
-.md h3 .anchor,
-.md h4 .anchor {
-    color: var(--text-dim);
-    text-decoration: none;
-    margin-inline-start: 6px;
-    opacity: 0;
-    transition: opacity 0.15s;
-    font-weight: var(--fw-normal);
-}
-
-.md h1:hover .anchor,
-.md h2:hover .anchor,
-.md h3:hover .anchor,
-.md h4:hover .anchor,
-.md h1:focus-within .anchor,
-.md h2:focus-within .anchor,
-.md h3:focus-within .anchor,
-.md h4:focus-within .anchor {
-    opacity: 1;
 }
 
 .md p {
@@ -379,35 +354,6 @@
 
 /* All syntax highlighting is now in syntax.css */
 
-/* ─── Error ──────────────────────────────────────────────────────────────── */
-
-.error {
-    padding: 40px;
-    text-align: center;
-    color: var(--text-dim);
-}
-
-.error__title {
-    font-size: var(--fs-2xl);
-    font-weight: var(--fw-bold);
-    color: var(--text-muted);
-    margin-bottom: 8px;
-}
-
-.error__message {
-    font-size: var(--fs-lg);
-    margin-bottom: 20px;
-}
-
-.error__link {
-    color: var(--accent-text);
-    text-decoration: none;
-}
-
-.error__link:hover {
-    text-decoration: underline;
-}
-
 /* ─── Responsive: large screens ─────────────────────────────────────────── */
 
 @media (min-width: 1200px) {
@@ -548,10 +494,6 @@ pre.doc-install__command[data-package-manager="npm"],
 /* Documentation pages use the whole column between the sidebar and the table of contents. */
 .document-layout .md { max-width: none; margin: 0; padding: 32px 48px 80px; }
 
-/* The Frameworks page merges the six framework guides: each guide's own Published /
-   Updated line gives way to the page's, so the page shows one. */
-.framework-guide .meta { display: none; }
-
 /* A component's API as tables (server.ts, apiTables): the name on one line, values breaking only at their
    spaces (a union between its parts, never inside a word), the description the widest column. */
 .md .md-table--api table { table-layout: auto; }
@@ -565,7 +507,7 @@ pre.doc-install__command[data-package-manager="npm"],
 .md tbody td:first-child code { padding: 0; border-radius: 0; background: none; color: var(--text); }
 
 /* Code blocks take M3's large corner (shape.corner.large, 16px), the docs' and the home's alike. */
-.md pre, .doc-install, .shaking__code, .install, #lab-code-panel pre { border-radius: var(--mtrl-sys-shape-corner-large, 16px); }
+.md pre, .doc-install, .shaking__code, #lab-code-panel pre { border-radius: var(--mtrl-sys-shape-corner-large, 16px); }
 /* An example's label and its code are one box: the label takes the top corners, the code the bottom ones. */
 .doc-example__label { border-radius: var(--mtrl-sys-shape-corner-large, 16px) var(--mtrl-sys-shape-corner-large, 16px) 0 0; }
 .md .doc-example__panel pre { border-radius: 0 0 var(--mtrl-sys-shape-corner-large, 16px) var(--mtrl-sys-shape-corner-large, 16px); }
