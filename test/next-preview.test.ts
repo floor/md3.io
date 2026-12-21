@@ -106,17 +106,16 @@ describe('opt-in preview responses', () => {
     expect(body).toContain('3.18.0-next.1&lt;img src=x onerror=alert(1)&gt;');
     expect(body).not.toContain('<img src=x onerror=alert(1)>');
   });
-  test('the release switches write the number without the commit; the marker and the release toolbar name the full build', async () => {
-    const version = '99.18.0+9fe6802d';
-    const handler = createRequestHandler({ ...metadata, version });
-    setPreviewBuild(version);
-    try {
+  test('the release switches write the number alone, without a commit or a prerelease tag; the marker and the release toolbar name the full build', async () => {
+    for (const version of ['99.18.0+9fe6802d', '99.18.0-next.12']) try {
+      const handler = createRequestHandler({ ...metadata, version });
+      setPreviewBuild(version);
       const home = await (await handler(request('/'))).text(), start = await (await handler(request('/get-started/'))).text();
       expect(home).toContain(`content="material ${version}; next 123abcd"`);
       expect(home).toContain(`aria-label="Preview ${version}"`);
       for (const written of [/<div class="hero__release"[^]*?<\/m-toolbar>/.exec(home), /<m-chips[^>]*hero__release[^]*?<\/m-chips>/.exec(start)]) {
         expect(written?.[0]).toContain('99.18.0');
-        expect(written?.[0]).not.toContain('9fe6802d');
+        expect(written?.[0]).not.toContain(version);
       }
     } finally { setPreviewBuild(undefined); }
   });
@@ -246,7 +245,7 @@ test('home site selection does not follow a saved or refreshed npm dist-tag', as
       expect(stable).toContain('data-site-release="latest"');
       expect(stable).not.toContain('See the site on this version');
       expect(nextBody).toContain('data-site-release="next"');
-      expect(nextBody).toContain('>99.18.0-next.10</m-button>');
+      expect(nextBody).toContain('>99.18.0</m-button>');
     }
   } finally { globalThis.fetch = originalFetch; }
 });
