@@ -8,7 +8,8 @@ import { installedPreviewAddons, loadPreviewMetadata, measuredMaterial, previewM
 import { releaseSiteUrl } from '../src/shared/release-site';
 import { handleRequest, createRequestHandler } from '../server';
 
-const metadata: PreviewMetadata = { version: '3.18.0-next.10', published: '2026-12-06T09:00:00.000Z', gitHead: 'a'.repeat(40), sha: '123abcd' };
+// Ahead of any stable release: a preview behind it shows no number (releases.ts, previewNumber).
+const metadata: PreviewMetadata = { version: '99.18.0-next.10', published: '2026-12-06T09:00:00.000Z', gitHead: 'a'.repeat(40), sha: '123abcd' };
 const preview = createRequestHandler(metadata);
 const request = (path: string, method = 'GET') => new Request(`http://localhost${path}`, { method });
 
@@ -108,7 +109,7 @@ describe('opt-in preview responses', () => {
     for (const path of ['/', '/get-started/', '/components/button/', '/components/button/develop/', '/preview/button/', '/not-a-page/']) {
       const body = await (await preview(request(path))).text();
       expect(body.match(/<meta name="md3-preview"/g)?.length, path).toBe(1);
-      expect(body).toContain('<meta name="md3-preview" content="material 3.18.0-next.10; next 123abcd">');
+      expect(body).toContain('<meta name="md3-preview" content="material 99.18.0-next.10; next 123abcd">');
       expect(body).not.toContain('next-preview-banner');
       expect(body).not.toContain('data-next-preview');
       if (!path.startsWith('/preview/')) {
@@ -119,7 +120,7 @@ describe('opt-in preview responses', () => {
         expect(body).toContain(`rel="canonical" href="https://md3.io${path}"`);
       }
       if (path === '/') {
-        expect(body).toContain('3.18.0-next.10');
+        expect(body).toContain('99.18.0-next.10');
         expect(body).toContain('data-site-release="next"');
         expect(body).toContain('data-release="next"');
         expect(body).toContain('doc-install__release--default" data-release="next"');
@@ -230,7 +231,7 @@ test('home site selection does not follow a saved or refreshed npm dist-tag', as
       expect(stable).toContain('data-site-release="latest"');
       expect(stable).not.toContain('See the site on this version');
       expect(nextBody).toContain('data-site-release="next"');
-      expect(nextBody).toContain('>3.18.0-next.10</m-button>');
+      expect(nextBody).toContain('>99.18.0-next.10</m-button>');
     }
   } finally { globalThis.fetch = originalFetch; }
 });
