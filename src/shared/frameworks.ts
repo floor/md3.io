@@ -283,6 +283,8 @@ interface ExampleBinding {
   actions: { name: string; steps: BoundStep[] }[];
   /** The app's identifiers the code uses: the handlers' placeholders and the icons. */
   app: string[];
+  /** Built-in globals not on Vue's template allowlist, bound in `<script setup>`. */
+  vueGlobals: string[];
 }
 
 /**
@@ -710,7 +712,26 @@ function bindExample(meta: ElementMeta, p: Plan, config: Config, parts: ExampleP
     if (readsPayload(handler) && !meta.events.includes(handler.event)) throw new Error(`<m-${meta.name}>'s ${handler.event} event has no detail to read ${handler.args.filter(isField).join(', ')} from`);
   }
   // The app's identifiers: placeholders, and the icons anywhere in the config or the actions.
-  const refs = new Set<string>(parts.handlers.map(h => h.call).filter(call => !names.has(call)));
+  const BUILTIN_GLOBALS = new Set([
+    'Array', 'BigInt', 'Boolean', 'Date', 'Error', 'Intl', 'JSON', 'Map', 'Math',
+    'Number', 'Object', 'Promise', 'RegExp', 'Set', 'String', 'Symbol', 'URL',
+    'URLSearchParams', 'WeakMap', 'WeakSet', 'alert', 'atob', 'btoa', 'cancelAnimationFrame',
+    'clearInterval', 'clearTimeout', 'confirm', 'console', 'crypto', 'decodeURI',
+    'decodeURIComponent', 'document', 'encodeURI', 'encodeURIComponent', 'fetch',
+    'globalThis', 'history', 'isFinite', 'isNaN', 'localStorage', 'location', 'navigator',
+    'parseFloat', 'parseInt', 'performance', 'prompt', 'queueMicrotask',
+    'requestAnimationFrame', 'sessionStorage', 'setInterval', 'setTimeout',
+    'structuredClone', 'window',
+  ]);
+  const VUE_TEMPLATE_GLOBALS = new Set([
+    'Infinity', 'undefined', 'NaN', 'isFinite', 'isNaN', 'parseFloat', 'parseInt',
+    'decodeURI', 'decodeURIComponent', 'encodeURI', 'encodeURIComponent',
+    'Math', 'Number', 'Date', 'Array', 'Object', 'Boolean', 'String', 'RegExp',
+    'Map', 'Set', 'JSON', 'Intl', 'BigInt', 'console', 'Error', 'Symbol', 'globalThis',
+  ]);
+  const roots = parts.handlers.map(h => h.call.split('.')[0]!);
+  const refs = new Set<string>(roots.filter(root => !names.has(root) && !BUILTIN_GLOBALS.has(root)));
+  const vueGlobals = [...new Set(roots.filter(root => !names.has(root) && BUILTIN_GLOBALS.has(root) && !VUE_TEMPLATE_GLOBALS.has(root)))];
   const scan = (value: unknown): void => {
     const app = appName(value);
     if (app) refs.add(app);
@@ -719,7 +740,7 @@ function bindExample(meta: ElementMeta, p: Plan, config: Config, parts: ExampleP
   };
   scan(config);
   parts.actions.forEach(action => action.steps.forEach(step => 'set' in step && scan(step.value)));
-  return { handlers: parts.handlers, states, actions, app: [...refs] };
+  return { handlers: parts.handlers, states, actions, app: [...refs], vueGlobals };
 }
 
 /** Attributes and props bound to state read it: `disabled={disabled}`, or Solid's `disabled={disabled()}`. */
@@ -1220,8 +1241,9 @@ function vue(meta: ElementMeta, p: Plan, context: CodeContext): string {
     ? `  ${element(p.trigger.native ? p.trigger.element : `M${pascal(p.trigger.element)}`, `${vueAttrs(p.trigger.attrs)}${clickOpens(meta, p, vueOpen, true)}`, triggerBody(meta, p, `{{ ${p.model?.name} }}`))}\n` : '';
   const state = p.model || p.open !== undefined || p.example?.states.length;
   const actions = (p.example?.actions ?? []).map(action => actionFunction(action.name, action.steps.map(step => `${step.state}.value = ${jsValue(step.value)}`), '', false)).join('');
+  const globals = (p.example?.vueGlobals ?? []).map(g => `const ${g} = globalThis.${g};\n`).join('');
   return `<script setup lang="ts">\n${state ? `import { ref } from 'vue';\n` : ''}import { ${componentNames(meta, p, name => `M${pascal(name)}`).join(', ')} } from '${wrappers(meta, 'vue')}';\n${appImport(p)}${styleImports(context)}${embeddedSetup(p)}` +
-    (state || constants || actions ? '\n' : '') + constants + (constants && state ? '\n' : '') +
+    (state || constants || actions || globals ? '\n' : '') + globals + constants + (constants && state ? '\n' : '') +
     (p.model ? `const ${p.model.name} = ref(${literal(p.model.value)});\n` : '') +
     stateValues(meta, p).map(state => `const ${state.name} = ref(${state.value});\n`).join('') +
     exampleStates(p, (name, value, type) => `const ${name} = ref${type}(${value});\n`) +

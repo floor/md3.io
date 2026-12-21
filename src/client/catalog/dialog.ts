@@ -35,7 +35,7 @@ registerStyles({
     + '.catalog-dialog--scene .mtrl-dialog__overlay:has(.mtrl-dialog--fullscreen){padding:0;background:none}'
     + '.catalog-dialog--scene .mtrl-dialog--fullscreen{width:100%;height:100%;zoom:1;padding-top:33px;box-sizing:border-box}'
     + '.new-alarm{display:flex;flex-direction:column;gap:16px}.new-alarm>*{width:100%}'
-    + '.catalog-dialog .mtrl-radios,.catalog-dialog m-radios{display:block;padding-block:8px}'
+    + '.catalog-dialog .mtrl-radios{padding-block:8px}.catalog-dialog m-radios{display:block;padding-block:8px}'
     // A property section's dialog takes material's own width for its size, out of a 760px block: small and
     // medium stop at their caps, full width spans it less its margins. M3 caps a basic dialog at 560dp, so material's
     // `large` is deprecated (https://m3.material.io/components/dialogs/specs, read 2026-12-05: "Maximum width 560dp").

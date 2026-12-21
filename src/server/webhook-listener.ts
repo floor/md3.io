@@ -17,7 +17,9 @@ export interface WebhookRoute {
   /** GitHub repository full_name, e.g. 'floor/md3.io'. */
   repo: string;
   /** Branch name without 'refs/heads/', e.g. 'main' or 'next'. */
-  branch: string;
+  branch?: string;
+  /** Tag prefix without 'refs/tags/', e.g. 'v' to match 'refs/tags/v*'. */
+  tagPrefix?: string;
   /** Target site key for per-site serialization, e.g. 'md3.io' or 'next.md3.io'. */
   site: string;
   /** Static argv prefix executed directly without a shell. */
@@ -47,6 +49,12 @@ export const DEFAULT_WEBHOOK_ROUTES: readonly WebhookRoute[] = [
     command: ['/usr/bin/env', 'PREVIEW_LOCK_WAIT=1', '/bin/bash', '/home/floor/md3.io-next/scripts/preview-next.sh'],
   },
   {
+    repo: 'floor/material',
+    tagPrefix: 'v',
+    site: 'md3io-material-release',
+    command: ['/usr/bin/curl', '-fsS', '--max-time', '15', '-X', 'POST', 'https://hooks.floor.io/webhook/md3io-material-release'],
+  },
+  {
     repo: 'floor/material-addons',
     branch: 'next',
     site: 'next.md3.io',
@@ -68,7 +76,15 @@ export function verifyGithubSignature(secret: string, rawBody: Uint8Array, signa
 /** Look up a static route for a pushed (repo, branch). Repo comparison is case-insensitive; branch is exact. */
 export function matchWebhookRoute(routes: readonly WebhookRoute[], repo: string, branch: string): WebhookRoute | null {
   const repoLower = repo.toLowerCase();
-  return routes.find(r => r.repo.toLowerCase() === repoLower && r.branch === branch) ?? null;
+  return routes.find(r => r.repo.toLowerCase() === repoLower && r.branch !== undefined && r.branch === branch) ?? null;
+}
+
+/** Look up a static route for a pushed tag (repo, tag name without 'refs/tags/'). */
+export function matchWebhookTagRoute(routes: readonly WebhookRoute[], repo: string, tag: string): WebhookRoute | null {
+  const repoLower = repo.toLowerCase();
+  return routes.find(
+    r => r.repo.toLowerCase() === repoLower && r.tagPrefix !== undefined && tag.startsWith(r.tagPrefix) && tag.length > r.tagPrefix.length,
+  ) ?? null;
 }
 
 export interface DeployJob {
@@ -155,7 +171,7 @@ export class DeployQueue {
       delivery: job.delivery,
       event: 'push',
       repo: job.route.repo,
-      branch: job.route.branch,
+      branch: job.route.branch ?? (job.route.tagPrefix ? `tags/${job.route.tagPrefix}*` : '-'),
       sha: job.sha,
       site: job.route.site,
       outcome: result.ok ? 'deploy-ok' : `deploy-failed(exit=${result.exitCode})`,
@@ -304,6 +320,26 @@ export function createWebhookHandler(options: WebhookHandlerOptions): (request: 
     const ref = typeof payload.ref === 'string' ? payload.ref : '';
     const after = typeof payload.after === 'string' ? payload.after : '';
     const deleted = payload.deleted === true;
+
+    if (ref.startsWith('refs/tags/')) {
+      const tag = ref.slice('refs/tags/'.length);
+      if (deleted || after === ZERO_SHA) {
+        record('204 tag-deleted', { repo, branch: ref });
+        return new Response(null, { status: 204 });
+      }
+      if (!FULL_SHA_RE.test(after)) {
+        record('400 invalid-sha', { repo, branch: ref });
+        return new Response('Bad Request', { status: 400 });
+      }
+      const tagRoute = matchWebhookTagRoute(routes, repo, tag);
+      if (!tagRoute) {
+        record('204 non-branch-ref', { repo });
+        return new Response(null, { status: 204 });
+      }
+      const state = options.queue.enqueue({ delivery, route: tagRoute, sha: after });
+      record(`202 ${state}`, { repo: tagRoute.repo, branch: `tags/${tagRoute.tagPrefix}*`, sha: after, site: tagRoute.site });
+      return Response.json({ ok: true, site: tagRoute.site, sha: after, state }, { status: 202 });
+    }
 
     if (!ref.startsWith('refs/heads/')) {
       record('204 non-branch-ref', { repo });
