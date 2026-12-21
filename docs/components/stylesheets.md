@@ -1,6 +1,6 @@
 ---
 created: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-21
 status: published
 lead: What to import, what each sheet holds, and how your CSS wins.
 ---
@@ -60,6 +60,8 @@ already bring that one; the small sheet is then only extra.
 | `material/styles/utilities` | The utility classes |
 | `material/styles/<component>` | One component, with what it depends on |
 | `material/styles` | The standard components, typography, and the twelve themes with their contrast levels |
+| `material/styles/m` | The baseline, high contrast, element and pre-upgrade CSS under the `m-` prefix |
+| `material/elements/styles-m` | The element stylesheets under the `m-` prefix, after the element stylesheets |
 
 - **One base per page.** `base` works everywhere. A page of web components only can take `base-elements`, since each
   shadow root has its own ripple, or `base-lite`, without the reset and the contrast modes. Factories, and `data-ripple`
@@ -67,6 +69,33 @@ already bring that one; the small sheet is then only extra.
 - **Typography** is for pages that use the type classes or material's headings, or read a `--mtrl-sys-typescale-*`
   token in their own CSS. It loads after the base, which its import takes care of.
 - **Opt-in components**, such as the [scaffold](scaffold.md), have their own stylesheets and are in none of these.
+
+## The `m-` prefix
+
+Every class and token above carries the `mtrl-` prefix (`.mtrl-button`, `--mtrl-sys-color-primary`).
+That prefix is deprecated: in 4.0 the default becomes `m-` (`.m-button`, `--m-sys-color-primary`).
+Nothing breaks until then, and a page can opt in now in either of two ways.
+
+For the elements, import the `m-` sheet after the element stylesheets:
+
+```typescript
+import 'material/elements/styles-m';
+```
+
+Or set the prefix in code, before any component or element is created:
+
+```typescript
+import { setPrefix } from 'material/core';
+
+setPrefix('m');
+```
+
+Setting it after the first component exists throws. `material/styles/m` holds the baseline, the
+high contrast sheets, the element CSS and the pre-upgrade CSS under `--m-*`. A theme compiled with
+Sass takes the prefix from its configuration (`$prefix: "m"`, see [Theming](theming.md#sass-configuration));
+the ready-made theme files keep the default prefix, and `preupgradeStyles()` follows the active one.
+Server rendering with inline styles, the default, emits `m-` CSS; link mode serves the `mtrl-`
+stylesheets and throws when the prefix has been changed.
 
 ## Your CSS wins
 
