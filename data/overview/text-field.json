@@ -112,7 +112,7 @@
     {
       "key": "connected",
       "title": "Connected",
-      "text": "Related fields joined in a group tighten their inner corners with a small gap between them, stacked by default or side by side; a field in error disconnects from its neighbours until the error clears.",
+      "text": "Related fields can join into one block: the corners between them tighten, with a 2px gap. Stack them, or set two side by side. A field in error stands apart until it is fixed.",
       "layout": "stage",
       "values": [
         {
