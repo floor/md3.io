@@ -77,7 +77,8 @@ test('the server starts when npm fails and repairs fallback HTML after a success
     server.answer(null);
     const origin = await server.origin();
     expect(await html(origin, '/')).toContain('aria-label="Preview"');
-    await server.refresh({ next: '3.19.0-next.1' });
-    expect(await html(origin, '/')).toContain('aria-label="Preview 3.19.0-next.1"');
+    // Ahead of the installed release, whatever it is: a preview behind Stable shows no number.
+    await server.refresh({ next: '99.19.0-next.1' });
+    expect(await html(origin, '/')).toContain('aria-label="Preview 99.19.0-next.1"');
   } finally { await server.close(); }
 }, 15_000);
