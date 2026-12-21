@@ -108,7 +108,7 @@
     {
       "key": "variant",
       "title": "Variant",
-      "text": "Filled or outlined, as a text field.",
+      "text": "Filled or outlined, as a text field; or baseline, the filled field with a line under it and squarer top corners.",
       "layout": "stage",
       "set": true,
       "values": [
@@ -164,6 +164,33 @@
               }
             ],
             "variant": "outlined"
+          }
+        },
+        {
+          "label": "baseline",
+          "content": {
+            "template": "field",
+            "label": "Party size",
+            "value": "four",
+            "options": [
+              {
+                "id": "two",
+                "text": "2 people"
+              },
+              {
+                "id": "four",
+                "text": "4 people"
+              },
+              {
+                "id": "six",
+                "text": "6 people"
+              },
+              {
+                "id": "eight",
+                "text": "8 people"
+              }
+            ],
+            "variant": "baseline"
           }
         }
       ]
@@ -423,7 +450,7 @@
     {
       "key": "popup",
       "title": "List surface",
-      "text": "Open each one: surface container with 4dp corners, or the rounder surface of 3.16.",
+      "text": "Open each one. The list follows the field: rounded, or squarer under a baseline field. popupSurface sets either one.",
       "layout": "stage",
       "set": true,
       "values": [

@@ -27,8 +27,10 @@ select:
   on change: choose(value)
 ```
 
-`variant` is `filled` (the default) or `outlined`, and `density: 'compact'` lowers the field,
-as on a [text field](text-field.md). A select fills its container's width.
+`variant` is `filled` (the default), `outlined` or `baseline`, and `density: 'compact'` lowers the
+field, as on a [text field](text-field.md). From 3.22 the filled and outlined fields have the text
+field's Expressive look; `baseline` keeps the earlier filled one, and its list. A select fills its
+container's width, and joins text fields in a [connected group](text-field.md#connected-fields).
 
 ## Examples
 
@@ -86,7 +88,7 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 |--------|------|---------|-------------|
 | `options` | `SelectOption[]` | `[]` | The options |
 | `value` | `string` | `undefined` | The `id` of the option selected at first |
-| `variant` | `'filled' \| 'outlined'` | `'filled'` | The text field's style |
+| `variant` | `'filled' \| 'outlined' \| 'baseline'` | `'filled'` | The text field's style |
 | `density` | `'default' \| 'compact'` | `'default'` | The field height |
 | `label` | `string` | `undefined` | The floating label |
 | `name` | `string` | `undefined` | The input's `name`, for forms |
@@ -99,7 +101,7 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 | `layer` | `'top'` | `undefined` | Renders the menu beside the field and shows it in the top layer; `menu.container` is then not used |
 | `selectedIndicator` | `'check' \| 'none'` | `'check'` | The leading check on the selected option. `selected-indicator` on the web component |
 | `menuDensity` | `0` to `-3` | `0` | The menu's density, apart from the field's; a compact field makes it `-3`. `menu-density` on the web component |
-| `popupSurface` | `'baseline' \| 'expressive'` | `'expressive'` | The list's surface: the menu's Expressive one, or `baseline`, `surface-container` with 4dp corners. `popup-surface` on the web component. From 3.17 |
+| `popupSurface` | `'baseline' \| 'expressive'` | follows `variant` | The list's surface: the menu's Expressive one, or `baseline`, `surface-container` with 4dp corners. Omitted, it is `baseline` for the `baseline` variant and `expressive` for the others. `popup-surface` on the web component |
 | `on` | `{ change?, open?, close? }` | `undefined` | Event handlers registered at creation |
 | `class` | `string` | `undefined` | Additional CSS classes |
 | `prefix` | `string` | `'mtrl'` | Prefix for CSS class names |
@@ -156,7 +158,7 @@ The select is a text field: its root carries both sets of classes, and the menu 
 
 ```css
 .mtrl-select, .mtrl-select--open { }
-.mtrl-select.mtrl-text-field--filled, .mtrl-select.mtrl-text-field--outlined { }
+.mtrl-select.mtrl-text-field--filled, .mtrl-select.mtrl-text-field--outlined, .mtrl-select.mtrl-text-field--baseline { }
 .mtrl-select .mtrl-text-field__input, .mtrl-select .mtrl-text-field__label { }
 .mtrl-select .mtrl-text-field__trailing-icon { }
 .mtrl-select > .mtrl-menu { }
