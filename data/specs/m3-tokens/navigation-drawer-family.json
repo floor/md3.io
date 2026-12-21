@@ -6,12 +6,12 @@
  "read": "2026-12-16",
  "page": "https://m3.material.io/components/navigation-drawer/specs",
  "activeTokens": 67,
- "materialRef": "v3.20.0",
+ "materialRef": "v3.21.0",
  "materialRefNote": "",
  "measured": {
   "material": {
-   "version": "f6f3728ebeb8171d2bc7eb3ba1959993f13c8caf",
-   "date": "2026-12-16"
+   "version": "b03d023a9aecbdc0d35040001c2ecac982e1bae6",
+   "date": "2026-12-20"
   }
  },
  "licence": "M3 reference values are cited to m3.material.io; derived fields come from token ids and values. No site content is copied.",
@@ -870,7 +870,7 @@
     "stateOrder": 0
    },
    "value": "md.sys.shape.corner.large.end",
-   "resolvedValue": "0px",
+   "resolvedValue": "16px",
    "colour": null,
    "shape": {
     "corner": "CornerLargeEnd",
@@ -880,9 +880,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "0px",
-     "resolved": "0px",
-     "status": "drift-candidate",
+     "value": "CornerLarge",
+     "resolved": "16px",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2297,9 +2297,9 @@
    "read": "2026-12-06",
    "implementations": {
     "material": {
-     "value": "700",
+     "value": "500",
      "resolved": null,
-     "status": "drift-candidate",
+     "status": "match",
      "method": "measured"
     },
     "compose": {
@@ -2759,9 +2759,10 @@
     "material": {
      "value": null,
      "resolved": null,
-     "status": "not-measurable",
-     "method": "measured",
-     "reason": "The pinned M3 token names palette leaf md.ref.palette.neutral-variant20 rather than a theme colour role."
+     "status": "accepted-deviation",
+     "method": "declared",
+     "reason": "Accepted deviation (conflicts with the catalogue): the M3 Navigation drawer specs Color legend names Scrim for the modal scrim (https://m3.material.io/components/navigation-drawer/specs, read 2026-12-20), which the library paints, whereas the pinned catalogue token names palette leaf md.ref.palette.neutral-variant20. Recorded in #1981.",
+     "issue": "floor/material#1981"
     },
     "compose": {
      "value": null,
@@ -2973,13 +2974,13 @@
   }
  ],
  "counts": {
-  "match": 60,
-  "candidate": 2,
+  "match": 62,
+  "candidate": 0,
   "differs": 0,
   "notYetMeasured": 0,
-  "notMeasurable": 1,
+  "notMeasurable": 0,
   "notImplemented": 0,
-  "acceptedDeviation": 1,
+  "acceptedDeviation": 2,
   "measured": 62,
   "denominator": 64,
   "excludedNotApplicable": 0,

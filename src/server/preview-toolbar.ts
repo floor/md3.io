@@ -15,7 +15,7 @@ const label = (id: 'latest' | 'next', word: string) => {
 };
 
 /** The floating toolbar for one page. `release` is the site serving it. `current` is the request URL.
- *  The click handler lives in the shell (`src/client/release-toolbar.ts`), so the first frame
+ *  The click handler lives in the shell (`src/client/site/release-toolbar.ts`), so the first frame
  *  still holds the toolbar and the script is not copied into every page. */
 export function previewToolbar(current: string, release: 'latest' | 'next'): string {
   const stableLabel = label('latest', 'Stable');

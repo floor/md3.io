@@ -29,5 +29,5 @@ html, body { margin: 0; min-height: 100%; background: var(--mtrl-sys-color-surfa
 .gallery__item > .mtrl-slider { width: 200px; max-width: 100%; }
 @media (max-width: 480px) {
   .gallery__step { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-  .gallery__name output { display: inline; margin-left: 6px; }
+  .gallery__name output { display: inline; margin-inline-start: 6px; }
 }

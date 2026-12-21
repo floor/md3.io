@@ -5,14 +5,14 @@ import { frameworkBookmarkHref, frameworksPath } from '../shared/framework-bookm
 export { frameworksPath };
 import { readdirSync, readFileSync } from 'node:fs';
 import { materialSizes, sizeTableMarkdown } from './material-sizes';
-import { installedPreviewMaterial, validSourceCommit } from './next-preview';
+import { installedPreviewMaterial, measuredMaterial } from './next-preview';
 import { withHeapBudgets } from './material-heap-budgets';
 import { resolve } from 'node:path';
 import { Marked, Renderer, type Tokens } from 'marked';
 import hljs from 'highlight.js';
 import { renderExample } from './example-block';
 import { FRAMEWORKS } from '../shared/frameworks';
-import { addons, addonsPublic, isAddon } from '../shared/addons';
+import { addons, addonsPublic, isAddon, retiredAddons } from '../shared/addons';
 import { components } from '../shared/components';
 import { isHiddenComponent, isHiddenPath, scaffoldPublic } from '../shared/visibility';
 import { withAccessibility } from './accessibility';
@@ -66,7 +66,7 @@ export const isGuide = (slug: string) => GUIDES.includes(slug);
 const markdownSlugs = (dir: string) => readdirSync(dir)
   .filter(name => name.endsWith('.md') && !name.startsWith('_'))
   .map(name => name.slice(0, -3));
-export const addonDocSlugs = markdownSlugs(addonDocsDir);
+export const addonDocSlugs: string[] = markdownSlugs(addonDocsDir).filter(slug => isAddon(slug));
 const addonDocuments = new Set(addonDocSlugs);
 /** A document's canonical URL and the markdown that backs it. */
 // A component's documentation is its Develop tab (and its Accessibility tab). A guide is under
@@ -92,6 +92,7 @@ export function movedDoc(path: string, framework: string | null = null): string 
   const match = /^\/docs\/(?:(components|addons|frameworks)\/)?([a-z0-9-]+)(\/|\.md)?$/.exec(path);
   if (!match) return null;
   const [, section, name, ending] = match;
+  if (section === 'addons' && retiredAddons.has(name!)) return '/addons/';
   const guide = section === 'frameworks' ? frameworkGuides.find(item => item.route === name)
     : name === 'frameworks' && !section && ending !== '.md' ? frameworkGuides.find(item => item.id === framework) : undefined;
   const slug = guide?.slug ?? (section === 'frameworks' ? '' : renamedDocs.get(name!) ?? name!);
@@ -221,10 +222,7 @@ const libraryFacts = (): Record<string, string> => {
   const stylesheet = /^\|\s*`material\/styles`, the full stylesheet\s*\|\s*([\d.]+) kB\s*\|$/m.exec(sizes)?.[1];
   if (!stylesheet) throw new Error('The material README size table has no full stylesheet row');
   // material's per-component measurement (src/server/material-sizes.ts): the Bundle size guide.
-  const installed = installedPreviewMaterial(root);
-  // A source build has no release measurement. Keep the table labeled with the release it measures.
-  const preview = process.env.MD3_PREVIEW === 'next' || validSourceCommit(installed.md3PreviewCommit);
-  const measured = materialSizes(preview ? undefined : installed.version);
+  const measured = materialSizes(measuredMaterial(root));
   const row = (name: string) => measured.rows.find(entry => entry.name === name)!;
   // The home page's three figures, as sizes.ts has them: the components shown, the core, and the least one adds.
   const shown = measured.rows.filter(entry => entry.slug);
@@ -302,7 +300,7 @@ function metaHtml(meta: Record<string, string>): string {
   return parts.length > 1 ? `<div class="meta">${parts.join('')}</div>` : '';
 }
 /** Markdown to HTML, with examples, heading ids and links to the documents' pages. */
-function renderMarkdown(source: string, guide?: FrameworkGuide) {
+export function renderMarkdown(source: string, guide?: FrameworkGuide) {
   const toc: { title: string; id: string }[] = [];
   const headingId = headingIds();
   const parser = new Marked();

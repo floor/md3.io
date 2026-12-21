@@ -1,20 +1,20 @@
-import './carousel-engine';
-import { applyTheme } from './theme-sheets';
+import './catalog/carousel-engine';
+import { applyTheme } from './theme/theme-sheets';
+import { createAccordion } from './optional-addons/accordion-factory';
+import { createVirtualList } from './optional-addons/virtual-list-factory';
 import { createAvatar } from 'material-addons/components/avatar';
-import { createAutocomplete } from 'material-addons/components/autocomplete';
 import { createColorPicker } from 'material-addons';
-import { createExpansionPanel } from 'material-addons/components/expansion-panel';
 import { createSkeleton } from 'material-addons/components/skeleton';
 import { wireStepperDemo } from '../shared/content/stepper-demo-runtime';
 import 'material/elements/css/button';
 import 'material/elements/css/card';
 import { defineButton, defineCard } from 'material/elements';
 import { createStepper } from 'material-addons/components/stepper';
-import { createFormPreview } from './form-preview';
+import { createFormPreview } from './site/form-preview';
 import createBadge from 'material/components/badge';
-import { createBadgeScene } from './badge-scenes';
-import { createProgressScene } from './progress-scene';
-import { createLoadingIndicatorScene } from './loading-indicator-scene';
+import { createBadgeScene } from './scenes/badge';
+import { createProgressScene } from './scenes/progress';
+import { createLoadingIndicatorScene } from './scenes/loading-indicator';
 import createSnackbar from 'material/components/snackbar';
 import createTooltip from 'material/components/tooltip';
 import createCard from 'material/components/card';
@@ -31,17 +31,17 @@ import createNavigationBar from 'material/components/navigation-bar';
 import { createNavigationDrawer } from 'material/components/drawer';
 import createTabs from 'material/components/tabs';
 import createMenu from 'material/components/menu';
-import { createAppBarScene } from './app-bar-scene';
-import { createToolbarScene } from './toolbar-scene';
-import { createSwitchScene } from './switch-scene';
+import { createAppBarScene } from './scenes/app-bar';
+import { createToolbarScene } from './scenes/toolbar';
+import { createSwitchScene } from './scenes/switch';
 import createRadios from 'material/components/radios';
-import { createSliderScene } from './slider-scene';
-import { createTextFieldScene } from './text-field-scene';
+import { createSliderScene } from './scenes/slider';
+import { createTextFieldScene } from './scenes/text-field';
 import createSelect from 'material/components/select';
-import { createSearchScene } from './search-scene';
+import { createSearchScene } from './scenes/search';
 import createDatePicker from 'material/components/datepicker';
 import createTimePicker from 'material/components/timepicker';
-import { createScrollFieldScene } from './scroll-field-scene';
+import { createScrollFieldScene } from './scenes/scroll-field';
 import { createChips, type ChipComponent } from 'material/components/chips';
 import createCheckbox from 'material/components/checkbox';
 import 'material/elements/css/button';
@@ -57,18 +57,18 @@ import 'material/elements/css/text-field';
 import { defineTextField } from 'material/elements';
 import { defineCheckbox, defineChips, defineDivider, defineIconButton, defineList, defineProgress, defineRadios, defineSlider } from 'material/elements';
 import createButton from 'material/components/button';
-import { createButtonScene } from './button-scene';
+import { createButtonScene } from './scenes/button';
 import createIconButton from 'material/components/icon-button';
-import { createIconButtonScene } from './icon-button-scene';
+import { createIconButtonScene } from './scenes/icon-button';
 import createButtonGroup from 'material/components/button-group';
 import createSplitButton from 'material/components/split-button';
-import { createSegmentedScene } from './segmented-scene';
+import { createSegmentedScene } from './scenes/segmented';
 import { createScaffold } from 'material/components/scaffold';
 import createFab from 'material/components/fab';
-import { createFabScene } from './fab-scene';
+import { createFabScene } from './scenes/fab';
 import createFabMenu from 'material/components/fab-menu';
 import createExtendedFab from 'material/components/extended-fab';
-import { createExtendedFabScene } from './extended-fab-scene';
+import { createExtendedFabScene } from './scenes/extended-fab';
 import { componentIcons, components, initialComponentState, isComponent, normalizeComponentState, type ComponentState } from '../shared/components';
 import { checkboxChildChecked, checkboxChildren, currentCheckboxChildren } from '../shared/content/checkbox';
 import { radioAriaLabel } from '../shared/content/radios';
@@ -172,11 +172,23 @@ function create(state: ComponentState) {
   const message = (value: string) => { if (instance === generation) report(value); };
   const sync = (values: ComponentState) => { if (instance === generation) syncValues(values); };
   switch (slug) {
-    case 'autocomplete': return createAutocomplete({ ...components.autocomplete.config(state), onSelect: ({ text }) => message(`Selected ${text}`) });
+    case 'accordion': return createAccordion({
+      ...components.accordion.config(state),
+      onOpen: ({ id }) => message(`Opened ${id}`),
+      onClose: ({ id }) => message(`Closed ${id}`),
+      onSort: ({ key, direction }) => message(`Sorted by ${key} (${direction})`),
+    });
     case 'avatar': return createAvatar(components.avatar.config(state));
     case 'colorpicker': return createColorPicker(components.colorpicker.config(state));
-    case 'expansion-panel': return createExpansionPanel({ ...components['expansion-panel'].config(state), onChange: ({ open }) => message(open ? 'Panel expanded' : 'Panel collapsed') });
     case 'form': return createFormPreview(components.form.config(state), message);
+    case 'virtual-list': {
+      // No element and no server rendering: a sized container the factory fills.
+      const container = document.createElement('div');
+      container.style.width = '100%';
+      container.style.height = '320px';
+      const list = createVirtualList({ container, ...components['virtual-list'].config(state) });
+      return { element: container, destroy: () => list.destroy() };
+    }
     case 'skeleton': return createSkeleton(components.skeleton.config(state));
     case 'stepper': {
       const control = createStepper({ ...components.stepper.config(state), onChange: ({ value }) => message(`Step: ${value}`) });

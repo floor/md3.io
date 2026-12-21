@@ -28,17 +28,20 @@ export const stylesheetBundles = {
   // The specs matrix (src/server/specs.ts).
   specs: [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'vlist', 'specs'],
   'material-panel': materialPanel,
-  'addon-panel': materialPanel,
+  'addon-panel': [...materialPanel, 'mtrl:list', 'addons:styles'],
   'component-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'component:playground', 'mtrl:tooltip'],
   // An add-on's Overview, Develop and Accessibility: a component tab's sheets, with the add-ons' own.
-  'addon-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'component:playground', 'addons:styles', 'mtrl:tooltip'],
+  'addon-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'mtrl:list', 'component:playground', 'addons:styles', 'mtrl:tooltip'],
   // A component's specs matrix: the component pages' layout, with the matrix's sheet.
   'specs-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'component:playground', 'specs', 'mtrl:tooltip'],
   // Add-on visuals that use factories need their light-DOM styles.
   catalog,
-  'addons-catalog': [...catalog, 'mtrl:button', 'mtrl:text-field', 'mtrl:listbox', 'addons:styles'],
+  'addons-catalog': [...catalog, 'mtrl:button', 'mtrl:text-field', 'mtrl:listbox', 'mtrl:list', 'addons:styles'],
   // Examples add the device chooser's Material button group and frame styles.
   styles: [...shell, 'site', 'component:navigation-tabs', 'search', 'styles-pages'],
+  // A pattern's page: the Styles pages' sheet and its playground's (playground), with the icon buttons,
+  // menus and tooltips of its corners and controls. Not docs-figures: it has no catalog figures, so no catalog.js.
+  patterns: [...shell, 'site', 'component:navigation-tabs', 'search', 'styles-pages', 'roboto', 'mtrl:icon-button', 'mtrl:menu', 'mtrl:tooltip', 'component:playground'],
   // Colour Lab's real components, with colour scoped to its preview stage.
   'colour-lab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'mtrl-tokens', 'mtrl:button', 'mtrl:icon-button', 'mtrl:fab', 'mtrl:card', 'mtrl:text-field', 'mtrl:checkbox', 'mtrl:radios', 'mtrl:switch', 'mtrl:slider', 'mtrl:chips', 'mtrl:badge', 'colour-lab'],
   // The Themes app: the Styles sheet, mtrl's type and shape tokens and ripple, the mtrl
@@ -78,6 +81,9 @@ const fileFor = (name: string) => name === 'preupgrade'
   : name.startsWith('mtrl:') ? resolve(root, 'node_modules/material/dist/styles', `${name.slice(5)}.css`)
   : name === 'vlist' ? resolve(root, 'node_modules/vlist/dist/vlist.css')
   : name === 'addons:styles' ? resolve(root, 'node_modules/material-addons/dist/styles.css')
+  : name === 'component:playground' ? resolve(root, 'src/client/playground', 'playground.css')
+  : name === 'component:navigation-tabs' ? resolve(root, 'src/client/site/navigation-tabs', 'navigation-tabs.css')
+  : name === 'component:code-copy' ? resolve(root, 'src/client/site/code-copy', 'code-copy.css')
   : name.startsWith('component:') ? resolve(root, 'src/client/components', name.slice(10), `${name.slice(10)}.css`)
   : style(name);
 

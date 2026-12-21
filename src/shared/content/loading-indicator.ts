@@ -5,7 +5,7 @@ import { type ComponentState, type Scenario, bool, choose, range, section, strin
 
 /**
  * The loading indicator's scenarios, each rendered in a small real scene
- * built from material components (src/client/loading-indicator-scene.ts).
+ * built from material components (src/client/scenes/loading-indicator.ts).
  * Figures from https://m3.material.io/components/loading-indicator/guidelines,
  * read 9 October 2026 (content build 2026-09-23_06-10-05, page
  * eb6cf431-55ab-4d41-b3c5-cf4da1bae66f).

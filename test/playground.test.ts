@@ -1,7 +1,7 @@
-// The property block's server markup (src/client/components/playground/render.ts) and the dialog's
+// The property block's server markup (src/client/playground/render.ts) and the dialog's
 // Overview built on it (src/server/component-properties.ts).
 import { describe, expect, test } from 'bun:test';
-import { renderPlaygrounds } from '../src/client/components/playground/render';
+import { renderPlaygrounds } from '../src/client/playground/render';
 import { playgroundCodePayload, propertyOverview } from '../src/server/component-properties';
 
 const links = { playground: '', develop: '', codeIcon: '', playIcon: '' };
@@ -75,10 +75,10 @@ describe("the dialog's Overview", () => {
   });
 });
 
-describe('the playgrounds\' JSON (data/overview, components/playground/schema.ts)', () => {
+describe('the playgrounds\' JSON (data/overview, playground/schema.ts)', () => {
   test('every file is a valid spec for its component', async () => {
     const { readdirSync, readFileSync } = await import('node:fs');
-    const { validatePlaygroundPage } = await import('../src/client/components/playground/schema');
+    const { validatePlaygroundPage } = await import('../src/client/playground/schema');
     const dir = new URL('../data/overview/', import.meta.url).pathname;
     const files = readdirSync(dir).filter(file => file.endsWith('.json'));
     const { PLAYGROUND_PAGES } = await import('../src/server/component-properties');
@@ -91,7 +91,7 @@ describe('the playgrounds\' JSON (data/overview, components/playground/schema.ts
   });
 
   test('a broken spec names what is wrong and where', async () => {
-    const { validatePlaygroundPage } = await import('../src/client/components/playground/schema');
+    const { validatePlaygroundPage } = await import('../src/client/playground/schema');
     const errors = validatePlaygroundPage({ component: 'x', groups: [{ key: 'k', title: 't', text: 'x', layout: 'nowhere', tools: { open: { icon: 'a', at: 'middle' } },
       values: [{ label: 'a' }, { label: 'a', config: 3 }] }] });
     expect(errors).toEqual([
@@ -103,9 +103,9 @@ describe('the playgrounds\' JSON (data/overview, components/playground/schema.ts
   });
 });
 
-describe('an edit in a framework\'s code, as the element (components/playground/edit.ts)', () => {
+describe('an edit in a framework\'s code, as the element (playground/edit.ts)', () => {
   test('React, Solid, Svelte and Vue read as the Web Components code', async () => {
-    const { componentMarkup } = await import('../src/client/components/playground/edit');
+    const { componentMarkup } = await import('../src/client/playground/edit');
     const { exampleCode } = await import('../src/server/example-block');
     const content = '<div><p>Italian</p><div><m-button variant="filled">Book</m-button></div></div>';
     const { code } = exampleCode({ slug: 'bottom-sheet', config: { title: 'Lumen', peekHeight: 196, dragHandle: false, content }, handlers: [], actions: [] });
@@ -116,7 +116,7 @@ describe('an edit in a framework\'s code, as the element (components/playground/
   });
 
   test('a menu and its button read as elements in every framework', async () => {
-    const { componentMarkup } = await import('../src/client/components/playground/edit');
+    const { componentMarkup } = await import('../src/client/playground/edit');
     const { exampleCode } = await import('../src/server/example-block');
     const { code } = exampleCode({ slug: 'menu', config: { trigger: { text: 'Edit', variant: 'tonal' }, color: 'vibrant', items: [{ id: 'a', text: 'A', shortcut: '⌘C' }, { type: 'gap' }, { id: 'b', text: 'B', hasSubmenu: true, submenu: [{ id: 'c', text: 'C' }] }] }, handlers: [], actions: [] });
     for (const framework of ['react', 'solid', 'svelte', 'vue'] as const) {
@@ -128,7 +128,7 @@ describe('an edit in a framework\'s code, as the element (components/playground/
   });
 
   test('a card\'s slots read as its content in Vue and Svelte', async () => {
-    const { componentMarkup } = await import('../src/client/components/playground/edit');
+    const { componentMarkup } = await import('../src/client/playground/edit');
     const { exampleCode } = await import('../src/server/example-block');
     const { code } = exampleCode({ slug: 'card', config: { header: { title: 'Peaks' }, buttons: [{ text: 'Save', variant: 'tonal' }] }, handlers: [], actions: [] });
     for (const framework of ['vue', 'svelte'] as const) {
@@ -139,7 +139,7 @@ describe('an edit in a framework\'s code, as the element (components/playground/
   });
 
   test('a set\'s code holds every value, its state named once each, and reads as its elements', async () => {
-    const { componentMarkup } = await import('../src/client/components/playground/edit');
+    const { componentMarkup } = await import('../src/client/playground/edit');
     const { exampleCode } = await import('../src/server/example-block');
     const { codeSet } = await import('../src/server/code-set');
     const codes = codeSet(['off', 'on'].map(label => ({ label, code: exampleCode({ slug: 'button', config: { text: 'Follow', toggle: true, selected: label === 'on' }, handlers: [], actions: [] }).code })));
@@ -155,7 +155,7 @@ describe('an edit in a framework\'s code, as the element (components/playground/
   });
 
   test('handlers and values that are not plain are left out', async () => {
-    const { componentMarkup } = await import('../src/client/components/playground/edit');
+    const { componentMarkup } = await import('../src/client/playground/edit');
     expect(componentMarkup('<Button variant="filled" onClick={save} disabled={false} icon={icon}>Save</Button>'))
       .toBe('<m-button variant="filled">Save</m-button>');
   });
@@ -206,8 +206,8 @@ describe('the preview is what its code says (the owner, 2026-11-30)', () => {
           continue;
         }
         if (markup.includes('<md3-catalog-')) { wrong.push(`${slug} ${at}: drawn by a script from options of its own`); continue; }
-        // What the code's script sets (an icon) is not in its markup.
-        const byScript = new Set([...html.matchAll(/setAttribute\('([\w-]+)'/g)].map(match => match[1]!));
+        // What the code's script sets (an icon, or a property like an evenly spaced list) is not in its markup.
+        const byScript = new Set([...html.matchAll(/setAttribute\('([\w-]+)'/g), ...html.matchAll(/\.([\w-]+) = /g)].map(match => match[1]!));
         const found: string[] = [];
         for (const name of names) {
           const code = tagsOf(html, name), shown = tagsOf(markup, name);
@@ -225,12 +225,13 @@ describe('the preview is what its code says (the owner, 2026-11-30)', () => {
       }
     }
     expect(wrong).toEqual([]);
-    expect(drawn).toBe(63);
+    // 64 with the menu's horizontal layout (material 3.20).
+    expect(drawn).toBe(64);
     expect(compared).toBeGreaterThan(340);
   });
 
   test('a declared difference says why', async () => {
-    const { validatePlaygroundPage } = await import('../src/client/components/playground/schema');
+    const { validatePlaygroundPage } = await import('../src/client/playground/schema');
     const page = (preview: unknown) => ({ component: 'x', groups: [{ key: 'a', title: 'A', text: 'A.', values: [{ label: 'a', preview }] }] });
     expect(validatePlaygroundPage(page({ set: { variant: 'standard' }, because: 'It opens over the page.' }))).toEqual([]);
     for (const bad of [{ set: { variant: 'standard' } }, { set: {}, because: 'x' }, { because: 'x' }, 'x']) expect(validatePlaygroundPage(page(bad)).length).toBe(1);

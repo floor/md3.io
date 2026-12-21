@@ -1,17 +1,14 @@
 // Icons in the playground's code: each Material Symbol is imported from its SVG file
-// (`import editIcon from './icons/edit.svg?raw'`), once however often it is used, under
-// a line crediting Google; an SVG that is not one of ours stays a named constant.
+// (`import editIcon from './icons/edit.svg?raw'`), once however often it is used; an SVG
+// that is not one of ours stays a named constant. The credits page credits the symbols.
 import { symbolFile } from './icons';
-
-/** The credit and the one bundler note every import of an icon carries. */
-export const ICON_CREDIT = 'Material Symbols by Google, fonts.google.com/icons';
 
 const camel = (name: string): string => name.replace(/[-_]([a-z])/g, (_, c: string) => c.toUpperCase());
 
 export interface IconNamer {
   /** The constant for this SVG; `fallback` names it when it is not a known symbol. */
   name: (svg: string, fallback: string) => string;
-  /** The icon imports under the credit, as `import` lines; empty without symbols. */
+  /** The icon imports, as `import` lines; empty without symbols. */
   imports: (indent?: string) => string;
   /** Constants for SVGs that are not symbols; empty without them. */
   declarations: (indent?: string) => string;
@@ -45,8 +42,7 @@ export function createIconNamer(): IconNamer {
     },
     imports(indent = '') {
       if (!imported.size) return '';
-      return `${indent}// ${ICON_CREDIT}\n` +
-        [...imported].map(([name, file]) => `${indent}import ${name} from './icons/${file}.svg?raw';\n`).join('');
+      return [...imported].map(([name, file]) => `${indent}import ${name} from './icons/${file}.svg?raw';\n`).join('');
     },
     declarations(indent = '') {
       return [...constants].map(([name, svg]) => `${indent}const ${name} = ${JSON.stringify(svg)};\n`).join('');

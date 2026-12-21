@@ -188,6 +188,15 @@ const names = [
   'science',
   'apps',
   'add_circle',
+  // A pattern playground's controls (src/server/hero-patterns.ts): kind, scale, a new seed and the layers' settings.
+  'category',
+  'zoom_in',
+  'casino',
+  'waves',
+  'scatter_plot',
+  'height',
+  'gradient',
+  'grain',
 ];
 // Rounded, weight 400, grade 0, optical size 24: the Google Fonts defaults for the
 // Rounded style. Each symbol comes outlined (`name.svg`) and filled (`name-fill.svg`),

@@ -1,4 +1,4 @@
-import { createFormPreview } from '../form-preview';
+import { createFormPreview } from '../site/form-preview';
 
 export const define = (visual: Element): (() => void) => {
   const status = document.createElement('output');

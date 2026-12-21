@@ -29,7 +29,7 @@ html[data-component="navigation-bar"] #stage { width: 100%; min-width: 0; height
 html:is([data-component="navigation-rail"], [data-component="navigation-drawer"]) #stage { padding: 0; }
 .navigation-demo { position: relative; display: flex; width: 100%; height: 100%; min-height: 0; overflow: hidden; }
 .navigation-demo[data-position="end"] { justify-content: flex-end; }
-.navigation-trigger { position: absolute; right: 20px; bottom: 20px; }
+.navigation-trigger { position: absolute; inset-inline-end: 20px; bottom: 20px; }
 .navigation-trigger[hidden] { display: none; }
 #stage > .mtrl-tabs { width: min(100%, 560px); min-width: 0; }
 
@@ -120,7 +120,7 @@ html:is([data-component="badge"], [data-component="progress"], [data-component="
 /* The app bar: pinned to the preview's top edge when bare (Default); centered in a card for named scenarios. */
 html[data-component="app-bar"] #stage { display: flex; justify-content: center; align-items: center; width: 100%; min-width: 0; padding: 16px; }
 html[data-component="toolbar"] #stage { width: 100%; min-width: 0; }
-#stage > .mtrl-top-app-bar { position: fixed; left: 0; right: 0; width: auto; top: 0; bottom: auto; }
+#stage > .mtrl-top-app-bar { position: fixed; inset-inline-start: 0; inset-inline-end: 0; width: auto; top: 0; bottom: auto; }
 
 /* App bar and toolbar scenario scenes: compact Material cards framing the live bar. */
 #stage > .nav-scene { width: min(100%, 400px); min-width: 0; flex-shrink: 0; overflow: hidden; }
@@ -146,15 +146,15 @@ html[data-component="toolbar"] #stage { width: 100%; min-width: 0; }
 .nav-scene__doc-copy { margin: 0; font: 400 13px/19px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-on-surface-variant); }
 .nav-scene__selection { margin: 0; padding: 8px 10px; border-radius: 8px; background: var(--mtrl-sys-color-secondary-container); color: var(--mtrl-sys-color-on-secondary-container); font: 400 14px/20px var(--font-sans, sans-serif); }
 .nav-scene__step { margin: 0; font: 500 12px/16px var(--font-sans, sans-serif); color: var(--mtrl-sys-color-primary); }
-.nav-scene--vertical { display: flex; flex-direction: row; align-items: center; gap: 12px; padding: 12px 12px 12px 16px; box-sizing: border-box; }
+.nav-scene--vertical { display: flex; flex-direction: row; align-items: center; gap: 12px; padding-block: 12px; padding-inline: 16px 12px; box-sizing: border-box; }
 .nav-scene__doc--pane { flex: 1; min-width: 0; padding: 4px 0; }
 .nav-scene__rail { flex: none; display: flex; align-items: center; }
 
-html:is([data-component="autocomplete"], [data-component="colorpicker"], [data-component="expansion-panel"], [data-component="form"], [data-component="skeleton"], [data-component="stepper"]) #stage {
+html:is([data-component="accordion"], [data-component="colorpicker"], [data-component="form"], [data-component="skeleton"], [data-component="stepper"]) #stage {
   width: 100%;
   min-width: 0;
 }
-#stage > :is(.mtrl-autocomplete, .mtrl-expansion-panel, .mtrl-form, .mtrl-stepper) {
+#stage > :is(.mtrl-accordion, .mtrl-form, .mtrl-stepper) {
   width: min(100%, 460px);
   min-width: 0;
 }

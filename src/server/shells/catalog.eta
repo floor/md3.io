@@ -14,14 +14,14 @@
         <p>Every Material 3 component, built for the web: plain JavaScript, web components, React, Vue, Svelte and Solid. Try one live, adjust the details, and copy what works.</p>
         <% } %>
       </div>
-      <div class="page-hero__art" aria-hidden="true"></div>
+      <div class="mtrl-pattern" aria-hidden="true"></div>
     </header>
     <div class="page-hero-body">
     <% it.playgroundDirectory.sections.forEach(section => { %>
       <section class="component-catalog__section"<% if (!it.isAddons) { %> aria-labelledby="catalog-<%= section.id %>"<% } %>>
         <% if (!it.isAddons) { %><h2 id="catalog-<%= section.id %>"><%= section.name %></h2><% } %>
-        <div class="component-grid"><% section.items.forEach(({ slug, href }) => { %>
-          <%~ it.catalogCard(slug, href, Boolean(it.componentDeprecations[slug])) %>
+        <div class="component-grid"><% section.items.forEach(({ slug, href, name, summary, upcoming }) => { %>
+          <%~ upcoming ? it.upcomingCard(slug, name, summary) : it.catalogCard(slug, href, Boolean(it.componentDeprecations[slug])) %>
         <% }); %></div>
       </section>
     <% }); %>

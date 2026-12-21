@@ -1,4 +1,4 @@
-// The property blocks on a component's Overview (src/client/components/playground), on the dialog's:
+// The property blocks on a component's Overview (src/client/playground), on the dialog's:
 // its open and close contract, its code view and framework menu, its own mode, its corners and row, and its
 // icon buttons, which show only while the pointer or keyboard focus is in the block. BASE_URL checks a running
 // server; without it the check serves the site itself.

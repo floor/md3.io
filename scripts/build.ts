@@ -11,6 +11,10 @@ const root = rootFlagIndex >= 0 && args[rootFlagIndex + 1] ? resolve(args[rootFl
 const { choiceSheet } = await import(resolve(root, 'scripts/theme-chooser-sheets.ts')) as typeof import('./theme-chooser-sheets');
 const { themeChoices } = await import(resolve(root, 'src/shared/theme-choice.ts')) as typeof import('../src/shared/theme-choice');
 const { bundleCss, stylesheetBundles } = await import(resolve(root, 'src/server/css.ts')) as typeof import('../src/server/css');
+const { installedOptionalAddons, OPTIONAL_ADDON_ENTRIES, resolveAddonsDir } = await import(resolve(root, 'src/shared/addon-availability.ts')) as typeof import('../src/shared/addon-availability');
+const availableAddons = [...installedOptionalAddons(resolveAddonsDir(root))];
+const hasAccordion = availableAddons.includes('accordion');
+const hasVirtualList = availableAddons.includes('virtual-list');
 const outdir = resolve(root, 'dist');
 await mkdir(outdir, { recursive: true });
 // Build content-hashed local AVIF/WebP/JPEG photos before bundling client scripts
@@ -37,6 +41,35 @@ for (const names of groups) {
       build.onResolve({ filter: /(?:^|\/)page-lifecycle$/ }, () => ({ path: '/dist/page-lifecycle.js', external: true }));
       build.onResolve({ filter: /(?:^|\/)photo-catalog-map$/ }, () => ({ path: resolve(outdir, 'photo-catalog-map.json') }));
       build.onResolve({ filter: /(?:^|\/)photo-preview-map$/ }, () => ({ path: resolve(outdir, 'photo-preview-map.json') }));
+      // Browser bundles cannot import node:fs: inline the installed optional add-on set
+      // computed at build time, and swap optional-addon shims for real package entries when present.
+      build.onResolve({ filter: /(?:^|\/)addon-availability$/ }, () => ({ path: 'addon-availability', namespace: 'optional-addons' }));
+      build.onLoad({ filter: /^addon-availability$/, namespace: 'optional-addons' }, () => ({
+        contents: `export const OPTIONAL_ADDON_ENTRIES = ${JSON.stringify(OPTIONAL_ADDON_ENTRIES)};\nexport const availableOptionalAddons = new Set(${JSON.stringify(availableAddons)});\nexport const isOptionalAddonAvailable = (slug) => !(slug in OPTIONAL_ADDON_ENTRIES) || availableOptionalAddons.has(slug);\n`,
+        loader: 'js',
+      }));
+      if (hasAccordion) {
+        build.onResolve({ filter: /(?:^|\/)optional-addons\/accordion-factory$/ }, () => ({ path: 'accordion-factory', namespace: 'optional-addons' }));
+        build.onLoad({ filter: /^accordion-factory$/, namespace: 'optional-addons' }, () => ({
+          contents: `export { createAccordion } from 'material-addons/components/accordion';\n`,
+          loader: 'js',
+          resolveDir: root,
+        }));
+        build.onResolve({ filter: /(?:^|\/)optional-addons\/accordion-element$/ }, () => ({ path: 'accordion-element', namespace: 'optional-addons' }));
+        build.onLoad({ filter: /^accordion-element$/, namespace: 'optional-addons' }, () => ({
+          contents: `import 'material-addons/elements/css/accordion';\nexport { defineAccordionList } from 'material-addons/elements/accordion';\n`,
+          loader: 'js',
+          resolveDir: root,
+        }));
+      }
+      if (hasVirtualList) {
+        build.onResolve({ filter: /(?:^|\/)optional-addons\/virtual-list-factory$/ }, () => ({ path: 'virtual-list-factory', namespace: 'optional-addons' }));
+        build.onLoad({ filter: /^virtual-list-factory$/, namespace: 'optional-addons' }, () => ({
+          contents: `export { createVirtualList } from 'material-addons/virtual-list';\n`,
+          loader: 'js',
+          resolveDir: root,
+        }));
+      }
     } }],
   });
   if (!result.success) {

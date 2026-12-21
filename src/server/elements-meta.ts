@@ -3,14 +3,13 @@
 // which imports safely there; the browser gets JSON, not the elements.
 import { elements, declarations } from 'material/elements';
 import { avatarElement } from 'material-addons/elements/avatar';
-import { autocompleteElement, autocompleteOptionDeclaration } from 'material-addons/elements/autocomplete';
-import { expansionPanelElement } from 'material-addons/elements/expansion-panel';
 import { skeletonElement } from 'material-addons/elements/skeleton';
 import { stepperElement, stepDeclaration } from 'material-addons/elements/stepper';
 import { segmentDeclaration, segmentedButtonElement } from 'material/components/segmented-button/element';
 import { scaffoldSpec } from 'material/components/scaffold/element';
 import { scrollFieldElement } from 'material/components/scroll-field/element';
 import { isAddon } from '../shared/addons';
+import { isOptionalAddonAvailable } from '../shared/addon-availability';
 import type { AttributeType, ChildrenMeta, ConfigKey, ElementMeta, OpenMeta, SlottedMeta, TriggerMeta } from '../shared/frameworks';
 
 type Spec = {
@@ -24,10 +23,17 @@ type Spec = {
   form?: unknown;
 };
 
-const registry = { ...elements, autocomplete: autocompleteElement, avatar: avatarElement, expansionPanel: expansionPanelElement, skeleton: skeletonElement, stepper: stepperElement, segmentedButton: segmentedButtonElement, scaffold: { spec: scaffoldSpec }, scrollFields: scrollFieldElement } as Record<string, { spec: Spec } | undefined>;
+const addonsPkg = 'material-addons';
+const accordionElement = isOptionalAddonAvailable('accordion')
+  ? ((await import(`${addonsPkg}/elements/accordion`)) as { accordionListElement: { spec: Spec } }).accordionListElement
+  : undefined;
+
+const registry = { ...elements, ...(accordionElement ? { accordion: accordionElement } : {}), avatar: avatarElement, skeleton: skeletonElement, stepper: stepperElement, segmentedButton: segmentedButtonElement, scaffold: { spec: scaffoldSpec }, scrollFields: scrollFieldElement } as Record<string, { spec: Spec } | undefined>;
 // Elements outside material/elements and its registry, each imported from its own entry
-// (material/components/<entry>/element, material/<framework>/<entry>).
-const entries: Record<string, string> = { segmentedButton: 'segmented-button', scaffold: 'scaffold' };
+// (material/components/<entry>/element, material/<framework>/<entry>, or material-addons/elements/<entry>).
+const entries: Record<string, string> = { accordion: 'accordion', segmentedButton: 'segmented-button', scaffold: 'scaffold' };
+// Elements without framework adapters yet (Factory + Web Components only).
+const noAdapters = new Set(['accordion']);
 const allDeclarations = { ...declarations, segment: segmentDeclaration };
 const camel = (name: string): string => name.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase());
 
@@ -87,7 +93,6 @@ const children: Record<string, Omit<ChildrenMeta, 'attributes'> & { declaration:
 
 // Config keys the spec does not map to an attribute, or maps otherwise.
 const keys: Record<string, Record<string, ConfigKey>> = {
-  'expansion-panel': { content: { text: true } },
   chips: { multiSelect: { attribute: 'selection', values: { true: 'multi', false: 'single' } } },
   list: {
     trackSelection: { attribute: 'selection', values: { false: 'none' }, ignore: [true] },
@@ -301,6 +306,12 @@ const propertyDefaults: Record<string, Record<string, unknown>> = {
   badge: { visible: true },
 };
 
+// Properties whose factory option the element's spec leaves unnamed: the
+// tooltip's rich actions are a property in every framework (material 3.21).
+const propertyConfigs: Record<string, Record<string, string>> = {
+  tooltip: { actions: 'actions' },
+};
+
 /** A slotted mtrl element's attributes by config key, and its text's key, from its spec. */
 function slottedMeta<T extends Slotted | Trigger>(entry: T): Omit<T, 'attributes'> & Pick<SlottedMeta, 'attributes' | 'text'> {
   if (entry.native) return { ...entry, attributes: entry.attributes ?? {} };
@@ -321,11 +332,9 @@ export function elementMeta(slug: string): ElementMeta | null {
   // `twoPaneMinWidth`; material/components/scaffold/types.d.ts).
   const configOf = (name: string, a: { config?: string }) => a.config ?? (slug === 'scaffold' ? camel(name) : undefined);
   const attributes = Object.fromEntries(Object.entries(spec.attributes ?? {}).map(([name, a]) => [name, { type: a.type, ...(configOf(name, a) ? { config: configOf(name, a) } : {}) }]));
-  const addonChildren: ChildrenMeta | undefined = slug === 'autocomplete'
-    ? { name: 'autocomplete-option', from: 'options', text: 'text', attributes: Object.fromEntries(Object.entries(autocompleteOptionDeclaration.attributes).map(([name, a]) => [name, a.type])) }
-    : slug === 'stepper'
-      ? { name: 'step', from: 'steps', text: 'content', attributes: Object.fromEntries(Object.entries(stepDeclaration.attributes).map(([name, a]) => [name, a.type])) }
-      : undefined;
+  const addonChildren: ChildrenMeta | undefined = slug === 'stepper'
+    ? { name: 'step', from: 'steps', text: 'content', attributes: Object.fromEntries(Object.entries(stepDeclaration.attributes).map(([name, a]) => [name, a.type])) }
+    : undefined;
   const kids = children[slug];
   const declared = kids ? allDeclarations[kids.declaration] : undefined;
   // The text is the child's label (or headline): not written again as an attribute.
@@ -334,9 +343,10 @@ export function elementMeta(slug: string): ElementMeta | null {
     name: spec.name,
     ...(isAddon(slug) ? { library: 'material-addons' as const } : {}),
     ...(entries[key] ? { entry: entries[key] } : {}),
+    ...(noAdapters.has(slug) ? { adapters: false as const } : {}),
     attributes,
     properties: Object.fromEntries(Object.entries(spec.properties ?? {}).map(([name, p]) => [name, {
-      ...(p.config ? { config: p.config } : {}),
+      ...(p.config ?? propertyConfigs[slug]?.[name] ? { config: p.config ?? propertyConfigs[slug]![name] } : {}),
       ...(name in (propertyDefaults[key] ?? {}) ? { default: propertyDefaults[key]![name] } : {}),
     }])),
     ...(spec.model ? { model: spec.model } : {}),

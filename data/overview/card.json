@@ -129,6 +129,38 @@
       ]
     },
     {
+      "key": "link",
+      "title": "Link",
+      "text": "With href, the card's main region is a native link, with its ripple; its buttons still act on their own.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "link",
+          "name": "A card that links",
+          "content": {
+            "template": "field",
+            "variant": "filled",
+            "href": "/components/card/",
+            "header": {
+              "title": "A day on the coast",
+              "subtitle": "Cliffs, coves and a lighthouse"
+            },
+            "buttons": [
+              {
+                "text": "Explore",
+                "variant": "text"
+              },
+              {
+                "text": "Save",
+                "variant": "tonal"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
       "key": "media",
       "title": "Media",
       "text": "Media at the top of the card, clipped to its shape: a photo here.",

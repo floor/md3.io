@@ -27,8 +27,8 @@ const windowFake = {
 };
 Object.assign(globalThis, { document: documentFake, window: windowFake, localStorage: windowFake.localStorage, location: windowFake.location, history: windowFake.history, addEventListener: on });
 
-const { enterThemePage, themeStore } = await import('../src/client/theme-store');
-const { setAppearance } = await import('../src/client/appearance');
+const { enterThemePage, themeStore } = await import('../src/client/theme/theme-store');
+const { setAppearance } = await import('../src/client/site/appearance');
 
 const visit = (url: string) => { href = url; };
 const savedTheme = (state: ThemeState) => storage.set('md3-styles-theme', serialize(state));

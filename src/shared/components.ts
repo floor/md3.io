@@ -6,6 +6,7 @@ import { symbols } from './icons';
 import { addons, isAddon } from './addons';
 import { stepperDemoCode } from './content/stepper-demo';
 import { formSnippet } from './content/form';
+import { virtualListSnippet } from './content/virtual-list';
 import { nameIcons } from './icon-code';
 import { icons as buttonIcons, themes } from './button';
 
@@ -144,6 +145,11 @@ export type ComponentSlug = keyof typeof components;
 /** Components outside the `material` index, by the entry their factory is imported from. */
 // Keyed by page slug and by a docs example's element name (`scroll-field:` in docs/components/scroll-fields.md).
 export const optInFactories: Partial<Record<string, string>> = { 'segmented-button': 'segmented-button', 'scroll-fields': 'scroll-field', 'scroll-field': 'scroll-field', scaffold: 'scaffold' };
+/** Add-ons imported from their own sub-entry instead of the material-addons barrel. */
+export const optInAddonFactories: Partial<Record<string, string>> = {
+  accordion: 'components/accordion',
+  'virtual-list': 'virtual-list',
+};
 export const componentDeprecations: Partial<Record<ComponentSlug, { replacement: string; href: string }>> = {
   // material 3.17 deprecates it: "Use the connected button group" (dist/components/segmented-button/element.d.ts).
   'segmented-button': { replacement: 'Button groups', href: '/components/button-group/' },
@@ -393,6 +399,7 @@ function trailingHandler(slug: ComponentSlug, state: ComponentState): { code: st
 
 function buildComponentCode(slug: ComponentSlug, state: ComponentState): string {
   if (slug === 'form') return formSnippet(components.form.config(state));
+  if (slug === 'virtual-list') return virtualListSnippet(components['virtual-list'].config(state));
   if (slug === 'stepper') return stepperDemoCode('vanilla', components.stepper.config(state), { theme: String(state.theme), mode: String(state.mode) });
   if (components[slug].group === 'Navigation') return navigationCode(slug, state);
   if (components[slug].group === 'Containment') return containmentCode(slug, state);
@@ -427,7 +434,9 @@ function buildComponentCode(slug: ComponentSlug, state: ComponentState): string 
   const openAfter = slug === 'datepicker' && state.dateOpen === true ? `${component.variable}.open();\n` : '';
   const styles = component.styles.includes('full') ? "import 'material/styles';\n" : ["base", ...component.styles].map(style => `import 'material/styles/${style}';\n`).join('');
   // An opt-in factory is not on the package entry (material 3.17.0's dist/components/index.js): its own module.
-  const library = isAddon(slug) ? 'material-addons' : optInFactories[slug] ? `material/components/${optInFactories[slug]}` : 'material';
+  const library = isAddon(slug)
+    ? (optInAddonFactories[slug] ? `material-addons/${optInAddonFactories[slug]}` : 'material-addons')
+    : optInFactories[slug] ? `material/components/${optInFactories[slug]}` : 'material';
   const addonStyle = isAddon(slug) ? "import 'material-addons/styles';\n" : '';
   return `import { ${component.factory}${slug === 'timepicker' ? ', createButton' : ''} } from '${library}';\n${styles}${addonStyle}${state.theme === 'baseline' ? '' : `import 'material/themes/${state.theme}';\n`}\n` +
     `document.documentElement.dataset.theme = '${state.theme}';\ndocument.documentElement.dataset.themeMode = '${state.mode}';\n\n` +

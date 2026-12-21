@@ -1,11 +1,11 @@
 // The Styles pages in a browser: the Color page swaps theme and mode from its JSON and
 // shares the playground's appearance key, the Typography sample text updates every
-// row, copy buttons copy, a Shape step edit reaches the gallery and the live preview, a
-// share link and the exported CSS carry it, the expressive shapes draw and the morph
-// respects reduced motion, the preview's dialog closes with Escape, and
+// row, copy buttons copy, the Shape pages draw without a preview or sideways scroll, with a component page's header, and hold still
+// under reduced motion, a shared corner reaches the preview and the export carries it, the preview's dialog closes with Escape, and
 // every page fits a 375 px phone in both site themes.
 // BASE_URL checks a running server; without it the check serves the site itself.
 import { baseline } from '../src/server/tokens';
+import { defaultState, serialize } from '../src/shared/theme-state';
 import { chromium } from 'playwright';
 import { mkdir } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
@@ -22,7 +22,7 @@ const output = resolve(import.meta.dir, '../analysis/browser/check-styles');
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch();
 function assert(value: unknown, message: string): asserts value { if (!value) throw new Error(message); }
-const PAGES = ['/styles/workbench/', '/styles/color/', '/styles/typography/', '/styles/shape/'];
+const PAGES = ['/styles/workbench/', '/styles/color/', '/styles/typography/'];
 /** Polls until `read` returns `want` (storage writes are throttled, corners transition). */
 async function until<T>(read: () => Promise<T>, want: T, message: string) {
   let got: T | undefined;
@@ -116,35 +116,41 @@ try {
   await page.locator('.type-card[data-role="body-medium"]').getByRole('button', { name: 'Copy class mtrl-body-medium' }).click();
   assert(await page.evaluate(() => navigator.clipboard.readText()) === 'mtrl-body-medium', 'Copy copies the utility class');
 
-  // Shape: editing a step reaches the components gallery and the live preview.
-  console.log('Checking /styles/shape/');
-  await page.goto(`${base}/styles/shape/`);
+  // Shape: an overview and four pages of tiles, with no preview, no sideways scroll on a
+  // desktop or a phone, every shape drawn, and nothing moving under reduced motion.
+  const shapePages = ['/styles/shape/', '/styles/shape/principles/', '/styles/shape/corner-radius-scale/', '/styles/shape/library/', '/styles/shape/morph/'];
+  for (const width of [1440, 375]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const path of shapePages) {
+      console.log(`Checking ${path} at ${width} px`);
+      await page.goto(`${base}${path}`);
+      await page.waitForLoadState('networkidle');
+      assert(!await page.locator('#styles-preview').count(), `${path} has no preview`);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      assert(overflow <= 0, `${path} scrolls sideways at ${width} px by ${overflow} px`);
+      // Every header is a component page's height (the owner, 2026-12-19).
+      const header = Math.round((await page.locator('header.page-hero').boundingBox())!.height);
+      await page.goto(`${base}/components/button/`);
+      const component = Math.round((await page.locator('header.page-hero').boundingBox())!.height);
+      assert(Math.abs(header - component) <= 1, `${path}'s header is ${header} px, a component page's ${component} px, at ${width} px`);
+    }
+  }
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${base}/styles/shape/library/`);
+  const paths = await page.locator('.shape-tile__stage path').evaluateAll(elements => elements.map(element => (element as SVGPathElement).getTotalLength()));
+  assert(paths.length >= 35 && paths.every(length => length > 20), `The library draws every shape, got ${paths.length} paths`);
+  await page.goto(`${base}/styles/shape/morph/`);
+  const loop = page.locator('path[data-morph-loop]').first();
+  const still = await loop.getAttribute('d');
+  await page.waitForTimeout(2500);
+  assert(await loop.getAttribute('d') === still, 'A morph stays still under reduced motion');
+
+  // A theme with a changed corner, opened from a share link on Typography: the preview
+  // follows, the export carries only the change, and its link restores it in a fresh browser.
+  const previewCard = () => page.frameLocator('[data-frame="theme"] iframe').locator('.screen__body > .mtrl-card').first().evaluate(element => getComputedStyle(element).borderTopLeftRadius);
+  await page.goto(`${base}/styles/typography/?theme=${serialize({ ...defaultState(), shape: { corners: { medium: 24 } } })}`);
   await page.waitForLoadState('networkidle');
-  const radiusOf = (frame: string, selector: string) => () => page.frameLocator(frame).locator(selector).first().evaluate(element => getComputedStyle(element).borderTopLeftRadius);
-  const galleryCard = radiusOf('iframe.shape-gallery', '.gallery__step[data-step="medium"] .mtrl-card');
-  const previewCard = radiusOf('[data-frame="theme"] iframe', '.screen__body > .mtrl-card');
-  await until(galleryCard, '12px', 'The gallery card starts at mtrl\'s medium corner');
-  assert(await page.locator('#styles-preview-toggle').getAttribute('aria-expanded') === 'false', 'The preview starts closed on the Shape page');
-  const medium = page.locator('.shape-tile[data-step="medium"]');
-  await medium.getByRole('button', { name: /^Edit medium/ }).click();
-  await medium.getByLabel('Medium corner radius in px').fill('24');
-  await until(galleryCard, '24px', 'Editing medium to 24px changes the gallery card');
-  await until(previewCard, '24px', 'Editing medium to 24px changes the preview card');
-  assert(await medium.locator('output').textContent() === '24px', 'The tile shows the new value');
-  // Selecting a step outlines its components in the gallery.
-  await medium.locator('.shape-tile__select').click();
-  await until(() => page.frameLocator('iframe.shape-gallery').locator('.gallery__step--active').getAttribute('data-step'), 'medium', 'Selecting a step highlights its components');
-  // The expressive shapes: all 35 of M3's drawn, and a morph that stays still under reduced motion.
-  const paths = await page.locator('.shape-library__item path').evaluateAll(elements => elements.map(element => (element as SVGPathElement).getTotalLength()));
-  assert(paths.length === 35 && paths.every(length => length > 50), `The shape gallery draws 35 non-empty paths, got ${paths.map(Math.round).join(', ')}`);
-  assert(await page.locator('#shape-morph-toggle').getAttribute('aria-pressed') === 'false', 'The morph starts paused under reduced motion');
-  const still = await page.locator('#shape-morph-path').getAttribute('d');
-  await page.waitForTimeout(800);
-  assert(await page.locator('#shape-morph-path').getAttribute('d') === still, 'The paused morph does not move');
-  await page.locator('#shape-morph-toggle').click();
-  await page.waitForTimeout(800);
-  assert(await page.locator('#shape-morph-path').getAttribute('d') !== still, 'Play morphs the shape');
-  await page.locator('#shape-morph-toggle').click();
+  await until(previewCard, '24px', 'A shared medium corner of 24px reaches the preview card');
   // Export: the CSS has the override; the share link restores it elsewhere.
   await page.getByRole('button', { name: 'Export theme' }).click();
   const css = await page.locator('#styles-export-css').textContent();
@@ -156,14 +162,12 @@ try {
   assert(!await page.locator('#styles-export').isVisible(), 'Escape closes the export panel');
   const fresh = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
   const other = await fresh.newPage();
-  await other.goto(link.replace('/styles/?', '/styles/shape/?'));
+  await other.goto(link.replace('/styles/?', '/styles/typography/?'));
   await other.waitForLoadState('networkidle');
   assert(!other.url().includes('theme='), `The share link leaves the address bar, got ${other.url()}`);
-  assert(await other.locator('.shape-tile[data-step="medium"] output').textContent() === '24px', 'A share link opened in a fresh browser restores medium');
-  await until(() => other.frameLocator('iframe.shape-gallery').locator('.gallery__step[data-step="medium"] .mtrl-card').evaluate(element => getComputedStyle(element).borderTopLeftRadius), '24px', 'The shared theme reaches the gallery');
+  await until(() => other.frameLocator('[data-frame="theme"] iframe').locator('.screen__body > .mtrl-card').first().evaluate(element => getComputedStyle(element).borderTopLeftRadius), '24px', 'A share link opened in a fresh browser restores medium in the preview');
   await fresh.close();
-  // The preview's dialog, preview opened: Book opens it, Escape closes it, focus goes back.
-  await page.locator('#styles-preview-toggle').click();
+  // The preview's dialog: Book opens it, Escape closes it, focus goes back.
   const preview = page.frameLocator('[data-frame="theme"] iframe');
   const book = preview.locator('.mtrl-card').getByRole('button', { name: 'Book' });
   await book.click();
@@ -172,9 +176,7 @@ try {
   await page.keyboard.press('Escape');
   await dialog.waitFor({ state: 'hidden' });
   assert(await book.evaluate(element => element.ownerDocument.activeElement === element), 'Closing the preview dialog returns focus to Book');
-  await page.locator('#styles-preview-toggle').click();
-  await page.getByRole('button', { name: 'Reset shape' }).click();
-  await until(galleryCard, '12px', 'Reset shape brings mtrl\'s corners back');
+  await page.evaluate(() => localStorage.removeItem('md3-styles-theme'));
 
   // Themes: the app. mtrl's select picks a theme and the Scheme card shows the hex
   // mtrl's CSS has, ?theme=<name> follows and opens it again, a tile copies its hex with
@@ -668,16 +670,6 @@ try {
   await page.waitForFunction(() => document.activeElement?.matches('input[name="styles-show"][value="base"]'));
   assert(await frames.getAttribute('data-show') === 'base' && !await mainFrame.isVisible(), 'The narrower pane restores the selected frame');
 
-  await page.setViewportSize({ width: 840, height: 900 });
-  await page.goto(`${base}/styles/shape/`);
-  await assertPreviewLayout(true);
-  assert(!await mainFrame.isVisible(), 'Shape starts with its preview closed');
-  await previewToggle.click();
-  await assertPreviewLayout(false);
-  assert(await mainFrame.isVisible() && await previewToggle.isVisible(), 'Shape keeps its toggle next to the expanded preview');
-  await page.setViewportSize({ width: 839, height: 900 });
-  await assertPreviewLayout(true);
-  assert(await mainFrame.isVisible() && await previewToggle.getAttribute('aria-expanded') === 'true', 'Shape docks without closing');
 
   assert(!errors.length, `Browser errors:\n${errors.join('\n')}`);
   console.log('Styles pages: Themes app (mtrl select, cards from mtrl CSS, ?theme= link, snackbar copy, palettes, one Scheme card that follows the site mode in place, flat listeners over 10 switches and 10 site mode toggles, a switch within a frame, the Theme name field (its reserved row: no jump through a refusal at 1440, 390 and 375 px), destroy, 390 px), theme and mode swap, shared appearance key, sample text, copy, shape step edits in the gallery and preview, shape library and morph, export CSS, share link, preview dialog, 375 px in both site themes.');

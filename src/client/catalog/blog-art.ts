@@ -1,0 +1,15 @@
+// A blog post's own art (src/server/blog-art.ts): the components its scene holds, defined as their cards define them.
+import 'material/elements/css/progress';
+import 'material/elements/css/switch';
+import 'material/elements/css/list';
+import 'material/elements/css/chips';
+import { defineChips, defineList, defineProgress, defineSwitch } from 'material/elements';
+import { define as defineDatepickerFigure } from './datepicker';
+
+export const define = (visual?: Element): void => {
+  if (!visual || visual.querySelector('m-progress')) defineProgress();
+  if (!visual || visual.querySelector('m-switch')) defineSwitch();
+  if (!visual || visual.querySelector('m-list')) defineList();
+  if (!visual || visual.querySelector('m-chips')) defineChips();
+  if (!visual || visual.querySelector('md3-catalog-datepicker-figure')) defineDatepickerFigure();
+};

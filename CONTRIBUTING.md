@@ -12,7 +12,7 @@ Outside issues and pull requests receive an [automated acknowledgement](.github/
 - `next` uses only published material packages, never a local link. It follows material@next with the fallback described above; `main` uses only released material.
 - At each material release, a release pull request merges `next` into `main`.
 
-`MD3_PREVIEW=next` identifies the preview site (release choice, home metadata and footer issue link) and controls its noindex headers and robots/sitemap responses. It is not a feature flag.
+`MD3_PREVIEW=next` identifies the preview site (release choice, home metadata and footer issue link) and controls its noindex headers and robots/sitemap responses. It also shows the Blog, which md3.io hides until `blogOnStableSite` in `src/shared/visibility.ts` is `true`. It is not a flag for other features.
 
 ## Issue triage
 

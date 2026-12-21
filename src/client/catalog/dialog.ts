@@ -9,7 +9,7 @@ import createDialog from 'material/components/dialog';
 import createRadios from 'material/components/radios';
 import { keepFocusInCard } from './card-focus';
 import { figure, surface } from './surface';
-import { SETTLE_STYLES, surfaceKit } from '../components/playground/surface';
+import { SETTLE_STYLES, surfaceKit } from '../playground/surface';
 import { define as defineSwitch } from './switch';
 import { define as defineRadios } from './radios';
 import { define as defineTextField } from './text-field';
@@ -56,7 +56,7 @@ const labelOf = (value: string | null) => choices.find(choice => choice.value ==
 const dialogSurface = (config: DialogConfig = {}, sized = false) => {
   const host = document.createElement('div');
   host.className = `catalog-dialog${sized ? ' catalog-dialog--sized' : ''}${config.scene ? ' catalog-dialog--scene' : ''}${config.section ? ' catalog-dialog--section' : ''}`;
-  // A property section's dialog keeps the property block's contract (components/playground/surface.ts): it
+  // A property section's dialog keeps the property block's contract (playground/surface.ts): it
   // announces when it opens and closes, and opens again when the block asks.
   const kit = surfaceKit(host);
   let closed = false;

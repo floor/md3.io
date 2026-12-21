@@ -43,7 +43,7 @@
 
 /* Sticky column header */
 .matrix-colhead { position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: var(--matrix-cols); gap: 0; margin-top: 24px; padding: 10px 16px; border-bottom: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); background: var(--bg, var(--mtrl-sys-color-surface)); font: 500 14px/20px var(--font-sans); color: var(--text-muted); }
-.matrix-colhead > span:not(:first-child) { text-align: right; padding-right: 12px; }
+.matrix-colhead > span:not(:first-child) { text-align: end; padding-inline-end: 12px; }
 
 /* Sections */
 .matrix-section { padding-top: 24px; scroll-margin-top: 120px; }
@@ -54,9 +54,9 @@
 .matrix-section__head h2 a:hover { text-decoration: underline; }
 .matrix-badge { padding: 2px 10px; border-radius: 10px; font: 500 12px/18px var(--font-sans); background: color-mix(in srgb, var(--mtrl-sys-color-primary) 14%, transparent); color: var(--mtrl-sys-color-primary); }
 .matrix-badge--drift { background: var(--mtrl-sys-color-tertiary-container); color: var(--mtrl-sys-color-on-tertiary-container); }
-.matrix-section__ticks { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-left: auto; }
+.matrix-section__ticks { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-inline-start: auto; }
 .matrix-ticks { display: inline-flex; align-items: center; gap: 2px; font-size: 12px; color: var(--text-muted); }
-.matrix-ticks__label { margin-right: 6px; }
+.matrix-ticks__label { margin-inline-end: 6px; }
 .matrix-tick { width: 6px; height: 14px; border-radius: 2px; background: var(--mtrl-sys-color-outline-variant); }
 .matrix-tick--match { background: var(--mtrl-sys-color-primary); }
 .matrix-tick--drift { background: var(--mtrl-sys-color-tertiary); }
@@ -76,8 +76,8 @@
 .matrix-panel .matrix-colhead { margin-top: 0; background: var(--mtrl-sys-color-surface-container-low); }
 .matrix-panel .matrix-colhead, .matrix-panel .matrix-colhead + .matrix-rows { border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); }
 .matrix-panel .matrix-colhead + .matrix-rows { border-top: 0; }
-.matrix-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 12px 12px 24px; }
-.matrix-toolbar__title { display: flex; align-items: center; gap: 12px; margin-right: auto; }
+.matrix-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-block: 12px; padding-inline: 24px 12px; }
+.matrix-toolbar__title { display: flex; align-items: center; gap: 12px; margin-inline-end: auto; }
 .matrix-toolbar__title h2 { margin: 0; font: 400 22px/28px var(--font-sans); }
 .matrix-toolbar .matrix-search { flex: 0 1 360px; min-width: 200px; max-width: none; }
 /* The filter bar opens and closes with M3's emphasized motion: its row grows from nothing (decelerate, 400ms) and
@@ -89,29 +89,29 @@
 @media (prefers-reduced-motion: reduce) { .matrix-filters, .matrix-filters--closed { transition: none; } }
 .matrix-header .matrix-chip-groups { gap: 8px 32px; }
 .matrix-panel .matrix-colhead, .matrix-panel .matrix-row__main { grid-template-columns: var(--matrix-cols) 40px; }
-.matrix-panel .matrix-colhead { padding: 10px 8px 10px 24px; }
-.matrix-panel .matrix-row__main { padding: 8px 8px 8px 24px; }
+.matrix-panel .matrix-colhead { padding-block: 10px; padding-inline: 24px 8px; }
+.matrix-panel .matrix-row__main { padding-block: 8px; padding-inline: 24px 8px; }
 .matrix-panel .matrix-row__toggle { justify-self: end; }
-.matrix-panel .matrix-detail { padding-left: 24px; }
+.matrix-panel .matrix-detail { padding-inline-start: 24px; }
 .matrix-row { scroll-margin-top: 120px; }
 .matrix-row + .matrix-row { border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); }
 .matrix-row:target > .matrix-row__main { background: var(--mtrl-sys-color-secondary-container); }
 .matrix-row__main:hover { background: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 6%, transparent); }
-.matrix-row__main { display: grid; grid-template-columns: var(--matrix-cols); align-items: center; min-height: 64px; padding: 8px 16px 8px 12px; }
+.matrix-row__main { display: grid; grid-template-columns: var(--matrix-cols); align-items: center; min-height: 64px; padding-block: 8px; padding-inline: 12px 16px; }
 .matrix-row__name { display: flex; align-items: center; gap: 4px; min-width: 0; }
 .matrix-row__name > span { display: grid; min-width: 0; }
 .matrix-row__anchor { color: var(--mtrl-sys-color-on-surface); text-decoration: none; font: 400 16px/24px var(--font-sans); }
 .matrix-row__anchor:hover { text-decoration: underline; }
 .matrix-muted { font-size: 12px; color: var(--text-muted); }
-.matrix-row__cell { min-width: 0; display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding-right: 12px; }
+.matrix-row__cell { min-width: 0; display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding-inline-end: 12px; }
 .matrix-row__material { justify-content: flex-end; }
-.matrix-value { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-variant-numeric: tabular-nums; text-align: right; }
+.matrix-value { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-variant-numeric: tabular-nums; text-align: end; }
 .matrix[data-only="spec"] [data-col="compose"], .matrix[data-only="compose"] [data-col="spec"] { display: none; }
 .matrix-row__toggle { flex: none; transition: rotate 150ms; }
 .matrix-row--open .matrix-row__toggle { rotate: 180deg; }
 
 /* A row's detail: open without scripts; with them, behind the row's disclosure. */
-.matrix-detail { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 24px; margin: 0; padding: 20px 24px 20px 56px; border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); background: var(--mtrl-sys-color-surface); font-size: 14px; }
+.matrix-detail { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 24px; margin: 0; padding-block: 20px; padding-inline: 56px 24px; border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); background: var(--mtrl-sys-color-surface); font-size: 14px; }
 .matrix--scripted .matrix-row:not(.matrix-row--open) .matrix-detail { display: none; }
 .matrix--scripted .matrix-row:not(.matrix-row--open) :target + .matrix-detail { display: grid; }
 .matrix-detail div { display: grid; gap: 2px; }
@@ -145,7 +145,7 @@
 .matrix-list .matrix-bar--dot { width: 10px; height: 10px; border-radius: 50%; }
 @media (prefers-reduced-motion: reduce) { .matrix-list :is(.vlist-item--placeholder, .vlist-item--replaced) { animation: none; } }
 .matrix-group { margin: 0; padding: 0 16px; height: 100%; display: flex; align-items: center; font: 500 16px/24px var(--font-sans); background: var(--mtrl-sys-color-surface-container-low); }
-.matrix--list .matrix-row__main { padding-left: 16px; }
+.matrix--list .matrix-row__main { padding-inline-start: 16px; }
 .matrix-fallback .matrix-group { height: 48px; margin-top: 16px; border-radius: 12px; }
 .matrix:not(.matrix--scripted) .matrix-controls, .matrix:not(.matrix--scripted) .matrix-row__toggle { display: none; }
 @media (max-width: 599px) {
@@ -154,7 +154,7 @@
   .matrix-row__cell .matrix-value, .matrix-row__material, .matrix-colhead > [data-col="material"] { display: none; }
   .matrix-row__cell { justify-content: center; padding: 0; }
   .matrix-colhead > span:not(:first-child) { text-align: center; padding: 0; font-size: 10px; }
-  .matrix-detail { padding-left: 16px; }
+  .matrix-detail { padding-inline-start: 16px; }
 }
 .matrix-detail dd { overflow-wrap: anywhere; }
 
@@ -213,12 +213,12 @@
 .matrix-coverage--card { margin: 4px 0 0; font-size: var(--fs-xs, 12px); }
 /* The Coverage tab (specs.ts specsCoverage): token, kind, value, status, and the row that measures it or the reason. */
 .matrix--coverage { --matrix-cols: minmax(0, 1.4fr) 88px minmax(80px, 140px) 140px minmax(0, 1fr); }
-.matrix--coverage .matrix-colhead > span { text-align: left; padding: 0 12px 0 0; }
+.matrix--coverage .matrix-colhead > span { text-align: start; padding-block: 0; padding-inline: 0 12px; }
 .matrix--coverage .matrix-list .matrix-row { grid-template-columns: var(--matrix-cols); padding: 0 16px; gap: 0; font-size: 14px; }
 .coverage-row__name { min-width: 0; display: flex; flex-direction: column; }
 .coverage-row__token { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .coverage-row__name .matrix-muted, .coverage-row__cell .matrix-muted { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
-.coverage-row__cell { min-width: 0; padding-right: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.coverage-row__cell { min-width: 0; padding-inline-end: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .coverage-row__status { display: flex; align-items: center; gap: 6px; }
 .coverage-row__status--unmeasured { color: var(--mtrl-sys-color-on-surface-variant); }
 @media (max-width: 599px) {
@@ -230,7 +230,7 @@
    One status style for the Matrix and Coverage tabs (the owner, 2026-11-27: "we could share the styles"): a dot,
    the theme's primary for a match or a measured token, its tertiary for a drift, grey for no value or an unmeasured
    token, a grey ring for not applicable (the owner, 2026-11-27; theme colours, not green and red: the owner, 2026-12-06).
-   The green is an M3 custom colour harmonized to the theme (src/client/success-color.ts); a fixed green until then. */
+   The green is an M3 custom colour harmonized to the theme (src/client/site/success-color.ts); a fixed green until then. */
 :root { --md3-success: #1b873f; --md3-on-success: #fff; --md3-success-container: #a3f5b1; --md3-on-success-container: #00210b; }
 .status-dot { flex: none; display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
 .status-dot--match { background: var(--mtrl-sys-color-primary); }
@@ -251,7 +251,7 @@
 .status-dot--not-applicable { background: transparent; box-shadow: inset 0 0 0 1.5px var(--mtrl-sys-color-outline); }
 .matrix--list .matrix-colhead { border-bottom: 0; }
 .coverage-row__status { gap: 8px; }
-.matrix--list .matrix-list { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.matrix--list .matrix-list { border-end-start-radius: 0; border-end-end-radius: 0; }
 .matrix-footer { margin: 0; padding: 12px 16px; border: 1px solid var(--mtrl-sys-color-outline-variant); border-top: 0; border-radius: 0 0 16px 16px; font-size: 14px; color: var(--mtrl-sys-color-on-surface-variant); }
 .matrix-footer strong { color: var(--mtrl-sys-color-on-surface); font-weight: 500; }
 .matrix--list:not(.matrix--scripted) .matrix-footer { display: none; }
@@ -275,12 +275,12 @@
 .token-toolbar { flex-wrap: nowrap; gap: 16px; padding: 16px 16px 8px; }
 .token-toolbar .token-set { flex: 0 1 300px; min-width: 0; }
 /* The search's own minimum width (360px by default) would run it under the button: its token lets it shrink. */
-.token-toolbar .token-search { flex: 0 1 340px; min-width: 0; margin-left: auto; zoom: 0.8; --mtrl-search-min-width: 0px; }
+.token-toolbar .token-search { flex: 0 1 340px; min-width: 0; margin-inline-start: auto; zoom: 0.8; --mtrl-search-min-width: 0px; }
 .token-toolbar .token-unfold, .token-toolbar .token-measured { flex: none; }
 @media (max-width: 600px) {
   .token-toolbar { flex-wrap: wrap; }
   .token-toolbar .token-set { flex: 1 1 100%; }
-  .token-toolbar .token-search { flex: 1 1 0; margin-left: 0; }
+  .token-toolbar .token-search { flex: 1 1 0; margin-inline-start: 0; }
 }
 .token-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 14px 24px; border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); list-style: none; font: 400 13px/18px var(--font-sans); color: var(--text-muted); }
 .token-legend li { display: flex; align-items: center; gap: 6px; margin: 0; }
@@ -297,12 +297,12 @@
 /* Above .token-table .token-row's display: grid, or a filtered row stays drawn. */
 .token-set-body[hidden], .token-group[hidden], .token-table .token-row[hidden], .token-table .token-kind[hidden] { display: none; }
 .token-group { border-top: 1px solid var(--mtrl-sys-color-outline-variant, var(--border)); }
-.token-group summary { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 20px 0 24px; cursor: pointer; list-style: none; font: 500 16px/24px var(--font-sans); }
+.token-group summary { display: flex; align-items: center; gap: 12px; min-height: 56px; padding-block: 0; padding-inline: 24px 20px; cursor: pointer; list-style: none; font: 500 16px/24px var(--font-sans); }
 .token-group summary::-webkit-details-marker { display: none; }
 .token-group summary:hover { background: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 6%, transparent); }
 .token-group summary:focus-visible { outline: 3px solid var(--mtrl-sys-color-secondary); outline-offset: -3px; }
 .token-group summary svg { width: 24px; height: 24px; flex: none; fill: currentColor; }
-.token-group summary > svg:last-child { margin-left: auto; transition: rotate 200ms cubic-bezier(0.2, 0, 0, 1); }
+.token-group summary > svg:last-child { margin-inline-start: auto; transition: rotate 200ms cubic-bezier(0.2, 0, 0, 1); }
 .token-group[open] summary > svg:last-child { rotate: 180deg; }
 .token-group__icon { display: inline-flex; color: var(--mtrl-sys-color-on-surface-variant); }
 .token-group__count { font: 400 14px/20px var(--font-sans); color: var(--text-muted); }
@@ -486,7 +486,7 @@
 .specs-status .token-colhead { grid-template-columns: var(--specs-cols) 32px; padding-block: 4px; padding-inline-end: 12px; }
 .specs-status .token-colhead .token-unfold { justify-self: end; }
 /* The Overview's On this page (the owner, 2026-12-16), the component tabs' column (site.css leaves .specs-tab-page out). */
-@media (min-width: 1200px) { .specs-tab-page > .component-overview--toc { display: grid; grid-template-columns: minmax(0, 1fr) 190px; } }
+@media (min-width: 1200px) { .specs-tab-page > .component-overview--toc { display: grid; grid-template-columns: minmax(0, 1fr) 190px; reading-flow: grid-order; } }
 .specs-prose { margin: 48px 0 0; }
 .specs-prose > h2 { margin: 0 0 16px; padding: 0; border: 0; font: 400 var(--mtrl-sys-typescale-headline-large-size, 32px)/var(--mtrl-sys-typescale-headline-large-line-height, 40px) var(--font-sans); color: var(--mtrl-sys-color-on-surface); }
 .specs-prose :is(p, li) { max-width: 70ch; font: 400 var(--mtrl-sys-typescale-body-large-size, 16px)/var(--mtrl-sys-typescale-body-large-line-height, 24px) var(--font-sans); color: var(--mtrl-sys-color-on-surface); }

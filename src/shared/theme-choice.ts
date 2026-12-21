@@ -106,4 +106,7 @@ export function initializeTheme(): void {
     if (chosenMode === 'light' || chosenMode === 'dark' || askedMode === 'light' || askedMode === 'dark') localStorage.setItem('md3-site-mode', mode);
   } catch { /* Works without storage too. */ }
 }
-export const themeBootScript = () => `(() => { const THEME_CONFIG = ${JSON.stringify(THEME_CONFIG)}; const normalizeContrast = ${normalizeContrast.toString()}; const resolveTheme = ${resolveTheme.toString()}; (${initializeTheme.toString()})(); })();`;
+/** The page's direction, chosen in the Style and contrast menu: left to right unless the visitor chose right to left. */
+export const DIRECTION_KEY = 'md3-direction';
+const directionBoot = `(() => { let d; try { d = localStorage.getItem('${DIRECTION_KEY}'); } catch {} if (d === 'rtl') document.documentElement.dir = 'rtl'; })();`;
+export const themeBootScript = () => `(() => { const THEME_CONFIG = ${JSON.stringify(THEME_CONFIG)}; const normalizeContrast = ${normalizeContrast.toString()}; const resolveTheme = ${resolveTheme.toString()}; (${initializeTheme.toString()})(); })();${directionBoot}`;

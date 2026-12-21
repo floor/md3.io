@@ -8,16 +8,18 @@
     "element": 20076
   },
   "components": {
-    "autocomplete": {
+    "accordion": {
+      "material": "3.21.0",
+      "addons": "3.3.0",
       "factory": {
-        "alone": 32559,
+        "alone": 27575,
         "lazy": 0,
-        "added": 24181
+        "added": 22866
       },
       "element": {
-        "alone": 26654,
+        "alone": 21279,
         "lazy": 0,
-        "added": 14168
+        "added": 9561
       }
     },
     "avatar": {
@@ -37,18 +39,6 @@
         "alone": 36261,
         "lazy": 0,
         "added": 27357
-      }
-    },
-    "expansion-panel": {
-      "factory": {
-        "alone": 21962,
-        "lazy": 0,
-        "added": 14694
-      },
-      "element": {
-        "alone": 19358,
-        "lazy": 0,
-        "added": 7864
       }
     },
     "form": {
@@ -80,6 +70,15 @@
         "alone": 28486,
         "lazy": 0,
         "added": 16472
+      }
+    },
+    "virtual-list": {
+      "material": "3.21.0",
+      "addons": "3.3.0",
+      "factory": {
+        "alone": 49176,
+        "lazy": 14625,
+        "added": 40696
       }
     }
   }

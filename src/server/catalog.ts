@@ -9,6 +9,7 @@ import 'material/components/scaffold/server';
 import { symbols } from '../shared/icons';
 import { addonSlugs } from '../shared/addons';
 import { components, componentSlugs, type ComponentSlug } from '../shared/components';
+import { blogArt } from './blog-art';
 import { scopedTokens } from './tokens';
 import { renderElement } from 'material/ssr';
 import { renderStyles } from './playground-panel';
@@ -37,13 +38,13 @@ const destinations = [{ value: 'inbox', label: 'Inbox', icon: symbols.inbox }, {
 const card = components.card.config({ title: 'A little time outside', subtitle: 'Find your next escape', content: '', media: false, actions: true, variant: 'elevated' });
 
 const visuals: Record<ComponentSlug, string> = {
-  autocomplete: m('autocomplete', { label: 'Destination', 'open-on-focus': true },
-    ['Athens', 'Lisbon', 'Rome'].map(city => m('autocomplete-option', { value: city.toLowerCase() }, city)).join('')),
+  accordion: m('accordion-list', { 'data-accordion-preset': 'card', variant: 'surface', dividers: 'full' }),
   avatar: m('avatar', { variant: 'text', text: 'AL', label: 'Ada Lovelace', 'supporting-text': 'Editor' }),
   colorpicker: '<div class="catalog-addon-fallback">Violet · Ocean · Forest · Rose</div>',
-  'expansion-panel': m('expansion-panel', { label: 'Delivery details' }, '<p>Your order arrives in two to four business days.</p>'),
   form: '<div class="catalog-addon-fallback">Event registration</div>',
   skeleton: m('skeleton', { variant: 'text', lines: 3, motion: 'wave' }),
+  // No server rendering: a sized host the card's script fills with the live list.
+  'virtual-list': '<div class="catalog-virtual-list-host" style="height:168px"></div>',
   stepper: m('stepper', { value: 'store', 'label-placement': 'bottom', 'aria-label': 'Order pickup' },
     m('step', { value: 'store', label: 'Store' }, 'Choose a shop.') +
     m('step', { value: 'time', label: 'Pickup' }, 'Choose a time.')),
@@ -174,10 +175,33 @@ export function catalogCard(slug: ComponentSlug, href: string, deprecated: boole
     .replaceAll('<h1 part="headline"', '<h1 part="headline" role="presentation"');
 }
 
+/** A listed add-on's preview while its page is not built (src/shared/addons.ts, upcomingAddons): drawn, not live. */
+const upcomingVisuals: Record<string, string> = {
+  'virtual-list': `<div class="catalog-upcoming catalog-upcoming--virtual-list" aria-hidden="true">${['Ada Lovelace', 'Alan Turing', 'Grace Hopper', 'Hedy Lamarr', 'Katherine Johnson']
+    .map((name, index) => `<div class="catalog-upcoming__row"><span class="catalog-upcoming__avatar">${name.split(' ').map(word => word[0]).join('')}</span><span>${name}</span><span class="catalog-upcoming__meta">${(index + 1).toLocaleString('en')} of 10,000</span></div>`).join('')}</div>`,
+  accordion: `<div class="catalog-upcoming catalog-upcoming--accordion" aria-hidden="true">${[['Workshop details', true], ['Venue', false], ['Schedule', false]]
+    .map(([label, open]) => `<div class="catalog-upcoming__section${open ? ' catalog-upcoming__section--open' : ''}"><div class="catalog-upcoming__header"><span>${label}</span><svg viewBox="0 0 24 24" width="24" height="24"><path d="${open ? 'm7.4 15.4 4.6-4.6 4.6 4.6L18 14l-6-6-6 6Z' : 'M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6Z'}" fill="currentColor"/></svg></div>${open ? '<p>Saturday, 10:00 to 16:00. Bring a laptop.</p>' : ''}</div>`).join('')}</div>`,
+};
+
+/** A listed add-on's card before its page exists: the same <m-card>, its title not a link, marked Coming soon. */
+export function upcomingCard(slug: string, name: string, summary: string): string {
+  const visual = `<div slot="media" class="${CATALOG_SCOPE} ${CATALOG_SCOPE}--${slug}">${upcomingVisuals[slug] ?? ''}</div>`;
+  const body = `<div class="component-card__body"><h3>${escape(name)}</h3><p>${escape(summary)}</p><span class="catalog-status catalog-status--upcoming">Coming soon</span></div>`;
+  return renderElement('m-card', { variant: 'filled', class: 'component-card component-card--upcoming' }, visual + body, renderStyles);
+}
+
 /** A docs overview card: the same <m-card> as a component's, without the visual. */
-export function docCard({ name, href, summary }: { name: string; href: string; summary: string }): string {
-  const body = `<div class="doc-card__body"><h3><a href="${escape(href)}">${escape(name)}</a></h3><p>${escape(summary)}</p></div>`;
-  return renderElement('m-card', { variant: 'filled', class: 'doc-card' }, body, renderStyles);
+export function docCard({ name, href, summary, kicker, date, hero, art, media }: { name: string; href: string; summary: string; kicker?: string; date?: string; hero?: string; art?: string; media?: string }): string {
+  // A blog post's card carries its date over the title.
+  const over = kicker ? `<p class="doc-card__kicker">${date ? `<time datetime="${escape(date)}">${escape(kicker)}</time>` : escape(kicker)}</p>` : '';
+  const body = `<div class="doc-card__body">${over}<h3><a href="${escape(href)}">${escape(name)}</a></h3><p>${escape(summary)}</p></div>`;
+  // A blog post's card: the live component it is about as its media, as a component's card (catalogCard).
+  // Its own art first (src/server/blog-art.ts), on a catalog stage.
+  const own = blogArt(art);
+  // Or the media it brings, as the patterns' cards do (src/server/hero-patterns.ts).
+  const visual = media ? media : own ? `<div slot="media" class="${CATALOG_SCOPE} ${CATALOG_SCOPE}--blog-art">${own}</div>`
+    : hero && hero in catalogVisuals ? catalogVisuals[hero as ComponentSlug].replace('<div class="', '<div slot="media" class="') : '';
+  return renderElement('m-card', { variant: 'filled', class: visual ? 'doc-card doc-card--post' : 'doc-card' }, visual + body, renderStyles);
 }
 
 /** Every visual, for the checks. */

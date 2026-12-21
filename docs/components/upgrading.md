@@ -1,15 +1,14 @@
 ---
 created: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-21
 status: published
 lead: What changes from 3.16 to 3.17, and how to keep the 3.16 look.
 ---
 
 # Upgrading to 3.17
 
-What changes when an app moves from 3.16 to 3.17, and how to keep the 3.16 look of one component, one section or
-the whole page. No option or export of 3.16 is removed. 3.17.0 is a preview for now, `material@next`; this page
-follows it, checked on 3.17.0-next.6 against 3.16.17.
+What changes when an app moves from 3.16 to 3.17 (and later 3.x releases, currently 3.20.1), and how to keep the 3.16 look of one component, one section or
+the whole page. No option or export of 3.16 is removed. The compatibility files (`material/compat/3.16`, `material/compat/3.16-elements`, and `material/compat/3.16.css`) ship in `material` from 3.17.0 onward.
 
 ## Keep the 3.16 look for now
 
@@ -104,6 +103,9 @@ An app that needs the whole row to be the keyboard's control, as in 3.16, stays 
 
 The dialog's `large` size is deprecated and leaves in 4.0. `medium` has the same 560px cap.
 
+The `mtrl-` class and token prefix is deprecated from 3.21 and becomes `m-` in 4.0. A page can
+opt in now: [Stylesheets](stylesheets.md#the-m--prefix) has the imports and `setPrefix("m")`.
+
 ## New in 3.17
 
 - [Scaffold](scaffold.md): `<m-scaffold>` and `createScaffold`, a page's frame.
@@ -114,7 +116,7 @@ The dialog's `large` size is deprecated and leaves in 4.0. `medium` has the same
 
 ## Check your app
 
-1. Install `material@next` and build: the types name every option above.
+1. Install `material` (`npm install material`) and build: the types name every option above.
 2. Look at each screen with a component of the tables, in light and dark.
 3. If a press on a card, a tooltip or a list row looks wrong to your users, set that option, or the switch on that
    section, and come back to it later.

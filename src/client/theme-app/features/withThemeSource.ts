@@ -2,7 +2,7 @@
 // Styles store (theme-store.ts) the app reads and writes its theme through, so the Color
 // page, the playground and other tabs agree, and the site's own light or dark mode,
 // which the app follows. Both land in `app.state`.
-import { themeStore } from '../../theme-store';
+import { themeStore } from '../../theme/theme-store';
 import type { App } from '../core/foundation';
 import { THEME_COLORS, resolveTheme, choiceFromScheme } from '../../../shared/theme-choice';
 

@@ -140,6 +140,47 @@
       ]
     },
     {
+      "key": "multiline",
+      "title": "Multi-line",
+      "text": "A multi-line field starts at one line and grows as the text does. maxRows caps the growth, and rows fixes the height; past either, the text scrolls inside.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "grows",
+          "name": "Grows with its text",
+          "content": {
+            "template": "field",
+            "label": "Message",
+            "type": "multiline",
+            "value": "Thanks for the update. The new draft reads well, and the second paragraph is much clearer now."
+          }
+        },
+        {
+          "label": "capped",
+          "name": "Capped with maxRows",
+          "content": {
+            "template": "field",
+            "label": "Description",
+            "type": "multiline",
+            "maxRows": 3,
+            "value": "A quiet studio near the park, with a desk by the window and shelves for the equipment. The kitchen opens onto a small terrace that gets the morning sun."
+          }
+        },
+        {
+          "label": "fixed",
+          "name": "Fixed with rows",
+          "content": {
+            "template": "field",
+            "label": "Delivery notes",
+            "type": "multiline",
+            "rows": 4,
+            "value": "Leave the parcel by the side gate if nobody is home."
+          }
+        }
+      ]
+    },
+    {
       "key": "affixes",
       "title": "Prefix and suffix",
       "text": "Fixed text before or after the value, such as a currency or a unit.",

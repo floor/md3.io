@@ -3,7 +3,7 @@ import {
   cpSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, renameSync, rmSync, rmdirSync, unlinkSync, writeFileSync,
 } from 'node:fs';
 import { basename, isAbsolute, join, resolve } from 'node:path';
-import { addonsMainClone, fetchAddonsMain, fetchMaterialNext, materialNextClone, materialSha, previewGit } from './material-next-ref';
+import { addonsClone, fetchAddonsNext, fetchMaterialNext, materialNextClone, materialSha, previewGit } from './material-next-ref';
 import { semver, sourcePreviewVersion } from '../src/server/preview-version';
 
 const digestPattern = /^sha512-[A-Za-z0-9+/]{86}==$/;
@@ -79,7 +79,7 @@ function buildTarball(input: string, outDirectory: string, clone: string, name: 
   const cached = join(out, material ? `${sha}-${material.key}` : sha);
   const filename = `${name}-${sha}.tgz`;
   if (cacheExists(cached)) return cachedTarball(cached, filename);
-  if (name === 'material-addons') fetchAddonsMain(clone, sha);
+  if (name === 'material-addons') fetchAddonsNext(clone, sha);
   else fetchMaterialNext(clone, sha);
   const temporary = mkdtempSync(join(out, '.build-'));
   const checkout = join(temporary, 'src');
@@ -183,7 +183,7 @@ if (import.meta.main) {
     } else if (mode === 'install' && sha && args.length === 3) {
       console.log(sourcePreviewVersion(installTarball(sha, args[0]!, args[1]!, args[2]!), sha));
     } else if (mode === 'addons-build' && sha && (args.length === 2 || args.length === 3)) {
-      const result = buildTarball(sha, args[0]!, args[2] ?? addonsMainClone, 'material-addons', resolve(args[1]!));
+      const result = buildTarball(sha, args[0]!, args[2] ?? addonsClone, 'material-addons', resolve(args[1]!));
       console.log(`${result.tarball}\t${result.integrity}`);
     } else if (mode === 'addons-install' && sha && args.length === 3) {
       console.log(sourcePreviewVersion(installTarball(sha, args[0]!, args[1]!, args[2]!, 'material-addons'), sha));

@@ -162,8 +162,8 @@
 .playground--material .configuration .ui-title { color: var(--mtrl-sys-color-on-surface-variant); }
 
 /* Copy code at the right end of the preview heading (the status dot stays beside the tabs). */
-.playground--material .preview-heading .preview-copy, .playground--material .preview-heading .preview-code { margin-left: auto; }
-.playground--material .preview-heading:has(.preview-code) .preview-copy { margin-left: 0; }
+.playground--material .preview-heading .preview-copy, .playground--material .preview-heading .preview-code { margin-inline-start: auto; }
+.playground--material .preview-heading:has(.preview-code) .preview-copy { margin-inline-start: 0; }
 
 /* Switch rows: the host fills the site's row, so the switch's own
    space-between container places its slotted label left and its track at the
@@ -302,9 +302,9 @@
 
 /* The playground's heading: the component's name at its left, then the framework chips and the actions at its
    right (the owner, 2026-11-26). The tab switch scrolls the hero and its title away. */
-.preview-heading > .playground-title { margin: 0 auto 0 8px; min-width: 0; font: 400 22px/28px var(--font-sans); color: var(--mtrl-sys-color-on-surface); }
+.preview-heading > .playground-title { margin-block: 0; margin-inline: 8px auto; min-width: 0; font: 400 22px/28px var(--font-sans); color: var(--mtrl-sys-color-on-surface); }
 .preview-heading > .framework-chips-row { margin: 0; padding: 0; }
-.preview-heading:has(> .playground-title) :is(.preview-code, .preview-copy) { margin-left: 0; }
+.preview-heading:has(> .playground-title) :is(.preview-code, .preview-copy) { margin-inline-start: 0; }
 
 /* The heading and the footer on the stage's own colour (the owner, 2026-11-26), and no status dot. */
 .component-overview--playground .playground.playground--material :is(.preview-heading, .preview-footer) { background: var(--mtrl-sys-color-surface-container-low); }
@@ -314,7 +314,7 @@
 .component-overview--playground { padding-top: 16px; }
 
 /* Copy code floats at the code view's top right, staying in place as the code scrolls. */
-.code-panel__copy { position: sticky; top: 12px; z-index: 1; float: right; height: 0; margin-right: 12px; overflow: visible; }
+.code-panel__copy { position: sticky; top: 12px; z-index: 1; float: inline-end; height: 0; margin-inline-end: 12px; overflow: visible; }
 .code-panel__copy .preview-copy { margin: 0; background: var(--mtrl-sys-color-surface-container-high); border-radius: 50%; }
 
 /* Everything in the heading on one centre line: even padding above and below, and the framework chips without the

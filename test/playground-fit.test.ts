@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from 'bun:test';
-import { firstFit } from '../src/client/components/playground/fit';
+import { firstFit } from '../src/client/playground/fit';
 
 type Link = { isConnected: boolean; sheet: object | null };
 

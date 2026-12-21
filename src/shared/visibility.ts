@@ -26,12 +26,29 @@ export const playgroundPublic = false;
 // The owner, 2026-12-06: "hide scaffold for the production, keep it visible locally". Its page shows only under
 // `bun run dev`; md3.io, the tests and the browser checks see the site without it.
 export const scaffoldPublic = typeof process !== 'undefined' && !!process.env?.MD3_LIVE_RELOAD_PORT;
+// The owner, 2026-12-21: the blog stays hidden on md3.io; next.md3.io (MD3_PREVIEW=next) and `bun run dev` show it. While
+// it is hidden its pages and its feed answer 404 and nothing names them. To publish it on md3.io, set this to true.
+const blogOnStableSite: boolean = false;
+export const showsBlog = (env: Record<string, string | undefined>): boolean => blogOnStableSite || env.MD3_PREVIEW === 'next' || !!env.MD3_LIVE_RELOAD_PORT;
+export const blogPublic = typeof process !== 'undefined' && showsBlog(process.env);
+/** The blog's list, a post or the feed. */
+export const isBlogPath = (path: string): boolean => path === '/blog' || path.startsWith('/blog/');
 const hiddenComponents: ReadonlySet<string> = new Set(scaffoldPublic ? [] : ['scaffold']);
 /** A component not published yet: served for review, never listed, linked or indexed. */
 export const isHiddenComponent = (slug: string): boolean => hiddenComponents.has(slug);
 const isHiddenComponentPath = (path: string): boolean => isHiddenComponent(/^\/components\/([a-z-]+)\//.exec(path)?.[1] ?? '');
 
 export const isAddonPath = (path: string): boolean => path.startsWith('/addons/');
+// The add-ons the site starts with (the owner, 2026-12-20: "we will have 3 component at start: the virtual list, the
+// accordeon, the avatar", then "the stepper and the color picker", "and the form"). The others stay served for review,
+// never listed, linked or indexed, even under `bun run dev`. A slug here without a page yet is listed once it has one.
+const listedAddons: ReadonlySet<string> = new Set(['accordion', 'avatar', 'colorpicker', 'form', 'stepper', 'virtual-list']);
+export const isListedAddon = (slug: string): boolean => listedAddons.has(slug);
+/** An add-on's page, any tab, whose add-on is not listed. */
+export const isUnlistedAddonPath = (path: string): boolean => {
+  const slug = /^\/addons\/([a-z-]+)\//.exec(path)?.[1];
+  return slug !== undefined && !isListedAddon(slug);
+};
 /** An older Styles page: the overview and Theming are published, and /styles/*.css are the site's own stylesheets. */
 export const isStylesPath = (path: string): boolean => path.startsWith('/styles/') && !['/styles/', '/styles/theming/'].includes(path) && !path.endsWith('.css');
 export const isComponentSpecsPath = (path: string): boolean => /^\/components\/[a-z-]+\/specs\/$/.test(path);
@@ -40,5 +57,5 @@ export const isPlaygroundPath = (path: string): boolean => /^\/components\/[a-z-
 /** A page of a hidden section: served, never linked, not indexed. */
 export const isHiddenPath = (href: string): boolean => {
   const path = href.replace(/[?#].*$/, '');
-  return (!addonsPublic && isAddonPath(path)) || (!stylesPublic && isStylesPath(path)) || (!specsPublic && isSpecsPath(path) && !isComponentSpecsPath(path)) || (!componentSpecsPublic && isComponentSpecsPath(path)) || (!playgroundPublic && isPlaygroundPath(path)) || isHiddenComponentPath(path);
+  return (!addonsPublic && isAddonPath(path)) || isUnlistedAddonPath(path) || (!stylesPublic && isStylesPath(path)) || (!specsPublic && isSpecsPath(path) && !isComponentSpecsPath(path)) || (!componentSpecsPublic && isComponentSpecsPath(path)) || (!playgroundPublic && isPlaygroundPath(path)) || isHiddenComponentPath(path);
 };

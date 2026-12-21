@@ -14,13 +14,13 @@ import type { ComponentSlug } from '../shared/components';
 import { registerPage } from './page-lifecycle';
 registerPage('catalog', (content, life) => {
   const modules: Record<ComponentSlug, () => Promise<{ define: (visual: Element) => void | (() => void) }>> = {
-    autocomplete: () => import('./catalog/autocomplete'),
+    accordion: () => import('./catalog/accordion'),
     avatar: () => import('./catalog/avatar'),
     colorpicker: () => import('./catalog/colorpicker'),
-    'expansion-panel': () => import('./catalog/expansion-panel'),
     form: () => import('./catalog/form'),
     skeleton: () => import('./catalog/skeleton'),
     stepper: () => import('./catalog/stepper'),
+    'virtual-list': () => import('./catalog/virtual-list'),
     button: () => import('./catalog/button'),
     'icon-button': () => import('./catalog/icon-button'),
     'button-group': () => import('./catalog/button-group'),
@@ -66,7 +66,8 @@ registerPage('catalog', (content, life) => {
   const scope = 'catalog-visual';
   const prefix = `${scope}--`;
   const slugOf = (visual: Element) => [...visual.classList].find(name => name.startsWith(prefix))?.slice(prefix.length) as ComponentSlug | undefined;
-  const pending = new Set(content.querySelectorAll(`.${scope}`));
+  // Upcoming ("Coming soon") cards show static previews and must never load or define a live module.
+  const pending = new Set([...content.querySelectorAll(`.${scope}`)].filter(visual => !visual.closest('.component-card--upcoming')));
 
   // Sheets start closed: their card's own button opens them (and they close
   // normally). The button is in the card's markup; the wiring waits for the
@@ -91,7 +92,9 @@ registerPage('catalog', (content, life) => {
       if (!entry.isIntersecting || !pending.delete(entry.target)) continue;
       observer.unobserve(entry.target);
       const slug = slugOf(entry.target);
-      if (slug && Object.hasOwn(modules, slug)) modules[slug]().then(module => {
+      // A blog post's own art is a scene of several components (src/server/blog-art.ts).
+      const load = (slug as string) === 'blog-art' ? () => import('./catalog/blog-art') : slug && Object.hasOwn(modules, slug) ? modules[slug] : null;
+      if (load) load().then(module => {
         if (!life.active) return;
         const cleanup = module.define(entry.target);
         if (cleanup) life.add(cleanup);

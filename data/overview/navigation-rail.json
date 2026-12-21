@@ -267,6 +267,52 @@
       ]
     },
     {
+      "key": "fab",
+      "title": "FAB",
+      "text": "An extended FAB at its top holds the main action: its icon while the rail is collapsed, its label too once the menu button expands it.",
+      "layout": "stage",
+      "set": true,
+      "values": [
+        {
+          "label": "fab",
+          "name": "With a FAB",
+          "content": {
+            "template": "in-screen",
+            "screen": "rail",
+            "ariaLabel": "Clock",
+            "headerExtended": {
+              "icon": "hourglassBottom",
+              "text": "Add timer"
+            },
+            "items": [
+              {
+                "id": "alarm",
+                "label": "Alarm",
+                "icon": "alarm"
+              },
+              {
+                "id": "clock",
+                "label": "Clock",
+                "icon": "schedule"
+              },
+              {
+                "id": "timer",
+                "label": "Timer",
+                "icon": "hourglassBottom",
+                "active": true
+              },
+              {
+                "id": "stopwatch",
+                "label": "Stopwatch",
+                "icon": "timer"
+              }
+            ],
+            "expandedWidth": 220
+          }
+        }
+      ]
+    },
+    {
       "key": "badges",
       "title": "Badges",
       "text": "A destination can carry a badge, a count or a dot.",

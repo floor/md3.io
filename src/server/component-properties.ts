@@ -21,9 +21,9 @@ import { frameworkLogo } from './playground-panel';
 import { serverRender } from './server-render';
 import { carouselPhoto, carouselPhotoUrl, carouselPhotos, type CarouselVariant } from '../shared/carousel-photos';
 import { photoFilter } from '../shared/photo-filter';
-import { renderPlaygrounds, type PlaygroundTools } from '../client/components/playground/render';
-import { renderFrame, resolveLayout, type PlaygroundLayout } from '../client/components/playground/layouts';
-import { validatePlaygroundPage, type PlaygroundPageSpec, type PlaygroundValueSpec } from '../client/components/playground/schema';
+import { renderPlaygrounds, type PlaygroundTools } from '../client/playground/render';
+import { renderFrame, resolveLayout, type PlaygroundLayout } from '../client/playground/layouts';
+import { validatePlaygroundPage, type PlaygroundPageSpec, type PlaygroundValueSpec } from '../client/playground/schema';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { ADDON_NOTES, ADDON_PROPERTIES } from './addon-properties';
@@ -69,7 +69,7 @@ export interface PropertySection {
   hidden?: boolean;
   /** Apart blocks side by side rather than one under the other (values narrow enough to share the width). */
   row?: boolean;
-  /** An apart block's icon buttons (open again, code, mode): components/playground/render.ts. */
+  /** An apart block's icon buttons (open again, code, mode): playground/render.ts. */
   tools?: PlaygroundTools;
 }
 
@@ -212,6 +212,8 @@ const quoted = (text: string) => `'${text.replace(/\\/g, '\\\\').replace(/'/g, "
  * at most, alone as M3's are (each named by its alt text), `height` tall (200px), then what the screen adds below. Its code is the whole
  * screen: the carousel's own generated code first, then the parts below, appended in order.
  */
+/** A contained carousel strip's widest, `.property-carousel`'s in styles/catalog.css. */
+const STRIP_WIDTH = 880;
 function carouselScreen(slug: string, settings: Record<string, unknown>, below: { markup: string; code: string; imports: string[]; parts: string[] }, frame?: PlaygroundLayout) {
   const { layout, photos, count, height = 200, ...options } = settings as { layout: CarouselVariant; photos?: number[]; count?: number; height?: number };
   const { markup, config } = elementOf(slug, { ...options, ...(layout === 'multi-browse' ? {} : { variant: layout }), ariaLabel: 'Places to explore',
@@ -257,7 +259,7 @@ const scrim = '<div class="property-sheet-scrim" data-playground-scrim aria-hidd
 const lamps = [['Arc floor lamp', '€189'], ['Linen table lamp', '€69'], ['Brass reading lamp', '€119'], ['Paper pendant', '€45']];
 const shopPage = (beside = '') => `<div class="property-shop${beside ? ` property-shop--beside-${beside}` : ''}"><h3>Lamps</h3>${m('list', { 'aria-label': 'Lamps', selection: 'none' }, lamps.map(([name, price]) => m('list-item', { headline: name, 'supporting-text': price })).join(''))}</div>`;
 const filters = () => `<div class="property-shop__filters">${m('checkbox', { checked: true }, 'Floor lamps')}${m('checkbox', { checked: true }, 'Table lamps')}${m('checkbox', {}, 'Pendants')}${m('checkbox', {}, 'Under €100')}</div>`;
-// data-playground-surface: the property block follows the sheet's open attribute (components/playground).
+// data-playground-surface: the property block follows the sheet's open attribute (playground).
 const sideOf = (attrs: Attributes, modal = false) => screen(`${shopPage(modal ? "" : String(attrs.position ?? "end"))}${modal ? scrim : ''}` + m('side-sheet', { open: true, 'data-playground-surface': 'attribute', headline: 'Filters', width: 220, ...attrs }, filters()), 'sheet');
 // A sheet value's code: the factory's options for what the figure shows.
 const sideCode = (options: Record<string, unknown>) => ({ config: { title: 'Filters', width: 220, ...options } });
@@ -285,10 +287,10 @@ const musicContent = m('list', { 'aria-label': 'Album', selection: 'none', class
   + sheetRows([['Add to playlist…', symbols.playlistAdd], ['Go to album', symbols.album], ['Go to artist', symbols.personSearch], ['Sleep timer', symbols.bedtime]]);
 const photosContent = () => sheetGrid([['Share', symbols.share], ['Add to', symbols.add], ['Trash', symbols.delete], ['Archive', symbols.archive]])
   + `${sheetDivider()}<p class="property-sheet-label">Send</p><div class="property-sheet-people" role="group" aria-label="Send to">${people.map(([name, id]) => m('card', { clickable: true, variant: 'filled', 'aria-label': `Send to ${name}`, class: 'property-sheet-tile property-sheet-person' }, `<img src="https://picsum.photos/id/${id}/96/96" alt="" width="48" height="48"><span>${name.split(' ')[0]}</span>`)).join('')}</div>`;
-// Sheets in property blocks (components/playground): each closes as itself (its close button, its scrim,
+// Sheets in property blocks (playground): each closes as itself (its close button, its scrim,
 // Escape), and the block's button opens it again.
 
-// Menus, each open in a block of its own under its button (components/playground): a catalog surface per
+// Menus, each open in a block of its own under its button (playground): a catalog surface per
 // value (src/client/catalog/menu.ts), since <m-menu> opens in the top layer, one at a time. Its button opens
 // and closes it; its code comes from the same values (src/shared/content/menu-properties.ts).
 const menuOf = (suffix: string, label: string, name: string) => {
@@ -311,9 +313,9 @@ const snack = (config: Record<string, unknown>) => `<div class="property-snackba
 
 // An add-on's Overview follows a component's (the owner, 2026-11-27): ./addon-properties.ts.
 
-// ─── Playgrounds from JSON (data/overview/<slug>.json, components/playground/schema.ts) ─────────────────
+// ─── Playgrounds from JSON (data/overview/<slug>.json, playground/schema.ts) ─────────────────
 // A page's playgrounds are data: each group a property, each value its content (a named template, below), its
-// layout (components/playground/layouts.ts, the frame drawn around the content) and its config, from which its
+// layout (playground/layouts.ts, the frame drawn around the content) and its config, from which its
 // code comes. A template makes the markup, and may give the config and the vanilla code it implies.
 type Made = { markup: string; config?: Record<string, unknown>; vanilla?: string; slug?: string; after?: string; items?: { label: string; config: Record<string, unknown>; slug?: string }[] };
 /** An icon named in the JSON (`"icon": "edit"`) is its symbol's markup. */
@@ -337,7 +339,7 @@ const elementOf = (slug: string, settings: Record<string, unknown>): { markup: s
     if (selector?.startsWith('#')) selector = `${new RegExp(`<([a-z-]+)(?=[^>]* id="${selector.slice(1)}")`).exec(markup)?.[1] ?? selector}[id="${selector.slice(1)}"]`;
     const match = selector ? /^([a-z-]+)((?:\[[\w-]+="[^"]*"\])*)(?::nth-of-type\((\d+)\))?$/.exec(selector) : null;
     if (selector && !match) throw new Error(`${slug}: no place for ${attribute.slice(0, 30)} (${selector})`);
-    const tag = match ? new RegExp(`<${match[1]}(?=[\\s>])${[...match[2]!.matchAll(/\[([^\]]+)\]/g)].map(([, part]) => `(?=[^>]* ${part!.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`).join('')}`) : new RegExp(`<m-${slug}(?=[\\s>])`);
+    const tag = match ? new RegExp(`<${match[1]}(?=[\\s>])${[...match[2]!.matchAll(/\[([^\]]+)\]/g)].map(([, part]) => `(?=[^>]* ${part!.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`).join('')}`) : new RegExp(`<${/^<([a-z-]+)/.exec(markup)?.[1] ?? `m-${slug}`}(?=[\\s>])`);
     if (!tag.test(markup)) throw new Error(`${slug}: ${selector ?? 'its element'} is not in its code`);
     let nth = Number(match?.[3] ?? 1);
     markup = markup.replace(new RegExp(tag, 'g'), open => --nth === 0 ? `${open} ${attribute}` : open);
@@ -345,6 +347,18 @@ const elementOf = (slug: string, settings: Record<string, unknown>): { markup: s
   for (const line of script.split('\n')) {
     const set = /^\s*\w+(?:\.querySelector\('([^']+)'\))?\.setAttribute\('([\w-]+)', (\w+)\);/.exec(line);
     if (set) add(set[1], `${set[2]}="${escape(iconConstants.get(set[3]!) ?? '')}"`);
+    // An evenly spaced list the code sets as a property (frameworks.ts): the drawn figure keeps
+    // it as the attribute the server draws from, with the same values the expression builds.
+    const ranged = /^\s*\w+(?:\.querySelector\('([^']+)'\))?\.([\w-]+) = Array\.from\(\{ length: (\d+) \}, \(_, i\) => (.+)\);$/.exec(line);
+    if (ranged) {
+      const step = /^i \* (-?[\d.]+)$/.exec(ranged[4]!);
+      const from = /^i(?: \+ (-?[\d.]+)| - ([\d.]+))?$/.exec(ranged[4]!);
+      const scaled = /^(-?[\d.]+) \+ i \* (-?[\d.]+)$/.exec(ranged[4]!);
+      const start = scaled ? Number(scaled[1]) : from ? Number(from[1] ?? (from[2] ? -Number(from[2]) : 0)) : 0;
+      const by = scaled ? Number(scaled[2]) : step ? Number(step[1]) : 1;
+      const values = Array.from({ length: Number(ranged[3]) }, (_, i) => start + i * by);
+      add(ranged[1], `${ranged[2]}="${values.join(',')}"`);
+    }
     if (/^\s*\w+\.indeterminate = true;/.test(line)) add(undefined, 'data-indeterminate');
   }
   return { config, markup };
@@ -379,7 +393,7 @@ const alarmsScreen = (config: Record<string, unknown>) => `<div class="property-
       + `<li><span class="alarm-list__icon" aria-hidden="true">${symbols.alarm}</span><span class="alarm-list__text"><strong>9:30 AM</strong><span>Weekends</span></span>${m('switch', { 'aria-label': '9:30 AM' })}</li>`
       + `</ul>${m('fab', { icon: symbols.add, 'aria-label': 'New alarm', 'aria-haspopup': 'dialog', class: 'alarm-fab property-dialog-screen__open' })}`
       + `${figureOf('dialog', config, { in: 'alarm' })}</div></div>`;
-/** A sheet as its code writes it, around the figure's own content. The block follows its open attribute (components/playground). */
+/** A sheet as its code writes it, around the figure's own content. The block follows its open attribute (playground). */
 const sheetElement = (slug: string, options: Record<string, unknown>, content: string) => {
   const open = /^<m-[^>]*>/.exec(elementOf(slug, { ...options, content: '<p></p>' }).markup)![0];
   return `${open.slice(0, -1)} data-playground-surface="attribute">${content}</m-${slug}>`;
@@ -479,7 +493,13 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
     const { layout, photos, count, ...options } = settings as { layout: CarouselVariant; photos?: number[]; count?: number };
     const { markup, config } = elementOf(slug, { ...options, ...(layout === 'multi-browse' ? {} : { variant: layout }), ariaLabel: 'Places to explore',
       slides: overviewPhotos(layout, photos).slice(0, count).map(photo => ({ image: carouselPhotoUrl(layout, photo.id), alt: `${photo.title}, ${photo.location}`, title: photo.title, description: photo.location })) });
-    const strip = markup.replace(/ style="[^"]*"/, '');
+    // A contained strip is written at its widest, the 880px catalog.css gives `.property-carousel`: the server lays its
+    // items out at that width (material/ssr, the carousel's authored-width preview), which is the width it has on a
+    // desktop, so the first paint is the upgraded one (the owner, 2026-12-20: the multi-browse items moved on load).
+    // Narrower, it takes its strip's width and lays out again. An uncontained strip's items keep one size at any width.
+    const contained = layout !== 'uncontained' && layout !== 'full-screen';
+    const bare = markup.replace(/ style="[^"]*"/, '');
+    const strip = contained ? bare.replace(/<m-carousel(?=[\s>])/, `<m-carousel style="width: ${STRIP_WIDTH}px; max-width: 100%"`) : bare;
     return { config, markup: layout === 'full-screen' ? `<div class="property-device"><div class="property-device__screen">${strip}</div></div>` : `<div class="property-carousel${layout === 'uncontained' ? ' property-carousel--bleed' : ''}">${strip}</div>` };
   },
   // A maps app's saved places (as M3's carousel figure): a carousel of photos over the visitor's lists, each a material
@@ -1383,7 +1403,7 @@ const KNOWN_ISSUES: Partial<Record<string, { missing?: string[]; bugs?: string[]
   // Side sheet (checked against material 3.18.6 and 3.19.0-next.5 on 2026-12-14).
   'side-sheet': { missing: ['A back icon in the header, to go back from another region within the sheet.', 'The detached variant, with 16dp corners all round, apart from the window\'s edge.', 'A built-in row of actions at the bottom of the sheet.'] },
   // Surfaces (checked against material 3.18.6 and 3.19.0-next.5 on 2026-12-14).
-  tooltip: { missing: ['A rich tooltip\'s subhead and its one or two buttons; planned for the next minor release.'], bugs: [
+  tooltip: { missing: [], bugs: [
     'Tooltips keep their 150ms fade when the system asks for reduced motion.',
   ] },
   'bottom-sheet': { bugs: [
