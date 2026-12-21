@@ -26,7 +26,7 @@ export const stylesheetBundles = {
   'get-started': [...shell, 'site', 'component:navigation-tabs', 'search', 'preupgrade', 'get-started', 'mtrl:card', 'mtrl:icon-button', 'mtrl:menu'],
   page: [...shell, 'site', 'component:navigation-tabs', 'search', 'mtrl:icon-button'],
   // The specs matrix (src/server/specs.ts).
-  specs: [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'vlist', 'specs'],
+  specs: [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'vlist', 'vlist:table', 'specs'],
   'material-panel': materialPanel,
   'addon-panel': [...materialPanel, 'mtrl:list', 'addons:styles'],
   'component-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'component:playground', 'mtrl:tooltip'],
@@ -80,6 +80,7 @@ const fileFor = (name: string) => name === 'preupgrade'
   ? resolve(root, 'node_modules/material/dist/elements/preupgrade.css')
   : name.startsWith('mtrl:') ? resolve(root, 'node_modules/material/dist/styles', `${name.slice(5)}.css`)
   : name === 'vlist' ? resolve(root, 'node_modules/vlist/dist/vlist.css')
+  : name === 'vlist:table' ? resolve(root, 'node_modules/vlist/dist/vlist-table.css')
   : name === 'addons:styles' ? resolve(root, 'node_modules/material-addons/dist/styles.css')
   : name === 'component:playground' ? resolve(root, 'src/client/playground', 'playground.css')
   : name === 'component:navigation-tabs' ? resolve(root, 'src/client/site/navigation-tabs', 'navigation-tabs.css')

@@ -701,7 +701,20 @@ function tokenMatrixList(tokens: NonNullable<ReturnType<typeof matrixTokens>>): 
   const folder = (id: string, count: number) => tokenFolderLabel(tokens.pages.get(id) ? `<a href="${escape(tokens.pages.get(id)!)}">${escape(tokens.names.get(id)!)}</a>` : escape(tokens.names.get(id)!), count);
   const ownedOf = (own: { tokens: Token[] }) => own.tokens.filter(t => !t.shared);
   const links = [...tokens.owners].map(([id, own]) => `<div data-component="${escape(id)}">${folder(id, ownedOf(own).length)}</div>`).join('');
-  const fallback = [...tokens.owners].map(([id, own]) => `<h2 class="matrix-group">${folder(id, ownedOf(own).length)}</h2><ul class="token-rows">${ownedOf(own).map(token => `<li class="token-row">${tokenCells(token, own.roles, true)}</li>`).join('')}</ul>`).join('');
+  // Render only the first screen of owned rows on the server so /specs/matrix/ ships as a small shell
+  // while the first frame already shows the column header, first component group and rows with zero shift.
+  const FIRST_SCREEN_ROWS = 20;
+  let remaining = FIRST_SCREEN_ROWS;
+  const fallbackParts: string[] = [];
+  for (const [id, own] of tokens.owners) {
+    if (remaining <= 0) break;
+    const owned = ownedOf(own);
+    if (!owned.length) continue;
+    const slice = owned.slice(0, remaining);
+    remaining -= slice.length;
+    fallbackParts.push(`<h2 class="matrix-group">${folder(id, owned.length)}</h2><ul class="token-rows">${slice.map(token => `<li class="token-row">${tokenCells(token, own.roles, true)}</li>`).join('')}</ul>`);
+  }
+  const fallback = tokenColumns() + fallbackParts.join('');
   const total = ownedEntries.length;
   const head = liveHead();
   const rev = head ? `${LIST_REV}-${head.material.commit.slice(0, 7)}-${Date.parse(head.generatedAt) || 0}` : LIST_REV;
@@ -717,7 +730,7 @@ function tokenMatrixList(tokens: NonNullable<ReturnType<typeof matrixTokens>>): 
   const tokenLine = summary
     ? `<p class="matrix-coverage">${prov.inline} · <strong>${n(summary.material.denominator)} tokens</strong> (${n(summary.material.match)} match · ${n(summary.material.differs)} differ · ${n(summary.material.candidate)} unconfirmed${summary.material.notYetMeasured ? ` · ${n(summary.material.notYetMeasured)} unmeasured` : ''} · ${n(summary.material.notMeasurable)} not measurable · ${n(summary.material.acceptedDeviation)} accepted · ${n(summary.material.notImplemented)} not implemented; ${n(summary.material.notApplicable)} not applicable · ${n(summary.material.noValue)} no value${showCompose && summary.compose ? ` · Compose ${n(summary.compose.match)} match · ${n(summary.compose.declared)} not compared` : ''})</p>`
     : `<p class="matrix-coverage">${prov.inline}</p>`;
-  return { name: 'Every M3 token', html: `<div class="matrix matrix--list matrix--tokens" data-impls="${showCompose ? 2 : 1}">${liveBanner()}<header class="matrix-masthead"><h2 class="matrix-list-title">Every M3 token</h2><p>Every M3 token of every component: its value in M3 and in ${showCompose ? 'each implementation' : 'material'}. Each token is counted once under its owning component.</p>${tokenLine}${tokenLegend(ownedEntries.map(({ token }) => token))}</header><div class="matrix-panel token-table matrix-token-table" data-impls="${showCompose ? 2 : 1}">${filters}<p class="matrix-footer" role="status"><strong data-matrix-count>${n(total)}</strong> of ${n(total)} owned rows shown</p>${tokenColumns()}<div class="matrix-list" data-rev="${escape(rev)}" aria-label="Specs, every M3 token"></div><div class="matrix-fallback">${fallback}</div><p class="matrix-empty" hidden>No token matches</p></div><div class="matrix-group-links" hidden>${links}</div></div>` };
+  return { name: 'Every M3 token', html: `<div class="matrix matrix--list matrix--tokens" data-impls="${showCompose ? 2 : 1}">${liveBanner()}<header class="matrix-masthead"><h2 class="matrix-list-title">Every M3 token</h2><p>Every M3 token of every component: its value in M3 and in ${showCompose ? 'each implementation' : 'material'}. Each token is counted once under its owning component.</p>${tokenLine}${tokenLegend(ownedEntries.map(({ token }) => token))}</header><div class="matrix-panel token-table matrix-token-table" data-impls="${showCompose ? 2 : 1}">${filters}<p class="matrix-footer" role="status"><strong data-matrix-count>${n(total)}</strong> of ${n(total)} owned rows shown<span class="sr-only" data-matrix-sort-status aria-live="polite"></span></p><div class="matrix-stage-box"><div class="matrix-list" data-endpoint="/api/specs/m3/tokens/" data-rev="${escape(rev)}" aria-label="Specs, every M3 token"></div><div class="matrix-fallback">${fallback}</div></div><p class="matrix-empty" hidden>No token matches</p></div><div class="matrix-group-links" hidden>${links}</div></div>` };
 }
 
 export function specsList(): { html: string; name: string } {

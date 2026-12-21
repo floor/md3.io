@@ -65,7 +65,7 @@ export function queryTokens(db: Database, query: TokenQuery): { rows: TokenIndex
   const orderBy = sortCol === 'position' ? `position ${dir}` : `${sortCol} ${dir}, position ASC`;
   const rows = db.prepare(`SELECT component, token ${from} ORDER BY ${orderBy} LIMIT $limit OFFSET $offset`).all({ ...params, $limit: query.limit ?? 50, $offset: query.offset ?? 0 }) as { component: string; token: string }[];
   const groups = Object.fromEntries((db.prepare(`SELECT component, count(*) AS n ${from} GROUP BY component`).all(params) as { component: string; n: number }[]).map(row => [row.component, row.n]));
-  const statusCounts = Object.fromEntries(['candidate', 'not-yet-measured', 'not-measurable', 'not-applicable'].map(status => [status,
+  const statusCounts = Object.fromEntries(['declared', 'candidate', 'not-yet-measured', 'not-measurable', 'not-applicable', 'accepted-deviation', 'not-implemented', 'retired-in-m3'].map(status => [status,
     (db.prepare(`SELECT count(*) AS n ${from}${where.length ? ' AND' : ' WHERE'} (material = $status OR compose = $status)`).get({ ...params, $status: status }) as { n: number }).n]));
   return { total, candidate: counts.candidate, statusCounts, groups, rows: rows.map(row => ({ component: row.component, token: JSON.parse(row.token) as Token })) };
 }

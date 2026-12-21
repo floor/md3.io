@@ -12,10 +12,11 @@ import {
   implementationStatus,
   isComposeShown,
   kindOf,
-  tokenCells,
+  tokenCellParts,
   tokenCoverage,
   tokenName,
   type Token,
+  type TokenCellParts,
 } from './specs-tokens';
 
 export const SPECS_REFERENCES = ['m3'] as const;
@@ -166,6 +167,7 @@ export interface SpecsTokenApiItem {
   compose?: { status: string; value: string | null };
   shared: boolean;
   owner?: string;
+  cells: TokenCellParts;
   html: string;
 }
 
@@ -186,6 +188,7 @@ export function specsApiTokens(reference: SpecsReference, query: ParsedTokenQuer
   });
   const items: SpecsTokenApiItem[] = result.rows.map(({ component, token }) => {
     const owner = tokens.owners.get(component)!;
+    const cells = tokenCellParts(token, owner.roles, true);
     const item: SpecsTokenApiItem = {
       id: `${component}:${token.key}`,
       component,
@@ -201,7 +204,8 @@ export function specsApiTokens(reference: SpecsReference, query: ParsedTokenQuer
       },
       shared: Boolean(token.shared),
       ...(token.owner ? { owner: token.owner } : {}),
-      html: `<div class="token-row">${tokenCells(token, owner.roles, true)}</div>`,
+      cells,
+      html: `<div class="token-row">${cells.token}${cells.kind}${cells.spec}${cells.material}${cells.compose ?? ''}</div>`,
     };
     if (showCompose) {
       item.compose = {
