@@ -88,7 +88,7 @@
 .catalog-stack--progress { flex-direction: row; align-items: center; gap: 32px; width: 100%; justify-content: center; }
 .catalog-stack--progress m-progress:first-child { flex: 0 1 200px; }
 
-.catalog-visual--tabs md3-catalog-tabs { width: min(100%, 320px); }
+.catalog-visual--tabs md3-catalog-tabs { width: 320px; zoom: 0.85; }
 .catalog-visual--text-field m-text-field, .catalog-visual--select m-select, .catalog-visual--datepicker m-datepicker { width: min(100%, 280px); }
 .catalog-visual--search m-search { flex: 1; width: 100%; min-width: 0; max-width: 100%; }
 .catalog-visual--search m-search::part(search) { min-width: 0; width: 100%; }
@@ -137,23 +137,33 @@ md3-catalog-timepicker:not(:defined), md3-catalog-datepicker:not(:defined) { wid
 .component-catalog__section + .component-catalog__section { margin-block-start: 36px; }
 .component-catalog__section h2 { margin: 0 0 20px; font-size: clamp(28px, 3cqi, 36px); line-height: 1.25; font-weight: 400; }
 .component-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
-.component-card { height: 100%; min-height: 336px; }
+.component-card { position: relative; height: 100%; min-height: 336px; }
 .component-card { --card: var(--mtrl-sys-color-surface-container-low); }
 .component-card::part(card) { height: 100%; border-radius: 28px; background: var(--card); transition: background-color 250ms cubic-bezier(0.2, 0, 0, 1); }
 /* Hovering the link tints the whole card, behind its stage's corners too: material's hover state layer, as a mix. */
 .component-card:has(> .component-card__body h3 a:hover)::part(card) { background: color-mix(in srgb, var(--mtrl-sys-color-on-surface) calc(var(--mtrl-sys-state-hover-state-layer-opacity, 0.08) * 100%), var(--card)); }
 @media (prefers-reduced-motion: reduce) { .component-card::part(card) { transition: none; } }
 .component-card::part(content) { flex: 1; padding: 0; }
-.component-card__body { position: relative; height: 100%; box-sizing: border-box; padding: 20px 24px 16px; }
+.component-card__body { height: 100%; box-sizing: border-box; padding: 20px 24px 16px; }
 .component-card__body h3 { font-size: 24px; line-height: 32px; font-weight: 400; margin: 0 0 8px; }
 /* The hidden Specs list keeps a row of actions. */
 .component-card__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 16px; }
 .component-card__actions .mtrl-button { margin-inline-end: 4px; padding: 0 16px; font-family: var(--font-sans); text-decoration: none; }
 .component-card__actions .mtrl-icon-button { color: var(--mtrl-sys-color-on-surface-variant); }
 .component-card__actions .mtrl-icon-button svg { width: 24px; height: 24px; }
-/* The part under the stage is the link: the title's link covers it, and the stage above stays live to try. */
+/* The title's link covers the whole card (media background and text body); only real controls inside the stage catch pointer events. */
 .component-card__body h3 a { color: inherit; text-decoration: none; }
-.component-card:not(.matrix-component-card) .component-card__body h3 a::after { content: ''; position: absolute; inset: 0; border-radius: 0 0 28px 28px; }
+.component-card:not(.matrix-component-card) .component-card__body h3 a::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: 28px; }
+.component-card:not(.matrix-component-card) .catalog-visual { z-index: 2; pointer-events: none; }
+.component-card:not(.matrix-component-card) .catalog-visual :is(
+  button, input, select, textarea,
+  m-app-bar, m-autocomplete, m-bottom-sheet, m-button, m-button-group, m-checkbox, m-chips,
+  m-expansion-panel, m-extended-fab, m-fab, m-fab-menu, m-icon-button, m-list, m-navigation-bar,
+  m-navigation-rail, m-radios, m-scroll-field, m-search, m-segmented-button, m-select, m-side-sheet,
+  m-slider, m-split-button, m-stepper, m-switch, m-text-field,
+  md3-catalog-carousel, md3-catalog-datepicker, md3-catalog-dialog, md3-catalog-drawer, md3-catalog-menu,
+  md3-catalog-snackbar, md3-catalog-tabs, md3-catalog-timepicker, md3-catalog-toolbar, md3-catalog-tooltip
+) { pointer-events: auto; }
 .component-card:not(.matrix-component-card) .component-card__body h3 a:focus-visible { outline: none; }
 .component-card:not(.matrix-component-card) .component-card__body h3 a:focus-visible::after { outline: 3px solid var(--mtrl-sys-color-secondary); outline-offset: -3px; }
 .component-card__body p { margin: 0; font-size: 16px; line-height: 24px; color: var(--text-muted); }

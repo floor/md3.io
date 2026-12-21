@@ -250,7 +250,47 @@ try {
   for (const [x, y] of [[4, 4], [area.width - 4, 4], [area.width / 2, area.height - 4]] as const) {
     assert(await page.evaluate(([px, py]) => document.elementFromPoint(px!, py!)?.closest('a')?.getAttribute('href'), [area.x + x, area.y + y]) === '/components/button-group/', `The card's lower part is not its link at ${x},${y}`);
   }
-  assert(await page.locator('.catalog-visual--button-group').evaluate(element => { const box = element.getBoundingClientRect(); return !document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2)?.closest('a'); }), 'The stage is not the link');
+  assert(await page.locator('.catalog-visual--button-group').evaluate(element => { const box = element.getBoundingClientRect(); return !document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2)?.closest('a'); }), 'The stage control is not covered by the link');
+  // Probe a 5x5 grid across every card's stage: empty stage space (including inside decorative
+  // frames and layout wrappers) must resolve to the card's own link, while only real controls catch clicks.
+  const INTERACTIVE_HOSTS = 'm-app-bar, m-autocomplete, m-bottom-sheet, m-button, m-button-group, m-checkbox, m-chips, m-expansion-panel, m-extended-fab, m-fab, m-fab-menu, m-icon-button, m-list, m-navigation-bar, m-navigation-rail, m-radios, m-scroll-field, m-search, m-segmented-button, m-select, m-side-sheet, m-slider, m-split-button, m-stepper, m-switch, m-text-field, md3-catalog-carousel, md3-catalog-datepicker, md3-catalog-dialog, md3-catalog-drawer, md3-catalog-menu, md3-catalog-snackbar, md3-catalog-tabs, md3-catalog-timepicker, md3-catalog-toolbar, md3-catalog-tooltip';
+  for (const slug of publishedSlugs) {
+    const stage = page.locator(`.component-card .catalog-visual--${slug}`);
+    await stage.scrollIntoViewIfNeeded();
+    const probe = await stage.evaluate((element, { slug: s, interactive }) => {
+      const box = element.getBoundingClientRect();
+      const xs = [0.08, 0.28, 0.5, 0.72, 0.92];
+      const ys = [0.1, 0.3, 0.5, 0.7, 0.9];
+      let linkHits = 0;
+      let interactiveHits = 0;
+      const blockers: string[] = [];
+      for (const fx of xs) {
+        for (const fy of ys) {
+          const el = document.elementFromPoint(box.left + box.width * fx, box.top + box.height * fy);
+          if (!el) continue;
+          const a = el.closest('a');
+          if (a?.getAttribute('href') === `/components/${s}/`) {
+            linkHits++;
+          } else if (el.closest(interactive)) {
+            interactiveHits++;
+          } else {
+            blockers.push(`${el.tagName.toLowerCase()}${el.className ? '.' + String(el.className).trim().split(/\s+/).join('.') : ''}`);
+          }
+        }
+      }
+      return { linkHits, interactiveHits, blockers };
+    }, { slug, interactive: INTERACTIVE_HOSTS });
+    assert(probe.blockers.length === 0, `${slug}: decorative wrapper blocked stage clicks: ${[...new Set(probe.blockers)].join(', ')}`);
+    // The carousel fills its stage and takes the pointer itself, like any live
+    // control; every other card keeps empty stage points on its link.
+    assert(slug === 'carousel' ? probe.interactiveHits > 0 : probe.linkHits > 0,
+      slug === 'carousel' ? 'carousel: no stage point landed on the live carousel' : `${slug}: no empty stage point resolved to /components/${slug}/`);
+  }
+  await page.locator('.component-card .catalog-visual--button').scrollIntoViewIfNeeded();
+  assert(await page.locator('.catalog-visual--button .catalog-frame__screen').evaluate(el => {
+    const box = el.getBoundingClientRect();
+    return document.elementFromPoint(box.left + box.width / 2, box.top + 24)?.closest('a')?.getAttribute('href') === '/components/button/';
+  }), 'Button framed stage background does not resolve to /components/button/');
   // From a title, Tab goes into the next card's preview.
   await titleLink('button-group').focus();
   await page.keyboard.press('Tab');
@@ -362,6 +402,22 @@ try {
   // The card shows the calendar itself: a day is chosen in place.
   await visual('datepicker').getByRole('gridcell').nth(12).click();
   await staysOnOverview('datepicker');
+  // The carousel card is live: a drag moves its strip (the windowed engine
+  // positions the slides; it must not fall through to the card's link).
+  await visual('carousel').scrollIntoViewIfNeeded();
+  const carouselSlides = () => visual('carousel').locator('md3-catalog-carousel').evaluate(host =>
+    [...host.shadowRoot!.querySelectorAll('.mtrl-carousel__item')].slice(0, 3)
+      .map(item => new DOMMatrixReadOnly(getComputedStyle(item).transform).m41));
+  const carouselBefore = await carouselSlides();
+  const carouselBox = (await visual('carousel').boundingBox())!;
+  await page.mouse.move(carouselBox.x + carouselBox.width / 2, carouselBox.y + carouselBox.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(carouselBox.x + carouselBox.width / 2 - 140, carouselBox.y + carouselBox.height / 2, { steps: 10 });
+  await page.mouse.up();
+  await page.waitForTimeout(300);
+  const carouselAfter = await carouselSlides();
+  assert(carouselAfter.some((left, index) => Math.abs(left - carouselBefore[index]!) > 20), 'carousel: a drag did not move its slides');
+  await staysOnOverview('carousel');
 
   // Light and dark follow the site, from mtrl's baseline.
   const surface = () => page.locator('.catalog-visual--button').evaluate(element => getComputedStyle(element).backgroundColor);
