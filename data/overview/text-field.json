@@ -110,6 +110,82 @@
       ]
     },
     {
+      "key": "connected",
+      "title": "Connected",
+      "text": "Related fields can join into one block: the corners between them tighten, with a 2px gap. Stack them, or set two side by side. A field in error stands apart until it is fixed.",
+      "layout": "stage",
+      "values": [
+        {
+          "label": "stacked",
+          "name": "Stacked",
+          "content": {
+            "template": "field-group",
+            "ariaLabel": "Address",
+            "elements": [
+              {
+                "id": "street",
+                "label": "Street"
+              },
+              {
+                "id": "city",
+                "label": "City"
+              },
+              {
+                "id": "postcode",
+                "label": "Postcode"
+              }
+            ]
+          }
+        },
+        {
+          "label": "row",
+          "name": "Side by side",
+          "content": {
+            "template": "field-group",
+            "ariaLabel": "Full name",
+            "orientation": "horizontal",
+            "elements": [
+              {
+                "id": "firstName",
+                "label": "First name"
+              },
+              {
+                "id": "lastName",
+                "label": "Last name"
+              }
+            ]
+          }
+        },
+        {
+          "label": "error",
+          "name": "Field in error",
+          "content": {
+            "template": "field-group",
+            "ariaLabel": "Contact details",
+            "elements": [
+              {
+                "id": "name",
+                "label": "Name",
+                "value": "Ada Vale"
+              },
+              {
+                "id": "email",
+                "label": "Email",
+                "value": "ada@",
+                "error": true,
+                "supportingText": "Enter an email address, such as ada@example.com"
+              },
+              {
+                "id": "phone",
+                "label": "Phone",
+                "value": "+33 6 12 34 56 78"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
       "key": "icons",
       "title": "Icons",
       "text": "An icon before the text says what the field is for; one after it can act on it, such as clearing it.",

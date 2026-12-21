@@ -82,6 +82,41 @@ text-field:
   leadingIcon: labelIcon
 ```
 
+### Connected fields
+
+From 3.22, a group joins text fields and [selects](select.md) into one block, 2dp apart. Where two
+fields meet, their corners are 4dp; the ends keep the variant's own corners: 16dp for filled and
+outlined fields, 4dp at the top and square at the bottom for `baseline` ones. The fields stack, or
+sit side by side with `orientation: 'horizontal'`. A field in error stands apart, with its own
+corners all round, until the error clears.
+
+```typescript fragment
+import { createTextField, createTextFieldGroup } from 'material/components/text-field';
+
+const address = createTextFieldGroup({
+  ariaLabel: 'Address',
+  fields: [
+    createTextField({ label: 'Street', autocomplete: 'address-line1' }),
+    createTextField({ label: 'City', autocomplete: 'address-level2' }),
+    createTextField({ label: 'Postcode', autocomplete: 'postal-code' }),
+  ],
+});
+document.body.append(address.element);
+```
+
+As web components, the fields are the group's children.
+
+```html
+<m-text-field-group aria-label="Address">
+  <m-text-field label="Street" autocomplete="address-line1"></m-text-field>
+  <m-text-field label="City" autocomplete="address-level2"></m-text-field>
+  <m-text-field label="Postcode" autocomplete="postal-code"></m-text-field>
+</m-text-field-group>
+```
+
+The group is a `role="group"` with the name you give it. It holds no value of its own: read each
+field, and listen to each one.
+
 ### Text field suggestions
 
 Pass a local list of suggestions to a filled or outlined field of type `text`,
@@ -158,6 +193,23 @@ tables are hand-written: keep them in line with the code, and add no prose resta
 | `error` | `boolean` | `false` | The error state |
 | `class` | `string` | `undefined` | Extra CSS classes on the root |
 | `prefix` | `string` | `'mtrl'` | Prefix for CSS class names |
+
+#### A group of fields
+
+What `createTextFieldGroup` takes. `<m-text-field-group>` takes `orientation`, `aria-label` and
+`aria-labelledby`.
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `fields` | `(TextFieldComponent \| SelectComponent \| HTMLElement)[]` | `[]` | The fields, in order |
+| `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | Stacked, or side by side |
+| `ariaLabel` | `string` | `undefined` | The group's accessible name |
+| `ariaLabelledBy` | `string` | `undefined` | The `id` of the element that names it |
+| `class` | `string` | `undefined` | Extra CSS classes on the group |
+| `prefix` | `string` | `'mtrl'` | Prefix for CSS class names |
+
+It returns `{ element, orientation, fields, destroy }`. `destroy()` removes the group's element;
+destroy the fields yourself.
 
 ### Properties
 
@@ -258,6 +310,7 @@ through the field, `.mtrl-text-field__field > …`. The `baseline` variant's foc
 .mtrl-text-field__supporting, .mtrl-text-field__helper, .mtrl-text-field__helper--error { }
 .mtrl-text-field__counter { }
 .mtrl-text-field__outline, .mtrl-text-field__outline--notched { }
+.mtrl-text-field-group, .mtrl-text-field-group--vertical, .mtrl-text-field-group--horizontal { }
 ```
 
 The label has no `--floating` class: it rises with the root's `--focused` and `--empty` classes
@@ -289,13 +342,14 @@ CSS:
 ## Measurements
 
 From `_text-field.scss` in material, which names no M3 token for them, and measured in a browser
-with 3.21.1.
+with 3.21.1; the connected fields, with 3.22.0.
 
 | Attribute | Value | Source |
 |-----------|-------|--------|
 | Field height | 56dp | `.mtrl-text-field__input { height }` |
 | Field height, compact | 40dp | `--density-compact` (`--mtrl-density: -4`) |
 | Container corner | 16dp | `f.get-shape('large')` |
+| Connected fields | 4dp corners where two meet, 2dp apart | the `-group` rules |
 | Container corner, `baseline` | 4dp, top only | the `--baseline` appearance |
 | Input padding | 24dp above, 16dp each side, 8dp below, the outlined border included | the `--filled` and `--outlined` input rules |
 | Input padding, `baseline` | 24dp above, 12dp each side, 7dp below and its 1dp line | the `--baseline` appearance |

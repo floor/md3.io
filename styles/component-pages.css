@@ -286,7 +286,12 @@
 .property-form--loading-indicator { justify-items: center; }
 .property-form--loading-indicator > * { width: auto; }
 .property-text-field, .property-select { width: 280px; max-width: 100%; }
+.property-text-field-group { width: 280px; max-width: 100%; }
+.property-text-field-group--row { width: 440px; max-width: 100%; }
 .playground :is(.property-text-field, .property-select, .property-search, .property-form) > :is(m-text-field, m-select, m-search) { display: block; width: 100%; }
+.playground .property-text-field-group > m-text-field-group { display: block; width: 100%; }
+/* Side by side, the fields share the row: not the 280px of a lone field (catalog.css). */
+.property-text-field-group--row m-text-field-group > m-text-field { width: auto; }
 .property-app--refresh { display: grid; justify-items: center; align-content: start; gap: 8px; padding-top: 24px; box-sizing: border-box; }
 .property-app--refresh > m-list { width: 100%; }
 .playground > .property-app--refresh { height: 216px; }

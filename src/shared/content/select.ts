@@ -79,7 +79,7 @@ export const selectComponent = {
   summary: 'A menu of choices in a field.', styles: ['text-field', 'menu', 'select'],
   scenarios: selectScenarios,
   controls: [
-    ...section('Appearance', [choose('variant', 'Variant', ['filled', 'outlined'], 'outlined'), choose('density', 'Density', ['default', 'compact'], 'default')]),
+    ...section('Appearance', [choose('variant', 'Variant', ['filled', 'outlined', 'baseline'], 'outlined'), choose('density', 'Density', ['default', 'compact'], 'default')]),
     ...section('Content', [selectSetControl, { ...text('label', 'Label', 'Fruit'), ...gated }, { ...choose('value', 'Selected', ['', 'apple', 'banana', 'cherry', ...Object.values(selectSets).flatMap(set => set.options.map(option => option.id))], 'apple', 'select'), ...gated }, { ...text('supportingText', 'Supporting text', 'Choose a favorite'), ...gated }]),
     ...section('Behavior', [{ ...toggle('disableBanana', 'Disable banana'), ...gated }, toggle('error', 'Error'), toggle('required', 'Required'), disabled]),
   ],
@@ -91,7 +91,7 @@ export const selectComponent = {
     // label and selected controls driving it.
     if (named) {
       return {
-        variant: pick(state, 'variant', ['filled', 'outlined'], 'outlined'), density: string(state, 'density'),
+        variant: pick(state, 'variant', ['filled', 'outlined', 'baseline'], 'outlined'), density: string(state, 'density'),
         label: named.label, value: normalizeSelectValue(state), error: bool(state, 'error'), required: bool(state, 'required'),
         disabled: bool(state, 'disabled'), name: key, options: named.options,
       };

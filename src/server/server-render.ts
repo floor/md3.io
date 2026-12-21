@@ -13,7 +13,9 @@ export const RENDERED = new Set(['m-button', 'm-icon-button', 'm-button-group', 
   'm-segmented-button', 'm-fab-menu', 'm-carousel',
   // material 3.20 draws scroll fields on the server with matching pitch (floor/material#1815, 2026-12-16),
   // checked on Overview, Develop and Accessibility.
-  'm-scroll-field']);
+  'm-scroll-field',
+  // material 3.22 draws connected text-field groups on the server with inner corner custom properties.
+  'm-text-field-group']);
 
 /** Renderable tags intentionally skipped by serverRender(), with the reason each waits or renders elsewhere. */
 export const NOT_DRAWN: Readonly<Record<string, string>> = {

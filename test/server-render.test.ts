@@ -76,4 +76,18 @@ describe('serverRender allow-list and figure SSR guard', () => {
       expect(drawn, `${path}: all m-scroll-field tags must be server-rendered`).toBe(total);
     }
   });
+
+  test('text-field Overview server-renders all three connected m-text-field-group figures', async () => {
+    const res = await handleRequest(new Request('http://127.0.0.1/components/text-field/'));
+    expect(res.status).toBe(200);
+    const html = await res.text();
+    const start = html.indexOf('id="content"');
+    const main = stripCodeBlocks(start >= 0 ? html.slice(start) : html);
+    const total = (main.match(/<m-text-field-group[\s>]/g) ?? []).length;
+    const drawn = (main.match(/<m-text-field-group[^>]*><template shadowrootmode/g) ?? []).length;
+    expect(total).toBe(3);
+    expect(drawn).toBe(3);
+    expect(main).toContain('--mtrl-text-field-corner-es:');
+    expect(main).toContain('mtrl-text-field-group--horizontal');
+  });
 });
