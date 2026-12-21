@@ -213,7 +213,7 @@ try {
       await page.goto(previewOrigin + from); await page.waitForLoadState('networkidle');
       await page.evaluate(() => { Object.assign(window, { md3Check: true }); });
       await visit('/blog/', () => rail.locator('a[href="/blog/"]').click());
-      const post = page.locator('#content a[href^="/blog/"]:not([href$=".xml"])').first();
+      const post = page.locator('.blog-index__main a[href^="/blog/"]').first();
       const href = await post.getAttribute('href');
       await visit(href!, () => post.click());
     }
