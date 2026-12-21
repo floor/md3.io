@@ -39,10 +39,11 @@ describe('the Preview label names the build next.md3.io runs', () => {
     expect(previewNumber(undefined, '3.21.1')).toBeUndefined();
   });
 
-  test('an npm prerelease shows its own number, or none once Stable has passed it', () => {
+  test('an npm release shows its own number, or none unless it is ahead of Stable', () => {
     expect(previewNumber('3.22.0-next.2', '3.21.1')).toBe('3.22.0-next.2');
     expect(previewNumber('3.21.0-next.2', '3.21.1')).toBeUndefined();
-    expect(previewNumber('3.21.1', '3.21.1')).toBe('3.21.1');
+    expect(previewNumber('3.21.1', '3.21.1')).toBeUndefined();
+    expect(previewNumber('3.21.1-next.4', '3.21.1')).toBeUndefined();
   });
 
   test('the switch shows it: the preview beside the stable release that has just passed it', () => {

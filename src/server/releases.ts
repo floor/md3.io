@@ -32,14 +32,14 @@ export function setPreviewBuild(version: string | undefined): void {
  * The number a preview build shows beside the stable release. material's next branch is the minor after it, but its
  * package.json says so only once a release has been merged back: until then a build from source reads the old number,
  * and the preview looked older than Stable (the owner, 2026-12-21: "we should see stable 3.21 and 3.22+... not 3.21+...").
- * So a build of the stable minor, or an older one, is named by the next minor, with its own commit. An npm prerelease
- * older than Stable is no preview: it shows no number.
+ * So a build of the stable minor, or an older one, is named by the next minor, with its own commit. An npm release
+ * that is not ahead of Stable is no preview: it shows no number.
  */
 export function previewNumber(build: string | undefined, stable: string | undefined): string | undefined {
   const [, major, minor] = semver.exec(stable ?? '') ?? [], [, ahead, step] = semver.exec(build ?? '') ?? [];
   if (!build || !ahead || !major) return build;
   const commit = build.split('+')[1];
-  if (!commit) return Bun.semver.order(build, stable!) < 0 ? undefined : build;
+  if (!commit) return Bun.semver.order(build, stable!) > 0 ? build : undefined;
   return Bun.semver.order(`${ahead}.${step}.0`, `${major}.${minor}.0`) > 0 ? build : `${major}.${Number(minor) + 1}.0+${commit}`;
 }
 /** The version a release shows: Stable npm's latest, Preview the build next.md3.io runs (npm's next tag until it is known). */
