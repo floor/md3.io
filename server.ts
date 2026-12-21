@@ -41,7 +41,7 @@ import { withFigures } from './src/server/accessibility-figures';
 import { accessibilitySpec } from './src/server/accessibility';
 import { HEADER_SCOPE, frameworkChipsRow, linkedStylesheets, materialPanel, panelMarkup, renderStyles, frameworkLogo } from './src/server/playground-panel';
 import { renderElement } from 'material/ssr';
-import { offeredReleases, previewNumber, refreshPreviewBuild, refreshReleases, releaseVersion, setPreviewBuild, watchReleases } from './src/server/releases';
+import { offeredReleases, previewNumber, refreshPreviewBuild, refreshReleases, releaseVersion, setPreviewBuild, shortVersion, watchReleases } from './src/server/releases';
 import { searchSite } from './src/server/search';
 import { componentSize, treeShaking } from './src/server/sizes';
 import { LAB_SEEDS, LAB_VARIANTS, LAB_SAMPLES, LAB_ROLE_GROUPS } from './src/shared/colour-lab';
@@ -76,7 +76,7 @@ const homeInstall = (): string => {
   const preview = previewContext.getStore();
   const release = preview ? 'next' : 'latest';
   return renderElement('m-chips', { class: 'hero__release', selection: 'single', 'selection-required': true, value: release, 'data-site-release': release, 'aria-label': 'Release site' },
-    offeredReleases().map(({ id, label, icon }) => `<m-chip value="${id}" icon="${readFileSync(resolve(root, `icons/${icon}.svg`), 'utf8').trim().replaceAll('"', '&quot;')}">${escapeHtml([label, releaseVersion(id)].filter(Boolean).join(' '))}</m-chip>`).join(''), renderStyles)
+    offeredReleases().map(({ id, label, icon }) => `<m-chip value="${id}" icon="${readFileSync(resolve(root, `icons/${icon}.svg`), 'utf8').trim().replaceAll('"', '&quot;')}">${escapeHtml([label, shortVersion(releaseVersion(id))].filter(Boolean).join(' '))}</m-chip>`).join(''), renderStyles)
   + renderInstall('material', release)
   // The current site's segment is selected; Preview names the running package.
   // The chosen framework's import under the command, after its logo: an icon button that opens the frameworks' menu,
@@ -105,7 +105,7 @@ const heroReleaseToolbar = (): string => {
   const preview = previewContext.getStore();
   const current = preview ? 'next' : 'latest';
   const buttons = offeredReleases().map(({ id, icon }) => {
-    const version = id === 'next' && preview ? previewNumber(preview.version, releaseVersion('latest')) : releaseVersion(id);
+    const version = shortVersion(id === 'next' && preview ? previewNumber(preview.version, releaseVersion('latest')) : releaseVersion(id));
     const name = [id === 'latest' ? 'Stable' : 'Preview', version].filter(Boolean).join(' ');
     // The preview button shows its version alone, without the word (the owner, 2026-12-09).
     const text = id === 'next' && version ? version : name;

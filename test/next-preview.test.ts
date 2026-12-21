@@ -6,6 +6,7 @@ import { previewDecision } from '../src/server/preview-version';
 import { isNewer } from '../src/server/releases';
 import { installedPreviewAddons, loadPreviewMetadata, measuredMaterial, previewMarker, previewResponse, previewVersion, type PreviewMetadata } from '../src/server/next-preview';
 import { releaseSiteUrl } from '../src/shared/release-site';
+import { setPreviewBuild } from '../src/server/releases';
 import { handleRequest, createRequestHandler } from '../server';
 
 // Ahead of any stable release: a preview behind it shows no number (releases.ts, previewNumber).
@@ -104,6 +105,20 @@ describe('opt-in preview responses', () => {
     const body = await (await handler(request('/'))).text();
     expect(body).toContain('3.18.0-next.1&lt;img src=x onerror=alert(1)&gt;');
     expect(body).not.toContain('<img src=x onerror=alert(1)>');
+  });
+  test('the release switches write the number without the commit; the marker and the release toolbar name the full build', async () => {
+    const version = '99.18.0+9fe6802d';
+    const handler = createRequestHandler({ ...metadata, version });
+    setPreviewBuild(version);
+    try {
+      const home = await (await handler(request('/'))).text(), start = await (await handler(request('/get-started/'))).text();
+      expect(home).toContain(`content="material ${version}; next 123abcd"`);
+      expect(home).toContain(`aria-label="Preview ${version}"`);
+      for (const written of [/<div class="hero__release"[^]*?<\/m-toolbar>/.exec(home), /<m-chips[^>]*hero__release[^]*?<\/m-chips>/.exec(start)]) {
+        expect(written?.[0]).toContain('99.18.0');
+        expect(written?.[0]).not.toContain('9fe6802d');
+      }
+    } finally { setPreviewBuild(undefined); }
   });
   test('preview pages have a stable identity but no banner; shell pages have a footer link', async () => {
     for (const path of ['/', '/get-started/', '/components/button/', '/components/button/develop/', '/preview/button/', '/not-a-page/']) {
