@@ -222,6 +222,7 @@
 .shape-tile__row { flex-wrap: wrap; }
 .shape-tile__card { width: 200px; }
 .shape-tile__wide { width: 200px; }
+.shape-tile__photo { width: 148px; height: 148px; }
 .shape-box { width: 200px; height: 136px; background: var(--a); transition: border-radius 0.3s cubic-bezier(0.2, 0, 0, 1); }
 .shape-box--cut { clip-path: polygon(28px 0, calc(100% - 28px) 0, 100% 28px, 100% calc(100% - 28px), calc(100% - 28px) 100%, 28px 100%, 0 calc(100% - 28px), 0 28px); }
 .shape-stack { display: grid; gap: 3px; }

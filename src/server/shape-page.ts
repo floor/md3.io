@@ -6,7 +6,7 @@
 // Everything drawn is material's own: the 35 shapes from material/core/shapes, the corners
 // from its --mtrl-sys-shape-corner-* tokens, and the components real material elements.
 import { renderElement } from 'material/ssr';
-import type { MaterialShapeName } from 'material/core/shapes';
+import { shapeClip, type MaterialShapeName } from 'material/core/shapes';
 import { renderStyles } from './element-styles';
 import { docCard } from './catalog';
 import { loadPhotoManifest } from './photos';
@@ -249,7 +249,7 @@ function library(): Section[] {
       id: 'in-use', title: 'In use',
       text: `${quote('corner-radius-scale', 'Use the shape library for mostly visual elements. Avoid applying unconventional shapes to text-heavy containers.')}`,
       tiles: [
-        { name: 'A photo in an arch', palette: 'secondary', stage: svg(cropped('1018/480/480', 'arch', 66, 8, 134)) },
+        { name: 'A photo in an arch', note: 'A CSS clip-path, from 3.22', palette: 'secondary', codes: ["shapeClip('arch')"], stage: `<div class="shape-tile__center"><img class="shape-tile__photo" src="${photo('1018/480/480')}" width="480" height="480" alt="" style="clip-path:${shapeClip('arch')}"></div>` },
         { name: 'A photo in a 9-sided cookie', palette: 'tertiary', stage: svg(cropped('1018/480/480', 'cookie9Sided', 66, 8, 134)) },
         { name: 'Avatars', palette: 'primary', stage: svg(cropped('158/320/320', 'cookie12Sided', 20, 38, 70) + cropped('452/320/320', 'puffy', 86, 38, 70) + cropped('158/320/320', 'clover8Leaf', 152, 38, 70)) },
       ],
