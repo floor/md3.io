@@ -205,7 +205,7 @@ try {
       };
       const rich = page.locator('section[aria-labelledby="property-variant"] .mtrl-tooltip--rich');
       await rich.scrollIntoViewIfNeeded();
-      await rich.getByRole('button', { name: 'Dismiss', exact: true }).waitFor();
+      await rich.getByText('Dismiss', { exact: true }).waitFor();
       await corner.scrollIntoViewIfNeeded();
       await opacity('Notifications', '1');
       const gaps = await corner.evaluate(node => { node.scrollIntoView({ block: 'center' }); const own = node.getBoundingClientRect(), block = node.parentElement!.getBoundingClientRect(); return [own.left - block.left, block.bottom - own.bottom]; });
