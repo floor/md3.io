@@ -3,7 +3,7 @@
 // grouped under the corner step each one reads. The page sends the base theme, the
 // mode and the overridden custom properties; they go on the root, so everything
 // inside follows, the dialog in the top layer included, without re-creating a component.
-import { applyTheme } from './theme-sheets';
+import { applyTheme } from './theme/theme-sheets';
 import { createAppBar } from 'material/components/top-app-bar';
 import createIconButton from 'material/components/icon-button';
 import { createChips } from 'material/components/chips';

@@ -13,7 +13,7 @@ import { defineButton, defineCard, defineChips, defineIconButton, defineProgress
 import { createVList, data, groups, autosize } from 'vlist';
 import { isPlaceholderItem } from 'vlist/internals';
 import { registerPage, type PageLifecycle } from './page-lifecycle';
-import { mountSuccessColor } from './success-color';
+import { mountSuccessColor } from './site/success-color';
 
 type ListRow = { id: string; group: string; html: string; csv: string[] };
 type Picked = HTMLElement & { value?: string | string[] };

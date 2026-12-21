@@ -1,11 +1,11 @@
 // The patterns (the owner, 2026-12-19; not only for headers, as named at first): an overview and a page per group, each group in subgroups, each
 // subgroup in variations, to choose a header, a card's media or a background from. Styles pages: hidden with Styles, out of search. The tiles are drawn
-// by the page's own script from the data attributes shown under each: src/client/hero-3d.ts (3D),
-// src/client/blog-shapes.ts (M3 shapes) and src/client/hero-waves.ts (Layers).
+// by the page's own script from the data attributes shown under each: src/client/site/hero-3d.ts (3D),
+// src/client/site/blog-shapes.ts (M3 shapes) and src/client/site/hero-waves.ts (Layers).
 import { docCard } from './catalog';
 import { highlightCode } from './content';
-import { controlsScript, renderPlaygrounds, type PlaygroundControl, type PlaygroundControls } from '../client/components/playground/render';
-import { patternSvg } from '../client/pattern-svg';
+import { controlsScript, renderPlaygrounds, type PlaygroundControl, type PlaygroundControls } from '../client/playground/render';
+import { patternSvg } from '../client/styles/pattern-svg';
 
 const escape = (text: string) => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 type Attributes = Record<string, string>;
@@ -147,7 +147,7 @@ const SEED: PlaygroundControl = { label: 'New seed', icon: 'casino', kind: 'seed
 /** A menu of values for one attribute; the default's choice removes it. */
 const values = (label: string, icon: string, attribute: string, choices: readonly (readonly [string, string | null])[]): PlaygroundControl =>
   ({ label, icon, kind: 'menu', attribute, options: choices.map(([name, value]) => value === null ? { label: name } : { label: name, value }) });
-// A 2D pattern's scale (src/client/hero-waves.ts patternScale): it zooms in on the drawing's centre, so the
+// A 2D pattern's scale (src/client/site/hero-waves.ts patternScale): it zooms in on the drawing's centre, so the
 // pattern always fills its tile.
 const SCALE = values('Scale', 'zoomIn', 'data-scale', [['1×', null], ['1.25×', '1.25'], ['1.5×', '1.5'], ['2×', '2'], ['3×', '3']]);
 const PARAMETERS: Record<string, PlaygroundControl[]> = {

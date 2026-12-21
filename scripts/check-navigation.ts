@@ -344,7 +344,7 @@ try {
   // Capture with motion enabled: before, immediately after click, and settled.
   const captureContext = await browser.newContext({ viewport: { width: 1700, height: 900 }, recordVideo: { dir: output }, reducedMotion: 'no-preference' });
   await captureContext.addInitScript(() => {
-    // A page change fades the content (src/client/client-navigation.ts); only a closing modal
+    // A page change fades the content (src/client/site/client-navigation.ts); only a closing modal
     // drawer uses a document view transition. Count any that start.
     (window as any).viewTransitions = 0;
     if (!document.startViewTransition) return;

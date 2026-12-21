@@ -23,10 +23,10 @@ import { specsComponent, specsCoverage, specsCoverageRows, specsIndex, specsList
 import { handleSpecsApi } from './src/server/specs-api';
 import { isComposeShown } from './src/server/specs-tokens';
 import { idOf } from './src/server/specs-live';
-import { renderNavigationTabs } from './src/client/components/navigation-tabs/render';
+import { renderNavigationTabs } from './src/client/site/navigation-tabs/render';
 import { componentDirectory } from './src/server/component-directory';
 import { componentOverview } from './src/server/component-overview';
-import { FIRST_FIT } from './src/client/components/playground/render';
+import { FIRST_FIT } from './src/client/playground/render';
 import { hasPropertyOverview, playgroundCodePayload, playgroundHero, propertyOverview } from './src/server/component-properties';
 import { serverRender } from './src/server/server-render';
 import { homeCode } from './src/server/home-code';
@@ -94,7 +94,7 @@ const heroInstall = (): string => {
     + homeCode().frameworks.map(({ id, name, imports }) => `<pre class="hero__import" data-for-framework="${id}" tabindex="0" role="group" aria-label="${name} import"><code class="hljs language-javascript">${imports}</code></pre>`).join('') + '</div></div>';
 };
 // The release switch on the hero's art: a floating toolbar, one labelled button per release with its version; the
-// site's own release is the tonal one. src/client/home-release.ts sends the other to the same page on its site.
+// site's own release is the tonal one. src/client/site/home-release.ts sends the other to the same page on its site.
 // An exception to the components rule (the owner, 2026-12-09): the release toolbars hug their XS buttons, the same
 // 6px inset on all four sides, so their shadow styles get a small override.
 const EVEN_TOOLBAR_CSS = '.mtrl-toolbar__bar{min-height:0!important;padding:6px!important;transition:none!important}';
@@ -428,7 +428,7 @@ function specsHeader(current: SpecsTab): string {
 }
 
 // Fit a non-playground hero scene to its tile at parse time (paired with the
-// ResizeObserver fit in src/client/site-content.ts; both use SCENE_WIDTH from
+// ResizeObserver fit in src/client/site/site-content.ts; both use SCENE_WIDTH from
 // src/shared/hero-scene.ts) so its first paint already has its final scale.
 const heroSceneFitScript = `<script>(s=>{const{width:w,height:h}=s.getBoundingClientRect();if(!w||!h)return;const b=Math.min(${SCENE_WIDTH},w),k=w/b;s.style.setProperty('--scene-width',\`\${b}px\`);s.style.setProperty('--scene-height',\`\${h/k}px\`);s.style.setProperty('--scene-scale',String(k));})(document.currentScript.parentElement);</script>`;
 

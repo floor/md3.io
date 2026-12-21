@@ -1,4 +1,4 @@
-// The JavaScript code's edits, read as data and applied to the preview (src/client/components/playground/
+// The JavaScript code's edits, read as data and applied to the preview (src/client/playground/
 // factory-edit.ts): the code the Overview payloads serve, its factory calls as the element markup the Web
 // Components code is generated from, and what the reader refuses. Nothing is ever evaluated.
 import { describe, expect, test } from 'bun:test';
@@ -8,7 +8,7 @@ import { nameIcons } from '../src/shared/icon-code';
 import { elementMeta } from '../src/server/elements-meta';
 import { components } from '../src/shared/components';
 import { symbols } from '../src/shared/icons';
-import { factoryMarkup, type FactoryCode } from '../src/client/components/playground/factory-edit';
+import { factoryMarkup, type FactoryCode } from '../src/client/playground/factory-edit';
 import type { ElementMeta } from '../src/shared/frameworks';
 import { handleRequest } from '../server';
 

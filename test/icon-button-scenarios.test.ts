@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { iconButtonSceneId } from '../src/client/icon-button-scene';
+import { iconButtonSceneId } from '../src/client/scenes/icon-button';
 import { components, componentCode, initialComponentState, normalizeComponentState } from '../src/shared/components';
 import { symbols } from '../src/shared/icons';
 

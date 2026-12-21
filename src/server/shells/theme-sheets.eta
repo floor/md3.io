@@ -1,7 +1,7 @@
 <%/* material's theme sheets for a frame that shows one theme at a time (the playground
      preview, the example frames, the Styles frame). Every theme's two sheets are named in
      a compact map (theme-sheets-template.eta); only the active theme's are written into the head, around
-     contrast.css as the static links were, and src/client/theme-sheets.ts adds another
+     contrast.css as the static links were, and src/client/theme/theme-sheets.ts adds another
      theme's on first use. document.write keeps them parser-inserted, so they block the
      first paint: the frame never shows baseline before the saved theme. */%>
   <%~ include('theme-sheets-template', { themeSheets: it.themeSheets }) %>

@@ -15,7 +15,7 @@ import 'material/elements/css/split-button';
 import { menuDefaults } from './defaults';
 import { localCatalogPicture } from './photo';
 import { figure, surface } from './surface';
-import { SETTLE_STYLES, surfaceKit } from '../components/playground/surface';
+import { SETTLE_STYLES, surfaceKit } from '../playground/surface';
 import { registerStyles } from 'material/elements';
 
 // The menu in the page: its box positioned against the surface (a transform makes it the reference
@@ -156,7 +156,7 @@ const openMenu = (options: Record<string, unknown>, { kind = 'button', selected,
   host.addEventListener('mouseover', (event) => { if (inner?.element.contains(event.target as Node)) keep(); });
   host.addEventListener('mouseout', (event) => { if (inner?.element.contains(event.target as Node) && !inner.element.contains(event.relatedTarget as Node) && !menu.element.contains(event.relatedTarget as Node)) onLeave(); });
   const first = () => menu.element.querySelector<HTMLElement>('[role=menuitem]:not([aria-disabled=true]), [role=menuitemradio], [role=menuitemcheckbox]');
-  // A property section's menu (components/playground): it opens and closes with material's transitions,
+  // A property section's menu (playground): it opens and closes with material's transitions,
   // from its own button: the button toggles it, a choice or Escape closes it (focus back to the button), and the
   // block keeps its height. The page loads with it open.
   const kit = surfaceKit(host);
@@ -210,7 +210,7 @@ const openMenu = (options: Record<string, unknown>, { kind = 'button', selected,
     menu.element.addEventListener('keydown', onRow, true);
   };
   wire();
-  // Its code edited (components/playground): the items, the menu's look and its button's label, read from the markup.
+  // Its code edited (playground): the items, the menu's look and its button's label, read from the markup.
   const rebuild = (markup: string): boolean => {
     const template = document.createElement('template');
     template.innerHTML = markup;

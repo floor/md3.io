@@ -1,7 +1,7 @@
 <%
   /* The live preview and the export panel, shared by every Styles page. The preview is
      real mtrl in an isolated frame (/styles/frame/), as the playgrounds are; the store
-     (src/client/theme-store.ts) sends it the base theme, the mode and the overrides.
+     (src/client/theme/theme-store.ts) sends it the base theme, the mode and the overrides.
      it.themeBase: mtrl's values; it.appearance: false on a page with its own theme controls;
      it.collapsible: true for a preview that starts closed on wide screens too. */
   const title = name => (name.charAt(0).toUpperCase() + name.slice(1)).replaceAll('-', ' ');

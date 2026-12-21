@@ -47,7 +47,7 @@ const cropped = (slot: string, name: MaterialShapeName, x: number, y: number, si
   return `<clipPath id="${id}"><path d="${paths[name]}" transform="translate(${x} ${y}) scale(${size / 100})"/></clipPath>`
     + `<image href="${photo(slot)}" x="${x}" y="${y}" width="${size}" height="${size}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>`;
 };
-/** A shape that morphs between two, again and again, once it is on screen (src/client/styles-shape.ts). */
+/** A shape that morphs between two, again and again, once it is on screen (src/client/styles/styles-shape.ts). */
 const looping = (from: MaterialShapeName, to: MaterialShapeName, x: number, y: number, size: number, fill = 'a', scheme = 'expressive') =>
   `<g transform="translate(${x} ${y}) scale(${size / 100})"><path class="f-${fill}" data-morph-loop="${from} ${to}" data-scheme="${scheme}" d="${paths[from]}"/></g>`;
 

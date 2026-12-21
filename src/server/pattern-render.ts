@@ -3,7 +3,7 @@
 // theme's CSS variables: the theme and the mode recolour it with no script. Left as they are: a tile that already
 // holds its drawing, a 3D one (WebGL), and a gallery's tiles (pattern-art), which the browser draws on canvases, as
 // a page of 145 vector drawings was slow to render (the owner, 2026-12-19).
-import { patternSvg } from '../client/pattern-svg';
+import { patternSvg } from '../client/styles/pattern-svg';
 
 /** The size the server draws a page header's tile at; the SVG covers its tile, cut at the sides it overflows. */
 export const HEADER_SIZE = [468, 360] as const;

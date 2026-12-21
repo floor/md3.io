@@ -113,7 +113,7 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 @container (max-width: 759px) {
   .page-hero:has(> .mtrl-pattern) { grid-template-rows: auto minmax(200px, 1fr); min-height: calc(2 * 280px + 8px); }
 }
-/* Waves drawn in the theme's colours (src/client/hero-waves.ts) cover the tile without sizing it. */
+/* Waves drawn in the theme's colours (src/client/site/hero-waves.ts) cover the tile without sizing it. */
 .mtrl-pattern__waves, .mtrl-pattern__svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 /* The flat patterns' palettes (hero-m3.ts): 1 on a light page or block, 0 on a dark one, which picks each fixed role's
    tone for the mode in CSS. The nearest data-theme-mode wins, a playground block's own included. */
@@ -493,7 +493,7 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 /* A section reached by its link takes the focus, so Tab goes on from it; it is no control, so it shows no ring. */
 [data-landed]:focus { outline: none; }
 
-/* A phone's clock shows once it has the visitor's time (src/client/clock.ts): no glimpse of the server's 9:30. */
+/* A phone's clock shows once it has the visitor's time (src/client/site/clock.ts): no glimpse of the server's 9:30. */
 @media (scripting: enabled) { [data-clock]:not([data-clock-set]) { visibility: hidden; } }
 
 /* The install box's import row (server.ts, homeInstall; home and Get started): the framework's icon button,
@@ -564,7 +564,7 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 .blog-art--teams m-chips { justify-content: center; max-width: 360px; }
 /* In a post's hero the art stands on a surface over the shapes, as a card would. */
 .blog-hero__art > :not(.blog-shapes, .mtrl-pattern__svg) { background: var(--mtrl-sys-color-surface-container-low); border-radius: 28px; height: auto; min-height: 200px; width: min(100%, 420px); padding: 32px; box-sizing: border-box; box-shadow: var(--mtrl-sys-elevation-level2, 0 2px 6px rgb(0 0 0 / 0.15)); }
-/* The Blog's shapes (src/client/blog-shapes.ts) fill the tile, under a post's own art. */
+/* The Blog's shapes (src/client/site/blog-shapes.ts) fill the tile, under a post's own art. */
 .blog-shapes { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .blog-hero__art > :not(.blog-shapes, .mtrl-pattern__svg) { position: relative; z-index: 1; }
 /* The Blog's list (the owner, 2026-12-19, after m3.material.io/blog): its cards two by two, "On this page" beside. */
@@ -585,7 +585,7 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 /* The patterns: the overview's and each group's cards (/styles/patterns/…), their tiles drawn like a header's. */
 .pattern-art { position: relative; overflow: hidden; }
 .hero-patterns__groups .pattern-art { height: 220px; }
-/* A kind's page: one large playground (components/playground), as high as a group's three rows of 180px tiles
+/* A kind's page: one large playground (playground), as high as a group's three rows of 180px tiles
    and their two 16px gaps were; its controls in a toolbar at its top left, its code in its place, its own mode. */
 .catalog-visual--pattern { position: relative; display: block; padding: 0; border-radius: 28px; overflow: hidden; contain: layout paint; }
 .hero-patterns-detail .catalog-visual--pattern { height: 572px; }
