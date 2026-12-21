@@ -527,6 +527,7 @@ plain `@use` without another `with (...)` clause:
 | Switch | Default | Documented behavior |
 |--------|---------|---------------------|
 | `$contrast-emit` | `all` | Selects `all`, `explicit`, `preference` or `none` contrast-rule emission. |
+| `$prefix` | `"mtrl"` | Sets the prefix of every class and token. `"m"` emits `.m-*` and `--m-*` only; set the same prefix in JavaScript, see [The `m-` prefix](stylesheets.md#the-m--prefix). |
 | `$tag-prefix` | `"m"` | Sets the tag prefix for undefined custom-element rules. |
 | `$direction-arms` | `false` | When truthy, emits physical direction arms for a bundler's CSS pipeline. |
 | `$typescale-tokens` | `false` | Enables the application typography profile above. |

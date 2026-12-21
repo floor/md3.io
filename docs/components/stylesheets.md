@@ -61,7 +61,7 @@ already bring that one; the small sheet is then only extra.
 | `material/styles/<component>` | One component, with what it depends on |
 | `material/styles` | The standard components, typography, and the twelve themes with their contrast levels |
 | `material/styles/m` | The main sheet under the `m-` prefix, with the baseline and high contrast themes under `--m-*` |
-| `material/elements/styles-m` | For the web components: the element stylesheets and the `m-` prefix, in one import |
+| `material/elements/styles-m` | For the web components: the element stylesheets, and the `m-` prefix set. No theme: load it with `material/styles/m` |
 
 - **One base per page.** `base` works everywhere. A page of web components only can take `base-elements`, since each
   shadow root has its own ripple, or `base-lite`, without the reset and the contrast modes. Factories, and `data-ripple`
@@ -75,18 +75,20 @@ already bring that one; the small sheet is then only extra.
 Apart from the last two rows, every class and token above carries the `mtrl-` prefix
 (`.mtrl-button`, `--mtrl-sys-color-primary`). That prefix is deprecated: in 4.0 the default
 becomes `m-` (`.m-button`, `--m-sys-color-primary`). Nothing breaks until then, and a page can
-opt in now in either of two ways.
+opt in now, in two steps: its styles from the `m-` Sass entry, which holds the theme, and the
+prefix set in JavaScript.
 
-For the web components, one import is enough: it brings the element stylesheets and sets the
-prefix.
+For the web components, `material/elements/styles-m` brings the element stylesheets and sets the
+prefix. Without the page's `m-` styles the components have no theme: a filled button is
+transparent.
 
 ```typescript
+import 'material/styles/m';
 import 'material/elements/styles-m';
 ```
 
-For the factories, set the prefix in code, before any component or element is created, and
-build the page's styles from the `m-` Sass entry. `setPrefix` alone changes only what the
-factories write; their CSS keeps `mtrl-` unless it is built with the `m-` prefix.
+For the factories, set the prefix in code, before any component or element is created.
+`setPrefix` alone changes only the names the factories write, not the page's CSS.
 
 ```typescript
 import { setPrefix } from 'material/core';
