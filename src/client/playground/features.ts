@@ -596,7 +596,9 @@ export const withFrameworkMenu = (config: ResolvedPlaygroundConfig) => <T extend
   const placeholder = component.element.querySelector<HTMLButtonElement>(`.${C.CODE_VIEW} > button.${C.FRAMEWORK}`);
   if (!placeholder) return component;
   const logos = new Map([...placeholder.parentElement!.querySelectorAll<HTMLElement>(`.${C.FRAMEWORKS} > [data-framework]`)]
-    .map(logo => [logo.dataset.framework!, { label: logo.dataset.label!, svg: logo.innerHTML }]));
+    // The page's first list holds the logos; the others name the frameworks (src/server/shared-logos.ts).
+    .map(logo => [logo.dataset.framework!, { label: logo.dataset.label!, svg: logo.innerHTML
+      || document.querySelector(`.${C.FRAMEWORKS} > [data-framework="${logo.dataset.framework}"]:not(:empty)`)?.innerHTML || '' }]));
   const current = () => (logos.has(framework.get()) ? framework.get() : [...logos.keys()][0] ?? '');
   const button = createIconButton({ icon: logos.get(current())?.svg ?? '', ariaLabel: 'Framework', variant: 'standard', size: config.buttonSize, class: placeholder.className });
   button.element.setAttribute('aria-haspopup', 'menu');
