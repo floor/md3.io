@@ -1,5 +1,6 @@
 // User actions → handlers, one direction only.
 import type { App } from '../core/foundation';
+import { currentAppearance, setAppearance } from '../../site/appearance';
 
 export const withInputWiring = () => (app: App) => {
   const { ui, source, copy, image, element } = app;
@@ -7,6 +8,8 @@ export const withInputWiring = () => (app: App) => {
   ui.variant.on('change', (event: { value: string }) => app.variant.setVariant(event.value));
   ui.contrast.on('change', (event: { values: string[] }) => { if (event.values[0] !== undefined) app.variant.setContrast(Number(event.values[0])); });
   // The downloaded file's name, typed in the field: it names no scheme, so it stays in the state.
+  // The site's one appearance: the rail's button and this one switch the same mode.
+  ui.mode.on('click', () => setAppearance({ mode: currentAppearance().mode === 'dark' ? 'light' : 'dark' }));
   ui.name.on('input', (event: { value: string }) => app.state.set('name', event.value));
   const onShare = () => copy.link();
   const onCopy = ({ hex, role }: { hex: string; role: string }) => copy.hex(hex, role);

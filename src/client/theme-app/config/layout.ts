@@ -15,6 +15,11 @@ import download from '../../../../icons/download.svg' with { type: 'text' };
 import standard from '../../../../icons/brightness_7.svg' with { type: 'text' };
 import medium from '../../../../icons/brightness_6.svg' with { type: 'text' };
 import high from '../../../../icons/brightness_5.svg' with { type: 'text' };
+import darkMode from '../../../../icons/dark_mode.svg' with { type: 'text' };
+import lightMode from '../../../../icons/light_mode.svg' with { type: 'text' };
+/** The mode button shows where a click goes, as the rail's: the moon in light mode, the sun in dark. */
+export const MODE_ICONS = { light: darkMode, dark: lightMode } as const;
+export const modeLabel = (mode: 'light' | 'dark') => `Switch to ${mode === 'dark' ? 'light' : 'dark'} mode`;
 import { CONTRASTS, VARIANTS } from '../features/withVariant';
 
 /** The variant select's options: "Original" is a hand-made theme's own colours, hidden for the others. */
@@ -72,6 +77,8 @@ export const layout = ({ themes, roles, selected }: LayoutData): unknown[] => [
     // styles/theme-app.css — a whitespace-only helper draws no line box (the variant
     // select needs no such rule: its row always holds the seed line).
     [createTextField, 'name', { variant: 'outlined', density: 'compact', label: 'Theme name', value: 'custom', supportingText: ' ' }],
+    // Light or dark, beside the scheme's axes (the owner, 2026-12-22): the site's mode, as the rail's button sets it.
+    [createIconButton, 'mode', { icon: MODE_ICONS.light, ariaLabel: modeLabel('light'), variant: 'standard' }],
     // The actions close the row of controls (the owner, 2026-12-22: no app bar, the page's header names it).
     ['actions', { class: 'theme-app__actions' },
       [createIconButton, 'image', { icon: image, ariaLabel: 'Make a theme from an image (it stays in your browser)', variant: 'standard' }],

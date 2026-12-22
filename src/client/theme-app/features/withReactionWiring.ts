@@ -3,7 +3,7 @@ import { replacePageURL } from '../../page-lifecycle';
 // the scheme (withVariant), then repaints the card, the palettes, the app's colours,
 // the controls and the address; the site's mode repaints the card and the app.
 import { resolveTheme } from '../../../shared/theme-choice';
-import { VARIANT_OPTIONS, markTheme } from '../config/layout';
+import { MODE_ICONS, VARIANT_OPTIONS, markTheme, modeLabel } from '../config/layout';
 import type { App } from '../core/foundation';
 import { nameSupportingText } from './withDownload';
 
@@ -48,7 +48,12 @@ export const withReactionWiring = () => (app: App) => {
   state.on('theme', render);
   state.on('variant', render);
   state.on('contrast', render);
-  state.on('mode', () => { scheme.paint(); scheme.chrome(); });
+  const modeButton = (mode: unknown) => {
+    const shown = mode === 'light' ? 'light' : 'dark';
+    ui.mode.setIcon(MODE_ICONS[shown]).setAriaLabel(modeLabel(shown));
+  };
+  state.on('mode', (mode: unknown) => { scheme.paint(); scheme.chrome(); modeButton(mode); });
+  modeButton(state.get('mode'));
   // The Theme name field: its row is reserved from the start (layout); a name the download
   // refuses says why there. No scheme work: the name only names the file.
   state.on('name', (value: unknown) => ui.name.setSupportingText(nameSupportingText(value)));
