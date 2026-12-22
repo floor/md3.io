@@ -227,7 +227,7 @@ try {
     for (const route of ['styles/workbench/', 'styles/color-lab/', 'components/menu/develop/', '']) {
       await themedPage.goto(`${base}${route}`);
       await themedPage.waitForTimeout(400);
-      if (route.endsWith('/core/')) {
+      if (route.endsWith('/develop/')) {
         // Wait for the search result and its real selected state before measuring it.
         await themedPage.locator('#search-trigger').click();
         const dialog = themedPage.locator('#search-dialog');
@@ -609,7 +609,7 @@ try {
     })));
     assert(blocks.length > 0 && blocks.every(block => block.focusable && /code$/i.test(block.name)),
       `${route} at ${width}: a code block is not a named focusable group (${JSON.stringify(blocks.slice(0, 3))})`);
-    if (width === 360 && route.includes('/core/')) {
+    if (width === 360 && route.includes('/develop/')) {
       const first = page.locator('.md pre').first();
       await first.focus();
       assert(await first.evaluate(pre => document.activeElement === pre), 'A code block did not take keyboard focus');

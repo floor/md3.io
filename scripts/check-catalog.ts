@@ -255,7 +255,7 @@ try {
   for (const slug of publishedSlugs) {
     const stage = page.locator(`.component-card .catalog-visual--${slug}`);
     await stage.scrollIntoViewIfNeeded();
-    const probe = await stage.evaluate((element, { slug: s, interactive }) => {
+    const probe = await stage.evaluate((element, { href, interactive }) => {
       const box = element.getBoundingClientRect();
       const xs = [0.08, 0.28, 0.5, 0.72, 0.92];
       const ys = [0.1, 0.3, 0.5, 0.7, 0.9];
@@ -267,7 +267,7 @@ try {
           const el = document.elementFromPoint(box.left + box.width * fx, box.top + box.height * fy);
           if (!el) continue;
           const a = el.closest('a');
-          if (a?.getAttribute('href') === `/components/${s}/`) {
+          if (a?.getAttribute('href') === href) {
             linkHits++;
           } else if (el.closest(interactive)) {
             interactiveHits++;
@@ -277,7 +277,7 @@ try {
         }
       }
       return { linkHits, interactiveHits, blockers };
-    }, { slug, interactive: INTERACTIVE_HOSTS });
+    }, { href: cardHref(slug), interactive: INTERACTIVE_HOSTS });
     assert(probe.blockers.length === 0, `${slug}: decorative wrapper blocked stage clicks: ${[...new Set(probe.blockers)].join(', ')}`);
     // The carousel fills its stage and takes the pointer itself, like any live
     // control; every other card keeps empty stage points on its link.
