@@ -470,7 +470,8 @@ try {
   assert(declaredRoles.length >= 25, `blue.css declares its own roles: ${declaredRoles.length}`);
   for (const role of declaredRoles) assert(original[role] === roleHex(blueCss, role, mode, INHERITED_FIXED_ROLES), `Blue Baseline ${role}: ${original[role]}, blue.css has ${roleHex(blueCss, role, mode, INHERITED_FIXED_ROLES)}`);
   const blueSeed = '#0061a4';
-  assert((await variantSelect.textContent())?.includes(`Seed ${blueSeed}`), 'The variant select says where the variants come from');
+  // No seed line under the style select (the owner, 2026-12-22).
+  assert(!(await variantSelect.textContent())?.includes('Seed'), 'The style select shows no seed line');
   await pickVariant('Vibrant');
   const blueVibrant = themeColors({ source: blueSeed, variant: 'vibrant' as VariantName, contrast: 0 }).roles[mode];
   await until(() => tiles().then(shown => shown.primary), blueVibrant.primary, 'Blue × Vibrant is generated from blue\'s source seed');
