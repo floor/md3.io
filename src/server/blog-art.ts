@@ -3,6 +3,7 @@
 // component's catalog visual. Each scene is real components, drawn by the catalog's script like any visual.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { statusBar } from './catalog';
 import { root } from './content';
 
 const escape = (text: string) => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -30,6 +31,12 @@ const scenes: Record<string, () => string> = {
   teams: () => scene('teams', ([['Core', ['orchestrator', 'builder', 'reviewer', 'tester']], ['Conformance', ['orchestrator', 'builder', 'tester']], ['Optimisation', ['architect', 'builder', 'reviewer']]] as const)
     .map(([team, roles]) => `<div class="blog-art__team"><span class="blog-art__team-name">${team}</span>${m('chips', { 'aria-label': `${team}: ${roles.join(', ')}` },
       roles.map(role => m('chip', { variant: 'assist', icon: icon(ROLE_ICONS[role]) }, role[0]!.toUpperCase() + role.slice(1))).join(''))}</div>`).join('')),
+  // 3.22.0's connected text fields, for its card on /blog/ (the owner, 2026-12-22): the post header's sign-up screen
+  // without its photo (the owner, 2026-12-22), in the catalog's phone frame (its header shows the live playground, data/overview/text-field.json `posts`).
+  'connected-fields': () => scene('connected-fields', `<div class="catalog-frame catalog-frame--top">${statusBar}<div class="catalog-frame__screen"><div class="blog-art__account">`
+    + '<span class="blog-art__title">Create your account</span>'
+    + m('text-field-group', { 'aria-label': 'Your account' }, ([['First name', 'text'], ['Last name', 'text'], ['Email', 'email']] as const)
+      .map(([label, type]) => m('text-field', { variant: 'filled', label, type })).join('')) + '</div></div></div>'),
   // The road to 3.0.0: its release day in a date picker, the years that led to it beside.
   road: () => scene('road', `<md3-catalog-datepicker-figure config="${escape(JSON.stringify({ variant: 'modal', value: '2026-10-03', label: 'material 3.0.0', animate: false }))}"></md3-catalog-datepicker-figure>`
     + m('chips', { 'aria-label': 'The road' }, ([['2014', 'Material Design'], ['2015', 'material'], ['2025', 'mtrl'], ['2026', 'material 3']] as const)

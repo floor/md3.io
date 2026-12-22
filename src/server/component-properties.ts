@@ -9,6 +9,7 @@ import { renderScaffold } from 'material/components/scaffold/server';
 import { checkboxMark } from '../shared/list-checkbox';
 import { symbolFile, symbols } from '../shared/icons';
 import { statusBar } from './catalog';
+import { shapeClip, type MaterialShapeName } from 'material/core/shapes';
 import { highlightCode } from './content';
 import { FRAMEWORKS, type ElementMeta, type Framework } from '../shared/frameworks';
 import { exampleCode } from './example-block';
@@ -756,6 +757,14 @@ document.body.append(screen);
       markup: `<div class="property-${slug}-group${widthClass}">${groupMarkup}</div>`,
     };
   },
+  // A sign-up screen (a blog post's header, the owner 2026-12-22): a photo cut by a Material shape, a title, and the
+  // connected fields of 'field-group' under it, which the code shows.
+  'account-screen': (slug, settings, options, layout) => {
+    const { photo, shape, title, ...group } = settings;
+    const made = TEMPLATES['field-group']!(slug, group, options, layout);
+    return { ...made, markup: `<div class="property-account"><img class="property-account__photo" src="${escape(String(photo))}" width="480" height="480" alt="" style="clip-path:${shapeClip(String(shape) as MaterialShapeName)}">`
+      + `<p class="property-account__title">${escape(String(title))}</p>${made.markup}</div>` };
+  },
   // What to pack: a list to tick.
   'packing-card': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-card property-card--form" data-playground-set data-count="packed">${m('card', { variant: 'elevated', headline: 'Weekend at the lake', subhead: 'What to pack' },
     `<div class="property-checks">${items.map(item => item.markup).join('')}</div><p class="property-card__label" data-counted>${items.filter(item => item.config.checked).length} of ${items.length} packed</p>`)}</div>` }; },
@@ -984,6 +993,18 @@ export function valueFigure(slug: string, value: PlaygroundValueSpec, scope: str
   return serverRender(references);
 }
 export const playgroundHero = (slug: string): string | undefined => playgroundFigure(slug, 'hero');
+/** The names of a component's post playgrounds (its `posts` values). */
+const postPlaygroundNames = (slug: string): string[] => {
+  const file = resolve(OVERVIEW, `${slug}.json`);
+  return existsSync(file) ? Object.keys((JSON.parse(readFileSync(file, 'utf8')) as PlaygroundPageSpec).posts ?? {}) : [];
+};
+/** A blog post's header playground: the component's `posts` value of that name (front matter `playground: <slug> <name>`). */
+export function postPlayground(slug: string, name: string): string | undefined {
+  const file = resolve(OVERVIEW, `${slug}.json`);
+  if (!existsSync(file)) return undefined;
+  const value = (JSON.parse(readFileSync(file, 'utf8')) as PlaygroundPageSpec).posts?.[name];
+  return value && playgroundOf(slug, value, `playground-post-${name}`, 'hero');
+}
 
 /** The components whose Overview is in data/overview. */
 export const PLAYGROUND_PAGES = ['progress', 'loading-indicator', 'tooltip', 'text-field', 'select', 'search', 'timepicker', 'datepicker', 'tabs', 'navigation-bar', 'navigation-rail', 'navigation-drawer', 'toolbar', 'card', 'list', 'divider', 'badge', 'carousel', 'checkbox', 'switch', 'radios', 'chips', 'slider', 'button', 'button-group', 'extended-fab', 'fab', 'fab-menu', 'icon-button', 'split-button', 'segmented-button', 'dialog', 'menu', 'side-sheet', 'bottom-sheet', 'snackbar', 'app-bar', 'scaffold', 'scroll-fields'] as const;
@@ -1530,6 +1551,8 @@ export function playgroundCodePayload(slug: string, codeId: string): PlaygroundC
   if (!playgroundCodeStore.get(slug)?.has(codeId)) {
     playgroundHero(slug);
     if (PROPERTIES[slug]) propertyOverview(slug, { playground: '', develop: `/components/${slug}/develop/`, codeIcon: '', playIcon: '' }, slug);
+    // A post's header playground too: a cached post's code link must answer after a restart.
+    if (codeId.startsWith('playground-post-')) for (const name of postPlaygroundNames(slug)) postPlayground(slug, name);
   }
   return playgroundCodeStore.get(slug)?.get(codeId) ?? null;
 }

@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test';
+import { resolve } from 'node:path';
 import { blogFeed, blogGroups, blogHref, blogPosts, renderPost, type BlogPost } from '../src/server/blog';
 import { isBlogPath, showsBlog } from '../src/shared/visibility';
 import { siteAnswers } from './blog-harness';
@@ -53,7 +54,8 @@ describe('Blog', () => {
       expect(site[blogHref(item)]!.status).toBe(200);
       const html = site[blogHref(item)]!.body;
       expect(html).not.toContain('<!-- playground');
-      const wanted = [...item.source.matchAll(/<!-- playground: [a-z-]+ ([a-z,-]+) "/g)].flatMap(match => match[1]!.split(','));
+      // A part names sections, each with an optional list of its values (`connected:stacked+row`).
+      const wanted = [...item.source.matchAll(/<!-- playground: [a-z-]+ ([a-z,:+-]+) "/g)].flatMap(match => match[1]!.split(',').map(part => part.split(':')[0]!));
       for (const key of wanted) expect(html).toContain(`aria-labelledby="property-${key}"`);
     }
     for (const href of links) expect({ href, status: site[href]!.status }).toEqual({ href, status: 200 });
@@ -68,6 +70,25 @@ describe('Blog', () => {
     expect(html).toContain('<figcaption>Two cards</figcaption>');
     expect(html).not.toContain('<h1');
   });
+
+  test('a part that lists a section\'s values keeps those playgrounds only', () => {
+    const block = (value: string) => `<div class="catalog-visual property-stage playground"><div id="property-connected-${value}-code">${value}</div></div>`;
+    const connected = `<section class="property-section" aria-labelledby="property-connected"><div class="property-section__heading"><h3>Connected</h3><div></div></div>${block('stacked')}${block('row')}${block('error')}</section>`;
+    const { html } = renderPost(post('# Test\n\n## Updates\n\n### Fields\n\n<!-- playground: text-field connected:stacked+row "Connected" -->\n\nText.\n'), () => connected);
+    expect(html).toContain('id="property-connected-stacked-code"');
+    expect(html).toContain('id="property-connected-row-code"');
+    expect(html).not.toContain('id="property-connected-error-code"');
+  });
+
+  test('a post\'s header playground code answers on a cold server', async () => {
+    const { postPlayground } = await import('../src/server/component-properties');
+    const html = postPlayground('text-field', 'signup');
+    const codeId = /\/api\/playground-code\/text-field\/(playground-post-[a-z-]+?)\.[a-f0-9]+\.json/.exec(html ?? '')?.[1];
+    expect(codeId).toBeTruthy();
+    // A fresh process has rendered no post: a cached post's code link must still answer.
+    const cold = Bun.spawnSync(['bun', '-e', `const { playgroundCodePayload } = await import('./src/server/component-properties'); console.log(playgroundCodePayload('text-field', '${codeId}') ? 'found' : 'missing');`], { cwd: resolve(import.meta.dir, '..') });
+    expect(cold.stdout.toString().trim().split('\n').at(-1)).toBe('found');
+  }, 30_000);
 
   test('the feed is RSS 2.0 with one escaped item per post', () => {
     const feed = blogFeed();

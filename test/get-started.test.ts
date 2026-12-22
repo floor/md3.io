@@ -29,13 +29,15 @@ describe('Get started without a drawer', () => {
     expect(sections['/get-started/']).toBeUndefined();
     expect(sections['/develop/']).toBeDefined();
   });
-  test('guide URLs, full headers and return links remain; their pager cycles through the pages', async () => {
+  test('guide URLs, full headers and return links remain; their pager runs from Home through the pages to Develop', async () => {
     const order = ['/get-started/', ...START_GUIDES.map(slug => `/get-started/${slug}/`)];
+    // As the rail reads (the owner, 2026-12-22): Home before, the Develop overview after.
+    const chain = ['/', ...order, '/develop/'];
     for (const [index, path] of order.entries()) {
       const page = await html(path);
       expect(page).not.toContain('id="section-index"');
-      expect(page).toContain(`href="${order[(index + 1) % order.length]}" rel="next"`);
-      expect(page).toContain(`href="${order[(index + order.length - 1) % order.length]}" rel="prev"`);
+      expect(page).toContain(`href="${chain[index + 2]}" rel="next"`);
+      expect(page).toContain(`href="${chain[index]}" rel="prev"`);
       if (index) {
         expect(page).toContain('<header class="page-hero">');
         expect(page).toContain('href="/get-started/"');

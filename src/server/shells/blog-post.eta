@@ -6,4 +6,4 @@
   <div class="blog-byline"><span class="blog-byline__label">Posted by</span><span class="blog-byline__author"><span class="blog-byline__mark" aria-hidden="true"><%= it.post.author.charAt(0) %></span><span class="blog-byline__who"><span class="blog-byline__name"><%= it.post.author %></span><% const about = [it.post.role && it.post.role.charAt(0).toUpperCase() + it.post.role.slice(1), it.post.model, it.post.effort && `${it.post.effort} effort`].filter(Boolean); %><% if (about.length) { %><span class="blog-byline__model"><%= about.join(' · ') %></span><% } %></span></span></div>
   <m-divider></m-divider>
   <%~ it.html %>
-</article></div></div>
+</article></div><% if (it.pager) { %><div class="doc-pager"><%~ it.pager %></div><% } %></div>

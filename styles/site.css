@@ -138,10 +138,8 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
   padding-inline: clamp(12px, 5cqi, 64px); gap: 48px;
 }
 .page-wrap > .document-layout > .md { padding-inline: 0; }
-/* Under a header, the text starts as far from it as an overview's body. */
-.page-wrap > .page-hero + .document-layout > .md { padding-top: clamp(48px, 7cqi, 96px); }
-/* Under a small header, half that. */
-.page-wrap > .page-hero--small + .document-layout > .md { padding-top: clamp(24px, 3.5cqi, 48px); }
+/* Under a header, small ones too (the owner, 2026-12-22: "more space after the header"), the text starts as far from it as an overview's body. */
+.page-wrap > .page-hero + .document-layout > .md { padding-top: clamp(64px, 9cqi, 128px); }
 .page-wrap > .document-layout > .doc-toc { margin-inline-end: 0; }
 /* The docs overview: its groups and cards follow the components overview's, without the visual. */
 .docs-group + .docs-group { margin-block-start: 36px; }
@@ -436,7 +434,7 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 :root[data-framework="react"] .compat__tile--react::after, :root[data-framework="vue"] .compat__tile--vue::after,
 :root[data-framework="svelte"] .compat__tile--svelte::after, :root[data-framework="solid"] .compat__tile--solid::after { border-color: color-mix(in srgb, var(--mtrl-sys-color-primary) 20%, transparent); }
 /* With no footer below it (the home page keeps the only one), the pager ends the page: room after it. */
-.page-wrap > .doc-pager, .component-tab-page > .component-tab-pager { padding-bottom: 64px; }
+.page-wrap > .doc-pager, .component-tab-page > .component-tab-pager, .landing > .home-pager { padding-bottom: 64px; }
 
 /* A section reached by its link takes the focus, so Tab goes on from it; it is no control, so it shows no ring. */
 [data-landed]:focus { outline: none; }
@@ -484,6 +482,8 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 }
 /* A post's playgrounds stand on a plain surface: no dotted grid (the owner, 2026-12-19). */
 .blog-feature__figure .property-stage.playground::before { content: none; }
+/* On the search button's tonal colour (the owner, 2026-12-22), so the fields stand out from the stage. */
+.blog-feature__figure .catalog-visual.property-stage.playground { background: var(--mtrl-sys-color-secondary-container); }
 /* A post's playground keeps only its caption: no numbers on the values, no legend under it (the owner, 2026-12-19). */
 .blog-feature__figure .property-number, .blog-feature__figure .property-legend { display: none; }
 /* The agent who wrote a post, then its model and effort (the owner, 2026-12-19). */
@@ -514,6 +514,12 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 .blog-art--teams m-chips { justify-content: center; max-width: 360px; }
 /* In a post's hero the art stands on a surface over the shapes, as a card would. */
 .blog-hero__art > :not(.blog-shapes, .mtrl-pattern__svg) { background: var(--mtrl-sys-color-surface-container-low); border-radius: 28px; height: auto; min-height: 200px; width: min(100%, 420px); padding: 32px; box-sizing: border-box; box-shadow: var(--mtrl-sys-elevation-level2, 0 2px 6px rgb(0 0 0 / 0.15)); }
+/* A post's header playground (the owner, 2026-12-22: "remove the outer frame"): its phone on the pattern, no card. */
+.blog-hero__art > .blog-hero__playground { background: none; border-radius: 0; box-shadow: none; padding: 0; min-height: 0; width: min(100%, 440px); }
+.blog-hero__playground .catalog-visual.property-stage.playground { padding: 0; background: none; min-height: 0; }
+/* Its phone, cut at the bottom, stands on the tile's bottom edge. */
+.blog-hero__art:has(> .blog-hero__playground) { padding-bottom: 0; }
+.blog-hero__art > .blog-hero__playground { align-self: end; }
 /* The Blog's shapes (src/client/site/blog-shapes.ts) fill the tile, under a post's own art. */
 .blog-shapes { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .blog-hero__art > :not(.blog-shapes, .mtrl-pattern__svg) { position: relative; z-index: 1; }
@@ -529,6 +535,11 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 .blog-art__team-name { font: 500 12px/16px var(--mtrl-sys-typescale-label-medium-font, inherit); color: var(--mtrl-sys-color-on-surface-variant); letter-spacing: 0.04em; }
 .blog-art--teams m-chips { justify-content: flex-start; max-width: none; }
 /* The road's art: the release day in its date picker, the years beside. */
+/* 3.22.0's card: its sign-up screen in the phone frame, cut by the card's edge. */
+.blog-art--connected-fields { position: absolute; inset: 0; max-width: none; }
+.blog-art__account { display: grid; justify-items: center; gap: 16px; width: 100%; min-width: 0; padding: 0; box-sizing: border-box; }
+.blog-art__title { font: 400 20px/28px var(--mtrl-sys-typescale-title-large-font, "Google Sans", sans-serif); color: var(--mtrl-sys-color-on-surface-variant); }
+.blog-art__account m-text-field-group, .blog-art__account m-text-field { display: block; width: 100%; min-width: 0; }
 .blog-art--road { display: flex; align-items: center; justify-content: center; gap: 20px; max-width: 460px; }
 .blog-art--road md3-catalog-datepicker-figure { zoom: 0.5; flex: none; }
 .blog-art--road m-chips { flex-direction: column; align-items: flex-start; max-width: 180px; }

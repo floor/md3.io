@@ -287,6 +287,11 @@
 .property-form--loading-indicator > * { width: auto; }
 .property-text-field, .property-select { width: 280px; max-width: 100%; }
 .property-text-field-group { width: 280px; max-width: 100%; }
+.property-account { display: grid; justify-items: center; gap: 20px; width: 100%; padding: 24px 24px 0; box-sizing: border-box; }
+.property-account__photo { display: block; width: 112px; height: 112px; object-fit: cover; }
+.property-account__title { margin: 0 0 12px; font: 400 24px/32px var(--mtrl-sys-typescale-headline-small-font, "Google Sans", sans-serif); color: var(--mtrl-sys-color-on-surface-variant); text-align: center; }
+.property-account .property-text-field-group { width: 100%; }
+.property-account m-text-field-group > m-text-field { display: block; width: 100%; }
 .property-text-field-group--row { width: 440px; max-width: 100%; }
 .playground :is(.property-text-field, .property-select, .property-search, .property-form) > :is(m-text-field, m-select, m-search) { display: block; width: 100%; }
 .playground .property-text-field-group > m-text-field-group { display: block; width: 100%; }
