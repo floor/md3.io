@@ -26,7 +26,7 @@ export const stylesheetBundles = {
   // The home's calls to action are material's buttons (links with its button classes). A code
   // block's copy button is material's icon button, made by the page's script (src/client/site).
   // The Expressive carousel's cards are the catalog's (catalog.css, their live visuals).
-  home: [...shell, 'homepage', 'site', 'search', ...homeElements.map(name => `preupgrade:${name}` as const), 'catalog', 'mtrl:button', 'mtrl:icon-button', 'mtrl:card'],
+  home: [...shell, 'homepage', 'site', 'component:navigation-tabs', 'search', ...homeElements.map(name => `preupgrade:${name}` as const), 'catalog', 'mtrl:button', 'mtrl:icon-button', 'mtrl:card'],
   // Docs, a component playground, and every other page: the shell, without the homepage.
   'get-started': [...shell, 'site', 'component:navigation-tabs', 'search', 'preupgrade', 'get-started', 'mtrl:card', 'mtrl:icon-button', 'mtrl:menu'],
   page: [...shell, 'site', 'component:navigation-tabs', 'search', 'mtrl:icon-button'],

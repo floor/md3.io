@@ -34,7 +34,7 @@ import { componentTabMarkdown, documentMarkdown, llmsFullTxt, llmsTxt, markdownH
 import { componentDrawerEntries, drawerItems, renderSectionDrawer } from './src/server/section-drawer';
 import { elementMeta } from './src/server/elements-meta';
 import { catalogCard, docCard, catalogTokens, catalogVisuals, upcomingCard } from './src/server/catalog';
-import { blogFeed, blogGroups, blogPostAt, formatShortDate, renderPost } from './src/server/blog';
+import { blogFeed, blogGroups, blogHref, blogPostAt, blogPosts, formatShortDate, renderPost } from './src/server/blog';
 import { PATTERN_GROUPS, patternsDrawer, patternsGroup, patternsOrder, patternsOverview, patternsSubgroup } from './src/server/hero-patterns';
 import { blogArt } from './src/server/blog-art';
 import { withFigures } from './src/server/accessibility-figures';
@@ -259,10 +259,17 @@ function page(path: string, title: string, description: string, template: string
   const guideSlug = guideAt(path);
   const pager = status !== 200 ? ''
     : isComponents ? pagerHtml(isAddons ? addonsOrder : componentsOrder, path, true)
-    : isStart ? pagerHtml(startReadingOrder, path, true)
+    // Get started leads on as the rail does: back to Home, on to Develop, so its two pages never show one link twice (the owner, 2026-12-22).
+    : isStart ? pagerHtml([{ name: 'Home', href: '/' }, ...startReadingOrder, { name: 'Develop overview', href: '/develop/' }], path)
     // Every Styles page, sub-pages and review pages included, as the components (the owner, 2026-12-19).
     // A page off the menu (Color, Workbench, Colour Lab) reads among its review siblings.
     : isStyles ? (isHiddenPath(path) ? '' : pagerHtml(readingOrder, path, true)) || pagerHtml(reviewReadingOrder, path, true)
+    // Specs reads its three tabs in order, between Develop and Styles, its neighbours in the rail (the owner, 2026-12-22).
+    : specsTabs.some(tab => tab.href === path) ? pagerHtml([{ name: 'Develop overview', href: '/develop/' }, ...specsTabs.map(tab => ({ name: tab.id === 'overview' ? 'Specs' : tab.label, href: tab.href })), { name: 'Styles overview', href: '/styles/' }], path)
+    // Home leads on as the rail does: back to Blog, its last destination, on to Get started (the owner, 2026-12-22).
+    : isHome ? pagerHtml([{ name: 'Blog', href: '/blog/' }, { name: 'Home', href: '/' }, { name: 'Get started', href: GET_STARTED_HREF }], path)
+    // The blog and its posts read in a loop, the latest post first (the owner, 2026-12-22).
+    : isBlogList || blogPostAt(path) ? pagerHtml([{ name: 'Blog', href: '/blog/' }, ...blogPosts.map(post => ({ name: post.title, href: blogHref(post) }))], path, true)
     : sidebar.length ? pagerHtml(readingOrder, path, true) : '';
   const componentDrawer = isComponents
     ? isAddons
@@ -305,8 +312,10 @@ function page(path: string, title: string, description: string, template: string
     // The pager takes the page's own content width: the overviews' inset body, or a component
     // page's side padding.
     roboto: (stylesheetBundles[css] as readonly string[]).includes('roboto'),
-    content: template === 'document' || template === 'component-tab' || !pager ? content
-      : template === 'catalog' || template === 'docs' ? `${content}<div class="pager-wrap pager-wrap--overview"><div class="page-hero-body">${pager}</div></div>`
+    // A post and home draw their own pager: in the post's text column, above home's footer (blog-post.eta, homepage.eta).
+    content: template === 'document' || template === 'component-tab' || template === 'blog-post' || template === 'specs' || isHome || !pager ? content
+      // Get started's pages too: the pager as wide as the footer (the owner, 2026-12-22).
+      : template === 'catalog' || template === 'docs' || template === 'get-started' ? `${content}<div class="pager-wrap pager-wrap--overview"><div class="page-hero-body">${pager}</div></div>`
       : `${content}<div class="page-wrap pager-wrap${isComponentDetail ? ' pager-wrap--component' : ''}">${pager}</div>`,
   }), status);
 }
