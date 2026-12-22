@@ -415,7 +415,7 @@ const sheetElement = (slug: string, options: Record<string, unknown>, content: s
 // container, the status bar and the rail sit on it, and each pane is a rounded surface of its own. Each screen is
 // material's <m-scaffold>, drawn on the server, in a device as wide as its breakpoint: the scaffold reads its own width,
 // so the phone shows one pane and the tablet two. In list-detail a message chosen opens (src/client/catalog/scaffold.ts).
-type ScaffoldScreen = { device?: 'phone' | 'foldable' | 'tablet'; layout?: 'list-detail' | 'supporting-pane' | 'feed'; top?: boolean; bottom?: boolean; leading?: boolean; pane?: string; near?: boolean; small?: boolean; expanded?: boolean };
+type ScaffoldScreen = { device?: 'phone' | 'foldable' | 'tablet'; layout?: 'list-detail' | 'supporting-pane' | 'feed'; top?: boolean; bottom?: boolean; leading?: boolean; pane?: string; near?: boolean; small?: boolean; wide?: boolean; expanded?: boolean };
 const SCAFFOLD_MAIL = [
   { from: 'Ali Connors', subject: 'Brunch this weekend?', time: '10:12', body: ['Are you free on Saturday? There is a new place by the river, and they keep a table for us until noon.', 'Sam and Ada are in. Bring the camera: the light on the water is lovely in the morning.'] },
   { from: 'Trevor Hansen', subject: 'Summer BBQ', time: '9:40', body: ['We are planning the BBQ for the last Sunday of June, in the garden as last year.', 'Could you bring the long table? I will sort out the grill and the drinks.'] },
@@ -449,15 +449,17 @@ const scaffoldPanes = (layout: NonNullable<ScaffoldScreen['layout']>, back: bool
     + `<div slot="detail" class="scaffold-pane scaffold-detail">${SCAFFOLD_MAIL.map((message, at) => scaffoldMessage(message, at, back)).join('')}</div>`;
 };
 const scaffoldScreen = (settings: ScaffoldScreen): Made => {
-  const { device = 'tablet', layout = 'list-detail', top, bottom, leading, pane, near, small, expanded } = settings;
-  // A feed is a travel app's: its own destinations; the bar holds three, an expanded rail all four.
-  const places = layout === 'feed' ? SCAFFOLD_TRAVEL : SCAFFOLD_PLACES;
+  const { device = 'tablet', layout = 'list-detail', top, bottom, leading, pane, near, small, wide, expanded } = settings;
+  // Mail is list-detail's; the trip plans and the feed are a travel app's, with its own destinations: the bar holds
+  // three, a rail all four.
+  const places = layout === 'list-detail' ? SCAFFOLD_PLACES : SCAFFOLD_TRAVEL;
   const labels: Record<string, Record<string, string>> = { 'list-detail': { 'list-label': 'Inbox', 'detail-label': 'Message' }, 'supporting-pane': { 'main-label': 'Three days in Lisbon', 'supporting-label': 'Comments' }, feed: { 'feed-label': 'Places' } };
   const title = layout === 'feed' ? 'Places' : layout === 'supporting-pane' ? 'Trip plans' : 'Inbox';
   const regions = (top ? m('app-bar', { slot: 'top', headline: title, 'no-scroll': true }, m('icon-button', { slot: 'trailing', icon: symbols.search, 'aria-label': 'Search' })) : '')
     + (bottom ? m('navigation-bar', { slot: 'bottom', value: 'inbox', 'aria-label': 'Main' }, places.slice(0, 3).map(([value, label, icon]) => m('navigation-bar-item', { value, icon }, label)).join('')) : '')
     + (leading ? m('navigation-rail', { slot: 'leading', value: 'inbox', 'aria-label': 'Main', ...(expanded ? { expanded: true, 'expanded-width': 220 } : { 'no-toggle': true }) },
-      (expanded ? m('extended-fab', { slot: 'header', icon: symbols.add, size: 'medium', variant: 'tertiary' }, layout === 'feed' ? 'New trip' : 'Compose') : m('fab', { slot: 'header', icon: symbols.edit, 'aria-label': 'Compose', size: 'medium', variant: 'tertiary' })) + places.map(([value, label, icon]) => m('navigation-rail-item', { value, icon }, label)).join('')) : '');
+      (expanded ? m('extended-fab', { slot: 'header', icon: symbols.add, size: 'medium', variant: 'tertiary' }, layout === 'list-detail' ? 'Compose' : 'New trip')
+        : m('fab', { slot: 'header', icon: layout === 'list-detail' ? symbols.edit : symbols.add, 'aria-label': layout === 'list-detail' ? 'Compose' : 'New trip', size: 'medium', variant: 'tertiary' })) + places.map(([value, label, icon]) => m('navigation-rail-item', { value, icon }, label)).join('')) : '');
   const children = regions + scaffoldPanes(layout, device !== 'tablet');
   const scaffold = renderScaffold({ layout, ...labels[layout], ...(pane ? { pane } : {}) }, children);
   // Its code is the same tree, as written: the scaffold with its bars, rails and panes.
@@ -470,7 +472,7 @@ const scaffoldScreen = (settings: ScaffoldScreen): Made => {
     + (pane ? `  pane: '${pane}',\n` : '') + '});\ndocument.body.append(scaffold.element);\n'
     + (layout === 'list-detail' ? "\n// A message chosen opens: beside the list when both fit, in its place when one does.\n// scaffold.show('detail');  ·  Back: scaffold.dismiss();\n" : '');
   const camelLabels = Object.fromEntries(Object.entries(labels[layout]!).map(([name, value]) => [name.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase()), value]));
-  return { config: { layout, ...camelLabels, ...(pane ? { pane } : {}) }, markup: `<div class="property-device property-device--scaffold property-device--${device}${near ? ' property-device--near' : ''}${small ? ' property-device--small' : ''}"><div class="property-device__screen scaffold-screen">${statusBar}${scaffold}</div></div>`, vanilla, html };
+  return { config: { layout, ...camelLabels, ...(pane ? { pane } : {}) }, markup: `<div class="property-device property-device--scaffold property-device--${device}${near ? ' property-device--near' : ''}${small ? ' property-device--small' : ''}${wide ? ' property-device--wide' : ''}"><div class="property-device__screen scaffold-screen">${statusBar}${scaffold}</div></div>`, vanilla, html };
 };
 const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>, options: Record<string, unknown>, layout?: PlaygroundLayout) => Made> = {
   // The component as it is, its options the settings: one, or several in a row.

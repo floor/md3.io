@@ -40,7 +40,9 @@
           "content": {
             "template": "scaffold-screen",
             "device": "tablet",
-            "layout": "list-detail"
+            "layout": "list-detail",
+            "leading": true,
+            "wide": true
           }
         },
         {
@@ -49,7 +51,10 @@
           "content": {
             "template": "scaffold-screen",
             "device": "tablet",
-            "layout": "supporting-pane"
+            "layout": "supporting-pane",
+            "top": true,
+            "leading": true,
+            "wide": true
           }
         },
         {
@@ -58,12 +63,13 @@
           "content": {
             "template": "scaffold-screen",
             "device": "tablet",
-            "layout": "feed"
+            "layout": "feed",
+            "top": true,
+            "leading": true,
+            "wide": true
           }
         }
-      ],
-      "set": true,
-      "stack": true
+      ]
     },
     {
       "key": "breakpoint",
@@ -77,7 +83,9 @@
           "content": {
             "template": "scaffold-screen",
             "device": "phone",
-            "layout": "list-detail"
+            "layout": "list-detail",
+            "top": true,
+            "bottom": true
           }
         },
         {
@@ -86,7 +94,9 @@
           "content": {
             "template": "scaffold-screen",
             "device": "foldable",
-            "layout": "list-detail"
+            "layout": "list-detail",
+            "top": true,
+            "leading": true
           }
         },
         {
@@ -95,12 +105,11 @@
           "content": {
             "template": "scaffold-screen",
             "device": "tablet",
-            "layout": "list-detail"
+            "layout": "list-detail",
+            "leading": true
           }
         }
-      ],
-      "set": true,
-      "stack": true
+      ]
     },
     {
       "key": "region",
@@ -141,9 +150,7 @@
             "expanded": true
           }
         }
-      ],
-      "set": true,
-      "stack": true
+      ]
     }
   ]
 }
