@@ -180,11 +180,14 @@ try {
   // (the owner, 2026-12-22).
   await desk.goto(url('/styles/typography/'));
   const styles = desk.getByRole('navigation', { name: 'Styles links', exact: true });
-  const shapeOpen = () => desk.evaluate(() => (document.querySelector('m-drawer.site-drawer') as any)?.isSectionExpanded?.('/styles/shape/'));
+  // The visible drawer: from 1600px the rail's docked one shows the section.
+  const shapeOpen = () => desk.evaluate(() => [...document.querySelectorAll<HTMLElement>('m-drawer.site-drawer')]
+    .some(drawer => drawer.checkVisibility() && (drawer as any).isSectionExpanded?.('/styles/shape/')));
   assert.equal(await shapeOpen(), false, 'Shape starts closed on another Styles page');
-  await styles.getByRole('link', { name: 'Shape', exact: true }).click();
+  await styles.getByRole('link', { name: 'Shape', exact: true }).filter({ visible: true }).first().click();
   await desk.waitForURL(url('/styles/shape/'));
-  await desk.waitForFunction(() => (document.querySelector('m-drawer.site-drawer') as any)?.isSectionExpanded?.('/styles/shape/') === true);
+  await desk.waitForFunction(() => [...document.querySelectorAll<HTMLElement>('m-drawer.site-drawer')]
+    .some(drawer => drawer.checkVisibility() && (drawer as any).isSectionExpanded?.('/styles/shape/')));
   await deskContext.close();
 
   await size(700);
