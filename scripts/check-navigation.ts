@@ -148,8 +148,8 @@ try {
         assert.equal(await page.evaluate(() => localStorage.getItem('md3-example-framework')), 'vue');
       }
       if (path === '/styles/typography/') {
-        await page.locator('#type-sample').fill('Navigation remains interactive');
-        assert.equal(await page.locator('.type-sample').first().textContent(), 'Navigation remains interactive');
+        assert.equal(await page.locator('#content h1').textContent(), 'Typography');
+        assert.ok(await page.locator('m-card.type-card').count() >= 15, 'Typography arrives with its cards');
       }
     }
     await go(reactGuide + '?framework=solid');
@@ -311,7 +311,7 @@ try {
       for (const [path, landing] of [
         ['/docs/frameworks/?framework=react&source=bookmark#react-events', reactGuide + '?source=bookmark#events'],
         ['/docs/frameworks/#react-events', reactGuide + '#events'],
-        ['/docs/theming/#dark-mode', '/styles/theming/#dark-mode'],
+        ['/docs/theming/#dark-mode', '/develop/theming/#dark-mode'],
         ['/develop/frameworks/?framework=react&source=bookmark#react-events', reactGuide + '?source=bookmark#events'],
         ['/develop/frameworks/?framework=react#events', reactGuide + '#events'],
         ['/develop/frameworks/#react-events', reactGuide + '#events'],

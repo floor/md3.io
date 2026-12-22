@@ -37,6 +37,7 @@ import { catalogCard, docCard, catalogTokens, catalogVisuals, upcomingCard } fro
 import { blogFeed, blogGroups, blogHref, blogPostAt, blogPosts, formatShortDate, renderPost } from './src/server/blog';
 import { PATTERN_GROUPS, patternsDrawer, patternsGroup, patternsOrder, patternsOverview, patternsSubgroup } from './src/server/hero-patterns';
 import { blogArt } from './src/server/blog-art';
+import { typographyPage } from './src/server/typography-page';
 import { withFigures } from './src/server/accessibility-figures';
 import { accessibilitySpec } from './src/server/accessibility';
 import { HEADER_SCOPE, frameworkChipsRow, linkedStylesheets, materialPanel, panelMarkup, renderStyles, frameworkLogo } from './src/server/playground-panel';
@@ -314,8 +315,8 @@ function page(path: string, title: string, description: string, template: string
     roboto: (stylesheetBundles[css] as readonly string[]).includes('roboto'),
     // A post and home draw their own pager: in the post's text column, above home's footer (blog-post.eta, homepage.eta).
     content: template === 'document' || template === 'component-tab' || template === 'blog-post' || template === 'specs' || isHome || !pager ? content
-      // Get started's pages too: the pager as wide as the footer (the owner, 2026-12-22).
-      : template === 'catalog' || template === 'docs' || template === 'get-started' ? `${content}<div class="pager-wrap pager-wrap--overview"><div class="page-hero-body">${pager}</div></div>`
+      // Get started's pages and Themes too: the pager as wide as the footer (the owner, 2026-12-22).
+      : template === 'catalog' || template === 'docs' || template === 'get-started' || template === 'styles-themes' ? `${content}<div class="pager-wrap pager-wrap--overview"><div class="page-hero-body">${pager}</div></div>`
       : `${content}<div class="page-wrap pager-wrap${isComponentDetail ? ' pager-wrap--component' : ''}">${pager}</div>`,
   }), status);
 }
@@ -328,7 +329,7 @@ const stylesItems: { name: string; href: string }[] = [{ name: 'Styles overview'
 const stylesDrawer = [...stylesItems.map(item => item.href === '/styles/shape/' ? shapeDrawer() : item), ...(stylesPublic ? patternsDrawer() : [])];
 // A hidden page lists its siblings, for review; nothing public links to them.
 const reviewDrawer = [{ name: 'Styles overview', href: '/styles/' }, ...stylesGuides, ...stylePages.map(({ name, href }) => href === '/styles/shape/' ? shapeDrawer() : { name, href })];
-const stylesGroups = [{ label: 'Guides', items: stylesGuides }, ...(stylesPublic ? [{ label: 'To review', items: reviewPages.map(({ name, href, description }) => ({ slug: href, name, href, summary: description })) }] : [])];
+const stylesGroups = [...(stylesGuides.length ? [{ label: 'Guides', items: stylesGuides }] : []), ...(stylesPublic ? [{ label: 'To review', items: reviewPages.map(({ name, href, description }) => ({ slug: href, name, href, summary: description })) }] : [])];
 // Get started has an overview; its three introductory guides retain their addresses.
 const startHref = GET_STARTED_HREF;
 const startItems = guideGroups[0]!.items;
@@ -576,8 +577,6 @@ function styleClosure(names: string[]): string[] {
 const previewStyles = (component: { styles: readonly string[]; previewStyles?: readonly string[] }): string[] =>
   styleClosure([...component.styles, ...(component.previewStyles ?? [])]);
 
-/** The components in the Styles frames (src/client/styles-frame.ts): the preview's screen and the Shape gallery. */
-const STYLES_FRAME_COMPONENTS = ['app-bar', 'icon-button', 'chips', 'card', 'text-field', 'switch', 'slider', 'button', 'fab', 'dialog', 'checkbox'];
 const mime: Record<string, string> = { '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.avif': 'image/avif', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8' };
 /** The files browsers and link previews ask for at the root, from public/. scripts/brand-images.ts draws the icons. The share image is the adopted card, committed as is. */
 const rootFiles = new Set(['/favicon.ico', '/favicon.svg', '/apple-touch-icon.png', '/og-image.png']);
@@ -693,6 +692,9 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
   if (path === '/get-started.md') response = text(request.method === 'HEAD' ? null : getStartedMarkdown(), 'text/markdown');
   else if (path === GET_STARTED_HREF) response = page(path, 'Get started — material', 'Install material, choose your framework and theme the components. APIs, measured bundle sizes and implementation guides.', 'get-started', { html: getStartedHtml(homeInstall(), icon) });
   else if (path === '/') response = page(path, 'material — Material Design for the web', 'Material Design 3 components in TypeScript. Explore the components, make them your own, and bring them to any web project.', 'homepage', { install: heroInstall(), releaseSwitch: heroReleaseToolbar(), homeCode: homeCode(), frameworkLogos: Object.fromEntries(FRAMEWORKS.map(({ id }) => [id, frameworkLogo(id)])), expressiveCards: ['button-group', 'split-button', 'fab-menu', 'loading-indicator', 'toolbar', 'progress', 'carousel', 'datepicker'].map(slug => catalogCard(slug as Parameters<typeof catalogCard>[0], playgroundHref(slug), false)).concat(scrollTimePickerCard()), shaking: treeShaking(Object.fromEntries(componentSlugs.map(slug => [slug, components[slug].name])), [['Actions', ['button', 'fab']], ['Selection & input', ['checkbox', 'text-field']], ['Navigation', ['tabs', 'navigation-bar']], ['Containment', ['card', 'dialog']], ['Communication', ['snackbar', 'tooltip']]]) });
+  // Theming moved to Develop (the owner, 2026-12-22): its Styles addresses answer 301, once, query kept
+  // (test/published-urls.test.ts; src/shared/visibility.ts keeps them public so the 301 answers).
+  else if (path === '/styles/theming/' || path === '/styles/theming.md') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: (path.endsWith('.md') ? '/develop/theming.md' : '/develop/theming/') + url.search } });
   // The scaffold's guide became its component page (2026-12-06): the guide's addresses answer 301 to its Develop tab.
   else if (scaffoldPublic && (path === '/develop/scaffold/' || path === '/develop/scaffold.md')) response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: path.endsWith('.md') ? '/components/scaffold/develop.md' : '/components/scaffold/develop/' } });
   else if (path === '/components/top-app-bar/' || path === '/preview/top-app-bar/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: path.replace('top-app-bar', 'app-bar') + url.search } });
@@ -727,7 +729,6 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
   }
   // The Showcase (formerly Examples) was removed (the owner, 2026-11-30); its addresses go to the components.
   else if (/^\/(showcase|examples)\/([a-z-]+\/)?(frame\/[a-z]+\/)?$/.test(path)) response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: '/components/' } });
-  else if (path === '/styles/frame/') response = internalHtml(eta.render('styles-frame', { themes, themeSheets, appearanceBoot: themeBootScript(), styles: styleClosure(STYLES_FRAME_COMPONENTS) }));
   else if (path === '/styles/') response = page(path, 'Styles — material', 'Theming and stylesheets of the material library: color roles, type, shapes, density and what each sheet holds.', 'docs', { docCard, stylesIndex: true });
   else if (path === '/styles/workbench/') response = page(path, 'Styles — material', styleDescription('/styles/workbench/'), 'styles-overview', { stylePages, comingStyles, themeBase });
   else if (path === '/styles/themes/') {
@@ -736,7 +737,7 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
   }
   else if (path === '/styles/color/') response = page(path, 'Color — material', styleDescription('/styles/color/'), 'styles-color', { themes, themeLabel, themeTokens, contrastThemeTokens, colorGroups, missingGroups, mtrlVersion, pairFor, contrastRatio, AA_TEXT, themeBase });
   else if (path === '/styles/color-lab/') response = page(path, 'Colour Lab — material', styleDescription('/styles/color-lab/'), 'styles-color-lab', { seeds: LAB_SEEDS, variants: LAB_VARIANTS, samples: LAB_SAMPLES, roleGroups: LAB_ROLE_GROUPS });
-  else if (path === '/styles/typography/') response = page(path, 'Typography — material', styleDescription('/styles/typography/'), 'styles-typography', { typescale, unloadedFonts, mtrlVersion, roleUsage, fontWeights, components, themeBase });
+  else if (path === '/styles/typography/') response = page(path, 'Typography — material', styleDescription('/styles/typography/'), 'document', { title: 'Typography', heading: '<h1>Typography</h1>', lead: 'The Material 3 type scale: five roles in three sizes, as material ships them.', ...typographyPage(), playground: null });
   // Shape: an overview and a page per part, laid out as the patterns are (src/server/shape-page.ts).
   else if (path === '/styles/shape/') response = page(path, 'Shape — material', styleDescription('/styles/shape/'), 'document', { title: 'Shape', heading: '<h1>Shape</h1>', lead: 'Shape draws the eye, shows what changed and gives a product its character. Material 3 builds it from a corner radius scale, a library of 35 shapes, and shape morphing.', html: shapeOverview().html, playground: null });
   else if (/^\/styles\/shape\/[a-z-]+\/$/.test(path) && shapeSection(path.split('/')[3]!)) {

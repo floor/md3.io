@@ -279,11 +279,6 @@ body {
     padding-block: 12px;
 }
 
-/* The docked Styles preview sits above the fixed bar. */
-@media (width < 600px) {
-    #styles-preview { bottom: var(--site-nav-bar-space); }
-}
-
 @media (min-width: 600px) {
     :root { --site-nav-bar-space: 0px; }
     .site-primary-bar { display: none; }

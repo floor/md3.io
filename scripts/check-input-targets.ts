@@ -335,19 +335,9 @@ export async function checkInputTargets(browser: Browser, base: string, output: 
       await checkTargets(docsList.locator('a[part~="item"]'), `${width}px documentation list links`);
       await page.keyboard.press('Escape');
       await docsList.waitFor({ state: 'hidden' });
-      await goto('/styles/workbench/');
-      const previewToggle = page.locator('#styles-preview-toggle');
-      if (width < 840) {
-        await checkTargets(previewToggle, `${width}px preview toggle`);
-        await edge(page, previewToggle, 'touch');
-      }
-      const compare = page.locator('.styles-preview__compare');
-      await checkTargets(compare, `${width}px Compare label`);
-      await edge(page, compare, 'touch', 'right');
-      assert(await compare.getByRole('checkbox').isChecked(), 'The edge of the Compare label toggles the field');
-      await checkTargets(page.locator('#styles-preview .choice > span:visible'), `${width}px preview choices`);
       await goto('/styles/themes/');
-      await checkTargets(page.locator('.theme-app__actions button'), `${width}px theme actions`);
+      // Themes' controls are dense for a mouse only: on touch, as here, they keep 48 px (styles/theme-app.css).
+      await checkTargets(page.locator('.theme-app__actions button, .theme-app__controls > .mtrl-icon-button'), `${width}px theme actions`);
       await checkTargets(page.locator('.theme-app__controls input:visible'), `${width}px theme fields`);
       await checkTargets(page.locator('.md3-scheme-tile'), `${width}px scheme copy tiles`);
       await goto('/styles/color-lab/');

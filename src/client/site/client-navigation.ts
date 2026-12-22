@@ -37,7 +37,7 @@ document.body.append(status);
 function eligible(url: URL) {
   // These HTML documents deliberately have a different shell and no site router.
   // Keep their native history entry rather than first committing an API intercept.
-  const frame = /^\/preview\//.test(url.pathname) || url.pathname === '/styles/frame/';
+  const frame = /^\/preview\//.test(url.pathname);
   // The head resolves old bookmarks on the Frameworks index during a full load.
   const frameworkBookmark = url.pathname === frameworksPath && url.hash && url.hash !== '#frameworks';
   return !frame && !frameworkBookmark && url.origin === location.origin && /^https?:$/.test(url.protocol);
@@ -186,7 +186,10 @@ function swapBody(next: Document, keepHeader = false) {
       const state = drawerStates.get(nextSignature);
       for (const id of state?.expanded ?? []) persistentDrawer?.expandSection?.(id);
       const current = persistentDrawer?.querySelector(`m-drawer-item[href="${CSS.escape(new URL(location.href).pathname)}"]`);
-      const family = current?.parentElement;
+      // A group with its own page (Styles' Shape, Patterns) opens when that page is the one shown,
+      // as a group opens on one of its pages (the owner, 2026-12-22: "like in components").
+      const isGroup = !!current && [...current.children].some(child => child.localName === 'm-drawer-item');
+      const family = isGroup ? current : current?.parentElement;
       if (family?.localName === 'm-drawer-item') persistentDrawer?.expandSection?.(family.getAttribute('value')!);
       const pane = persistentDrawer?.closest<HTMLElement>('.component-list, #sidebar');
       if (pane) pane.scrollTop = state?.scroll ?? previousScroll;
@@ -470,7 +473,7 @@ async function navigate(url: URL, position: [number, number] | undefined, commit
       const scopes = [...content!.querySelectorAll<HTMLElement>('.playground--material, .docs-frameworks')];
       for (const scope of scopes) scope.dataset.themeMode = mode;
       await abortable(applyTheme(document, theme, scopes), signal);
-      enterPage(['site-content', ...(content!.querySelector('#styles-preview') ? ['styles-panel'] : []), ...scripts.map(script => script.name), ...(content!.querySelector('.docs-frameworks') ? ['docs-frameworks'] : [])]);
+      enterPage(['site-content', ...(content!.querySelector('#styles-export, [data-theme-reset]') ? ['styles-panel'] : []), ...scripts.map(script => script.name), ...(content!.querySelector('.docs-frameworks') ? ['docs-frameworks'] : [])]);
       await abortable(applyTheme(document, currentAppearance().theme, scopes), signal);
       renderedURL = location.href;
       if (tabSwitch && !position && !url.hash) keepTabs(scrolled);

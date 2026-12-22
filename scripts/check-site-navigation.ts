@@ -19,7 +19,7 @@ const destinations = ['Get started', 'Develop', 'Styles', 'Components', ...(addo
 const widths = [360, 390, 412, 700, 840, 1024, 1440];
 const frameworkPaths = ['react', 'vue', 'svelte', 'solid'].map(name => `/develop/frameworks/${name}/`);
 const developLinks = ['/develop/', '/develop/architecture/', '/develop/factory/', '/develop/web-components/', '/develop/server-rendering/', '/develop/events-and-overlays/', '/develop/markup/',
-  '/develop/frameworks/', ...['react', 'vue', 'svelte', 'solid'].map(name => `/develop/frameworks/${name}/`), '/develop/stylesheets/', '/develop/tailwind/', '/develop/scaffold/', '/develop/bundle-size/', '/develop/performance/', '/develop/upgrading/'];
+  '/develop/frameworks/', ...['react', 'vue', 'svelte', 'solid'].map(name => `/develop/frameworks/${name}/`), '/develop/theming/', '/develop/stylesheets/', '/develop/tailwind/', '/develop/scaffold/', '/develop/bundle-size/', '/develop/performance/', '/develop/upgrading/'];
 const developParents = ['Architecture', 'Frameworks', 'Styling', 'Layout'];
 const linkNames = (nav: Locator) => nav.getByRole('link').allTextContents();
 const focused = (locator: Locator) => locator.evaluate(node => (node.getRootNode() as Document | ShadowRoot).activeElement === node);
@@ -176,6 +176,18 @@ try {
   await current.waitFor();
   assert.equal(await current.getAttribute('aria-current'), 'page', 'the destination item becomes current');
   assert.equal(await buttons.getAttribute('aria-expanded'), 'true', 'client navigation opens the collapsed destination family');
+  // A group with its own page (Styles' Shape) opens when its label is clicked, like a component family
+  // (the owner, 2026-12-22).
+  await desk.goto(url('/styles/typography/'));
+  const styles = desk.getByRole('navigation', { name: 'Styles links', exact: true });
+  // The visible drawer: from 1600px the rail's docked one shows the section.
+  const shapeOpen = () => desk.evaluate(() => [...document.querySelectorAll<HTMLElement>('m-drawer.site-drawer')]
+    .some(drawer => drawer.checkVisibility() && (drawer as any).isSectionExpanded?.('/styles/shape/')));
+  assert.equal(await shapeOpen(), false, 'Shape starts closed on another Styles page');
+  await styles.getByRole('link', { name: 'Shape', exact: true }).filter({ visible: true }).first().click();
+  await desk.waitForURL(url('/styles/shape/'));
+  await desk.waitForFunction(() => [...document.querySelectorAll<HTMLElement>('m-drawer.site-drawer')]
+    .some(drawer => drawer.checkVisibility() && (drawer as any).isSectionExpanded?.('/styles/shape/')));
   await deskContext.close();
 
   await size(700);
@@ -196,7 +208,7 @@ try {
   // Docs is the guides: a component's documentation is its Develop tab.
   const sections = [
     { label: 'Develop', path: '/develop/frameworks/', hrefs: developLinks },
-    { label: 'Styles', path: '/styles/theming/', hrefs: ['/styles/', '/styles/theming/'] },
+    { label: 'Styles', path: '/styles/', hrefs: ['/styles/'] },
   ];
   for (const { label, path, hrefs } of sections) for (const width of [...widths, 839]) {
     await size(width);
@@ -373,7 +385,7 @@ try {
       assert.deepEqual(drawerStyle, listStyle, `${theme} ${mode} matches the real drawer geometry, typescale and colours`);
 
       if (theme === 'spring') continue;
-      for (const width of [700, 1700]) for (const [name, path] of [['component-button', '/components/button/'], ['docs-theming', '/styles/theming/']]) {
+      for (const width of [700, 1700]) for (const [name, path] of [['component-button', '/components/button/'], ['docs-theming', '/develop/theming/']]) {
         await themedPage.setViewportSize({ width, height: 900 });
         await themedPage.goto(url(path!));
         await themedPage.evaluate(() => document.fonts.ready);
@@ -403,7 +415,7 @@ try {
   assert.equal(activeFills.size, 3, 'selection follows Baseline, Spring, and Ocean dark');
 
   await size(390);
-  await goto('/styles/theming/');
+  await goto('/develop/theming/');
   const skip = page.getByRole('link', { name: 'Skip to content' });
   await skip.press('Enter');
   assert.equal(await focused(page.locator('#content')), true);
@@ -421,18 +433,6 @@ try {
   await search.getByRole('option', { name: /^Switch/ }).first().click();
   await page.waitForURL(url('/components/switch/'));
 
-  if (stylesPublic) {
-  await goto('/styles/');
-  const stylesPreview = page.locator('#styles-preview');
-  const previewToggle = stylesPreview.getByRole('button', { name: 'Preview', exact: true });
-  if (await previewToggle.getAttribute('aria-expanded') !== 'true') await previewToggle.click();
-  await stylesPreview.locator('[data-frame="theme"] iframe').waitFor();
-  for (const selector of ['#styles-preview-toggle', '#styles-export-open']) {
-    const control = (await stylesPreview.locator(selector).boundingBox())!;
-    assert.ok(control.y >= 0 && control.y + control.height < compactBar.y, 'Styles controls clear the bottom bar');
-  }
-  await capture('styles-preview-over-bar-390');
-  }
   const theme = page.locator('#theme-picker');
   await theme.click();
   const themeMenu = page.locator('m-menu[anchor="theme-picker"] [part="menu"]');
@@ -612,7 +612,8 @@ try {
         const expandPage = await expandCtx.newPage();
         for (const [pageSlug, pagePath, expectedAfterCollapse] of [
           ['overview', '/components/', [] as string[]],
-          ['component', '/components/button/', ['buttons']],
+          // Collapse all closes the current page's family too (the owner, 2026-12-22).
+          ['component', '/components/button/', [] as string[]],
         ] as const) {
           await expandPage.goto(url(pagePath));
           if (isPhone) await expandPage.getByRole('button', { name: 'Open section navigation' }).click();
@@ -649,7 +650,7 @@ try {
 
         // A section without groups shows no expand-all button.
         if (!isPhone) {
-          await expandPage.goto(url('/styles/theming/'));
+          await expandPage.goto(url('/styles/'));
           await expandPage.locator('.site-rail-drawer m-drawer.site-drawer').waitFor();
           assert.equal(await expandPage.locator('.site-rail-drawer .site-drawer__expand-all').count(), 0, `${mode}: Styles drawer has no expand-all button`);
         }
@@ -672,7 +673,8 @@ try {
       };
       for (const [slug, setup, expectedAfterCollapse] of [
         ['fresh-overview', async () => { await hoverPage.goto(url('/components/')); }, [] as string[]],
-        ['fresh-component', async () => { await hoverPage.goto(url('/components/button/')); }, ['buttons']],
+        // Collapse all closes the current page's family too (the owner, 2026-12-22).
+        ['fresh-component', async () => { await hoverPage.goto(url('/components/button/')); }, [] as string[]],
         ['client-nav', async () => {
           await hoverPage.goto(url('/'));
           await hoverPage.locator('#site-primary-rail').getByRole('link', { name: 'Components', exact: true }).click();

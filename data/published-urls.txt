@@ -259,3 +259,4 @@
 /blog/material-3-22-0/
 /blog/pay-on-first-use/
 /blog/the-road-to-material-3/
+/develop/theming/

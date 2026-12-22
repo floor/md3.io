@@ -126,16 +126,6 @@ async function checkRouteFrame(page: Page, entry: RouteCase) {
     await page.getByRole('status').filter({ hasText: `${components.button.name} clicked` }).waitFor();
     await page.evaluate(() => scrollTo(0, 0));
   }
-  const preview = page.locator('#styles-preview');
-  if (await preview.count()) {
-    const toggle = preview.getByRole('button', { name: 'Preview', exact: true });
-    const closed = await toggle.isVisible() && await toggle.getAttribute('aria-expanded') === 'false';
-    if (closed) await toggle.click();
-    const frame = await loadedFrame(preview.locator('iframe[data-theme-frame="theme"]'));
-    const search = frame.getByRole('button', { name: 'Search', exact: true });
-    await search.waitFor();
-    if (closed) await toggle.click();
-  }
 }
 
 async function checkOverlays(page: Page, captures: string, width: number) {

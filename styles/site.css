@@ -120,11 +120,11 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
   .page-hero__text { min-height: 544px; padding: 56px 48px; }
 }
 /* A guide's header: the overviews' and the components' tiles, at their height (the owner, 2026-12-19: "the same
-   height for the header in all page, same as the component pages"); its own title size, a sentence under the title
+   height for the header in all page, same as the component pages"); a sentence under the title
    (its front matter's lead), and the status and date at the right (the owner, 2026-12-03). */
 .page-hero--small .page-hero__text { gap: 16px; }
-.page-hero--small .page-hero__text h1 { font-size: clamp(40px, 8cqi, 64px); line-height: 1.1; font-weight: 600; letter-spacing: -0.015em; }
-.page-hero--small .page-hero__text .page-hero__lead { order: 1; margin: 0; max-width: 34em; font-size: 18px; line-height: 1.5; }
+/* Its title and lead take the overviews' type (the owner, 2026-12-22: "the same font for the page title and subtitle as the styles overview"). */
+.page-hero--small .page-hero__text .page-hero__lead { order: 1; }
 .page-hero--small .meta { order: 2; align-self: flex-end; margin: 0; }
 .page-hero-body {
   box-sizing: border-box; max-width: calc(1208px + 2 * clamp(12px, 5cqi, 64px)); margin-inline: auto;
@@ -138,6 +138,12 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
   padding-inline: clamp(12px, 5cqi, 64px); gap: 48px;
 }
 .page-wrap > .document-layout > .md { padding-inline: 0; }
+/* Themes takes the same column, here and not in theme-app.css, which loads with the app: its header must not move when it does. */
+.theme-app-wrap { padding: 8px 8px 64px; container-type: inline-size; }
+.theme-app-wrap > .theme-app-page {
+  box-sizing: border-box; max-width: calc(1208px + 2 * clamp(12px, 5cqi, 64px)); margin-inline: auto;
+  padding: clamp(64px, 9cqi, 128px) clamp(12px, 5cqi, 64px) 0;
+}
 /* Under a header, small ones too (the owner, 2026-12-22: "more space after the header"), the text starts as far from it as an overview's body. */
 .page-wrap > .page-hero + .document-layout > .md { padding-top: clamp(64px, 9cqi, 128px); }
 .page-wrap > .document-layout > .doc-toc { margin-inline-end: 0; }
@@ -204,7 +210,7 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 @container (min-width: 330px) and (max-width: 500px) {
   .home-header .hero__tagline { min-block-size: 4lh; }
 }
-/* The icon stays with the link's last word. */
+/* "Material Design 3" and its icon stay on one line: the 3 never wraps alone. */
 .hero__external { white-space: nowrap; }
 .hero__external .inline-icon { width: 0.8em; height: 0.8em; margin-inline-start: 0.2em; vertical-align: -0.06em; }
 .home-header .hero__start .mtrl-button { padding: 0 24px; font-family: var(--font-sans); text-decoration: none; }

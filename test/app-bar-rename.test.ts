@@ -46,12 +46,6 @@ describe('App bar naming and compatibility', () => {
     expect(html.split(href)).toHaveLength(2);
   });
 
-  test('frame styles retain the installed Material CSS name', async () => {
-    const html = await (await get('/styles/frame/')).text();
-    expect(html.includes('/styles/app-bar')).toBe(false);
-    expect(html.includes('/styles/top-app-bar')).toBe(true);
-  });
-
   test('the framework samples use the current name, not the deprecated TopAppBar', () => {
     const state = initialComponentState('app-bar');
     expect(components['app-bar'].factory).toBe('createAppBar');
