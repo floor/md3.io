@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { docsFigures, docsFigureCode, withDocsFigures } from '../src/server/docs-figures';
 import { handleRequest } from '../server';
 import { FRAMEWORKS } from '../src/shared/frameworks';
-const layers=docsFigures('architecture').layers!;
+const layers=docsFigures('architecture').layers as import('../src/server/docs-figures').DocsFigure;
 describe('named Docs figures',()=>{
  test('retains the original layer words and four fully qualified adapter paths',()=>{
   expect(layers.flow.map(layer=>layer.name)).toEqual(['core','factories','elements','adapters']);

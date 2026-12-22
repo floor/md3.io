@@ -75,6 +75,7 @@ A single pane has no role and no name unless `main-label` gives one. For content
 |--------|-------|-----------------|
 | `list-detail` (default) | `list`, `detail` | The list is the fixed pane, at the leading side |
 | `supporting-pane` | `main`, `supporting` | The supporting pane is the fixed pane, at the trailing side |
+| `split-pane` | `primary`, `secondary` | Two flexible panes, from 600px |
 | `feed` | `feed` | One pane at every width, named "Feed" |
 | `single-pane` | `main` | One pane at every width, with no name of its own |
 
@@ -85,7 +86,9 @@ on screen and in the document. `setSupportingPosition(side)` moves it later, in 
 
 ## By width
 
-The scaffold measures its own width, not the window's, so one inside a dialog or a split view follows its box.
+The scaffold measures its own width, not the window's, so one inside a dialog or a split view follows its box. The
+widths are M3's window size classes, read on [m3.material.io](https://m3.material.io/foundations/layout/breakpoints/overview)
+on 2026-12-22.
 
 | Width | Size class | Margins | Panes |
 |-------|------------|---------|-------|
@@ -108,6 +111,29 @@ panes in a box of 600px:
 The panes are 24px apart. A second pane shows only when the other keeps at least 320px: a rail that takes too much
 leaves the selected pane alone. `getSize()` and `getVisible()` answer for now; `sizechange` tells of a new size
 class.
+
+### In your own styles
+
+The frame, its pane area and every pane are named containers: `mtrl-scaffold-frame`, `mtrl-scaffold-panes` and
+`mtrl-scaffold-pane`. The `breakpoint` mixin queries the pane by default, so a card grid two 400px panes share lays out
+as compact in each:
+
+```scss
+@use 'material/src/styles/abstract/mixins' as m;
+
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+
+  @include m.breakpoint(medium) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+```
+
+`$of: frame` queries the whole frame, and `$of: viewport` the window, for a page with no scaffold. Since 3.23.0 the
+responsive utility classes use these widths too: `md`, `lg` and `xl` moved from 960, 1280 and 1920px to 840, 1200 and
+1600px. material's upgrade notes show how to keep the old ones for the utilities only.
 
 ## Show a pane
 
@@ -133,6 +159,44 @@ request and no event, for a value the app already decided, such as the address.
 
 When the pane that holds focus goes, focus moves to the pane now selected. Nothing else moves it.
 
+## Your own layout
+
+A layout is data. `defineLayout()` takes two panes in reading order, one fixed and one flexible, and checks them.
+The pane names become the slots, and `show()` takes them:
+
+```typescript
+import { createScaffold, defineLayout } from 'material/components/scaffold';
+
+const inbox = document.createElement('nav');
+const message = document.createElement('article');
+
+const layout = defineLayout({
+  panes: [
+    { name: 'inbox', width: 248, label: 'Inbox', adapt: 'hide' },
+    { name: 'message', width: 'flex', label: 'Message' },
+  ],
+  home: 'inbox',
+  shows: { two: 'medium' },
+});
+
+const scaffold = createScaffold({ layout, panes: { inbox, message } });
+document.body.append(scaffold.element);
+scaffold.show('message');
+```
+
+<!-- figure: custom-layout -->
+
+- **`width`**: the fixed pane's width in whole pixels, or `'fixed'` for M3's 360px, 412px from 1200px. The other pane is
+  `'flex'` and takes the rest.
+- **`shows.two`**: the frame width from which both panes may show, a size class or whole pixels. They show once the
+  flexible pane also keeps 320px beside the fixed one and the 24px between them.
+- **`home`**: the pane shown when one fits, and where `dismiss()` returns.
+- **`adapt`**: `'hide'` hides the pane when it is not selected; `'reflow'` keeps it above or below the selected one.
+
+On the element, `layout` takes a preset's name or the JSON `serializeLayout(layout)` writes; the `layout` property and
+every framework's `Scaffold` take the definition itself. On the server, `renderScaffold({ layout }, children)` draws it at
+first paint.
+
 ## Regions
 
 `top`, `bottom`, `leading` and `trailing` hold bars and rails: options in the factory, slots on the element. An
@@ -149,6 +213,17 @@ toolbar.textContent = 'Inbox';
 scaffold.setRegion('top', toolbar);
 scaffold.setRegion('top', null);
 ```
+
+## A scaffold in a pane
+
+A pane can hold a scaffold of its own. The inner one measures its pane, not the window: here the thread's details show
+from 520px of the mail pane, whatever the frame does around it.
+
+<!-- figure: nested -->
+
+The container names are the same at every depth, so a `breakpoint` rule inside the inner scaffold queries the inner pane.
+The inner scaffold takes no safe areas or outer margins the outer one already applied. Listen on each scaffold's own
+element: the framework adapters ignore events that come from a nested one.
 
 ## The web component
 
