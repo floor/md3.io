@@ -12,7 +12,9 @@ import { addonDocGroup, docGroups } from '../src/server/content';
 import { componentSlugs, components } from '../src/shared/components';
 import { isHiddenComponent } from '../src/shared/visibility';
 // The checks see the published site: a component not published yet (scaffold) has no card there.
-const publishedSlugs = componentSlugs.filter(slug => !isHiddenComponent(slug));
+// The scaffold's card too: its page is in Core (the owner, 2026-12-22), and its card links there.
+const publishedSlugs = [...componentSlugs.filter(slug => !isHiddenComponent(slug)), 'scaffold' as const];
+const cardHref = (slug: string) => slug === 'scaffold' ? '/core/layout/scaffold/' : `/components/${slug}/`;
 import { addonSlugs, addons, isListedAddon, playgroundHref, upcomingAddons } from '../src/shared/addons';
 import { baseline, themeTokens } from '../src/server/tokens';
 import { playgroundPublic } from '../src/shared/visibility';
@@ -31,7 +33,7 @@ const sections = [
   { name: 'Loading & progress', slugs: ['loading-indicator', 'progress'] },
   { name: 'Navigation', slugs: ['navigation-bar', 'navigation-drawer', 'navigation-rail'] },
   { name: 'Sheets', slugs: ['bottom-sheet', 'side-sheet'] },
-  { name: 'All other components', slugs: ['app-bar', 'badge', 'card', 'carousel', 'checkbox', 'chips', 'dialog', 'divider', 'list', 'menu', 'radios', 'scroll-fields', 'search', 'select', 'slider', 'snackbar', 'switch', 'tabs', 'text-field', 'toolbar', 'tooltip'] },
+  { name: 'All other components', slugs: ['app-bar', 'badge', 'card', 'carousel', 'checkbox', 'chips', 'dialog', 'divider', 'list', 'menu', 'radios', 'scaffold', 'scroll-fields', 'search', 'select', 'slider', 'snackbar', 'switch', 'tabs', 'text-field', 'toolbar', 'tooltip'] },
 ] as const;
 const catalogOrder = sections.flatMap(section => [...section.slugs]);
 const families = sections.slice(0, -1);
@@ -45,7 +47,7 @@ async function checkDirectory(pane: Locator, path: string, docs = false) {
   const addonDocs: typeof addonDocGroup.items = [];
   if (docs) assert(await pane.locator('[part~="section-label"]').filter({ hasText: /^Components$/ }).count() === 1, 'Docs has a Components section');
   const inventory = docs ? docGroups.filter(group => group !== addonDocGroup).flatMap(group => group.items) : publishedSlugs.map(slug => ({
-    slug, name: components[slug].name, href: `/components/${slug}/`,
+    slug, name: components[slug].name, href: cardHref(slug),
   }));
   const rows = await pane.locator('[part~="items"]').evaluate(items => [...items.children].flatMap(item => {
     const row = item.matches('a') ? item : item.querySelector('[part~="item"]');
@@ -217,7 +219,7 @@ try {
   // One link a card, its title (the owner's card, d64007c).
   for (const [index, card] of state.cards.entries()) {
     const slug = catalogOrder[index]!;
-    assert(card.tag === 'm-card' && card.links === 1 && card.href === `/components/${slug}/` && card.name === components[slug].name, `${slug}: the card's links are not its title to the playground and its Playground, Develop (and Accessibility) actions`);
+    assert(card.tag === 'm-card' && card.links === 1 && card.href === cardHref(slug) && card.name === components[slug].name, `${slug}: the card's links are not its title to the playground and its Playground, Develop (and Accessibility) actions`);
     assert(card.elements.some(name => name.startsWith('m-') || name.startsWith('md3-catalog-')), `${slug}: no mtrl element in the card`);
     assert(card.undefined.length === 0, `${slug}: not upgraded: ${card.undefined.join(', ')}`);
     assert(card.empty.length === 0, `${slug}: renders nothing: ${card.empty.join(', ')}`);

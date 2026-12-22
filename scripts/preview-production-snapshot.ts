@@ -8,7 +8,7 @@ const entry = process.argv[2];
 if (!entry) throw new Error('expected a server entry path');
 const { handleRequest } = await import(entry) as { handleRequest(request: Request): Promise<Response> };
 const responses = [];
-for (const path of ['/', '/get-started/', '/components/button/', '/components/button/develop/', '/develop/', '/robots.txt', '/sitemap.xml', '/not-found/']) {
+for (const path of ['/', '/get-started/', '/components/button/', '/components/button/develop/', '/core/', '/robots.txt', '/sitemap.xml', '/not-found/']) {
   const response = await handleRequest(new Request(`http://localhost${path}`));
   responses.push({ path, status: response.status, headers: [...response.headers], body: await response.text() });
 }

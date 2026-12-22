@@ -23,9 +23,6 @@ export const componentSpecsPublic = true;
 // The component playgrounds are not finished (the owner, 2026-11-27): no tab, link or sitemap entry points at them.
 // Their pages stay served, unlinked and noindex, for review.
 export const playgroundPublic = false;
-// The owner, 2026-12-06: "hide scaffold for the production, keep it visible locally". Its page shows only under
-// `bun run dev`; md3.io, the tests and the browser checks see the site without it.
-export const scaffoldPublic = typeof process !== 'undefined' && !!process.env?.MD3_LIVE_RELOAD_PORT;
 // The owner, 2026-12-21: "let's make the blog visible on md3.io". Set to false, md3.io hides it again: its pages and
 // its feed answer 404 and nothing names them, while next.md3.io (MD3_PREVIEW=next) and `bun run dev` still show it.
 const blogOnStableSite: boolean = true;
@@ -33,7 +30,9 @@ export const showsBlog = (env: Record<string, string | undefined>): boolean => b
 export const blogPublic = typeof process !== 'undefined' && showsBlog(process.env);
 /** The blog's list, a post or the feed. */
 export const isBlogPath = (path: string): boolean => path === '/blog' || path.startsWith('/blog/');
-const hiddenComponents: ReadonlySet<string> = new Set(scaffoldPublic ? [] : ['scaffold']);
+// The scaffold is a Core guide (the owner, 2026-12-22): its component pages answer 301 to it, and Components
+// lists it with that address (server.ts, playgroundDirectory).
+const hiddenComponents: ReadonlySet<string> = new Set(['scaffold']);
 /** A component not published yet: served for review, never listed, linked or indexed. */
 export const isHiddenComponent = (slug: string): boolean => hiddenComponents.has(slug);
 const isHiddenComponentPath = (path: string): boolean => isHiddenComponent(/^\/components\/([a-z-]+)\//.exec(path)?.[1] ?? '');

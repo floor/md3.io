@@ -28,7 +28,7 @@ describe('sitemap and robots', () => {
     const xml = await response.text();
     const paths = [...xml.matchAll(/<loc>https:\/\/md3\.io([^<]*)<\/loc>/g)].map(match => match[1]!);
     // Hidden sections (src/shared/visibility.ts) are left out of the sitemap.
-    const expected = ['/', '/get-started/', '/components/', ...(addonsPublic ? ['/addons/'] : []), '/develop/', '/styles/', '/privacy/', '/credits/',
+    const expected = ['/', '/get-started/', '/components/', ...(addonsPublic ? ['/addons/'] : []), '/core/', '/styles/', '/privacy/', '/credits/',
       ...[...componentSlugs.filter(slug => !isHiddenComponent(slug)), ...(addonsPublic ? addonSlugs.filter(isListedAddon) : [])].map(playgroundHref), ...(playgroundPublic ? componentSlugs.map(slug => `/components/${slug}/playground/`) : []), ...docSlugs.map(docHref).filter(href => addonsPublic || !href.startsWith('/addons/')),
       ...(stylesPublic ? stylePages.map(page => page.href) : []), ...(blogPublic ? ['/blog/', ...blogPosts.map(blogHref)] : [])];
     expect([...paths].sort()).toEqual([...new Set(expected)].sort());
@@ -79,7 +79,7 @@ describe('page head', () => {
     }
   });
   test('a front matter description replaces the summary as the meta description', async () => {
-    const html = await (await get('/develop/architecture/')).text();
+    const html = await (await get('/core/architecture/')).text();
     expect(html).toContain('<meta name="description" content="How the material library is built in layers');
   });
 });
@@ -94,7 +94,10 @@ describe('structured data', () => {
     // A guide also has its TechArticle (test/guide-seo.test.ts); the trail is its BreadcrumbList.
     const trail = async (path: string) => jsonLd(await (await get(path)).text()).filter(data => data['@type'] === 'BreadcrumbList').map(data => [data['@type'], data.itemListElement.map((item: { name: string; item: string }) => `${item.name} ${item.item}`)]);
     expect(await trail('/components/button/develop/')).toEqual([['BreadcrumbList', ['Home https://md3.io/', 'Components https://md3.io/components/', 'Buttons: Develop https://md3.io/components/button/develop/']]]);
-    expect(await trail('/develop/theming/')).toEqual([['BreadcrumbList', ['Home https://md3.io/', 'Develop https://md3.io/develop/', 'Theming https://md3.io/develop/theming/']]]);
+    expect(await trail('/core/theming/')).toEqual([['BreadcrumbList', ['Home https://md3.io/', 'Core https://md3.io/core/', 'Theming https://md3.io/core/theming/']]]);
+    // A Core page in a group has the group between: Architecture for the factories.
+    expect(await trail('/core/architecture/factory/')).toEqual([['BreadcrumbList', ['Home https://md3.io/', 'Core https://md3.io/core/', 'Architecture https://md3.io/core/architecture/', 'Factory https://md3.io/core/architecture/factory/']]]);
+    expect(await trail('/get-started/stylesheets/')).toEqual([['BreadcrumbList', ['Home https://md3.io/', 'Get started https://md3.io/get-started/', 'Stylesheets https://md3.io/get-started/stylesheets/']]]);
     expect(await trail('/components/switch/')).toEqual([['BreadcrumbList', ['Home https://md3.io/', 'Components https://md3.io/components/', 'Switch https://md3.io/components/switch/']]]);
     expect(await trail('/styles/color/')).toEqual([['BreadcrumbList', ['Home https://md3.io/', 'Styles https://md3.io/styles/', 'Color https://md3.io/styles/color/']]]);
   });

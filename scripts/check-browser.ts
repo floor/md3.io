@@ -227,7 +227,7 @@ try {
     for (const route of ['styles/workbench/', 'styles/color-lab/', 'components/menu/develop/', '']) {
       await themedPage.goto(`${base}${route}`);
       await themedPage.waitForTimeout(400);
-      if (route.endsWith('/develop/')) {
+      if (route.endsWith('/core/')) {
         // Wait for the search result and its real selected state before measuring it.
         await themedPage.locator('#search-trigger').click();
         const dialog = themedPage.locator('#search-dialog');
@@ -411,7 +411,7 @@ try {
     { name: 'home', path: '' },
     { name: 'playground', path: 'components/button/playground/' },
     { name: 'catalog', path: 'components/' },
-    { name: 'docs', path: 'develop/frameworks/' },
+    { name: 'docs', path: 'get-started/frameworks/' },
     { name: 'styles', path: 'styles/' },
     { name: 'colour-lab', path: 'styles/color-lab/' },
     { name: 'themes', path: 'styles/themes/' },
@@ -490,19 +490,19 @@ try {
 
   await page.goto(`${base}components/button/playground/`);
   await page.setViewportSize({ width: 599, height: 900 });
-  await bar.getByRole('link', { name: 'Develop', exact: true }).focus();
+  await bar.getByRole('link', { name: 'Core', exact: true }).focus();
   await page.setViewportSize({ width: 600, height: 900 });
   // The rail's links live in m-navigation-rail's shadow root: follow focus into it.
   await page.waitForFunction(() => {
     let active = document.activeElement;
     while (active?.shadowRoot?.activeElement) active = active.shadowRoot.activeElement;
-    return !!active?.closest('a[href="/develop/"]') && !!document.getElementById('site-primary-rail')?.contains((active.getRootNode() as ShadowRoot).host ?? active);
+    return !!active?.closest('a[href="/core/"]') && !!document.getElementById('site-primary-rail')?.contains((active.getRootNode() as ShadowRoot).host ?? active);
   });
   await page.setViewportSize({ width: 599, height: 900 });
-  await page.waitForFunction(() => document.activeElement === document.querySelector('#site-primary-bar a[href="/develop/"]'));
+  await page.waitForFunction(() => document.activeElement === document.querySelector('#site-primary-bar a[href="/core/"]'));
 
   await page.setViewportSize({ width: 1200, height: 900 });
-  await page.goto(`${base}develop/frameworks/react/`);
+  await page.goto(`${base}get-started/frameworks/react/`);
   const tocLink = page.locator('.doc-toc a[href^="#"]:visible').first();
   const headingId = (await tocLink.getAttribute('href'))!.slice(1);
   await tocLink.focus();
@@ -609,7 +609,7 @@ try {
     })));
     assert(blocks.length > 0 && blocks.every(block => block.focusable && /code$/i.test(block.name)),
       `${route} at ${width}: a code block is not a named focusable group (${JSON.stringify(blocks.slice(0, 3))})`);
-    if (width === 360 && route.includes('/develop/')) {
+    if (width === 360 && route.includes('/core/')) {
       const first = page.locator('.md pre').first();
       await first.focus();
       assert(await first.evaluate(pre => document.activeElement === pre), 'A code block did not take keyboard focus');
@@ -666,8 +666,8 @@ try {
   await switchView(true);
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Mobile code view overflows the page');
   await page.screenshot({ animations: 'disabled', path: `${output}/button-code-mobile.png`, fullPage: true });
-  await page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Develop', exact: true }).click();
-  await page.getByRole('heading', { name: 'Develop', exact: true }).waitFor();
+  await page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Core', exact: true }).click();
+  await page.getByRole('heading', { name: 'Core', exact: true }).waitFor();
   await page.goto(base);
   await page.screenshot({ animations: 'disabled', path: `${output}/home-mobile.png`, fullPage: true });
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Mobile landing overflows');

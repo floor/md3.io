@@ -13,12 +13,12 @@ import { resolve, extname, sep } from 'node:path';
 import { DAY_CACHE, IMMUTABLE_CACHE, SHORT_CACHE, isImmutableAsset, isStockThemeSheet, loadAssetManifest } from './src/server/assets';
 import { rewriteLocalPhotos } from './src/server/photos';
 import { HtmlCache, htmlCacheKey, isCacheableHtmlResponse } from './src/server/html-cache';
-import { root, componentName, documentMeta, docHref, guideAt, movedDoc, docSlugs, guideGroups, isGuide, renderDocument, renderInstall, developDrawer, developOrder, developOverviewGroups, stylesGuides, isStylesGuide, frameworkCards, frameworkGuides, frameworkGuideHref, frameworksPath, frameworkNavigationBoot } from './src/server/content';
+import { root, componentName, documentMeta, docHref, guideAt, movedDoc, movedGuide, docSlugs, guideGroups, isGuide, renderDocument, renderInstall, coreDrawer, coreOrder, coreOverview, coreOverviewGroups, startDrawer, stylesGuides, isStylesGuide, frameworkCards, frameworkGuides, frameworkGuideHref, frameworksPath, frameworkNavigationBoot } from './src/server/content';
 import { themes } from './src/shared/button';
 import { SCENE_WIDTH } from './src/shared/hero-scene';
 import { components, componentDeprecations, componentIcons, componentSlugs, isComponent } from './src/shared/components';
 import { addons, addonSlugs, addonsPublic, isAddon, isListedAddon, playgroundHref, retiredAddons, upcomingAddons } from './src/shared/addons';
-import { blogPublic, componentSpecsPublic, isBlogPath, isHiddenComponent, isHiddenPath, playgroundPublic, scaffoldPublic, stylesPublic, specsPublic } from './src/shared/visibility';
+import { blogPublic, componentSpecsPublic, isBlogPath, isHiddenComponent, isHiddenPath, playgroundPublic, stylesPublic, specsPublic } from './src/shared/visibility';
 import { specsComponent, specsCoverage, specsCoverageRows, specsIndex, specsList, specsRows, specsSummary, specsVersions, loadMatrix } from './src/server/specs';
 import { handleSpecsApi } from './src/server/specs-api';
 import { isComposeShown } from './src/server/specs-tokens';
@@ -233,9 +233,10 @@ const hinted = (body: string, status: number, headers: Record<string, string>) =
 const html = (body: string, status = 200) => hinted(versionAssets(withLiveReload(rewriteLocalPhotos(externalLinksInNewTab(drawPatterns(body))))), status, { ...commonHeaders, 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': status >= 400 ? 'no-store' : SHORT_CACHE });
 // Previews are pages inside pages: never a search result of their own.
 const internalHtml = (body: string) => hinted(versionAssets(rewriteLocalPhotos(externalLinksInNewTab(body))), 200, { ...commonHeaders, 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex', 'Cache-Control': SHORT_CACHE });
-const playgroundDirectory = componentDirectory(componentSlugs.filter(slug => !isHiddenComponent(slug)).map(slug => ({
+// The scaffold is a Core guide (the owner, 2026-12-22); Components still lists it, at that address.
+const playgroundDirectory = componentDirectory([...componentSlugs.filter(slug => !isHiddenComponent(slug)).map(slug => ({
   slug, name: components[slug].name, href: `/components/${slug}/`,
-})));
+})), { slug: 'scaffold' as const, name: components.scaffold.name, href: docHref('scaffold') }]);
 // Only the listed add-ons: the overview, its drawer and its pager (src/shared/visibility.ts).
 const addonEntries = addonSlugs.filter(isListedAddon).map(slug => ({ slug, name: addons[slug].name, href: playgroundHref(slug) }))
   .sort((a, b) => a.name.localeCompare(b.name, 'en'));
@@ -245,7 +246,7 @@ const addonDirectory = { entries: addonEntries, sections: [{ id: 'addons', name:
 function page(path: string, title: string, description: string, template: string, data: Record<string, unknown> = {}, status = 200) {
   const preview = previewContext.getStore() ?? null;
   const isStylesDoc = isStylesGuide(path);
-  const isDocs = path.startsWith('/develop/');
+  const isCore = path.startsWith('/core/');
   const isStart = path.startsWith(GET_STARTED_HREF);
   const isStyles = path.startsWith('/styles/');
   const isHome = path === '/';
@@ -254,19 +255,19 @@ function page(path: string, title: string, description: string, template: string
   const isComponents = isCatalog || isComponentDetail;
   const isAddons = path.startsWith('/addons/');
   const directory = isAddons ? addonDirectory : playgroundDirectory;
-  const sidebar = isStart ? [] : isDocs ? developDrawer : isStyles ? (isHiddenPath(path) ? reviewDrawer : stylesDrawer) : [];
+  const sidebar = isStart ? startDrawer : isCore ? coreDrawer : isStyles ? (isHiddenPath(path) ? reviewDrawer : stylesDrawer) : [];
   const isBlogList = blogPublic && path === '/blog/';
   const guide = frameworkGuides.find(item => frameworkGuideHref(item) === path);
   const guideSlug = guideAt(path);
   const pager = status !== 200 ? ''
     : isComponents ? pagerHtml(isAddons ? addonsOrder : componentsOrder, path, true)
-    // Get started leads on as the rail does: back to Home, on to Develop, so its two pages never show one link twice (the owner, 2026-12-22).
-    : isStart ? pagerHtml([{ name: 'Home', href: '/' }, ...startReadingOrder, { name: 'Develop overview', href: '/develop/' }], path)
+    // Get started leads on as the rail does: back to Home, on to Core, so its pages never show one link twice (the owner, 2026-12-22).
+    : isStart ? pagerHtml([{ name: 'Home', href: '/' }, ...startReadingOrder, coreOverview], path)
     // Every Styles page, sub-pages and review pages included, as the components (the owner, 2026-12-19).
     // A page off the menu (Color, Workbench, Colour Lab) reads among its review siblings.
     : isStyles ? (isHiddenPath(path) ? '' : pagerHtml(readingOrder, path, true)) || pagerHtml(reviewReadingOrder, path, true)
-    // Specs reads its three tabs in order, between Develop and Styles, its neighbours in the rail (the owner, 2026-12-22).
-    : specsTabs.some(tab => tab.href === path) ? pagerHtml([{ name: 'Develop overview', href: '/develop/' }, ...specsTabs.map(tab => ({ name: tab.id === 'overview' ? 'Specs' : tab.label, href: tab.href })), { name: 'Styles overview', href: '/styles/' }], path)
+    // Specs reads its three tabs in order, between Core and Styles, its neighbours in the rail (the owner, 2026-12-22).
+    : specsTabs.some(tab => tab.href === path) ? pagerHtml([coreOverview, ...specsTabs.map(tab => ({ name: tab.id === 'overview' ? 'Specs' : tab.label, href: tab.href })), { name: 'Styles overview', href: '/styles/' }], path)
     // Home leads on as the rail does: back to Blog, its last destination, on to Get started (the owner, 2026-12-22).
     : isHome ? pagerHtml([{ name: 'Blog', href: '/blog/' }, { name: 'Home', href: '/' }, { name: 'Get started', href: GET_STARTED_HREF }], path)
     // The blog and its posts read in a loop, the latest post first (the owner, 2026-12-22).
@@ -279,8 +280,8 @@ function page(path: string, title: string, description: string, template: string
       : renderSectionDrawer(path.replace(/(?:develop|accessibility|specs)\/$/, ''), 'Component list', componentDrawerEntries(playgroundDirectory.entries))
     : '';
   const onThisPage = renderOnThisPage({ path, title: typeof data.title === 'string' ? data.title : title.replace(/ — material$/, ''), toc: data.toc as ContentsItem[] | undefined, tocs: data.tocs as { framework: string; items: ContentsItem[] }[] | undefined, component: isComponentDetail || path === '/specs/' });
-  const content = eta.render(template, { ...data, preview, onThisPage, path, isStart, isCatalog, isAddons, icon, playgroundHref, linkable: (slug: string) => addonsPublic || !isAddon(slug), groups: isBlogList ? blogGroups() : path === '/styles/' ? stylesGroups : path === frameworksPath ? [{ label: 'Framework guides', items: frameworkCards }] : developOverviewGroups, components, componentDeprecations, playgroundDirectory: directory, componentDrawer, pager });
-  const section = isStart ? 'Get started' : isDocs ? 'Develop' : isStyles ? 'Styles' : isAddons ? 'Add-ons' : path.startsWith('/specs/') ? 'Specs' : blogPublic && isBlogPath(path) ? 'Blog' : isComponents ? 'Components' : '';
+  const content = eta.render(template, { ...data, preview, onThisPage, path, isStart, isCatalog, isAddons, icon, playgroundHref, linkable: (slug: string) => addonsPublic || !isAddon(slug), groups: isBlogList ? blogGroups() : path === '/styles/' ? stylesGroups : path === frameworksPath ? [{ label: 'Framework guides', items: frameworkCards }] : coreOverviewGroups, components, componentDeprecations, playgroundDirectory: directory, componentDrawer, pager });
+  const section = isStart ? 'Get started' : isCore ? 'Core' : isStyles ? 'Styles' : isAddons ? 'Add-ons' : path.startsWith('/specs/') ? 'Specs' : blogPublic && isBlogPath(path) ? 'Blog' : isComponents ? 'Components' : '';
   const sectionDrawer = sidebar.length ? renderSectionDrawer(path, `${section} links`, sidebar) : '';
   // From 1600px the page's own section is docked beside the rail on arrival. It comes drawn, so it is there before any
   // script (the owner, 2026-12-17: the drawer showed late on reload); the CSS shows it only docked, and
@@ -330,7 +331,7 @@ const stylesDrawer = [...stylesItems.map(item => item.href === '/styles/shape/' 
 // A hidden page lists its siblings, for review; nothing public links to them.
 const reviewDrawer = [{ name: 'Styles overview', href: '/styles/' }, ...stylesGuides, ...stylePages.map(({ name, href }) => href === '/styles/shape/' ? shapeDrawer() : { name, href })];
 const stylesGroups = [...(stylesGuides.length ? [{ label: 'Guides', items: stylesGuides }] : []), ...(stylesPublic ? [{ label: 'To review', items: reviewPages.map(({ name, href, description }) => ({ slug: href, name, href, summary: description })) }] : [])];
-// Get started has an overview; its three introductory guides retain their addresses.
+// Get started has an overview, then its guides in its drawer's order.
 const startHref = GET_STARTED_HREF;
 const startItems = guideGroups[0]!.items;
 const startLines: Record<string, string> = {
@@ -408,7 +409,7 @@ const resolveComponentSlug = (slug: string): string | null => {
 };
 const M3_TABS = new Set(['guidelines', 'specs', 'accessibility', 'overview', 'develop']);
 const componentRedirect = (path: string): string | null => {
-  if (path === '/components/web-components/') return '/develop/web-components/';
+  if (path === '/components/web-components/') return docHref('web-components');
   const match = /^\/components\/([a-z-]+)\/(.*)$/.exec(path);
   if (!match) return null;
   const rawSlug = match[1]!;
@@ -488,8 +489,9 @@ const withFrameworkChips = (document: ReturnType<typeof renderDocument>) => {
 // M3's names and order (the owner, 2026-12-01: "the same naming and structures").
 const primaryDestinations: { label: string; href: string; icon: string; selectedIcon?: string }[] = [
   { label: 'Get started', href: startHref, icon: 'apps' },
-  { label: 'Develop', href: '/develop/', icon: 'code' },
-  // The owner, 2026-12-06: Specs in the rail, shown only under `bun run dev` while the pages are reviewed; after Develop,
+  // Core replaces Develop (the owner, 2026-12-22): the library's own systems; a cube, Material Symbols' deployed_code.
+  { label: 'Core', href: '/core/', icon: 'deployed_code' },
+  // The owner, 2026-12-06: Specs in the rail, shown only under `bun run dev` while the pages are reviewed; after Core,
   // with m3.material.io's Specs icon (style, on https://m3.material.io/components/buttons/specs, read 2026-12-06).
   ...(specsPublic ? [{ label: 'Specs', href: '/specs/', icon: 'style', selectedIcon: 'style-fill' }] : []),
   // Filled when selected, as Components (the owner, 2026-12-11).
@@ -525,7 +527,8 @@ function railSections(): string {
   const sections: Record<string, { label: string; rows: string }> = {
     '/components/': { label: 'Component list', rows: drawerItems(componentDrawerEntries(playgroundDirectory.entries)) },
     '/styles/': { label: 'Styles links', rows: drawerItems(stylesDrawer) },
-    '/develop/': { label: 'Develop links', rows: drawerItems(developDrawer) },
+    '/get-started/': { label: 'Get started links', rows: drawerItems(startDrawer) },
+    '/core/': { label: 'Core links', rows: drawerItems(coreDrawer) },
   };
   if (addonsPublic) sections['/addons/'] = { label: 'Add-ons list', rows: drawerItems([{ name: 'Add-ons overview', href: '/addons/' }, ...addonEntries]) };
   // Safe inside a script element: no "</script" can survive the escape.
@@ -535,6 +538,8 @@ let railHrefs: Set<string> | undefined;
 const railSectionHrefs = (): Set<string> => railHrefs ??= new Set(Object.keys(JSON.parse(railSections()) as Record<string, unknown>));
 /** The components overview, then every component in the drawer's order: a loop. */
 const componentsOrder: PagerItem[] = [{ name: 'Components overview', href: '/components/' }, ...playgroundDirectory.entries.flatMap(entry => 'items' in entry ? entry.items : [entry])
+  // The scaffold reads in Core, where its address is.
+  .filter(({ href }) => href.startsWith('/components/'))
   // Each component's tabs in turn: "Button: Develop".
   .flatMap(({ name, slug }) => componentTabs(slug).map(tab => ({ name: tab === 'overview' ? name : `${name}: ${componentTabLabels[tab]}`, href: componentTabHref(slug, tab) })))]
   .map(({ name, href }) => ({ name, href, section: 'Components' }));
@@ -548,7 +553,7 @@ const stylesOrder = (entries: { name: string; href: string; items?: { name: stri
   .flatMap(entry => entry.href === '/styles/patterns/' ? patternsOrder() : [{ name: entry.name, href: entry.href }, ...(entry.items ?? []).map(item => ({ name: `${entry.name}: ${item.name}`, href: item.href }))])
   .map(item => ({ ...item, section: 'Styles' }));
 const readingOrder: PagerItem[] = [
-  ...developOrder.map(item => ({ ...item, section: 'Develop' })),
+  ...coreOrder.map(item => ({ ...item, section: 'Core' })),
   ...stylesOrder(stylesDrawer),
 ];
 // A hidden page reads among its review siblings, as its drawer lists them.
@@ -666,7 +671,10 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
   // fragment, and a framework asked of the old Frameworks page is in the new address.
   // A retired add-on's pages, every tab, move to the Add-ons overview (src/shared/addons.ts).
   if (retiredAddons.has(/^\/addons\/([a-z-]+)\//.exec(path)?.[1] ?? '')) return new Response(null, { status: 301, headers: { ...commonHeaders, Location: '/addons/' } });
-  const moved = movedDoc(path, url.searchParams.get('framework'));
+  // Develop's pages went to Core and Get started (the owner, 2026-12-22): every old address answers 301, once, query kept.
+  // The old combined Frameworks page's ?framework= goes straight to that framework's guide.
+  const formerFrameworks = movedGuide(path) === frameworksPath ? frameworkGuides.find(guide => guide.id === url.searchParams.get('framework')) : undefined;
+  const moved = movedDoc(path, url.searchParams.get('framework')) ?? (formerFrameworks ? frameworkGuideHref(formerFrameworks) : movedGuide(path));
   if (moved) {
     const query = new URLSearchParams(url.search);
     if (moved === frameworksPath || frameworkGuides.some(guide => frameworkGuideHref(guide) === moved)) query.delete('framework');
@@ -692,11 +700,6 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
   if (path === '/get-started.md') response = text(request.method === 'HEAD' ? null : getStartedMarkdown(), 'text/markdown');
   else if (path === GET_STARTED_HREF) response = page(path, 'Get started — material', 'Install material, choose your framework and theme the components. APIs, measured bundle sizes and implementation guides.', 'get-started', { html: getStartedHtml(homeInstall(), icon) });
   else if (path === '/') response = page(path, 'material — Material Design for the web', 'Material Design 3 components in TypeScript. Explore the components, make them your own, and bring them to any web project.', 'homepage', { install: heroInstall(), releaseSwitch: heroReleaseToolbar(), homeCode: homeCode(), frameworkLogos: Object.fromEntries(FRAMEWORKS.map(({ id }) => [id, frameworkLogo(id)])), expressiveCards: ['button-group', 'split-button', 'fab-menu', 'loading-indicator', 'toolbar', 'progress', 'carousel', 'datepicker'].map(slug => catalogCard(slug as Parameters<typeof catalogCard>[0], playgroundHref(slug), false)).concat(scrollTimePickerCard()), shaking: treeShaking(Object.fromEntries(componentSlugs.map(slug => [slug, components[slug].name])), [['Actions', ['button', 'fab']], ['Selection & input', ['checkbox', 'text-field']], ['Navigation', ['tabs', 'navigation-bar']], ['Containment', ['card', 'dialog']], ['Communication', ['snackbar', 'tooltip']]]) });
-  // Theming moved to Develop (the owner, 2026-12-22): its Styles addresses answer 301, once, query kept
-  // (test/published-urls.test.ts; src/shared/visibility.ts keeps them public so the 301 answers).
-  else if (path === '/styles/theming/' || path === '/styles/theming.md') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: (path.endsWith('.md') ? '/develop/theming.md' : '/develop/theming/') + url.search } });
-  // The scaffold's guide became its component page (2026-12-06): the guide's addresses answer 301 to its Develop tab.
-  else if (scaffoldPublic && (path === '/develop/scaffold/' || path === '/develop/scaffold.md')) response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: path.endsWith('.md') ? '/components/scaffold/develop.md' : '/components/scaffold/develop/' } });
   else if (path === '/components/top-app-bar/' || path === '/preview/top-app-bar/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: path.replace('top-app-bar', 'app-bar') + url.search } });
   else if (path === '/components/drawer/' || path === '/preview/drawer/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: path.replace('/drawer/', '/navigation-drawer/') + url.search } });
   // Bottom app bar left the site for Toolbar; its published URLs keep working.
@@ -810,7 +813,7 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
   }
   else if (path === '/privacy/') response = page(path, 'Privacy — material', 'How md3.io counts visits, what it keeps in your browser, and how to reach us.', 'privacy');
   else if (path === '/credits/') response = page(path, 'Credits — material', 'The design system, fonts and icons md3.io and the material library build on.', 'credits');
-  else if (path === '/develop/') response = page(path, 'Develop — material', 'Guides to Material Design 3 on the web: architecture, frameworks, server rendering, layout and upgrading.', 'docs', { docCard });
+  else if (path === '/core/') response = page(path, 'Core — material', 'The material library\'s own systems: the scaffold and its layouts, the architecture behind the factories and elements, server rendering and theming.', 'docs', { docCard, coreIndex: true });
   else if (path === '/components/textfield/' || path === '/preview/textfield/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: `${path.replace('textfield', 'text-field')}${url.search}` } });
   else if (componentTabMatch && isComponent(componentTabMatch[1]!) && inSection(componentTabMatch[1]!) && componentTabs(componentTabMatch[1]!).includes(componentTabMatch[2] as ComponentTab)) {
     const slug = componentTabMatch[1]!;

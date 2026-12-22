@@ -1,4 +1,4 @@
-import { GET_STARTED_HREF, START_GUIDES, getStartedSections } from './get-started';
+import { GET_STARTED_HREF, getStartedSections } from './get-started';
 // Site search: one MiniSearch index over the components, the docs and the
 // examples, built once when the server starts. GET /api/search?q= reads it.
 //
@@ -10,9 +10,9 @@ import { GET_STARTED_HREF, START_GUIDES, getStartedSections } from './get-starte
 import MiniSearch, { type SearchResult as Hit } from 'minisearch';
 import { Marked, type Token } from 'marked';
 import { componentFamilyOf } from './component-directory';
-import { componentName, isGuide, docSlugs, documentSource, headingIds, docHref, isStylesGuide, developOrder } from './content';
-/** Develop's reading order: the earlier of two guides is the more primary. */
-const readingOrder = new Map(developOrder.map((item, index) => [item.href, index]));
+import { componentName, isGuide, docSlugs, documentSource, headingIds, docHref, isStylesGuide, isStartGuide, coreOrder, startOrder } from './content';
+/** The guides' reading order, Get started's then Core's: the earlier of two guides is the more primary. */
+const readingOrder = new Map([...startOrder, ...coreOrder].map((item, index) => [item.href, index]));
 const orderOf = (page: string) => readingOrder.get(page) ?? Infinity;
 import { elementMeta } from './elements-meta';
 import { isHiddenComponent } from '../shared/visibility';
@@ -24,7 +24,8 @@ import { stylePages } from './styles';
 import { colorGroups, shapeScale, typescale } from './tokens';
 import { themes } from '../shared/button';
 
-export const SECTIONS = ['Components', 'Add-ons', 'Styles', 'Develop', 'Get started', 'Why material'] as const;
+// Develop is a component's tab (its API), no longer a rail section: Core holds the guides (the owner, 2026-12-22).
+export const SECTIONS = ['Components', 'Add-ons', 'Styles', 'Core', 'Develop', 'Get started', 'Why material'] as const;
 type Section = (typeof SECTIONS)[number];
 
 interface IndexDocument {
@@ -135,7 +136,7 @@ function docDocuments(): IndexDocument[] {
     }
     const intro = plainText(sections[0]!.text.join('\n'));
     return sections.map(({ heading, id, text }, index): IndexDocument => ({
-      id: `docs:${slug}${id ? `#${id}` : ''}`, section: START_GUIDES.includes(slug) ? 'Get started' : slug === 'why-material' ? 'Why material' : isStylesGuide(docHref(slug)) ? 'Styles' : 'Develop', title: index ? '' : title, heading, group,
+      id: `docs:${slug}${id ? `#${id}` : ''}`, section: isStartGuide(slug) ? 'Get started' : slug === 'why-material' ? 'Why material' : isStylesGuide(docHref(slug)) ? 'Styles' : isGuide(slug) ? 'Core' : 'Develop', title: index ? '' : title, heading, group,
       description: index ? '' : intro.slice(0, 200), tags: '', api: '',
       body: plainText(text.join('\n')), url: url(id), page,
     }));

@@ -33,9 +33,9 @@ describe('section drawer expand-all / collapse-all', () => {
     expect(withGroups).toContain('text="Expand all"');
     expect(withGroups.indexOf('</m-drawer>')).toBeLessThan(withGroups.indexOf('site-drawer__expand-all'));
 
-    const flat = renderSectionDrawer('/develop/', 'Develop links', [
-      { name: 'Develop overview', href: '/develop/' },
-      { name: 'Installation', href: '/develop/installation/' },
+    const flat = renderSectionDrawer('/core/', 'Core links', [
+      { name: 'Core overview', href: '/core/' },
+      { name: 'Theming', href: '/core/theming/' },
     ]);
     expect(flat).not.toContain('site-drawer-wrap');
     expect(flat).not.toContain('site-drawer__expand-all');

@@ -41,13 +41,23 @@ describe('published URLs', () => {
       expect((await at(to)).status, `${path} -> ${to}`).toBe(200);
     }
     for (const [from, to] of [
-      ['/docs/', '/develop/'], ['/docs/theming/?x=1', '/develop/theming/?x=1'], ['/docs/stylesheets/', '/develop/stylesheets/'],
+      ['/docs/', '/core/'], ['/docs/theming/?x=1', '/core/theming/?x=1'], ['/docs/stylesheets/', '/get-started/stylesheets/'],
       ['/docs/getting-started/', '/get-started/installation/'], ['/docs/why-material/', '/why/'],
-      ['/docs/components/getting-started/', '/get-started/installation/'], ['/docs/frameworks/?framework=html&x=1', '/develop/web-components/?x=1'],
-      ['/docs/components/drawer/', '/components/navigation-drawer/develop/'], ['/docs/theming.md', '/develop/theming.md'],
+      ['/docs/components/getting-started/', '/get-started/installation/'], ['/docs/frameworks/?framework=html&x=1', '/core/architecture/web-components/?x=1'],
+      ['/docs/components/drawer/', '/components/navigation-drawer/develop/'], ['/docs/theming.md', '/core/theming.md'],
     ]) expect((await at(from!)).headers.get('Location'), from).toBe(to!);
-    // Theming moved from Styles to Develop (2026-12-22): its old addresses move once, query kept.
-    for (const [from, to] of [['/styles/theming/', '/develop/theming/'], ['/styles/theming/?x=1', '/develop/theming/?x=1'], ['/styles/theming.md', '/develop/theming.md']]) {
+    // Develop left the rail for Core and Get started, and Theming, once in Styles, is in Core (2026-12-22):
+    // each old address moves once, query kept, a Markdown twin to its twin.
+    for (const [from, to] of [
+      ['/styles/theming/', '/core/theming/'], ['/styles/theming/?x=1', '/core/theming/?x=1'], ['/styles/theming.md', '/core/theming.md'],
+      ['/develop/', '/core/'], ['/develop/theming/', '/core/theming/'], ['/develop/architecture/', '/core/architecture/'],
+      ['/develop/factory/', '/core/architecture/factory/'], ['/develop/web-components/?x=1', '/core/architecture/web-components/?x=1'],
+      ['/develop/server-rendering.md', '/core/architecture/server-rendering.md'], ['/develop/scaffold/', '/core/layout/scaffold/'],
+      ['/develop/frameworks/', '/get-started/frameworks/'], ['/develop/frameworks/react/', '/get-started/frameworks/react/'],
+      ['/develop/frameworks/?framework=vue', '/get-started/frameworks/vue/'], ['/develop/stylesheets/', '/get-started/stylesheets/'],
+      ['/develop/bundle-size.md', '/get-started/bundle-size.md'], ['/develop/upgrading/', '/get-started/upgrading/'],
+      ['/components/scaffold/', '/core/layout/scaffold/'], ['/components/scaffold/develop.md', '/core/layout/scaffold.md'],
+    ]) {
       const moved = await at(from!);
       expect(moved.status, from).toBe(301);
       expect(moved.headers.get('Location'), from).toBe(to!);
@@ -60,9 +70,9 @@ describe('published URLs', () => {
     // The old Theming address must answer its 301 while Styles' other pages stay hidden.
     expect(isHiddenPath('/styles/theming/#dark-mode')).toBe(false);
     expect(isHiddenPath('/styles/theming/?x=1#dark-mode')).toBe(false);
-    expect(isHiddenPath('/develop/theming/#dark-mode')).toBe(false);
+    expect(isHiddenPath('/core/theming/#dark-mode')).toBe(false);
     expect(isHiddenPath('/styles/color/#primary')).toBe(true);
-    expect(await (await handleRequest(new Request('http://localhost/develop/tailwind/'))).text()).toContain('href="/develop/theming/#dark-mode"');
+    expect(await (await handleRequest(new Request('http://localhost/get-started/tailwind/'))).text()).toContain('href="/core/theming/#dark-mode"');
   });
 
   test('every sitemap path is in the list', () => {

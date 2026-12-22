@@ -26,9 +26,9 @@ const fixedRoutes = [
   ['get-started', '/get-started/'],
   ['why-material', '/why/'],
   ['installation', '/get-started/installation/'],
-  ['upgrading', '/develop/upgrading/'],
-  ['documentation', '/develop/'],
-  ['guide', '/develop/frameworks/'],
+  ['upgrading', '/get-started/upgrading/'],
+  ['documentation', '/core/'],
+  ['guide', '/get-started/frameworks/'],
   ['api-reference', '/components/button/develop/'],
   ['privacy', '/privacy/'],
   ['credits', '/credits/'],
@@ -162,7 +162,7 @@ async function checkOverlays(page: Page, captures: string, width: number) {
     await open.press('Enter');
     const rail = page.getByRole('dialog', { name: 'Navigation', exact: true });
     await rail.waitFor();
-    assert.match(await rail.ariaSnapshot(), /button "Close navigation"[\s\S]*navigation "Primary navigation"[\s\S]*link "Develop"/);
+    assert.match(await rail.ariaSnapshot(), /button "Close navigation"[\s\S]*navigation "Primary navigation"[\s\S]*link "Core"/);
     await checkTargets(page, `${width}px rail open`);
     await capture('open-rail');
     await page.keyboard.press('Escape');
@@ -180,7 +180,7 @@ export async function checkPageLayout(browser: Browser, base: string, output: st
     ...stylePages.map(({ href }) => ({ name: href.replace(/^\/|\/$/g, '').replaceAll('/', '-'), path: href })),
   ];
   // Hidden sections (src/shared/visibility.ts) have no navigation entry.
-  const destinations = ['/get-started/', '/develop/', '/styles/', '/components/', ...(addonsPublic ? ['/addons/'] : []), ...(blogPublic ? ['/blog/'] : [])];
+  const destinations = ['/get-started/', '/core/', '/styles/', '/components/', ...(addonsPublic ? ['/addons/'] : []), ...(blogPublic ? ['/blog/'] : [])];
   const measurements: { viewport: typeof viewports[number]; path: string; cold: Geometry; settled: Geometry; delayed: { fonts: number; scripts: number } }[] = [];
   const context = await browser.newContext({ hasTouch: true, reducedMotion: 'reduce', deviceScaleFactor: 1 });
   try {
@@ -266,9 +266,9 @@ export async function checkPageLayout(browser: Browser, base: string, output: st
           if (entry.name === 'component-playground') {
             assert.equal(await page.getByRole('textbox', { name: 'Text', exact: true }).inputValue(), 'Phone and resize', label);
           }
-          const destination = nav.getByRole('link', { name: 'Develop', exact: true });
+          const destination = nav.getByRole('link', { name: 'Core', exact: true });
           await destination.click();
-          await page.waitForURL(url('/develop/'));
+          await page.waitForURL(url('/core/'));
           assert.deepEqual(errors, [], label);
         } finally {
           pending.resolve();

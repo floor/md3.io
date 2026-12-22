@@ -9,7 +9,7 @@ describe('Lighthouse budget', () => {
     const listed = sitemapPages().map(page => page.path);
     const pages = budgetPages(listed);
     const overviews = listed.filter(path => /^\/components\/[^/]+\/$/.test(path));
-    expect(pages.slice(0, 5)).toEqual(['/', '/components/', '/get-started/', '/develop/', '/styles/']);
+    expect(pages.slice(0, 5)).toEqual(['/', '/components/', '/get-started/', '/core/', '/styles/']);
     expect(overviews.length).toBeGreaterThan(10);
     expect(pages.slice(5)).toEqual(overviews);
     expect(pages).not.toContain('/privacy/');

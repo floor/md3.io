@@ -1,4 +1,4 @@
-export const frameworksPath = '/develop/frameworks/';
+export const frameworksPath = '/get-started/frameworks/';
 
 export interface FrameworkBookmarkGuide {
   id: string;

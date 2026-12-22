@@ -22,11 +22,11 @@ describe('component slug and web-components 301 redirects', () => {
     }
   });
 
-  test('redirects /components/web-components/ to /develop/web-components/', async () => {
+  test('redirects /components/web-components/ to /core/architecture/web-components/', async () => {
     const response = await get('/components/web-components/');
     expect(response.status).toBe(301);
-    expect(response.headers.get('Location')).toBe('/develop/web-components/');
-    const target = await get('/develop/web-components/');
+    expect(response.headers.get('Location')).toBe('/core/architecture/web-components/');
+    const target = await get('/core/architecture/web-components/');
     expect(target.status).toBe(200);
   });
 

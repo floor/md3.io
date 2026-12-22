@@ -6,7 +6,7 @@ import { handleRequest } from '../server';
 
 const PAGES = [
   { path: '/components/scroll-fields/', current: 'Scroll fields' },
-  { path: '/develop/', current: null },
+  { path: '/core/', current: null },
 ];
 
 const server = Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: handleRequest });

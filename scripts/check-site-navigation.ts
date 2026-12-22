@@ -15,12 +15,16 @@ const output = resolve(import.meta.dir, '../analysis/browser/site-navigation');
 await mkdir(output, { recursive: true });
 const url = (path: string) => new URL(path, server.url).href;
 // Hidden sections (src/shared/visibility.ts) have no navigation entry.
-const destinations = ['Get started', 'Develop', 'Styles', 'Components', ...(addonsPublic ? ['Add-ons'] : []), ...(blogPublic ? ['Blog'] : [])];
+const destinations = ['Get started', 'Core', 'Styles', 'Components', ...(addonsPublic ? ['Add-ons'] : []), ...(blogPublic ? ['Blog'] : [])];
 const widths = [360, 390, 412, 700, 840, 1024, 1440];
-const frameworkPaths = ['react', 'vue', 'svelte', 'solid'].map(name => `/develop/frameworks/${name}/`);
-const developLinks = ['/develop/', '/develop/architecture/', '/develop/factory/', '/develop/web-components/', '/develop/server-rendering/', '/develop/events-and-overlays/', '/develop/markup/',
-  '/develop/frameworks/', ...['react', 'vue', 'svelte', 'solid'].map(name => `/develop/frameworks/${name}/`), '/develop/theming/', '/develop/stylesheets/', '/develop/tailwind/', '/develop/scaffold/', '/develop/bundle-size/', '/develop/performance/', '/develop/upgrading/'];
-const developParents = ['Architecture', 'Frameworks', 'Styling', 'Layout'];
+const frameworkPaths = ['react', 'vue', 'svelte', 'solid'].map(name => `/get-started/frameworks/${name}/`);
+// Develop left the rail (the owner, 2026-12-22): Get started holds the guides for a project, Core the library's own.
+const startLinks = ['/get-started/', '/get-started/installation/', '/get-started/frameworks/', ...frameworkPaths, '/get-started/stylesheets/', '/get-started/tailwind/',
+  '/get-started/bundle-size/', '/get-started/performance/', '/get-started/upgrading/'];
+const startParents = ['Frameworks', 'Styling'];
+const coreLinks = ['/core/', '/core/layout/', '/core/layout/scaffold/', '/core/architecture/', '/core/architecture/factory/', '/core/architecture/web-components/',
+  '/core/architecture/server-rendering/', '/core/architecture/events-and-overlays/', '/core/architecture/markup/', '/core/theming/'];
+const coreParents = ['Layout', 'Architecture'];
 const linkNames = (nav: Locator) => nav.getByRole('link').allTextContents();
 const focused = (locator: Locator) => locator.evaluate(node => (node.getRootNode() as Document | ShadowRoot).activeElement === node);
 
@@ -191,8 +195,8 @@ try {
   await deskContext.close();
 
   await size(700);
-  await goto('/develop/');
-  assert.ok(['page', 'location'].includes(String(await nav.getByRole('link', { name: 'Develop', exact: true }).getAttribute('aria-current'))), 'Develop is the current section');
+  await goto('/core/');
+  assert.ok(['page', 'location'].includes(String(await nav.getByRole('link', { name: 'Core', exact: true }).getAttribute('aria-current'))), 'Core is the current section');
   // Below 600px the same dialog is the section navigation, so a resize keeps it open.
   // Follow-up: the focused rail link is hidden there, and focus is lost.
   await showRail();
@@ -200,17 +204,18 @@ try {
   await assertClosedRail();
   const [newPage] = await Promise.all([
     context.waitForEvent('page'),
-    nav.getByRole('link', { name: 'Develop', exact: true }).click({ modifiers: ['ControlOrMeta'] }),
+    nav.getByRole('link', { name: 'Core', exact: true }).click({ modifiers: ['ControlOrMeta'] }),
   ]);
-  await newPage.waitForURL(url('/develop/'));
+  await newPage.waitForURL(url('/core/'));
   await newPage.close();
 
-  // Docs is the guides: a component's documentation is its Develop tab.
+  // The guides are Get started's and Core's: a component's documentation is its Develop tab.
   const sections = [
-    { label: 'Develop', path: '/develop/frameworks/', hrefs: developLinks },
-    { label: 'Styles', path: '/styles/', hrefs: ['/styles/'] },
+    { label: 'Get started', path: '/get-started/frameworks/', hrefs: startLinks, parents: startParents },
+    { label: 'Core', path: '/core/', hrefs: coreLinks, parents: coreParents },
+    { label: 'Styles', path: '/styles/', hrefs: ['/styles/'], parents: [] },
   ];
-  for (const { label, path, hrefs } of sections) for (const width of [...widths, 839]) {
+  for (const { label, path, hrefs, parents } of sections) for (const width of [...widths, 839]) {
     await size(width);
     await goto(path);
     const activeLabel = nav.locator('[aria-current] .site-nav-link__label');
@@ -226,12 +231,14 @@ try {
     await indexLinks.waitFor();
     assert.deepEqual(await indexLinks.locator('a[part~="item"]').evaluateAll(links => links.map(link => link.getAttribute('href'))), hrefs);
     assert.equal(await indexLinks.locator('[aria-current="page"]').getAttribute('href'), path);
-    if (label === 'Develop') {
+    if (parents.length) {
       assert.deepEqual(await indexLinks.locator('button[part~="item-toggle"]').evaluateAll(buttons =>
         buttons.map(button => [button.getAttribute('aria-label'), button.getAttribute('aria-expanded')])),
       // Every group starts open (the owner, 2026-12-05; before, only the current page's group).
-      developParents.map(name => [name, 'true']));
-      assert.equal(await indexLinks.locator('[part~="section"]').count(), 0, 'Develop has disclosure rows and no section headers');
+      parents.map(name => [name, 'true']));
+      assert.equal(await indexLinks.locator('[part~="section"]').count(), 0, `${label} has disclosure rows and no section headers`);
+    }
+    if (label === 'Get started') {
       const framework = indexLinks.getByRole('button', { name: 'Frameworks', exact: true });
       await framework.click();
       assert.equal(await framework.getAttribute('aria-expanded'), 'false');
@@ -244,7 +251,7 @@ try {
     await indexLinks.waitFor({ state: 'hidden' });
   }
 
-  // Get started is a page, including its three guides: no section drawer at any width.
+  // Get started is a section with its guides (the owner, 2026-12-22): its page and each guide have its drawer.
   for (const width of widths) {
     await size(width);
     await goto('/components/button/');
@@ -252,11 +259,10 @@ try {
     await nav.getByRole('link', { name: 'Get started', exact: true }).click();
     await page.waitForURL(url('/get-started/'));
     await page.getByRole('heading', { level: 1, name: 'Get started', exact: true }).waitFor();
-    assert.equal(await page.locator('#section-index').count(), 0, `Get started has no index at ${width}px`);
-    assert.equal(await page.getByRole('navigation', { name: 'Get started links', exact: true }).count(), 0);
+    assert.equal(await page.locator('#section-index').count(), 1, `Get started has its index at ${width}px`);
     for (const path of ['/get-started/installation/']) {
       await goto(path);
-      assert.equal(await page.locator('#section-index').count(), 0, `${path} has no drawer at ${width}px`);
+      assert.equal(await page.locator('#section-index').count(), 1, `${path} has its drawer at ${width}px`);
       // No link back in the page (the owner, 2026-12-03): the navigation holds it.
       assert.equal(await page.locator('.doc-toolbar').getByRole('link', { name: 'Get started', exact: true }).count(), 0, `${path} has no back link`);
       await nav.getByRole('link', { name: 'Get started', exact: true }).click();
@@ -267,8 +273,7 @@ try {
   const startPage = await desktop.newPage();
   await startPage.goto(url('/get-started/'));
   await startPage.getByRole('navigation', { name: 'Primary navigation', exact: true }).getByRole('link', { name: 'Get started', exact: true }).hover();
-  await startPage.waitForTimeout(900);
-  assert.equal(await startPage.locator('.site-rail-drawer[data-open]').count(), 0, 'resting on Get started opens no drawer');
+  await startPage.getByRole('navigation', { name: 'Get started links', exact: true }).waitFor();
   await desktop.close();
 
   if (addonsPublic) for (const width of [390, 1440]) {
@@ -385,7 +390,7 @@ try {
       assert.deepEqual(drawerStyle, listStyle, `${theme} ${mode} matches the real drawer geometry, typescale and colours`);
 
       if (theme === 'spring') continue;
-      for (const width of [700, 1700]) for (const [name, path] of [['component-button', '/components/button/'], ['docs-theming', '/develop/theming/']]) {
+      for (const width of [700, 1700]) for (const [name, path] of [['component-button', '/components/button/'], ['docs-theming', '/core/theming/']]) {
         await themedPage.setViewportSize({ width, height: 900 });
         await themedPage.goto(url(path!));
         await themedPage.evaluate(() => document.fonts.ready);
@@ -415,7 +420,7 @@ try {
   assert.equal(activeFills.size, 3, 'selection follows Baseline, Spring, and Ocean dark');
 
   await size(390);
-  await goto('/develop/theming/');
+  await goto('/core/theming/');
   const skip = page.getByRole('link', { name: 'Skip to content' });
   await skip.press('Enter');
   assert.equal(await focused(page.locator('#content')), true);
@@ -449,8 +454,8 @@ try {
     const primary = staticPage.getByRole('navigation', { name: 'Primary navigation', exact: true });
     assert.equal(await primary.count(), 1);
     assert.deepEqual((await linkNames(primary)).map(name => name.trim()), width < 600 ? destinations : ['Home', ...destinations]);
-    await primary.getByRole('link', { name: 'Develop', exact: true }).click();
-    await staticPage.waitForURL(url('/develop/'));
+    await primary.getByRole('link', { name: 'Core', exact: true }).click();
+    await staticPage.waitForURL(url('/core/'));
   }
   await staticPage.setViewportSize({ width: 1440, height: 900 });
   await staticPage.goto(url('/components/button/'));
@@ -464,13 +469,13 @@ try {
   await staticPage.waitForURL(url('/components/navigation-rail/'));
   for (const width of [390, 700, 1440]) {
     await staticPage.setViewportSize({ width, height: 900 });
-    await staticPage.goto(url('/develop/frameworks/react/'));
+    await staticPage.goto(url('/get-started/frameworks/react/'));
     await staticPage.locator('#section-index > summary').click();
-    const docs = staticPage.getByRole('navigation', { name: 'Develop links', exact: true });
-    assert.deepEqual(await docs.locator('a[part~="item"]').evaluateAll(links => links.map(link => link.getAttribute('href'))), developLinks);
-    assert.equal(await docs.locator('[aria-current="page"]').getAttribute('href'), '/develop/frameworks/react/');
+    const docs = staticPage.getByRole('navigation', { name: 'Get started links', exact: true });
+    assert.deepEqual(await docs.locator('a[part~="item"]').evaluateAll(links => links.map(link => link.getAttribute('href'))), startLinks);
+    assert.equal(await docs.locator('[aria-current="page"]').getAttribute('href'), '/get-started/frameworks/react/');
     await docs.getByRole('link', { name: 'Svelte', exact: true }).click();
-    await staticPage.waitForURL(url('/develop/frameworks/svelte/'));
+    await staticPage.waitForURL(url('/get-started/frameworks/svelte/'));
   }
   await noScript.close();
 
@@ -502,7 +507,7 @@ try {
     ...[...destinations.filter(name => name !== 'Components'), 'Components'].map(name => ({
       label: `rail ${name}`,
       click: () => hostedNav.getByRole('link', { name, exact: true }).click(),
-      path: name === 'Get started' ? '/get-started/' : name === 'Develop' ? '/develop/' : name === 'Add-ons' ? '/addons/' : `/${name.toLowerCase()}/`,
+      path: name === 'Get started' ? '/get-started/' : name === 'Add-ons' ? '/addons/' : `/${name.toLowerCase()}/`,
     })),
     { label: 'component drawer Card', click: () => hostedPage.getByRole('navigation', { name: 'Component list', exact: true }).getByRole('link', { name: 'Cards', exact: true }).click(), path: '/components/card/' },
   ];
@@ -539,7 +544,7 @@ try {
   }
   // Crossing sections repeatedly must leave each section's drawer drawn.
   await hostedPage.goto(url('/components/button/'));
-  const crossings: [string, string][] = [['Develop', '/develop/'], ['Components', '/components/'], ['Develop', '/develop/'], ['Components', '/components/'], ['Develop', '/develop/']];
+  const crossings: [string, string][] = [['Core', '/core/'], ['Components', '/components/'], ['Core', '/core/'], ['Components', '/components/'], ['Get started', '/get-started/'], ['Core', '/core/']];
   if (addonsPublic) crossings.push(['Add-ons', '/addons/']);
   for (const [name, path] of crossings) {
     await hostedNav.getByRole('link', { name, exact: true }).click();
@@ -726,7 +731,7 @@ try {
       const captureName = `develop-menu-${width}-${mode}`;
       const h1 = sample.getByRole('heading', { name: 'React', level: 1, exact: true });
       try {
-        await sample.goto(url('/develop/frameworks/react/?framework=solid'), { waitUntil: 'commit' });
+        await sample.goto(url('/get-started/frameworks/react/?framework=solid'), { waitUntil: 'commit' });
         await h1.waitFor();
         await sample.evaluate(() => document.fonts.ready);
         const early = await h1.boundingBox();
@@ -734,7 +739,7 @@ try {
         assert.equal(await sample.locator('html').getAttribute('data-framework'), 'vue');
         assert.equal(await sample.locator('html').getAttribute('data-theme-mode'), mode);
         assert.equal(await sample.locator('main .docs-frameworks').count(), 0);
-        assert.equal(await sample.locator('#sidebar m-drawer a[href="/develop/frameworks/react/"]').getAttribute('aria-current'), 'page');
+        assert.equal(await sample.locator('#sidebar m-drawer a[href="/get-started/frameworks/react/"]').getAttribute('aria-current'), 'page');
         await sample.screenshot({ path: `${output}/${captureName}-early.png` });
         releaseScripts();
         await sample.waitForLoadState('load');
@@ -742,13 +747,13 @@ try {
         assert.ok(settled && Math.abs(early.x - settled.x) < 1 && Math.abs(early.y - settled.y) < 1, 'loading scripts keeps the heading in place');
         assert.equal(await sample.evaluate(() => localStorage.getItem('md3-example-framework')), 'vue');
         if (width === 390) await sample.getByRole('button', { name: 'Open section navigation' }).click();
-        else await sample.locator('#site-primary-rail').getByRole('link', { name: 'Develop', exact: true }).hover();
-        const docs = sample.getByRole('navigation', { name: 'Develop links', exact: true });
+        else await sample.locator('#site-primary-rail').getByRole('link', { name: 'Get started', exact: true }).hover();
+        const docs = sample.getByRole('navigation', { name: 'Get started links', exact: true });
         await docs.waitFor();
-        assert.equal(await docs.locator('[aria-current="page"]').getAttribute('href'), '/develop/frameworks/react/');
-        assert.deepEqual(await docs.locator('a[part~="item"]').evaluateAll(links => links.map(link => link.getAttribute('href'))), developLinks);
+        assert.equal(await docs.locator('[aria-current="page"]').getAttribute('href'), '/get-started/frameworks/react/');
+        assert.deepEqual(await docs.locator('a[part~="item"]').evaluateAll(links => links.map(link => link.getAttribute('href'))), startLinks);
         await sample.screenshot({ path: `${output}/${captureName}.png` });
-        await sample.goto(url('/develop/frameworks/'));
+        await sample.goto(url('/get-started/frameworks/'));
         const cards = sample.locator('.docs-grid m-card');
         assert.deepEqual(await cards.locator('a').evaluateAll(links => links.map(link => link.getAttribute('href'))), frameworkPaths);
         await sample.screenshot({ path: `${output}/${captureName}-cards.png` });
