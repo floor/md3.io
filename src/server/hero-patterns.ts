@@ -244,5 +244,6 @@ export const patternsOrder = () => [
 
 /** The Styles drawer's patterns: one entry, its groups under it (the owner, 2026-12-19); a kind's page is reached from its group's. */
 export const patternsDrawer = () => [
-  { name: 'Patterns', id: 'patterns', href: '/styles/patterns/', items: PATTERN_GROUPS.map(group => ({ name: group.title, href: `/styles/patterns/${group.slug}/` })) },
+  // As a component family: its row opens it, its overview is its first page (the owner, 2026-12-22).
+  { name: 'Patterns', id: 'patterns', items: [{ name: 'Overview', href: '/styles/patterns/' }, ...PATTERN_GROUPS.map(group => ({ name: group.title, href: `/styles/patterns/${group.slug}/` }))] },
 ];

@@ -35,8 +35,6 @@ export function closeSiteNavigation() {
 const RAIL_HOVER_DELAY = 140;
 /** The section whose rail item was just clicked: its drawer stays open through the navigation. */
 let keptSection = '';
-/** The section and page whose own group the rail's drawer last opened. */
-let openedFor = '';
 
 /** Each destination's drawer rows, rendered by the server into the shell beside the rail. */
 type SectionRows = { rows: string; label: string };
@@ -164,17 +162,6 @@ function initRailDrawer(rail: HTMLElement, life: PageLifecycle) {
         requestAnimationFrame(() => { drawerPanel.scrollTop = top; });
       }
     }
-    // A group with its own page (Styles' Shape, Patterns) opens on that page, as a family opens
-    // on one of its pages (the owner, 2026-12-22). Once per page, so a hand-closed group stays closed.
-    const openGroup = (target: HTMLElement & { expandSection?(id: string): void }) => {
-      const key = `${href} ${here}`;
-      if (openedFor === key) return;
-      const row = target.querySelector(`:scope > m-drawer-item[value="${CSS.escape(marked)}"]`);
-      if (!row || marked !== here || ![...row.children].some(child => child.localName === 'm-drawer-item') || !target.expandSection) return;
-      target.expandSection(marked);
-      openedFor = key;
-    };
-    openGroup(drawer);
     // New rows are built a frame later, from an empty value: mark the current page again
     // then, and bring its row into view when the list is longer than the panel.
     if (!sameSection) {
@@ -182,7 +169,6 @@ function initRailDrawer(rail: HTMLElement, life: PageLifecycle) {
       const currentWrap = wrap;
       requestAnimationFrame(() => {
         if (current.value !== marked) current.value = marked;
-        openGroup(current);
         wireDrawerExpandAll(currentWrap);
         const row = current.shadowRoot?.querySelector<HTMLElement>('[aria-current="page"]');
         if (!row?.getClientRects().length) return;
@@ -313,15 +299,6 @@ function initRailDrawer(rail: HTMLElement, life: PageLifecycle) {
 }
 
 export function initSiteNavigation(content: HTMLElement, life: PageLifecycle) {
-  // A click on a group with its own page (Styles' Shape, Patterns) opens the group in the same
-  // frame, as material opens a family when one of its pages is clicked (the owner, 2026-12-22).
-  life.events(document).addEventListener('change', event => {
-    const drawer = event.target as (HTMLElement & { expandSection?(id: string): void }) | null;
-    const value = (event as CustomEvent<{ value?: string } | null>).detail?.value;
-    if (!value || drawer?.localName !== 'm-drawer' || !drawer.classList.contains('site-drawer')) return;
-    const row = drawer.querySelector(`:scope > m-drawer-item[value="${CSS.escape(value)}"]`);
-    if (row && [...row.children].some(child => child.localName === 'm-drawer-item')) drawer.expandSection?.(value);
-  });
   if (bar && rail && dialog && opener && closer) {
     const compact = matchMedia('(width < 600px)');
     // Touch screens have no hover to open the floating drawer, so they keep the modal one longer.

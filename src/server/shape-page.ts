@@ -321,4 +321,5 @@ export function shapeSection(slug: string) {
   return { title: page.title, summary: page.summary, html: `<div class="shape-page" data-shape-page>${html}</div>`, toc };
 }
 
-export const shapeDrawer = () => ({ name: 'Shape', id: 'shape', href: '/styles/shape/', items: SHAPE_PAGES.map(page => ({ name: page.title, href: `/styles/shape/${page.slug}/` })) });
+/** Shape's family in the drawer, as a component family: its row opens it, its overview is its first page (the owner, 2026-12-22). */
+export const shapeDrawer = () => ({ name: 'Shape', id: 'shape', items: [{ name: 'Overview', href: '/styles/shape/' }, ...SHAPE_PAGES.map(page => ({ name: page.title, href: `/styles/shape/${page.slug}/` }))] });
