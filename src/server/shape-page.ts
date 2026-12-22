@@ -187,7 +187,7 @@ function scale(): Section[] {
   return [
     {
       id: 'scale', title: 'Ten steps',
-      text: `${quote('corner-radius-scale', 'The Material 3 shape system uses a size-based scale with ten styles. Styles are assigned to components based on the desired amount of roundedness.')} Each tile is drawn with the step's own token.`,
+      text: `${quote('corner-radius-scale', 'The Material 3 shape system uses a size-based scale with ten styles. Styles are assigned to components based on the desired amount of roundedness.')} In material, each step is a CSS custom property its stylesheet sets on <code>:root</code>, from <code>--mtrl-sys-shape-corner-none</code> (0) to <code>--mtrl-sys-shape-corner-full</code> (9999px). Each tile here is drawn with the step's own token.`,
       tiles: M3_CORNER_SCALE.map(({ step }, i) => {
         const users = usedBy(step);
         return { name: label(step), palette: palettes[i % 3], codes: [shown(step), `--mtrl-sys-shape-corner-${step}`], stage: box(`border-radius:${token(step)}`), note: users.length ? `Read by ${users.map(({ slug, name }) => `<a href="/components/${slug}/">${escape(name)}</a>`).join(', ')}` : 'No component reads it alone yet' };
@@ -195,17 +195,17 @@ function scale(): Section[] {
     },
     {
       id: 'components', title: 'The scale in components',
-      text: 'Real <code>material</code> components at rest, each under the step its stylesheet reads. Larger components take larger corners: fields and chips at the small end, cards in the middle, large FABs and dialogs at extra large.',
+      text: 'Real <code>material</code> components at rest, each under the step its stylesheet reads. Larger components take larger corners: fields and chips at the small end, cards in the middle, large FABs and dialogs at extra large. A component reads its step through a variable of its own, such as <code>--mtrl-button-shape</code>, so one can change without the others.',
       tiles: STEP_COMPONENTS.map(({ step, name, render }) => ({ name, codes: [step], palette: 'surface', stage: `<div class="shape-tile__center">${render()}</div>` })),
     },
     {
       id: 'symmetry', title: 'Symmetry',
-      text: `${quote('corner-radius-scale', 'Symmetric shapes have the same values for all corners, while asymmetric shapes can have corners with different values. Both symmetric and asymmetric shapes use the same 10-step scale.')} Start and end follow the writing direction.`,
+      text: `${quote('corner-radius-scale', 'Symmetric shapes have the same values for all corners, while asymmetric shapes can have corners with different values. Both symmetric and asymmetric shapes use the same 10-step scale.')} With material, an asymmetric shape is plain CSS: one radius per corner, each a step's token, on the logical properties (<code>border-start-start-radius</code>…), so start and end follow the writing direction.`,
       tiles: ROUNDINGS.map(({ name, corners }, i) => ({ name, palette: palettes[i % 3], codes: [corners.every(step => step === corners[0]) ? corners[0]! : corners.join(' ')], stage: box(roundingStyle(corners)) })),
     },
     {
       id: 'inner-corners', title: 'Inner corners',
-      text: `${quote('corner-radius-scale', 'Asymmetrical shapes are used in M3 components with closely-grouped items, such as menus and split buttons. These are called inner corners.')}`,
+      text: `${quote('corner-radius-scale', 'Asymmetrical shapes are used in M3 components with closely-grouped items, such as menus and split buttons. These are called inner corners.')} In material, the connected button group sets its buttons' <code>--mtrl-button-shape</code>: the group's radius on the outer corners, <code>--mtrl-button-group-inner-corner</code> on the inner ones.`,
       tiles: [
         { name: 'Connected button group', note: 'Round outside, small steps inside', palette: 'surface', stage: `<div class="shape-tile__center">${raw('m-button-group', { kind: 'connected', selection: 'single', required: true, value: 'week', 'aria-label': 'Range' }, ['Day', 'Week', 'Month'].map(word => `<m-button-group-item value="${word.toLowerCase()}">${word}</m-button-group-item>`).join(''))}</div>` },
         { name: 'A grouped menu', note: 'Large outer corners, extra small inner ones', palette: 'secondary', stage: `<div class="shape-stack">${box(roundingStyle(['large', 'large', 'extra-small', 'extra-small']))}${box(roundingStyle(['extra-small', 'extra-small', 'extra-small', 'extra-small']))}${box(roundingStyle(['extra-small', 'extra-small', 'large', 'large']))}</div>` },
@@ -213,19 +213,19 @@ function scale(): Section[] {
     },
     {
       id: 'customizing', title: 'Customizing',
-      text: `${quote('corner-radius-scale', 'Generally, products should consistently use the Material 3 shape styles. However, customization is sometimes necessary, and even encouraged, for hero moments or custom components.')} Change a step and every component on it follows; remap one component and only it changes.`,
+      text: `${quote('corner-radius-scale', 'Generally, products should consistently use the Material 3 shape styles. However, customization is sometimes necessary, and even encouraged, for hero moments or custom components.')} In material, set a step on <code>:root</code> (<code>--mtrl-sys-shape-corner-medium: 28px</code>) and every component on it follows; set one component's variable, or a button's <code>shape</code> option (<code>'round'</code> or <code>'square'</code>), and only it changes.`,
       tiles: [
         { name: 'Medium at 12dp', note: 'material\'s value', palette: 'surface', stage: `<div class="shape-tile__center">${raw('m-card', { variant: 'filled', headline: 'Lakeside cabin', subhead: 'Medium: 12dp', class: 'shape-tile__card' })}</div>` },
-        { name: 'Medium at 28dp', note: 'One style change: every card follows', palette: 'surface', stage: `<div class="shape-tile__center" style="--mtrl-sys-shape-corner-medium:28px">${raw('m-card', { variant: 'filled', headline: 'Lakeside cabin', subhead: 'Medium: 28dp', class: 'shape-tile__card' })}</div>` },
+        { name: 'Medium at 28dp', note: 'One style change: every card follows', codes: ['--mtrl-sys-shape-corner-medium: 28px'], palette: 'surface', stage: `<div class="shape-tile__center" style="--mtrl-sys-shape-corner-medium:28px">${raw('m-card', { variant: 'filled', headline: 'Lakeside cabin', subhead: 'Medium: 28dp', class: 'shape-tile__card' })}</div>` },
         { name: 'Buttons, round', note: 'Fully rounded, the default', palette: 'surface', stage: `<div class="shape-tile__center shape-tile__row">${(['filled', 'tonal', 'outlined'] as const).map(variant => raw('m-button', { variant, shape: 'round' }, label(variant))).join('')}</div>` },
-        { name: 'Buttons, square', note: 'One component remapped', palette: 'surface', stage: `<div class="shape-tile__center shape-tile__row">${(['filled', 'tonal', 'outlined'] as const).map(variant => raw('m-button', { variant, shape: 'square' }, label(variant))).join('')}</div>` },
+        { name: 'Buttons, square', note: 'One component remapped', codes: ["shape: 'square'"], palette: 'surface', stage: `<div class="shape-tile__center shape-tile__row">${(['filled', 'tonal', 'outlined'] as const).map(variant => raw('m-button', { variant, shape: 'square' }, label(variant))).join('')}</div>` },
         { name: 'Rounded', palette: 'primary', stage: box('border-radius:28px') },
         { name: 'Cut', note: 'Straight corners; <code>material</code> has no cut family yet', palette: 'primary', stage: '<div class="shape-box shape-box--cut"></div>' },
       ],
     },
     {
       id: 'optical', title: 'Optical roundness',
-      text: `${quote('corner-radius-scale', 'When nesting rounded objects, avoid using the same corner radii for both objects.')} Take the padding off the outer radius: outer radius − padding = inner radius.`,
+      text: `${quote('corner-radius-scale', 'When nesting rounded objects, avoid using the same corner radii for both objects.')} Take the padding off the outer radius: outer radius − padding = inner radius. material does not compute it for you; in CSS, <code>calc(var(--mtrl-sys-shape-corner-extra-large) - 12px)</code> gives the inner radius of a 12px padding.`,
       tiles: [
         { name: 'Do', note: 'Outer 48dp, padding 14dp, inner 34dp', palette: 'tertiary', stage: '<div class="shape-nest" style="--outer:48px;--pad:14px;--inner:34px"><div></div></div>' },
         { name: 'Don\'t', note: 'The same 48dp inside and out', palette: 'tertiary', stage: '<div class="shape-nest" style="--outer:48px;--pad:14px;--inner:48px"><div></div></div>' },
@@ -237,7 +237,7 @@ function scale(): Section[] {
 // ─── The shape library ───
 
 const FAMILIES: { id: string; title: string; text: string; names: MaterialShapeName[] }[] = [
-  { id: 'basic', title: 'Basic forms', text: 'Circles, polygons and their rounded cousins: the calm end of the library.', names: ['circle', 'square', 'oval', 'pill', 'semiCircle', 'arch', 'fan', 'slanted', 'arrow', 'triangle', 'diamond', 'pentagon', 'gem', 'clamShell'] },
+  { id: 'basic', title: 'Basic forms', text: 'Circles, polygons and their rounded cousins: the calm end of the library. In material, each shape is its own export in <code>material/core/shapes</code>, so a page carries only the shapes it imports; <code>materialShapePath(name, size)</code> gives its SVG path and <code>shapeClip(name)</code> a CSS <code>clip-path</code>.', names: ['circle', 'square', 'oval', 'pill', 'semiCircle', 'arch', 'fan', 'slanted', 'arrow', 'triangle', 'diamond', 'pentagon', 'gem', 'clamShell'] },
   { id: 'cookies', title: 'Cookies and suns', text: 'Scalloped edges, from four bumps to twelve, and two suns.', names: ['cookie4Sided', 'cookie6Sided', 'cookie7Sided', 'cookie9Sided', 'cookie12Sided', 'sunny', 'verySunny'] },
   { id: 'bursts', title: 'Bursts and flowers', text: 'Pointed and petalled forms, for the loudest moments.', names: ['burst', 'softBurst', 'boom', 'softBoom', 'flower', 'clover4Leaf', 'clover8Leaf'] },
   { id: 'soft', title: 'Soft and playful', text: 'Puffy, pixelated and friendly forms.', names: ['puffy', 'puffyDiamond', 'pixelCircle', 'pixelTriangle', 'bun', 'heart', 'ghostish'] },
@@ -253,10 +253,10 @@ function library(): Section[] {
     })),
     {
       id: 'in-use', title: 'In use',
-      text: `${quote('corner-radius-scale', 'Use the shape library for mostly visual elements. Avoid applying unconventional shapes to text-heavy containers.')} Pass one shape export from <code>material/core/shapes</code> to <code>polygonClip</code> to tree-shake the rest of the library, or look one up by name with <code>shapeClip</code>.`,
+      text: `${quote('corner-radius-scale', 'Use the shape library for mostly visual elements. Avoid applying unconventional shapes to text-heavy containers.')} Pass one shape export from <code>material/core/shapes</code> to <code>polygonClip</code> to tree-shake the rest of the library, or look one up by name with <code>shapeClip</code>. For a shape of your own, <code>roundedPolygon()</code>, <code>regularPolygon()</code> and <code>star()</code> build it, <code>polygonPath()</code> draws it and <code>polygonClip()</code> clips with it.`,
       tiles: [
         { name: 'A photo in an arch', palette: 'secondary', codes: ['polygonClip(shapeArch())', "shapeClip('arch')"], stage: `<div class="shape-tile__center"><img class="shape-tile__photo" src="${photo('1018/480/480')}" width="480" height="480" alt="" style="clip-path:${polygonClip(shapeArch())}"></div>` },
-        { name: 'A photo in a 9-sided cookie', palette: 'tertiary', stage: svg(cropped('1018/480/480', 'cookie9Sided', 66, 8, 134)) },
+        { name: 'A photo in a 9-sided cookie', codes: ["shapeClip('cookie9Sided')"], palette: 'tertiary', stage: svg(cropped('1018/480/480', 'cookie9Sided', 66, 8, 134)) },
         { name: 'Avatars', palette: 'primary', stage: svg(cropped('158/320/320', 'cookie12Sided', 20, 38, 70) + cropped('452/320/320', 'puffy', 86, 38, 70) + cropped('158/320/320', 'clover8Leaf', 152, 38, 70)) },
       ],
     },
@@ -272,12 +272,12 @@ function morph(): Section[] {
   return [
     {
       id: 'pairs', title: 'Any shape into any other',
-      text: `${quote('shape-morph', 'The Material shape library contains many types of shapes that can all morph seamlessly into each other')}`,
+      text: `${quote('shape-morph', 'The Material shape library contains many types of shapes that can all morph seamlessly into each other')}. In material, every shape of the library is a rounded polygon (<code>materialShape(name)</code>), the form a morph works on. material has no public morph function yet, so the morphs on this page are drawn by md3.io itself.`,
       tiles: PAIRS.map(([a, b], i) => ({ name: `${SHAPE_LABELS[a]} to ${SHAPE_LABELS[b].toLowerCase()}`, palette: palettes[i], live: true, stage: svg(centred(a, b)) })),
     },
     {
       id: 'motion', title: 'Two motion schemes',
-      text: `${quote('shape-morph', 'Shape morphing uses the expressive motion scheme by default. This can be switched to the standard motion scheme as needed.')} The expressive spring is the bouncier one.`,
+      text: `${quote('shape-morph', 'Shape morphing uses the expressive motion scheme by default. This can be switched to the standard motion scheme as needed.')} The expressive spring is the bouncier one. In material, its components pick their own spring; there is no public setting for a morph's scheme yet.`,
       tiles: [
         { name: 'Expressive', note: 'The default', palette: 'primary', live: true, stage: svg(centred('cookie9Sided', 'pill', 'a', 'expressive')) },
         { name: 'Standard', palette: 'primary', live: true, stage: svg(centred('cookie9Sided', 'pill', 'a', 'standard')) },
@@ -285,7 +285,7 @@ function morph(): Section[] {
     },
     {
       id: 'components', title: 'In components',
-      text: `${quote('shape-morph', 'Material uses shape morphing in the standard button group and loading indicator components.')}`,
+      text: `${quote('shape-morph', 'Material uses shape morphing in the standard button group and loading indicator components.')} In material, both morph out of the box: <code>&lt;m-loading-indicator&gt;</code> loops through its shapes, or follows a <code>value</code> from 0 to 1, and in <code>&lt;m-button-group kind="standard"&gt;</code> a pressed button widens while its neighbours make room.`,
       tiles: [
         { name: 'Loading indicator', note: 'Shapes morph while a short wait lasts', palette: 'surface', live: true, stage: `<div class="shape-tile__center shape-tile__row">${raw('m-loading-indicator', { 'aria-label': 'Loading' })}${raw('m-loading-indicator', { contained: true, 'aria-label': 'Loading' })}</div>` },
         { name: 'Standard button group', note: 'Press a button: it widens, its neighbours make room', palette: 'surface', live: true, stage: `<div class="shape-tile__center">${raw('m-button-group', { kind: 'standard', selection: 'single', value: 'b', 'aria-label': 'Standard button group' }, ['A', 'B', 'C'].map(word => `<m-button-group-item value="${word.toLowerCase()}">${word}</m-button-group-item>`).join(''))}</div>` },
