@@ -33,15 +33,33 @@ try {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: 'dark', reducedMotion: 'reduce', permissions: ['clipboard-read', 'clipboard-write'] });
   // A count of live event listeners, for the Themes app's leak check.
   await context.addInitScript(() => {
-    const scope = window as unknown as { __listeners: number };
+    const scope = window as unknown as { __listeners: number; __listenerKinds: () => string[] };
     scope.__listeners = 0;
     const add = EventTarget.prototype.addEventListener;
     const remove = EventTarget.prototype.removeEventListener;
     const live = new WeakMap<object, Set<unknown>>();
+    const names = new Map<EventTarget, string>();
+    const describe = (target: EventTarget): string => {
+      if (target === window) return 'window';
+      if (target === document) return 'document';
+      const element = target as Element;
+      return `${element.localName ?? 'target'}${element.id ? `#${element.id}` : ''}`;
+    };
+    const kinds = (): string[] => {
+      const out: string[] = [];
+      for (const [target, name] of names) {
+        const set = live.get(target);
+        if (!set) continue;
+        for (const entry of set) out.push(`${name} ${(entry as unknown[])[0] as string}`);
+      }
+      return out.sort();
+    };
+    scope.__listenerKinds = kinds;
     EventTarget.prototype.addEventListener = function (this: EventTarget, type: string, listener: unknown, options?: unknown) {
       const key = `${type}`;
       const set = live.get(this) ?? new Set();
       live.set(this, set);
+      names.set(this, describe(this));
       const id = [key, listener, typeof options === 'object' && options ? !!(options as { capture?: boolean }).capture : !!options];
       const tag = JSON.stringify([id[0], id[2]]);
       const entry = [...set].find(e => (e as unknown[])[0] === tag && (e as unknown[])[1] === listener);
@@ -247,17 +265,27 @@ try {
     // and a pick may end over a tile or not: each count meets the same tile, then leaves it.
     await lightPrimary.hover();
     await page.mouse.move(0, 0);
+    // A tooltip shown holds three listeners (window resize, window scroll, document keydown), and
+    // focus left inside the card shows it with no pointer at all: both counts read the same settled
+    // page only once focus has left and no tooltip is showing — a hide still pending on its timer
+    // keeps its listeners until it lands, so the wait is what flattens it, not the load.
+    await page.evaluate(() => { const active = document.activeElement; if (active instanceof HTMLElement && active.closest('.md3-scheme-card')) active.blur(); });
+    await until(() => page.locator('[aria-hidden="false"][class*="tooltip"]').count(), 0, 'Tooltips hide');
   };
   await menuGone();
   await quiet();
   const before = await counts();
+  const beforeKinds = await page.evaluate(() => (window as unknown as { __listenerKinds: () => string[] }).__listenerKinds());
   const names = ['Orange', 'Pink', 'Blue', 'Teal', 'Green', 'Purple', 'Pink', 'Orange', 'Teal', 'Blue'];
   for (const name of names) { await pickTheme(name); await until(themeValue, name, `The select shows ${name}`); }
   await menuGone();
   await quiet();
   const after = await counts();
+  const afterKinds = await page.evaluate(() => (window as unknown as { __listenerKinds: () => string[] }).__listenerKinds());
+  const gained = afterKinds.filter(kind => !beforeKinds.includes(kind));
+  const lost = beforeKinds.filter(kind => !afterKinds.includes(kind));
   console.log(`Ten theme switches: listeners ${before.listeners} → ${after.listeners}, elements ${before.nodes} → ${after.nodes}`);
-  assert(after.listeners === before.listeners && after.nodes === before.nodes, `Ten theme switches add no listener and no element, and lose none: ${JSON.stringify(before)} → ${JSON.stringify(after)}`);
+  assert(after.listeners === before.listeners && after.nodes === before.nodes, `Ten theme switches add no listener and no element, and lose none: ${JSON.stringify(before)} → ${JSON.stringify(after)}${gained.length ? `; gained ${JSON.stringify(gained)}` : ''}${lost.length ? `; lost ${JSON.stringify(lost)}` : ''}`);
   const sheetHrefs = await page.evaluate(() => [...document.querySelectorAll<HTMLLinkElement>('link[data-theme-sheet]')].map(link => link.href));
   assert(new Set(sheetHrefs).size === sheetHrefs.length, `Ten theme switches load each theme's sheets once: ${sheetHrefs.length} links, ${new Set(sheetHrefs).size} distinct`);
   const switchMs = await page.evaluate(async () => {
