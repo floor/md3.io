@@ -612,7 +612,8 @@ try {
         const expandPage = await expandCtx.newPage();
         for (const [pageSlug, pagePath, expectedAfterCollapse] of [
           ['overview', '/components/', [] as string[]],
-          ['component', '/components/button/', ['buttons']],
+          // Collapse all closes the current page's family too (the owner, 2026-12-22).
+          ['component', '/components/button/', [] as string[]],
         ] as const) {
           await expandPage.goto(url(pagePath));
           if (isPhone) await expandPage.getByRole('button', { name: 'Open section navigation' }).click();

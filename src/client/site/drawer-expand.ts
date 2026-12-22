@@ -31,15 +31,6 @@ export function isDrawerAllExpanded(drawer: ExpandableDrawer): boolean {
   return groups.length > 0 && groups.every(group => isGroupExpanded(drawer, group));
 }
 
-/** Whether a family group holds the current page's href. */
-export function groupHoldsCurrent(group: Element, currentHref: string): boolean {
-  if (!currentHref) return false;
-  if (group.getAttribute('href') === currentHref) return true;
-  return Array.from(group.children).some(
-    child => child.localName === 'm-drawer-item' && child.getAttribute('href') === currentHref,
-  );
-}
-
 /** Sync the icon button and its tooltip to the drawer's live expanded state. */
 export function syncDrawerExpandButton(
   drawer: ExpandableDrawer,
@@ -56,7 +47,8 @@ export function syncDrawerExpandButton(
   return allExpanded;
 }
 
-/** Toggle all groups: expand every group if any is closed, otherwise collapse all except the current page's group. */
+/** Toggle all groups: expand every group if any is closed, otherwise collapse every one, the current page's
+ *  too (the owner, 2026-12-22: "collapse all" means all; the current row stays marked). */
 export function toggleDrawerExpandAll(
   drawer: ExpandableDrawer,
   button: HTMLElement | null,
@@ -65,11 +57,9 @@ export function toggleDrawerExpandAll(
   const groups = drawerGroups(drawer);
   if (!groups.length) return false;
   const allExpanded = isDrawerAllExpanded(drawer);
-  const currentHref = drawer.value || drawer.getAttribute('value') || (typeof location !== 'undefined' ? location.pathname : '');
   for (const group of groups) {
     const id = group.getAttribute('value') ?? '';
     if (allExpanded) {
-      if (groupHoldsCurrent(group, currentHref)) continue;
       if (id) drawer.collapseSection?.(id);
       group.removeAttribute('expanded');
     } else {

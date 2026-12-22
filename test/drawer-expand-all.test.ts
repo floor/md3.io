@@ -55,7 +55,7 @@ describe('section drawer expand-all / collapse-all', () => {
     expect(allOpen).toContain('text="Collapse all"');
   });
 
-  test('toggleDrawerExpandAll opens every group, then collapses all except the current page group', () => {
+  test('toggleDrawerExpandAll opens every group, then collapses every group, the current one too', () => {
     interface MockDrawerItem {
       localName: string;
       children: MockDrawerItem[];
@@ -110,10 +110,10 @@ describe('section drawer expand-all / collapse-all', () => {
     expect(btnAttrs.get('icon')).toBe(symbols.unfoldLess);
     expect(tipAttrs.get('text')).toBe('Collapse all');
 
-    // Click 2: all open -> collapse all except the current page's group (buttons)
+    // Click 2: all open -> collapse every group, the current page's (buttons) too
     expect(toggleDrawerExpandAll(drawer, button, tooltip)).toBe(false);
-    expect([...expanded]).toEqual(['buttons']);
-    expect(buttonsGroup.hasAttribute('expanded')).toBe(true);
+    expect([...expanded]).toEqual([]);
+    expect(buttonsGroup.hasAttribute('expanded')).toBe(false);
     expect(sheetsGroup.hasAttribute('expanded')).toBe(false);
     expect(btnAttrs.get('aria-label')).toBe('Expand all');
     expect(btnAttrs.get('icon')).toBe(symbols.unfoldMore);
