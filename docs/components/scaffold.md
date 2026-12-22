@@ -580,6 +580,12 @@ const html = renderScaffold(
 );
 ```
 
+Each scaffold carries its stylesheet, about 30 KB, in its root. For a page with many, pass
+`{ styles: 'link', cssBase: '/assets/material/elements/css' }` as the third argument and serve material's published
+`elements/css` files there: each root links the same two sheets, `hosts/scaffold.css` and `scaffold.css`, and keeps
+only its layout's own rules inline. A browser can paint the root before those sheets arrive, so keep the inline
+default for a custom class prefix, or where the layout must stand with no request at all.
+
 The server does not know the window, so render every region and pane, and let the stylesheet choose what shows at
 first paint. A layout of your own goes in `layout` as its definition. With a framework's server rendering, import
 that entry in the server process as well as the framework's bridge ([Server rendering](server-rendering.md)). The

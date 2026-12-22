@@ -44,7 +44,7 @@ function markup(spec: DocsFigure, framework: Exclude<Framework, 'vanilla'> | 'ss
     const ssrCard = (value: LayerCard) =>
       renderElement('m-card', { variant: 'filled', headline: value.name }, body(value), renderStyles);
     const flow = `<div class="docs-flow" slot="main">${spec.flow.map((value, i) => `${ssrCard(value)}${i < spec.flow.length - 1 ? '<span aria-hidden="true">↓</span>' : ''}`).join('')}${ssrCard(spec.aside)}</div>`;
-    return renderScaffold({ layout: 'single-pane' }, '', { trustedChildren: flow });
+    return renderScaffold({ layout: 'single-pane' }, '', { trustedChildren: flow, ...renderStyles });
   }
   const tag = framework === 'html' ? 'm-card' : framework === 'vue' ? 'MCard' : 'Card';
   const cls = framework === 'react' ? 'className' : 'class';

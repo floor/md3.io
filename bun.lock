@@ -9,7 +9,7 @@
         "eta": "4.5.1",
         "highlight.js": "11.11.1",
         "marked": "17.0.2",
-        "material": "file:./.material-preview/material-3.23.0-5b7687d61.tgz",
+        "material": "file:./.material-preview/material-3.23.0-0ed7c4f54.tgz",
         "minisearch": "^7.2.0",
         "vlist": "3.3.4",
       },
@@ -431,7 +431,7 @@
 
     "marky": ["marky@1.3.0", "", {}, "sha512-ocnPZQLNpvbedwTy9kNrQEsknEfgvcLMvOtz3sFeWApDq1MXH1TqkCIx58xlpESsfwQOnuBO9beyQuNGzVvuhQ=="],
 
-    "material": ["material@./.material-preview/material-3.23.0-5b7687d61.tgz", { "peerDependencies": { "react": ">=18", "solid-js": ">=1.8 <2", "svelte": ">=5", "vue": ">=3.4.20" }, "optionalPeers": ["react", "solid-js", "svelte", "vue"] }, "sha512-10kdIpMNfqOzw+1egCB2yZwn+GAyBezl56mZd+hU/9SDtMiFby4ROi6OXXUTW5GdrRNZf5aI1wImGcgwqnt1tQ=="],
+    "material": ["material@./.material-preview/material-3.23.0-0ed7c4f54.tgz", { "peerDependencies": { "react": ">=18", "solid-js": ">=1.8 <2", "svelte": ">=5", "vue": ">=3.4.20" }, "optionalPeers": ["react", "solid-js", "svelte", "vue"] }, "sha512-tGj909ZkS2bKkiwi/6egkbobkWis8CLfimnJeiQBlU5jcTFBjykSBRu/KcDBgtJT7xcuzbVkJBA+Wtqhm1nhAg=="],
 
     "material-addons": ["material-addons@3.2.0", "", { "peerDependencies": { "material": "^3.15.1", "react": ">=18", "solid-js": ">=1.8 <2", "svelte": ">=5", "vue": ">=3.4.20" }, "optionalPeers": ["react", "solid-js", "svelte", "vue"] }, "sha512-5zcWiFNny8JPSqovwmCcw2HKJ+ms/Sj3IA1++DN7Pa+TaOwgpEu9lvd/KA7VO75JyvxxoG3yY5MSQUP0WnBbuw=="],
 
