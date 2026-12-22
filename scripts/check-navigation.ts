@@ -320,9 +320,10 @@ try {
         await visit(path);
         await page.waitForURL(new URL(landing, cacheSite.url).href);
       }
-      await visit('/core/');
+      // Frameworks is a Get started page since Develop left the rail (2026-12-22): reach it by a link, in the page.
+      await visit('/get-started/');
       await page.locator('.navigation-announcement').waitFor({ state: 'attached' });
-      await page.locator('.docs-grid').getByRole('link', { name: 'Frameworks', exact: true }).click();
+      await page.evaluate(() => { const link = document.createElement('a'); link.href = '/get-started/frameworks/'; document.body.append(link); link.click(); link.remove(); });
       await page.locator('h1#frameworks').waitFor();
       await page.evaluate(() => { location.hash = 'react-events'; });
       await page.waitForURL(new URL(reactGuide + '#events', cacheSite.url).href);
