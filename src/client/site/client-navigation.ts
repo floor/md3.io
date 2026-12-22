@@ -186,7 +186,10 @@ function swapBody(next: Document, keepHeader = false) {
       const state = drawerStates.get(nextSignature);
       for (const id of state?.expanded ?? []) persistentDrawer?.expandSection?.(id);
       const current = persistentDrawer?.querySelector(`m-drawer-item[href="${CSS.escape(new URL(location.href).pathname)}"]`);
-      const family = current?.parentElement;
+      // A group with its own page (Styles' Shape, Patterns) opens when that page is the one shown,
+      // as a group opens on one of its pages (the owner, 2026-12-22: "like in components").
+      const isGroup = !!current && [...current.children].some(child => child.localName === 'm-drawer-item');
+      const family = isGroup ? current : current?.parentElement;
       if (family?.localName === 'm-drawer-item') persistentDrawer?.expandSection?.(family.getAttribute('value')!);
       const pane = persistentDrawer?.closest<HTMLElement>('.component-list, #sidebar');
       if (pane) pane.scrollTop = state?.scroll ?? previousScroll;

@@ -176,6 +176,15 @@ try {
   await current.waitFor();
   assert.equal(await current.getAttribute('aria-current'), 'page', 'the destination item becomes current');
   assert.equal(await buttons.getAttribute('aria-expanded'), 'true', 'client navigation opens the collapsed destination family');
+  // A group with its own page (Styles' Shape) opens when its label is clicked, like a component family
+  // (the owner, 2026-12-22).
+  await desk.goto(url('/styles/typography/'));
+  const styles = desk.getByRole('navigation', { name: 'Styles links', exact: true });
+  const shapeOpen = () => desk.evaluate(() => (document.querySelector('m-drawer.site-drawer') as any)?.isSectionExpanded?.('/styles/shape/'));
+  assert.equal(await shapeOpen(), false, 'Shape starts closed on another Styles page');
+  await styles.getByRole('link', { name: 'Shape', exact: true }).click();
+  await desk.waitForURL(url('/styles/shape/'));
+  await desk.waitForFunction(() => (document.querySelector('m-drawer.site-drawer') as any)?.isSectionExpanded?.('/styles/shape/') === true);
   await deskContext.close();
 
   await size(700);
