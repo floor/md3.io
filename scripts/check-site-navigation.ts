@@ -176,19 +176,18 @@ try {
   await current.waitFor();
   assert.equal(await current.getAttribute('aria-current'), 'page', 'the destination item becomes current');
   assert.equal(await buttons.getAttribute('aria-expanded'), 'true', 'client navigation opens the collapsed destination family');
-  // Styles' Shape is a family like a component one (the owner, 2026-12-22): its row opens it,
-  // and its overview, the family's first page, keeps it open.
+  // A group with its own page (Styles' Shape) opens when its label is clicked, like a component family
+  // (the owner, 2026-12-22).
   await desk.goto(url('/styles/typography/'));
   const styles = desk.getByRole('navigation', { name: 'Styles links', exact: true });
   // The visible drawer: from 1600px the rail's docked one shows the section.
   const shapeOpen = () => desk.evaluate(() => [...document.querySelectorAll<HTMLElement>('m-drawer.site-drawer')]
-    .some(drawer => drawer.checkVisibility() && (drawer as any).isSectionExpanded?.('shape')));
+    .some(drawer => drawer.checkVisibility() && (drawer as any).isSectionExpanded?.('/styles/shape/')));
   assert.equal(await shapeOpen(), false, 'Shape starts closed on another Styles page');
-  await styles.getByRole('button', { name: 'Shape', exact: true }).filter({ visible: true }).first().click();
-  assert.equal(await shapeOpen(), true, 'the Shape row opens its family at once');
-  await styles.getByRole('link', { name: 'Overview', exact: true }).filter({ visible: true }).first().click();
+  await styles.getByRole('link', { name: 'Shape', exact: true }).filter({ visible: true }).first().click();
   await desk.waitForURL(url('/styles/shape/'));
-  assert.equal(await shapeOpen(), true, 'the Shape overview keeps its family open');
+  await desk.waitForFunction(() => [...document.querySelectorAll<HTMLElement>('m-drawer.site-drawer')]
+    .some(drawer => drawer.checkVisibility() && (drawer as any).isSectionExpanded?.('/styles/shape/')));
   await deskContext.close();
 
   await size(700);
