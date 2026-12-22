@@ -57,13 +57,23 @@ function figure(visual: Element): () => void {
   };
 }
 
-/** A list-detail screen: the message chosen in the list is the one the detail pane shows. */
+type Mail = { from: string; subject: string; time: string; body: string[] };
+/** A list-detail screen: the message chosen in the list is the one the detail pane shows, its text put in the one drawn. */
 function messages(scaffold: Scaffold): () => void {
   // The list draws its own rows: its `change` event, with `{ value }`, names the message chosen.
   const open = (event: Event) => {
     const value = (event as CustomEvent<{ value?: string }>).detail?.value;
     if (value === undefined || value === null) return;
-    for (const message of scaffold.querySelectorAll<HTMLElement>('[data-message]')) message.hidden = message.dataset.message !== value;
+    const article = scaffold.querySelector<HTMLElement>('[data-mail]');
+    const message = article && (JSON.parse(article.dataset.mail!) as Mail[])[Number(value)];
+    if (article && message) {
+      const field = (name: string) => article.querySelector<HTMLElement>(`[data-mail-${name}]`)!;
+      field('subject').textContent = message.subject;
+      field('initial').textContent = message.from.charAt(0);
+      field('from').textContent = message.from;
+      field('time').textContent = `to me · ${message.time}`;
+      field('body').replaceChildren(...message.body.map(line => Object.assign(document.createElement('p'), { textContent: line })));
+    }
     scaffold.show?.('detail');
   };
   const back = (event: Event) => { if ((event.target as Element).closest('[data-scaffold-back]')) scaffold.dismiss?.(); };

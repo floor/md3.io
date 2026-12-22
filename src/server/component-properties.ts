@@ -431,24 +431,28 @@ const SCAFFOLD_PLACES = [['inbox', 'Mail', symbols.inbox], ['chat', 'Chat', symb
 const SCAFFOLD_TRAVEL = [['inbox', 'Explore', symbols.explore], ['saved', 'Saved', symbols.bookmark], ['photos', 'Photos', symbols.image], ['albums', 'Albums', symbols.photoLibrary]] as const;
 const SCAFFOLD_FEED = [['City lights', 'The skyline at dusk', 1067], ['The castle', 'On its hill above the forest', 1040], ['The valley', 'Pines along the river', 1043], ['First snow', 'A winter morning', 1036], ['The falls', 'A walk to the waterfall', 1039], ['High ground', 'Above the clouds', 1018], ['The river', 'Through the gorge', 1015]] as const;
 const SCAFFOLD_COMMENTS = [['Lily MacDonald', 'now', 'Thanks for the plan. Could we add Sintra on day two?'], ['Ziad Aouad', '23 minutes ago', 'The castle opens at nine: early is best, before the queues.'], ['Ada Vale', '1 hour ago', 'I booked the fado table for Saturday at eight.']] as const;
-const scaffoldMessage = (message: typeof SCAFFOLD_MAIL[number], at: number, back: boolean) => `<article class="scaffold-mail" data-message="${at}"${at ? ' hidden' : ''}>`
+// The screens' titles are the app's, not the page's: paragraphs, out of the page's outline.
+// One message is drawn, the first; the others are its text, which the page puts in its place when one is chosen
+// (src/client/catalog/scaffold.ts). Seven drawn messages per screen were most of the page's weight.
+const SCAFFOLD_MAIL_TEXT = escape(JSON.stringify(SCAFFOLD_MAIL));
+const scaffoldMessage = (message: typeof SCAFFOLD_MAIL[number], back: boolean) => `<article class="scaffold-mail" data-mail="${SCAFFOLD_MAIL_TEXT}">`
   + `<div class="scaffold-mail__bar">${back ? m('icon-button', { icon: symbols.arrowBack, 'aria-label': 'Back to the inbox', 'data-scaffold-back': '' }) : ''}<span></span>`
   + `${m('icon-button', { icon: symbols.archive, 'aria-label': 'Archive' })}${m('icon-button', { icon: symbols.delete, 'aria-label': 'Delete' })}${m('icon-button', { icon: symbols.moreVert, 'aria-label': 'More' })}</div>`
-  + `<h3>${escape(message.subject)}</h3><div class="scaffold-mail__from"><span class="scaffold-avatar" aria-hidden="true">${message.from.charAt(0)}</span><p><strong>${escape(message.from)}</strong><span>to me · ${escape(message.time)}</span></p></div>`
-  + message.body.map(line => `<p>${escape(line)}</p>`).join('')
+  + `<p class="scaffold-title" data-mail-subject>${escape(message.subject)}</p><div class="scaffold-mail__from"><span class="scaffold-avatar" aria-hidden="true" data-mail-initial>${message.from.charAt(0)}</span><p><strong data-mail-from>${escape(message.from)}</strong><span data-mail-time>to me · ${escape(message.time)}</span></p></div>`
+  + `<div data-mail-body>${message.body.map(line => `<p>${escape(line)}</p>`).join('')}</div>`
   + `<div class="scaffold-mail__actions">${m('button', { variant: 'tonal', icon: symbols.reply }, 'Reply')}${m('button', { variant: 'outlined', icon: symbols.share }, 'Forward')}</div></article>`;
 const scaffoldPanes = (layout: NonNullable<ScaffoldScreen['layout']>, back: boolean): string => {
   if (layout === 'feed') return `<div slot="feed" class="scaffold-pane scaffold-feed">${SCAFFOLD_FEED.map(([city, line, photo]) => m('card', { variant: 'filled' },
     `<img src="https://picsum.photos/id/${photo}/480/300" alt="" width="480" height="300" loading="lazy"><p class="scaffold-feed__name">${escape(city)}</p><p class="scaffold-feed__line">${escape(line)}</p>`)).join('')}</div>`;
-  if (layout === 'supporting-pane') return '<article slot="main" class="scaffold-pane scaffold-doc"><h3>Three days in Lisbon</h3><p class="scaffold-doc__meta">Shared with 3 people · Edited 10 minutes ago</p>'
-    + '<h4>Day one: Baixa and Alfama</h4><p>The 28 tram climbs from Martim Moniz to the castle. Walk down through Alfama in the late afternoon, and stay for fado: the small houses keep a few tables for those who come early.</p>'
-    + '<h4>Day two: Belém</h4><p>The monastery opens at ten. Take the train along the river, and leave the tower and the custard tarts for the afternoon, when the queues are shorter.</p>'
-    + '<h4>Day three: Sintra</h4><p>An early train from Rossio, forty minutes. The palace gardens are best before noon.</p></article>'
-    + `<aside slot="supporting" class="scaffold-pane scaffold-comments"><div class="scaffold-comments__head"><h4>Comments</h4>${m('icon-button', { icon: symbols.close, 'aria-label': 'Close comments' })}</div>`
+  if (layout === 'supporting-pane') return '<article slot="main" class="scaffold-pane scaffold-doc"><p class="scaffold-title">Three days in Lisbon</p><p class="scaffold-doc__meta">Shared with 3 people · Edited 10 minutes ago</p>'
+    + '<p class="scaffold-heading">Day one: Baixa and Alfama</p><p>The 28 tram climbs from Martim Moniz to the castle. Walk down through Alfama in the late afternoon, and stay for fado: the small houses keep a few tables for those who come early.</p>'
+    + '<p class="scaffold-heading">Day two: Belém</p><p>The monastery opens at ten. Take the train along the river, and leave the tower and the custard tarts for the afternoon, when the queues are shorter.</p>'
+    + '<p class="scaffold-heading">Day three: Sintra</p><p>An early train from Rossio, forty minutes. The palace gardens are best before noon.</p></article>'
+    + `<aside slot="supporting" class="scaffold-pane scaffold-comments"><div class="scaffold-comments__head"><p class="scaffold-heading">Comments</p>${m('icon-button', { icon: symbols.close, 'aria-label': 'Close comments' })}</div>`
     + SCAFFOLD_COMMENTS.map(([who, when, said]) => `<div class="scaffold-comment"><div class="scaffold-mail__from"><span class="scaffold-avatar" aria-hidden="true">${who.charAt(0)}</span><p><strong>${escape(who)}</strong><span>${escape(when)}</span></p></div><p>${escape(said)}</p></div>`).join('')
     + '</aside>';
   return `<div slot="list" class="scaffold-pane scaffold-inbox">${m('list', { 'aria-label': 'Inbox', selection: 'single', value: '0' }, SCAFFOLD_MAIL.map((message, at) => m('list-item', { value: String(at), headline: message.from, 'supporting-text': message.subject, 'trailing-text': message.time, 'leading-avatar': message.from.charAt(0) })).join(''))}</div>`
-    + `<div slot="detail" class="scaffold-pane scaffold-detail">${SCAFFOLD_MAIL.map((message, at) => scaffoldMessage(message, at, back)).join('')}</div>`;
+    + `<div slot="detail" class="scaffold-pane scaffold-detail">${scaffoldMessage(SCAFFOLD_MAIL[0]!, back)}</div>`;
 };
 const scaffoldScreen = (settings: ScaffoldScreen): Made => {
   const { device = 'tablet', layout = 'list-detail', top, bottom, leading, pane, near, small, wide, expanded } = settings;
