@@ -138,6 +138,12 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
   padding-inline: clamp(12px, 5cqi, 64px); gap: 48px;
 }
 .page-wrap > .document-layout > .md { padding-inline: 0; }
+/* Themes takes the same column, here and not in theme-app.css, which loads with the app: its header must not move when it does. */
+.theme-app-wrap { padding: 8px 8px 64px; container-type: inline-size; }
+.theme-app-wrap > .theme-app-page {
+  box-sizing: border-box; max-width: calc(1208px + 2 * clamp(12px, 5cqi, 64px)); margin-inline: auto;
+  padding: clamp(64px, 9cqi, 128px) clamp(12px, 5cqi, 64px) 0;
+}
 /* Under a header, small ones too (the owner, 2026-12-22: "more space after the header"), the text starts as far from it as an overview's body. */
 .page-wrap > .page-hero + .document-layout > .md { padding-top: clamp(64px, 9cqi, 128px); }
 .page-wrap > .document-layout > .doc-toc { margin-inline-end: 0; }

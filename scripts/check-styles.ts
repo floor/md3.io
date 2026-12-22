@@ -329,17 +329,18 @@ try {
   await page.mouse.move(0, 0);
   // The site's mode: the app and its Scheme card follow the header's light/dark toggle,
   // repainting the card in place.
-  const appBackground = () => page.locator('.theme-app').evaluate(element => getComputedStyle(element).backgroundColor);
+  // The app sits on the page (no background of its own), so its text colour shows the repaint.
+  const appColor = () => page.locator('.theme-app').evaluate(element => getComputedStyle(element).color);
   const siteMode = () => page.evaluate(() => document.documentElement.dataset.themeMode);
   const primaryFor = (mode: string | undefined) => (mode === 'light' ? orangePrimary : orangeDarkPrimary);
   const toggleSite = () => page.locator('#theme-toggle').click();
   const card = page.locator('.md3-scheme-card');
   const cardBefore = await card.elementHandle();
   await until(() => lightPrimary.getAttribute('data-hex'), primaryFor(await siteMode()), 'The card is in the site\'s mode');
-  const startBackground = await appBackground();
+  const startColor = await appColor();
   await toggleSite();
   await until(() => lightPrimary.getAttribute('data-hex'), primaryFor(await siteMode()), 'Toggling the site\'s mode flips the card to orange\'s other primary from mtrl\'s CSS');
-  await until(() => appBackground().then(value => value !== startBackground), true, 'and repaints the app');
+  await until(() => appColor().then(value => value !== startColor), true, 'and repaints the app');
   const [dr, dg, db] = primaryFor(await siteMode()).slice(1).match(/../g)!.map(part => parseInt(part, 16));
   assert(await lightPrimary.evaluate(element => getComputedStyle(element).backgroundColor) === `rgb(${dr}, ${dg}, ${db})`, 'and paints the tile with it');
   const darkNow = await siteMode() === 'dark';

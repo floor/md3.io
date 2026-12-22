@@ -5,11 +5,6 @@
 .theme-app-page { min-width: 0; }
 /* Under the Styles pages' header (src/server/shells/styles-themes.eta), in the other pages'
    column and spacing (site.css: .page-wrap > .document-layout), without "On this page". */
-.theme-app-wrap { padding: 8px 8px 64px; container-type: inline-size; }
-.theme-app-wrap > .theme-app-page {
-  box-sizing: border-box; max-width: calc(1208px + 2 * clamp(12px, 5cqi, 64px)); margin-inline: auto;
-  padding: clamp(64px, 9cqi, 128px) clamp(12px, 5cqi, 64px) 0;
-}
 .theme-app-wrap .theme-app { min-height: 0; background: none; }
 .theme-app-wrap .theme-app__controls { padding: 0; }
 .theme-app-wrap .theme-app__content { padding: 24px 0 0; }
