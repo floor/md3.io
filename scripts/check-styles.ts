@@ -552,7 +552,7 @@ try {
 
 
   assert(!errors.length, `Browser errors:\n${errors.join('\n')}`);
-  console.log('Styles pages: Themes app (mtrl select, cards from mtrl CSS, ?theme= link, snackbar copy, palettes, one Scheme card that follows the site mode in place, flat listeners over 10 switches and 10 site mode toggles, a switch within a frame, the Theme name field (its reserved row: no jump through a refusal at 1440, 390 and 375 px), destroy, 390 px), theme and mode swap, shared appearance key, copy, the type scale cards, shape library and morph, export CSS, share link, 375 px in both site themes.');
+  console.log('Styles pages: Themes app (mtrl select, cards from mtrl CSS, ?theme= link, snackbar copy, palettes, one Scheme card that follows the site mode in place, flat listeners over 10 switches and 10 site mode toggles, a switch within a frame, no Theme name field, a scheme-only address, destroy, 390 px), theme and mode swap, shared appearance key, copy, the type scale cards, shape library and morph, export CSS, share link, 375 px in both site themes.');
 } finally {
   await browser.close();
   server?.stop();
