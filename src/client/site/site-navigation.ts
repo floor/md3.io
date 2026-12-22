@@ -313,6 +313,15 @@ function initRailDrawer(rail: HTMLElement, life: PageLifecycle) {
 }
 
 export function initSiteNavigation(content: HTMLElement, life: PageLifecycle) {
+  // A click on a group with its own page (Styles' Shape, Patterns) opens the group in the same
+  // frame, as material opens a family when one of its pages is clicked (the owner, 2026-12-22).
+  life.events(document).addEventListener('change', event => {
+    const drawer = event.target as (HTMLElement & { expandSection?(id: string): void }) | null;
+    const value = (event as CustomEvent<{ value?: string } | null>).detail?.value;
+    if (!value || drawer?.localName !== 'm-drawer' || !drawer.classList.contains('site-drawer')) return;
+    const row = drawer.querySelector(`:scope > m-drawer-item[value="${CSS.escape(value)}"]`);
+    if (row && [...row.children].some(child => child.localName === 'm-drawer-item')) drawer.expandSection?.(value);
+  });
   if (bar && rail && dialog && opener && closer) {
     const compact = matchMedia('(width < 600px)');
     // Touch screens have no hover to open the floating drawer, so they keep the modal one longer.
