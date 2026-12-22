@@ -37,35 +37,34 @@ export const PALETTES = [['primary', 'Primary'], ['secondary', 'Secondary'], ['t
 export interface LayoutData { themes: { name: string; label: string }[]; roles: string[]; selected: string }
 
 // The Theme select's menu is the rail's Color menu (the owner, 2026-12-22; server.ts colorMenu,
-// src/client/theme/theme-menu.ts): each theme's seed as a swatch, a check inside the chosen one,
-// the six colours, a divider, then the others. The rail keeps those under a More colors submenu;
+// src/client/theme/theme-menu.ts): each theme's seed as a swatch, the six colours, a divider, then
+// the others; the chosen one on the selected colour. The rail's check inside the chosen swatch waits
+// for material: rebuilding the options on each choice leaves the old items' listeners (setOptions). The rail keeps those under a More colors submenu;
 // material's select finds a value among its top-level options only, so they stay flat here.
 type ThemeOption = SelectOption & { data: { seed: string } };
-/** A seed as a swatch, checked when it is the chosen theme's. */
-export const swatch = (seed: string, checked = false) => `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="${seed}"/>${checked ? '<path d="m7 12 3 3 7-7" fill="none" stroke="white" stroke-width="2"/>' : ''}</svg>`;
-export const themeOption = (id: string, text: string, seed: string, selected: string): ThemeOption => ({ id, text, icon: swatch(seed, id === selected), data: { seed } });
+/** A seed as a swatch. */
+export const swatch = (seed: string) => `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="${seed}"/></svg>`;
+export const themeOption = (id: string, text: string, seed: string): ThemeOption => ({ id, text, icon: swatch(seed), data: { seed } });
 /** material's select draws `{ type: 'divider' }` between options (processMenuItems); SelectOption does not type it. */
 export const DIVIDER = { type: 'divider' } as unknown as SelectOption;
 /** The listed themes, the six colours first and the others after a divider. */
-export const themeOptions = (themes: { name: string; label: string }[], selected: string): SelectOption[] => {
+export const themeOptions = (themes: { name: string; label: string }[]): SelectOption[] => {
   const option = (theme: { name: string; label: string }) => {
     const color = THEME_COLORS.find(c => c.id === resolveTheme(theme.name).color);
     return { theme, more: !!color && isMoreColor(color), seed: color?.seed ?? '#6750a4' };
   };
   const all = themes.map(option);
   const [main, more] = [all.filter(o => !o.more), all.filter(o => o.more)];
-  const toOption = ({ theme, seed }: typeof all[number]) => themeOption(theme.name, theme.label, seed, selected);
+  const toOption = ({ theme, seed }: typeof all[number]) => themeOption(theme.name, theme.label, seed);
   return more.length ? [...main.map(toOption), DIVIDER, ...more.map(toOption)] : main.map(toOption);
 };
-/** The same options with the check moved to `selected`. */
-export const markTheme = (options: SelectOption[], selected: string): SelectOption[] => options.map(option =>
-  'data' in option && (option.data as { seed?: string } | undefined)?.seed ? { ...option, icon: swatch((option.data as { seed: string }).seed, option.id === selected) } : option);
+
 
 export const layout = ({ themes, roles, selected }: LayoutData): unknown[] => [
   // The scheme's three axes: the color (its seed), the style and the contrast. Dense
   // fields and menus, material's `dense` as in the rail (the owner, 2026-12-22).
   ['controls', { class: 'theme-app__controls' },
-    [createSelect, 'theme', { variant: 'outlined', density: 'compact', menu: { dense: true }, label: 'Color', value: selected, selectedIndicator: 'none', options: themeOptions(themes, selected) }],
+    [createSelect, 'theme', { variant: 'outlined', density: 'compact', menu: { dense: true }, label: 'Color', value: selected, selectedIndicator: 'none', options: themeOptions(themes) }],
     [createSelect, 'variant', { variant: 'outlined', density: 'compact', menu: { dense: true }, selectedIndicator: 'none', label: 'Style', value: 'tonal-spot', options: VARIANT_OPTIONS }],
     [createButtonGroup, 'contrast', {
       kind: 'connected', selection: 'single', required: true, size: 's', variant: 'outlined', ariaLabel: 'Contrast',

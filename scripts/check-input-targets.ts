@@ -336,10 +336,9 @@ export async function checkInputTargets(browser: Browser, base: string, output: 
       await page.keyboard.press('Escape');
       await docsList.waitFor({ state: 'hidden' });
       await goto('/styles/themes/');
-      // Themes' controls are dense (the owner, 2026-12-22): material's 40 px, above WCAG 2.5.8's 24 px.
-      for (const box of await page.locator('.theme-app__controls :is(.theme-app__actions button, .theme-app__controls > .mtrl-icon-button, .mtrl-button-group__button, .mtrl-text-field)').evaluateAll(nodes => nodes.filter(node => (node as HTMLElement).offsetParent).map(node => node.getBoundingClientRect()).map(({ width, height }) => ({ width, height })))) {
-        assert.ok(box.width >= 24 && box.height >= 24, `${width}px theme control is ${box.width}x${box.height}, under 24 px`);
-      }
+      // Themes' controls are dense for a mouse only: on touch, as here, they keep 48 px (styles/theme-app.css).
+      await checkTargets(page.locator('.theme-app__actions button, .theme-app__controls > .mtrl-icon-button'), `${width}px theme actions`);
+      await checkTargets(page.locator('.theme-app__controls input:visible'), `${width}px theme fields`);
       await checkTargets(page.locator('.md3-scheme-tile'), `${width}px scheme copy tiles`);
       await goto('/styles/color-lab/');
       await page.locator('#colour-lab-stage[data-ready="true"]').waitFor();

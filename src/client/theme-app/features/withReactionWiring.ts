@@ -3,24 +3,18 @@ import { replacePageURL } from '../../page-lifecycle';
 // the scheme (withVariant), then repaints the card, the palettes, the app's colours,
 // the controls and the address; the site's mode repaints the card and the app.
 import { resolveTheme } from '../../../shared/theme-choice';
-import { MODE_ICONS, VARIANT_OPTIONS, markTheme, modeLabel } from '../config/layout';
+import { MODE_ICONS, VARIANT_OPTIONS, modeLabel } from '../config/layout';
 import type { App } from '../core/foundation';
 
 export const withReactionWiring = () => (app: App) => {
   const { ui, scheme, palettes, state, variant, source, copy } = app;
   let specialStyles: boolean | undefined;
-  let marked: string | undefined;
   const controls = () => {
     const theme = source.current();
     const available = !!theme.seed || resolveTheme(theme.name).color === 'purple';
     if (available !== specialStyles) {
       specialStyles = available;
       ui.variant.setOptions(VARIANT_OPTIONS.map(option => ({ ...option, disabled: !available && ['rainbow', 'fruit-salad'].includes(option.id) })));
-    }
-    // The check sits in the chosen theme's swatch, whether it was picked in the menu or set here.
-    if (marked !== theme.name) {
-      marked = theme.name;
-      ui.theme.setOptions(markTheme(ui.theme.getOptions(), theme.name));
     }
     if (ui.theme.getValue() !== theme.name) ui.theme.setValue(theme.name);
     const { variant: current, contrast } = variant.effective();

@@ -28,8 +28,14 @@
 
 /* The actions close the controls' row, at its end, centred on the fields. */
 .theme-app__actions { display: flex; align-items: center; gap: 4px; min-block-size: 40px; margin-inline-start: auto; }
-/* Dense controls (the owner, 2026-12-22): material's compact fields and small buttons, 40 px, not
-   the site's 48 px targets; WCAG 2.5.8 asks 24 (scripts/check-input-targets.ts). The menus are dense too. */
+/* Dense controls for a mouse (the owner, 2026-12-22): material's compact fields and small buttons,
+   40 px. On touch the site's 48 px targets hold, as elsewhere ((hover: hover) and (pointer: fine) is a mouse). */
+@media not ((hover: hover) and (pointer: fine)) {
+  .theme-app :is(.mtrl-icon-button, .mtrl-button-group__button, .mtrl-text-field__input, .mtrl-menu__item) {
+    min-inline-size: var(--site-target-size);
+    min-block-size: var(--site-target-size);
+  }
+}
 /* A field shows focus with material's own border: no site outline when a click opens a select (the owner, 2026-12-22). */
 .theme-app__controls .mtrl-text-field__input:focus-visible { outline: none; }
 

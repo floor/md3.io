@@ -128,7 +128,7 @@ async function pixelsOf(file: Blob): Promise<Uint8ClampedArray> {
 }
 
 /** The select's entry for a theme made here: its seed as a swatch. */
-const entry = (seed: string) => themeOption('image', 'From image', seed, 'image');
+const entry = (seed: string) => themeOption('image', 'From image', seed);
 
 export const withImage = () => (app: App) => {
   const { roles, ui, source, copy } = app;
@@ -151,7 +151,7 @@ export const withImage = () => (app: App) => {
     const mine = ticket ?? ++request;
     const theme = await fromSeed(seed);
     if (mine !== request) return;
-    ui.theme.setOptions([...themeOptions(source.listed as ThemeData[], 'image'), DIVIDER, entry(seed)]);
+    ui.theme.setOptions([...themeOptions(source.listed as ThemeData[]), DIVIDER, entry(seed)]);
     source.add(theme);
   };
   return {
