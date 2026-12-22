@@ -69,7 +69,8 @@
             "wide": true
           }
         }
-      ]
+      ],
+      "plain": true
     },
     {
       "key": "breakpoint",

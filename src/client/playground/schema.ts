@@ -48,6 +48,8 @@ export interface PlaygroundGroupSpec {
   quads?: boolean;
   /** One value: no number, no legend. */
   single?: boolean;
+  /** Each value its own playground with no number or legend: each names itself (the scaffold's layouts). */
+  plain?: boolean;
   /** Kept in the file but not shown, while it is reworked. */
   hidden?: boolean;
 }

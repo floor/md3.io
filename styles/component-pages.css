@@ -801,6 +801,7 @@
 .scaffold-screen :is(m-navigation-rail, m-app-bar) { --mtrl-sys-color-surface: var(--mtrl-sys-color-surface-container); }
 /* Layouts' tablets are seen closer, where the page is wide enough to hold them (the owner, 2026-12-22). */
 @media (min-width: 1200px) { .property-device--scaffold.property-device--wide { zoom: 0.72; } }
+@media (min-width: 1400px) { .property-device--scaffold.property-device--wide { zoom: 0.86; } }
 /* The header's tablet fits its half of the page. */
 .property-device--scaffold.property-device--small { zoom: 0.48; }
 .scaffold-pane { box-sizing: border-box; height: 100%; overflow: hidden; border-radius: 24px; background: var(--mtrl-sys-color-surface); }

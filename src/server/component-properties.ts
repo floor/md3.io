@@ -65,6 +65,8 @@ export interface PropertySection {
   set?: boolean;
   /** One value alone: shown without a number or a legend. */
   single?: boolean;
+  /** No numbers and no legend: each value is a playground that names itself. */
+  plain?: boolean;
   /** Each value in a block of its own, one under the other (values that act on their own, such as dialogs). */
   apart?: boolean;
   /** Kept in the source but not shown, while it is reworked (the owner, 2026-12-18: Scroll fields' Usage). */
@@ -932,7 +934,7 @@ function playgroundSections(slug: string): PropertySection[] | undefined {
   const errors = validatePlaygroundPage(spec);
   if (errors.length) throw new Error(`data/overview/${slug}.json: ${errors.join('; ')}`);
   return spec.groups.map(group => ({
-    key: group.key, title: group.title, text: group.text, hidden: group.hidden, apart: true, row: group.row, single: group.single, set: group.set, stack: group.stack, pairs: group.pairs, quads: group.quads, tools: group.tools,
+    key: group.key, title: group.title, text: group.text, hidden: group.hidden, apart: true, row: group.row, single: group.single, plain: group.plain, set: group.set, stack: group.stack, pairs: group.pairs, quads: group.quads, tools: group.tools,
     values: group.values.map(value => {
       const made = makeValue(slug, value);
       return {
@@ -1574,7 +1576,7 @@ export function propertyOverview(slug: string, links: { playground: string; deve
   const html = sections.map(section => {
     const id = `property-${section.key}`;
     const name = (value: PropertySection['values'][number]) => value.name ?? value.label.charAt(0).toUpperCase() + value.label.slice(1);
-    const figure = (value: PropertySection['values'][number], index: number) => `<figure class="property-value">${value.markup}<figcaption><span class="property-number" aria-hidden="true">${index + 1}</span><span class="sr-only">${escape(value.name ?? value.label)}</span></figcaption></figure>`;
+    const figure = (value: PropertySection['values'][number], index: number) => `<figure class="property-value">${value.markup}<figcaption>${section.plain ? '' : `<span class="property-number" aria-hidden="true">${index + 1}</span>`}<span class="sr-only">${escape(value.name ?? value.label)}</span></figcaption></figure>`;
     const stage = section.apart
       ? renderPlaygrounds({
         id, slug, row: section.row, tools: section.tools, frameworks: FRAMEWORK_LOGOS(),
@@ -1606,7 +1608,7 @@ export function propertyOverview(slug: string, links: { playground: string; deve
       // still need serverRender; as M3's figures: a number under each value, and a legend below the stage.
       + serverRender(section.anatomy || section.single ? section.values.map(value => value.markup).join('')
         : section.values.map(figure).join('')) + `</div>`;
-    const legend = section.single ? '' : section.anatomy
+    const legend = section.single || section.plain ? '' : section.anatomy
       ? `<ol class="property-legend">${section.anatomy.map((part, index) => `<li><span class="property-number" aria-hidden="true">${index + 1}</span>${escape(part)}</li>`).join('')}</ol>`
       : `<ol class="property-legend">${section.values.map((value, index) => `<li><span class="property-number" aria-hidden="true">${index + 1}</span>${escape(name(value))}</li>`).join('')}</ol>`;
     return `<section class="property-section" aria-labelledby="${id}"><div class="property-section__heading"><div><h2 id="${id}">${escape(section.title)}</h2><p>${section.textHtml ?? escape(section.text)}</p></div></div>${stage}${legend}</section>`;
