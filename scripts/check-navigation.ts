@@ -292,7 +292,7 @@ try {
       old = false;
       await page.evaluate(() => localStorage.setItem('md3-example-framework', 'solid'));
       for (const [path, { id, route, heading }] of aliases) {
-        const canonical = `/develop/${['factory', 'web-components'].includes(route) ? '' : 'frameworks/'}${route}/`;
+        const canonical = `${['factory', 'web-components'].includes(route) ? '/core/architecture/' : '/get-started/frameworks/'}${route}/`;
         const anchor = modernFirst ? heading : `${id}-${heading}`;
         if (modernFirst) await visit(canonical);
         await visit(path + '#' + anchor);

@@ -527,7 +527,7 @@ try {
     for (const { name, slugs } of sections) {
       const section = gallery.getByRole('region', { name, exact: true });
       equal(await section.locator('.component-card h3 a').evaluateAll(links => links.map(link => link.getAttribute('href'))),
-        slugs.map(slug => `/components/${slug}/`), `${width}px: ${name} contains its A–Z card links`);
+        slugs.map(cardHref), `${width}px: ${name} contains its A–Z card links`);
     }
     const titles = gallery.getByRole('heading', { level: 3 }).and(gallery.locator('.component-card__body > h3'));
     assert(await titles.count() === publishedSlugs.length, `${width}px: every card has an H3 title`);
