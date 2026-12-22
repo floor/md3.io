@@ -21,7 +21,8 @@ const overview = async (slug: string) => {
 };
 
 test('every property figure has each framework snippet and carries no theme', async () => {
-  for (const slug of PLAYGROUND_PAGES) assertPropertySamples(await overview(slug), slug);
+  // The scaffold's pages moved to Core (2026-12-22): its component address answers 301.
+  for (const slug of PLAYGROUND_PAGES.filter(slug => slug !== 'scaffold')) assertPropertySamples(await overview(slug), slug);
 });
 
 test('one missing framework snippet fails the figure check', async () => {

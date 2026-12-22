@@ -25,7 +25,7 @@ describe('bundle size', () => {
     for (const row of rows) expect(row.gzip, row.name).toMatch(/^\d+(\.\d+)? KB$/);
   });
   test('the guide shows the whole table, tree-shaking and how it is measured', async () => {
-    const html = await page('/develop/bundle-size/');
+    const html = await page('/get-started/bundle-size/');
     for (const heading of ['Size table', 'Tree-shaking', 'Measuring']) expect(html).toContain(`>${heading}</h2>`);
     const { rows } = materialSizes(version);
     expect(html).toContain('<div class="md-table" tabindex="0" role="region" aria-label="Size table"><table>');
@@ -34,7 +34,7 @@ describe('bundle size', () => {
     expect(html).toContain('bun run size');
   });
   test('the Performance table uses its nearest heading as a focusable region name', async () => {
-    const html = await page('/develop/performance/');
+    const html = await page('/get-started/performance/');
     const memoryTable = '<div class="md-table" tabindex="0" role="region" aria-label="Memory per component"><table>';
     if (loadHeapBudgets(installed.version)) {
       expect(html).toContain(memoryTable);
@@ -47,6 +47,6 @@ describe('bundle size', () => {
     const html = await page('/');
     const button = materialSizes(version).rows.find(row => row.name === 'button')!;
     expect(html).toContain(`Buttons +${Number.parseFloat(button.vsCore.replace("+", "")).toFixed(1)} KB`);
-    expect(html).toContain('href="/develop/bundle-size/"');
+    expect(html).toContain('href="/get-started/bundle-size/"');
   });
 });

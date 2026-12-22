@@ -3,7 +3,7 @@
 // routes serve, so a new component, document, style page or example is listed at once.
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { root, docSlugs, docHref, documentFile, frameworksPath, isGuide } from './content';
+import { root, componentName, docSlugs, docHref, documentFile, frameworksPath, isGuide } from './content';
 import { componentSlugs } from '../shared/components';
 import { isHiddenComponent } from '../shared/visibility';
 import { addonSlugs, addonsPublic, isAddonPath, isListedAddon, isUnlistedAddonPath, playgroundHref } from '../shared/addons';
@@ -71,7 +71,7 @@ export function sitemapPages(): SitemapPage[] {
     for (const slug of addonSlugs.filter(isListedAddon)) add(playgroundHref(slug), '0.8', `src/shared/content/${slug}.ts`, shell('component'));
   }
   add('/get-started/', '0.9', shell('get-started'), 'src/server/get-started.ts');
-  add('/develop/', '0.9', shell('docs'));
+  add('/core/', '0.9', shell('docs'));
   add('/styles/', '0.8', shell('docs'));
   // Guides first, then the component references; docHref gives each its one URL.
   for (const slug of [...docSlugs].filter(slug => (addonsPublic || !isAddonPath(docHref(slug))) && !isUnlistedAddonPath(docHref(slug)) && (!isAddonPath(docHref(slug)) || isOptionalAddonAvailable(slug))).sort((a, b) => Number(isGuide(b)) - Number(isGuide(a)))) add(docHref(slug), isGuide(slug) ? '0.8' : '0.7', documentFile(slug));
@@ -94,7 +94,12 @@ export async function sitemapXml(): Promise<string> {
 export const robotsTxt = (): string =>
   `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`;
 
-const SECTIONS: Record<string, string> = { 'Get started': '/get-started/', Components: '/components/', 'Add-ons': '/addons/', Develop: '/develop/', Styles: '/styles/' };
+/** A Core page inside a group (/core/<group>/<page>/): the group's overview, its own guide, as a breadcrumb. */
+const coreGroupCrumb = (path: string) => {
+  const group = /^\/core\/([a-z-]+)\/[a-z-]+\/$/.exec(path)?.[1];
+  return group ? [{ name: componentName(group), path: `/core/${group}/` }] : [];
+};
+const SECTIONS: Record<string, string> = { 'Get started': '/get-started/', Components: '/components/', 'Add-ons': '/addons/', Core: '/core/', Styles: '/styles/' };
 const author = { '@type': 'Organization', name: 'Floor IO', url: 'https://floor.io' };
 /**
  * A page's structured data: on the home page mtrl itself and the site, with the search
@@ -120,7 +125,8 @@ export function structuredData(path: string, name: string, description: string, 
   const trail = sectionPath
     ? [{ name: 'Home', path: '/' }, { name: section, path: sectionPath },
       ...path !== frameworksPath && path.startsWith(frameworksPath) ? [{ name: 'Frameworks', path: frameworksPath }] : [],
-      ...['/develop/factory/', '/develop/web-components/'].includes(path) ? [{ name: 'Architecture', path: '/develop/architecture/' }] : [],
+      // A Core page in a group: the group's overview between (/core/architecture/factory/: Architecture).
+      ...coreGroupCrumb(path),
       ...path === sectionPath ? [] : [{ name, path }]]
     : [{ name: 'Home', path: '/' }, { name, path }];
   const breadcrumbs = {
@@ -154,15 +160,15 @@ export function documentTitle(path: string, name: string): string {
   // No site name in titles (the owner, 2026-12-06): search results show it already, from og:site_name and WebSite.
   if (path === '/') return 'The Material Component Library';
   if (path === '/components/') return 'All Material 3 Expressive components for the web';
-  if (path === '/develop/') return 'Material Design 3 for the web: guides';
+  if (path === '/core/') return 'Material Design 3 for the web: core';
   const tab = /^\/components\/[a-z-]+\/(develop|accessibility)\/$/.exec(path)?.[1];
   const component = name.replace(/: (Develop|Accessibility)$/, '');
   if (tab === 'develop') return `${component} API and examples – Material Design 3`;
   if (tab === 'accessibility') return `${component} accessibility – Material Design 3`;
   if (/^\/components\/[a-z-]+\/$/.test(path)) return `${component} – Material 3 Expressive web component`;
   // A framework guide ties its framework to Material Design 3 Expressive (the owner, 2026-12-03); the other
-  // guides, under /develop/, /styles/ and /get-started/, name Material Design 3 for the web.
-  if (/^\/develop\/frameworks\/[a-z]+\/$/.test(path)) return `${name} components for Material Design 3 Expressive`;
-  if (/^\/(?:develop|styles|get-started)\/[a-z0-9-]+\/$/.test(path)) return `${name} – Material Design 3 for the web`;
+  // guides, under /core/, /styles/ and /get-started/, name Material Design 3 for the web.
+  if (path.startsWith(frameworksPath) && /^[a-z]+\/$/.test(path.slice(frameworksPath.length))) return `${name} components for Material Design 3 Expressive`;
+  if (/^\/(?:core|styles|get-started)\/(?:[a-z0-9-]+\/)+$/.test(path)) return `${name} – Material Design 3 for the web`;
   return name;
 }

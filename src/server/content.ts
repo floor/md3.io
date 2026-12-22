@@ -14,7 +14,7 @@ import { renderExample } from './example-block';
 import { FRAMEWORKS } from '../shared/frameworks';
 import { addons, addonsPublic, isAddon, retiredAddons } from '../shared/addons';
 import { components } from '../shared/components';
-import { isHiddenComponent, isHiddenPath, scaffoldPublic } from '../shared/visibility';
+import { isHiddenComponent, isHiddenPath } from '../shared/visibility';
 import { withAccessibility } from './accessibility';
 
 export const root = resolve(import.meta.dir, '../..');
@@ -39,29 +39,41 @@ export const frameworkGuides = [
   { slug: 'solid', id: 'solid', route: 'solid' },
 ] as const;
 export type FrameworkGuide = typeof frameworkGuides[number];
-/** Factories and web components are the library's own APIs: Develop pages, not frameworks (the owner, 2026-12-01). */
+/** Factories and web components are the library's own APIs: Core's Architecture pages, not frameworks (the owner, 2026-12-01, 2026-12-22). */
 export const isOwnApi = (slug: string) => slug === 'vanilla' || slug === 'web-components';
-export const frameworkGuideHref = (guide: FrameworkGuide) => `${isOwnApi(guide.slug) ? '/develop/' : frameworksPath}${guide.route}/`;
+export const frameworkGuideHref = (guide: FrameworkGuide) => `${isOwnApi(guide.slug) ? '/core/architecture/' : frameworksPath}${guide.route}/`;
+/** Where a framework guide was until 2026-12-22, under Develop. */
+const formerFrameworkGuideHref = (guide: FrameworkGuide) => `/develop/${isOwnApi(guide.slug) ? '' : 'frameworks/'}${guide.route}/`;
 const frameworkGuide = (slug: string) => frameworkGuides.find(guide => guide.slug === slug);
 
-const START = ['installation'];
 /** The guides outside the sections, at their own addresses. */
 const ALONE: Record<string, string> = { 'why-material': '/why/' };
-// Theming is documentation: a Develop guide under Styling since 2026-12-22 (the owner); /styles/theming/ answers 301.
 const STYLES: string[] = [];
 
-/** Reading order for every Develop drawer and the pager. */
-const DEVELOP = [
-  { name: 'Architecture', id: 'architecture', overview: 'architecture', slugs: ['vanilla', 'web-components', 'server-rendering', 'events-and-overlays', 'markup'] },
+type GuideMenu = readonly (string | { name: string; id: string; overview?: string; slugs: readonly string[] })[];
+// Develop left the rail (the owner, 2026-12-22): the library's own systems are Core, setting it up in a
+// project is Get started. Each list is its section's drawer and reading order.
+/** Get started: installing material, then using it in a framework and a build, then shipping it. */
+const START: GuideMenu = [
+  'installation',
   { name: 'Frameworks', id: 'frameworks', overview: 'frameworks', slugs: ['react', 'vue', 'svelte', 'solid'] },
-  { name: 'Styling', id: 'styling', slugs: ['theming', 'stylesheets', 'tailwind'] },
-  // Until its component page is published (src/shared/visibility.ts), the scaffold stays the Develop guide it was.
-  ...(scaffoldPublic ? [] : [{ name: 'Layout', id: 'layout', slugs: ['scaffold'] }] as const),
+  { name: 'Styling', id: 'styling', slugs: ['stylesheets', 'tailwind'] },
   'bundle-size',
   'performance',
   'upgrading',
-] as const;
-const GUIDES = [...Object.keys(ALONE), ...START, ...STYLES, ...DEVELOP.flatMap(item => typeof item === 'string' ? [item] : 'overview' in item ? [item.overview, ...item.slugs] : item.slugs)];
+];
+/** Core: what an app is made of in material, the same in every stack. Its groups are folders: /core/<group>/<page>/. */
+const CORE: GuideMenu = [
+  { name: 'Layout', id: 'layout', overview: 'layout', slugs: ['scaffold'] },
+  { name: 'Architecture', id: 'architecture', overview: 'architecture', slugs: ['vanilla', 'web-components', 'server-rendering', 'events-and-overlays', 'markup'] },
+  'theming',
+];
+const menuSlugs = (menu: GuideMenu) => menu.flatMap(item => typeof item === 'string' ? [item] : [...item.overview ? [item.overview] : [], ...item.slugs]);
+const START_SLUGS = menuSlugs(START);
+const CORE_SLUGS = menuSlugs(CORE);
+/** A Core guide's group: its folder. */
+const coreGroup = (slug: string) => CORE.find((item): item is Exclude<GuideMenu[number], string> => typeof item !== 'string' && (item.overview === slug || item.slugs.includes(slug)));
+const GUIDES = [...Object.keys(ALONE), ...START_SLUGS, ...STYLES, ...CORE_SLUGS];
 const names: Record<string, string> = { tailwind: 'Tailwind CSS', frameworks: 'Frameworks', vanilla: 'Factory', 'why-material': 'Why material', 'web-components': 'Web Components', solid: 'Solid', 'server-rendering': 'Server rendering', 'upgrading': 'Upgrading to 3.17', markup: 'Markup and sanitizing', 'events-and-overlays': 'Events and overlays', 'bottom-app-bar': 'Bottom app bar' };
 export const isGuide = (slug: string) => GUIDES.includes(slug);
 const markdownSlugs = (dir: string) => readdirSync(dir)
@@ -71,13 +83,38 @@ export const addonDocSlugs: string[] = markdownSlugs(addonDocsDir).filter(slug =
 const addonDocuments = new Set(addonDocSlugs);
 /** A document's canonical URL and the markdown that backs it. */
 // A component's documentation is its Develop tab (and its Accessibility tab). A guide is under
-// Get started, Styles or Develop. The addresses under /docs/ are the old ones (movedDoc).
+// Get started, Core or Styles. The addresses under /docs/ and /develop/ are the old ones (movedDoc, movedGuide).
 export function docHref(slug: string): string {
   const guide = frameworkGuide(slug);
   if (guide) return frameworkGuideHref(guide);
   if (Object.hasOwn(ALONE, slug)) return ALONE[slug]!;
-  if (isGuide(slug)) return `/${START.includes(slug) ? 'get-started' : STYLES.includes(slug) ? 'styles' : 'develop'}/${slug}/`;
+  if (START_SLUGS.includes(slug)) return `/get-started/${slug}/`;
+  if (STYLES.includes(slug)) return `/styles/${slug}/`;
+  if (CORE_SLUGS.includes(slug)) {
+    const group = coreGroup(slug);
+    return `/core/${group ? `${group.id}/` : ''}${group?.overview === slug ? '' : `${slug}/`}`;
+  }
   return addonDocuments.has(slug) ? `/addons/${slug}/develop/` : `/components/${slug}/develop/`;
+}
+/** A guide's address before Core (2026-12-22): every guide but Get started's own was under /develop/. */
+const formerGuideHref = (slug: string): string => {
+  const guide = frameworkGuide(slug);
+  return guide ? formerFrameworkGuideHref(guide) : `/develop/${slug}/`;
+};
+/**
+ * Where a guide's address of before 2026-12-22 moved to, in one hop; null when it is not one. Develop's
+ * pages went to Core and Get started, Theming's Styles address too, and the scaffold's component pages
+ * (served for review since 2026-12-06) to its Core page. A `.md` twin moves to its twin.
+ */
+export function movedGuide(path: string): string | null {
+  const twin = path.endsWith('.md');
+  const page = twin ? `${path.slice(0, -3)}/` : path;
+  const to = (slug: string) => twin ? `${docHref(slug).slice(0, -1)}.md` : docHref(slug);
+  if (page === '/develop/') return twin ? null : '/core/';
+  if (page === '/styles/theming/') return to('theming');
+  if (/^\/components\/scaffold\/(?:[a-z]+\/)?$/.test(page)) return to('scaffold');
+  const slug = GUIDES.find(item => formerGuideHref(item) === page && docHref(item) !== page);
+  return slug && page.startsWith('/develop/') ? to(slug) : null;
 }
 /** The guide at an address. */
 export const guideAt = (path: string): string | undefined => GUIDES.find(slug => docHref(slug) === path);
@@ -85,11 +122,11 @@ const renamedDocs = new Map([
   ['getting-started', 'installation'], ['components', 'architecture'], ['textfield', 'text-field'],
   ['top-app-bar', 'app-bar'], ['drawer', 'navigation-drawer'], ['bottom-app-bar', 'toolbar'],
 ]);
-/** Guides that became components: the scaffold was a Develop guide until 2026-12-06 (/develop/scaffold/). */
-export const formerGuides = new Set(scaffoldPublic ? ['scaffold'] : []);
+/** Guides that became components: none since the scaffold went to Core (2026-12-22). */
+export const formerGuides = new Set<string>();
 /** Where an address under /docs/ moved to, in one step; null when it never was a page. */
 export function movedDoc(path: string, framework: string | null = null): string | null {
-  if (/^\/docs\/?$/.test(path)) return '/develop/';
+  if (/^\/docs\/?$/.test(path)) return '/core/';
   const match = /^\/docs\/(?:(components|addons|frameworks)\/)?([a-z0-9-]+)(\/|\.md)?$/.exec(path);
   if (!match) return null;
   const [, section, name, ending] = match;
@@ -177,23 +214,34 @@ function docSummary(slug: string): string {
 const entry = (slug: string) => ({ slug, name: componentName(slug), href: docHref(slug), summary: docSummary(slug) });
 export const frameworkCards = frameworkGuides.filter(({ slug }) => !isOwnApi(slug)).map(({ slug }) => entry(slug));
 export const ownApiCards = frameworkGuides.filter(({ slug }) => isOwnApi(slug)).map(({ slug }) => entry(slug));
-const developOverview = { name: 'Develop overview', href: '/develop/' };
-const developMenu = DEVELOP.map(item => typeof item === 'string' ? entry(item) : {
-  // Develop's groups start open (the owner, 2026-12-04).
+/** A section's drawer rows: its guides, each group with its overview (the owner, 2026-12-04: groups start open). */
+const guideMenu = (menu: GuideMenu) => menu.map(item => typeof item === 'string' ? entry(item) : {
   name: item.name, id: item.id, items: item.slugs.map(entry), expanded: true,
-  ...'overview' in item ? { overview: entry(item.overview), href: docHref(item.overview) } : {},
+  ...item.overview ? { overview: entry(item.overview), href: docHref(item.overview) } : {},
 });
-export const developDrawer = [developOverview, ...developMenu];
-export const developOrder = [developOverview, ...developMenu.flatMap(item =>
-  'items' in item ? [...item.overview ? [item.overview] : [], ...item.items] : [item])];
-/** Develop's overview: a group per parent; Frameworks' own page holds the four. */
-export const developOverviewGroups = developMenu.map(item => 'items' in item
+type GuideRow = ReturnType<typeof guideMenu>[number];
+const menuOrder = (menu: GuideRow[]) => menu.flatMap(item => 'items' in item ? [...item.overview ? [item.overview] : [], ...item.items] : [item]);
+const menuGroups = (menu: GuideRow[]) => menu.map(item => 'items' in item
   ? { label: item.name, items: [...item.overview ? [item.overview] : [], ...item.items] } : { label: item.name, items: [item] });
+export const coreOverview = { name: 'Core overview', href: '/core/' };
+const coreMenu = guideMenu(CORE);
+export const coreDrawer = [coreOverview, ...coreMenu];
+export const coreOrder = [coreOverview, ...menuOrder(coreMenu)];
+/** Core's overview: a group per parent. */
+export const coreOverviewGroups = menuGroups(coreMenu);
+export const startOverview = { name: 'Get started', href: '/get-started/' };
+const startMenu = guideMenu(START);
+export const startDrawer = [startOverview, ...startMenu];
+/** Get started's guides in its drawer's order, after its own page. */
+export const startOrder = menuOrder(startMenu);
+export const startOverviewGroups = menuGroups(startMenu);
+/** Is the guide one of Get started's? */
+export const isStartGuide = (slug: string) => START_SLUGS.includes(slug);
 export const stylesGuides = STYLES.map(entry);
 export const isStylesGuide = (path: string) => stylesGuides.some(guide => guide.href === path);
 export const guideGroups = [
-  { label: 'Get started', items: START.map(entry) },
-  ...developOverviewGroups,
+  { label: 'Get started', items: startOrder },
+  { label: 'Core', items: menuOrder(coreMenu) },
   { label: 'Styles', items: stylesGuides },
   { label: 'Why material', items: [entry('why-material')] },
 ].filter(group => group.items.length);
