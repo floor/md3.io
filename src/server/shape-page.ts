@@ -47,6 +47,8 @@ const cropped = (slot: string, name: MaterialShapeName, x: number, y: number, si
   return `<clipPath id="${id}"><path d="${paths[name]}" transform="translate(${x} ${y}) scale(${size / 100})"/></clipPath>`
     + `<image href="${photo(slot)}" x="${x}" y="${y}" width="${size}" height="${size}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>`;
 };
+/** A library shape's size, centred in the stage (the owner, 2026-12-22: a little smaller). */
+const LIBRARY_SIZE = 112;
 /** A morph's size, centred in the 240 × 150 stage (the owner, 2026-12-22: centred, a little smaller). */
 const MORPH_SIZE = 112;
 const centred = (from: MaterialShapeName, to: MaterialShapeName, fill = 'a', scheme = 'expressive') =>
@@ -247,7 +249,7 @@ function library(): Section[] {
   return [
     ...FAMILIES.map(({ id, title, text: body, names }) => ({
       id, title, text: body,
-      tiles: names.map(name => ({ name: SHAPE_LABELS[name], palette: palettes[n++ % palettes.length], codes: [`${shapeExport(name)}()`], stage: svg(place(name, (240 - 128) / 2, 11, 128, 'a')) })),
+      tiles: names.map(name => ({ name: SHAPE_LABELS[name], palette: palettes[n++ % palettes.length], codes: [`${shapeExport(name)}()`], stage: svg(place(name, (240 - LIBRARY_SIZE) / 2, (150 - LIBRARY_SIZE) / 2, LIBRARY_SIZE, 'a')) })),
     })),
     {
       id: 'in-use', title: 'In use',
