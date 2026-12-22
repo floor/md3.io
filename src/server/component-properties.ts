@@ -763,7 +763,7 @@ document.body.append(screen);
     const { photo, shape, title, ...group } = settings;
     const made = TEMPLATES['field-group']!(slug, group, options, layout);
     return { ...made, markup: `<div class="property-account"><img class="property-account__photo" src="${escape(String(photo))}" width="480" height="480" alt="" style="clip-path:${shapeClip(String(shape) as MaterialShapeName)}">`
-      + `<h3 class="property-account__title">${escape(String(title))}</h3>${made.markup}</div>` };
+      + `<p class="property-account__title">${escape(String(title))}</p>${made.markup}</div>` };
   },
   // What to pack: a list to tick.
   'packing-card': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-card property-card--form" data-playground-set data-count="packed">${m('card', { variant: 'elevated', headline: 'Weekend at the lake', subhead: 'What to pack' },
