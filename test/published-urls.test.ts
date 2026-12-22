@@ -41,19 +41,28 @@ describe('published URLs', () => {
       expect((await at(to)).status, `${path} -> ${to}`).toBe(200);
     }
     for (const [from, to] of [
-      ['/docs/', '/develop/'], ['/docs/theming/?x=1', '/styles/theming/?x=1'], ['/docs/stylesheets/', '/develop/stylesheets/'],
+      ['/docs/', '/develop/'], ['/docs/theming/?x=1', '/develop/theming/?x=1'], ['/docs/stylesheets/', '/develop/stylesheets/'],
       ['/docs/getting-started/', '/get-started/installation/'], ['/docs/why-material/', '/why/'],
       ['/docs/components/getting-started/', '/get-started/installation/'], ['/docs/frameworks/?framework=html&x=1', '/develop/web-components/?x=1'],
-      ['/docs/components/drawer/', '/components/navigation-drawer/develop/'], ['/docs/theming.md', '/styles/theming.md'],
+      ['/docs/components/drawer/', '/components/navigation-drawer/develop/'], ['/docs/theming.md', '/develop/theming.md'],
     ]) expect((await at(from!)).headers.get('Location'), from).toBe(to!);
+    // Theming moved from Styles to Develop (2026-12-22): its old addresses move once, query kept.
+    for (const [from, to] of [['/styles/theming/', '/develop/theming/'], ['/styles/theming/?x=1', '/develop/theming/?x=1'], ['/styles/theming.md', '/develop/theming.md']]) {
+      const moved = await at(from!);
+      expect(moved.status, from).toBe(301);
+      expect(moved.headers.get('Location'), from).toBe(to!);
+      expect((await at(to!)).status, to).toBe(200);
+    }
     for (const path of ['/docs/missing/', '/docs/constructor/', '/docs/components/constructor/', '/docs/frameworks/missing/']) expect((await at(path)).status, path).toBe(404);
   }, 30_000);
 
-  test('a link to a section of a public Styles page stays a link', async () => {
+  test('a link to a section of a moved or public page stays a link', async () => {
+    // The old Theming address must answer its 301 while Styles' other pages stay hidden.
     expect(isHiddenPath('/styles/theming/#dark-mode')).toBe(false);
     expect(isHiddenPath('/styles/theming/?x=1#dark-mode')).toBe(false);
+    expect(isHiddenPath('/develop/theming/#dark-mode')).toBe(false);
     expect(isHiddenPath('/styles/color/#primary')).toBe(true);
-    expect(await (await handleRequest(new Request('http://localhost/develop/tailwind/'))).text()).toContain('href="/styles/theming/#dark-mode"');
+    expect(await (await handleRequest(new Request('http://localhost/develop/tailwind/'))).text()).toContain('href="/develop/theming/#dark-mode"');
   });
 
   test('every sitemap path is in the list', () => {

@@ -13,7 +13,7 @@ describe('Markdown for AI tools', () => {
     const llms = await get('/llms.txt');
     expect([llms.status, llms.type, llms.robots]).toEqual([200, 'text/plain; charset=utf-8', null]);
     expect(llms.body).toStartWith('# md3.io: material, Material 3 Expressive components for the web\n\n> ');
-    for (const heading of ['## Get started', '## Architecture', '## Frameworks', '## Layout', '## Upgrading to 3.17', '## Styles', '## Components', '## Optional']) expect(llms.body).toContain(heading);
+    for (const heading of ['## Get started', '## Architecture', '## Frameworks', '## Layout', '## Upgrading to 3.17', '## Styling', '## Components', '## Optional']) expect(llms.body).toContain(heading);
     const links = [...llms.body.matchAll(/https:\/\/md3\.io(\/[^)\s]+\.(?:md|txt))/g)].map(match => match[1]!);
     expect(links.length).toBeGreaterThan(40);
     for (const link of new Set(links)) {
@@ -22,7 +22,7 @@ describe('Markdown for AI tools', () => {
     }
   }, 30_000);
   test('a guide and a component tab have their Markdown twin, examples as code, facts filled in', async () => {
-    const guide = await get('/styles/theming.md');
+    const guide = await get('/develop/theming.md');
     expect([guide.status, guide.type]).toEqual([200, 'text/markdown; charset=utf-8']);
     expect(guide.body).toStartWith('# Theming');
     const develop = await get('/components/slider/develop.md');
@@ -43,7 +43,7 @@ describe('Markdown for AI tools', () => {
   });
   test('an HTML page points to its Markdown twin', async () => {
     expect((await get('/components/slider/develop/')).body).toContain('<link rel="alternate" type="text/markdown" href="/components/slider/develop.md" />');
-    expect((await get('/styles/theming/')).body).toContain('<link rel="alternate" type="text/markdown" href="/styles/theming.md" />');
+    expect((await get('/develop/theming/')).body).toContain('<link rel="alternate" type="text/markdown" href="/develop/theming.md" />');
   });
   test('framework links and Markdown twins belong to the separate guides', async () => {
     const index = await get('/develop/frameworks.md');

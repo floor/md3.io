@@ -329,7 +329,7 @@ const stylesItems: { name: string; href: string }[] = [{ name: 'Styles overview'
 const stylesDrawer = [...stylesItems.map(item => item.href === '/styles/shape/' ? shapeDrawer() : item), ...(stylesPublic ? patternsDrawer() : [])];
 // A hidden page lists its siblings, for review; nothing public links to them.
 const reviewDrawer = [{ name: 'Styles overview', href: '/styles/' }, ...stylesGuides, ...stylePages.map(({ name, href }) => href === '/styles/shape/' ? shapeDrawer() : { name, href })];
-const stylesGroups = [{ label: 'Guides', items: stylesGuides }, ...(stylesPublic ? [{ label: 'To review', items: reviewPages.map(({ name, href, description }) => ({ slug: href, name, href, summary: description })) }] : [])];
+const stylesGroups = [...(stylesGuides.length ? [{ label: 'Guides', items: stylesGuides }] : []), ...(stylesPublic ? [{ label: 'To review', items: reviewPages.map(({ name, href, description }) => ({ slug: href, name, href, summary: description })) }] : [])];
 // Get started has an overview; its three introductory guides retain their addresses.
 const startHref = GET_STARTED_HREF;
 const startItems = guideGroups[0]!.items;
@@ -692,6 +692,9 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
   if (path === '/get-started.md') response = text(request.method === 'HEAD' ? null : getStartedMarkdown(), 'text/markdown');
   else if (path === GET_STARTED_HREF) response = page(path, 'Get started — material', 'Install material, choose your framework and theme the components. APIs, measured bundle sizes and implementation guides.', 'get-started', { html: getStartedHtml(homeInstall(), icon) });
   else if (path === '/') response = page(path, 'material — Material Design for the web', 'Material Design 3 components in TypeScript. Explore the components, make them your own, and bring them to any web project.', 'homepage', { install: heroInstall(), releaseSwitch: heroReleaseToolbar(), homeCode: homeCode(), frameworkLogos: Object.fromEntries(FRAMEWORKS.map(({ id }) => [id, frameworkLogo(id)])), expressiveCards: ['button-group', 'split-button', 'fab-menu', 'loading-indicator', 'toolbar', 'progress', 'carousel', 'datepicker'].map(slug => catalogCard(slug as Parameters<typeof catalogCard>[0], playgroundHref(slug), false)).concat(scrollTimePickerCard()), shaking: treeShaking(Object.fromEntries(componentSlugs.map(slug => [slug, components[slug].name])), [['Actions', ['button', 'fab']], ['Selection & input', ['checkbox', 'text-field']], ['Navigation', ['tabs', 'navigation-bar']], ['Containment', ['card', 'dialog']], ['Communication', ['snackbar', 'tooltip']]]) });
+  // Theming moved to Develop (the owner, 2026-12-22): its Styles addresses answer 301, once, query kept
+  // (test/published-urls.test.ts; src/shared/visibility.ts keeps them public so the 301 answers).
+  else if (path === '/styles/theming/' || path === '/styles/theming.md') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: (path.endsWith('.md') ? '/develop/theming.md' : '/develop/theming/') + url.search } });
   // The scaffold's guide became its component page (2026-12-06): the guide's addresses answer 301 to its Develop tab.
   else if (scaffoldPublic && (path === '/develop/scaffold/' || path === '/develop/scaffold.md')) response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: path.endsWith('.md') ? '/components/scaffold/develop.md' : '/components/scaffold/develop/' } });
   else if (path === '/components/top-app-bar/' || path === '/preview/top-app-bar/') response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: path.replace('top-app-bar', 'app-bar') + url.search } });

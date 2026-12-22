@@ -29,7 +29,7 @@ export const getStartedSections = [
   // Its topic goes to Styles (the owner, 2026-12-01).
   { id: 'make-it-yours', title: 'Make it yours', shape: 'pebbles', mark: 'cookie6Sided', icon: 'palette', href: '/styles/',
     summary: 'Built-in themes, generated schemes and contrast.', text: 'Choose your color roles, type and shapes.',
-    cards: [card('Styles', '/styles/', 'Color roles, type, shapes and density as CSS custom properties.'), card('Theming', '/styles/theming/', 'Built-in themes, generated schemes and contrast.')] },
+    cards: [card('Styles', '/styles/', 'Color roles, type, shapes and density as CSS custom properties.'), card('Theming', '/develop/theming/', 'Built-in themes, generated schemes and contrast.')] },
 ] as const;
 
 const mark = (name: Parameters<typeof shapePath>[0]) => `<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="${shapePath(name)}"/></svg>`;

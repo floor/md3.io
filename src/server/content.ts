@@ -47,13 +47,14 @@ const frameworkGuide = (slug: string) => frameworkGuides.find(guide => guide.slu
 const START = ['installation'];
 /** The guides outside the sections, at their own addresses. */
 const ALONE: Record<string, string> = { 'why-material': '/why/' };
-const STYLES = ['theming'];
+// Theming is documentation: a Develop guide under Styling since 2026-12-22 (the owner); /styles/theming/ answers 301.
+const STYLES: string[] = [];
 
 /** Reading order for every Develop drawer and the pager. */
 const DEVELOP = [
   { name: 'Architecture', id: 'architecture', overview: 'architecture', slugs: ['vanilla', 'web-components', 'server-rendering', 'events-and-overlays', 'markup'] },
   { name: 'Frameworks', id: 'frameworks', overview: 'frameworks', slugs: ['react', 'vue', 'svelte', 'solid'] },
-  { name: 'Styling', id: 'styling', slugs: ['stylesheets', 'tailwind'] },
+  { name: 'Styling', id: 'styling', slugs: ['theming', 'stylesheets', 'tailwind'] },
   // Until its component page is published (src/shared/visibility.ts), the scaffold stays the Develop guide it was.
   ...(scaffoldPublic ? [] : [{ name: 'Layout', id: 'layout', slugs: ['scaffold'] }] as const),
   'bundle-size',
@@ -195,7 +196,7 @@ export const guideGroups = [
   ...developOverviewGroups,
   { label: 'Styles', items: stylesGuides },
   { label: 'Why material', items: [entry('why-material')] },
-];
+].filter(group => group.items.length);
 export const addonDocGroup = { label: 'Add-ons', items: addonDocSlugs.map(entry).sort((a, b) => a.name.localeCompare(b.name, 'en')) };
 /** The components' documents, by group: their Develop tabs now, no longer Docs pages. */
 export const componentDocGroups = Object.entries(groups).map(([label, items]) => ({ label, items: items.filter(slug => slugs.has(slug) && !isHiddenComponent(slug)).map(entry) })).filter(group => group.items.length);

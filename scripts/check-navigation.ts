@@ -311,7 +311,7 @@ try {
       for (const [path, landing] of [
         ['/docs/frameworks/?framework=react&source=bookmark#react-events', reactGuide + '?source=bookmark#events'],
         ['/docs/frameworks/#react-events', reactGuide + '#events'],
-        ['/docs/theming/#dark-mode', '/styles/theming/#dark-mode'],
+        ['/docs/theming/#dark-mode', '/develop/theming/#dark-mode'],
         ['/develop/frameworks/?framework=react&source=bookmark#react-events', reactGuide + '?source=bookmark#events'],
         ['/develop/frameworks/?framework=react#events', reactGuide + '#events'],
         ['/develop/frameworks/#react-events', reactGuide + '#events'],

@@ -19,7 +19,7 @@ const destinations = ['Get started', 'Develop', 'Styles', 'Components', ...(addo
 const widths = [360, 390, 412, 700, 840, 1024, 1440];
 const frameworkPaths = ['react', 'vue', 'svelte', 'solid'].map(name => `/develop/frameworks/${name}/`);
 const developLinks = ['/develop/', '/develop/architecture/', '/develop/factory/', '/develop/web-components/', '/develop/server-rendering/', '/develop/events-and-overlays/', '/develop/markup/',
-  '/develop/frameworks/', ...['react', 'vue', 'svelte', 'solid'].map(name => `/develop/frameworks/${name}/`), '/develop/stylesheets/', '/develop/tailwind/', '/develop/scaffold/', '/develop/bundle-size/', '/develop/performance/', '/develop/upgrading/'];
+  '/develop/frameworks/', ...['react', 'vue', 'svelte', 'solid'].map(name => `/develop/frameworks/${name}/`), '/develop/theming/', '/develop/stylesheets/', '/develop/tailwind/', '/develop/scaffold/', '/develop/bundle-size/', '/develop/performance/', '/develop/upgrading/'];
 const developParents = ['Architecture', 'Frameworks', 'Styling', 'Layout'];
 const linkNames = (nav: Locator) => nav.getByRole('link').allTextContents();
 const focused = (locator: Locator) => locator.evaluate(node => (node.getRootNode() as Document | ShadowRoot).activeElement === node);
@@ -196,7 +196,7 @@ try {
   // Docs is the guides: a component's documentation is its Develop tab.
   const sections = [
     { label: 'Develop', path: '/develop/frameworks/', hrefs: developLinks },
-    { label: 'Styles', path: '/styles/theming/', hrefs: ['/styles/', '/styles/theming/'] },
+    { label: 'Styles', path: '/styles/', hrefs: ['/styles/'] },
   ];
   for (const { label, path, hrefs } of sections) for (const width of [...widths, 839]) {
     await size(width);
@@ -373,7 +373,7 @@ try {
       assert.deepEqual(drawerStyle, listStyle, `${theme} ${mode} matches the real drawer geometry, typescale and colours`);
 
       if (theme === 'spring') continue;
-      for (const width of [700, 1700]) for (const [name, path] of [['component-button', '/components/button/'], ['docs-theming', '/styles/theming/']]) {
+      for (const width of [700, 1700]) for (const [name, path] of [['component-button', '/components/button/'], ['docs-theming', '/develop/theming/']]) {
         await themedPage.setViewportSize({ width, height: 900 });
         await themedPage.goto(url(path!));
         await themedPage.evaluate(() => document.fonts.ready);
@@ -403,7 +403,7 @@ try {
   assert.equal(activeFills.size, 3, 'selection follows Baseline, Spring, and Ocean dark');
 
   await size(390);
-  await goto('/styles/theming/');
+  await goto('/develop/theming/');
   const skip = page.getByRole('link', { name: 'Skip to content' });
   await skip.press('Enter');
   assert.equal(await focused(page.locator('#content')), true);
@@ -637,7 +637,7 @@ try {
 
         // A section without groups shows no expand-all button.
         if (!isPhone) {
-          await expandPage.goto(url('/styles/theming/'));
+          await expandPage.goto(url('/styles/'));
           await expandPage.locator('.site-rail-drawer m-drawer.site-drawer').waitFor();
           assert.equal(await expandPage.locator('.site-rail-drawer .site-drawer__expand-all').count(), 0, `${mode}: Styles drawer has no expand-all button`);
         }

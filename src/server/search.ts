@@ -10,7 +10,10 @@ import { GET_STARTED_HREF, START_GUIDES, getStartedSections } from './get-starte
 import MiniSearch, { type SearchResult as Hit } from 'minisearch';
 import { Marked, type Token } from 'marked';
 import { componentFamilyOf } from './component-directory';
-import { componentName, isGuide, docSlugs, documentSource, headingIds, docHref, isStylesGuide } from './content';
+import { componentName, isGuide, docSlugs, documentSource, headingIds, docHref, isStylesGuide, developOrder } from './content';
+/** Develop's reading order: the earlier of two guides is the more primary. */
+const readingOrder = new Map(developOrder.map((item, index) => [item.href, index]));
+const orderOf = (page: string) => readingOrder.get(page) ?? Infinity;
 import { elementMeta } from './elements-meta';
 import { isHiddenComponent } from '../shared/visibility';
 import { components, componentDeprecations, componentSlugs, isComponent } from '../shared/components';
@@ -309,11 +312,14 @@ function hitTier(hit: Hit, queryLower: string): number {
 
 function compareHits(a: { hit: Hit; tier: number }, b: { hit: Hit; tier: number }): number {
   if (b.tier !== a.tier) return b.tier - a.tier;
-  // Within exact-heading matches (e.g. Styles "Theming › Dark mode" vs Develop "Tailwind CSS › Dark mode"),
-  // prefer the more primary section order before falling back to raw TF-IDF score.
+  // Within exact-heading matches, prefer the more primary section, then, in one section, the guide that
+  // comes first in its reading order ("Theming › Dark mode" before "Tailwind CSS › Dark mode"), before
+  // falling back to raw TF-IDF score.
   if (a.tier >= 4) {
     const secDiff = SECTIONS.indexOf(a.hit.section as Section) - SECTIONS.indexOf(b.hit.section as Section);
     if (secDiff !== 0) return secDiff;
+    const orderA = orderOf(a.hit.page as string), orderB = orderOf(b.hit.page as string);
+    if (orderA !== orderB) return orderA < orderB ? -1 : 1;
   }
   return b.hit.score - a.hit.score;
 }

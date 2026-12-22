@@ -94,7 +94,7 @@ describe('structured data', () => {
     // A guide also has its TechArticle (test/guide-seo.test.ts); the trail is its BreadcrumbList.
     const trail = async (path: string) => jsonLd(await (await get(path)).text()).filter(data => data['@type'] === 'BreadcrumbList').map(data => [data['@type'], data.itemListElement.map((item: { name: string; item: string }) => `${item.name} ${item.item}`)]);
     expect(await trail('/components/button/develop/')).toEqual([['BreadcrumbList', ['Home https://md3.io/', 'Components https://md3.io/components/', 'Buttons: Develop https://md3.io/components/button/develop/']]]);
-    expect(await trail('/styles/theming/')).toEqual([['BreadcrumbList', ['Home https://md3.io/', 'Styles https://md3.io/styles/', 'Theming https://md3.io/styles/theming/']]]);
+    expect(await trail('/develop/theming/')).toEqual([['BreadcrumbList', ['Home https://md3.io/', 'Develop https://md3.io/develop/', 'Theming https://md3.io/develop/theming/']]]);
     expect(await trail('/components/switch/')).toEqual([['BreadcrumbList', ['Home https://md3.io/', 'Components https://md3.io/components/', 'Switch https://md3.io/components/switch/']]]);
     expect(await trail('/styles/color/')).toEqual([['BreadcrumbList', ['Home https://md3.io/', 'Styles https://md3.io/styles/', 'Color https://md3.io/styles/color/']]]);
   });
