@@ -410,7 +410,7 @@ try {
   const listed = await page.locator('.mtrl-menu--visible .mtrl-menu__item-text').allTextContents();
   await page.keyboard.press('Escape');
   await page.locator('.mtrl-menu--visible').waitFor({ state: 'detached' });
-  const VARIANT_THEMES: [string, string][] = [['neutral', 'Neutral'], ['vibrant', 'Vibrant'], ['expressive', 'Expressive'], ['fidelity', 'Fidelity'], ['content', 'Content'], ['monochrome', 'Monochrome'], ['rainbow', 'Rainbow'], ['fruit-salad', 'Fruit Salad']];
+  const VARIANT_THEMES: [string, string][] = [['neutral', 'Neutral'], ['vibrant', 'Vibrant'], ['expressive', 'Expressive'], ['fidelity', 'Fidelity'], ['content', 'Content'], ['monochrome', 'Monochrome'], ['rainbow', 'Rainbow'], ['fruit-salad', 'Fruit salad']];
   // Every header color, in order (More colors included, the owner, 2026-12-03), and no style.
   assert(listed.join() === THEME_COLORS.map(c => c.label).join() && !VARIANT_THEMES.some(([, label]) => listed.includes(label)), `The theme select lists themes, not variants: ${listed.join(', ')}`);
   // Baseline × each variant is mtrl's shipped variant theme, every role.

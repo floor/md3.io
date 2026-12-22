@@ -673,7 +673,8 @@ try {
       };
       for (const [slug, setup, expectedAfterCollapse] of [
         ['fresh-overview', async () => { await hoverPage.goto(url('/components/')); }, [] as string[]],
-        ['fresh-component', async () => { await hoverPage.goto(url('/components/button/')); }, ['buttons']],
+        // Collapse all closes the current page's family too (the owner, 2026-12-22).
+        ['fresh-component', async () => { await hoverPage.goto(url('/components/button/')); }, [] as string[]],
         ['client-nav', async () => {
           await hoverPage.goto(url('/'));
           await hoverPage.locator('#site-primary-rail').getByRole('link', { name: 'Components', exact: true }).click();

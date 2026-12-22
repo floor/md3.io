@@ -4,7 +4,7 @@
   const data = it.themes.map(t => ({ name: t.name, label: t.label, light: it.roles.map(r => t.roles.light[r]), dark: it.roles.map(r => t.roles.dark[r]), origin: t.origin ? t.origin.text : t.originUnknown ? 'unknown' : null, spec: t.origin ? { seed: t.origin.source, variant: t.origin.variant, contrast: t.origin.contrast, ...(t.origin.core && t.origin.core.secondary ? { secondary: t.origin.core.secondary } : {}) } : null, handSeed: t.handSeed || null, palettes: t.palettes }));
 %>
 <%/* The other Styles pages' header (the owner, 2026-12-22), over the app. */%>
-<div class="page-wrap theme-app-wrap"><header class="page-hero page-hero--small"><div class="page-hero__text"><h1>Themes</h1><p class="page-hero__lead">Six source colors and nine styles: every colour role in light and dark, as Material Theme Builder lays out a scheme, with the tonal palettes. Values read from the generated theme sheets of material <%= it.mtrlVersion %>.</p></div><div class="mtrl-pattern" aria-hidden="true" data-shape="pebbles"></div></header>
+<div class="page-wrap theme-app-wrap"><header class="page-hero page-hero--small"><div class="page-hero__text"><h1>Themes</h1><p class="page-hero__lead">Every colour role in light and dark, from six source colors, nine styles and three contrast levels.</p></div><div class="mtrl-pattern" aria-hidden="true" data-shape="pebbles"></div></header>
 <div class="theme-app-page">
   <div class="theme-app" id="theme-app" data-selected="<%= it.selected %>"></div>
   <noscript><p class="theme-app__note">The Themes app needs JavaScript.</p></noscript>
