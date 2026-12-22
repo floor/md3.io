@@ -184,7 +184,7 @@ document.body.append(scaffold.element);
 scaffold.show('message');
 ```
 
-<!-- figure: custom-layout -->
+The [Overview](/core/layout/scaffold/#property-custom) shows this layout live, in a box you can resize.
 
 - **`width`**: the fixed pane's width in whole pixels, or `'fixed'` for M3's 360px, 412px from 1200px. The other pane is
   `'flex'` and takes the rest.
@@ -214,12 +214,12 @@ scaffold.setRegion('top', toolbar);
 scaffold.setRegion('top', null);
 ```
 
-## A scaffold in a pane
+## Nesting
 
 A pane can hold a scaffold of its own. The inner one measures its pane, not the window: here the thread's details show
 from 520px of the mail pane, whatever the frame does around it.
 
-<!-- figure: nested -->
+The [Overview](/core/layout/scaffold/#property-nested) shows it live.
 
 The container names are the same at every depth, so a `breakpoint` rule inside the inner scaffold queries the inner pane.
 The inner scaffold takes no safe areas or outer margins the outer one already applied. Listen on each scaffold's own
@@ -391,6 +391,36 @@ height and split-pane bottom-bar position can still differ after upgrade.
 
 ## Accessibility
 
+### Landmarks and names
+
 Each pane is a `group` with a name for assistive technology: its own ("List", "Detail") unless `labels` gives one. A
-single pane is neither, unless `labels` names it.
-Give the names your users know. The document's order is the order on screen.
+single pane is neither, unless `labels` names it. A custom layout's panes take the `label` its definition gives.
+Give the names your users know. The document's order is the order on screen, in every layout and at every width.
+
+The scaffold adds no landmarks of its own: the app's bars, rails and content keep the roles they have. Give the page
+one `main` for its content, and its navigation the `navigation` role.
+
+### Focus when a pane hides
+
+When the pane that holds focus is no longer shown, because the width changed or another pane was selected, focus moves
+to the pane now selected. Nothing else moves focus: showing a second pane, or `setPane()`, leaves it where it is.
+
+### The drag handle
+
+With `resizable`, a handle stands between the two panes. It is a `separator`, reached with Tab, named "Resize List pane"
+(after the pane it sizes) unless `handleLabel` gives a name, and it reports the pane's width as its value, with the
+smallest and largest it can take.
+
+| Key | Action |
+|-----|--------|
+| Left and Right arrows | Move the handle by 24px |
+| Shift and an arrow | Move it by 48px |
+| Home, End | The smallest or largest width |
+| Enter | Close the fixed pane, and open it again at the width it had; in `split-pane`, go between the centre and the last width |
+
+The flexible pane keeps at least 320px, so its content reflows instead of being cut (WCAG 1.4.10).
+
+### Reduced motion
+
+A pane that comes in after the selected pane changed slides in from the trailing side. With reduced motion asked for,
+panes and their bars change at once, with no slide.

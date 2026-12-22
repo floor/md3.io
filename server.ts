@@ -3,7 +3,7 @@ import { loadPreviewMetadata, previewResponse, type PreviewMetadata } from './sr
 import { previewToolbar } from './src/server/preview-toolbar';
 import { guidelinesFullName, composeFullName } from './src/server/specs-references';
 import { GET_STARTED_HREF, getStartedHtml, getStartedMarkdown } from './src/server/get-started';
-import { withDocsFigures } from './src/server/docs-figures';
+import { withDocsFigures, withScaffoldLive } from './src/server/docs-figures';
 import { drawPatterns } from './src/server/pattern-render';
 import { themeBootScript, THEME_COLORS, isMoreColor, THEME_STYLES, THEME_CONTRASTS, themeLabel, resolveTheme } from './src/shared/theme-choice';
 import { renderOnThisPage, type ContentsItem } from './src/server/on-this-page';
@@ -252,7 +252,8 @@ function page(path: string, title: string, description: string, template: string
   const isHome = path === '/';
   const isCatalog = template === 'catalog';
   const isComponentDetail = template === 'component' || template === 'component-tab';
-  const isComponents = isCatalog || isComponentDetail;
+  // The scaffold's component page is a Core page: Core's drawer, not the component list.
+  const isComponents = (isCatalog || isComponentDetail) && !isCore;
   const isAddons = path.startsWith('/addons/');
   const directory = isAddons ? addonDirectory : playgroundDirectory;
   const sidebar = isStart ? startDrawer : isCore ? coreDrawer : isStyles ? (isHiddenPath(path) ? reviewDrawer : stylesDrawer) : [];
@@ -282,7 +283,8 @@ function page(path: string, title: string, description: string, template: string
   const onThisPage = renderOnThisPage({ path, title: typeof data.title === 'string' ? data.title : title.replace(/ — material$/, ''), toc: data.toc as ContentsItem[] | undefined, tocs: data.tocs as { framework: string; items: ContentsItem[] }[] | undefined, component: isComponentDetail || path === '/specs/' });
   const content = eta.render(template, { ...data, preview, onThisPage, path, isStart, isCatalog, isAddons, icon, playgroundHref, linkable: (slug: string) => addonsPublic || !isAddon(slug), groups: isBlogList ? blogGroups() : path === '/styles/' ? stylesGroups : path === frameworksPath ? [{ label: 'Framework guides', items: frameworkCards }] : coreOverviewGroups, components, componentDeprecations, playgroundDirectory: directory, componentDrawer, pager });
   const section = isStart ? 'Get started' : isCore ? 'Core' : isStyles ? 'Styles' : isAddons ? 'Add-ons' : path.startsWith('/specs/') ? 'Specs' : blogPublic && isBlogPath(path) ? 'Blog' : isComponents ? 'Components' : '';
-  const sectionDrawer = sidebar.length ? renderSectionDrawer(path, `${section} links`, sidebar) : '';
+  // A component's tab in Core marks the component's row, as the component list does.
+  const sectionDrawer = sidebar.length ? renderSectionDrawer(isComponentDetail ? path.replace(/(?:develop|accessibility)\/$/, '') : path, `${section} links`, sidebar) : '';
   // From 1600px the page's own section is docked beside the rail on arrival. It comes drawn, so it is there before any
   // script (the owner, 2026-12-17: the drawer showed late on reload); the CSS shows it only docked, and
   // site-navigation.ts takes it over. Its expand-all button gets the shell drawer's id.
@@ -347,7 +349,8 @@ type ComponentTab = 'overview' | 'playground' | 'develop' | 'specs' | 'accessibi
 const componentTabLabels: Record<ComponentTab, string> = { overview: 'Overview', playground: 'Playground', develop: 'Develop', specs: 'Specs', accessibility: 'Accessibility' };
 const componentTabIcons: Record<ComponentTab, string> = { overview: 'explore', playground: 'play_circle', develop: 'article', specs: 'style', accessibility: 'accessibility_new' };
 // An add-on's pages are a component's, under /addons/ (the owner, 2026-11-27).
-const componentSection = (slug: string) => isAddon(slug) ? 'addons' : 'components';
+// The scaffold's component page lives in Core, under Layout (the owner, 2026-12-22): same hero and tabs, new place.
+const componentSection = (slug: string) => slug === 'scaffold' ? 'core/layout' : isAddon(slug) ? 'addons' : 'components';
 const componentTabHref = (slug: string, tab: ComponentTab) => tab === 'overview' ? `/${componentSection(slug)}/${slug}/` : `/${componentSection(slug)}/${slug}/${tab}/`;
 /**
  * The API reference tables (options, methods, events, properties, fields) stay tables (the owner, 2026-11-28:
@@ -398,7 +401,7 @@ function componentDocument(slug: string) {
 }
 /** A component's presentation: its document's opening paragraph. */
 const componentIntro = (slug: string): string => componentDocument(slug)?.develop.match(/<p>[\s\S]*?<\/p>/)?.[0] ?? '';
-const componentTabs = (slug: string): ComponentTab[] => ['overview', ...(playgroundPublic ? ['playground' as const] : []), 'develop', ...(componentSpecsPublic && specsComponent(slug) ? ['specs' as const] : []), ...(componentDocument(slug)?.accessibility ? ['accessibility' as const] : [])];
+const componentTabs = (slug: string): ComponentTab[] => ['overview', ...(playgroundPublic && slug !== 'scaffold' ? ['playground' as const] : []), 'develop', ...(componentSpecsPublic && specsComponent(slug) ? ['specs' as const] : []), ...(componentDocument(slug)?.accessibility ? ['accessibility' as const] : [])];
 const resolveComponentSlug = (slug: string): string | null => {
   const singular = slug.replace(/s$/, '');
   const candidates = [slug, idOf(slug), idOf(`${slug}s`), idOf(singular), slug.replace(/es$/, ''), singular];
@@ -691,12 +694,12 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
     return new Response(null, { status: 301, headers: { ...commonHeaders, Location: frameworkGuideHref(asked) + (query.size ? '?' + query : '') } });
   }
   let response: Response;
-  const componentMatch = /^\/(components|addons|preview)\/([a-z-]+)\/$/.exec(path);
+  const componentMatch = /^\/(components|addons|preview|core\/layout)\/([a-z-]+)\/$/.exec(path);
   // A component's Playground tab: the playground, on its own page.
   const playgroundMatch = /^\/(?:components|addons)\/([a-z-]+)\/playground\/$/.exec(path);
   // The section in the address must be the slug's own: /addons/button/ is not a page.
   const inSection = (slug: string) => path.startsWith(`/${componentSection(slug)}/`);
-  const componentTabMatch = /^\/(?:components|addons)\/([a-z-]+)\/(develop|accessibility)\/$/.exec(path);
+  const componentTabMatch = /^\/(?:components|addons|core\/layout)\/([a-z-]+)\/(develop|accessibility)\/$/.exec(path);
   if (path === '/get-started.md') response = text(request.method === 'HEAD' ? null : getStartedMarkdown(), 'text/markdown');
   else if (path === GET_STARTED_HREF) response = page(path, 'Get started — material', 'Install material, choose your framework and theme the components. APIs, measured bundle sizes and implementation guides.', 'get-started', { html: getStartedHtml(homeInstall(), icon) });
   else if (path === '/') response = page(path, 'material — Material Design for the web', 'Material Design 3 components in TypeScript. Explore the components, make them your own, and bring them to any web project.', 'homepage', { install: heroInstall(), releaseSwitch: heroReleaseToolbar(), homeCode: homeCode(), frameworkLogos: Object.fromEntries(FRAMEWORKS.map(({ id }) => [id, frameworkLogo(id)])), expressiveCards: ['button-group', 'split-button', 'fab-menu', 'loading-indicator', 'toolbar', 'progress', 'carousel', 'datepicker'].map(slug => catalogCard(slug as Parameters<typeof catalogCard>[0], playgroundHref(slug), false)).concat(scrollTimePickerCard()), shaking: treeShaking(Object.fromEntries(componentSlugs.map(slug => [slug, components[slug].name])), [['Actions', ['button', 'fab']], ['Selection & input', ['checkbox', 'text-field']], ['Navigation', ['tabs', 'navigation-bar']], ['Containment', ['card', 'dialog']], ['Communication', ['snackbar', 'tooltip']]]) });
@@ -712,7 +715,7 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
     response = internalHtml(eta.render('preview', { themes, themeSheets, appearanceBoot: themeBootScript(), slug, component: components[slug], styles: previewStyles(components[slug]), addonStyles: [] }));
   }
   else if (componentMatch && isComponent(componentMatch[2]!) &&
-    (componentMatch[1] === 'preview' || path === playgroundHref(componentMatch[2]!))
+    (componentMatch[1] === 'preview' || path === componentTabHref(componentMatch[2]!, 'overview'))
     || (playgroundMatch && isComponent(playgroundMatch[1]!) && inSection(playgroundMatch[1]!))) {
     const slug = (playgroundMatch?.[1] ?? componentMatch![2])! as keyof typeof components;
     const component = components[slug];
@@ -724,8 +727,10 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
         // The component's intro leads the Overview; the framework chips stay on the Playground.
         slug, componentHeader: componentHeader(slug, 'overview'), frameworksRow: `<div class="component-intro component-intro--overview">${componentIntro(slug)}</div>`,
         // By property where a component has its list (component-properties.ts), by scenario otherwise.
+        // The scaffold's Overview adds its live, resizable figures (the owner, 2026-12-22), with their stylesheet and script.
+        ...(slug === 'scaffold' ? { docFigures: true } : {}),
         ...(hasPropertyOverview(slug)
-          ? propertyOverview(slug, { playground: componentTabHref(slug, 'playground'), develop: componentTabHref(slug, 'develop'), codeIcon: icon('code'), playIcon: icon('play_circle') }, component.name)
+          ? (slug === 'scaffold' ? withScaffoldLive : <T,>(overview: T) => overview)(propertyOverview(slug, { playground: componentTabHref(slug, 'playground'), develop: componentTabHref(slug, 'develop'), codeIcon: icon('code'), playIcon: icon('play_circle') }, component.name))
           : componentOverview(slug, { playground: componentTabHref(slug, 'playground'), develop: componentTabHref(slug, 'develop'), codeIcon: icon('code'), playIcon: icon('play_circle') })),
       })
       : page(path, `${component.name}: Playground — material`, `The Material 3 Expressive ${component.name.toLowerCase()} for the web, live: copy the code for React, Vue, Svelte, Solid or vanilla JS. ${component.description}`, 'component', { component, slug, componentHeader: componentHeader(slug, 'playground'), intro: componentIntro(slug), documentationHref: docHref(slug), icons: componentIcons, themes, element: elementMeta(slug), size: componentSize(slug), panel: materialPanel(component, slug, themes, !!elementMeta(slug), elementMeta(slug)?.adapters !== false) });

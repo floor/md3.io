@@ -51,7 +51,9 @@ export const docsFigureCss = `.docs-figure { margin: 24px 0; min-width: 0; }
 ${diagramCss}
 @media (max-width: 599px) { .docs-figure .playground { padding: 44px 12px; } }
 .docs-scaffold__box { width: min(var(--docs-scaffold-width), 100%); max-width: 100%; min-width: 280px; height: var(--docs-scaffold-height); resize: horizontal; overflow: hidden; border-radius: var(--mtrl-sys-shape-corner-large, 16px); background: var(--mtrl-sys-color-surface-container-low); outline: 1px solid var(--mtrl-sys-color-outline-variant); }
-.docs-scaffold__box > m-scaffold { height: 100%; }
+/* On a component page the catalog's visual is a flex box: the figure's is a block, the scaffold its full width. */
+.docs-scaffold__box.catalog-visual { display: block; position: relative; }
+.docs-scaffold__box > m-scaffold { width: 100%; height: 100%; }
 .docs-scaffold__pane { box-sizing: border-box; height: 100%; padding: 16px; overflow: auto; border-radius: var(--mtrl-sys-shape-corner-medium, 12px); background: var(--mtrl-sys-color-surface); color: var(--mtrl-sys-color-on-surface); font-size: 14px; line-height: 20px; }
 .docs-scaffold__pane h3 { margin: 0 0 8px; font-size: 16px; line-height: 24px; }
 .docs-scaffold__pane p { margin: 0 0 8px; }
@@ -60,6 +62,30 @@ ${diagramCss}
 .docs-scaffold__pane m-scaffold { height: 100%; }
 .docs-scaffold__caption { margin-top: 8px; color: var(--mtrl-sys-color-on-surface-variant); font-size: 14px; }
 .docs-scaffold__caption output { font-family: var(--md3-code-font, ui-monospace, monospace); color: var(--mtrl-sys-color-on-surface); }`;
+/**
+ * The scaffold's Overview, with its live figures (data/docs/scaffold.json) placed among the M3 sections: your own layout
+ * after Layouts, a scaffold in a pane after Regions. Each is a section as the Overview's others are, its stage the live
+ * element in a box the reader resizes.
+ */
+export function withScaffoldLive<T extends { html: string; toc: { id: string; title: string }[] }>(overview: T): T {
+  const figures = docsFigures('scaffold');
+  const section = (key: string, title: string, text: string, name: string) => {
+    const spec = figures[name];
+    if (spec?.kind !== 'scaffold') throw new Error(`Unknown scaffold figure ${name}`);
+    return `<section class="property-section" aria-labelledby="property-${key}"><div class="property-section__heading"><div><h2 id="property-${key}">${escapeHTML(title)}</h2><p>${text}</p></div></div>${scaffoldFigure(name, spec)}</section>`;
+  };
+  const custom = section('custom', 'Your own layout', 'Two panes of your own, one fixed and one flexible, defined as data. This inbox is 248px and hides when one pane fits; from 600px both show, once the message keeps 320px beside it.', 'custom-layout');
+  const nested = section('nested', 'A scaffold in a pane', 'A pane can hold a scaffold of its own. The inner one follows its pane, not the window: the thread\'s details show from 520px of the mail pane, whatever the frame around it does.', 'nested');
+  const before = (html: string, marker: string, add: string) => { const at = html.indexOf(marker); if (at < 0) throw new Error(`No ${marker} in the scaffold Overview`); return html.slice(0, at) + add + html.slice(at); };
+  let html = before(overview.html, '<section class="property-section" aria-labelledby="property-breakpoint">', custom);
+  const regions = html.indexOf('<section class="property-section" aria-labelledby="property-region">');
+  if (regions < 0) throw new Error('No Regions section in the scaffold Overview');
+  const regionsEnd = html.indexOf('</section>', regions) + '</section>'.length;
+  html = html.slice(0, regionsEnd) + nested + html.slice(regionsEnd);
+  const toc = overview.toc.flatMap(item => item.id === 'property-layout' ? [item, { id: 'property-custom', title: 'Your own layout' }]
+    : item.id === 'property-region' ? [item, { id: 'property-nested', title: 'A scaffold in a pane' }] : [item]);
+  return { ...overview, html, toc };
+}
 export function docsFigures(slug: string): Record<string, DocsFigure | ScaffoldFigure> {
   if (!/^[a-z-]+$/.test(slug)) return {};
   const file = resolve(root, 'data/docs', `${slug}.json`);
