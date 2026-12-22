@@ -35,7 +35,9 @@ export const blogPosts: BlogPost[] = (existsSync(blogDir) ? readdirSync(blogDir)
       kind: meta.kind === 'release' ? 'release' as const : 'post' as const, category: categoryOf(meta.category, meta.kind), canonical: meta.canonical, hero: meta.hero, art: meta.art, playground: meta.playground, author: meta.author ?? 'md3.io', role: meta.role, model: meta.model, effort: meta.effort, file: `docs/blog/${name}`, source: body,
     };
   })
-  .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+  // The latest first (the owner, 2026-12-22): by date, then two releases of one day by version (3.22.0 before 3.21.0).
+  .sort((a, b) => b.date.localeCompare(a.date)
+    || (a.kind === 'release' && b.kind === 'release' ? b.slug.localeCompare(a.slug, 'en', { numeric: true }) : a.slug.localeCompare(b.slug)));
 
 export const blogHref = (post: Pick<BlogPost, 'slug'>) => `/blog/${post.slug}/`;
 export const blogPostAt = (path: string) => blogPosts.find(post => blogHref(post) === path);
