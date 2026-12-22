@@ -77,43 +77,43 @@ function principles(): Section[] {
   return [
     {
       id: 'harmony', title: 'Use shapes and text in harmony',
-      text: `Material's shapes echo the roundness of its type. ${quote('overview-principles', 'Use shape and type together for products to feel cohesive and polished.')}`,
+      text: `${quote('overview-principles', 'Use shape and type together for products to feel cohesive and polished.')} In material, any of the library's 35 shapes can hold content: <code>shapeClip('cookie9Sided')</code> from <code>material/core/shapes</code> gives a CSS <code>clip-path</code> value for an element, and <code>materialShapePath()</code> an SVG path. For a pill, the corner scale's last step: <code>border-radius: var(--mtrl-sys-shape-corner-full)</code>.`,
       tiles: [
-        { name: 'Type on a cookie', palette: 'primary', stage: svg(place('cookie9Sided', 62, 17, 116, 'a') + text(120, 75, 52, 'Aa')) },
-        { name: 'Labels on pills', palette: 'secondary', stage: svg(['Hiking', 'Coast', 'City'].map((word, i) => `<rect class="f-${i ? 'd' : 'a'}" x="${28 + i * 64}" y="57" width="${i ? 56 : 58}" height="36" rx="18"/>${text(57 + i * 64 - (i ? 1 : 0), 75, 13, word, i ? 'b' : 'on')}`).join('')) },
-        { name: 'A number on a burst', palette: 'tertiary', stage: svg(place('softBurst', 66, 12, 126, 'a', 8) + text(129, 75, 46, '42', 'on', 600)) },
+        { name: 'Type on a cookie', codes: ["shapeClip('cookie9Sided')"], palette: 'primary', stage: svg(place('cookie9Sided', 62, 17, 116, 'a') + text(120, 75, 52, 'Aa')) },
+        { name: 'Labels on pills', codes: ['--mtrl-sys-shape-corner-full'], palette: 'secondary', stage: svg(['Hiking', 'Coast', 'City'].map((word, i) => `<rect class="f-${i ? 'd' : 'a'}" x="${28 + i * 64}" y="57" width="${i ? 56 : 58}" height="36" rx="18"/>${text(57 + i * 64 - (i ? 1 : 0), 75, 13, word, i ? 'b' : 'on')}`).join('')) },
+        { name: 'A number on a burst', codes: ["shapeClip('softBurst')"], palette: 'tertiary', stage: svg(place('softBurst', 66, 12, 126, 'a', 8) + text(129, 75, 46, '42', 'on', 600)) },
       ],
     },
     {
       id: 'morph', title: 'Morph shapes to connect function and feeling',
-      text: `A shape that changes tells something: ${quote('overview-principles', 'Interaction states, like when a button is selected. Actions in progress, like a friend typing, or a page loading. Changes in the environment, like sound, temperature, or time of day.')}`,
+      text: `${quote('overview-principles', 'Interaction states, like when a button is selected. Actions in progress, like a friend typing, or a page loading. Changes in the environment, like sound, temperature, or time of day.')} In material, two components morph on their own: the loading indicator through its shapes, and the standard button group, whose pressed button widens while its neighbours make room. material has no public morph function yet, so the other morphs on these pages are drawn by md3.io itself.`,
       tiles: [
-        { name: 'A selection', note: 'Circle to 4-sided cookie', palette: 'bold', live: true, stage: svg(looping('circle', 'cookie4Sided', 70, 25, 100)) },
-        { name: 'Work in progress', note: 'material\'s loading indicator', palette: 'primary', live: true, stage: `<div class="shape-tile__center">${raw('m-loading-indicator', { contained: true, size: 96, 'aria-label': 'Loading' })}</div>` },
-        { name: 'Time of day', note: 'Sunny to very sunny', palette: 'tertiary', live: true, stage: svg(looping('sunny', 'verySunny', 70, 25, 100, 'a', 'standard') + place('semiCircle', 176, 20, 34, 'd', 140)) },
+        { name: 'A selection', note: 'Circle to 4-sided cookie, drawn by md3.io', palette: 'bold', live: true, stage: svg(looping('circle', 'cookie4Sided', 70, 25, 100)) },
+        { name: 'Work in progress', note: 'Built in: the loading indicator', codes: ['<m-loading-indicator>'], palette: 'primary', live: true, stage: `<div class="shape-tile__center">${raw('m-loading-indicator', { contained: true, size: 96, 'aria-label': 'Loading' })}</div>` },
+        { name: 'Time of day', note: 'Sunny to very sunny, drawn by md3.io', palette: 'tertiary', live: true, stage: svg(looping('sunny', 'verySunny', 70, 25, 100, 'a', 'standard') + place('semiCircle', 176, 20, 34, 'd', 140)) },
       ],
     },
     {
       id: 'tension', title: 'Be bold and dare to embrace tension',
-      text: `${quote('overview-principles', 'Material historically focused on rounded shapes. However, using sharp shapes, thereby adding tension, creates more dynamic design, one that’s more memorable and expressive.')}`,
+      text: `${quote('overview-principles', 'Material historically focused on rounded shapes. However, using sharp shapes, thereby adding tension, creates more dynamic design, one that’s more memorable and expressive.')} In material, the corner scale starts at <code>none</code>, and the library has sharp shapes beside the round ones: <code>shapeSquare</code>, <code>shapeDiamond</code>, <code>shapeTriangle</code>, <code>shapeSlanted</code>. <code>border-radius: var(--mtrl-sys-shape-corner-none)</code> gives one sharp corner on a round form.`,
       tiles: [
-        { name: 'One square among circles', palette: 'surface', stage: svg([0, 1, 2, 3].map(i => i === 2 ? `<rect class="f-c" x="${22 + i * 52}" y="54" width="42" height="42"/>` : `<circle class="f-d" cx="${43 + i * 52}" cy="75" r="21"/>`).join('')) },
-        { name: 'A sharp corner on a round form', palette: 'primary', stage: svg('<path class="f-a" d="M60 20H180V100A30 30 0 0 1 150 130H60A30 30 0 0 1 30 100V50A30 30 0 0 1 60 20Z" transform="translate(15 0)"/>') },
+        { name: 'One square among circles', codes: ['shapeSquare', 'shapeCircle'], palette: 'surface', stage: svg([0, 1, 2, 3].map(i => i === 2 ? `<rect class="f-c" x="${22 + i * 52}" y="54" width="42" height="42"/>` : `<circle class="f-d" cx="${43 + i * 52}" cy="75" r="21"/>`).join('')) },
+        { name: 'A sharp corner on a round form', codes: ['--mtrl-sys-shape-corner-none'], palette: 'primary', stage: svg('<path class="f-a" d="M60 20H180V100A30 30 0 0 1 150 130H60A30 30 0 0 1 30 100V50A30 30 0 0 1 60 20Z" transform="translate(15 0)"/>') },
         { name: 'Square and round, side by side', palette: 'inverse', stage: svg('<rect class="f-a" x="34" y="30" width="86" height="90"/><circle class="f-c" cx="164" cy="75" r="45"/>') },
       ],
     },
     {
       id: 'versatile', title: 'Shape is versatile, not semantic',
-      text: `No shape means one thing. ${quote('overview-principles', 'The loading indicator can be wavy, but the waveform is not a strict symbol of progression.')}`,
+      text: `${quote('overview-principles', 'The loading indicator can be wavy, but the waveform is not a strict symbol of progression.')} In material, the wave is an option, not a meaning: a progress indicator takes <code>shape: 'wavy'</code> or <code>'flat'</code>, and the same shapes that turn in the loading indicator can hold a button or a photo.`,
       tiles: [
-        { name: 'A wave as progress', palette: 'secondary', stage: svg(`<path class="s-a" d="${Array.from({ length: 31 }, (_, i) => `${i ? 'L' : 'M'}${30 + i * 4} ${75 + Math.sin(i * 0.9) * 8}`).join('')}"/><path class="s-d" d="M164 75H204"/><circle class="f-a" cx="212" cy="75" r="4"/>`) },
-        { name: 'A wave as a container', palette: 'primary', stage: svg(place('cookie12Sided', 70, 15, 120, 'a') + '<path class="f-on" d="M120 57v36l30-18z" transform="translate(-6 0)"/>') },
+        { name: 'A wave as progress', codes: ["shape: 'wavy'"], palette: 'secondary', stage: svg(`<path class="s-a" d="${Array.from({ length: 31 }, (_, i) => `${i ? 'L' : 'M'}${30 + i * 4} ${75 + Math.sin(i * 0.9) * 8}`).join('')}"/><path class="s-d" d="M164 75H204"/><circle class="f-a" cx="212" cy="75" r="4"/>`) },
+        { name: 'A wave as a container', codes: ["shapeClip('cookie12Sided')"], palette: 'primary', stage: svg(place('cookie12Sided', 70, 15, 120, 'a') + '<path class="f-on" d="M120 57v36l30-18z" transform="translate(-6 0)"/>') },
         { name: 'Turning shapes as progress', palette: 'tertiary', live: true, stage: svg(`<g class="shape-spin" style="transform-origin:120px 75px">${['circle', 'cookie4Sided', 'triangle', 'pill', 'gem'].map((name, i) => { const a = i / 5 * Math.PI * 2; return place(name as MaterialShapeName, 108 + Math.cos(a) * 44, 63 + Math.sin(a) * 44, 26, i % 2 ? 'a' : 'd'); }).join('')}</g>`) },
       ],
     },
     {
       id: 'sparingly', title: 'Use abstract shapes sparingly',
-      text: `${quote('overview-principles', 'Shapes without clear meaning behind why they’re different can add more visual clutter than delight')}`,
+      text: `${quote('overview-principles', 'Shapes without clear meaning behind why they’re different can add more visual clutter than delight')}. In material, the components keep to the corner scale; the library's abstract shapes are opt-in, one import each, so a page only carries the ones it uses.`,
       tiles: [
         { name: 'Do', note: 'One shape, with a reason: the person who wrote', palette: 'surface', stage: svg(list([0, 1, 2].map(i => i === 1 ? place('flower', 34, 18 + i * 38, 32, 'c') : `<circle class="f-a" cx="50" cy="${34 + i * 38}" r="15"/>`).join(''))) },
         { name: 'Caution', note: 'A different shape for everything', palette: 'surface', stage: svg(list((['heart', 'pixelTriangle', 'boom'] as MaterialShapeName[]).map((name, i) => place(name, 34, 18 + i * 38, 32, ['a', 'c', 'b'][i]!)).join(''))) },
@@ -121,16 +121,16 @@ function principles(): Section[] {
     },
     {
       id: 'aesthetic', title: 'Emphasize aesthetic moments with shape',
-      text: `${quote('overview-principles', 'Get creative when using shape in graphics, for photography cropping, personalized avatar masking, and other non-interactive elements.')}`,
+      text: `${quote('overview-principles', 'Get creative when using shape in graphics, for photography cropping, personalized avatar masking, and other non-interactive elements.')} In material, <code>shapeClip()</code> crops a photo or masks an avatar with a single <code>clip-path</code>, and <code>polygonClip()</code> does the same for a shape of your own.`,
       tiles: [
-        { name: 'A photo cropped', palette: 'secondary', stage: svg(cropped('1018/480/480', 'arch', 64, 8, 134) + place('sunny', 30, 92, 40, 'a', 0)) },
-        { name: 'Avatars masked', palette: 'primary', stage: svg(cropped('158/320/320', 'cookie7Sided', 20, 38, 70) + cropped('452/320/320', 'clover4Leaf', 86, 38, 70) + cropped('1018/480/480', 'flower', 152, 38, 70)) },
+        { name: 'A photo cropped', codes: ["shapeClip('arch')"], palette: 'secondary', stage: svg(cropped('1018/480/480', 'arch', 64, 8, 134) + place('sunny', 30, 92, 40, 'a', 0)) },
+        { name: 'Avatars masked', codes: ["shapeClip('flower')"], palette: 'primary', stage: svg(cropped('158/320/320', 'cookie7Sided', 20, 38, 70) + cropped('452/320/320', 'clover4Leaf', 86, 38, 70) + cropped('1018/480/480', 'flower', 152, 38, 70)) },
         { name: 'A graphic', palette: 'bold', stage: svg(place('arch', 18, 40, 96, 'a') + place('pill', 92, 6, 82, 'c', 35) + place('flower', 138, 62, 80, 'd', 0) + place('circle', 104, 100, 30, 'on')) },
       ],
     },
     {
       id: 'depth', title: 'Shape can be 2.5D',
-      text: `${quote('overview-principles', 'Apply motion and shape differently on each layer to give it the illusion of depth.')} Move your pointer over the first tile.`,
+      text: `${quote('overview-principles', 'Apply motion and shape differently on each layer to give it the illusion of depth.')} material gives the shapes; the layers are yours: each one an element with its own shape and its own CSS transform, as in these tiles. Move your pointer over the first one.`,
       tiles: [
         { name: 'Layers under the pointer', palette: 'tertiary', live: true, stage: `<div class="shape-tile__depth" data-depth-figure>${svg(`<g class="shape-layer" style="--depth:0.3">${place('cookie6Sided', 6, 12, 124, 'd')}${place('pill', 150, -6, 96, 'd', 30)}</g><g class="shape-layer" style="--depth:0.7">${place('clover8Leaf', 100, 46, 82, 'a', 10)}</g><g class="shape-layer" style="--depth:1.3">${place('gem', 56, 70, 56, 'b')}${place('circle', 190, 102, 28, 'c')}</g>`)}</div>` },
         { name: 'Layers in motion', note: 'Each layer turns at its own speed', palette: 'inverse', live: true, stage: svg(`<g class="shape-spin shape-spin--slow" style="transform-origin:120px 75px">${place('cookie12Sided', 50, 5, 140, 'd')}</g><g class="shape-spin shape-spin--back" style="transform-origin:120px 75px">${place('flower', 72, 27, 96, 'a')}</g><g class="shape-spin" style="transform-origin:120px 75px">${place('sunny', 96, 51, 48, 'c')}</g>`) },
