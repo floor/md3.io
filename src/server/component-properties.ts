@@ -455,11 +455,13 @@ const scaffoldScreen = (settings: ScaffoldScreen): Made => {
   const places = layout === 'list-detail' ? SCAFFOLD_PLACES : SCAFFOLD_TRAVEL;
   const labels: Record<string, Record<string, string>> = { 'list-detail': { 'list-label': 'Inbox', 'detail-label': 'Message' }, 'supporting-pane': { 'main-label': 'Three days in Lisbon', 'supporting-label': 'Comments' }, feed: { 'feed-label': 'Places' } };
   const title = layout === 'feed' ? 'Places' : layout === 'supporting-pane' ? 'Trip plans' : 'Inbox';
+  // The rail's FAB is the default 56dp one: material's rail pads its header for it (20dp each side of 96dp); the 80dp
+  // medium FAB overflowed it and was cut.
   const regions = (top ? m('app-bar', { slot: 'top', headline: title, 'no-scroll': true }, m('icon-button', { slot: 'trailing', icon: symbols.search, 'aria-label': 'Search' })) : '')
     + (bottom ? m('navigation-bar', { slot: 'bottom', value: 'inbox', 'aria-label': 'Main' }, places.slice(0, 3).map(([value, label, icon]) => m('navigation-bar-item', { value, icon }, label)).join('')) : '')
     + (leading ? m('navigation-rail', { slot: 'leading', value: 'inbox', 'aria-label': 'Main', ...(expanded ? { expanded: true, 'expanded-width': 220 } : { 'no-toggle': true }) },
       (expanded ? m('extended-fab', { slot: 'header', icon: symbols.add, size: 'medium', variant: 'tertiary' }, layout === 'list-detail' ? 'Compose' : 'New trip')
-        : m('fab', { slot: 'header', icon: layout === 'list-detail' ? symbols.edit : symbols.add, 'aria-label': layout === 'list-detail' ? 'Compose' : 'New trip', size: 'medium', variant: 'tertiary' })) + places.map(([value, label, icon]) => m('navigation-rail-item', { value, icon }, label)).join('')) : '');
+        : m('fab', { slot: 'header', icon: layout === 'list-detail' ? symbols.edit : symbols.add, 'aria-label': layout === 'list-detail' ? 'Compose' : 'New trip', variant: 'tertiary' })) + places.map(([value, label, icon]) => m('navigation-rail-item', { value, icon }, label)).join('')) : '');
   const children = regions + scaffoldPanes(layout, device !== 'tablet');
   const scaffold = renderScaffold({ layout, ...labels[layout], ...(pane ? { pane } : {}) }, children);
   // Its code is the same tree, as written: the scaffold with its bars, rails and panes.
