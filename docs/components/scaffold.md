@@ -23,26 +23,45 @@ The scaffold ships in `material` from 3.17.0; this page follows 3.23.0. It is op
 
 ## Use it
 
+A mail app: material's list of messages in one pane, the message chosen in the other.
+
 ```typescript
 import createScaffold from 'material/components/scaffold';
+import { createList } from 'material/components/list';
 import 'material/styles/base';
+import 'material/styles/list';
 import 'material/styles/scaffold';
 
-const list = document.createElement('div');
-list.textContent = 'Messages';
+const messages = [
+  { id: 'ada', headline: 'Ada Vale', supportingText: 'Lunch on Friday?', body: 'The new place by the river keeps a table until noon.' },
+  { id: 'sam', headline: 'Sam Holt', supportingText: 'The train tickets', body: 'Booked: the 8:15 on Friday, coach C.' },
+];
+
+const list = createList({
+  ariaLabel: 'Messages',
+  trackSelection: true,
+  multiSelect: false,
+  items: messages.map(({ id, headline, supportingText }) => ({ id, headline, supportingText })),
+});
 const detail = document.createElement('article');
-detail.textContent = 'The message';
 
 const scaffold = createScaffold({
   layout: 'list-detail',
-  panes: { list, detail },
+  panes: { list: list.element, detail },
   labels: { list: 'Messages', detail: 'Message' },
 });
 document.body.append(scaffold.element);
+
+list.on('select', ({ item }) => {
+  const message = messages.find(({ id }) => id === item.id);
+  detail.textContent = message?.body ?? '';
+  scaffold.show('detail');
+});
 ```
 
 The scaffold fills the height of the box it is in, so give that box one: `height: 100dvh` on the page's root, for
-example. Each pane scrolls on its own.
+example. Each pane scrolls on its own. Where both panes fit, the message opens beside the list; where one does, it
+takes the list's place, and `scaffold.dismiss()` brings the list back (see [Show a pane](#show-a-pane)).
 
 ## A small one
 
