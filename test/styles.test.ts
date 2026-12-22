@@ -79,6 +79,10 @@ describe('Styles pages', () => {
       expect(typeof (shapes as Record<string, unknown>)[shapeExport(name)]).toBe('function');
       expect(library).toContain(`<code>${shapeExport(name)}()</code>`);
     }
+    // In use: shows both the tree-shaking polygonClip(shapeArch()) form and shapeClip('arch').
+    expect(library).toContain('<code>polygonClip(shapeArch())</code>');
+    expect(library).toContain("<code>shapeClip('arch')</code>");
+    expect(library).toContain(`style="clip-path:${shapes.polygonClip(shapes.shapeArch())}"`);
   });
   test('every component shown under a step reads that step in its material stylesheet', () => {
     for (const { step, component } of STEP_COMPONENTS) expect(shapeUsage[step]).toContain(component);
