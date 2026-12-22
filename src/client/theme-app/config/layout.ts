@@ -4,7 +4,6 @@
 // app's (scheme-card.ts, palette-strip.ts).
 import createSelect, { type SelectOption } from 'material/components/select';
 import { THEME_COLORS, THEME_STYLES, isMoreColor, resolveTheme } from '../../../shared/theme-choice';
-import createTextField from 'material/components/text-field';
 import createIconButton from 'material/components/icon-button';
 import createButtonGroup from 'material/components/button-group';
 import { createSchemeCard } from '../scheme-card';
@@ -67,16 +66,11 @@ export const layout = ({ themes, roles, selected }: LayoutData): unknown[] => [
   // fields and menus, material's `dense` as in the rail (the owner, 2026-12-22).
   ['controls', { class: 'theme-app__controls' },
     [createSelect, 'theme', { variant: 'outlined', density: 'compact', menu: { dense: true }, label: 'Color', value: selected, selectedIndicator: 'none', options: themeOptions(themes, selected) }],
-    [createSelect, 'variant', { variant: 'outlined', density: 'compact', menu: { dense: true }, selectedIndicator: 'none', label: 'Style', value: 'tonal-spot', options: VARIANT_OPTIONS, supportingText: ' ' }],
+    [createSelect, 'variant', { variant: 'outlined', density: 'compact', menu: { dense: true }, selectedIndicator: 'none', label: 'Style', value: 'tonal-spot', options: VARIANT_OPTIONS }],
     [createButtonGroup, 'contrast', {
       kind: 'connected', selection: 'single', required: true, size: 's', variant: 'outlined', ariaLabel: 'Contrast',
       buttons: CONTRASTS.map(([value, , label], i) => ({ value: String(value), icon: CONTRAST_ICONS[i], ariaLabel: label, selected: value === 0 })),
     }],
-    // The downloaded file's name: `custom` until typed; a built-in theme's name is refused.
-    // The blank supporting text keeps the row element; its height is reserved in
-    // styles/theme-app.css — a whitespace-only helper draws no line box (the variant
-    // select needs no such rule: its row always holds the seed line).
-    [createTextField, 'name', { variant: 'outlined', density: 'compact', label: 'Theme name', value: 'custom', supportingText: ' ' }],
     // Light or dark, beside the scheme's axes (the owner, 2026-12-22): the site's mode, as the rail's button sets it.
     [createIconButton, 'mode', { icon: MODE_ICONS.light, ariaLabel: modeLabel('light'), variant: 'standard' }],
     // The actions close the row of controls (the owner, 2026-12-22: no app bar, the page's header names it).

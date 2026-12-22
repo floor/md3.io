@@ -187,9 +187,8 @@ try {
   // Themes: the app. mtrl's select picks a theme and the Scheme card shows the hex
   // mtrl's CSS has, ?theme=<name> follows and opens it again, a tile copies its hex with
   // mtrl's snackbar, a theme without a seed says why it has no palettes, ten switches
-  // leave the listener count flat, a switch paints within a frame, the Theme name field
-  // names the download (a built-in theme's name refused, saying so, in a row held open:
-  // no height, no card move), and a phone does not scroll sideways.
+  // leave the listener count flat, a switch paints within a frame, the download is named
+  // custom, and a phone does not scroll sideways.
   console.log('Checking /styles/themes/');
   await page.goto(`${base}/styles/themes/`);
   const themeCss = await (await fetch(`${base}/dist/material/themes/orange-baseline.css`)).text();
@@ -386,39 +385,11 @@ try {
   const tokens = JSON.parse(json.text);
   assert(json.name === 'mtrl-theme-custom.json' && tokens.name === 'custom' && tokens.seed === '#9c4400' && tokens.variant === 'tonal-spot' && tokens.light.primary.$value === orangePrimary && Object.keys(tokens.dark).length === THEME_ROLES.length, 'The JSON is named like the file, and has the seed, the variant and every role');
   console.log(`Download: ${cssFile.name} and ${json.name}, ${THEME_ROLES.length} roles light and dark, equal to orange.css`);
-  // The Theme name field: the typed name names the file and its selector; a built-in
-  // theme's name is refused, says so in the field, and the download stays custom. The
-  // refusal brings no height with it: the helper's row is held open from the start
-  // (styles/theme-app.css), so the field's height and the Scheme card's top are the
-  // same with the message as without — at 1440 (the 200 px field; the field is a fixed
-  // 200 px at every width above 700, so this is 1280's case too), and at 390 and 375.
-  const nameField = page.locator('.theme-app__controls > .mtrl-text-field:not(.mtrl-select)');
-  const nameInput = page.getByLabel('Theme name', { exact: true });
-  assert(await nameField.count() === 1 && await nameInput.count() === 1, 'The controls hold the labelled Theme name field');
-  assert(await nameInput.inputValue() === 'custom', `The Theme name field starts on custom: ${await nameInput.inputValue()}`);
-  const nameFieldHeight = () => nameField.evaluate(element => element.getBoundingClientRect().height);
-  // In the document, not the viewport: a scroll (or scroll anchoring) can hide a move.
-  const schemeCardTop = () => page.locator('.md3-scheme-card').evaluate(element => element.getBoundingClientRect().top + window.scrollY);
-  const refusalAddsNoHeight = async (where: string) => {
-    await nameInput.fill('my theme');
-    const height = await nameFieldHeight();
-    const top = await schemeCardTop();
-    await nameInput.fill('orange-baseline');
-    await until(() => nameField.locator('.mtrl-text-field__helper').textContent().then(text => text?.trim()), 'Built-in name: taken', `A built-in theme's name is refused at ${where}, and the field says so`);
-    assert(Math.abs(await nameFieldHeight() - height) < 0.5, `The field keeps its height when the refusal appears at ${where}: ${height} → ${await nameFieldHeight()} px`);
-    assert(Math.abs(await schemeCardTop() - top) < 0.5, `The Scheme card does not move when the refusal appears at ${where}: ${top} → ${await schemeCardTop()} px`);
-  };
-  await nameInput.fill('my theme');
-  // The name is state only: it names the download, never the address (the seed or the
-  // theme, the variant and the contrast, nothing else).
+  // No Theme name field (the owner, 2026-12-22): the download is named custom, and the address
+  // holds the seed or the theme, the variant and the contrast, nothing else.
+  assert(await page.locator('.theme-app__controls > .mtrl-text-field:not(.mtrl-select)').count() === 0, 'The controls hold no Theme name field');
   const addressParams = [...new URLSearchParams(await page.evaluate(() => location.search)).keys()];
-  assert(!addressParams.includes('name') && addressParams.every(key => ['seed', 'theme', 'variant', 'contrast'].includes(key)), `The typed name stays out of the address: ${await page.evaluate(() => location.search)}`);
-  const namedCss = await downloadAs('CSS');
-  assert(namedCss.name === 'mtrl-theme-my-theme.css' && namedCss.text.includes('[data-theme="my-theme"]'), `The typed name names the file and its selector: ${namedCss.name}`);
-  await refusalAddsNoHeight('1440 px');
-  const refusedCss = await downloadAs('CSS');
-  assert(refusedCss.name === 'mtrl-theme-custom.css' && refusedCss.text.includes('[data-theme="custom"]'), `A refused name keeps the download on custom: ${refusedCss.name}`);
-  await nameInput.fill('');
+  assert(addressParams.every(key => ['seed', 'theme', 'variant', 'contrast'].includes(key)), `The address holds the scheme only: ${await page.evaluate(() => location.search)}`);
 
   // The axes: the theme select lists themes (seeds), not mtrl's variant themes; the
   // variant and contrast regenerate the scheme from the theme's seed.
@@ -552,11 +523,6 @@ try {
   const surfaceTile = await page.locator('.md3-scheme-card [data-role="surface-dim"]').boundingBox();
   assert(errorTile!.y > surfaceTile!.y, 'At 390 px the Error column wraps under the main block');
   await page.screenshot({ animations: 'disabled', path: `${output}/styles-themes-390.png`, fullPage: true });
-  // The reserved line at the narrow layout too: the field's height and the Scheme card's
-  // top are the same with the refusal message as with an allowed name, at 390 and 375.
-  await refusalAddsNoHeight('390 px');
-  await page.setViewportSize({ width: 375, height: 800 });
-  await refusalAddsNoHeight('375 px');
   await page.setViewportSize({ width: 1440, height: 900 });
   // The app can be destroyed: its element empties and its popups go.
   await page.evaluate(() => (window as unknown as { themeApp: { destroy(): void } }).themeApp.destroy());

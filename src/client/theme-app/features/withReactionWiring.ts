@@ -5,7 +5,6 @@ import { replacePageURL } from '../../page-lifecycle';
 import { resolveTheme } from '../../../shared/theme-choice';
 import { MODE_ICONS, VARIANT_OPTIONS, markTheme, modeLabel } from '../config/layout';
 import type { App } from '../core/foundation';
-import { nameSupportingText } from './withDownload';
 
 export const withReactionWiring = () => (app: App) => {
   const { ui, scheme, palettes, state, variant, source, copy } = app;
@@ -30,10 +29,7 @@ export const withReactionWiring = () => (app: App) => {
     if (theme.handSeed) delete ui.variant.element.dataset.seeded;
     else ui.variant.element.dataset.seeded = '';
     if (ui.variant.getValue() !== current) ui.variant.setValue(current);
-    const seed = variant.seedOf(theme);
-    ui.variant.textField.setSupportingText(!theme.handSeed ? `Seed ${seed}`
-      : current === 'original' && contrast ? `Tonal Spot from ${seed}: Original is standard contrast only`
-      : current === 'original' ? `${theme.origin === 'unknown' ? 'Origin unknown' : 'Set by hand'}; variants generated from ${seed}` : `Generated from ${seed}`);
+    // No seed line under Style (the owner, 2026-12-22): the palettes' note says what the scheme is generated from.
     if (!ui.contrast.isSelected(String(contrast))) ui.contrast.select(String(contrast));
   };
   const render = () => variant.update(() => {
@@ -54,8 +50,5 @@ export const withReactionWiring = () => (app: App) => {
   };
   state.on('mode', (mode: unknown) => { scheme.paint(); scheme.chrome(); modeButton(mode); });
   modeButton(state.get('mode'));
-  // The Theme name field: its row is reserved from the start (layout); a name the download
-  // refuses says why there. No scheme work: the name only names the file.
-  state.on('name', (value: unknown) => ui.name.setSupportingText(nameSupportingText(value)));
   return app;
 };
