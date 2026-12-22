@@ -993,6 +993,11 @@ export function valueFigure(slug: string, value: PlaygroundValueSpec, scope: str
   return serverRender(references);
 }
 export const playgroundHero = (slug: string): string | undefined => playgroundFigure(slug, 'hero');
+/** The names of a component's post playgrounds (its `posts` values). */
+const postPlaygroundNames = (slug: string): string[] => {
+  const file = resolve(OVERVIEW, `${slug}.json`);
+  return existsSync(file) ? Object.keys((JSON.parse(readFileSync(file, 'utf8')) as PlaygroundPageSpec).posts ?? {}) : [];
+};
 /** A blog post's header playground: the component's `posts` value of that name (front matter `playground: <slug> <name>`). */
 export function postPlayground(slug: string, name: string): string | undefined {
   const file = resolve(OVERVIEW, `${slug}.json`);
@@ -1546,6 +1551,8 @@ export function playgroundCodePayload(slug: string, codeId: string): PlaygroundC
   if (!playgroundCodeStore.get(slug)?.has(codeId)) {
     playgroundHero(slug);
     if (PROPERTIES[slug]) propertyOverview(slug, { playground: '', develop: `/components/${slug}/develop/`, codeIcon: '', playIcon: '' }, slug);
+    // A post's header playground too: a cached post's code link must answer after a restart.
+    if (codeId.startsWith('playground-post-')) for (const name of postPlaygroundNames(slug)) postPlayground(slug, name);
   }
   return playgroundCodeStore.get(slug)?.get(codeId) ?? null;
 }
