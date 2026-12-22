@@ -50,12 +50,33 @@ export const blogGroups = () => BLOG_CATEGORIES.filter(([id]) => blogPosts.some(
   .map(([id, label]) => ({ id: `category-${id}`, label, items: blogPosts.filter(post => post.category === id).map(post => ({ name: post.title, href: blogHref(post), summary: post.summary, kicker: `${formatPostDate(post.date)} · ${label}`, date: post.date, hero: post.hero, art: post.art })) }));
 
 /** One section of a component's Overview (its live playground), without its heading: what a post shows beside its text. */
-function overviewSection(overview: string, key: string): string {
+/** The section's own values only, when the line names some (`connected:stacked+row`): each value is one playground block. */
+function onlyValues(chunk: string, key: string, values: string[]): string {
+  const blocks = /<div class="catalog-visual[^"]*property-stage playground[^"]*">/g;
+  let out = '', from = 0;
+  for (let match = blocks.exec(chunk); match; match = blocks.exec(chunk)) {
+    // The block's end: its <div>s balanced.
+    let depth = 0, at = match.index;
+    const tags = /<(\/?)div[\s>]/g;
+    tags.lastIndex = at;
+    for (let tag = tags.exec(chunk); tag; tag = tags.exec(chunk)) { depth += tag[1] ? -1 : 1; if (!depth) { at = tags.lastIndex; break; } }
+    const end = chunk.indexOf('>', at - 1) + 1;
+    const block = chunk.slice(match.index, end);
+    const value = new RegExp(`id="property-${key}-([a-z-]+?)(?:-set)?-code"`).exec(block)?.[1];
+    out += chunk.slice(from, match.index) + (value && !values.includes(value) ? '' : block);
+    from = blocks.lastIndex = end;
+  }
+  return out + chunk.slice(from);
+}
+
+function overviewSection(overview: string, part: string): string {
+  const [key, list] = part.split(':') as [string, string | undefined];
   const start = overview.indexOf(`<section class="property-section" aria-labelledby="property-${key}">`);
   if (start < 0) return '';
   const next = overview.indexOf('<section class="property-section" ', start + 1);
   const chunk = next < 0 ? overview.slice(start, overview.lastIndexOf('</section>') + '</section>'.length) : overview.slice(start, next);
-  return chunk.replace(/<div class="property-section__heading">[\s\S]*?<\/div><\/div>/, '');
+  const section = chunk.replace(/<div class="property-section__heading">[\s\S]*?<\/div><\/div>/, '');
+  return list ? onlyValues(section, key, list.split('+')) : section;
 }
 
 /**
@@ -66,13 +87,13 @@ function overviewSection(overview: string, key: string): string {
  */
 export function renderPost(post: BlogPost, overviewOf: (slug: string) => string | null = () => null) {
   const { html, toc } = renderMarkdown(post.source.replace(/^\s*#\s+.*\r?\n/, ''));
-  const PLAYGROUND = /<!-- playground: ([a-z-]+) ([a-z,-]+) "([^"]*)" -->\n?/;
+  const PLAYGROUND = /<!-- playground: ([a-z-]+) ([a-z,:+-]+) "([^"]*)" -->\n?/;
   const laidOut = html.replace(/(<h3[\s\S]*?)(?=<h[23][\s>]|$)/g, part => {
     const match = PLAYGROUND.exec(part);
     if (!match) return part;
     const [, slug, key, caption] = match;
     const overview = overviewOf(slug!);
-    // One section, or several in a row (`card header-icon,link`).
+    // One section, or several in a row (`card header-icon,link`), or some of a section's values (`text-field connected:stacked+row`).
     const stage = overview ? key!.split(',').map(part => overviewSection(overview, part)).join('') : '';
     const text = part.replace(PLAYGROUND, '');
     return `<div class="blog-feature"><div class="blog-feature__text">${text}</div><figure class="blog-feature__figure">${stage}<figcaption>${escapeXml(caption!)}</figcaption></figure></div>\n`;

@@ -12,4 +12,6 @@ export const define = (visual?: Element): void => {
   if (!visual || visual.querySelector('m-list')) defineList();
   if (!visual || visual.querySelector('m-chips')) defineChips();
   if (!visual || visual.querySelector('md3-catalog-datepicker-figure')) defineDatepickerFigure();
+  // Connected fields: the text-field card defines the field and its group.
+  if (!visual || visual.querySelector('m-text-field-group')) void import('./text-field').then(card => card.define(visual));
 };

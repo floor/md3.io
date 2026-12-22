@@ -404,7 +404,7 @@
       "name": "sign-up screen",
       "content": {
         "template": "account-screen",
-        "photo": "https://picsum.photos/id/65/480/480",
+        "photo": "https://picsum.photos/id/1011/480/480",
         "shape": "cookie9Sided",
         "title": "Create your account",
         "ariaLabel": "Your account",
