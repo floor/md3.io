@@ -4,7 +4,7 @@ import { loadPreviewMetadata, previewResponse, type PreviewMetadata } from './sr
 import { previewToolbar } from './src/server/preview-toolbar';
 import { guidelinesFullName, composeFullName } from './src/server/specs-references';
 import { GET_STARTED_HREF, getStartedHtml, getStartedMarkdown } from './src/server/get-started';
-import { withDocsFigures, withScaffoldLive } from './src/server/docs-figures';
+import { withDocsFigures } from './src/server/docs-figures';
 import { drawPatterns } from './src/server/pattern-render';
 import { themeBootScript, THEME_COLORS, isMoreColor, THEME_STYLES, THEME_CONTRASTS, themeLabel, resolveTheme } from './src/shared/theme-choice';
 import { renderOnThisPage, type ContentsItem } from './src/server/on-this-page';
@@ -463,7 +463,9 @@ function componentHeader(slug: string, current: ComponentTab): string {
     // its overview card (a demo app bar's headline is not a heading of this page).
     + `<div class="component-hero__visual"><div class="mtrl-pattern" aria-hidden="true" data-seed="${escapeHtml(slug)}"></div><h2 class="sr-only">Preview</h2>`
     // A page whose JSON declares a hero shows it as a playground (data/overview/<slug>.json).
-    + `<div class="component-hero__scene${hero ? ' component-hero__scene--playground' : ''}">${hero ?? (slug === 'scroll-fields' ? serverRender(fallbackHero) : fallbackHero).replaceAll('<h1 part="headline"', '<h1 part="headline" role="presentation"')}</div>${hero ? '' : heroSceneFitScript}</div></header>`
+    // The scaffold's art is the waves alone: its Overview shows nine scaffolds (the owner, 2026-12-22).
+    + (slug === 'scaffold' ? '' : `<div class="component-hero__scene${hero ? ' component-hero__scene--playground' : ''}">${hero ?? (slug === 'scroll-fields' ? serverRender(fallbackHero) : fallbackHero).replaceAll('<h1 part="headline"', '<h1 part="headline" role="presentation"')}</div>${hero ? '' : heroSceneFitScript}`)
+    + '</div></header>'
     + tabs;
 }
 
@@ -728,10 +730,8 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
         // The component's intro leads the Overview; the framework chips stay on the Playground.
         slug, componentHeader: componentHeader(slug, 'overview'), frameworksRow: `<div class="component-intro component-intro--overview">${componentIntro(slug)}</div>`,
         // By property where a component has its list (component-properties.ts), by scenario otherwise.
-        // The scaffold's Overview adds its live, resizable figures (the owner, 2026-12-22), with their stylesheet and script.
-        ...(slug === 'scaffold' ? { docFigures: true } : {}),
         ...(hasPropertyOverview(slug)
-          ? (slug === 'scaffold' ? withScaffoldLive : <T,>(overview: T) => overview)(propertyOverview(slug, { playground: componentTabHref(slug, 'playground'), develop: componentTabHref(slug, 'develop'), codeIcon: icon('code'), playIcon: icon('play_circle') }, component.name))
+          ? propertyOverview(slug, { playground: componentTabHref(slug, 'playground'), develop: componentTabHref(slug, 'develop'), codeIcon: icon('code'), playIcon: icon('play_circle') }, component.name)
           : componentOverview(slug, { playground: componentTabHref(slug, 'playground'), develop: componentTabHref(slug, 'develop'), codeIcon: icon('code'), playIcon: icon('play_circle') })),
       })
       : page(path, `${component.name}: Playground — material`, `The Material 3 Expressive ${component.name.toLowerCase()} for the web, live: copy the code for React, Vue, Svelte, Solid or vanilla JS. ${component.description}`, 'component', { component, slug, componentHeader: componentHeader(slug, 'playground'), intro: componentIntro(slug), documentationHref: docHref(slug), icons: componentIcons, themes, element: elementMeta(slug), size: componentSize(slug), panel: materialPanel(component, slug, themes, !!elementMeta(slug), elementMeta(slug)?.adapters !== false) });

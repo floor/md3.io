@@ -1,18 +1,5 @@
 {
   "component": "scaffold",
-  "hero": {
-    "label": "hero",
-    "background": "none",
-    "layout": "stage",
-    "name": "mail app on a tablet",
-    "content": {
-      "template": "scaffold-screen",
-      "device": "tablet",
-      "layout": "list-detail",
-      "leading": true,
-      "small": true
-    }
-  },
   "glance": {
     "label": "glance",
     "background": "none",

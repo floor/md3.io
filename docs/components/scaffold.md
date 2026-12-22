@@ -184,8 +184,6 @@ document.body.append(scaffold.element);
 scaffold.show('message');
 ```
 
-The [Overview](/core/layout/scaffold/#property-custom) shows this layout live, in a box you can resize.
-
 - **`width`**: the fixed pane's width in whole pixels, or `'fixed'` for M3's 360px, 412px from 1200px. The other pane is
   `'flex'` and takes the rest.
 - **`shows.two`**: the frame width from which both panes may show, a size class or whole pixels. They show once the
@@ -218,8 +216,6 @@ scaffold.setRegion('top', null);
 
 A pane can hold a scaffold of its own. The inner one measures its pane, not the window: here the thread's details show
 from 520px of the mail pane, whatever the frame does around it.
-
-The [Overview](/core/layout/scaffold/#property-nested) shows it live.
 
 The container names are the same at every depth, so a `breakpoint` rule inside the inner scaffold queries the inner pane.
 The inner scaffold takes no safe areas or outer margins the outer one already applied. Listen on each scaffold's own

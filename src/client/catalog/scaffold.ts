@@ -17,45 +17,7 @@ const scenes = [
   ['m-icon-button', () => import('./icon-button')],
 ] as const;
 
-type Scaffold = HTMLElement & { show?: (pane: string) => boolean; dismiss?: () => boolean; readonly size?: string; readonly visible?: string[] };
-
-/** A live scaffold figure in Core: a button with data-scaffold-show selects its pane, data-scaffold-back returns home
- * (shown only while one pane fits), and the caption reads the frame's width, size class and visible panes as material
- * reports them. Nested scaffolds answer for their own panes. */
-function figure(visual: Element): () => void {
-  const scaffolds = [...visual.querySelectorAll<Scaffold>('m-scaffold')];
-  const root = scaffolds.find(scaffold => scaffold.parentElement === visual);
-  const output = visual.closest('figure')?.querySelector<HTMLOutputElement>('[data-scaffold-size]');
-  // A Back button returns in its own scaffold, or with data-scaffold-back="outer" in the one around it.
-  const backOf = (back: HTMLElement) => {
-    const own = back.closest<Scaffold>('m-scaffold');
-    return back.dataset.scaffoldBack === 'outer' ? own?.parentElement?.closest<Scaffold>('m-scaffold') : own;
-  };
-  const click = (event: Event) => {
-    const target = (event.target as Element).closest<HTMLElement>('[data-scaffold-show], [data-scaffold-back]');
-    if (!target) return;
-    if (target.dataset.scaffoldBack !== undefined) { backOf(target)?.dismiss?.(); return; }
-    const scaffold = target.closest<Scaffold>('m-scaffold');
-    for (const peer of target.parentElement?.querySelectorAll('[data-scaffold-show]') ?? []) peer.setAttribute('aria-current', String(peer === target));
-    scaffold?.show?.(target.dataset.scaffoldShow!);
-  };
-  const read = () => {
-    for (const back of visual.querySelectorAll<HTMLElement>('[data-scaffold-back]')) back.hidden = (backOf(back)?.visible?.length ?? 1) > 1;
-    if (root?.size && output) output.value = `${Math.round(root.getBoundingClientRect().width)}px · ${root.size} · ${root.visible?.join(' + ')}`;
-  };
-  let frame = 0;
-  const later = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(read); };
-  visual.addEventListener('click', click);
-  const observer = new ResizeObserver(later);
-  for (const scaffold of scaffolds) { observer.observe(scaffold); scaffold.addEventListener('panechange', later); scaffold.addEventListener('sizechange', later); }
-  void customElements.whenDefined('m-scaffold').then(later);
-  return () => {
-    cancelAnimationFrame(frame);
-    visual.removeEventListener('click', click);
-    observer.disconnect();
-    for (const scaffold of scaffolds) { scaffold.removeEventListener('panechange', later); scaffold.removeEventListener('sizechange', later); }
-  };
-}
+type Scaffold = HTMLElement & { show?: (pane: string) => boolean; dismiss?: () => boolean };
 
 type Mail = { from: string; subject: string; time: string; body: string[] };
 /** A list-detail screen: the message chosen in the list is the one the detail pane shows, its text put in the one drawn. */
@@ -88,6 +50,5 @@ export const define = (visual?: Element): void | (() => void) => {
   if (!visual) return;
   for (const [tag, load] of scenes) if (visual.querySelector(tag)) void load().then(scene => scene.define());
   const cleanups = [...visual.querySelectorAll<Scaffold>('m-scaffold[layout="list-detail"]')].map(messages);
-  if (visual.classList.contains('docs-scaffold__box')) cleanups.push(figure(visual));
   return () => { for (const cleanup of cleanups) cleanup(); };
 };

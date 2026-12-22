@@ -114,8 +114,6 @@ for (const { slug: page, path } of pages) {
     if (!spec) { fail(page, line, 'figure', `unknown figure ${match[1]}`); continue; }
     // A layer stack is a diagram, not an example: it has no code to show or to run.
     if (spec.kind === 'stack') continue;
-    // A live scaffold figure shows the element itself; its code is the page's own fences, checked as they are.
-    if (spec.kind === 'scaffold') continue;
     const block: Block = { page, line, lang: 'example', flags: [], code: '', untriggered: new Map() };
     blocks.push(block); figureExamples.set(block, spec);
   }
