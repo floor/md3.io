@@ -204,7 +204,7 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 @container (min-width: 330px) and (max-width: 500px) {
   .home-header .hero__tagline { min-block-size: 4lh; }
 }
-/* The icon stays with the link's last word. */
+/* "Material Design 3" and its icon stay on one line: the 3 never wraps alone. */
 .hero__external { white-space: nowrap; }
 .hero__external .inline-icon { width: 0.8em; height: 0.8em; margin-inline-start: 0.2em; vertical-align: -0.06em; }
 .home-header .hero__start .mtrl-button { padding: 0 24px; font-family: var(--font-sans); text-decoration: none; }
