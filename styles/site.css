@@ -514,6 +514,12 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 .blog-art--teams m-chips { justify-content: center; max-width: 360px; }
 /* In a post's hero the art stands on a surface over the shapes, as a card would. */
 .blog-hero__art > :not(.blog-shapes, .mtrl-pattern__svg) { background: var(--mtrl-sys-color-surface-container-low); border-radius: 28px; height: auto; min-height: 200px; width: min(100%, 420px); padding: 32px; box-sizing: border-box; box-shadow: var(--mtrl-sys-elevation-level2, 0 2px 6px rgb(0 0 0 / 0.15)); }
+/* A post's header playground (the owner, 2026-12-22: "remove the outer frame"): its phone on the pattern, no card. */
+.blog-hero__art > .blog-hero__playground { background: none; border-radius: 0; box-shadow: none; padding: 0; min-height: 0; width: min(100%, 440px); }
+.blog-hero__playground .catalog-visual.property-stage.playground { padding: 0; background: none; min-height: 0; }
+/* Its phone, cut at the bottom, stands on the tile's bottom edge. */
+.blog-hero__art:has(> .blog-hero__playground) { padding-bottom: 0; }
+.blog-hero__art > .blog-hero__playground { align-self: end; }
 /* The Blog's shapes (src/client/site/blog-shapes.ts) fill the tile, under a post's own art. */
 .blog-shapes { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .blog-hero__art > :not(.blog-shapes, .mtrl-pattern__svg) { position: relative; z-index: 1; }

@@ -392,5 +392,41 @@
         }
       ]
     }
-  ]
+  ],
+  "posts": {
+    "signup": {
+      "label": "hero",
+      "background": "none",
+      "layout": {
+        "name": "phone-top",
+        "width": 400
+      },
+      "name": "sign-up screen",
+      "content": {
+        "template": "account-screen",
+        "photo": "https://picsum.photos/id/65/480/480",
+        "shape": "cookie9Sided",
+        "title": "Create your account",
+        "ariaLabel": "Your account",
+        "elements": [
+          {
+            "id": "first",
+            "label": "First name",
+            "autocomplete": "given-name"
+          },
+          {
+            "id": "last",
+            "label": "Last name",
+            "autocomplete": "family-name"
+          },
+          {
+            "id": "email",
+            "label": "Email",
+            "type": "email",
+            "autocomplete": "email"
+          }
+        ]
+      }
+    }
+  }
 }

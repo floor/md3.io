@@ -27,7 +27,7 @@ import { renderNavigationTabs } from './src/client/site/navigation-tabs/render';
 import { componentDirectory } from './src/server/component-directory';
 import { componentOverview } from './src/server/component-overview';
 import { FIRST_FIT } from './src/client/playground/render';
-import { hasPropertyOverview, playgroundCodePayload, playgroundHero, propertyOverview } from './src/server/component-properties';
+import { hasPropertyOverview, playgroundCodePayload, playgroundHero, postPlayground, propertyOverview } from './src/server/component-properties';
 import { serverRender } from './src/server/server-render';
 import { homeCode } from './src/server/home-code';
 import { componentTabMarkdown, documentMarkdown, llmsFullTxt, llmsTxt, markdownHref } from './src/server/markdown-docs';
@@ -791,8 +791,11 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
       ? propertyOverview(slug, { playground: componentTabHref(slug, 'playground'), develop: componentTabHref(slug, 'develop'), codeIcon: icon('code'), playIcon: icon('play_circle') }, components[slug as keyof typeof components].name).html
       : null);
     // Its art: its own scene (src/server/blog-art.ts), or the live component it is about, as the Components page draws it.
+    // Or a playground of its component's (the owner, 2026-12-22): front matter `playground: <component> <name>`.
+    const [playgroundSlug, playgroundName] = (post.playground ?? '').split(' ');
+    const live = playgroundSlug && playgroundName ? postPlayground(playgroundSlug, playgroundName) : undefined;
     const own = blogArt(post.art);
-    const heroArt = own ? `<div class="catalog-visual catalog-visual--blog-art">${own}</div>` : post.hero && post.hero in catalogVisuals ? catalogVisuals[post.hero as keyof typeof catalogVisuals] : '';
+    const heroArt = live ? `<div class="blog-hero__playground">${live}</div>` : own ? `<div class="catalog-visual catalog-visual--blog-art">${own}</div>` : post.hero && post.hero in catalogVisuals ? catalogVisuals[post.hero as keyof typeof catalogVisuals] : '';
     response = page(path, `${post.title} — material`, post.summary, 'blog-post', { html: rendered.html, toc: rendered.toc, title: post.title, post, dateLabel: formatShortDate(post.date), heroArt });
   }
   else if (path === '/privacy/') response = page(path, 'Privacy — material', 'How md3.io counts visits, what it keeps in your browser, and how to reach us.', 'privacy');
