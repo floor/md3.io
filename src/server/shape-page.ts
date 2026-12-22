@@ -47,6 +47,10 @@ const cropped = (slot: string, name: MaterialShapeName, x: number, y: number, si
   return `<clipPath id="${id}"><path d="${paths[name]}" transform="translate(${x} ${y}) scale(${size / 100})"/></clipPath>`
     + `<image href="${photo(slot)}" x="${x}" y="${y}" width="${size}" height="${size}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>`;
 };
+/** A morph's size, centred in the 240 × 150 stage (the owner, 2026-12-22: centred, a little smaller). */
+const MORPH_SIZE = 112;
+const centred = (from: MaterialShapeName, to: MaterialShapeName, fill = 'a', scheme = 'expressive') =>
+  looping(from, to, (240 - MORPH_SIZE) / 2, (150 - MORPH_SIZE) / 2, MORPH_SIZE, fill, scheme);
 /** A shape that morphs between two, again and again, once it is on screen (src/client/styles/styles-shape.ts). */
 const looping = (from: MaterialShapeName, to: MaterialShapeName, x: number, y: number, size: number, fill = 'a', scheme = 'expressive') =>
   `<g transform="translate(${x} ${y}) scale(${size / 100})"><path class="f-${fill}" data-morph-loop="${from} ${to}" data-scheme="${scheme}" d="${paths[from]}"/></g>`;
@@ -243,7 +247,7 @@ function library(): Section[] {
   return [
     ...FAMILIES.map(({ id, title, text: body, names }) => ({
       id, title, text: body,
-      tiles: names.map(name => ({ name: SHAPE_LABELS[name], palette: palettes[n++ % palettes.length], codes: [`${shapeExport(name)}()`], stage: svg(place(name, 66, 11, 128, 'a')) })),
+      tiles: names.map(name => ({ name: SHAPE_LABELS[name], palette: palettes[n++ % palettes.length], codes: [`${shapeExport(name)}()`], stage: svg(place(name, (240 - 128) / 2, 11, 128, 'a')) })),
     })),
     {
       id: 'in-use', title: 'In use',
@@ -267,14 +271,14 @@ function morph(): Section[] {
     {
       id: 'pairs', title: 'Any shape into any other',
       text: `${quote('shape-morph', 'The Material shape library contains many types of shapes that can all morph seamlessly into each other')}`,
-      tiles: PAIRS.map(([a, b], i) => ({ name: `${SHAPE_LABELS[a]} to ${SHAPE_LABELS[b].toLowerCase()}`, palette: palettes[i], live: true, stage: svg(looping(a, b, 66, 11, 128)) })),
+      tiles: PAIRS.map(([a, b], i) => ({ name: `${SHAPE_LABELS[a]} to ${SHAPE_LABELS[b].toLowerCase()}`, palette: palettes[i], live: true, stage: svg(centred(a, b)) })),
     },
     {
       id: 'motion', title: 'Two motion schemes',
       text: `${quote('shape-morph', 'Shape morphing uses the expressive motion scheme by default. This can be switched to the standard motion scheme as needed.')} The expressive spring is the bouncier one.`,
       tiles: [
-        { name: 'Expressive', note: 'The default', palette: 'primary', live: true, stage: svg(looping('cookie9Sided', 'pill', 66, 11, 128, 'a', 'expressive')) },
-        { name: 'Standard', palette: 'primary', live: true, stage: svg(looping('cookie9Sided', 'pill', 66, 11, 128, 'a', 'standard')) },
+        { name: 'Expressive', note: 'The default', palette: 'primary', live: true, stage: svg(centred('cookie9Sided', 'pill', 'a', 'expressive')) },
+        { name: 'Standard', palette: 'primary', live: true, stage: svg(centred('cookie9Sided', 'pill', 'a', 'standard')) },
       ],
     },
     {
