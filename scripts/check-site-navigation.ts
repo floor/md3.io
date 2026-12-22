@@ -421,18 +421,6 @@ try {
   await search.getByRole('option', { name: /^Switch/ }).first().click();
   await page.waitForURL(url('/components/switch/'));
 
-  if (stylesPublic) {
-  await goto('/styles/');
-  const stylesPreview = page.locator('#styles-preview');
-  const previewToggle = stylesPreview.getByRole('button', { name: 'Preview', exact: true });
-  if (await previewToggle.getAttribute('aria-expanded') !== 'true') await previewToggle.click();
-  await stylesPreview.locator('[data-frame="theme"] iframe').waitFor();
-  for (const selector of ['#styles-preview-toggle', '#styles-export-open']) {
-    const control = (await stylesPreview.locator(selector).boundingBox())!;
-    assert.ok(control.y >= 0 && control.y + control.height < compactBar.y, 'Styles controls clear the bottom bar');
-  }
-  await capture('styles-preview-over-bar-390');
-  }
   const theme = page.locator('#theme-picker');
   await theme.click();
   const themeMenu = page.locator('m-menu[anchor="theme-picker"] [part="menu"]');

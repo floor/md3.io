@@ -12,7 +12,7 @@ const root = resolve(import.meta.dir, '..');
 const manifest = JSON.parse(readFileSync(resolve(root, 'dist/asset-manifest.json'), 'utf8')) as Record<string, string>;
 const get = (path: string) => handleRequest(new Request(`http://localhost${path}`));
 
-const pages = ['/', '/components/button/', '/develop/', '/preview/button/', '/styles/frame/'];
+const pages = ['/', '/components/button/', '/develop/', '/preview/button/'];
 
 describe('Early Hints', () => {
   test('the HTML Link header matches the font and page-sheet preloads', async () => {

@@ -49,5 +49,5 @@
   <% if (it.missingGroups.length) { %><p class="styles-note">Not in <code>material</code> yet: the M3 <%= it.missingGroups.join(', ').toLowerCase() %> roles. This page shows only the roles its CSS declares.</p><% } %>
   <script type="application/json" id="color-tokens"><%~ JSON.stringify({ themes: data, contrasts, aa: it.AA_TEXT }).replaceAll('<', '\\u003c') %></script>
 </div>
-<%~ include('styles-preview', { ...it, appearance: false }) %>
+<%~ include('styles-theme', it) %>
 </div>

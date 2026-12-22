@@ -148,8 +148,8 @@ try {
         assert.equal(await page.evaluate(() => localStorage.getItem('md3-example-framework')), 'vue');
       }
       if (path === '/styles/typography/') {
-        await page.locator('#type-sample').fill('Navigation remains interactive');
-        assert.equal(await page.locator('.type-sample').first().textContent(), 'Navigation remains interactive');
+        assert.equal(await page.locator('#content h1').textContent(), 'Typography');
+        assert.ok(await page.locator('m-card.type-card').count() >= 15, 'Typography arrives with its cards');
       }
     }
     await go(reactGuide + '?framework=solid');

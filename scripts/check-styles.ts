@@ -1,7 +1,7 @@
 // The Styles pages in a browser: the Color page swaps theme and mode from its JSON and
-// shares the playground's appearance key, the Typography sample text updates every
-// row, copy buttons copy, the Shape pages draw without a preview or sideways scroll, with a component page's header, and hold still
-// under reduced motion, a shared corner reaches the preview and the export carries it, the preview's dialog closes with Escape, and
+// shares the playground's appearance key, Typography shows each role as a material card at
+// material's size, copy buttons copy, the Shape pages draw without sideways scroll, with a component page's header, and hold still
+// under reduced motion, a shared corner reaches the workbench and the export carries it, and
 // every page fits a 375 px phone in both site themes.
 // BASE_URL checks a running server; without it the check serves the site itself.
 import { baseline } from '../src/server/tokens';
@@ -123,16 +123,13 @@ try {
   assert(await page.evaluate(() => navigator.clipboard.readText()) === 'var(--mtrl-sys-color-primary)', 'Copy copies the CSS variable');
   await page.getByRole('status').filter({ hasText: 'Copied' }).waitFor();
 
-  // Typography: the sample text updates the body samples.
+  // Typography: the 15 roles and the font weights as material cards, each sample at material's size; no preview.
   console.log('Checking /styles/typography/');
   await page.goto(`${base}/styles/typography/`);
-  await page.getByLabel('Sample text').fill('Hamburgefonstiv');
-  const samples = await page.locator('.type-sample').allTextContents();
-  assert(samples.length === 3 && samples.every(text => text === 'Hamburgefonstiv'), 'Every body sample shows the typed text');
-  const size = await page.locator('.type-card[data-role="display-large"] .type-card__aa').evaluate(element => getComputedStyle(element).fontSize);
+  assert(!await page.locator('#styles-preview').count(), 'Typography has no preview');
+  assert(await page.locator('m-card.type-card').count() >= 15, 'Typography has a card per role');
+  const size = await page.locator('m-card.type-card', { has: page.getByRole('heading', { name: 'Display large', exact: true }) }).locator('.type-card__sample').evaluate(element => getComputedStyle(element).fontSize);
   assert(size === '57px', `Display large renders at mtrl's size, got ${size}`);
-  await page.locator('.type-card[data-role="body-medium"]').getByRole('button', { name: 'Copy class mtrl-body-medium' }).click();
-  assert(await page.evaluate(() => navigator.clipboard.readText()) === 'mtrl-body-medium', 'Copy copies the utility class');
 
   // Shape: an overview and four pages of tiles, with no preview, no sideways scroll on a
   // desktop or a phone, every shape drawn, and nothing moving under reduced motion.
@@ -163,14 +160,14 @@ try {
   await page.waitForTimeout(2500);
   assert(await loop.getAttribute('d') === still, 'A morph stays still under reduced motion');
 
-  // A theme with a changed corner, opened from a share link on Typography: the preview
-  // follows, the export carries only the change, and its link restores it in a fresh browser.
-  const previewCard = () => page.frameLocator('[data-frame="theme"] iframe').locator('.screen__body > .mtrl-card').first().evaluate(element => getComputedStyle(element).borderTopLeftRadius);
-  await page.goto(`${base}/styles/typography/?theme=${serialize({ ...defaultState(), shape: { corners: { medium: 24 } } })}`);
+  // A theme with a changed corner, opened from a share link on the workbench: its summary lists the change,
+  // the export carries only the change, and its link restores it in a fresh browser.
+  const summaryChange = (target: typeof page) => target.locator('#styles-summary .styles-summary__item').filter({ hasText: 'Shape' });
+  await page.goto(`${base}/styles/workbench/?theme=${serialize({ ...defaultState(), shape: { corners: { medium: 24 } } })}`);
   await page.waitForLoadState('networkidle');
-  await until(previewCard, '24px', 'A shared medium corner of 24px reaches the preview card');
+  await summaryChange(page).waitFor();
   // Export: the CSS has the override; the share link restores it elsewhere.
-  await page.getByRole('button', { name: 'Export theme' }).click();
+  await page.locator('#styles-summary').getByRole('button', { name: 'Export theme' }).click();
   const css = await page.locator('#styles-export-css').textContent();
   assert(css!.includes('--mtrl-sys-shape-corner-medium: 24px;'), `The exported CSS overrides the medium corner:\n${css}`);
   assert(!css!.includes('--mtrl-sys-shape-corner-full'), 'The exported CSS leaves unchanged tokens out');
@@ -180,20 +177,11 @@ try {
   assert(!await page.locator('#styles-export').isVisible(), 'Escape closes the export panel');
   const fresh = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
   const other = await fresh.newPage();
-  await other.goto(link.replace('/styles/?', '/styles/typography/?'));
+  await other.goto(link.replace('/styles/?', '/styles/workbench/?'));
   await other.waitForLoadState('networkidle');
   assert(!other.url().includes('theme='), `The share link leaves the address bar, got ${other.url()}`);
-  await until(() => other.frameLocator('[data-frame="theme"] iframe').locator('.screen__body > .mtrl-card').first().evaluate(element => getComputedStyle(element).borderTopLeftRadius), '24px', 'A share link opened in a fresh browser restores medium in the preview');
+  await summaryChange(other).waitFor();
   await fresh.close();
-  // The preview's dialog: Book opens it, Escape closes it, focus goes back.
-  const preview = page.frameLocator('[data-frame="theme"] iframe');
-  const book = preview.locator('.mtrl-card').getByRole('button', { name: 'Book' });
-  await book.click();
-  const dialog = preview.getByRole('alertdialog', { name: 'Book Lakeside cabin?' });
-  await dialog.waitFor();
-  await page.keyboard.press('Escape');
-  await dialog.waitFor({ state: 'hidden' });
-  assert(await book.evaluate(element => element.ownerDocument.activeElement === element), 'Closing the preview dialog returns focus to Book');
   await page.evaluate(() => localStorage.removeItem('md3-styles-theme'));
 
   // Themes: the app. mtrl's select picks a theme and the Scheme card shows the hex
@@ -586,14 +574,6 @@ try {
       assert(await page.evaluate(() => document.documentElement.dataset.themeMode) === mode, `${path} is in site ${mode} mode`);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       assert(overflow <= 0, `${path} scrolls sideways at 375 px (${mode}) by ${overflow} px`);
-      // The preview opens as a panel at the bottom, still without sideways scroll.
-      const toggle = page.locator('#styles-preview-toggle');
-      assert(await toggle.isVisible(), `${path} has a Preview toggle at 375 px`);
-      if (await toggle.getAttribute('aria-expanded') !== 'true') await toggle.click();
-      assert(await page.locator('[data-frame="theme"] iframe').isVisible(), `${path}: the toggle opens the preview`);
-      const openOverflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-      assert(openOverflow <= 0, `${path} scrolls sideways at 375 px with the preview open (${mode}) by ${openOverflow} px`);
-      await toggle.click();
       if (path === '/styles/color/') {
         const lefts = await page.locator('.color-group:first-of-type .swatch').evaluateAll(elements => elements.map(element => Math.round(element.getBoundingClientRect().left)));
         assert(new Set(lefts).size === 1, `Swatches collapse to one column at 375 px, got lefts ${lefts.join(', ')}`);
@@ -602,109 +582,9 @@ try {
     }
   }
 
-  const stylesPreview = page.locator('#styles-preview');
-  const previewToggle = stylesPreview.getByRole('button', { name: 'Preview', exact: true });
-  const comparePreview = stylesPreview.getByRole('checkbox', { name: 'Compare', exact: true });
-  const frames = stylesPreview.locator('.styles-preview__frames');
-  const mainFrame = stylesPreview.locator('[data-frame="theme"] iframe');
-  const baseFrame = stylesPreview.locator('[data-frame="base"] iframe');
-  const assertPreviewLayout = async (docked: boolean) => {
-    await until(() => stylesPreview.evaluate(node => node.classList.contains('styles-preview--docked')), docked, 'Preview docked state');
-    const layout = await stylesPreview.evaluate(node => {
-      const styles = getComputedStyle(node);
-      const pageBounds = node.parentElement!.querySelector('.styles-page')!.getBoundingClientRect();
-      const bounds = node.getBoundingClientRect();
-      return {
-        position: styles.position,
-        top: styles.top,
-        bottom: styles.bottom,
-        besidePage: bounds.left >= pageBounds.right - 1,
-        width: bounds.width,
-        overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-      };
-    });
-    assert(layout.position === 'sticky' && layout.overflow <= 0, `Preview geometry: ${JSON.stringify(layout)}`);
-    assert(docked ? layout.bottom === '0px' && !layout.besidePage : layout.top !== 'auto' && layout.besidePage,
-      `Preview is in the wrong pane: ${JSON.stringify(layout)}`);
-  };
-  const assertSampleFits = async (frame: typeof mainFrame, label: string) => {
-    const title = frame.contentFrame().getByText('Weekend trips', { exact: true });
-    await title.waitFor({ state: 'visible' });
-    const geometry = await title.evaluate(async titleNode => {
-      await document.fonts.ready;
-      const node = titleNode.closest('#screen')!;
-      const bounds = (selector: string) => node.querySelector(selector)!.getBoundingClientRect();
-      const body = bounds('.screen__body');
-      const fab = bounds('.mtrl-fab');
-      const text = document.createRange();
-      text.selectNodeContents(node.querySelector('.mtrl-card__content')!);
-      const cardLines = Array.from(text.getClientRects());
-      return {
-        title: titleNode.textContent,
-        titleFits: titleNode.scrollWidth <= titleNode.clientWidth && titleNode.getBoundingClientRect().right <= bounds('[aria-label="Favorites"]').left + 1,
-        sampleFits: document.documentElement.scrollWidth <= document.documentElement.clientWidth,
-        chipsFit: bounds('.mtrl-chips').top >= bounds('.mtrl-top-app-bar').bottom && bounds('.mtrl-chips').bottom <= body.bottom,
-        cardFits: cardLines.length > 0 && cardLines.every(line => line.left >= body.left && line.right <= body.right && line.bottom <= body.bottom),
-        fabFits: fab.top >= body.bottom && fab.right <= innerWidth && fab.bottom <= innerHeight,
-      };
-    });
-    assert(geometry.title === 'Weekend trips' && geometry.titleFits && geometry.sampleFits && geometry.chipsFit
-      && geometry.cardFits && geometry.fabFits, `${label}: sample geometry ${JSON.stringify(geometry)}`);
-  };
-  await page.setViewportSize({ width: 600, height: 900 });
-  // The published /styles/ is the index. The docked preview stayed on the workbench.
-  await page.goto(`${base}/styles/workbench/`);
-  await previewToggle.click();
-  await comparePreview.check();
-  await stylesPreview.getByRole('radio', { name: 'Base', exact: true }).check();
-  await page.setViewportSize({ width: 839, height: 900 });
-  await previewToggle.focus();
-  await assertPreviewLayout(true);
-  assert(!await mainFrame.isVisible(), 'The dock shows one comparison sample');
-  await assertSampleFits(baseFrame, '839px dock');
-  await page.screenshot({ animations: 'disabled', path: `${output}/styles-preview-839.png` });
-
-  await page.setViewportSize({ width: 840, height: 900 });
-  await assertPreviewLayout(false);
-  assert(!await previewToggle.isVisible(), 'The side pane leaves the dock toggle hidden');
-  await page.waitForFunction(() => document.activeElement === document.getElementById('styles-compare'));
-  assert(await comparePreview.isChecked() && await frames.getAttribute('data-show') === 'base', 'The side pane retains the comparison');
-  assert(await stylesPreview.getByRole('radiogroup', { name: 'Show' }).isVisible(), 'A narrow side preview keeps the comparison switch');
-  assert(!await mainFrame.isVisible(), 'The expanded side pane shows one comparison sample');
-  await assertSampleFits(baseFrame, '840px side preview');
-  const cardLefts = await page.locator('.styles-cards:not(.styles-cards--coming) > .styles-card')
-    .evaluateAll(cards => cards.map(card => card.getBoundingClientRect().left));
-  assert(cardLefts.length > 1 && new Set(cardLefts).size === 1, 'Foundation cards stack beside the preview at 840px');
-  await page.screenshot({ animations: 'disabled', path: `${output}/styles-preview-840.png` });
-
-  await page.setViewportSize({ width: 839, height: 900 });
-  await assertPreviewLayout(true);
-  assert(await previewToggle.getAttribute('aria-expanded') === 'true', 'The preview returns to the dock open');
-  assert(await comparePreview.evaluate(node => document.activeElement === node), 'The visible Compare control keeps focus');
-  assert(await frames.getAttribute('data-show') === 'base', 'The dock retains the comparison');
-
-  await page.setViewportSize({ width: 1599, height: 900 });
-  await assertPreviewLayout(false);
-  const baseChoice = stylesPreview.getByRole('radio', { name: 'Base', exact: true });
-  await baseChoice.focus();
-  await page.screenshot({ animations: 'disabled', path: `${output}/styles-preview-1599-compare.png` });
-  await page.setViewportSize({ width: 1600, height: 900 });
-  await page.waitForFunction(() => document.activeElement === document.getElementById('styles-compare'));
-  await baseChoice.waitFor({ state: 'hidden' });
-  await assertSampleFits(mainFrame, '1600px selected theme');
-  await assertSampleFits(baseFrame, '1600px base theme');
-  await page.screenshot({ animations: 'disabled', path: `${output}/styles-preview-1600-compare.png` });
-
-  await mainFrame.contentFrame().getByRole('button', { name: 'Open navigation', exact: true }).focus();
-  assert(await mainFrame.evaluate(node => document.activeElement === node), 'Focus is inside the theme sample before shrinking');
-  await page.setViewportSize({ width: 1599, height: 900 });
-  await baseChoice.waitFor();
-  await page.waitForFunction(() => document.activeElement?.matches('input[name="styles-show"][value="base"]'));
-  assert(await frames.getAttribute('data-show') === 'base' && !await mainFrame.isVisible(), 'The narrower pane restores the selected frame');
-
 
   assert(!errors.length, `Browser errors:\n${errors.join('\n')}`);
-  console.log('Styles pages: Themes app (mtrl select, cards from mtrl CSS, ?theme= link, snackbar copy, palettes, one Scheme card that follows the site mode in place, flat listeners over 10 switches and 10 site mode toggles, a switch within a frame, the Theme name field (its reserved row: no jump through a refusal at 1440, 390 and 375 px), destroy, 390 px), theme and mode swap, shared appearance key, sample text, copy, shape step edits in the gallery and preview, shape library and morph, export CSS, share link, preview dialog, 375 px in both site themes.');
+  console.log('Styles pages: Themes app (mtrl select, cards from mtrl CSS, ?theme= link, snackbar copy, palettes, one Scheme card that follows the site mode in place, flat listeners over 10 switches and 10 site mode toggles, a switch within a frame, the Theme name field (its reserved row: no jump through a refusal at 1440, 390 and 375 px), destroy, 390 px), theme and mode swap, shared appearance key, copy, the type scale cards, shape library and morph, export CSS, share link, 375 px in both site themes.');
 } finally {
   await browser.close();
   server?.stop();

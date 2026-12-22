@@ -30,7 +30,7 @@ const options = { outdir, naming: { entry: '[name].[ext]', chunk: 'chunk-[hash].
 // The lifecycle registry stays a file of its own.
 const groups = [
   ...(!materialOnly || !existsSync(resolve(outdir, 'page-lifecycle.js')) ? [['page-lifecycle']] : []),
-  ['site', 'playground', 'preview', 'styles', 'styles-frame', 'theme-app', 'colour-lab', 'specs', 'playground-material', 'catalog'],
+  ['site', 'playground', 'preview', 'styles', 'theme-app', 'colour-lab', 'specs', 'playground-material', 'catalog'],
 ];
 for (const names of groups) {
   const result = await Bun.build({ ...options,
