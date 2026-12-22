@@ -451,7 +451,7 @@ try {
     const shown = await tiles();
     for (const role of THEME_ROLES) if (shown[role] !== undefined) assert(shown[role] === roleHex(shipped, role, mode), `Baseline × ${label}: ${role} ${shown[role]}, mtrl's ${name}.css has ${roleHex(shipped, role, mode)}`);
   }
-  await pickVariant('Tonal Spot');
+  await pickVariant('Baseline');
   // Orange × High: every text pair at 7:1 or more.
   await pickTheme('Orange');
   // Original is a hand-made theme's own colours. The select's menu is appended inside
@@ -484,14 +484,14 @@ try {
   assert(await variantSelect.locator('input').inputValue() === 'Vibrant' && await page.locator('.theme-app__controls [aria-label="High contrast"]').getAttribute('aria-pressed') !== 'false', 'with the controls set');
   const roundTrip = await tiles();
   for (const role of THEME_ROLES) if (roundTrip[role] !== undefined) assert(roundTrip[role] === orangeVibrantHigh[role], `orange × Vibrant × High ${role}: ${roundTrip[role]}, the engine gives ${orangeVibrantHigh[role]}`);
-  await pickVariant('Tonal Spot');
+  await pickVariant('Baseline');
   await setContrast('Standard');
   await until(() => page.locator('html').getAttribute('data-theme-contrast'), 'standard', 'Standard contrast updates the shared appearance before changing source');
   // Blue's baseline sheet and a variant generated from its documented source seed.
   const blueCss = await (await fetch(`${base}/dist/material/themes/blue-baseline.css`)).text();
   for (const mode of ['light', 'dark']) checkedThemeRoles(blueCss, mode, INHERITED_FIXED_ROLES);
   await pickTheme('Blue');
-  await until(() => variantSelect.locator('input').inputValue(), 'Tonal Spot', 'Blue opens on its baseline style');
+  await until(() => variantSelect.locator('input').inputValue(), 'Baseline', 'Blue opens on its baseline style');
   const original = await tiles();
   // Every role blue.css declares; the rest it inherits from mtrl's baseline, as the page does.
   const declaredRoles = THEME_ROLES.filter(role => original[role] !== undefined && roleHex(blueCss, role, mode, INHERITED_FIXED_ROLES) !== undefined);
@@ -504,7 +504,7 @@ try {
   await until(() => tiles().then(shown => shown.primary), blueVibrant.primary, 'Blue × Vibrant is generated from blue\'s source seed');
   const generated = await tiles();
   for (const role of THEME_ROLES) if (generated[role] !== undefined) assert(generated[role] === blueVibrant[role], `Blue × Vibrant ${role}: ${generated[role]}, the engine gives ${blueVibrant[role]} from ${blueSeed}`);
-  await pickVariant('Tonal Spot');
+  await pickVariant('Baseline');
   await pickTheme('Orange');
   console.log(`Axes: 8 variant themes off the theme list; baseline × each equals mtrl's CSS; blue Baseline equals the generated sheet, blue × Vibrant generated from ${blueSeed}; ?theme=orange-baseline&variant=vibrant&contrast=high round-trips`);
 

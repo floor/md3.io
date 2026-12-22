@@ -315,8 +315,8 @@ function page(path: string, title: string, description: string, template: string
     roboto: (stylesheetBundles[css] as readonly string[]).includes('roboto'),
     // A post and home draw their own pager: in the post's text column, above home's footer (blog-post.eta, homepage.eta).
     content: template === 'document' || template === 'component-tab' || template === 'blog-post' || template === 'specs' || isHome || !pager ? content
-      // Get started's pages too: the pager as wide as the footer (the owner, 2026-12-22).
-      : template === 'catalog' || template === 'docs' || template === 'get-started' ? `${content}<div class="pager-wrap pager-wrap--overview"><div class="page-hero-body">${pager}</div></div>`
+      // Get started's pages and Themes too: the pager as wide as the footer (the owner, 2026-12-22).
+      : template === 'catalog' || template === 'docs' || template === 'get-started' || template === 'styles-themes' ? `${content}<div class="pager-wrap pager-wrap--overview"><div class="page-hero-body">${pager}</div></div>`
       : `${content}<div class="page-wrap pager-wrap${isComponentDetail ? ' pager-wrap--component' : ''}">${pager}</div>`,
   }), status);
 }

@@ -3,25 +3,36 @@
    :root (features/withScheme.ts); this sheet lays the app out. */
 
 .theme-app-page { min-width: 0; }
+/* Under the Styles pages' header (src/server/shells/styles-themes.eta), in the other pages'
+   column and spacing (site.css: .page-wrap > .document-layout), without "On this page". */
+.theme-app-wrap { padding: 8px 8px 64px; container-type: inline-size; }
+.theme-app-wrap > .theme-app-page {
+  box-sizing: border-box; max-width: calc(1208px + 2 * clamp(12px, 5cqi, 64px)); margin-inline: auto;
+  padding: clamp(64px, 9cqi, 128px) clamp(12px, 5cqi, 64px) 0;
+}
+.theme-app-wrap .theme-app { min-height: 0; background: none; }
+.theme-app-wrap .theme-app__controls { padding: 0; }
+.theme-app-wrap .theme-app__content { padding: 24px 0 0; }
 .theme-app {
   min-height: calc(100vh - var(--header-height));
   background: var(--mtrl-sys-color-surface-container-low, var(--bg));
   color: var(--mtrl-sys-color-on-surface, var(--text));
   font-family: var(--mtrl-ref-typeface-plain);
 }
-/* mtrl's top-app-bar and select drop a `class` option (createComponentConfig renames it
+/* mtrl's select drops a `class` option (createComponentConfig renames it
    className, they read class): they are styled by where they sit.
    The site's reset (shell.css, `* { margin: 0; padding: 0 }`) is unlayered and would
    beat mtrl's layered component styles: give these back to mtrl's layers, here and in
    the select's menu and the snackbar, which live on <body>. */
-.theme-app > .mtrl-top-app-bar, .theme-app > .mtrl-top-app-bar *, .theme-app__controls *, .mtrl-menu, .mtrl-menu *, .mtrl-snackbar, .mtrl-snackbar *, .mtrl-tooltip, .mtrl-tooltip * { margin: revert-layer; padding: revert-layer; }
+.theme-app__controls *, .mtrl-menu, .mtrl-menu *, .mtrl-snackbar, .mtrl-snackbar *, .mtrl-tooltip, .mtrl-tooltip * { margin: revert-layer; padding: revert-layer; }
 
-.theme-app > .mtrl-top-app-bar { position: sticky; left: auto; right: auto; top: var(--header-height); z-index: 5; background: var(--mtrl-sys-color-surface-container); }
-.theme-app__actions { display: flex; align-items: center; gap: 4px; }
-.theme-app :is(.mtrl-icon-button, .mtrl-button-group__button, .mtrl-text-field__input, .mtrl-menu__item) {
-  min-inline-size: var(--site-target-size);
-  min-block-size: var(--site-target-size);
-}
+/* The actions close the controls' row, at its end, centred on the fields. */
+.theme-app__actions { display: flex; align-items: center; gap: 4px; min-block-size: 40px; margin-inline-start: auto; }
+/* Dense controls (the owner, 2026-12-22): material's compact fields and small buttons, 40 px, not
+   the site's 48 px targets; WCAG 2.5.8 asks 24 (scripts/check-input-targets.ts). The menus are dense too. */
+/* A field shows focus with material's own border: no site outline when a click opens a select (the owner, 2026-12-22). */
+.theme-app__controls .mtrl-text-field__input:focus-visible { outline: none; }
+
 .theme-app__controls { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px 16px; padding: 16px 24px 0; }
 .theme-app__controls > .mtrl-select, .theme-app__controls > .mtrl-text-field { width: 200px; }
 /* The next select is 280px unless the page sets a width (the text field's min

@@ -4,6 +4,7 @@
 // mtrl's schemeToTokens (src/shared/theme-engine.ts). The engine and
 // material-color-utilities load on the first image or `?seed=`, never with the page.
 import type { App } from '../core/foundation';
+import { DIVIDER, themeOption, themeOptions } from '../config/layout';
 import type { ThemeData } from './withThemeSource';
 
 const SIDE = 128;
@@ -127,7 +128,7 @@ async function pixelsOf(file: Blob): Promise<Uint8ClampedArray> {
 }
 
 /** The select's entry for a theme made here: its seed as a swatch. */
-const entry = (seed: string) => ({ id: 'image', text: 'From image', icon: `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="${seed}"/></svg>` });
+const entry = (seed: string) => themeOption('image', 'From image', seed, 'image');
 
 export const withImage = () => (app: App) => {
   const { roles, ui, source, copy } = app;
@@ -150,7 +151,7 @@ export const withImage = () => (app: App) => {
     const mine = ticket ?? ++request;
     const theme = await fromSeed(seed);
     if (mine !== request) return;
-    ui.theme.setOptions([...source.listed.map((t: ThemeData) => ({ id: t.name, text: t.label })), entry(seed)]);
+    ui.theme.setOptions([...themeOptions(source.listed as ThemeData[], 'image'), DIVIDER, entry(seed)]);
     source.add(theme);
   };
   return {

@@ -1,4 +1,4 @@
-// Runs once everything is wired: the actions go into the bar's trailing slot with their
+// Runs once everything is wired: the actions get their
 // tooltips, the app connects to the theme store and the site's mode (which set the
 // first theme and mode), a `?seed=` link is shown, and only the parts, the state and
 // destroy are kept.
@@ -8,7 +8,6 @@ import { TOOLTIPS } from '../config/layout';
 import { CONTRASTS, VARIANTS } from './withVariant';
 
 export const withSetup = () => (app: App) => {
-  app.ui.bar.addTrailingElement(app.ui.actions);
   const tooltips = Object.fromEntries(Object.entries(TOOLTIPS).map(([name, text]) => [name, createTooltip({ text, target: app.ui[name].element, position: 'bottom' })]));
   app.teardown.add(() => { for (const tooltip of Object.values(tooltips)) tooltip.destroy(); });
   // The download menu opens where its tooltip shows: the tooltip gives way.
