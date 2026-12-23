@@ -54,7 +54,8 @@ a long editable table, use the Vanilla factories. See [Web Components](web-compo
 ## Add the styles
 
 Every app loads one base stylesheet. For factories, use the full base; add
-`material/styles/typography` for the type scale:
+`material/styles/typography` for the type scale. [Stylesheets](stylesheets.md) has every stylesheet and how to load
+only what a page uses:
 
 ```typescript
 import 'material/styles/base';
@@ -71,7 +72,7 @@ For element and framework applications, choose the base that fits the page:
 
 Elements carry ripple CSS in their shadow roots, so bundled `base-elements` CSS saves 293 B gzip (970 B raw)
 against `base`. Explicit `data-theme-contrast` still needs `material/styles/contrast`.
-The typography JavaScript entry brings in the full base; [Theming](theming.md#the-baseline)
+The typography JavaScript entry brings in the full base; [Custom properties](custom-properties.md#the-baseline)
 explains loading typography CSS separately when keeping the smaller base.
 
 <div data-for-framework="vanilla">
@@ -151,7 +152,7 @@ document.documentElement.dataset.themeMode = 'dark';
 ```
 
 Browse the themes and every colour role in [Styles › Color](/styles/color/), and see
-[Theming](theming.md) to make your own.
+[Custom properties](custom-properties.md) to make your own.
 
 ## Next steps
 

@@ -48,16 +48,18 @@ const frameworkGuide = (slug: string) => frameworkGuides.find(guide => guide.slu
 
 /** The guides outside the sections, at their own addresses. */
 const ALONE: Record<string, string> = { 'why-material': '/why/' };
-// Theming is a Styles guide: how material's colour, type and shape make one theme (the owner, 2026-12-23).
-const STYLES: string[] = ['theming'];
-
 type GuideMenu = readonly (string | { name: string; id: string; overview?: string; slugs: readonly string[] })[];
+/** Styles' guides, before its pages (the owner, 2026-12-23): the CSS, out of Get started: what to load, the custom
+ *  properties a theme sets (once Theming, renamed 2026-12-23), and Tailwind CSS. */
+const STYLES_MENU: GuideMenu = [
+  { name: 'CSS', id: 'css', slugs: ['stylesheets', 'custom-properties', 'tailwind'] },
+];
+
 // Develop left the rail (the owner, 2026-12-22): the library's own systems are Core, setting it up in a
 // project is Get started. Each list is its section's drawer and reading order.
-/** Get started: installing material, then styling it in a build, then shipping it. */
+/** Get started: installing material, then shipping it. Its styling went to Styles (the owner, 2026-12-23). */
 const START: GuideMenu = [
   'installation',
-  { name: 'Styling', id: 'styling', slugs: ['stylesheets', 'tailwind'] },
   'bundle-size',
   'performance',
   'upgrading',
@@ -73,11 +75,12 @@ const CORE: GuideMenu = [
 ];
 const menuSlugs = (menu: GuideMenu) => menu.flatMap(item => typeof item === 'string' ? [item] : [...item.overview ? [item.overview] : [], ...item.slugs]);
 const START_SLUGS = menuSlugs(START);
+const STYLES = menuSlugs(STYLES_MENU);
 const CORE_SLUGS = menuSlugs(CORE);
 /** A Core guide's group: its folder. */
 const coreGroup = (slug: string) => CORE.find((item): item is Exclude<GuideMenu[number], string> => typeof item !== 'string' && (item.overview === slug || item.slugs.includes(slug)));
 const GUIDES = [...Object.keys(ALONE), ...START_SLUGS, ...STYLES, ...CORE_SLUGS];
-const names: Record<string, string> = { tailwind: 'Tailwind CSS', frameworks: 'Frameworks', vanilla: 'Factory', 'why-material': 'Why material', 'web-components': 'Web Components', solid: 'Solid', 'server-rendering': 'Server rendering', breakpoints: 'Breakpoints', 'grids-spacing': 'Grids and spacing', rtl: 'Right-to-left', accessibility: 'Accessibility', 'upgrading': 'Upgrading to 3.17', markup: 'Markup and sanitizing', 'events-and-overlays': 'Events and overlays', 'bottom-app-bar': 'Bottom app bar' };
+const names: Record<string, string> = { tailwind: 'Tailwind CSS', frameworks: 'Frameworks', vanilla: 'Factory', 'why-material': 'Why material', 'web-components': 'Web Components', solid: 'Solid', 'server-rendering': 'Server rendering', breakpoints: 'Breakpoints', 'grids-spacing': 'Grids and spacing', rtl: 'Right-to-left', 'custom-properties': 'Custom properties', accessibility: 'Accessibility', 'upgrading': 'Upgrading to 3.17', markup: 'Markup and sanitizing', 'events-and-overlays': 'Events and overlays', 'bottom-app-bar': 'Bottom app bar' };
 export const isGuide = (slug: string) => GUIDES.includes(slug);
 const markdownSlugs = (dir: string) => readdirSync(dir)
   .filter(name => name.endsWith('.md') && !name.startsWith('_'))
@@ -115,7 +118,11 @@ export function movedGuide(path: string): string | null {
   const to = (slug: string) => twin ? `${docHref(slug).slice(0, -1)}.md` : docHref(slug);
   if (page === '/develop/') return twin ? null : '/core/';
   // Theming went to Styles, and the framework guides from Get started to Core (the owner, 2026-12-23).
-  if (page === '/core/theming/') return to('theming');
+  // Theming, renamed Custom properties (the owner, 2026-12-23): each of its addresses moves once.
+  if (['/core/theming/', '/styles/theming/', '/develop/theming/'].includes(page)) return to('custom-properties');
+  // The CSS guides went from Get started to Styles (the owner, 2026-12-23).
+  const css = /^\/get-started\/(stylesheets|tailwind)\/$/.exec(page);
+  if (css) return to(css[1]!);
   const framework = /^\/get-started\/frameworks\/(?:([a-z]+)\/)?$/.exec(page);
   if (framework) {
     const guide = framework[1] ? frameworkGuides.find(item => item.route === framework[1] && !isOwnApi(item.slug)) : undefined;
@@ -128,7 +135,7 @@ export function movedGuide(path: string): string | null {
 /** The guide at an address. */
 export const guideAt = (path: string): string | undefined => GUIDES.find(slug => docHref(slug) === path);
 const renamedDocs = new Map([
-  ['getting-started', 'installation'], ['components', 'architecture'], ['textfield', 'text-field'],
+  ['theming', 'custom-properties'], ['getting-started', 'installation'], ['components', 'architecture'], ['textfield', 'text-field'],
   ['top-app-bar', 'app-bar'], ['drawer', 'navigation-drawer'], ['bottom-app-bar', 'toolbar'],
 ]);
 /** Guides that became components: none since the scaffold went to Core (2026-12-22). */
@@ -259,6 +266,10 @@ export const startOverviewGroups = menuGroups(startMenu);
 /** Is the guide one of Get started's? */
 export const isStartGuide = (slug: string) => START_SLUGS.includes(slug);
 export const stylesGuides = STYLES.map(entry);
+/** Styles' drawer rows for its guides: the CSS group. */
+export const stylesMenu = guideMenu(STYLES_MENU);
+/** The Styles overview's guide cards, a group per drawer row: CSS. */
+export const stylesGuideGroups = menuGroups(stylesMenu);
 export const isStylesGuide = (path: string) => stylesGuides.some(guide => guide.href === path);
 export const guideGroups = [
   { label: 'Get started', items: startOrder },

@@ -48,8 +48,10 @@ export const isUnlistedAddonPath = (path: string): boolean => {
   const slug = /^\/addons\/([a-z-]+)\//.exec(path)?.[1];
   return slug !== undefined && !isListedAddon(slug);
 };
-/** An older Styles page: the overview and Theming are published, and /styles/*.css are the site's own stylesheets. */
-export const isStylesPath = (path: string): boolean => path.startsWith('/styles/') && !['/styles/', '/styles/theming/'].includes(path) && !path.endsWith('.css');
+/** An older Styles page: the overview and the CSS guides (Stylesheets, Custom properties, Tailwind CSS) are published,
+ *  and /styles/*.css are the site's own stylesheets. */
+const publishedStylesPages: ReadonlySet<string> = new Set(['/styles/', '/styles/stylesheets/', '/styles/custom-properties/', '/styles/tailwind/']);
+export const isStylesPath = (path: string): boolean => path.startsWith('/styles/') && !publishedStylesPages.has(path) && !path.endsWith('.css');
 export const isComponentSpecsPath = (path: string): boolean => /^\/components\/[a-z-]+\/specs\/$/.test(path);
 // Specs is Core's Design tokens since 2026-12-23 (src/server/content.ts, designTokensPath); /specs/ answers 301.
 export const isSpecsPath = (path: string): boolean => path.startsWith('/core/design-tokens/') || path.startsWith('/specs/') || isComponentSpecsPath(path);

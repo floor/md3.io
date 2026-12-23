@@ -15,7 +15,7 @@ const guideCard = ({ name, href }: { name: string; href: string }) => card(name,
 export const getStartedSections = [
   { id: 'install', title: 'Install', shape: 'dunes', mark: 'pixelTriangle', icon: 'download', href: '#install',
     summary: 'Package managers and the first component.', text: 'Install material, import its styles, render a component.',
-    cards: [card('Installation', '/get-started/installation/', 'The first import, stylesheet and component.'), card('Upgrading', docHref('upgrading'), 'Changes in 3.17 and compatibility with 3.16.')] },
+    cards: [card('Installation', '/get-started/installation/', 'The first import, stylesheet and component.'), card('Upgrading', docHref('upgrading'), 'What changes in each release, latest first.')] },
   { id: 'architecture', title: 'Architecture', shape: 'petals', mark: 'flower', icon: 'layers', href: '#architecture',
     summary: 'Composition, lifecycle and the component APIs.', text: 'One implementation behind the factories, the elements and the framework components.',
     // A whole app's frame first: the scaffold, in Core (the owner, 2026-12-22).
@@ -29,7 +29,7 @@ export const getStartedSections = [
   // Its topic goes to Styles (the owner, 2026-12-01).
   { id: 'make-it-yours', title: 'Make it yours', shape: 'pebbles', mark: 'cookie6Sided', icon: 'palette', href: '/styles/',
     summary: 'Built-in themes, generated schemes and contrast.', text: 'Choose your color roles, type and shapes.',
-    cards: [card('Styles', '/styles/', 'Color roles, type, shapes and density as CSS custom properties.'), card('Theming', docHref('theming'), 'Built-in themes, generated schemes and contrast.')] },
+    cards: [card('Styles', '/styles/', 'Color roles, type, shapes and density as CSS custom properties.'), card('Custom properties', docHref('custom-properties'), 'Built-in themes, generated schemes and contrast.')] },
 ] as const;
 
 const mark = (name: Parameters<typeof shapePath>[0]) => `<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="${shapePath(name)}"/></svg>`;
