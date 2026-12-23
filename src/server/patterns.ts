@@ -6,11 +6,13 @@ import { docCard } from './catalog';
 import { highlightCode } from './content';
 import { controlsScript, renderPlaygrounds, type PlaygroundControl, type PlaygroundControls } from '../client/playground/render';
 import { patternSvg } from '../client/patterns/svg';
+import { sixtiesRepeats } from '../client/patterns/sixties';
 
 const escape = (text: string) => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 type Attributes = Record<string, string>;
 type Variation = { name: string; attributes: Attributes };
-type Subgroup = { id: string; title: string; summary: string; base: Attributes; variations: Variation[] };
+// `repeats`: the kind is one tile repeated, seamless at any size, so it can fill a background of any size.
+type Subgroup = { id: string; title: string; summary: string; base: Attributes; variations: Variation[]; repeats?: boolean };
 type Group = { slug: string; title: string; summary: string; sample: Attributes; subgroups: Subgroup[] };
 
 const PRIMARY = 'primary,primary-container,inverse-primary';
@@ -69,8 +71,9 @@ const m3 = (id: string, title: string, summary: string): Subgroup => ({ id, titl
 ] });
 
 // The Sixties kinds (the owner, 2026-12-23): each in its own period palette first, then the others, the theme's roles
-// and one bold set (src/client/patterns/sixties.ts).
-const sixties = (id: string, title: string, summary: string): Subgroup => ({ id, title, summary, base: { shape: id }, variations: [
+// and one bold set (src/client/patterns/sixties.ts). Those that repeat are marked (the owner: "mark the one that can be
+// repeated").
+const sixties = (id: string, title: string, summary: string): Subgroup => ({ id, title, summary, base: { shape: id }, repeats: sixtiesRepeats(id), variations: [
   { name: 'Its own colours', attributes: {} },
   { name: 'Sunset', attributes: { palette: 'sunset' } },
   { name: 'Seaside', attributes: { palette: 'seaside' } },
@@ -120,22 +123,22 @@ export const PATTERN_GROUPS: Group[] = [
     m3('split', 'Split', 'Two halves: a tall oval, and a vase between two knobs.'),
     m3('beads', 'Beads', 'Three large lobes pinched together, then a string of small beads.'),
   ] },
-  { slug: 'sixties', title: 'Sixties', summary: 'Our own patterns in the manner of the sixties and seventies: loops, lava, bands, tiles, stars, brackets, hexagons, zigzags and strips, in the period\'s colours or the theme\'s.', sample: { shape: 'loops' }, subgroups: [
-    sixties('loops', 'Loops', 'Nested striped arches, the columns a half step apart, each row over the legs of the last.'),
-    sixties('lava', 'Lava', 'Columns that swell and narrow, each out of step with the next, an even gap between them.'),
-    sixties('liquid', 'Liquid', 'Broad bands flowing across the tile, pinching and swelling.'),
-    sixties('clover', 'Clover', 'Flowers of four petals, each rounded away from the heart: a star where four flowers meet.'),
-    sixties('halfmoons', 'Half-moons', 'A grid of cells, each holding two half-discs turned one of four ways.'),
+  { slug: 'sixties', title: 'Sixties', summary: 'Our own patterns in the manner of the sixties and seventies: loops, lava, bands, tiles, stars, brackets, hexagons, zigzags and strips, in the period\'s colours or the theme\'s. Those marked Repeats are one tile, seamless at any size.', sample: { shape: 'loops' }, subgroups: [
+    sixties('loops', 'Loops', 'Rings in columns, each a figure nine: its right half runs down to the next ring, its left half up to the last.'),
+    sixties('lava', 'Lava', 'Columns of beads, each out of step with the next, an even gap between them.'),
+    sixties('liquid', 'Liquid', 'Bands of colour flowing and curling across the tile.'),
+    sixties('clover', 'Clover', 'Four-petal flowers, each petal sharp at two hearts and round at two stars.'),
+    sixties('halfmoons', 'Half-moons', 'Square cells, each holding two half-discs turned one of four ways.'),
     sixties('rainbow', 'Rainbow', 'One band of stripes sweeping across the field, narrowing as it goes.'),
-    sixties('mesh', 'Mesh', 'A softly warped grid, a four-point star at most of its crossings.'),
-    sixties('peel', 'Orange peel', 'Overlapping circles: light lenses between coloured four-point stars.'),
-    sixties('stars', 'Stars', 'The orange peel turned an eighth: upright stars in two colours, taking turns.'),
-    sixties('weave', 'Weave', 'Rows of wave-shaped leaves, each row\'s crests a quarter step after the last\'s.'),
-    sixties('brackets', 'Brackets', 'Thick open brackets, a smaller one in each, the rows a half step apart.'),
+    sixties('mesh', 'Mesh', 'A softly warped grid, a four-point star at about half its crossings.'),
+    sixties('peel', 'Orange peel', 'Light petals in crossing circles, a star of colour in each gap between them.'),
+    sixties('stars', 'Stars', 'Upright four-point stars in two colours, taking turns, light petals between them.'),
+    sixties('weave', 'Weave', 'Rows of wave-shaped leaves, a light ribbon between each two rows, each row a quarter leaf before the last.'),
+    sixties('brackets', 'Brackets', 'Open brackets, a smaller dark one in each, the rows a half step apart.'),
     sixties('hex', 'Hex', 'Ringed hexagons with a dot at the heart, a small light dot between each two.'),
     sixties('groove', 'Groove', 'Many thin bands flowing across together, crowding and parting.'),
     sixties('boxes', 'Boxes', 'Rounded squares in rings: one large where four small ones sit in the next cell.'),
-    sixties('zigzag', 'Zigzag', 'Zigzag bands with rounded turns, a light line between, each a little after the last.'),
+    sixties('zigzag', 'Zigzag', 'Leaning columns that swing far to each side, a light line between, each column its colour.'),
     sixties('strips', 'Strips', 'Narrow columns cut into pieces of random lengths.'),
   ] },
   { slug: 'abstract', title: '3D Abstract', summary: 'Abstract sculptures in three dimensions that fill the tile: translucent veils, a vortex of slats, contour layers, paper craft, chrome folds, marble and more; in the theme\'s colours, a colour set, or black and white.', sample: { shape: 'lattice', colors: 'colorful', palette: 'black' }, subgroups: [
@@ -266,7 +269,7 @@ export function patternsGroup(slug: string) {
   return {
     title: group.title, summary: group.summary,
     html: `<div class="docs-grid patterns__groups">${group.subgroups.map(sub => docCard({ name: sub.title, href: `/styles/patterns/${group.slug}/${sub.id}/`, summary: sub.summary,
-      media: art({ ...sub.base, ...sub.variations[0]!.attributes }, true) })).join('')}</div>`,
+      kicker: sub.repeats ? 'Repeats' : undefined, media: art({ ...sub.base, ...sub.variations[0]!.attributes }, true) })).join('')}</div>`,
     toc: [] as { id: string; title: string }[],
   };
 }
@@ -277,7 +280,7 @@ export function patternsSubgroup(slug: string, id: string) {
   const sub = group?.subgroups.find(item => item.id === id);
   if (!group || !sub) return null;
   return {
-    title: sub.title, summary: sub.summary, group: group.title,
+    title: sub.title, summary: sub.repeats ? `${sub.summary} One tile, repeated: seamless at any size.` : sub.summary, group: group.title,
     // One large playground (the owner, 2026-12-19: "only one big playground, same size as the nine small ones"), its
     // controls in a toolbar at its top left: the kind's first variation to start.
     html: `${controlsScript(controlsId(group), controlsFor(group))}<div class="patterns-detail">${tile(group, sub.base, sub.variations[0]!)}</div>`,
