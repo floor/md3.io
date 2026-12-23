@@ -80,7 +80,7 @@ const CORE_SLUGS = menuSlugs(CORE);
 /** A Core guide's group: its folder. */
 const coreGroup = (slug: string) => CORE.find((item): item is Exclude<GuideMenu[number], string> => typeof item !== 'string' && (item.overview === slug || item.slugs.includes(slug)));
 const GUIDES = [...Object.keys(ALONE), ...START_SLUGS, ...STYLES, ...CORE_SLUGS];
-const names: Record<string, string> = { tailwind: 'Tailwind CSS', frameworks: 'Frameworks', vanilla: 'Factory', 'why-material': 'Why material', 'web-components': 'Web Components', solid: 'Solid', 'server-rendering': 'Server rendering', breakpoints: 'Breakpoints', 'grids-spacing': 'Grids and spacing', rtl: 'Right-to-left', 'custom-properties': 'Custom properties', accessibility: 'Accessibility', 'upgrading': 'Upgrading to 3.17', markup: 'Markup and sanitizing', 'events-and-overlays': 'Events and overlays', 'bottom-app-bar': 'Bottom app bar' };
+const names: Record<string, string> = { tailwind: 'Tailwind CSS', frameworks: 'Frameworks', vanilla: 'Factory', 'why-material': 'Why material', 'web-components': 'Web Components', solid: 'Solid', 'server-rendering': 'Server rendering', breakpoints: 'Breakpoints', 'grids-spacing': 'Grids and spacing', rtl: 'Right-to-left', 'custom-properties': 'Custom properties', accessibility: 'Accessibility', 'upgrading': 'Upgrading', markup: 'Markup and sanitizing', 'events-and-overlays': 'Events and overlays', 'bottom-app-bar': 'Bottom app bar' };
 export const isGuide = (slug: string) => GUIDES.includes(slug);
 const markdownSlugs = (dir: string) => readdirSync(dir)
   .filter(name => name.endsWith('.md') && !name.startsWith('_'))
