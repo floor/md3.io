@@ -35,7 +35,7 @@ describe('section drawer expand-all / collapse-all', () => {
 
     const flat = renderSectionDrawer('/core/', 'Core links', [
       { name: 'Core overview', href: '/core/' },
-      { name: 'Theming', href: '/core/theming/' },
+      { name: 'Custom properties', href: '/styles/custom-properties/' },
     ]);
     expect(flat).not.toContain('site-drawer-wrap');
     expect(flat).not.toContain('site-drawer__expand-all');

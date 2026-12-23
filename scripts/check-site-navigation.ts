@@ -20,10 +20,12 @@ const widths = [360, 390, 412, 700, 840, 1024, 1440];
 const frameworkPaths = ['react', 'vue', 'svelte', 'solid'].map(name => `/core/frameworks/${name}/`);
 // Develop left the rail (the owner, 2026-12-22): Get started holds the guides for a project, Core the library's own.
 // The owner, 2026-12-23: the framework guides are Core's Frameworks, Specs is Core's Design tokens (dev only),
-// and Theming is a Styles guide.
-const startLinks = ['/get-started/', '/get-started/installation/', '/get-started/stylesheets/', '/get-started/tailwind/',
-  '/get-started/bundle-size/', '/get-started/performance/', '/get-started/upgrading/'];
-const startParents = ['Styling'];
+// and Theming is Styles' Custom properties, in its CSS group.
+// Styling's guides are Styles' CSS group (the owner, 2026-12-23): Get started has no group left.
+const startLinks = ['/get-started/', '/get-started/installation/', '/get-started/bundle-size/', '/get-started/performance/', '/get-started/upgrading/'];
+const startParents: string[] = [];
+// Styles: its overview, the CSS group (Stylesheets, Custom properties, Tailwind CSS; no page of its own), then the review pages under `bun run dev`.
+const stylesLinks = ['/styles/', '/styles/stylesheets/', '/styles/custom-properties/', '/styles/tailwind/'];
 const coreLinks = ['/core/', '/core/accessibility/', '/core/architecture/', '/core/architecture/factory/', '/core/architecture/web-components/',
   '/core/architecture/server-rendering/', '/core/architecture/events-and-overlays/', '/core/architecture/markup/', '/core/frameworks/', ...frameworkPaths,
   ...(specsPublic ? ['/core/design-tokens/', '/core/design-tokens/reference/', '/core/design-tokens/coverage/'] : []),
@@ -215,9 +217,9 @@ try {
 
   // The guides are Get started's and Core's: a component's documentation is its Develop tab.
   const sections = [
-    { label: 'Get started', path: '/get-started/stylesheets/', hrefs: startLinks, parents: startParents },
+    { label: 'Get started', path: '/get-started/installation/', hrefs: startLinks, parents: startParents },
     { label: 'Core', path: '/core/frameworks/', hrefs: coreLinks, parents: coreParents },
-    { label: 'Styles', path: '/styles/', hrefs: stylesPublic ? undefined : ['/styles/', '/styles/theming/'], parents: [] },
+    { label: 'Styles', path: '/styles/', hrefs: stylesPublic ? undefined : stylesLinks, parents: stylesPublic ? [] : ['CSS'] },
   ];
   for (const { label, path, hrefs, parents } of sections) for (const width of [...widths, 839]) {
     await size(width);
@@ -234,9 +236,9 @@ try {
     const indexLinks = page.getByRole('navigation', { name: `${label} links`, exact: true });
     await indexLinks.waitFor();
     const drawerHrefs = await indexLinks.locator('a[part~="item"]').evaluateAll(links => links.map(link => link.getAttribute('href')));
-    // Styles lists its review pages under `bun run dev`: then only its first two rows are fixed.
+    // Styles lists its review pages under `bun run dev`: then only its first rows are fixed.
     if (hrefs) assert.deepEqual(drawerHrefs, hrefs);
-    else assert.deepEqual(drawerHrefs.slice(0, 2), ['/styles/', '/styles/theming/']);
+    else assert.deepEqual(drawerHrefs.slice(0, stylesLinks.length), stylesLinks);
     assert.equal(await indexLinks.locator('[aria-current="page"]').getAttribute('href'), path);
     if (parents.length) {
       assert.deepEqual(await indexLinks.locator('button[part~="item-toggle"]').evaluateAll(buttons =>
@@ -397,7 +399,7 @@ try {
       assert.deepEqual(drawerStyle, listStyle, `${theme} ${mode} matches the real drawer geometry, typescale and colours`);
 
       if (theme === 'spring') continue;
-      for (const width of [700, 1700]) for (const [name, path] of [['component-button', '/components/button/'], ['docs-theming', '/styles/theming/']]) {
+      for (const width of [700, 1700]) for (const [name, path] of [['component-button', '/components/button/'], ['docs-custom-properties', '/styles/custom-properties/']]) {
         await themedPage.setViewportSize({ width, height: 900 });
         await themedPage.goto(url(path!));
         await themedPage.evaluate(() => document.fonts.ready);
@@ -427,7 +429,7 @@ try {
   assert.equal(activeFills.size, 3, 'selection follows Baseline, Spring, and Ocean dark');
 
   await size(390);
-  await goto('/styles/theming/');
+  await goto('/styles/custom-properties/');
   const skip = page.getByRole('link', { name: 'Skip to content' });
   await skip.press('Enter');
   assert.equal(await focused(page.locator('#content')), true);
@@ -661,11 +663,11 @@ try {
           assert.equal(await expandBtn.getAttribute('aria-label'), 'Expand all', `${mode} ${layoutName} ${pageSlug}: Collapse all restores Expand all`);
         }
 
-        // A section without groups shows no expand-all button.
+        // A section without groups shows no expand-all button: Get started, since Styling went to Styles (2026-12-23).
         if (!isPhone) {
-          await expandPage.goto(url('/styles/'));
+          await expandPage.goto(url('/get-started/'));
           await expandPage.locator('.site-rail-drawer m-drawer.site-drawer').waitFor();
-          assert.equal(await expandPage.locator('.site-rail-drawer .site-drawer__expand-all').count(), 0, `${mode}: Styles drawer has no expand-all button`);
+          assert.equal(await expandPage.locator('.site-rail-drawer .site-drawer__expand-all').count(), 0, `${mode}: Get started drawer has no expand-all button`);
         }
       } finally { await expandCtx.close(); }
     }
