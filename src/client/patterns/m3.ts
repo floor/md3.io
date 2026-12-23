@@ -15,9 +15,9 @@
 //   data-colors="colorful" with data-palette="violet|chartreuse|coral|pink": a fixed set of bold colours (COLORFUL),
 //                          the same whatever the theme
 import type { MaterialShapeName } from 'material/core/shapes';
-import { traceShape } from './blog-shapes';
-import { patternScale, source } from './hero-waves';
-import { SvgPen, zoomPen, type Pen } from '../styles/svg-pen';
+import { traceShape } from './shapes';
+import { patternScale, source } from './waves';
+import { SvgPen, zoomPen, type Pen } from './pen';
 import { watchTheme } from '../theme/theme-watch';
 
 export const M3_SCENES = ['meet', 'arrows', 'flow', 'focus', 'collage', 'pods', 'stroke', 'nest', 'cluster', 'splash', 'spine', 'bloom', 'valley', 'drop', 'split', 'beads'] as const;
@@ -467,7 +467,7 @@ export const luminance = (context: CanvasRenderingContext2D, colour: string): nu
  */
 export function drawM3(tile: HTMLElement, read: (name: string) => string | undefined): () => void {
   const canvas = document.createElement('canvas');
-  canvas.className = 'blog-shapes';
+  canvas.className = 'pattern-canvas';
   canvas.setAttribute('aria-hidden', 'true');
   tile.prepend(canvas);
   const context = canvas.getContext('2d');

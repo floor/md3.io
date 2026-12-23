@@ -1,4 +1,4 @@
-// The part of a canvas's 2D context the flat patterns draw with (hero-m3.ts, blog-shapes.ts), written out as SVG
+// The part of a canvas's 2D context the flat patterns draw with (m3.ts, shapes.ts), written out as SVG
 // instead of pixels, so the same drawing code runs on the server and in the browser (the owner, 2026-12-19: the
 // patterns rendered on the server). Each fill is one element, in the order drawn; arcs and ellipses are cubic
 // curves; a transform is applied to the points, which an affine map keeps exact for lines and curves.

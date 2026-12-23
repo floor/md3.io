@@ -1,11 +1,11 @@
 // The patterns (the owner, 2026-12-19; not only for headers, as named at first): an overview and a page per group, each group in subgroups, each
 // subgroup in variations, to choose a header, a card's media or a background from. Styles pages: hidden with Styles, out of search. The tiles are drawn
-// by the page's own script from the data attributes shown under each: src/client/site/hero-3d.ts (3D),
-// src/client/site/blog-shapes.ts (M3 shapes) and src/client/site/hero-waves.ts (Layers).
+// by the page's own script from the data attributes shown under each: src/client/patterns/3d.ts (3D),
+// src/client/patterns/shapes.ts (M3 shapes) and src/client/patterns/waves.ts (Layers).
 import { docCard } from './catalog';
 import { highlightCode } from './content';
 import { controlsScript, renderPlaygrounds, type PlaygroundControl, type PlaygroundControls } from '../client/playground/render';
-import { patternSvg } from '../client/styles/pattern-svg';
+import { patternSvg } from '../client/patterns/svg';
 
 const escape = (text: string) => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 type Attributes = Record<string, string>;
@@ -69,7 +69,7 @@ const m3 = (id: string, title: string, summary: string): Subgroup => ({ id, titl
 ] });
 
 // The Sixties kinds (the owner, 2026-12-23): each in its own period palette first, then the others, the theme's roles
-// and one bold set (src/client/site/sixties.ts).
+// and one bold set (src/client/patterns/sixties.ts).
 const sixties = (id: string, title: string, summary: string): Subgroup => ({ id, title, summary, base: { shape: id }, variations: [
   { name: 'Its own colours', attributes: {} },
   { name: 'Sunset', attributes: { palette: 'sunset' } },
@@ -159,19 +159,19 @@ export const PATTERN_GROUPS: Group[] = [
   ] },
 ];
 
-// A gallery's tile: drawn in the browser, on a canvas (pattern-draw.ts); a page of 145 vector drawings was slow.
+// A gallery's tile: drawn in the browser, on a canvas (draw.ts); a page of 145 vector drawings was slow.
 const art = (attributes: Attributes, slot = false) => `<div${slot ? ' slot="media"' : ''} class="mtrl-pattern pattern-art" aria-hidden="true"${Object.entries(attributes).map(([key, value]) => ` data-${key}="${escape(value)}"`).join('')}></div>`;
 // The markup that draws a pattern: a tile and its attributes.
 const markup = (attributes: Attributes) => `<div class="mtrl-pattern" aria-hidden="true"${Object.entries(attributes).map(([key, value]) => ` data-${key}="${escape(value)}"`).join('')}></div>`;
 const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 // Each group's Tune controls (the owner, 2026-12-19): its kinds, its colour sets (the first kind's variations, each
-// set once), the parameters its family reads (hero-waves.ts, blog-shapes.ts) and the seed. Written once per page.
+// set once), the parameters its family reads (waves.ts, shapes.ts) and the seed. Written once per page.
 const COLOUR_KEYS = ['roles', 'colors', 'palette'];
 const SEED: PlaygroundControl = { label: 'New seed', icon: 'casino', kind: 'seed', attribute: 'data-seed' };
 /** A menu of values for one attribute; the default's choice removes it. */
 const values = (label: string, icon: string, attribute: string, choices: readonly (readonly [string, string | null])[]): PlaygroundControl =>
   ({ label, icon, kind: 'menu', attribute, options: choices.map(([name, value]) => value === null ? { label: name } : { label: name, value }) });
-// A 2D pattern's scale (src/client/site/hero-waves.ts patternScale): it zooms in on the drawing's centre, so the
+// A 2D pattern's scale (src/client/patterns/waves.ts patternScale): it zooms in on the drawing's centre, so the
 // pattern always fills its tile.
 const SCALE = values('Scale', 'zoomIn', 'data-scale', [['1×', null], ['1.25×', '1.25'], ['1.5×', '1.5'], ['2×', '2'], ['3×', '3']]);
 const PARAMETERS: Record<string, PlaygroundControl[]> = {
@@ -207,14 +207,14 @@ const controlsFor = (group: Group): PlaygroundControls => {
 const controlsId = (group: Group) => `pattern-controls-${group.slug}`;
 
 // Each tile is a playground (the owner, 2026-12-19: the component playground renders the patterns): the tile, its
-// markup as its code, editable (an attribute edited redraws it, pattern-draw.ts), and its own light or dark mode.
-// A kind's playground on a wide screen (site.css .hero-patterns-detail): its pattern is drawn for that box, and
+// markup as its code, editable (an attribute edited redraws it, draw.ts), and its own light or dark mode.
+// A kind's playground on a wide screen (site.css .patterns-detail): its pattern is drawn for that box, and
 // covers a narrower one as a background image would.
 const DETAIL_SIZE = [960, 572] as const;
 const tile = (group: Group, base: Attributes, variation: Variation) => {
   const all = { ...base, ...variation.attributes };
   // Drawn on the server, as SVG, like the page's header: shown at first paint (the browser draws a 3D one, and
-  // draws a canvas in its place once a control changes it, pattern-draw.ts).
+  // draws a canvas in its place once a control changes it, draw.ts).
   const svg = patternSvg(name => all[name], ...DETAIL_SIZE);
   const figure = svg ? `${markup(all).slice(0, -'</div>'.length)}${svg}</div>` : art(all);
   return renderPlaygrounds({ id: `pattern-${slug(Object.values(base).join('-'))}`, slug: 'pattern', values: [{
@@ -226,7 +226,7 @@ const tile = (group: Group, base: Attributes, variation: Variation) => {
 
 /** The overview: a card per group, its sample drawn as its media. */
 export const patternsOverview = () => ({
-  html: `<div class="docs-grid hero-patterns__groups">${PATTERN_GROUPS.map(group => docCard({ name: group.title, href: `/styles/patterns/${group.slug}/`, summary: `${group.summary} ${group.subgroups.length} kinds.`, media: art(group.sample, true) })).join('')}</div>`,
+  html: `<div class="docs-grid patterns__groups">${PATTERN_GROUPS.map(group => docCard({ name: group.title, href: `/styles/patterns/${group.slug}/`, summary: `${group.summary} ${group.subgroups.length} kinds.`, media: art(group.sample, true) })).join('')}</div>`,
   toc: [] as { id: string; title: string }[],
 });
 
@@ -238,7 +238,7 @@ export function patternsGroup(slug: string) {
   // like a page's header, opening the kind's page.
   return {
     title: group.title, summary: group.summary,
-    html: `<div class="docs-grid hero-patterns__groups">${group.subgroups.map(sub => docCard({ name: sub.title, href: `/styles/patterns/${group.slug}/${sub.id}/`, summary: sub.summary,
+    html: `<div class="docs-grid patterns__groups">${group.subgroups.map(sub => docCard({ name: sub.title, href: `/styles/patterns/${group.slug}/${sub.id}/`, summary: sub.summary,
       media: art({ ...sub.base, ...sub.variations[0]!.attributes }, true) })).join('')}</div>`,
     toc: [] as { id: string; title: string }[],
   };
@@ -253,7 +253,7 @@ export function patternsSubgroup(slug: string, id: string) {
     title: sub.title, summary: sub.summary, group: group.title,
     // One large playground (the owner, 2026-12-19: "only one big playground, same size as the nine small ones"), its
     // controls in a toolbar at its top left: the kind's first variation to start.
-    html: `${controlsScript(controlsId(group), controlsFor(group))}<div class="hero-patterns-detail">${tile(group, sub.base, sub.variations[0]!)}</div>`,
+    html: `${controlsScript(controlsId(group), controlsFor(group))}<div class="patterns-detail">${tile(group, sub.base, sub.variations[0]!)}</div>`,
   };
 }
 

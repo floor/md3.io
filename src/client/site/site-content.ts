@@ -1,7 +1,7 @@
 import { containsFocus, currentFocus, initSiteNavigation } from './site-navigation';
 import { copyText } from '../site';
 import { registerPage, mountPage } from '../page-lifecycle';
-import { livePattern } from '../styles/pattern-draw';
+import { livePattern } from '../patterns/draw';
 import { createNavigationTabs, type NavigationTabsComponent } from './navigation-tabs/index';
 import { symbols } from '../../shared/icons';
 import { SCENE_WIDTH } from '../../shared/hero-scene';
@@ -13,7 +13,7 @@ const playgrounds = new WeakMap<HTMLElement, { destroy(): void }>();
 registerPage('site-content', (content, life) => {
   const root = document.documentElement;
   initSiteNavigation(content, life);
-  // The headers' art tiles: each its section's pattern, the same drawing on every visit (pattern-draw.ts).
+  // The headers' art tiles: each its section's pattern, the same drawing on every visit (src/client/patterns/draw.ts).
   for (const tile of content.querySelectorAll<HTMLElement>('.mtrl-pattern')) life.add(livePattern(tile));
   // Previous and next are tabs too: their ripple.
   const pager = content.querySelector<HTMLElement>('.page-nav');

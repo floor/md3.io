@@ -1,11 +1,11 @@
 // A pattern drawn as an SVG, from its attributes: the Layers, M3 Design, Sixties and M3 shapes families, the same code on the
 // server (src/server/pattern-render.ts draws every tile of a page into its markup) and in the browser (a tile whose
-// attributes change, pattern-draw.ts). The 3D families need WebGL: they are drawn in the browser only (null here).
-import { m3Svg, M3_SCENES } from '../site/hero-m3';
-import { shapesSvg } from '../site/blog-shapes';
-import { wavesMarkup, wavesOptionsFrom } from '../site/hero-waves';
-import { THREE_D } from '../site/hero-3d';
-import { sixtiesSvg, SIXTIES } from '../site/sixties';
+// attributes change, draw.ts). The 3D families need WebGL: they are drawn in the browser only (null here).
+import { m3Svg, M3_SCENES } from './m3';
+import { shapesSvg } from './shapes';
+import { wavesMarkup, wavesOptionsFrom } from './waves';
+import { THREE_D } from './3d';
+import { sixtiesSvg, SIXTIES } from './sixties';
 
 /** The drawing for a tile about width × height pixels, or null for a 3D one. */
 export function patternSvg(read: (name: string) => string | undefined, width: number, height: number): string | null {

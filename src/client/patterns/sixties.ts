@@ -1,6 +1,6 @@
 // The Sixties group of patterns (the owner, 2026-12-23: "a new set of patterns from the 60's", to use on md3.io): our
 // own patterns in the manner of the sixties and seventies, after the owner's references, built from geometry and
-// not traced. The same Pen as the M3 Design group (hero-m3.ts): the server draws a page's header as an SVG, there
+// not traced. The same Pen as the M3 Design group (m3.ts): the server draws a page's header as an SVG, there
 // at first paint, and the browser draws a gallery's tiles on canvases. Still, and the same drawing on every visit:
 // the random choices are seeded by the kind's name; data-seed picks another.
 //   data-shape="loops"      nested striped arches, the columns a half step apart, each row over the legs of the last
@@ -13,11 +13,11 @@
 //              "mesh"       a softly warped grid, a four-point star at most of its crossings
 //              "peel"       overlapping circles: light lenses between coloured four-point stars
 //   data-palette="sunset|seaside|groovy|pastel|tangerine" a fixed set of the period's colours (RETRO), the same
-//                whatever the theme; "a|b|c|d" the theme's roles (hero-m3's PALETTES); with data-colors="colorful",
+//                whatever the theme; "a|b|c|d" the theme's roles (m3.ts's PALETTES); with data-colors="colorful",
 //                one of the M3 Design group's bold sets (COLORFUL)
-import { COLORFUL, luminance, mirror, PALETTES, roleColour } from './hero-m3';
-import { patternScale, source } from './hero-waves';
-import { SvgPen, zoomPen, type Pen } from '../styles/svg-pen';
+import { COLORFUL, luminance, mirror, PALETTES, roleColour } from './m3';
+import { patternScale, source } from './waves';
+import { SvgPen, zoomPen, type Pen } from './pen';
 import { watchTheme } from '../theme/theme-watch';
 
 export const SIXTIES = ['loops', 'lava', 'liquid', 'clover', 'halfmoons', 'rainbow', 'mesh', 'peel'] as const;
@@ -296,7 +296,7 @@ export function sixtiesSvg(read: (name: string) => string | undefined, width: nu
  */
 export function drawSixties(tile: HTMLElement, read: (name: string) => string | undefined): () => void {
   const canvas = document.createElement('canvas');
-  canvas.className = 'blog-shapes';
+  canvas.className = 'pattern-canvas';
   canvas.setAttribute('aria-hidden', 'true');
   tile.prepend(canvas);
   const context = canvas.getContext('2d');
