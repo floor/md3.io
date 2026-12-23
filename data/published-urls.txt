@@ -283,3 +283,8 @@
 /core/layout/breakpoints/
 /core/layout/grids-spacing/
 /core/layout/rtl/
+/core/frameworks/
+/core/frameworks/react/
+/core/frameworks/solid/
+/core/frameworks/svelte/
+/core/frameworks/vue/

@@ -411,7 +411,7 @@ try {
     { name: 'home', path: '' },
     { name: 'playground', path: 'components/button/playground/' },
     { name: 'catalog', path: 'components/' },
-    { name: 'docs', path: 'get-started/frameworks/' },
+    { name: 'docs', path: 'core/frameworks/' },
     { name: 'styles', path: 'styles/' },
     { name: 'colour-lab', path: 'styles/color-lab/' },
     { name: 'themes', path: 'styles/themes/' },
@@ -502,7 +502,7 @@ try {
   await page.waitForFunction(() => document.activeElement === document.querySelector('#site-primary-bar a[href="/core/"]'));
 
   await page.setViewportSize({ width: 1200, height: 900 });
-  await page.goto(`${base}get-started/frameworks/react/`);
+  await page.goto(`${base}core/frameworks/react/`);
   const tocLink = page.locator('.doc-toc a[href^="#"]:visible').first();
   const headingId = (await tocLink.getAttribute('href'))!.slice(1);
   await tocLink.focus();

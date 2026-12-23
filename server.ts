@@ -14,7 +14,7 @@ import { resolve, extname, sep } from 'node:path';
 import { DAY_CACHE, IMMUTABLE_CACHE, SHORT_CACHE, isImmutableAsset, isStockThemeSheet, loadAssetManifest } from './src/server/assets';
 import { rewriteLocalPhotos } from './src/server/photos';
 import { HtmlCache, htmlCacheKey, isCacheableHtmlResponse } from './src/server/html-cache';
-import { root, componentName, documentMeta, docHref, guideAt, movedDoc, movedGuide, docSlugs, guideGroups, isGuide, renderDocument, renderInstall, coreDrawer, coreOrder, coreOverview, coreOverviewGroups, startDrawer, stylesGuides, isStylesGuide, frameworkCards, frameworkGuides, frameworkGuideHref, frameworksPath, frameworkNavigationBoot } from './src/server/content';
+import { root, componentName, documentMeta, docHref, guideAt, movedDoc, movedGuide, docSlugs, guideGroups, isGuide, renderDocument, renderInstall, coreDrawer, coreOrder, coreOverview, designTokensPath, coreOverviewGroups, startDrawer, stylesGuides, isStylesGuide, frameworkCards, frameworkGuides, frameworkGuideHref, frameworksPath, frameworkNavigationBoot } from './src/server/content';
 import { themes } from './src/shared/button';
 import { SCENE_WIDTH } from './src/shared/hero-scene';
 import { components, componentDeprecations, componentIcons, componentSlugs, isComponent } from './src/shared/components';
@@ -271,8 +271,6 @@ function page(path: string, title: string, description: string, template: string
     // Every Styles page, sub-pages and review pages included, as the components (the owner, 2026-12-19).
     // A page off the menu (Color, Workbench, Colour Lab) reads among its review siblings.
     : isStyles ? (isHiddenPath(path) ? '' : pagerHtml(readingOrder, path, true)) || pagerHtml(reviewReadingOrder, path, true)
-    // Specs reads its three tabs in order, between Core and Styles, its neighbours in the rail (the owner, 2026-12-22).
-    : specsTabs.some(tab => tab.href === path) ? pagerHtml([coreOverview, ...specsTabs.map(tab => ({ name: tab.id === 'overview' ? 'Specs' : tab.label, href: tab.href })), { name: 'Styles overview', href: '/styles/' }], path)
     // Home leads on as the rail does: back to Blog, its last destination, on to Get started (the owner, 2026-12-22).
     : isHome ? pagerHtml([{ name: 'Blog', href: '/blog/' }, { name: 'Home', href: '/' }, { name: 'Get started', href: GET_STARTED_HREF }], path)
     // The blog and its posts read in a loop, the latest post first (the owner, 2026-12-22).
@@ -284,9 +282,9 @@ function page(path: string, title: string, description: string, template: string
       // A component's Develop or Accessibility tab marks the component itself.
       : renderSectionDrawer(path.replace(/(?:develop|accessibility|specs)\/$/, ''), 'Component list', componentDrawerEntries(playgroundDirectory.entries))
     : '';
-  const onThisPage = renderOnThisPage({ path, title: typeof data.title === 'string' ? data.title : title.replace(/ — material$/, ''), toc: data.toc as ContentsItem[] | undefined, tocs: data.tocs as { framework: string; items: ContentsItem[] }[] | undefined, component: isComponentDetail || path === '/specs/' });
+  const onThisPage = renderOnThisPage({ path, title: typeof data.title === 'string' ? data.title : title.replace(/ — material$/, ''), toc: data.toc as ContentsItem[] | undefined, tocs: data.tocs as { framework: string; items: ContentsItem[] }[] | undefined, component: isComponentDetail || path === designTokensPath });
   const content = eta.render(template, { ...data, preview, onThisPage, path, isStart, isCatalog, isAddons, icon, playgroundHref, linkable: (slug: string) => addonsPublic || !isAddon(slug), groups: isBlogList ? blogGroups() : path === '/styles/' ? stylesGroups : path === frameworksPath ? [{ label: 'Framework guides', items: frameworkCards }] : coreOverviewGroups, components, componentDeprecations, playgroundDirectory: directory, componentDrawer, pager });
-  const section = isStart ? 'Get started' : isCore ? 'Core' : isStyles ? 'Styles' : isAddons ? 'Add-ons' : path.startsWith('/specs/') ? 'Specs' : blogPublic && isBlogPath(path) ? 'Blog' : isComponents ? 'Components' : '';
+  const section = isStart ? 'Get started' : isCore ? 'Core' : isStyles ? 'Styles' : isAddons ? 'Add-ons' : blogPublic && isBlogPath(path) ? 'Blog' : isComponents ? 'Components' : '';
   // A component's tab in Core marks the component's row, as the component list does.
   const sectionDrawer = sidebar.length ? renderSectionDrawer(isComponentDetail ? path.replace(/(?:develop|accessibility)\/$/, '') : path, `${section} links`, sidebar) : '';
   // From 1600px the page's own section is docked beside the rail on arrival. It comes drawn, so it is there before any
@@ -435,16 +433,17 @@ const componentRedirect = (path: string): string | null => {
  *  joins the tabs when its page exists. The seed keeps the header in place across a tab switch (client-navigation). */
 type SpecsTab = 'overview' | 'matrix' | 'coverage';
 const specsTabs: { id: SpecsTab; label: string; icon: string; href: string }[] = [
-  { id: 'overview', label: 'Overview', icon: 'explore', href: '/specs/' },
-  { id: 'matrix', label: 'Matrix', icon: 'table', href: '/specs/matrix/' },
-  { id: 'coverage', label: 'Coverage', icon: 'bar_chart', href: '/specs/coverage/' },
+  { id: 'overview', label: 'Overview', icon: 'explore', href: designTokensPath },
+  // The token reference: each token's value in every reference compared, M3 and Compose (the owner, 2026-12-23).
+  { id: 'matrix', label: 'Reference', icon: 'table', href: `${designTokensPath}reference/` },
+  { id: 'coverage', label: 'Coverage', icon: 'bar_chart', href: `${designTokensPath}coverage/` },
 ];
 function specsHeader(current: SpecsTab): string {
-  const tabs = renderNavigationTabs('Specs pages', specsTabs.map(tab => ({ href: tab.href, label: tab.label, icon: icon(tab.icon), current: tab.id === current })));
+  const tabs = renderNavigationTabs('Design tokens pages', specsTabs.map(tab => ({ href: tab.href, label: tab.label, icon: icon(tab.icon), current: tab.id === current })));
   const heroText = isComposeShown()
     ? `How material follows ${escapeHtml(guidelinesFullName)} and ${escapeHtml(composeFullName)}, component by component and property by property.`
     : `How material follows ${escapeHtml(guidelinesFullName)}, component by component and token by token.`;
-  return `<header class="page-hero component-hero specs-hero"><div class="page-hero__text"><h1>Specs</h1><p>${heroText}</p></div>`
+  return `<header class="page-hero component-hero specs-hero"><div class="page-hero__text"><h1>Design tokens</h1><p>${heroText}</p></div>`
     + `<div class="component-hero__visual"><div class="mtrl-pattern" aria-hidden="true" data-seed="specs"></div></div></header>`
     + tabs;
 }
@@ -500,9 +499,6 @@ const primaryDestinations: { label: string; href: string; icon: string; selected
   { label: 'Get started', href: startHref, icon: 'apps' },
   // Core replaces Develop (the owner, 2026-12-22): the library's own systems; a cube, Material Symbols' deployed_code.
   { label: 'Core', href: '/core/', icon: 'deployed_code' },
-  // The owner, 2026-12-06: Specs in the rail, shown only under `bun run dev` while the pages are reviewed; after Core,
-  // with m3.material.io's Specs icon (style, on https://m3.material.io/components/buttons/specs, read 2026-12-06).
-  ...(specsPublic ? [{ label: 'Specs', href: '/specs/', icon: 'style', selectedIcon: 'style-fill' }] : []),
   // Filled when selected, as Components (the owner, 2026-12-11).
   { label: 'Styles', href: '/styles/', icon: 'palette', selectedIcon: 'palette-fill' },
   { label: 'Components', href: '/components/', icon: 'add_circle', selectedIcon: 'add_circle-fill' },
@@ -760,10 +756,12 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
   // Specs (FLO-1607), hidden until the owner approves it (src/shared/visibility.ts): the dedicated page
   // on the Components page's layout, and each component's matrix on the component pages' layout.
   // Conformance was renamed Specs (the owner, 2026-11-26): the old addresses answer 301 to the new ones.
-  else if (path.startsWith('/conformance/') || /^\/components\/[a-z-]+\/conformance\/$/.test(path)) response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: path.replace(/\/conformance\//, '/specs/') + url.search } });
-  else if (path === '/specs/') response = page(path, 'Specs — material', isComposeShown() ? 'How closely the material library follows the Material 3 guidelines and Compose Material 3, component by component.' : 'How closely the material library follows the Material 3 guidelines, component by component.', 'specs', (() => { const specs = specsIndex(playgroundDirectory.sections); return { specs, toc: specs.toc, header: specsHeader('overview') }; })());
-  else if (path === '/specs/coverage/') response = page(path, 'Specs coverage — material', isComposeShown() ? 'Every Compose Material 3 component token, and whether the material library\'s specs matrix measures it.' : 'How many of each component\'s Material 3 tokens the material library measures.', 'specs', { specs: specsCoverage(), header: specsHeader('coverage') });
-  else if (path === '/specs/matrix/') response = page(path, 'Specs matrix — material', isComposeShown() ? 'Compare Material Design 3 tokens and component specs across material and Compose Material 3, grouped by component.' : 'Every Material Design 3 token and its value in material, grouped by component.', 'specs', { specs: specsList(), header: specsHeader('matrix') });
+  else if (path.startsWith('/conformance/') || /^\/components\/[a-z-]+\/conformance\/$/.test(path)) response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: (path.startsWith('/conformance/') ? path.replace(/^\/conformance\//, designTokensPath).replace(/\/matrix\/$/, '/reference/') : path.replace(/\/conformance\//, '/specs/')) + url.search } });
+  // Specs became Core's Design tokens (the owner, 2026-12-23): its old addresses answer 301, query kept.
+  else if (/^\/specs\/(?:(matrix|coverage)\/)?$/.test(path)) response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: path.replace(/^\/specs\//, designTokensPath).replace(/\/matrix\/$/, '/reference/') + url.search } });
+  else if (path === designTokensPath) response = page(path, 'Design tokens — material', isComposeShown() ? 'How closely the material library follows the Material 3 guidelines and Compose Material 3, component by component.' : 'How closely the material library follows the Material 3 guidelines, component by component.', 'specs', (() => { const specs = specsIndex(playgroundDirectory.sections); return { specs, toc: specs.toc, header: specsHeader('overview') }; })());
+  else if (path === `${designTokensPath}coverage/`) response = page(path, 'Design tokens coverage — material', isComposeShown() ? 'Every Compose Material 3 component token, and whether the material library\'s specs matrix measures it.' : 'How many of each component\'s Material 3 tokens the material library measures.', 'specs', { specs: specsCoverage(), header: specsHeader('coverage') });
+  else if (path === `${designTokensPath}reference/`) response = page(path, 'Design tokens reference — material', isComposeShown() ? 'Compare Material Design 3 tokens and component specs across material and Compose Material 3, grouped by component.' : 'Every Material Design 3 token and its value in material, grouped by component.', 'specs', { specs: specsList(), header: specsHeader('matrix') });
   // The list's pages, for vlist's data plugin; hidden with the page until the owner approves it.
   // The specs API (hidden with the pages until the owner approves them). ?version=<material version>, default the
   // latest vendored release; a version's answer never changes, so it is cached for good.

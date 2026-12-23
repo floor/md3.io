@@ -33,7 +33,7 @@ describe('Specs JSON API (/api/specs/<reference>/...)', () => {
     const expectedConform = Math.round(100 * (summary.material.match + summary.material.acceptedDeviation) / summary.material.denominator);
     expect(body.material.percent).toBe(expectedConform);
     // Stats percent matches the Overview page's conform figure (match + accepted deviation).
-    const overviewHtml = await (await fetchApi('/specs/')).text();
+    const overviewHtml = await (await fetchApi('/core/design-tokens/')).text();
     const overviewMatch = overviewHtml.match(/material against Material Design 3:\s*(\d+)% conform/);
     expect(overviewMatch).not.toBeNull();
     expect(body.material.percent).toBe(Number(overviewMatch![1]));

@@ -12,8 +12,8 @@ const browser = await chromium.launch();
 const output = resolve(import.meta.dir, '../analysis/browser/client-navigation');
 await mkdir(output, { recursive: true });
 const href = (path: string) => new URL(path, server.url).href;
-const reactGuide = '/get-started/frameworks/react/';
-const paths = ['/components/button/', '/get-started/', '/why/', '/get-started/installation/', '/get-started/upgrading/', '/get-started/frameworks/', reactGuide, '/styles/color/', '/styles/shape/', '/styles/typography/', '/styles/themes/', '/styles/color-lab/', '/components/'];
+const reactGuide = '/core/frameworks/react/';
+const paths = ['/components/button/', '/get-started/', '/why/', '/get-started/installation/', '/get-started/upgrading/', '/core/frameworks/', reactGuide, '/styles/color/', '/styles/shape/', '/styles/typography/', '/styles/themes/', '/styles/color-lab/', '/components/'];
 // Compare the page's actual content; scripts, transient status and framework-generated
 // app controls are tested separately below rather than included as prose.
 async function mainText(page: Page) {
@@ -158,7 +158,7 @@ try {
     const scroll = await page.evaluate(() => scrollY);
     await go('/styles/color/');
     await page.goBack();
-    await page.waitForFunction(() => location.pathname === '/get-started/frameworks/react/' && document.querySelector('#events'));
+    await page.waitForFunction(() => location.pathname === '/core/frameworks/react/' && document.querySelector('#events'));
     await page.waitForFunction(y => Math.abs(scrollY - y) < 2, scroll);
     await page.goForward();
     await page.waitForFunction(() => location.pathname === '/styles/color/' && document.querySelector('#color-tokens'));
@@ -168,7 +168,7 @@ try {
     await go('/components/button/');
     assert.equal(await page.locator('html').getAttribute('data-framework'), 'vue');
     const listenersBefore = await listenerCount(page);
-    for (let i = 0; i < 10; i++) await go(i % 2 ? '/components/button/' : '/get-started/frameworks/');
+    for (let i = 0; i < 10; i++) await go(i % 2 ? '/components/button/' : '/core/frameworks/');
     assert.deepEqual(await listenerCount(page), listenersBefore, 'window/document listeners do not accumulate across ten visits');
     const counters = await page.evaluate(() => (window as any).visits.at(-1).initializations);
     assert.equal(counters['site-content'], await page.evaluate(() => (window as any).visits.length + 1), 'one site init per navigation');
@@ -196,7 +196,7 @@ try {
     assert.equal(await page.locator('#search-dialog').getAttribute('open'), null);
     await page.locator('#theme-picker').click();
     await page.waitForFunction(() => document.getElementById('theme-picker')?.getAttribute('aria-expanded') === 'true');
-    await go('/get-started/frameworks/');
+    await go('/core/frameworks/');
     assert.equal(await page.locator('#theme-picker').getAttribute('aria-expanded'), 'false');
     // Modifier clicks remain browser-owned and never produce a swap in this document.
     const beforeModifier = await page.evaluate(() => (window as any).visits.length);
@@ -292,7 +292,7 @@ try {
       old = false;
       await page.evaluate(() => localStorage.setItem('md3-example-framework', 'solid'));
       for (const [path, { id, route, heading }] of aliases) {
-        const canonical = `${['factory', 'web-components'].includes(route) ? '/core/architecture/' : '/get-started/frameworks/'}${route}/`;
+        const canonical = `${['factory', 'web-components'].includes(route) ? '/core/architecture/' : '/core/frameworks/'}${route}/`;
         const anchor = modernFirst ? heading : `${id}-${heading}`;
         if (modernFirst) await visit(canonical);
         await visit(path + '#' + anchor);
@@ -310,20 +310,22 @@ try {
       for (const [path, landing] of [
         ['/docs/frameworks/?framework=react&source=bookmark#react-events', reactGuide + '?source=bookmark#events'],
         ['/docs/frameworks/#react-events', reactGuide + '#events'],
-        ['/docs/theming/#dark-mode', '/core/theming/#dark-mode'],
+        ['/docs/theming/#dark-mode', '/styles/theming/#dark-mode'],
+        // Theming went to Styles, the framework guides to Core (2026-12-23): the old addresses land there.
+        ['/core/theming/#dark-mode', '/styles/theming/#dark-mode'],
         ['/get-started/frameworks/?framework=react&source=bookmark#react-events', reactGuide + '?source=bookmark#events'],
         ['/get-started/frameworks/?framework=react#events', reactGuide + '#events'],
         ['/get-started/frameworks/#react-events', reactGuide + '#events'],
-        ['/get-started/frameworks/#events', '/get-started/frameworks/solid/#events'],
+        ['/get-started/frameworks/#events', '/core/frameworks/solid/#events'],
         ['/get-started/frameworks/?framework=vanilla', '/core/architecture/factory/'],
       ] as const) {
         await visit(path);
         await page.waitForURL(new URL(landing, cacheSite.url).href);
       }
-      // Frameworks is a Get started page since Develop left the rail (2026-12-22): reach it by a link, in the page.
-      await visit('/get-started/');
+      // Frameworks is a Core group since 2026-12-23: reach its page by a link, in the page.
+      await visit('/core/');
       await page.locator('.navigation-announcement').waitFor({ state: 'attached' });
-      await page.evaluate(() => { const link = document.createElement('a'); link.href = '/get-started/frameworks/'; document.body.append(link); link.click(); link.remove(); });
+      await page.evaluate(() => { const link = document.createElement('a'); link.href = '/core/frameworks/'; document.body.append(link); link.click(); link.remove(); });
       await page.locator('h1#frameworks').waitFor();
       await page.evaluate(() => { location.hash = 'react-events'; });
       await page.waitForURL(new URL(reactGuide + '#events', cacheSite.url).href);
@@ -334,7 +336,7 @@ try {
   const nojs = await browser.newContext({ javaScriptEnabled: false });
   const plain = await nojs.newPage();
   // The original five no-script routes, plus the overview and its three guides.
-  const noScriptPaths = ['/components/button/', '/get-started/frameworks/', reactGuide, '/styles/color/', '/styles/shape/', '/styles/typography/', '/get-started/', '/why/', '/get-started/installation/', '/get-started/upgrading/'];
+  const noScriptPaths = ['/components/button/', '/core/frameworks/', reactGuide, '/styles/color/', '/styles/shape/', '/styles/typography/', '/get-started/', '/why/', '/get-started/installation/', '/get-started/upgrading/'];
   for (const path of noScriptPaths) {
     await plain.goto(href(path));
     assert.ok(await plain.locator('#content h1').textContent(), `${path}: complete server page with JS off`);

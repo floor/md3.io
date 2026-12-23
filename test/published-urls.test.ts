@@ -41,20 +41,24 @@ describe('published URLs', () => {
       expect((await at(to)).status, `${path} -> ${to}`).toBe(200);
     }
     for (const [from, to] of [
-      ['/docs/', '/core/'], ['/docs/theming/?x=1', '/core/theming/?x=1'], ['/docs/stylesheets/', '/get-started/stylesheets/'],
+      ['/docs/', '/core/'], ['/docs/theming/?x=1', '/styles/theming/?x=1'], ['/docs/stylesheets/', '/get-started/stylesheets/'],
       ['/docs/getting-started/', '/get-started/installation/'], ['/docs/why-material/', '/why/'],
       ['/docs/components/getting-started/', '/get-started/installation/'], ['/docs/frameworks/?framework=html&x=1', '/core/architecture/web-components/?x=1'],
-      ['/docs/components/drawer/', '/components/navigation-drawer/develop/'], ['/docs/theming.md', '/core/theming.md'],
+      ['/docs/components/drawer/', '/components/navigation-drawer/develop/'], ['/docs/theming.md', '/styles/theming.md'],
     ]) expect((await at(from!)).headers.get('Location'), from).toBe(to!);
-    // Develop left the rail for Core and Get started, and Theming, once in Styles, is in Core (2026-12-22):
-    // each old address moves once, query kept, a Markdown twin to its twin.
+    // Develop left the rail for Core and Get started (2026-12-22); Theming went back to Styles, the framework guides
+    // from Get started to Core's Frameworks, and Specs to Core's Design tokens (2026-12-23): each old address moves
+    // once, query kept, a Markdown twin to its twin.
     for (const [from, to] of [
-      ['/styles/theming/', '/core/theming/'], ['/styles/theming/?x=1', '/core/theming/?x=1'], ['/styles/theming.md', '/core/theming.md'],
-      ['/develop/', '/core/'], ['/develop/theming/', '/core/theming/'], ['/develop/architecture/', '/core/architecture/'],
+      ['/core/theming/', '/styles/theming/'], ['/core/theming/?x=1', '/styles/theming/?x=1'], ['/core/theming.md', '/styles/theming.md'],
+      ['/get-started/frameworks/', '/core/frameworks/'], ['/get-started/frameworks/react/', '/core/frameworks/react/'],
+      ['/get-started/frameworks/?framework=vue', '/core/frameworks/vue/'], ['/get-started/frameworks/solid.md', '/core/frameworks/solid.md'],
+      ['/get-started/frameworks.md', '/core/frameworks.md'],
+      ['/develop/', '/core/'], ['/develop/theming/', '/styles/theming/'], ['/develop/architecture/', '/core/architecture/'],
       ['/develop/factory/', '/core/architecture/factory/'], ['/develop/web-components/?x=1', '/core/architecture/web-components/?x=1'],
       ['/develop/server-rendering.md', '/core/architecture/server-rendering.md'], ['/develop/scaffold/', '/core/layout/scaffold/'],
-      ['/develop/frameworks/', '/get-started/frameworks/'], ['/develop/frameworks/react/', '/get-started/frameworks/react/'],
-      ['/develop/frameworks/?framework=vue', '/get-started/frameworks/vue/'], ['/develop/stylesheets/', '/get-started/stylesheets/'],
+      ['/develop/frameworks/', '/core/frameworks/'], ['/develop/frameworks/react/', '/core/frameworks/react/'],
+      ['/develop/frameworks/?framework=vue', '/core/frameworks/vue/'], ['/develop/stylesheets/', '/get-started/stylesheets/'],
       ['/develop/bundle-size.md', '/get-started/bundle-size.md'], ['/develop/upgrading/', '/get-started/upgrading/'],
       ['/components/scaffold/', '/core/layout/scaffold/'], ['/components/scaffold/develop.md', '/core/layout/scaffold.md'],
     ]) {
@@ -63,16 +67,22 @@ describe('published URLs', () => {
       expect(moved.headers.get('Location'), from).toBe(to!);
       expect((await at(to!)).status, to).toBe(200);
     }
+    // Specs (dev-only) became Design tokens: its pages answer 301 wherever they are served.
+    for (const [from, to] of [['/specs/', '/core/design-tokens/'], ['/specs/matrix/?x=1', '/core/design-tokens/reference/?x=1'], ['/conformance/matrix/', '/core/design-tokens/reference/'], ['/specs/coverage/', '/core/design-tokens/coverage/'], ['/conformance/', '/core/design-tokens/']]) {
+      const moved = await at(from!);
+      expect(moved.status, from).toBe(301);
+      expect(moved.headers.get('Location'), from).toBe(to!);
+    }
     for (const path of ['/docs/missing/', '/docs/constructor/', '/docs/components/constructor/', '/docs/frameworks/missing/']) expect((await at(path)).status, path).toBe(404);
   }, 30_000);
 
   test('a link to a section of a moved or public page stays a link', async () => {
-    // The old Theming address must answer its 301 while Styles' other pages stay hidden.
+    // Theming is a published Styles guide, and its old Core address answers 301, while Styles' other pages stay hidden.
     expect(isHiddenPath('/styles/theming/#dark-mode')).toBe(false);
     expect(isHiddenPath('/styles/theming/?x=1#dark-mode')).toBe(false);
     expect(isHiddenPath('/core/theming/#dark-mode')).toBe(false);
     expect(isHiddenPath('/styles/color/#primary')).toBe(true);
-    expect(await (await handleRequest(new Request('http://localhost/get-started/tailwind/'))).text()).toContain('href="/core/theming/#dark-mode"');
+    expect(await (await handleRequest(new Request('http://localhost/get-started/tailwind/'))).text()).toContain('href="/styles/theming/#dark-mode"');
   });
 
   test('every sitemap path is in the list', () => {
