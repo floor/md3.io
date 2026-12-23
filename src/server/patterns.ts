@@ -82,9 +82,12 @@ const sixties = (id: string, title: string, summary: string): Subgroup => ({ id,
   { name: 'Colorful, violet', attributes: { colors: 'colorful', palette: 'violet' } },
 ] });
 
-// Each Styles section's header (the owner, 2026-12-23: a Sixties pattern for each section), in its own colours.
-// The section's pages share it; a page outside these keeps the Styles default.
-const STYLES_ART: readonly [string, string][] = [
+// The Sixties pattern a section's header draws, in the kind's own colours (the owner, 2026-12-23: one for each Styles
+// section, then Boxes for the Components, Mesh for the Core and Liquid for the Blog). A section's pages share it; a
+// component's page keeps its own stage, and a page outside these its usual pattern.
+const SECTION_ART: readonly [string, string][] = [
+  ['/core/', 'mesh'],
+  ['/blog/', 'liquid'],
   ['/styles/themes/', 'groove'],
   ['/styles/typography/', 'brackets'],
   ['/styles/shape/', 'clover'],
@@ -93,9 +96,9 @@ const STYLES_ART: readonly [string, string][] = [
   ['/styles/custom-properties/', 'strips'],
   ['/styles/tailwind/', 'strips'],
 ];
-/** The pattern a Styles page's header draws: its section's Sixties kind. */
-export const stylesArt = (path: string): string | undefined =>
-  path === '/styles/' ? 'loops' : STYLES_ART.find(([prefix]) => path.startsWith(prefix))?.[1];
+/** The pattern a page's header draws: its section's Sixties kind, or undefined for the page's usual one. */
+export const sectionArt = (path: string): string | undefined =>
+  path === '/styles/' ? 'loops' : path === '/components/' ? 'boxes' : SECTION_ART.find(([prefix]) => path.startsWith(prefix))?.[1];
 
 export const PATTERN_GROUPS: Group[] = [
   { slug: 'm3', title: 'M3 Design', summary: 'Bold, flat compositions after the headers of Material Design 3\'s own site: a field and two or three strong forms.', sample: { shape: 'focus', colors: 'colorful', palette: 'violet' }, subgroups: [
