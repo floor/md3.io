@@ -29,8 +29,8 @@ Put `dir="rtl"` on the page, or on the part of it that is right-to-left, with it
 
 Each component takes the direction of its **nearest** element with a `dir`, the way the browser does for text. A
 component in a `dir="ltr"` region of a right-to-left page stays left-to-right. The library marks each root it manages
-with the direction it resolved, the class `mtrl-rtl` or `mtrl-ltr`, and keeps it current when `dir` changes or the
-element moves. Web components carry it into their shadow roots, where an ancestor's `dir` can't be seen by a selector.
+that resolves right-to-left with the class `mtrl-rtl`, and a left-to-right root inside a right-to-left ancestor with
+`mtrl-ltr`, and keeps them current when `dir` changes or the element moves. Web components carry it into their shadow roots, where an ancestor's `dir` can't be seen by a selector.
 
 A factory follows the same rule, from where its element is placed:
 
@@ -100,7 +100,7 @@ the same `dir`.
 
 **Coming in 3.23:** this is guaranteed and tested inside an RTL page: a slider's minimum and fill start on the left, linear
 progress fills from the left, a carousel starts on the left, and a time picker keeps its order. It needs no option or
-class, only `dir="ltr"`. The slider's page shows it for a media player.
+class, only `dir="ltr"`.
 
 ## Icons
 

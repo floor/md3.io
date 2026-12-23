@@ -108,7 +108,7 @@ content, a step apart that grows with the columns (8px at 4 columns, 16px at 8, 
 M3 lets the margin ruler move: a narrower margin for content-forward screens, a wider one for calm ones. The
 scaffold's `margins` option has M3's `'standard'` (16px at compact, 24px wider) and two steps of the library's own,
 `'compact'` (8px and 16px) and `'wide'` (24px and 32px). [Margins, safe areas and
-rulers](scaffold.md#margins-safe-areas-and-rulers) shows them.
+rulers](scaffold.md#by-width) shows them.
 
 M3 also lets some content go full width, like a photo grid, while the rest keeps its margins.
 
@@ -117,7 +117,8 @@ M3 also lets some content go full width, like a photo grid, while the rest keeps
 
 ## The spacing scale
 
-M3 spaces everything on a scale whose base, `space100`, is 8dp; each token is a multiple of it
+M3 spaces everything on a scale whose base, `space100`, is 8dp; each token is named for its share of it in
+hundredths, so `space50` is 4dp and `space200` 16dp
 ([M3, spacing tokens](https://m3.material.io/styles/spacing/tokens)). M3 publishes the tokens for Jetpack Compose and
 lists the web as unavailable, so the web names below are the library's.
 

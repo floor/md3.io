@@ -194,7 +194,7 @@ The [scaffold](scaffold.md#by-width) applies these rules itself, from its own wi
 | `medium` | The selected pane; two in `split-pane` | 24px |
 | `expanded` | Two; the fixed one is 360px | 24px |
 | `large` | Two; the fixed one is 412px | 24px |
-| `extra-large` | Two, and the [extra pane](scaffold.md#the-extra-pane) when it is asked for and fits | 24px |
+| `extra-large` | Two, and the [extra pane](scaffold.md#by-width) when it is asked for and fits | 24px |
 
 `split-pane` keeps its spacer in the middle of the window, even with a rail, as M3 asks, and its drag handle can take
 a pane to the full width. `twoPaneMinWidth` and `fixedPaneWidth` move the two-pane width and the fixed pane's width for
@@ -206,7 +206,7 @@ breakpoint name or in pixels.
 M3's navigation by breakpoint is a bar at compact; at medium, a rail with one pane and a bar with two; from expanded, a
 rail, collapsed or expanded. With `navigation="auto"` the scaffold swaps a slotted navigation bar and rail by these rules,
 and expands the rail from `large`. The factory does the same with `createAdaptiveNavigation()`, whose `expandAt` is
-`'large'`, `'extra-large'` or `'never'`. [Navigation that adapts](scaffold.md#navigation-that-adapts) has both.
+`'large'`, `'extra-large'` or `'never'`. [Regions](scaffold.md#regions) has both.
 
 ## Dialogs and selection
 
@@ -228,7 +228,7 @@ compact and a menu above. Each follows the window after mount, and keeps the sam
 | `$pane-spacer` | The space between panes: 24px |
 | `$pane-fixed-widths` | The fixed pane by breakpoint: 360px at `expanded`, 412px at `large` and `extra-large` |
 
-At `extra-large`, M3 makes the third pane a standard side sheet, at most 400px wide. The scaffold's [extra pane](scaffold.md#the-extra-pane)
+At `extra-large`, M3 makes the third pane a standard side sheet, at most 400px wide. The scaffold's [extra pane](scaffold.md#by-width)
 takes that place, without the side sheet's 400px limit.
 
 ## Line length
