@@ -1,6 +1,43 @@
 import assert from 'node:assert/strict';
-import type { Browser } from 'playwright';
+import type { Browser, Page } from 'playwright';
 import { mkdir, writeFile } from 'node:fs/promises';
+
+// A contents click starts a native smooth scroll (html's scroll-behavior: smooth, styles/shell.css), which runs
+// on the compositor and lasts about 1.3s for a long jump. A fixed sleep read it mid-glide: 1000ms after a click to
+// #bare-tags-in-jsx on React the page sat at 4681 of 4684 when idle, and at 4163 when the browser suite ran its
+// four groups at once. So each step waits for its landing instead: the scroll reaches the entry's own margin
+// (or the top with the title focused, or the clamped bottom) and holds for five frames. A landing that never comes times out and the
+// reading after it reports the miss, as before.
+const landed = (page: Page, hash: string | null) => page.waitForFunction(hash => new Promise<boolean>(resolve => {
+  const wanted = () => {
+    const heading = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+    if (!hash || !heading) return 0;
+    const margin = parseFloat(getComputedStyle(heading).scrollMarginTop) || 0;
+    const max = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+    return Math.min(max, Math.max(0, heading.getBoundingClientRect().top + scrollY - margin));
+  };
+  let held = 0;
+  const frame = () => {
+    // At the top, the landing also moves focus to the page title, which the site does once its scroll is over.
+    const done = Math.abs(scrollY - wanted()) <= 2 && (hash || document.activeElement === document.querySelector('#content h1'));
+    held = done ? held + 1 : 0;
+    if (held >= 5) return resolve(true);
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}), hash, { timeout: 8000 }).catch(() => undefined);
+/** Waits until the page has scrolled and then held still for ten frames (a wheel's smooth scroll). */
+const settled = (page: Page) => page.waitForFunction(() => new Promise<boolean>(resolve => {
+  let last = scrollY, still = 0, moved = false;
+  const frame = () => {
+    const now = scrollY;
+    if (now !== last) { moved = true; still = 0; } else still += 1;
+    last = now;
+    if (still >= (moved ? 10 : 120)) return resolve(true);
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}), undefined, { timeout: 8000 }).catch(() => undefined);
 
 /** Every contents destination, including adjacent headings and bottom-clamped landings. */
 export async function checkContentsNavigation(browser: Browser, base: string, output: string) {
@@ -30,7 +67,7 @@ export async function checkContentsNavigation(browser: Browser, base: string, ou
           const link = links.nth(index);
           const href = await link.getAttribute('href');
           await link.click();
-          await page.waitForTimeout(1000);
+          await landed(page, index === 0 ? null : href);
           const state = await link.evaluate((a, first) => {
             const heading = first ? document.querySelector<HTMLElement>('#content h1') : document.getElementById(decodeURIComponent((a as HTMLAnchorElement).hash.slice(1)));
             const rect = heading?.getBoundingClientRect();
@@ -56,12 +93,12 @@ export async function checkContentsNavigation(browser: Browser, base: string, ou
         // A selected entry clamped at the bottom remains current at rest, but a reader's wheel
         // releases it. The sections then follow their own landing margins, not a viewport fraction.
         await links.nth(count - 2).click();
-        await page.waitForTimeout(1000);
+        await landed(page, await links.nth(count - 2).getAttribute('href'));
         if (await links.nth(count - 2).getAttribute('aria-current') !== 'location') failures.push(`${viewport.width} ${path}: bottom-clamped selection does not stay current`);
         const beforeWheel = await page.evaluate(() => scrollY);
         await page.mouse.move(viewport.width / 2, viewport.height / 2);
         await page.mouse.wheel(0, -300);
-        await page.waitForTimeout(1000);
+        await settled(page);
         const reading = await page.evaluate(() => {
           const shown = [...document.querySelectorAll<HTMLAnchorElement>('.doc-toc a')].filter(a => a.getClientRects().length);
           let expected: HTMLAnchorElement | undefined = shown[0];
@@ -77,7 +114,7 @@ export async function checkContentsNavigation(browser: Browser, base: string, ou
         // Keyboard activation must also focus the h1 without drawing a new ring.
         await links.first().focus();
         await page.keyboard.press('Enter');
-        await page.waitForTimeout(1000);
+        await landed(page, null);
         const top = await page.evaluate(() => { const h1 = document.querySelector('#content h1')!; return { y: scrollY, focused: document.activeElement === h1, outline: getComputedStyle(h1).outlineStyle }; });
         if (top.y !== 0 || !top.focused || top.outline !== 'none') failures.push(`${viewport.width} ${path}: keyboard top ${JSON.stringify(top)}`);
       }
