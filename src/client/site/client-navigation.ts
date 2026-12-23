@@ -245,7 +245,7 @@ function swapHead(next: Document, url: URL) {
   let saved: string | null = null;
   try { saved = localStorage.getItem('md3-example-framework'); } catch { /* Optional storage. */ }
   // Documentation pages, Docs' and a component's Develop and Accessibility tabs, honour ?framework=.
-  const asked = /^\/(get-started\/[a-z-]+\/|core\/|components\/[a-z-]+\/(develop|accessibility)\/)/.test(url.pathname) && !/^\/(get-started\/frameworks|core\/architecture\/(factory|web-components))\//.test(url.pathname) ? url.searchParams.get('framework') : null;
+  const asked = /^\/(get-started\/[a-z-]+\/|core\/|components\/[a-z-]+\/(develop|accessibility)\/)/.test(url.pathname) && !/^\/(core\/frameworks|core\/architecture\/(factory|web-components))\//.test(url.pathname) ? url.searchParams.get('framework') : null;
   const frameworks = ['vanilla', 'html', 'react', 'vue', 'svelte', 'solid'];
   const framework = asked && frameworks.includes(asked) ? asked : saved;
   if (framework && frameworks.includes(framework)) {

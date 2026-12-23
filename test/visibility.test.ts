@@ -42,11 +42,12 @@ describe('component specs visibility', () => {
   test('production hides the section but shows a component Specs tab', () => {
     expect(specsPublic).toBe(false);
     expect(componentSpecsPublic).toBe(true);
+    expect(isSpecsPath('/core/design-tokens/')).toBe(true);
     expect(isSpecsPath('/specs/')).toBe(true);
     expect(isComponentSpecsPath('/components/button/specs/')).toBe(true);
     expect(isSpecsPath('/components/button/specs/')).toBe(true);
-    expect(isHiddenPath('/specs/')).toBe(true);
-    expect(isHiddenPath('/specs/matrix/')).toBe(true);
+    expect(isHiddenPath('/core/design-tokens/')).toBe(true);
+    expect(isHiddenPath('/core/design-tokens/reference/')).toBe(true);
     expect(isHiddenPath('/components/button/specs/')).toBe(false);
     expect(isHiddenPath('/components/button/')).toBe(false);
   });
@@ -57,15 +58,15 @@ describe('component specs visibility', () => {
       expect(component.status).toBe(200);
       const componentHtml = await component.text();
       expect(componentHtml).toContain('href="/components/button/specs/"');
-      expect(componentHtml).not.toContain('value="/specs/"');
+      expect(componentHtml).not.toContain('value="/core/design-tokens/"');
       const specs = await fetch(`${origin}/components/button/specs/`);
       expect(specs.status).toBe(200);
       expect(specs.headers.get('X-Robots-Tag')).toBe('noindex');
       const specsHtml = await specs.text();
       expect(specsHtml).not.toContain('<meta name="robots" content="noindex" />');
       expect(specsHtml).toContain('href="/components/button/specs/"');
-      expect(specsHtml).not.toContain('href="/specs/"');
-      const section = await fetch(`${origin}/specs/`);
+      expect(specsHtml).not.toContain('href="/core/design-tokens/"');
+      const section = await fetch(`${origin}/core/design-tokens/`);
       expect(section.status).toBe(200);
       expect(await section.text()).toContain('<meta name="robots" content="noindex" />');
     });
@@ -79,7 +80,7 @@ describe('component specs visibility', () => {
       expect(specs.status).toBe(200);
       const specsHtml = await specs.text();
       expect(specsHtml).not.toContain('<meta name="robots" content="noindex" />');
-      expect(specsHtml).not.toContain('href="/specs/"');
+      expect(specsHtml).not.toContain('href="/core/design-tokens/"');
     });
   }, 60_000);
 
@@ -87,7 +88,7 @@ describe('component specs visibility', () => {
     await withServer({ MD3_PREVIEW: undefined, MD3_LIVE_RELOAD_PORT: '4301' }, async origin => {
       const specs = await fetch(`${origin}/components/button/specs/`);
       expect(specs.status).toBe(200);
-      expect(await specs.text()).toContain('href="/specs/"');
+      expect(await specs.text()).toContain('href="/core/design-tokens/"');
     });
   }, 60_000);
 });

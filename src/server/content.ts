@@ -14,7 +14,7 @@ import { renderExample } from './example-block';
 import { FRAMEWORKS } from '../shared/frameworks';
 import { addons, addonsPublic, isAddon, retiredAddons } from '../shared/addons';
 import { components } from '../shared/components';
-import { isHiddenComponent, isHiddenPath } from '../shared/visibility';
+import { isHiddenComponent, isHiddenPath, specsPublic } from '../shared/visibility';
 import { withAccessibility } from './accessibility';
 
 export const root = resolve(import.meta.dir, '../..');
@@ -48,25 +48,27 @@ const frameworkGuide = (slug: string) => frameworkGuides.find(guide => guide.slu
 
 /** The guides outside the sections, at their own addresses. */
 const ALONE: Record<string, string> = { 'why-material': '/why/' };
-const STYLES: string[] = [];
+// Theming is a Styles guide: how material's colour, type and shape make one theme (the owner, 2026-12-23).
+const STYLES: string[] = ['theming'];
 
 type GuideMenu = readonly (string | { name: string; id: string; overview?: string; slugs: readonly string[] })[];
 // Develop left the rail (the owner, 2026-12-22): the library's own systems are Core, setting it up in a
 // project is Get started. Each list is its section's drawer and reading order.
-/** Get started: installing material, then using it in a framework and a build, then shipping it. */
+/** Get started: installing material, then styling it in a build, then shipping it. */
 const START: GuideMenu = [
   'installation',
-  { name: 'Frameworks', id: 'frameworks', overview: 'frameworks', slugs: ['react', 'vue', 'svelte', 'solid'] },
   { name: 'Styling', id: 'styling', slugs: ['stylesheets', 'tailwind'] },
   'bundle-size',
   'performance',
   'upgrading',
 ];
-/** Core: what an app is made of in material, the same in every stack. Its groups are folders: /core/<group>/<page>/. */
+/** Core: what an app is made of in material, the same in every stack. Its groups are folders: /core/<group>/<page>/.
+ *  The owner, 2026-12-23: Architecture, then Frameworks just after it, then Design tokens (its own pages, coreMenu)
+ *  and Layout, as m3.material.io's Foundations. */
 const CORE: GuideMenu = [
-  { name: 'Layout', id: 'layout', overview: 'layout', slugs: ['scaffold', 'breakpoints', 'grids-spacing', 'rtl'] },
   { name: 'Architecture', id: 'architecture', overview: 'architecture', slugs: ['vanilla', 'web-components', 'server-rendering', 'events-and-overlays', 'markup'] },
-  'theming',
+  { name: 'Frameworks', id: 'frameworks', overview: 'frameworks', slugs: ['react', 'vue', 'svelte', 'solid'] },
+  { name: 'Layout', id: 'layout', overview: 'layout', slugs: ['scaffold', 'breakpoints', 'grids-spacing', 'rtl'] },
 ];
 const menuSlugs = (menu: GuideMenu) => menu.flatMap(item => typeof item === 'string' ? [item] : [...item.overview ? [item.overview] : [], ...item.slugs]);
 const START_SLUGS = menuSlugs(START);
@@ -111,7 +113,13 @@ export function movedGuide(path: string): string | null {
   const page = twin ? `${path.slice(0, -3)}/` : path;
   const to = (slug: string) => twin ? `${docHref(slug).slice(0, -1)}.md` : docHref(slug);
   if (page === '/develop/') return twin ? null : '/core/';
-  if (page === '/styles/theming/') return to('theming');
+  // Theming went to Styles, and the framework guides from Get started to Core (the owner, 2026-12-23).
+  if (page === '/core/theming/') return to('theming');
+  const framework = /^\/get-started\/frameworks\/(?:([a-z]+)\/)?$/.exec(page);
+  if (framework) {
+    const guide = framework[1] ? frameworkGuides.find(item => item.route === framework[1] && !isOwnApi(item.slug)) : undefined;
+    return framework[1] && !guide ? null : to(guide?.slug ?? 'frameworks');
+  }
   if (/^\/components\/scaffold\/(?:[a-z]+\/)?$/.test(page)) return to('scaffold');
   const slug = GUIDES.find(item => formerGuideHref(item) === page && docHref(item) !== page);
   return slug && page.startsWith('/develop/') ? to(slug) : null;
@@ -224,7 +232,19 @@ const menuOrder = (menu: GuideRow[]) => menu.flatMap(item => 'items' in item ? [
 const menuGroups = (menu: GuideRow[]) => menu.map(item => 'items' in item
   ? { label: item.name, items: [...item.overview ? [item.overview] : [], ...item.items] } : { label: item.name, items: [item] });
 export const coreOverview = { name: 'Core overview', href: '/core/' };
-const coreMenu = guideMenu(CORE);
+/** Design tokens: material's tokens measured against M3's, once the Specs section (the owner, 2026-12-23). Dev-only
+ *  while the owner reviews it, as Specs was (src/shared/visibility.ts). */
+export const designTokensPath = '/core/design-tokens/';
+const tokenPage = (slug: string, name: string, href: string, summary: string) => ({ slug, name, href, summary });
+const designTokensRow = {
+  name: 'Design tokens', id: 'design-tokens', href: designTokensPath, expanded: true,
+  overview: tokenPage('design-tokens', 'Design tokens', designTokensPath, 'How material follows Material 3, component by component and token by token.'),
+  items: [
+    tokenPage('design-tokens-reference', 'Reference', `${designTokensPath}reference/`, 'Every Material 3 token and its value in material, grouped by component.'),
+    tokenPage('design-tokens-coverage', 'Coverage', `${designTokensPath}coverage/`, 'How many of each component\'s Material 3 tokens material measures.'),
+  ],
+};
+const coreMenu = guideMenu(CORE).flatMap(item => 'id' in item && item.id === 'frameworks' && specsPublic ? [item, designTokensRow] : [item]);
 export const coreDrawer = [coreOverview, ...coreMenu];
 export const coreOrder = [coreOverview, ...menuOrder(coreMenu)];
 /** Core's overview: a group per parent. */

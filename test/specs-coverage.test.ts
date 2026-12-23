@@ -17,8 +17,8 @@ describe('specs coverage', () => {
     expect(search.items.every(item => item.csv[2]!.toLowerCase().includes('containerheight') && item.csv[3] === 'dp')).toBe(true);
   });
   test('the Coverage tab replaces the old Compose-token page with shared M3 component figures', async () => {
-    const html = await (await get('/specs/coverage/')).text();
-    expect(html).toContain('href="/specs/coverage/" aria-current="page"');
+    const html = await (await get('/core/design-tokens/coverage/')).text();
+    expect(html).toContain('href="/core/design-tokens/coverage/" aria-current="page"');
     // The legacy API stays; this page now answers component coverage against M3, as the Overview does.
     const figures = componentTokenCoverage();
     // All export owners count, including Scroll fields without a component page.

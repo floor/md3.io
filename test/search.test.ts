@@ -66,17 +66,17 @@ describe('site search', () => {
     expect(installTop2[0] === '/get-started/installation/' || installTop2[0] === '/get-started/').toBe(true);
 
     // "dark mode": Theming › Dark mode is first (beats component API substring match input-mode)
-    expect(searchSite('dark mode')[0]).toMatchObject({ section: 'Core', url: '/core/theming/#dark-mode' });
+    expect(searchSite('dark mode')[0]).toMatchObject({ section: 'Styles', url: '/styles/theming/#dark-mode' });
 
     // "theme": the Theming page itself comes before its sections (not #theme-origins)
-    expect(searchSite('theme')[0]).toMatchObject({ section: 'Core', url: '/core/theming/' });
+    expect(searchSite('theme')[0]).toMatchObject({ section: 'Styles', url: '/styles/theming/' });
 
     // Controls: component name and component-only API name stay first
     expect(searchSite('button')[0]?.url).toBe('/components/button/');
     expect(searchSite('peek-height')[0]?.url).toBe('/components/bottom-sheet/');
   });
   test('heading matching treats hyphens and spaces alike, and textSnippet tolerates missing body', () => {
-    expect(searchSite('dark-mode')[0]).toMatchObject({ section: 'Core', url: '/core/theming/#dark-mode' });
+    expect(searchSite('dark-mode')[0]).toMatchObject({ section: 'Styles', url: '/styles/theming/#dark-mode' });
     // In Develop results for "peek-height", the exact "Peek height" heading ranks above unrelated Develop pages
     const peekDevelop = searchSite('peek-height', 20).filter(r => r.section === 'Develop');
     expect(peekDevelop[0]?.url).toBe('/components/bottom-sheet/develop/#peek-height');
@@ -85,7 +85,8 @@ describe('site search', () => {
     expect(textSnippet('', 'Theme workbench', ['workbench'])).toBe('Theme workbench');
   });
   test('the Styles pages are found by what they list', () => {
-    if (!stylesPublic) { expect(searchSite('typography', 50).some(result => result.url.startsWith('/styles/'))).toBe(false); return; }
+    // Theming is a published Styles guide (2026-12-23); the other Styles pages show only under `bun run dev`.
+    if (!stylesPublic) { expect(searchSite('typography', 50).some(result => result.url.startsWith('/styles/') && !result.url.startsWith('/styles/theming/'))).toBe(false); return; }
     expect(searchSite('typography')[0]).toMatchObject({ section: 'Styles', url: '/styles/typography/' });
     expect(searchSite('primary container').find(result => result.section === 'Styles')?.url).toBe('/styles/color/');
   });

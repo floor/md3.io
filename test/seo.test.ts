@@ -94,7 +94,7 @@ describe('structured data', () => {
     // A guide also has its TechArticle (test/guide-seo.test.ts); the trail is its BreadcrumbList.
     const trail = async (path: string) => jsonLd(await (await get(path)).text()).filter(data => data['@type'] === 'BreadcrumbList').map(data => [data['@type'], data.itemListElement.map((item: { name: string; item: string }) => `${item.name} ${item.item}`)]);
     expect(await trail('/components/button/develop/')).toEqual([['BreadcrumbList', ['Home https://md3.io/', 'Components https://md3.io/components/', 'Buttons: Develop https://md3.io/components/button/develop/']]]);
-    expect(await trail('/core/theming/')).toEqual([['BreadcrumbList', ['Home https://md3.io/', 'Core https://md3.io/core/', 'Theming https://md3.io/core/theming/']]]);
+    expect(await trail('/styles/theming/')).toEqual([['BreadcrumbList', ['Home https://md3.io/', 'Styles https://md3.io/styles/', 'Theming https://md3.io/styles/theming/']]]);
     // A Core page in a group has the group between: Architecture for the factories.
     expect(await trail('/core/architecture/factory/')).toEqual([['BreadcrumbList', ['Home https://md3.io/', 'Core https://md3.io/core/', 'Architecture https://md3.io/core/architecture/', 'Factory https://md3.io/core/architecture/factory/']]]);
     expect(await trail('/get-started/stylesheets/')).toEqual([['BreadcrumbList', ['Home https://md3.io/', 'Get started https://md3.io/get-started/', 'Stylesheets https://md3.io/get-started/stylesheets/']]]);
