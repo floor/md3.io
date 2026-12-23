@@ -10,8 +10,8 @@ describe('guide SEO', () => {
     }
   });
   it('names Material Design 3 in the other guides', () => {
-    expect(documentTitle('/get-started/stylesheets/', 'Stylesheets')).toBe('Stylesheets – Material Design 3 for the web');
-    expect(documentTitle('/styles/theming/', 'Theming')).toBe('Theming – Material Design 3 for the web');
+    expect(documentTitle('/styles/stylesheets/', 'Stylesheets')).toBe('Stylesheets – Material Design 3 for the web');
+    expect(documentTitle('/styles/custom-properties/', 'Custom properties')).toBe('Custom properties – Material Design 3 for the web');
   });
   it('describes a guide as a TechArticle about Material Design 3 Expressive and its framework', () => {
     const [, article] = structuredData('/core/frameworks/react/', 'React', 'D', 'Develop', { created: '2026-09-30', updated: '2026-11-30' }) as Record<string, unknown>[];

@@ -289,3 +289,6 @@
 /core/frameworks/svelte/
 /core/frameworks/vue/
 /core/accessibility/
+/styles/stylesheets/
+/styles/tailwind/
+/styles/custom-properties/

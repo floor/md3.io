@@ -310,9 +310,10 @@ try {
       for (const [path, landing] of [
         ['/docs/frameworks/?framework=react&source=bookmark#react-events', reactGuide + '?source=bookmark#events'],
         ['/docs/frameworks/#react-events', reactGuide + '#events'],
-        ['/docs/theming/#dark-mode', '/styles/theming/#dark-mode'],
-        // Theming went to Styles, the framework guides to Core (2026-12-23): the old addresses land there.
-        ['/core/theming/#dark-mode', '/styles/theming/#dark-mode'],
+        ['/docs/theming/#dark-mode', '/styles/custom-properties/#dark-mode'],
+        // Theming is Styles' Custom properties, the framework guides are Core's (2026-12-23): the old addresses land there.
+        ['/core/theming/#dark-mode', '/styles/custom-properties/#dark-mode'],
+        ['/styles/theming/#dark-mode', '/styles/custom-properties/#dark-mode'],
         ['/get-started/frameworks/?framework=react&source=bookmark#react-events', reactGuide + '?source=bookmark#events'],
         ['/get-started/frameworks/?framework=react#events', reactGuide + '#events'],
         ['/get-started/frameworks/#react-events', reactGuide + '#events'],

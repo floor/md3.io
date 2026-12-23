@@ -23,9 +23,9 @@ describe('Markdown for AI tools', () => {
     }
   }, 30_000);
   test('a guide and a component tab have their Markdown twin, examples as code, facts filled in', async () => {
-    const guide = await get('/styles/theming.md');
+    const guide = await get('/styles/custom-properties.md');
     expect([guide.status, guide.type]).toEqual([200, 'text/markdown; charset=utf-8']);
-    expect(guide.body).toStartWith('# Theming');
+    expect(guide.body).toStartWith('# Custom properties');
     const develop = await get('/components/slider/develop.md');
     expect(develop.body).toStartWith('# Sliders');
     expect(develop.body).not.toContain('```example');
@@ -44,7 +44,7 @@ describe('Markdown for AI tools', () => {
   });
   test('an HTML page points to its Markdown twin', async () => {
     expect((await get('/components/slider/develop/')).body).toContain('<link rel="alternate" type="text/markdown" href="/components/slider/develop.md" />');
-    expect((await get('/styles/theming/')).body).toContain('<link rel="alternate" type="text/markdown" href="/styles/theming.md" />');
+    expect((await get('/styles/custom-properties/')).body).toContain('<link rel="alternate" type="text/markdown" href="/styles/custom-properties.md" />');
   });
   test('framework links and Markdown twins belong to the separate guides', async () => {
     const index = await get('/core/frameworks.md');
