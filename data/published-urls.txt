@@ -282,3 +282,4 @@
 /core/architecture/web-components/
 /core/layout/breakpoints/
 /core/layout/grids-spacing/
+/core/layout/rtl/

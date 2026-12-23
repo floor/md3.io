@@ -33,7 +33,8 @@ widths.
 
 The widths at which a layout changes are M3's five [breakpoints](breakpoints.md), the same in the stylesheets, in
 plain CSS and in script. The scaffold's columns, its rulers, the spacing scale and density are in
-[grids and spacing](grids-spacing.md).
+[grids and spacing](grids-spacing.md). How the layout mirrors in Arabic, Hebrew, Persian and Urdu is in
+[right-to-left](rtl.md).
 
 ## On the server
 
