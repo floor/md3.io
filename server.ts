@@ -545,7 +545,7 @@ const addonsOrder: PagerItem[] = [{ name: 'Add-ons overview', href: '/addons/' }
   .map(({ name, href }) => ({ name, href, section: 'Add-ons' }));
 const startReadingOrder: PagerItem[] = [{ name: 'Get started', href: GET_STARTED_HREF, section: 'Get started' }, ...startItems.map(item => ({ ...item, section: 'Get started' }))];
 // Styles reads in its drawer's order: an entry, then the pages under it (Shape's four, each pattern group's kinds).
-// A group without a page of its own (CSS) reads as its pages.
+// A group without a page of its own reads as its pages; one with a page (Stylesheets) reads as the page, then its pages.
 const stylesOrder = (entries: { name: string; href?: string; items?: { name: string; href: string }[] }[]): PagerItem[] => entries
   .flatMap(entry => entry.href === '/styles/patterns/' ? patternsOrder() : [...entry.href ? [{ name: entry.name, href: entry.href }] : [], ...(entry.items ?? []).map(item => ({ name: entry.href ? `${entry.name}: ${item.name}` : item.name, href: item.href }))])
   .map(item => ({ ...item, section: 'Styles' }));
