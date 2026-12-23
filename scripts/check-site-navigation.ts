@@ -20,11 +20,11 @@ const widths = [360, 390, 412, 700, 840, 1024, 1440];
 const frameworkPaths = ['react', 'vue', 'svelte', 'solid'].map(name => `/core/frameworks/${name}/`);
 // Develop left the rail (the owner, 2026-12-22): Get started holds the guides for a project, Core the library's own.
 // The owner, 2026-12-23: the framework guides are Core's Frameworks, Specs is Core's Design tokens (dev only),
-// and Theming is Styles' Custom properties, in its CSS group.
-// Styling's guides are Styles' CSS group (the owner, 2026-12-23): Get started has no group left.
+// and the old Theming page is Styles' Custom properties, in its Theming group (named CSS until the owner renamed it, 2026-12-23).
+// Styling's guides are Styles' Theming group (the owner, 2026-12-23): Get started has no group left.
 const startLinks = ['/get-started/', '/get-started/installation/', '/get-started/bundle-size/', '/get-started/performance/', '/get-started/upgrading/'];
 const startParents: string[] = [];
-// Styles: its overview, the CSS group (Stylesheets, Custom properties, Tailwind CSS; no page of its own), then the review pages under `bun run dev`.
+// Styles: its overview, the Theming group (Stylesheets, Custom properties, Tailwind CSS; no page of its own), then the review pages under `bun run dev`.
 const stylesLinks = ['/styles/', '/styles/stylesheets/', '/styles/custom-properties/', '/styles/tailwind/'];
 const coreLinks = ['/core/', '/core/accessibility/', '/core/architecture/', '/core/architecture/factory/', '/core/architecture/web-components/',
   '/core/architecture/server-rendering/', '/core/architecture/events-and-overlays/', '/core/architecture/markup/', '/core/frameworks/', ...frameworkPaths,
@@ -219,7 +219,7 @@ try {
   const sections = [
     { label: 'Get started', path: '/get-started/installation/', hrefs: startLinks, parents: startParents },
     { label: 'Core', path: '/core/frameworks/', hrefs: coreLinks, parents: coreParents },
-    { label: 'Styles', path: '/styles/', hrefs: stylesPublic ? undefined : stylesLinks, parents: stylesPublic ? [] : ['CSS'] },
+    { label: 'Styles', path: '/styles/', hrefs: stylesPublic ? undefined : stylesLinks, parents: stylesPublic ? [] : ['Theming'] },
   ];
   for (const { label, path, hrefs, parents } of sections) for (const width of [...widths, 839]) {
     await size(width);
@@ -479,8 +479,7 @@ try {
   for (const width of [390, 700, 1440]) {
     await staticPage.setViewportSize({ width, height: 900 });
     await staticPage.goto(url('/core/frameworks/react/'));
-    // Without scripts the section list is the side navigation from 840px, open beside the page (styles/navigation.css).
-    if (width < 840) await staticPage.locator('#section-index > summary').click();
+    await staticPage.locator('#section-index > summary').click();
     const docs = staticPage.getByRole('navigation', { name: 'Core links', exact: true });
     assert.deepEqual(await docs.locator('a[part~="item"]').evaluateAll(links => links.map(link => link.getAttribute('href'))), coreLinks);
     assert.equal(await docs.locator('[aria-current="page"]').getAttribute('href'), '/core/frameworks/react/');
