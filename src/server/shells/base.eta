@@ -43,6 +43,7 @@
        (preload) and applied after it, in one go: written one by one, each waited for the last. No contrast.css on a
        site page. */%>
   <%~ include('theme-sheets-template', { themeSheets: it.themeSheets }) %>
+  <noscript><link rel="stylesheet" href="<%= it.noscriptThemeSheet %>" /></noscript>
   <script>window.siteThemeSheets = rel => { const t = document.documentElement.dataset.siteTheme, h = (JSON.parse(document.getElementById('theme-sheets').textContent) || {})[t]; if (h) document.write(['theme', 'contrast'].map((part, i) => { const url = ['/dist/material/themes/', t, i ? '-contrast' : '', h[i] ? '.' + h[i] : '', '.css'].join(''); return h[i] === null ? '' : '<link rel="' + rel + '"' + (rel === 'preload' ? ' as="style"' : ' data-theme-sheet="' + t + '" data-part="' + part + '"') + ' href="' + url + '">'; }).join('')); }; siteThemeSheets('preload');</script>
   <link rel="stylesheet" href="/dist/css/<%= it.css %>.css" />
   <% if (it.isCatalog || it.heroScene) { %><style data-page-head><%~ it.catalogTokens %></style><% } %><% if (it.isCatalog || it.heroScene || it.docFigures) { %><script type="module" src="/dist/catalog.js"></script><% } %><% if (it.docFigures) { %><link rel="stylesheet" href="/dist/css/docs-figures.css"><% } %><% (it.panelStylesheets || []).forEach(href => { %><link rel="preload" as="style" href="<%= href %>"><% }); %>
