@@ -216,9 +216,12 @@ passes:
 ```
 
 **In 3.23:** the menu and the select's menu follow the same scale, with `density` on the menu and `menuDensity` on
-the select. At −3 their rows stay tight (36 to 38px) under a mouse or other fine pointer, and move to 48px slots on a
-touch screen, so each keeps a 48 × 48 target there; an app can choose either. The `dense` option stays, for the look it
-has today.
+the select (`density` on the menu, `menuDensity` on the select). What is drawn stays compact; the space each row
+takes follows the pointer. With a mouse or other fine pointer, a row keeps its compact pitch (36 to 38px at −3) and a
+target of at least 24 × 24px. On a touch screen, or when the pointer is unknown, each row sits in its own 48px slot, so
+it keeps a 48 × 48 target. `targetSize` on the menu, and `menu.targetSize` on the select, choose for an app:
+`'auto'` (the default, by the pointer), `'compact'` or `'touch'`. In CSS, `--mtrl-menu-target-min` does the same:
+`24px` or `48px`. The `dense` option stays, for the look it has today.
 
 ## Spacing as design
 
