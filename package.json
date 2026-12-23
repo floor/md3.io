@@ -35,7 +35,7 @@
     "eta": "4.5.1",
     "highlight.js": "11.11.1",
     "marked": "17.0.2",
-    "material": "file:./.material-preview/material-3.23.0-5d01eb882.tgz",
+    "material": "file:./.material-preview/material-3.23.0-43f01595a.tgz",
     "minisearch": "^7.2.0",
     "vlist": "3.3.4"
   },
