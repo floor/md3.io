@@ -16,8 +16,8 @@ the left in English sits on the right, and reading starts at the top right. Not 
 media controls and clocks keep their direction ([M3, bidirectionality and
 RTL](https://m3.material.io/foundations/layout/bidirectionality-rtl)).
 
-In `material`, you set `dir` and the components follow it. What is marked **in 3.23** is being built; its example comes
-with it.
+In `material`, you set `dir` and the components follow it. What is marked **coming in 3.23** isn't in a
+released version yet.
 
 ## Set the direction
 
@@ -98,7 +98,7 @@ Keep the captions around the region in the page's direction; only the controls, 
 A popup the region opens into a container of its own, such as a menu, needs that container inside the region or with
 the same `dir`.
 
-**In 3.23:** this is guaranteed and tested inside an RTL page: a slider's minimum and fill start on the left, linear
+**Coming in 3.23:** this is guaranteed and tested inside an RTL page: a slider's minimum and fill start on the left, linear
 progress fills from the left, a carousel starts on the left, and a time picker keeps its order. It needs no option or
 class, only `dir="ltr"`. The slider's page shows it for a media player.
 
@@ -114,7 +114,7 @@ bar's back arrow, is drawn as you give it: mirror it in your stylesheet.
 [dir="rtl"] .back-icon { transform: scaleX(-1); }
 ```
 
-**In 3.23:** an icon can be marked directional, and then mirrors in RTL with the rest of the component:
+**Coming in 3.23:** an icon can be marked directional, and then mirrors in RTL with the rest of the component:
 
 - `iconDirectional: true` beside `icon` in a component's config, the `icon-directional` attribute on its element:
   the button, icon button, FAB, extended FAB, navigation bar and rail destinations, drawer, menu, chips, tabs and text
@@ -138,7 +138,7 @@ Text in the components aligns and flows with `dir`. For what people type, set `d
 takes the direction of its first strong letter, and `dir="ltr"` on an email, URL or phone number field, whose
 characters read left to right even in an RTL page. Its label stays right-to-left.
 
-**In 3.23:** the text field sets `dir="auto"` on its input by default, and `dir="ltr"` for the types `email`, `url`
+**Coming in 3.23:** the text field sets `dir="auto"` on its input by default, and `dir="ltr"` for the types `email`, `url`
 and `tel`. `inputDir` (`input-dir` on the element) overrides it: `'auto'`, `'ltr'`, `'rtl'`, or `'inherit'`, which
 leaves the input without its own `dir`, as before 3.23. Only the input changes: the label, the outline, the supporting
 text, the prefix, the suffix and the icons stay in the field's direction, and the server sends the same attribute.
