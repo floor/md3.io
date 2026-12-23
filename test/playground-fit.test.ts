@@ -96,6 +96,34 @@ describe('first fit', () => {
     expect(dataset.playgroundFitted).toBe('');
   });
 
+  test('fits a drawn scaffold screen before the rest of the page is parsed', () => {
+    const { block, frames, dataset, ready } = page({
+      width: 986,
+      name: 'm-scaffold',
+      shadow: [{ isConnected: true, sheet: {} }],
+      head: [{ isConnected: true, sheet: {} }],
+    });
+    let fitted = 0;
+    firstFit(block as unknown as HTMLElement, () => { fitted++; });
+    expect(fitted).toBe(1);
+    expect(dataset.playgroundFitted).toBe('');
+    expect(frames).toHaveLength(0);
+    expect(ready).toHaveLength(0);
+  });
+
+  test('a drawn scaffold screen still waits for its shadow sheets', () => {
+    const sheet: Link = { isConnected: true, sheet: null };
+    const { block, frames, dataset } = page({ width: 986, name: 'm-scaffold', shadow: [sheet], head: [] });
+    let fitted = 0;
+    firstFit(block as unknown as HTMLElement, () => { fitted++; });
+    expect(fitted).toBe(0);
+    expect(frames).toHaveLength(1);
+    sheet.sheet = {};
+    frames[0]!(0);
+    expect(fitted).toBe(1);
+    expect(dataset.playgroundFitted).toBe('');
+  });
+
   test('fits a drawn figure that already contains a photo, before its script runs', () => {
     const { block, frames, dataset, ready } = page({
       width: 390,
