@@ -736,7 +736,10 @@ test('scripts and stylesheets are the hashed files from the manifest', async () 
   // (link mode), from a folder named for its content; the page's own sheet is
   // still the one bundle.
   const elementSheets = (href: string) => ELEMENT_CSS.test(href);
-  const sheets = [...page.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(match => match[1]!);
+  // Without scripts the default theme's sheet is linked from a noscript (base.eta): it is not one of the page's sheets.
+  const noscript = [...page.matchAll(/<noscript><link rel="stylesheet" href="([^"]+)"/g)].map(match => match[1]!);
+  expect(noscript).toEqual([manifest['/dist/material/themes/baseline.css']]);
+  const sheets = [...page.replace(/<noscript>[\s\S]*?<\/noscript>/g, '').matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(match => match[1]!);
   expect(sheets.filter(href => !elementSheets(href))).toEqual([manifest['/dist/css/material-panel.css']]);
   expect(sheets.filter(elementSheets).length).toBeGreaterThan(0);
   expect(assets).toContain(manifest['/dist/site.js']);
@@ -746,7 +749,7 @@ test('scripts and stylesheets are the hashed files from the manifest', async () 
   const home = await (await get('/')).text();
   // The header's Themes button links material's element sheets from its shadow root
   // (every page); the page's own sheet is still the one bundle.
-  const homeSheets = [...home.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(match => match[1]!);
+  const homeSheets = [...home.replace(/<noscript>[\s\S]*?<\/noscript>/g, '').matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(match => match[1]!);
   expect(homeSheets.filter(href => !elementSheets(href))).toEqual([manifest['/dist/css/home.css']]);
   expect(homeSheets.filter(elementSheets).length).toBeGreaterThan(0);
   expect(home).toContain('aria-label="Search (⌘K)"');
