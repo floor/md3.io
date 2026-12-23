@@ -438,6 +438,12 @@ const specsTabs: { id: SpecsTab; label: string; icon: string; href: string }[] =
   { id: 'matrix', label: 'Reference', icon: 'table', href: `${designTokensPath}reference/` },
   { id: 'coverage', label: 'Coverage', icon: 'bar_chart', href: `${designTokensPath}coverage/` },
 ];
+// A component page's stage: its section's pattern (Boxes for the components, Mesh for the Scaffold in the Core),
+// seeded by the component so each page draws its own; an add-on keeps the waves.
+const componentArt = (slug: string): string => {
+  const shape = sectionArt(slug === 'scaffold' ? '/core/layout/scaffold/' : isAddon(slug) ? `/addons/${slug}/` : `/components/${slug}/`);
+  return shape ? ` data-shape="${shape}"` : '';
+};
 function specsHeader(current: SpecsTab): string {
   const tabs = renderNavigationTabs('Design tokens pages', specsTabs.map(tab => ({ href: tab.href, label: tab.label, icon: icon(tab.icon), current: tab.id === current })));
   const heroText = isComposeShown()
@@ -463,7 +469,7 @@ function componentHeader(slug: string, current: ComponentTab): string {
   return `<header class="page-hero component-hero"><div class="page-hero__text"><h1>${escapeHtml(component.name)}</h1><p>${escapeHtml(component.description)}</p></div>`
     // The art is a stage: the generated waves, and over them the component's live scene from
     // its overview card (a demo app bar's headline is not a heading of this page).
-    + `<div class="component-hero__visual"><div class="mtrl-pattern" aria-hidden="true" data-seed="${escapeHtml(slug)}"></div><h2 class="sr-only">Preview</h2>`
+    + `<div class="component-hero__visual"><div class="mtrl-pattern" aria-hidden="true"${componentArt(slug)} data-seed="${escapeHtml(slug)}"></div><h2 class="sr-only">Preview</h2>`
     // A page whose JSON declares a hero shows it as a playground (data/overview/<slug>.json).
     // The scaffold's art is the waves alone: its Overview shows nine scaffolds (the owner, 2026-12-22).
     + (slug === 'scaffold' ? '' : `<div class="component-hero__scene${hero ? ' component-hero__scene--playground' : ''}">${hero ?? (slug === 'scroll-fields' ? serverRender(fallbackHero) : fallbackHero).replaceAll('<h1 part="headline"', '<h1 part="headline" role="presentation"')}</div>${hero ? '' : heroSceneFitScript}`)

@@ -83,11 +83,12 @@ const sixties = (id: string, title: string, summary: string): Subgroup => ({ id,
 ] });
 
 // The Sixties pattern a section's header draws, in the kind's own colours (the owner, 2026-12-23: one for each Styles
-// section, then Boxes for the Components, Mesh for the Core and Liquid for the Blog). A section's pages share it; a
-// component's page keeps its own stage, and a page outside these its usual pattern.
+// section, then Boxes for the Components and their pages, Mesh for the Core and Liquid for the Blog). A section's
+// pages share it; a page outside these keeps its usual pattern.
 const SECTION_ART: readonly [string, string][] = [
   ['/core/', 'mesh'],
   ['/blog/', 'liquid'],
+  ['/components/', 'boxes'],
   ['/styles/themes/', 'groove'],
   ['/styles/typography/', 'brackets'],
   ['/styles/shape/', 'clover'],
@@ -98,7 +99,7 @@ const SECTION_ART: readonly [string, string][] = [
 ];
 /** The pattern a page's header draws: its section's Sixties kind, or undefined for the page's usual one. */
 export const sectionArt = (path: string): string | undefined =>
-  path === '/styles/' ? 'loops' : path === '/components/' ? 'boxes' : SECTION_ART.find(([prefix]) => path.startsWith(prefix))?.[1];
+  path === '/styles/' ? 'loops' : SECTION_ART.find(([prefix]) => path.startsWith(prefix))?.[1];
 
 export const PATTERN_GROUPS: Group[] = [
   { slug: 'm3', title: 'M3 Design', summary: 'Bold, flat compositions after the headers of Material Design 3\'s own site: a field and two or three strong forms.', sample: { shape: 'focus', colors: 'colorful', palette: 'violet' }, subgroups: [

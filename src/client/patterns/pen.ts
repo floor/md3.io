@@ -24,6 +24,7 @@ export interface Pen {
   closePath(): void;
   fill(): void;
   fillRect(x: number, y: number, width: number, height: number): void;
+  roundRect(x: number, y: number, width: number, height: number, radius: number): void;
 }
 
 const TAU = Math.PI * 2;
@@ -38,6 +39,8 @@ export class SvgPen implements Pen {
   private start: Point | null = null;
   /** The path is one whole circle, nothing else: drawn as a <circle>. */
   private circle: { x: number; y: number; r: number } | null = null;
+  /** The path is one rounded rectangle, nothing else, under a map that only moves and scales: drawn as a <rect>. */
+  private rect: { x: number; y: number; width: number; height: number; r: number } | null = null;
   private parts: string[] = [];
   private lastFill = '';
 
@@ -57,7 +60,7 @@ export class SvgPen implements Pen {
     this.matrix = [a * cos + c * sin, b * cos + d * sin, c * cos - a * sin, d * cos - b * sin, e, f];
   }
 
-  beginPath() { this.d = []; this.current = null; this.start = null; this.circle = null; }
+  beginPath() { this.d = []; this.current = null; this.start = null; this.circle = null; this.rect = null; }
   moveTo(x: number, y: number) {
     const p = this.map(x, y);
     this.d.push(`M${n(p[0])} ${n(p[1])}`); this.current = this.start = [x, y]; this.circle = null;
@@ -104,6 +107,21 @@ export class SvgPen implements Pen {
     }
   }
   closePath() { if (this.current && this.start) { this.d.push('Z'); this.current = this.start; } }
+  roundRect(x: number, y: number, width: number, height: number, radius: number) {
+    const empty = !this.d.length, r = Math.min(radius, width / 2, height / 2), q = Math.PI / 2;
+    this.moveTo(x + r, y);
+    this.arc(x + width - r, y + r, r, -q, 0);
+    this.arc(x + width - r, y + height - r, r, 0, q);
+    this.arc(x + r, y + height - r, r, q, 2 * q);
+    this.arc(x + r, y + r, r, 2 * q, 3 * q);
+    this.closePath();
+    // Alone in its path and only moved and scaled the same both ways: a <rect>, a fraction of the markup.
+    const [a, b, c, d] = this.matrix;
+    if (empty && b === 0 && c === 0 && a > 0 && Math.abs(a - d) < 1e-9) {
+      const [px, py] = this.map(x, y);
+      this.rect = { x: px, y: py, width: width * a, height: height * a, r: r * a };
+    }
+  }
 
   private emit(element: string) {
     if (this.fillStyle !== this.lastFill) {
@@ -114,7 +132,8 @@ export class SvgPen implements Pen {
     this.parts.push(element);
   }
   fill() {
-    if (this.circle) this.emit(`<circle cx="${n(this.circle.x)}" cy="${n(this.circle.y)}" r="${n(this.circle.r)}"/>`);
+    if (this.rect) this.emit(`<rect x="${n(this.rect.x)}" y="${n(this.rect.y)}" width="${n(this.rect.width)}" height="${n(this.rect.height)}" rx="${n(this.rect.r)}"/>`);
+    else if (this.circle) this.emit(`<circle cx="${n(this.circle.x)}" cy="${n(this.circle.y)}" r="${n(this.circle.r)}"/>`);
     else if (this.d.length) this.emit(`<path d="${this.d.join('')}"/>`);
   }
   fillRect(x: number, y: number, width: number, height: number) {

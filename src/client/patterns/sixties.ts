@@ -329,21 +329,27 @@ export const sixtiesScenes: Record<Sixties, () => Draw> = {
   },
   boxes: () => (c, w, h, colour) => {
     field(c, w, h, colour(0));
-    const cell = h / 2.6, gap = cell * 0.035;
-    // Rings of rounded squares, from the outside in, the last in the field's colour.
-    const box = (x: number, y: number, size: number, rings: readonly number[]) => rings.forEach((ring, n) => {
-      const inner = size * [1, 0.8, 0.6, 0.36][n]!, at = (size - inner) / 2, round = inner * 0.3;
-      c.fillStyle = colour(ring);
-      corners(c, x + at, y + at, inner, [round, round, round, round]);
-    });
-    for (let i = -1; i * cell < w + cell; i++) for (let j = -1; j * cell < h + cell; j++) {
+    const cell = h / 3.1, gap = cell * 0.035, shares = [1, 0.8, 0.6, 0.36];
+    // Every box and its rings, from the outside in, the last in the field's colour; only the cells that show.
+    const boxes: { x: number; y: number; size: number; rings: readonly number[] }[] = [];
+    for (let i = 0; i * cell < w; i++) for (let j = 0; j * cell < h; j++) {
       const x = i * cell, y = j * cell;
-      if ((i + j + 64) % 2 === 0) box(x + gap, y + gap, cell - 2 * gap, [1, 5, 3, 0]);
-      else {
+      if ((i + j) % 2 === 0) boxes.push({ x: x + gap, y: y + gap, size: cell - 2 * gap, rings: [1, 5, 3, 0] });
+      else for (const [dx, dy] of [[0, 0], [1, 0], [0, 1], [1, 1]] as const) {
         const small = cell / 2;
-        for (const [dx, dy] of [[0, 0], [1, 0], [0, 1], [1, 1]] as const) box(x + dx * small + gap, y + dy * small + gap, small - 2 * gap, random() < 0.5 ? [2, 1, 3, 0] : [1, 2, 3, 0]);
+        boxes.push({ x: x + dx * small + gap, y: y + dy * small + gap, size: small - 2 * gap, rings: random() < 0.5 ? [2, 1, 3, 0] : [1, 2, 3, 0] });
       }
     }
+    // Ring by ring across the tile: the boxes never overlap, and each colour's run stays together.
+    shares.forEach((share, n) => {
+      for (const { x, y, size, rings } of boxes) {
+        const inner = size * share, at = (size - inner) / 2;
+        c.fillStyle = colour(rings[n]!);
+        c.beginPath();
+        c.roundRect(x + at, y + at, inner, inner, inner * 0.3);
+        c.fill();
+      }
+    });
   },
   zigzag: () => (c, w, h, colour) => {
     field(c, w, h, colour(0));
@@ -407,9 +413,11 @@ function settings(read: (name: string) => string | undefined) {
   const asked = read('shape') ?? '';
   const scene: Sixties = (SIXTIES as readonly string[]).includes(asked) ? asked as Sixties : 'loops';
   const palette = read('palette') ?? OWN[scene];
-  const fixed = read('colors') === 'colorful' ? COLORFUL[palette] ?? null : RETRO[palette] ?? null;
-  const roles = fixed ? null : PALETTES[palette] ?? null;
-  return { scene, fixed: fixed ?? (roles ? null : RETRO[OWN[scene]]!), roles, seed: read('seed') ?? scene, zoom: patternScale(read('scale')) };
+  // A bold M3 set stays as it is in both modes; a period palette, the kind's own when none fits, follows the mode.
+  const bold = read('colors') === 'colorful' ? COLORFUL[palette] ?? null : null;
+  const roles = bold ? null : RETRO[palette] ? null : PALETTES[palette] ?? null;
+  const fixed = bold ?? (roles ? null : RETRO[palette] ?? RETRO[OWN[scene]]!);
+  return { scene, fixed, retro: !bold && !roles, roles, seed: read('seed') ?? scene, zoom: patternScale(read('scale')) };
 }
 
 /**
@@ -422,7 +430,8 @@ export function sixtiesSvg(read: (name: string) => string | undefined, width: nu
   const pen = new SvgPen(width, height);
   zoomPen(pen, width, height, zoom);
   sixtiesScenes[scene]()(pen, width, height, index => `var(--c${index})`);
-  return pen.svg((fixed ?? roles!.map(roleColour)).map((colour, index) => `--c${index}:${colour}`).join(';'));
+  const colours = fixed ?? roles!.map(roleColour);
+  return pen.svg(colours.map((colour, index) => `--c${index}:${colour}`).join(';'));
 }
 
 /**
@@ -439,10 +448,10 @@ export function drawSixties(tile: HTMLElement, read: (name: string) => string | 
   const { scene, fixed, roles, seed, zoom } = settings(read);
   let size = { width: 0, height: 0 }, colours: string[] = [];
   const readColours = () => {
-    if (fixed) { colours = [...fixed]; return; }
     const style = getComputedStyle(tile);
     const value = (name: string) => style.getPropertyValue(`--mtrl-sys-color-${name}`).trim();
     const light = luminance(context, value('surface')) > 0.5;
+    if (fixed) { colours = [...fixed]; return; }
     colours = roles!.map(names => names.split('|').map((name, index) => value(index === 0 && light ? mirror(name) : name)).find(Boolean) || '#888');
   };
   const paint = () => {
