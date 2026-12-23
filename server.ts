@@ -14,7 +14,7 @@ import { resolve, extname, sep } from 'node:path';
 import { DAY_CACHE, IMMUTABLE_CACHE, SHORT_CACHE, isImmutableAsset, isStockThemeSheet, loadAssetManifest } from './src/server/assets';
 import { rewriteLocalPhotos } from './src/server/photos';
 import { HtmlCache, htmlCacheKey, isCacheableHtmlResponse } from './src/server/html-cache';
-import { root, componentName, documentMeta, docHref, guideAt, movedDoc, movedGuide, docSlugs, guideGroups, isGuide, renderDocument, renderInstall, coreDrawer, coreOrder, coreOverview, designTokensPath, coreOverviewGroups, startDrawer, stylesGuides, isStylesGuide, frameworkCards, frameworkGuides, frameworkGuideHref, frameworksPath, frameworkNavigationBoot } from './src/server/content';
+import { root, componentName, documentMeta, docHref, guideAt, movedDoc, movedGuide, docSlugs, guideGroups, isGuide, renderDocument, renderInstall, coreDrawer, coreOrder, coreOverview, designTokensPath, stylesMenu, stylesGuideGroups, coreOverviewGroups, startDrawer, stylesGuides, isStylesGuide, frameworkCards, frameworkGuides, frameworkGuideHref, frameworksPath, frameworkNavigationBoot } from './src/server/content';
 import { themes } from './src/shared/button';
 import { SCENE_WIDTH } from './src/shared/hero-scene';
 import { components, componentDeprecations, componentIcons, componentSlugs, isComponent } from './src/shared/components';
@@ -328,13 +328,13 @@ function page(path: string, title: string, description: string, template: string
 const styleDescription = (href: string) => stylePages.find(entry => entry.href === href)!.description;
 // Off the menu for now (the owner, 2026-12-01); their addresses still answer.
 const reviewPages = stylePages.filter(({ href }) => !['/styles/workbench/', '/styles/color/', '/styles/color-lab/'].includes(href));
-const stylesItems: { name: string; href: string }[] = [{ name: 'Styles overview', href: '/styles/' }, ...stylesGuides, ...(stylesPublic ? reviewPages.map(({ name, href }) => ({ name, href })) : [])];
+const stylesItems: { name: string; href?: string; items?: { name: string; href: string }[] }[] = [{ name: 'Styles overview', href: '/styles/' }, ...stylesMenu, ...(stylesPublic ? reviewPages.map(({ name, href }) => ({ name, href })) : [])];
 // The patterns join the drawer where Styles' review pages show: locally, for now (the owner, 2026-12-19).
 // Shape opens onto its four pages, as the patterns open onto their groups.
 const stylesDrawer = [...stylesItems.map(item => item.href === '/styles/shape/' ? shapeDrawer() : item), ...(stylesPublic ? patternsDrawer() : [])];
 // A hidden page lists its siblings, for review; nothing public links to them.
-const reviewDrawer = [{ name: 'Styles overview', href: '/styles/' }, ...stylesGuides, ...stylePages.map(({ name, href }) => href === '/styles/shape/' ? shapeDrawer() : { name, href })];
-const stylesGroups = [...(stylesGuides.length ? [{ label: 'Guides', items: stylesGuides }] : []), ...(stylesPublic ? [{ label: 'To review', items: reviewPages.map(({ name, href, description }) => ({ slug: href, name, href, summary: description })) }] : [])];
+const reviewDrawer = [{ name: 'Styles overview', href: '/styles/' }, ...stylesMenu, ...stylePages.map(({ name, href }) => href === '/styles/shape/' ? shapeDrawer() : { name, href })];
+const stylesGroups = [...stylesGuideGroups, ...(stylesPublic ? [{ label: 'To review', items: reviewPages.map(({ name, href, description }) => ({ slug: href, name, href, summary: description })) }] : [])];
 // Get started has an overview, then its guides in its drawer's order.
 const startHref = GET_STARTED_HREF;
 const startItems = guideGroups[0]!.items;
@@ -554,8 +554,9 @@ const addonsOrder: PagerItem[] = [{ name: 'Add-ons overview', href: '/addons/' }
   .map(({ name, href }) => ({ name, href, section: 'Add-ons' }));
 const startReadingOrder: PagerItem[] = [{ name: 'Get started', href: GET_STARTED_HREF, section: 'Get started' }, ...startItems.map(item => ({ ...item, section: 'Get started' }))];
 // Styles reads in its drawer's order: an entry, then the pages under it (Shape's four, each pattern group's kinds).
-const stylesOrder = (entries: { name: string; href: string; items?: { name: string; href: string }[] }[]): PagerItem[] => entries
-  .flatMap(entry => entry.href === '/styles/patterns/' ? patternsOrder() : [{ name: entry.name, href: entry.href }, ...(entry.items ?? []).map(item => ({ name: `${entry.name}: ${item.name}`, href: item.href }))])
+// A group without a page of its own (CSS) reads as its pages.
+const stylesOrder = (entries: { name: string; href?: string; items?: { name: string; href: string }[] }[]): PagerItem[] => entries
+  .flatMap(entry => entry.href === '/styles/patterns/' ? patternsOrder() : [...entry.href ? [{ name: entry.name, href: entry.href }] : [], ...(entry.items ?? []).map(item => ({ name: entry.href ? `${entry.name}: ${item.name}` : item.name, href: item.href }))])
   .map(item => ({ ...item, section: 'Styles' }));
 const readingOrder: PagerItem[] = [
   ...coreOrder.map(item => ({ ...item, section: 'Core' })),

@@ -29,7 +29,7 @@ Expressive controls and styling, without claiming every option of the design gui
 limits and known issues.
 
 The colour roles, shape tokens and motion are shared across these components. See
-[Theming](theming.md) for customisation and [Architecture](architecture.md) for how the same
+[Custom properties](custom-properties.md) for customisation and [Architecture](architecture.md) for how the same
 implementation serves the different bindings.
 
 ## Measured bundle sizes
