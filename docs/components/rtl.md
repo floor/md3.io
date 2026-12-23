@@ -194,6 +194,8 @@ The settings of this site have a direction switch, for a look at every component
 
 ## What 3.23 brings
 
+The work is tracked in [#2141](https://github.com/floor/material/issues/2141). Where it goes next is on material's [roadmap](https://github.com/floor/material/issues/1514).
+
 | Change | What it is |
 |---|---|
 | Directional icons | `iconDirectional` and its kin, `icon-directional`, `.mtrl-icon--directional` |
