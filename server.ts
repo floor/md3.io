@@ -36,7 +36,7 @@ import { componentDrawerEntries, drawerItems, renderSectionDrawer } from './src/
 import { elementMeta } from './src/server/elements-meta';
 import { catalogCard, docCard, catalogTokens, catalogVisuals, upcomingCard } from './src/server/catalog';
 import { blogFeed, blogGroups, blogHref, blogPostAt, blogPosts, formatShortDate, renderPost } from './src/server/blog';
-import { PATTERN_GROUPS, patternsDrawer, patternsGroup, patternsOrder, patternsOverview, patternsSubgroup } from './src/server/patterns';
+import { PATTERN_GROUPS, stylesArt, patternsDrawer, patternsGroup, patternsOrder, patternsOverview, patternsSubgroup } from './src/server/patterns';
 import { blogArt } from './src/server/blog-art';
 import { typographyPage } from './src/server/typography-page';
 import { withFigures } from './src/server/accessibility-figures';
@@ -283,7 +283,7 @@ function page(path: string, title: string, description: string, template: string
       : renderSectionDrawer(path.replace(/(?:develop|accessibility|specs)\/$/, ''), 'Component list', componentDrawerEntries(playgroundDirectory.entries))
     : '';
   const onThisPage = renderOnThisPage({ path, title: typeof data.title === 'string' ? data.title : title.replace(/ — material$/, ''), toc: data.toc as ContentsItem[] | undefined, tocs: data.tocs as { framework: string; items: ContentsItem[] }[] | undefined, component: isComponentDetail || path === designTokensPath });
-  const content = eta.render(template, { ...data, preview, onThisPage, path, isStart, isCatalog, isAddons, icon, playgroundHref, linkable: (slug: string) => addonsPublic || !isAddon(slug), groups: isBlogList ? blogGroups() : path === '/styles/' ? stylesGroups : path === frameworksPath ? [{ label: 'Framework guides', items: frameworkCards }] : coreOverviewGroups, components, componentDeprecations, playgroundDirectory: directory, componentDrawer, pager });
+  const content = eta.render(template, { ...data, art: (data.art as string | undefined) ?? stylesArt(path), preview, onThisPage, path, isStart, isCatalog, isAddons, icon, playgroundHref, linkable: (slug: string) => addonsPublic || !isAddon(slug), groups: isBlogList ? blogGroups() : path === '/styles/' ? stylesGroups : path === frameworksPath ? [{ label: 'Framework guides', items: frameworkCards }] : coreOverviewGroups, components, componentDeprecations, playgroundDirectory: directory, componentDrawer, pager });
   const section = isStart ? 'Get started' : isCore ? 'Core' : isStyles ? 'Styles' : isAddons ? 'Add-ons' : blogPublic && isBlogPath(path) ? 'Blog' : isComponents ? 'Components' : '';
   // A component's tab in Core marks the component's row, as the component list does.
   const sectionDrawer = sidebar.length ? renderSectionDrawer(isComponentDetail ? path.replace(/(?:develop|accessibility)\/$/, '') : path, `${section} links`, sidebar) : '';

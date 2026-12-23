@@ -82,6 +82,21 @@ const sixties = (id: string, title: string, summary: string): Subgroup => ({ id,
   { name: 'Colorful, violet', attributes: { colors: 'colorful', palette: 'violet' } },
 ] });
 
+// Each Styles section's header (the owner, 2026-12-23: a Sixties pattern for each section), in its own colours.
+// The section's pages share it; a page outside these keeps the Styles default.
+const STYLES_ART: readonly [string, string][] = [
+  ['/styles/themes/', 'groove'],
+  ['/styles/typography/', 'brackets'],
+  ['/styles/shape/', 'clover'],
+  ['/styles/patterns/', 'hex'],
+  ['/styles/stylesheets/', 'strips'],
+  ['/styles/custom-properties/', 'strips'],
+  ['/styles/tailwind/', 'strips'],
+];
+/** The pattern a Styles page's header draws: its section's Sixties kind. */
+export const stylesArt = (path: string): string | undefined =>
+  path === '/styles/' ? 'loops' : STYLES_ART.find(([prefix]) => path.startsWith(prefix))?.[1];
+
 export const PATTERN_GROUPS: Group[] = [
   { slug: 'm3', title: 'M3 Design', summary: 'Bold, flat compositions after the headers of Material Design 3\'s own site: a field and two or three strong forms.', sample: { shape: 'focus', colors: 'colorful', palette: 'violet' }, subgroups: [
     m3('meet', 'Meet', 'Two large forms meeting, a narrow gap between them.'),
