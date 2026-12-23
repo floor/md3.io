@@ -1,28 +1,32 @@
 // The Sixties group of patterns (the owner, 2026-12-23: "a new set of patterns from the 60's", to use on md3.io): our
-// own patterns in the manner of the sixties and seventies, after the owner's references, built from geometry and
-// not traced. The same Pen as the M3 Design group (m3.ts): the server draws a page's header as an SVG, there
-// at first paint, and the browser draws a gallery's tiles on canvases. Still, and the same drawing on every visit:
-// the random choices are seeded by the kind's name; data-seed picks another.
-//   data-shape="loops"      nested striped arches, the columns a half step apart, each row over the legs of the last
-//              "lava"       columns that swell and narrow, each out of step with the next, a gap of even width between
-//              "liquid"     broad bands that flow across the tile, pinching and swelling
-//              "clover"     flowers of four square petals, each rounded at the corner away from the heart, so a
-//                           star shows where four flowers meet
-//              "halfmoons"  a grid of cells, each holding two half-discs turned one of four ways
-//              "rainbow"    one band of stripes sweeping across the field, narrowing as it goes
-//              "mesh"       a softly warped grid, a four-point star at most of its crossings
-//              "peel"       overlapping circles: light lenses between coloured four-point stars
-//              "stars"      the same circles turned an eighth: upright stars of two colours, each next to the other
-//              "weave"      rows of wave-shaped leaves, each row's crests a quarter step after the last's
-//              "brackets"   thick open brackets, a smaller one in each, the rows a half step apart
-//              "hex"        ringed hexagons with a dot at the heart, a small light dot between each two
-//              "groove"     many thin bands flowing across together, crowding and parting
-//              "boxes"      rounded squares in rings, one large where four small ones sit in the next cell
-//              "zigzag"     zigzag bands with rounded turns, a light line between, each a little after the last
-//              "strips"     narrow columns cut into pieces of random lengths
-//   data-palette="sunset|seaside|groovy|pastel|tangerine|ember|melon|rust|cocoa|mint|tv|coast|strips" a fixed set of the period's colours (RETRO), the same
-//                whatever the theme; "a|b|c|d" the theme's roles (m3.ts's PALETTES); with data-colors="colorful",
-//                one of the M3 Design group's bold sets (COLORFUL)
+// own patterns in the manner of the sixties and seventies, drawn close to the owner's references from geometry, not
+// traced. The same Pen as the M3 Design group (m3.ts): the server draws a page's header as an SVG, there at first
+// paint, and the browser draws a gallery's tiles on canvases. Still, and the same drawing on every visit: the random
+// choices are seeded by the kind's name; data-seed picks another.
+//
+// Most kinds repeat (the owner: "the patterns that can be repeated should be repeatable"): they draw one tile that
+// wraps at its edges, and the drawing repeats it, as an SVG <pattern> on the server and a canvas pattern in the
+// browser, so they are seamless at any size and light to send. Four are one drawing each: Liquid, Rainbow, and the
+// free-flowing bands they are made of do not repeat.
+//   data-shape="loops"      repeats: rings in columns, each ring's right half running down and its left half up
+//              "lava"       repeats: columns of beads, each out of step with the next, an even gap between
+//              "liquid"     one drawing: bands of colour flowing and curling across the tile
+//              "clover"     repeats: four-petal flowers, each petal sharp at two hearts and round at two stars
+//              "halfmoons"  repeats: square cells, each holding two half-discs turned one of four ways
+//              "rainbow"    one drawing: one band of stripes sweeping across the field, narrowing as it goes
+//              "mesh"       repeats: a softly warped grid, a four-point star at about half its crossings
+//              "peel"       repeats: overlapping circles: light lenses between coloured four-point stars
+//              "stars"      repeats: upright four-point stars in two colours, light petals between them
+//              "weave"      repeats: rows of wave-shaped leaves, a light ribbon between each two rows
+//              "brackets"   repeats: open brackets, a smaller dark one in each, the rows a half step apart
+//              "hex"        repeats: ringed hexagons with a dot at the heart, a small light dot between each two
+//              "groove"     repeats: many thin bands flowing across together, crowding and parting
+//              "boxes"      repeats: rounded squares in rings, one large where four small ones sit in the next cell
+//              "zigzag"     repeats: thin zigzag bands with rounded turns, a light line between, each tooth its colour
+//              "strips"     repeats: narrow columns cut into pieces of random lengths
+//   data-palette="sunset|seaside|groovy|pastel|tangerine|…" a fixed set of the period's colours (RETRO), which follows
+//                light and dark; "a|b|c|d" the theme's roles (m3.ts's PALETTES); with data-colors="colorful", one of
+//                the M3 Design group's bold sets (COLORFUL)
 import { COLORFUL, luminance, mirror, PALETTES, roleColour } from './m3';
 import { patternScale, source } from './waves';
 import { SvgPen, zoomPen, type Pen } from './pen';
@@ -32,22 +36,25 @@ export const SIXTIES = ['loops', 'lava', 'liquid', 'clover', 'halfmoons', 'rainb
 export type Sixties = (typeof SIXTIES)[number];
 type Palette = readonly [string, string, string, string, string, string];
 
-// The field, then five colours. Our own picks in the period's ranges: burnt oranges and browns, a cream with navy and
-// teal, the psychedelic pinks and lilacs, and the soft pastels of the decade's tiles.
+// The field, then five colours, picked from the references.
 export const RETRO: Record<string, Palette> = {
   sunset: ['#4b2311', '#f28c38', '#de5f2a', '#b2382b', '#f5c04d', '#e57b3c'],
   seaside: ['#fbeccb', '#f29a35', '#d9491f', '#10304d', '#2f6d8a', '#e7c27e'],
-  groovy: ['#eeaacb', '#f2632a', '#8f80e0', '#d4de91', '#c9692a', '#f0907d'],
-  pastel: ['#f4efe9', '#f6ab92', '#e4b35b', '#bdd9d3', '#9faab5', '#f2c6bb'],
-  tangerine: ['#fff7ec', '#f29a3a', '#e5772d', '#c4502a', '#f7c25a', '#8a3a1c'],
-  ember: ['#f6ede3', '#e8873f', '#e05f3b', '#f2a65a', '#c94a2c', '#f7c27a'],
-  melon: ['#fde3b0', '#e8909a', '#e0806a', '#f2a03d', '#e28a52', '#f0b860'],
+  groovy: ['#f2a8cc', '#ff5a10', '#9580e0', '#d0de8a', '#d06a08', '#f2a8cc'],
+  pastel: ['#f4efe9', '#ffab90', '#e9b95c', '#c0dcd4', '#a2adb5', '#f4cfc4'],
+  tangerine: ['#fff9f0', '#f7941d', '#e5772d', '#c4502a', '#f7c25a', '#8a3a1c'],
+  flame: ['#4a2812', '#f5841f', '#ea5f26', '#d6461c', '#c4341a', '#ad1d18'],
+  maroon: ['#6e1018', '#f08a34', '#e2603a', '#f4c24e', '#ec7a2c', '#a8303a'],
+  spectrum: ['#fdecb8', '#0d6189', '#4fb0b8', '#f3d08e', '#ec7a3c', '#d4432a'],
+  grid: ['#fdeec4', '#f2a35a', '#e5481a', '#10304d', '#2f6d8a', '#cdb58e'],
+  ember: ['#f6ece0', '#e88a40', '#e45c38', '#f2a65a', '#c94a2c', '#f7c27a'],
+  melon: ['#fde4b0', '#f0909a', '#e88048', '#f7a030', '#e86c6c', '#f0b860'],
   rust: ['#f0e7d6', '#e2572c', '#383838', '#c9461f', '#5a5a5a', '#f08a4b'],
-  cocoa: ['#4a3428', '#e2612d', '#f0a22a', '#f6ecd8', '#c94f24', '#f5c05a'],
-  mint: ['#f5ecdb', '#e2622f', '#f5c242', '#f5ecdb', '#eda06a', '#a9dcc9'],
-  tv: ['#f3ecdc', '#f27b2c', '#f3a33c', '#6b2a14', '#f6b04f', '#e86a24'],
-  coast: ['#fff6ea', '#1d4673', '#e36459', '#f3a7a1', '#fbd0a6', '#5ea896'],
-  strips: ['#fbe8c8', '#6cc0c0', '#7a4a3a', '#e96f53', '#ee8a5f', '#f6cb7c'],
+  cocoa: ['#4a3426', '#e65c25', '#f2a516', '#f6ecd8', '#c94f24', '#f5c05a'],
+  mint: ['#f6ead8', '#e8522a', '#fbbf10', '#f6ead8', '#f29a60', '#ade4c8'],
+  tv: ['#efe8d8', '#ff6a1a', '#f5a010', '#6b2a10', '#f7b23a', '#e85a14'],
+  coast: ['#fff6ea', '#1d4878', '#e85c5c', '#f4a49c', '#fdd4a8', '#5aa894'],
+  strips: ['#fbe8c8', '#6cc0c0', '#7a4a3a', '#e05038', '#f08050', '#f8c878'],
 };
 const hsl = (hex: string): [number, number, number] => {
   const [r, g, b] = [1, 3, 5].map(at => parseInt(hex.slice(at, at + 2), 16) / 255) as [number, number, number];
@@ -77,22 +84,31 @@ export function darkPalette(palette: readonly string[]): string[] {
 // data-theme-mode="light", 0 otherwise; site.css), so a server-drawn header follows the mode with no script.
 const modeColour = (light: string, dark: string) =>
   dark === light ? light : `color-mix(in srgb, ${light} calc(var(--mtrl-pattern-light, 0) * 100%), ${dark})`;
-// Each kind's own palette when none is asked.
+// Each kind's own palette when none is asked: the colours of its reference.
 const OWN: Record<Sixties, string> = {
-  loops: 'sunset', lava: 'seaside', liquid: 'groovy', clover: 'tangerine', halfmoons: 'sunset', rainbow: 'seaside', mesh: 'seaside', peel: 'pastel',
+  loops: 'flame', lava: 'seaside', liquid: 'groovy', clover: 'tangerine', halfmoons: 'maroon', rainbow: 'spectrum', mesh: 'grid', peel: 'pastel',
   stars: 'ember', weave: 'melon', brackets: 'rust', hex: 'cocoa', groove: 'mint', boxes: 'tv', zigzag: 'coast', strips: 'strips',
 };
 
 type Colour = (index: number) => string;
 type Draw = (c: Pen, w: number, h: number, colour: Colour) => void;
 type Point = readonly [number, number];
+/**
+ * A kind: how it draws, and for one that repeats, the tile it repeats for a drawing `height` tall (its scale follows
+ * the drawing's height). A repeating kind's draw fills that tile, drawing what crosses an edge on both sides.
+ */
+type Scene = { unit?: (height: number) => readonly [number, number]; draw: Draw };
 
 // Seeded per drawing: the same drawing on every visit.
 let random: () => number = Math.random;
 const between = (low: number, high: number) => low + random() * (high - low);
-const choose = <T>(items: readonly T[]): T => items[Math.floor(random() * items.length)]!;
+const pick = (count: number) => Math.floor(random() * count);
+const TAU = Math.PI * 2;
+/** n mod m, never negative: a repeating tile's cell for any index. */
+const wrap = (n: number, m: number) => ((n % m) + m) % m;
 
-const field = (c: Pen, w: number, h: number, colour: string) => { c.fillStyle = colour; c.fillRect(0, 0, w, h); };
+// A unit wider each way, so a repeated tile's copies overlap in its colour (SvgPen.repeat).
+const field = (c: Pen, w: number, h: number, colour: string) => { c.fillStyle = colour; c.fillRect(-1, -1, w + 2, h + 2); };
 const polygon = (c: Pen, points: readonly Point[], colour: string) => {
   if (points.length < 3) return;
   c.fillStyle = colour;
@@ -102,6 +118,7 @@ const polygon = (c: Pen, points: readonly Point[], colour: string) => {
   c.closePath();
   c.fill();
 };
+const disc = (c: Pen, x: number, y: number, r: number, colour: string) => { c.fillStyle = colour; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); };
 /** A square with its own radius at each corner, from the top left clockwise; 0 keeps a corner sharp. */
 function corners(c: Pen, x: number, y: number, s: number, [tl, tr, br, bl]: readonly [number, number, number, number]) {
   const q = Math.PI / 2;
@@ -118,16 +135,43 @@ function corners(c: Pen, x: number, y: number, s: number, [tl, tr, br, bl]: read
   c.closePath();
   c.fill();
 }
-/** A four-point star with curved sides, its points r from (x, y). */
-function star(c: Pen, x: number, y: number, r: number) {
+/** A lens from a to b: two arcs, each bulging `bulge` from the line between them. */
+function lens(c: Pen, [ax, ay]: Point, [bx, by]: Point, bulge: number) {
+  const mx = (ax + bx) / 2, my = (ay + by) / 2, half = Math.hypot(bx - ax, by - ay) / 2;
+  const nx = -(by - ay) / (2 * half), ny = (bx - ax) / (2 * half);
+  const r = (bulge * bulge + half * half) / (2 * bulge), d = r - bulge;
   c.beginPath();
-  c.moveTo(x, y - r);
-  c.quadraticCurveTo(x, y, x + r, y);
-  c.quadraticCurveTo(x, y, x, y + r);
-  c.quadraticCurveTo(x, y, x - r, y);
-  c.quadraticCurveTo(x, y, x, y - r);
+  for (const side of [1, -1]) {
+    const cx = mx + nx * d * side, cy = my + ny * d * side;
+    const [fx, fy, tx, ty] = side === 1 ? [ax, ay, bx, by] : [bx, by, ax, ay];
+    const from = Math.atan2(fy - cy, fx - cx), to = Math.atan2(ty - cy, tx - cx);
+    let sweep = to - from;
+    while (sweep > Math.PI) sweep -= TAU;
+    while (sweep < -Math.PI) sweep += TAU;
+    c.arc(cx, cy, r, from, to, sweep < 0);
+  }
   c.closePath();
   c.fill();
+}
+/** A four-point star, its points r from (x, y), its sides curving in; `body` fattens it. */
+function star(c: Pen, x: number, y: number, r: number, body = 0.12) {
+  const k = r * body;
+  c.beginPath();
+  c.moveTo(x, y - r);
+  c.quadraticCurveTo(x + k, y - k, x + r, y);
+  c.quadraticCurveTo(x + k, y + k, x, y + r);
+  c.quadraticCurveTo(x - k, y + k, x - r, y);
+  c.quadraticCurveTo(x - k, y - k, x, y - r);
+  c.closePath();
+  c.fill();
+}
+/** A curve's points moved `by` square to it, to its left as it runs: an even band either side of a line. */
+function offset(points: readonly Point[], by: number): Point[] {
+  return points.map((p, i) => {
+    const a = points[Math.max(0, i - 1)]!, b = points[Math.min(points.length - 1, i + 1)]!;
+    const dx = b[0] - a[0], dy = b[1] - a[1], length = Math.hypot(dx, dy) || 1;
+    return [p[0] + (dy / length) * by, p[1] - (dx / length) * by] as Point;
+  });
 }
 /** Points along a Catmull-Rom curve through the given points, `steps` between each two. */
 function through(points: readonly Point[], steps: number): Point[] {
@@ -143,298 +187,361 @@ function through(points: readonly Point[], steps: number): Point[] {
   out.push(points.at(-1)!);
   return out;
 }
-
-export const sixtiesScenes: Record<Sixties, () => Draw> = {
-  loops: () => (c, w, h, colour) => {
-    field(c, w, h, colour(0));
-    const r = h / 4.6, gap = r * 0.13, bands = 5, core = r * 0.2, step = (r - core) / bands;
-    const pitch = 2 * (r + gap), period = r * 2.3, leg = period * 1.6;
-    const order = [1, 2, 3, 4, 5];
-    const arches: { cx: number; cy: number; shift: number }[] = [];
-    for (let col = -1; col * pitch < w + pitch; col++) {
-      const offset = col % 2 ? period / 2 : 0;
-      for (let row = -2; row * period < h + period; row++) arches.push({ cx: col * pitch + pitch / 2, cy: row * period + offset, shift: Math.floor(random() * 5) });
-    }
-    // Top to bottom: each row's heads cover the legs of the row above.
-    arches.sort((a, b) => a.cy - b.cy);
-    const arch = (cx: number, cy: number, radius: number, fill: string) => {
-      c.fillStyle = fill;
-      c.beginPath();
-      c.moveTo(cx - radius, cy + leg);
-      c.lineTo(cx - radius, cy);
-      c.arc(cx, cy, radius, Math.PI, 2 * Math.PI);
-      c.lineTo(cx + radius, cy + leg);
-      c.closePath();
-      c.fill();
-    };
-    for (const { cx, cy, shift } of arches) {
-      arch(cx, cy, r + gap, colour(0));
-      for (let band = 0; band < bands; band++) arch(cx, cy, r - band * step, colour(order[(band + shift) % order.length]!));
-      arch(cx, cy, core, colour(0));
-    }
-  },
-  lava: () => (c, w, h, colour) => {
-    field(c, w, h, colour(0));
-    const d = h / 4.4, period = d * 1.9, narrow = d * 0.07, wide = d * 0.66;
-    const first = Math.floor(random() * 4);
-    // Out of step by half a period, the next column's bulge sits at this one's neck: the gap between keeps its width.
-    const bulge = (y: number, phase: number) => { const v = Math.cos((2 * Math.PI * y) / period + phase); return 0.5 + 0.5 * Math.sign(v) * Math.abs(v) ** 0.7; };
-    for (let i = -1; i * d < w + d; i++) {
-      const cx = i * d + d / 2, phase = i % 2 ? Math.PI : 0;
-      const left: Point[] = [], right: Point[] = [];
-      for (let y = -period; y <= h + period; y += 6) {
-        const half = (narrow + (wide - narrow) * bulge(y, phase)) / 2;
-        left.push([cx - half, y]);
-        right.push([cx + half, y]);
-      }
-      polygon(c, [...left, ...right.reverse()], colour(1 + ((i + 8 + first) % 4)));
-    }
-  },
-  liquid: () => (c, w, h, colour) => {
-    const size = Math.hypot(w, h) * 1.2, bands = 12, step = size / bands;
-    const waves = Array.from({ length: 3 }, (_, m) => ({ a: step * between(0.6, 1.3) / (m + 1), k: (2 * Math.PI * between(0.6, 1.6) * (m + 1)) / size, p: between(0, 2 * Math.PI), d: between(0.25, 0.6) }));
-    const warp = { a: step * between(0.8, 1.4), k: (2 * Math.PI * between(1.2, 2.2)) / size, p: between(0, 2 * Math.PI) };
-    c.save();
-    c.translate(w / 2, h / 2);
-    c.rotate(between(-0.6, 0.6));
-    c.translate(-size / 2, -size / 2);
-    field(c, size, size, colour(1 + (bands % 5)));
-    // From the bottom up, each band fills everything above its lower edge, so each shows between two edges.
-    for (let j = bands - 1; j >= 0; j--) {
-      const edge: Point[] = [];
-      for (let t = -size * 0.1; t <= size * 1.1; t += size / 160) {
-        const y = (j + 1) * step + waves.reduce((sum, { a, k, p, d }) => sum + a * Math.sin(k * t + p + j * d), 0);
-        edge.push([t + warp.a * Math.sin(warp.k * y + warp.p), y]);
-      }
-      polygon(c, [...edge, [edge.at(-1)![0], -size], [edge[0]![0], -size]], colour(1 + (j % 5)));
-    }
-    c.restore();
-  },
-  clover: () => (c, w, h, colour) => {
-    field(c, w, h, colour(1));
-    const t = h / 5, gap = t * 0.04, s = t - 2 * gap, round = s * 0.62;
-    c.fillStyle = colour(0);
-    // A flower is two cells by two around its heart; each petal is rounded only at its corner away from the heart,
-    // so where four flowers meet, their rounded corners leave a star of the field's colour.
-    for (let i = -2; i * t < w + t; i++) for (let j = -2; j * t < h + t; j++) {
-      const right = Math.abs(i) % 2 === 1, down = Math.abs(j) % 2 === 1;
-      const radii: [number, number, number, number] = [0, 0, 0, 0];
-      radii[right ? (down ? 2 : 1) : (down ? 3 : 0)] = round;
-      corners(c, i * t + gap, j * t + gap, s, radii);
-    }
-  },
-  halfmoons: () => (c, w, h, colour) => {
-    field(c, w, h, colour(0));
-    const t = h / 3.4, gap = t * 0.06, r = (t - 2 * gap) / 2;
-    const half = (cx: number, cy: number, start: number, fill: string) => {
-      c.fillStyle = fill;
-      c.beginPath();
-      c.arc(cx, cy, r, start, start + Math.PI);
-      c.closePath();
-      c.fill();
-    };
-    for (let i = 0; i * t < w + t; i++) for (let j = 0; j * t < h + t; j++) {
-      const x = i * t, y = j * t, mid = t / 2;
-      const way = choose(['up', 'down', 'left', 'right'] as const);
-      const a = colour(1 + Math.floor(random() * 5)), b = colour(1 + Math.floor(random() * 5));
-      // Two half-discs in the cell, turned the same way, each on its own half.
-      if (way === 'up') { half(x + mid, y + mid - gap / 2, Math.PI, a); half(x + mid, y + t - gap, Math.PI, b); }
-      else if (way === 'down') { half(x + mid, y + gap, 0, a); half(x + mid, y + mid + gap / 2, 0, b); }
-      else if (way === 'left') { half(x + mid - gap / 2, y + mid, Math.PI / 2, a); half(x + t - gap, y + mid, Math.PI / 2, b); }
-      else { half(x + gap, y + mid, -Math.PI / 2, a); half(x + mid + gap / 2, y + mid, -Math.PI / 2, b); }
-    }
-  },
-  rainbow: () => (c, w, h, colour) => {
-    field(c, w, h, colour(0));
-    const jitter = (v: number) => v + between(-0.03, 0.03);
-    const keys: Point[] = [[-0.08, 1.12], [0.1, 0.42], [0.32, 0.3], [0.58, 0.62], [0.76, 0.66], [0.78, 0.12], [0.86, 0.08], [1.08, 0.5]]
-      .map(([x, y]) => [jitter(x!) * w, jitter(y!) * h] as Point);
-    const line = through(keys, 40);
-    const widthAt = (share: number) => h * (0.08 + 0.62 * (1 - share) ** 1.4);
-    const normals = line.map((p, i) => {
-      const a = line[Math.max(0, i - 1)]!, b = line[Math.min(line.length - 1, i + 1)]!;
-      const dx = b[0] - a[0], dy = b[1] - a[1], length = Math.hypot(dx, dy) || 1;
-      return [-dy / length, dx / length] as Point;
-    });
-    const order = [3, 4, 5, 2, 1, 3];
-    const bands = 5;
-    for (let k = 0; k < bands; k++) {
-      const outer: Point[] = [], inner: Point[] = [];
-      line.forEach((p, i) => {
-        const width = widthAt(i / (line.length - 1)), n = normals[i]!;
-        const from = -width / 2 + (k * width) / bands, to = from + width / bands + 0.5;
-        outer.push([p[0] + n[0] * from, p[1] + n[1] * from]);
-        inner.push([p[0] + n[0] * to, p[1] + n[1] * to]);
-      });
-      polygon(c, [...outer, ...inner.reverse()], colour(order[k]!));
-    }
-  },
-  mesh: () => (c, w, h, colour) => {
-    field(c, w, h, colour(0));
-    const s = h / 6.5, amount = s * 0.38, line = Math.max(0.7, s * 0.012);
-    const [k1, k2, k3, k4] = [between(1.5, 3), between(1.5, 3), between(1.5, 3), between(1.5, 3)].map(v => (2 * Math.PI * v) / Math.max(w, h));
-    const [p1, p2, p3, p4] = [between(0, 6), between(0, 6), between(0, 6), between(0, 6)];
-    const at = (i: number, j: number): Point => {
-      const x = i * s, y = j * s;
-      return [x + amount * (Math.sin(k1! * y + p1!) + 0.6 * Math.sin(k2! * x + p2!)), y + amount * (Math.sin(k3! * x + p3!) + 0.6 * Math.sin(k4! * y + p4!))];
-    };
-    const cols = Math.ceil(w / s) + 2, rows = Math.ceil(h / s) + 2;
-    const segment = (a: Point, b: Point) => {
-      const dx = b[0] - a[0], dy = b[1] - a[1], length = Math.hypot(dx, dy) || 1, nx = (-dy / length) * line / 2, ny = (dx / length) * line / 2;
-      polygon(c, [[a[0] + nx, a[1] + ny], [b[0] + nx, b[1] + ny], [b[0] - nx, b[1] - ny], [a[0] - nx, a[1] - ny]], colour(5));
-    };
-    for (let i = -1; i <= cols; i++) for (let j = -1; j <= rows; j++) {
-      if (i < cols) segment(at(i, j), at(i + 1, j));
-      if (j < rows) segment(at(i, j), at(i, j + 1));
-    }
-    c.fillStyle = colour(2);
-    for (let i = -1; i <= cols; i++) for (let j = -1; j <= rows; j++) if (random() > 0.15) { const [x, y] = at(i, j); star(c, x, y, s * 0.16); }
-  },
-  peel: () => (c, w, h, colour) => peel(c, 0, 0, w, h, h / 3.4, () => colour(1 + Math.floor(random() * 5)), colour(0)),
-  stars: () => (c, w, h, colour) => {
-    // The peel turned an eighth: its stars stand upright, and the stars along each row and column take turns in two colours.
-    const t = h / 3.4 / Math.SQRT2, size = Math.hypot(w, h) + 2 * t;
-    c.save();
-    c.translate(w / 2, h / 2);
-    c.rotate(Math.PI / 4);
-    peel(c, -size / 2, -size / 2, size, size, t, i => colour(1 + (i % 2)), colour(0));
-    c.restore();
-  },
-  weave: () => (c, w, h, colour) => {
-    field(c, w, h, colour(0));
-    // Edges a row apart, each a quarter wave after the last: the band between two pinches to nothing once a wave, so
-    // each row is a string of leaves. Every other band keeps the field's colour.
-    const p = h / 11, phase = Math.PI / 2, a = p / (2 * Math.sin(phase / 2)), period = p * 4.6, k = (2 * Math.PI) / period;
-    const edge = (j: number) => { const points: Point[] = []; for (let x = -period; x <= w + period; x += 4) points.push([x, j * p + a * Math.sin(k * x + j * phase)]); return points; };
-    const shift = Math.floor(random() * 5);
-    for (let j = -4; j * p < h + 3 * p; j += 2) polygon(c, [...edge(j), ...edge(j + 1).reverse()], colour(1 + ((j / 2 + 64 + shift) % 5)));
-  },
-  brackets: () => (c, w, h, colour) => {
-    field(c, w, h, colour(0));
-    // Each row's legs stop a gap short of the bars of the row above, which sits a half step aside.
-    const u = h / 4.2, r = u * 0.62, s = u * 0.12, g = u * 0.07, pitch = u + g, rise = r + g;
-    const bracket = (x: number, y: number, width: number, height: number, fill: string) => {
-      c.fillStyle = fill;
-      c.fillRect(x, y, s, height);
-      c.fillRect(x + width - s, y, s, height);
-      c.fillRect(x, y + height - s, width, s);
-    };
-    for (let j = -1; j * rise < h + rise; j++) {
-      const offset = j % 2 ? pitch / 2 : 0;
-      for (let i = -1; i * pitch < w + pitch; i++) {
-        const x = i * pitch + offset, y = j * rise;
-        bracket(x, y, u, r, colour(1));
-        bracket(x + s + g, y + r * 0.18, u - 2 * (s + g), r * 0.82 - s - g, colour(2));
-      }
-    }
-  },
-  hex: () => (c, w, h, colour) => {
-    field(c, w, h, colour(0));
-    const R = h / 6.2, gap = R * 0.42, across = Math.sqrt(3) * R + gap, down = (across * Math.sqrt(3)) / 2;
-    const hexagon = (x: number, y: number, radius: number, fill: string) => polygon(c, Array.from({ length: 6 }, (_, n) => {
-      const angle = Math.PI / 6 + (n * Math.PI) / 3;
-      return [x + radius * Math.cos(angle), y + radius * Math.sin(angle)] as Point;
-    }), fill);
-    const dot = (x: number, y: number, radius: number, fill: string) => { c.fillStyle = fill; c.beginPath(); c.arc(x, y, radius, 0, 2 * Math.PI); c.fill(); };
-    for (let j = -1; j * down < h + down; j++) for (let i = -1; i * across < w + across; i++) {
-      const x = i * across + (j % 2 ? across / 2 : 0), y = j * down;
-      hexagon(x, y, R, colour(2));
-      hexagon(x, y, R * 0.8, colour(1));
-      dot(x, y, R * 0.27, colour(0));
-      dot(x + across / 2, y, R * 0.11, colour(3));
-    }
-  },
-  groove: () => (c, w, h, colour) => {
-    // Bands drawn from the bottom up, each filling all above its lower edge; the edges move together, slowly apart.
-    const bands = 20, p = (h * 1.3) / bands, top = -h * 0.15;
-    const waves = Array.from({ length: 3 }, (_, m) => ({ a: (p * between(1.2, 2.2)) / (m + 1), k: (2 * Math.PI * between(0.5, 1.2) * (m + 1)) / w, phase: between(0, 2 * Math.PI), drift: between(0.04, 0.12) }));
-    field(c, w, h, colour(1));
-    for (let j = bands - 1; j >= 0; j--) {
-      const edge: Point[] = [];
-      for (let x = -8; x <= w + 8; x += 4) edge.push([x, top + (j + 1) * p + waves.reduce((sum, { a, k, phase, drift }) => sum + a * Math.sin(k * x + phase + j * drift), 0)]);
-      polygon(c, [...edge, [w + 8, -h], [-8, -h]], colour(1 + (j % 5)));
-    }
-  },
-  boxes: () => (c, w, h, colour) => {
-    field(c, w, h, colour(0));
-    const cell = h / 3.1, gap = cell * 0.035, shares = [1, 0.8, 0.6, 0.36];
-    // Every box and its rings, from the outside in, the last in the field's colour; only the cells that show.
-    const boxes: { x: number; y: number; size: number; rings: readonly number[] }[] = [];
-    for (let i = 0; i * cell < w; i++) for (let j = 0; j * cell < h; j++) {
-      const x = i * cell, y = j * cell;
-      if ((i + j) % 2 === 0) boxes.push({ x: x + gap, y: y + gap, size: cell - 2 * gap, rings: [1, 5, 3, 0] });
-      else for (const [dx, dy] of [[0, 0], [1, 0], [0, 1], [1, 1]] as const) {
-        const small = cell / 2;
-        boxes.push({ x: x + dx * small + gap, y: y + dy * small + gap, size: small - 2 * gap, rings: random() < 0.5 ? [2, 1, 3, 0] : [1, 2, 3, 0] });
-      }
-    }
-    // Ring by ring across the tile: the boxes never overlap, and each colour's run stays together.
-    shares.forEach((share, n) => {
-      for (const { x, y, size, rings } of boxes) {
-        const inner = size * share, at = (size - inner) / 2;
-        c.fillStyle = colour(rings[n]!);
-        c.beginPath();
-        c.roundRect(x + at, y + at, inner, inner, inner * 0.3);
-        c.fill();
-      }
-    });
-  },
-  zigzag: () => (c, w, h, colour) => {
-    field(c, w, h, colour(0));
-    // A triangle wave with rounded turns, each edge a little after the last; a band stops half a light line short of
-    // each of its edges, measured square to the edge, so the line keeps its width on the slopes.
-    const p = h / 9, a = p * 1.3, period = p * 3.6, k = (2 * Math.PI) / period, line = p * 0.16, drift = 0.3;
-    const zig = (x: number, j: number) => j * p + a * (2 / Math.PI) * Math.asin(0.96 * Math.sin(k * x + j * drift));
-    const edge = (j: number, inset: number) => {
-      const points: Point[] = [];
-      for (let x = -period; x <= w + period; x += 3) {
-        const slope = (zig(x + 0.5, j) - zig(x - 0.5, j)), length = Math.hypot(1, slope);
-        points.push([x - (slope / length) * inset, zig(x, j) + inset / length]);
-      }
-      return points;
-    };
-    const first = Math.floor(random() * 5);
-    for (let j = -3; j * p < h + 3 * p; j++) polygon(c, [...edge(j, line / 2), ...edge(j + 1, -line / 2).reverse()], colour(1 + ((j + 64 + first) % 5)));
-  },
-  strips: () => (c, w, h, colour) => {
-    const width = h / 14;
-    for (let i = 0; i * width < w; i++) {
-      let y = -between(0, h * 0.4), last = -1;
-      while (y < h) {
-        const length = h * between(0.08, 0.55);
-        let pick = Math.floor(random() * 6);
-        if (pick === last) pick = (pick + 1) % 6;
-        c.fillStyle = colour(pick);
-        c.fillRect(i * width, y, width + 0.5, length + 0.5);
-        last = pick;
-        y += length;
-      }
-    }
-  },
+/** The points of y = f(x) from x0 to x1. */
+const curve = (f: (x: number) => number, x0: number, x1: number, step: number): Point[] => {
+  const points: Point[] = [];
+  for (let x = x0; x < x1 + step; x += step) points.push([x, f(x)]);
+  return points;
 };
-
-/** The orange peel's grid from (x0, y0): a colour per cell, then a light lens on each edge between two cells, so
- *  what is left of each cell is a four-point star. */
-function peel(c: Pen, x0: number, y0: number, w: number, h: number, t: number, cell: (i: number, j: number) => string, light: string) {
-  const r = t / Math.SQRT2, q = Math.PI / 4;
-  const cols = Math.ceil(w / t) + 1, rows = Math.ceil(h / t) + 1;
-  for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) { c.fillStyle = cell(i, j); c.fillRect(x0 + i * t, y0 + j * t, t + 0.5, t + 0.5); }
+/**
+ * Four-point stars on a diamond lattice, a apart: one at each (i·a, j·a) with i + j even, in its own colour, and a light
+ * lens on each side of each, bulging `bulge` of the side's length, so the light shows as circles crossing.
+ */
+function diamonds(c: Pen, uw: number, uh: number, a: number, colourAt: (i: number, j: number) => string, light: string, bulge: number) {
+  const cols = Math.round(uw / a), rows = Math.round(uh / a);
+  for (let i = -1; i <= cols + 1; i++) for (let j = -1; j <= rows + 1; j++) {
+    if (wrap(i + j, 2)) continue;
+    const x = i * a, y = j * a;
+    polygon(c, [[x, y - a], [x + a, y], [x, y + a], [x - a, y]], colourAt(i, j));
+  }
+  // Every lens on a drawn star's sides, those past the edges too, so a repeated copy draws only whole stars.
   c.fillStyle = light;
-  for (let i = 0; i <= cols; i++) for (let j = 0; j <= rows; j++) {
-    const x = x0 + i * t, y = y0 + j * t;
-    c.beginPath();
-    c.arc(x - t / 2, y + t / 2, r, -q, q);
-    c.arc(x + t / 2, y + t / 2, r, 3 * q, 5 * q);
-    c.closePath();
-    c.fill();
-    c.beginPath();
-    c.arc(x + t / 2, y - t / 2, r, q, 3 * q);
-    c.arc(x + t / 2, y + t / 2, r, 5 * q, 7 * q);
-    c.closePath();
-    c.fill();
+  for (let i = -2; i <= cols + 1; i++) for (let j = -2; j <= rows + 2; j++) {
+    if (!wrap(i + j, 2)) continue;
+    const x = i * a, y = j * a, b = a * Math.SQRT2 * bulge;
+    lens(c, [x, y], [x + a, y + a], b);
+    lens(c, [x, y], [x + a, y - a], b);
   }
 }
 
+export const sixtiesScenes: Record<Sixties, Scene> = {
+  loops: {
+    // Two columns, a half step apart, and one motif's height.
+    unit: h => { const p = h / 3.6; return [2 * p, 1.7 * p]; },
+    draw: (c, uw, uh, colour) => {
+      field(c, uw, uh, colour(0));
+      const p = uw / 2, period = uh, R = p * 0.44, o = p * 0.12;
+      const rings = [1, 0.79, 0.59, 0.4, 0.22].map((share, k) => [R * share, k + 1] as const);
+      const motifs: Point[] = [];
+      for (let row = -2; row <= 2; row++) for (let col = -1; col <= 2; col++) motifs.push([col * p + p / 2, row * period + (wrap(col, 2) ? period / 2 : 0)]);
+      const top = Math.min(...motifs.map(([, y]) => y)), bottom = Math.max(...motifs.map(([, y]) => y));
+      // Each motif is a 9: three quarters of its rings round, the right halves running down as stripes to the next
+      // motif and the left halves up to the last, each motif over the stripes with a border of the field.
+      for (const [r, k] of rings) {
+        c.fillStyle = colour(k);
+        // Only between two motifs both drawn, so each leg has a motif over each end.
+        for (const [x, y] of motifs) {
+          if (y + period <= bottom + 0.5) c.fillRect(x, y - 0.5, r, period + 1);
+          if (y - period >= top - 0.5) c.fillRect(x - r, y - period - 0.5, r, period + 1);
+        }
+      }
+      const pie = (x: number, y: number, r: number) => { c.beginPath(); c.moveTo(x, y); c.arc(x, y, r, Math.PI / 2, TAU); c.closePath(); c.fill(); };
+      for (const [x, y] of motifs) {
+        c.fillStyle = colour(0);
+        pie(x, y, R + o);
+        for (const [r, k] of rings) { c.fillStyle = colour(k); pie(x, y, r); }
+      }
+    },
+  },
+  lava: {
+    // Four columns (their four colours) and one bead's height.
+    unit: h => { const p = h / 7.9; return [4 * p, 1.8 * p]; },
+    draw: (c, uw, uh, colour) => {
+      field(c, uw, uh, colour(0));
+      const p = uw / 4, period = uh, a = p * 0.36, gap = p * 0.24;
+      // Rounder than a sine: the beads swell and narrow quickly, and stay full between.
+      const swell = (v: number) => Math.sign(v) * Math.abs(v) ** 0.6;
+      // The edge before column b: out of step with the next edge, so a column swells where its neighbours narrow.
+      const edge = (b: number): Point[] => {
+        const points: Point[] = [];
+        for (let y = -period / 2; y <= uh + period / 2; y += period / 48) points.push([b * p + (wrap(b, 2) ? -1 : 1) * a * swell(Math.sin((TAU * y) / period)), y]);
+        return points;
+      };
+      for (let i = -1; i <= 4; i++) polygon(c, [...offset(edge(i), gap / 2), ...offset(edge(i + 1), -gap / 2).reverse()], colour(1 + wrap(i, 4)));
+    },
+  },
+  liquid: {
+    draw: (c, w, h, colour) => {
+      const size = Math.hypot(w, h) * 1.2, step = h / 13, bands = Math.ceil(size / step);
+      const waves = Array.from({ length: 3 }, (_, m) => ({ a: (h * between(0.14, 0.22)) / (m + 1), k: (TAU * between(0.6, 1.4) * (m + 1)) / size, p: between(0, TAU), d: between(0.25, 0.6) }));
+      // Two sideways pulls, so the bands fold back on themselves into curls.
+      const warps = [0, 1].map(m => ({ a: (h * between(0.18, 0.24)) / (m + 1), k: (TAU * between(0.8, 1.3) * (m + 1)) / size, p: between(0, TAU) }));
+      const order = [1, 5, 4, 3, 2];
+      c.save();
+      c.translate(w / 2, h / 2);
+      c.rotate(between(-0.5, 0.5));
+      c.translate(-size / 2, -size / 2);
+      field(c, size, size, colour(order[bands % 5]!));
+      // From the bottom up, each band fills all above its lower edge, so each shows between two edges.
+      for (let j = bands - 1; j >= 0; j--) {
+        const edge: Point[] = [];
+        for (let t = -size * 0.15; t <= size * 1.15; t += size / 220) {
+          const y = (j + 1) * step + waves.reduce((sum, { a, k, p, d }) => sum + a * Math.sin(k * t + p + j * d), 0);
+          edge.push([t + warps.reduce((sum, { a, k, p }) => sum + a * Math.sin(k * y + p), 0), y]);
+        }
+        polygon(c, [...edge, [edge.at(-1)![0], -size], [edge[0]![0], -size]], colour(order[j % 5]!));
+      }
+      c.restore();
+    },
+  },
+  clover: {
+    // One flower: two cells by two.
+    unit: h => [h / 4, h / 4],
+    draw: (c, uw, uh, colour) => {
+      field(c, uw, uh, colour(1));
+      const s = uw / 2, gap = s * 0.035, inner = s - 2 * gap, round = inner * 0.8;
+      c.fillStyle = colour(0);
+      // Hearts and stars take turns at the cells' corners: a petal is sharp at its two hearts, round at its two stars.
+      for (let i = -1; i <= 2; i++) for (let j = -1; j <= 2; j++) corners(c, i * s + gap, j * s + gap, inner, wrap(i + j, 2) ? [round, 0, round, 0] : [0, round, 0, round]);
+    },
+  },
+  halfmoons: {
+    // Four cells by four, each turned and coloured at random.
+    unit: h => [h, h],
+    draw: (c, uw, uh, colour) => {
+      field(c, uw, uh, colour(0));
+      const n = 4, t = uw / n, gap = t * 0.035, split = t * 0.02, inner = t - 2 * gap, mid = inner / 2, depth = (inner - split) / 2;
+      // A half-disc as wide as the cell and as deep as half of it, its flat side at (0, y), its dome upward.
+      const half = (y: number, fill: string) => { c.fillStyle = fill; c.beginPath(); c.ellipse(0, y, mid, depth, 0, Math.PI, TAU); c.closePath(); c.fill(); };
+      const cells = Array.from({ length: n * n }, () => ({ way: pick(4), a: colour(1 + pick(5)), b: colour(1 + pick(5)) }));
+      // A cell past each edge too, the one the tile has at the other edge.
+      for (let i = -1; i <= n; i++) for (let j = -1; j <= n; j++) {
+        const { way, a, b } = cells[wrap(i, n) * n + wrap(j, n)]!;
+        // Two half-discs, each filling its half of the cell, turned the same way, one of four.
+        c.save();
+        c.translate(i * t + gap + mid, j * t + gap + mid);
+        c.rotate((way * Math.PI) / 2);
+        half(-split / 2, a);
+        half(mid, b);
+        c.restore();
+      }
+    },
+  },
+  rainbow: {
+    draw: (c, w, h, colour) => {
+      field(c, w, h, colour(0));
+      const jitter = (v: number) => v + between(-0.008, 0.008);
+      const keys: Point[] = [[-0.12, 1.25], [0.04, 0.72], [0.2, 0.46], [0.42, 0.47], [0.62, 0.62], [0.76, 0.72], [0.805, 0.5], [0.8, 0.16], [0.84, 0.07], [0.91, 0.17], [1.08, 0.52]]
+        .map(([x, y]) => [jitter(x!) * w, jitter(y!) * h] as Point);
+      const line = through(keys, 30);
+      const lengths = line.map((_, i) => (i ? Math.hypot(line[i]![0] - line[i - 1]![0], line[i]![1] - line[i - 1]![1]) : 0));
+      const total = lengths.reduce((a, b) => a + b, 0);
+      let run = 0;
+      const widths = line.map((_, i) => { run += lengths[i]!; return h * (0.05 + 0.85 * (1 - run / total) ** 1.7); });
+      const normals = offset(line, 1).map((q, i) => [q[0] - line[i]![0], q[1] - line[i]![1]] as Point);
+      const bands = 5;
+      for (let k = 0; k < bands; k++) {
+        const outer: Point[] = [], inner: Point[] = [];
+        line.forEach((p, i) => {
+          const width = widths[i]!, n = normals[i]!, from = -width / 2 + (k * width) / bands, to = from + width / bands + 0.4;
+          outer.push([p[0] - n[0] * from, p[1] - n[1] * from]);
+          inner.push([p[0] - n[0] * to, p[1] - n[1] * to]);
+        });
+        polygon(c, [...outer, ...inner.reverse()], colour(1 + k));
+      }
+    },
+  },
+  mesh: {
+    // Ten cells by eight; the warp repeats with the tile.
+    unit: h => { const s = h / 7.6; return [10 * s, 8 * s]; },
+    draw: (c, uw, uh, colour) => {
+      field(c, uw, uh, colour(0));
+      const cols = 10, rows = 8, s = uw / cols, line = Math.max(0.6, s * 0.02), kx = TAU / uw, ky = TAU / uh;
+      const ph = Array.from({ length: 4 }, () => between(0, TAU));
+      // A squeeze along each axis (the grid crowds and opens) and a gentle sway across it.
+      const at = (i: number, j: number): Point => {
+        const x = i * s, y = j * s;
+        return [x + (0.38 / (2 * kx)) * Math.sin(2 * kx * x + ph[0]!) + s * 0.3 * Math.sin(ky * y + ph[1]!), y + (0.38 / (2 * ky)) * Math.sin(2 * ky * y + ph[2]!) + s * 0.3 * Math.sin(kx * x + ph[3]!)];
+      };
+      const fine = 4;
+      for (let j = -1; j <= rows + 1; j++) {
+        const points: Point[] = [];
+        for (let i = -1 * fine; i <= (cols + 1) * fine; i++) points.push(at(i / fine, j));
+        polygon(c, [...offset(points, line / 2), ...offset(points, -line / 2).reverse()], colour(5));
+      }
+      for (let i = -1; i <= cols + 1; i++) {
+        const points: Point[] = [];
+        for (let j = -1 * fine; j <= (rows + 1) * fine; j++) points.push(at(i, j / fine));
+        polygon(c, [...offset(points, line / 2), ...offset(points, -line / 2).reverse()], colour(5));
+      }
+      const starred = Array.from({ length: cols * rows }, () => random() < 0.5);
+      c.fillStyle = colour(2);
+      for (let i = -1; i <= cols + 1; i++) for (let j = -1; j <= rows + 1; j++) if (starred[wrap(i, cols) * rows + wrap(j, rows)]) { const [x, y] = at(i, j); star(c, x, y, s * 0.21, 0.05); }
+    },
+  },
+  peel: {
+    // Eight stars by eight, coloured at random, no two neighbours alike.
+    unit: h => [h, h],
+    draw: (c, uw, uh, colour) => {
+      const n = 4, rows = 2 * n, grid: number[] = [];
+      for (let j = 0; j < rows; j++) for (let m = 0; m < n; m++) {
+        const above = wrap(j - 1, rows) * n, near = [m ? grid[j * n + m - 1] : undefined, ...[-1, 0, 1].map(d => grid[above + wrap(m + d, n)])];
+        let k = 1 + pick(5);
+        for (let tries = 0; tries < 5 && near.includes(k); tries++) k = 1 + (k % 5);
+        grid.push(k);
+      }
+      diamonds(c, uw, uh, uw / (2 * n), (i, j) => colour(grid[wrap(j, rows) * n + wrap(Math.floor(i / 2), n)]!), colour(0), 0.2);
+    },
+  },
+  stars: {
+    // Two stars by two, each colour twice.
+    unit: h => [h / 2, h / 2],
+    draw: (c, uw, uh, colour) => diamonds(c, uw, uh, uw / 4, (i, j) => colour(1 + wrap((i + j) / 2, 2)), colour(0), 0.19),
+  },
+  weave: {
+    // One leaf long and four rows: each row's leaves a quarter of a leaf before the last's.
+    unit: h => { const p = h / 11.5; return [4 * p, 4 * p]; },
+    draw: (c, uw, uh, colour) => {
+      field(c, uw, uh, colour(0));
+      const p = uh / 4, k = TAU / uw, shift = -Math.PI / 2, d = p * 0.62, a = d / (2 * Math.sin(Math.abs(shift) / 2));
+      // A row's leaves lie between its top edge and its bottom edge a quarter wave on: the two meet once a wave,
+      // where one leaf ends and the next begins. The light ribbon below keeps its width.
+      for (let j = -2; j <= 5; j++) {
+        const top = curve(x => j * p + a * Math.sin(k * x + j * shift), -uw, 2 * uw, uw / 48);
+        const bottom = curve(x => j * p + d + a * Math.sin(k * x + (j + 1) * shift), -uw, 2 * uw, uw / 48);
+        polygon(c, [...top, ...bottom.reverse()], colour(1 + wrap(j, 4)));
+      }
+    },
+  },
+  brackets: {
+    // One bracket wide and two rows.
+    unit: h => { const P = h / 4; return [P, 2 * 0.476 * P]; },
+    draw: (c, uw, uh, colour) => {
+      field(c, uw, uh, colour(0));
+      const P = uw, u = P * 0.905, r = P * 0.38, s = P * 0.095, rise = uh / 2;
+      const bracket = (x: number, y: number, width: number, height: number, thick: number, fill: string) => {
+        c.fillStyle = fill;
+        c.fillRect(x, y, thick, height);
+        c.fillRect(x + width - thick, y, thick, height);
+        c.fillRect(x, y + height - thick, width, thick);
+      };
+      for (let j = -1; j <= 2; j++) for (let i = -1; i <= 1; i++) {
+        const x = i * P + (wrap(j, 2) ? P / 2 : 0), y = j * rise, inset = s + P * 0.095;
+        bracket(x, y, u, r, s, colour(1));
+        bracket(x + inset, y, u - 2 * inset, P * 0.22, P * 0.11, colour(2));
+      }
+    },
+  },
+  hex: {
+    // One hexagon wide and two rows.
+    unit: h => { const R = h / 8.8, across = Math.sqrt(3) * R + R * 0.42; return [across, across * Math.sqrt(3)]; },
+    draw: (c, uw, uh, colour) => {
+      field(c, uw, uh, colour(0));
+      const across = uw, down = uh / 2, R = across / (Math.sqrt(3) + 0.42);
+      const hexagon = (x: number, y: number, radius: number, fill: string) => polygon(c, Array.from({ length: 6 }, (_, n) => {
+        const angle = Math.PI / 6 + (n * Math.PI) / 3;
+        return [x + radius * Math.cos(angle), y + radius * Math.sin(angle)] as Point;
+      }), fill);
+      for (let j = -1; j <= 2; j++) for (let i = -1; i <= 1; i++) {
+        const x = i * across + (wrap(j, 2) ? across / 2 : 0), y = j * down;
+        hexagon(x, y, R, colour(2));
+        hexagon(x, y, R * 0.8, colour(1));
+        disc(c, x, y, R * 0.27, colour(0));
+        disc(c, x + across / 2, y, R * 0.11, colour(3));
+      }
+    },
+  },
+  groove: {
+    // Twenty-five bands (five rounds of the five colours) and a long stretch across; the flow repeats with the tile.
+    unit: h => { const p = h / 17; return [2.2 * h, 25 * p]; },
+    draw: (c, uw, uh, colour) => {
+      const bands = 25, p = uh / bands;
+      const terms = ([[1, 0, 1.6], [2, 0, 0.8], [4, 0, 0.3], [3, 1, 0.6], [1, 1, 1.3], [2, 1, 0.7]] as const).map(([nx, ny, a]) => ({ nx, ny, a: p * a * between(0.8, 1.2), phase: between(0, TAU) }));
+      const at = (x: number, y: number) => y + terms.reduce((sum, t) => sum + t.a * Math.sin(TAU * ((t.nx * x) / uw + (t.ny * y) / uh) + t.phase), 0);
+      for (let j = -4; j <= bands + 4; j++) {
+        const top = curve(x => at(x, j * p), -8, uw + 8, uw / 200), bottom = curve(x => at(x, (j + 1) * p), -8, uw + 8, uw / 200);
+        polygon(c, [...top, ...bottom.reverse()], colour(1 + wrap(j, 5)));
+      }
+    },
+  },
+  boxes: {
+    // Four cells by four: big and small boxes take turns, the rings at random.
+    unit: h => [(h / 3.8) * 4, (h / 3.8) * 4],
+    draw: (c, uw, uh, colour) => {
+      field(c, uw, uh, colour(0));
+      const n = 4, cell = uw / n, gap = cell * 0.012, shares = [1, 0.8, 0.6, 0.36];
+      const bigRings = [[2, 1, 3, 0], [1, 2, 3, 0]] as const;
+      const smallRings = [[3, 1, 2, 0], [2, 1, 3, 0], [1, 2, 3, 0], [3, 2, 1, 0]] as const;
+      const choices = Array.from({ length: n * n }, () => ({ big: bigRings[pick(2)]!, small: [0, 1, 2, 3].map(() => smallRings[pick(4)]!) }));
+      const boxes: { x: number; y: number; size: number; rings: readonly number[] }[] = [];
+      // A cell past each edge too, the one the tile has at the other edge.
+      for (let i = -1; i <= n; i++) for (let j = -1; j <= n; j++) {
+        const x = i * cell, y = j * cell, { big, small: smalls } = choices[wrap(i, n) * n + wrap(j, n)]!;
+        if (wrap(i + j, 2) === 0) boxes.push({ x: x + gap, y: y + gap, size: cell - 2 * gap, rings: big });
+        else ([[0, 0], [1, 0], [0, 1], [1, 1]] as const).forEach(([dx, dy], q) => {
+          const small = cell / 2;
+          boxes.push({ x: x + dx * small + gap, y: y + dy * small + gap, size: small - 2 * gap, rings: smalls[q]! });
+        });
+      }
+      // Ring by ring across the tile: the boxes never overlap, and each colour's run stays together.
+      shares.forEach((share, k) => {
+        for (const { x, y, size, rings } of boxes) {
+          const inner = size * share, at = (size - inner) / 2;
+          c.fillStyle = colour(rings[k]!);
+          c.beginPath();
+          c.roundRect(x + at, y + at, inner, inner, inner * 0.32);
+          c.fill();
+        }
+      });
+    },
+  },
+  zigzag: {
+    // Five columns and fifteen teeth: the columns lean, so that after fifteen teeth each has moved over five columns.
+    unit: h => [h, (15 * h) / 9],
+    draw: (c, uw, uh, colour) => {
+      field(c, uw, uh, colour(0));
+      const p = uw / 5, lambda = uh / 15, lean = uw / uh, a = p * 0.55, line = lambda * 0.12;
+      // The lines run down the tile, leaning right and swinging far to each side: a zigzag with straight runs and
+      // rounded turns. Each column between two lines keeps one colour.
+      const round = Math.asin(0.92);
+      const swing = (y: number) => Math.asin(0.92 * Math.cos((TAU * y) / lambda)) / round;
+      const down = (x0: number): Point[] => {
+        const points: Point[] = [];
+        for (let y = -lambda; y <= uh + lambda + 1e-6; y += lambda / 12) points.push([x0 + lean * y + a * swing(y), y]);
+        return points;
+      };
+      for (let j = -7; j <= 5; j++) {
+        const left = offset(down(j * p), line / 2), right = offset(down((j + 1) * p), -line / 2);
+        polygon(c, [...left, ...right.reverse()], colour(1 + wrap(j, 5)));
+      }
+    },
+  },
+  strips: {
+    // Sixteen columns, each cut into pieces that wrap from the tile's foot to its head.
+    unit: h => [(h / 20) * 16, h],
+    draw: (c, uw, uh, colour) => {
+      const n = 16, width = uw / n;
+      type Piece = { from: number; to: number; k: number };
+      const columns: Piece[][] = [];
+      // The colour the column before has at height y, to keep two neighbours from sharing one.
+      const beside = (y: number) => columns.at(-1)?.find(({ from, to }) => wrap(y - from, uh) < to - from)?.k;
+      for (let i = 0; i < n; i++) {
+        const lengths: number[] = [];
+        for (let sum = 0; sum < uh * 0.85; ) { const length = uh * between(0.18, 0.5); lengths.push(length); sum += length; }
+        const scale = uh / lengths.reduce((a, b) => a + b, 0);
+        let y = between(0, uh), last = -1;
+        const pieces: Piece[] = [];
+        for (const length of lengths) {
+          const size = length * scale;
+          let k = pick(6);
+          for (let tries = 0; tries < 6 && (k === last || k === beside(y + size / 2)); tries++) k = (k + 1) % 6;
+          pieces.push({ from: wrap(y, uh), to: wrap(y, uh) + size, k });
+          last = k;
+          y += size;
+        }
+        columns.push(pieces);
+      }
+      // The first column again after the last, and each piece a tile above and below, so the tile's edges wrap.
+      for (let i = 0; i <= n; i++) for (const { from, to, k } of columns[i % n]!) for (const copy of [-uh, 0, uh]) {
+        c.fillStyle = colour(k);
+        c.fillRect(i * width, from + copy, width + 0.5, to - from + 0.5);
+      }
+    },
+  },
+};
+
+/** Whether a kind repeats: one tile, drawn once and repeated. */
+export const sixtiesRepeats = (kind: string): boolean => Boolean(sixtiesScenes[kind as Sixties]?.unit);
 
 /** A tile's kind, colours and seed, from its attributes. */
 function settings(read: (name: string) => string | undefined) {
@@ -450,14 +557,19 @@ function settings(read: (name: string) => string | undefined) {
 
 /**
  * A Sixties pattern as an SVG, for a tile about width × height pixels: the server's drawing of a page's header tile,
- * there at first paint (src/server/pattern-render.ts). Theme colours are CSS variables, so the mode recolours it.
+ * there at first paint (src/server/pattern-render.ts). Theme colours are CSS variables, so the mode recolours it. A
+ * repeating kind is one <pattern> tile, filling the drawing.
  */
 export function sixtiesSvg(read: (name: string) => string | undefined, width: number, height: number): string {
   const { scene, fixed, retro, roles, seed, zoom } = settings(read);
+  const { unit, draw } = sixtiesScenes[scene];
   random = source(seed);
   const pen = new SvgPen(width, height);
   zoomPen(pen, width, height, zoom);
-  sixtiesScenes[scene]()(pen, width, height, index => `var(--c${index})`);
+  const colourOf = (index: number) => `var(--c${index})`;
+  // The tile's size on the SVG's grid of tenths, so what one copy draws past its edge meets the next copy exactly.
+  if (unit) { const [uw, uh] = unit(height).map(size => Math.round(size * 10) / 10) as [number, number]; pen.repeat(uw, uh, tile => draw(tile, uw, uh, colourOf)); }
+  else draw(pen, width, height, colourOf);
   const dark = fixed && retro ? darkPalette(fixed) : null;
   const colours = fixed ? fixed.map((colour, index) => dark ? modeColour(colour, dark[index]!) : colour) : roles!.map(roleColour);
   return pen.svg(colours.map((colour, index) => `--c${index}:${colour}`).join(';'));
@@ -465,7 +577,8 @@ export function sixtiesSvg(read: (name: string) => string | undefined, width: nu
 
 /**
  * Draws a Sixties pattern on a canvas in the tile: the browser's way, quick however many tiles a page has. Drawn again
- * at its size, and in the theme's colours when they change. Returns a cleanup.
+ * at its size, and in the theme's colours when they change. A repeating kind draws its tile once, on a canvas of its
+ * own, and fills the tile with it. Returns a cleanup.
  */
 export function drawSixties(tile: HTMLElement, read: (name: string) => string | undefined): () => void {
   const canvas = document.createElement('canvas');
@@ -475,6 +588,7 @@ export function drawSixties(tile: HTMLElement, read: (name: string) => string | 
   const context = canvas.getContext('2d');
   if (!context) return () => canvas.remove();
   const { scene, fixed, retro, roles, seed, zoom } = settings(read);
+  const { unit, draw } = sixtiesScenes[scene];
   let size = { width: 0, height: 0 }, colours: string[] = [];
   const readColours = () => {
     const style = getComputedStyle(tile);
@@ -491,7 +605,20 @@ export function drawSixties(tile: HTMLElement, read: (name: string) => string | 
     context.setTransform(scale, 0, 0, scale, 0, 0);
     random = source(seed);
     zoomPen(context as unknown as Pen, width, height, zoom);
-    sixtiesScenes[scene]()(context as unknown as Pen, width, height, index => colours[index] ?? '#888');
+    const colourOf = (index: number) => colours[index] ?? '#888';
+    if (!unit) { draw(context as unknown as Pen, width, height, colourOf); return; }
+    const [uw, uh] = unit(height);
+    const piece = document.createElement('canvas');
+    piece.width = Math.max(1, Math.round(uw * scale * zoom)); piece.height = Math.max(1, Math.round(uh * scale * zoom));
+    const pieceContext = piece.getContext('2d');
+    if (!pieceContext) return;
+    pieceContext.setTransform(piece.width / uw, 0, 0, piece.height / uh, 0, 0);
+    draw(pieceContext as unknown as Pen, uw, uh, colourOf);
+    const repeat = context.createPattern(piece, 'repeat');
+    if (!repeat) return;
+    repeat.setTransform(new DOMMatrix().scale(uw / piece.width, uh / piece.height));
+    context.fillStyle = repeat;
+    context.fillRect(0, 0, width, height);
   };
   const resize = new ResizeObserver(([entry]) => {
     if (!entry) return;
