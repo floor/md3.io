@@ -280,3 +280,5 @@
 /get-started/upgrading/
 /core/layout/
 /core/architecture/web-components/
+/core/layout/breakpoints/
+/core/layout/grids-spacing/
