@@ -237,6 +237,8 @@ meaning. In short:
 
 ## What 3.23 brings
 
+The work is tracked in [#2140](https://github.com/floor/material/issues/2140). Where it goes next is on material's [roadmap](https://github.com/floor/material/issues/1514).
+
 | Change | What it is |
 |---|---|
 | Spacing tokens | `--mtrl-space-0` to `--mtrl-space-900` and `v.space()`, on M3's scale |

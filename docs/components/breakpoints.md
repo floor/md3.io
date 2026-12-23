@@ -234,6 +234,8 @@ and not too close to the bottom edge either. This is a choice in your layout: no
 
 ## What 3.23 brings
 
+The work is tracked in [#2139](https://github.com/floor/material/issues/2139). Where it goes next is on material's [roadmap](https://github.com/floor/material/issues/1514).
+
 | Change | What it is |
 |---|---|
 | The 600px fix | The dialog, the top app bar and the extended FAB took their compact form in a window exactly 600px wide. From 3.23 they take their medium form there. |
