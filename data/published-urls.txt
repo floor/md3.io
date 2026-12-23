@@ -288,3 +288,4 @@
 /core/frameworks/solid/
 /core/frameworks/svelte/
 /core/frameworks/vue/
+/core/accessibility/
