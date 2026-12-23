@@ -49,6 +49,34 @@ export const RETRO: Record<string, Palette> = {
   coast: ['#fff6ea', '#1d4673', '#e36459', '#f3a7a1', '#fbd0a6', '#5ea896'],
   strips: ['#fbe8c8', '#6cc0c0', '#7a4a3a', '#e96f53', '#ee8a5f', '#f6cb7c'],
 };
+const hsl = (hex: string): [number, number, number] => {
+  const [r, g, b] = [1, 3, 5].map(at => parseInt(hex.slice(at, at + 2), 16) / 255) as [number, number, number];
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, d = max - min;
+  const s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+  return [d === 0 ? 0 : max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4, s, l];
+};
+const hex = ([h, s, l]: [number, number, number]) => {
+  const C = (1 - Math.abs(2 * l - 1)) * s, X = C * (1 - Math.abs((h % 2) - 1)), m = l - C / 2;
+  const rgb = h < 1 ? [C, X, 0] : h < 2 ? [X, C, 0] : h < 3 ? [0, C, X] : h < 4 ? [0, X, C] : h < 5 ? [X, 0, C] : [C, 0, X];
+  return `#${rgb.map(v => Math.round((v + m) * 255).toString(16).padStart(2, '0')).join('')}`;
+};
+/**
+ * A period palette's twin for a dark page (the owner, 2026-12-23: the same images in light and dark, "shall we
+ * adapt?"). A light field turns dark: its creams become a deep tone of their own hue and its darkest colours a light
+ * one, so what stood out still does; the other colours darken a little and calm, so they do not glare. A palette whose
+ * field is already dark stays as it is.
+ */
+export function darkPalette(palette: readonly string[]): string[] {
+  if (hsl(palette[0]!)[2] <= 0.8) return [...palette];
+  return palette.map(colour => {
+    const [h, s, l] = hsl(colour);
+    return l > 0.8 ? hex([h, Math.min(s, 0.45), 0.13]) : l < 0.3 ? hex([h, Math.min(s, 0.35), 0.82]) : hex([h, s * 0.9, l * 0.86]);
+  });
+}
+// A period colour as CSS: itself on a light page, its dark twin on a dark one, chosen by --mtrl-pattern-light (1 under
+// data-theme-mode="light", 0 otherwise; site.css), so a server-drawn header follows the mode with no script.
+const modeColour = (light: string, dark: string) =>
+  dark === light ? light : `color-mix(in srgb, ${light} calc(var(--mtrl-pattern-light, 0) * 100%), ${dark})`;
 // Each kind's own palette when none is asked.
 const OWN: Record<Sixties, string> = {
   loops: 'sunset', lava: 'seaside', liquid: 'groovy', clover: 'tangerine', halfmoons: 'sunset', rainbow: 'seaside', mesh: 'seaside', peel: 'pastel',
@@ -425,12 +453,13 @@ function settings(read: (name: string) => string | undefined) {
  * there at first paint (src/server/pattern-render.ts). Theme colours are CSS variables, so the mode recolours it.
  */
 export function sixtiesSvg(read: (name: string) => string | undefined, width: number, height: number): string {
-  const { scene, fixed, roles, seed, zoom } = settings(read);
+  const { scene, fixed, retro, roles, seed, zoom } = settings(read);
   random = source(seed);
   const pen = new SvgPen(width, height);
   zoomPen(pen, width, height, zoom);
   sixtiesScenes[scene]()(pen, width, height, index => `var(--c${index})`);
-  const colours = fixed ?? roles!.map(roleColour);
+  const dark = fixed && retro ? darkPalette(fixed) : null;
+  const colours = fixed ? fixed.map((colour, index) => dark ? modeColour(colour, dark[index]!) : colour) : roles!.map(roleColour);
   return pen.svg(colours.map((colour, index) => `--c${index}:${colour}`).join(';'));
 }
 
@@ -445,13 +474,13 @@ export function drawSixties(tile: HTMLElement, read: (name: string) => string | 
   tile.prepend(canvas);
   const context = canvas.getContext('2d');
   if (!context) return () => canvas.remove();
-  const { scene, fixed, roles, seed, zoom } = settings(read);
+  const { scene, fixed, retro, roles, seed, zoom } = settings(read);
   let size = { width: 0, height: 0 }, colours: string[] = [];
   const readColours = () => {
     const style = getComputedStyle(tile);
     const value = (name: string) => style.getPropertyValue(`--mtrl-sys-color-${name}`).trim();
     const light = luminance(context, value('surface')) > 0.5;
-    if (fixed) { colours = [...fixed]; return; }
+    if (fixed) { colours = retro && !light ? darkPalette(fixed) : [...fixed]; return; }
     colours = roles!.map(names => names.split('|').map((name, index) => value(index === 0 && light ? mirror(name) : name)).find(Boolean) || '#888');
   };
   const paint = () => {
