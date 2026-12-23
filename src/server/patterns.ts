@@ -101,7 +101,7 @@ export const PATTERN_GROUPS: Group[] = [
     m3('split', 'Split', 'Two halves: a tall oval, and a vase between two knobs.'),
     m3('beads', 'Beads', 'Three large lobes pinched together, then a string of small beads.'),
   ] },
-  { slug: 'sixties', title: 'Sixties', summary: 'Our own patterns in the manner of the sixties and seventies: loops, lava, liquid bands, clover tiles, half-moons, a rainbow, a soft mesh and orange peel, in the period\'s colours or the theme\'s.', sample: { shape: 'loops' }, subgroups: [
+  { slug: 'sixties', title: 'Sixties', summary: 'Our own patterns in the manner of the sixties and seventies: loops, lava, bands, tiles, stars, brackets, hexagons, zigzags and strips, in the period\'s colours or the theme\'s.', sample: { shape: 'loops' }, subgroups: [
     sixties('loops', 'Loops', 'Nested striped arches, the columns a half step apart, each row over the legs of the last.'),
     sixties('lava', 'Lava', 'Columns that swell and narrow, each out of step with the next, an even gap between them.'),
     sixties('liquid', 'Liquid', 'Broad bands flowing across the tile, pinching and swelling.'),
@@ -110,6 +110,14 @@ export const PATTERN_GROUPS: Group[] = [
     sixties('rainbow', 'Rainbow', 'One band of stripes sweeping across the field, narrowing as it goes.'),
     sixties('mesh', 'Mesh', 'A softly warped grid, a four-point star at most of its crossings.'),
     sixties('peel', 'Orange peel', 'Overlapping circles: light lenses between coloured four-point stars.'),
+    sixties('stars', 'Stars', 'The orange peel turned an eighth: upright stars in two colours, taking turns.'),
+    sixties('weave', 'Weave', 'Rows of wave-shaped leaves, each row\'s crests a quarter step after the last\'s.'),
+    sixties('brackets', 'Brackets', 'Thick open brackets, a smaller one in each, the rows a half step apart.'),
+    sixties('hex', 'Hex', 'Ringed hexagons with a dot at the heart, a small light dot between each two.'),
+    sixties('groove', 'Groove', 'Many thin bands flowing across together, crowding and parting.'),
+    sixties('boxes', 'Boxes', 'Rounded squares in rings: one large where four small ones sit in the next cell.'),
+    sixties('zigzag', 'Zigzag', 'Zigzag bands with rounded turns, a light line between, each a little after the last.'),
+    sixties('strips', 'Strips', 'Narrow columns cut into pieces of random lengths.'),
   ] },
   { slug: 'abstract', title: '3D Abstract', summary: 'Abstract sculptures in three dimensions that fill the tile: translucent veils, a vortex of slats, contour layers, paper craft, chrome folds, marble and more; in the theme\'s colours, a colour set, or black and white.', sample: { shape: 'lattice', colors: 'colorful', palette: 'black' }, subgroups: [
     sculpture('veils', 'Veils', 'Translucent ribbons fanned out, bending as they go, deeper in colour away from their bright edges.'),

@@ -12,7 +12,15 @@
 //              "rainbow"    one band of stripes sweeping across the field, narrowing as it goes
 //              "mesh"       a softly warped grid, a four-point star at most of its crossings
 //              "peel"       overlapping circles: light lenses between coloured four-point stars
-//   data-palette="sunset|seaside|groovy|pastel|tangerine" a fixed set of the period's colours (RETRO), the same
+//              "stars"      the same circles turned an eighth: upright stars of two colours, each next to the other
+//              "weave"      rows of wave-shaped leaves, each row's crests a quarter step after the last's
+//              "brackets"   thick open brackets, a smaller one in each, the rows a half step apart
+//              "hex"        ringed hexagons with a dot at the heart, a small light dot between each two
+//              "groove"     many thin bands flowing across together, crowding and parting
+//              "boxes"      rounded squares in rings, one large where four small ones sit in the next cell
+//              "zigzag"     zigzag bands with rounded turns, a light line between, each a little after the last
+//              "strips"     narrow columns cut into pieces of random lengths
+//   data-palette="sunset|seaside|groovy|pastel|tangerine|ember|melon|rust|cocoa|mint|tv|coast|strips" a fixed set of the period's colours (RETRO), the same
 //                whatever the theme; "a|b|c|d" the theme's roles (m3.ts's PALETTES); with data-colors="colorful",
 //                one of the M3 Design group's bold sets (COLORFUL)
 import { COLORFUL, luminance, mirror, PALETTES, roleColour } from './m3';
@@ -20,7 +28,7 @@ import { patternScale, source } from './waves';
 import { SvgPen, zoomPen, type Pen } from './pen';
 import { watchTheme } from '../theme/theme-watch';
 
-export const SIXTIES = ['loops', 'lava', 'liquid', 'clover', 'halfmoons', 'rainbow', 'mesh', 'peel'] as const;
+export const SIXTIES = ['loops', 'lava', 'liquid', 'clover', 'halfmoons', 'rainbow', 'mesh', 'peel', 'stars', 'weave', 'brackets', 'hex', 'groove', 'boxes', 'zigzag', 'strips'] as const;
 export type Sixties = (typeof SIXTIES)[number];
 type Palette = readonly [string, string, string, string, string, string];
 
@@ -32,10 +40,19 @@ export const RETRO: Record<string, Palette> = {
   groovy: ['#eeaacb', '#f2632a', '#8f80e0', '#d4de91', '#c9692a', '#f0907d'],
   pastel: ['#f4efe9', '#f6ab92', '#e4b35b', '#bdd9d3', '#9faab5', '#f2c6bb'],
   tangerine: ['#fff7ec', '#f29a3a', '#e5772d', '#c4502a', '#f7c25a', '#8a3a1c'],
+  ember: ['#f6ede3', '#e8873f', '#e05f3b', '#f2a65a', '#c94a2c', '#f7c27a'],
+  melon: ['#fde3b0', '#e8909a', '#e0806a', '#f2a03d', '#e28a52', '#f0b860'],
+  rust: ['#f0e7d6', '#e2572c', '#383838', '#c9461f', '#5a5a5a', '#f08a4b'],
+  cocoa: ['#4a3428', '#e2612d', '#f0a22a', '#f6ecd8', '#c94f24', '#f5c05a'],
+  mint: ['#f5ecdb', '#e2622f', '#f5c242', '#f5ecdb', '#eda06a', '#a9dcc9'],
+  tv: ['#f3ecdc', '#f27b2c', '#f3a33c', '#6b2a14', '#f6b04f', '#e86a24'],
+  coast: ['#fff6ea', '#1d4673', '#e36459', '#f3a7a1', '#fbd0a6', '#5ea896'],
+  strips: ['#fbe8c8', '#6cc0c0', '#7a4a3a', '#e96f53', '#ee8a5f', '#f6cb7c'],
 };
 // Each kind's own palette when none is asked.
 const OWN: Record<Sixties, string> = {
   loops: 'sunset', lava: 'seaside', liquid: 'groovy', clover: 'tangerine', halfmoons: 'sunset', rainbow: 'seaside', mesh: 'seaside', peel: 'pastel',
+  stars: 'ember', weave: 'melon', brackets: 'rust', hex: 'cocoa', groove: 'mint', boxes: 'tv', zigzag: 'coast', strips: 'strips',
 };
 
 type Colour = (index: number) => string;
@@ -245,27 +262,145 @@ export const sixtiesScenes: Record<Sixties, () => Draw> = {
     c.fillStyle = colour(2);
     for (let i = -1; i <= cols; i++) for (let j = -1; j <= rows; j++) if (random() > 0.15) { const [x, y] = at(i, j); star(c, x, y, s * 0.16); }
   },
-  peel: () => (c, w, h, colour) => {
-    const t = h / 3.4, r = t / Math.SQRT2, q = Math.PI / 4;
-    const cols = Math.ceil(w / t) + 1, rows = Math.ceil(h / t) + 1;
-    // A colour per cell, then a light lens on each edge between cells: what is left of the cell is a four-point star.
-    for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) { c.fillStyle = colour(1 + Math.floor(random() * 5)); c.fillRect(i * t, j * t, t, t); }
-    c.fillStyle = colour(0);
-    for (let i = 0; i <= cols; i++) for (let j = 0; j <= rows; j++) {
-      const x = i * t, y = j * t;
-      c.beginPath();
-      c.arc(x - t / 2, y + t / 2, r, -q, q);
-      c.arc(x + t / 2, y + t / 2, r, 3 * q, 5 * q);
-      c.closePath();
-      c.fill();
-      c.beginPath();
-      c.arc(x + t / 2, y - t / 2, r, q, 3 * q);
-      c.arc(x + t / 2, y + t / 2, r, 5 * q, 7 * q);
-      c.closePath();
-      c.fill();
+  peel: () => (c, w, h, colour) => peel(c, 0, 0, w, h, h / 3.4, () => colour(1 + Math.floor(random() * 5)), colour(0)),
+  stars: () => (c, w, h, colour) => {
+    // The peel turned an eighth: its stars stand upright, and the stars along each row and column take turns in two colours.
+    const t = h / 3.4 / Math.SQRT2, size = Math.hypot(w, h) + 2 * t;
+    c.save();
+    c.translate(w / 2, h / 2);
+    c.rotate(Math.PI / 4);
+    peel(c, -size / 2, -size / 2, size, size, t, i => colour(1 + (i % 2)), colour(0));
+    c.restore();
+  },
+  weave: () => (c, w, h, colour) => {
+    field(c, w, h, colour(0));
+    // Edges a row apart, each a quarter wave after the last: the band between two pinches to nothing once a wave, so
+    // each row is a string of leaves. Every other band keeps the field's colour.
+    const p = h / 11, phase = Math.PI / 2, a = p / (2 * Math.sin(phase / 2)), period = p * 4.6, k = (2 * Math.PI) / period;
+    const edge = (j: number) => { const points: Point[] = []; for (let x = -period; x <= w + period; x += 4) points.push([x, j * p + a * Math.sin(k * x + j * phase)]); return points; };
+    const shift = Math.floor(random() * 5);
+    for (let j = -4; j * p < h + 3 * p; j += 2) polygon(c, [...edge(j), ...edge(j + 1).reverse()], colour(1 + ((j / 2 + 64 + shift) % 5)));
+  },
+  brackets: () => (c, w, h, colour) => {
+    field(c, w, h, colour(0));
+    // Each row's legs stop a gap short of the bars of the row above, which sits a half step aside.
+    const u = h / 4.2, r = u * 0.62, s = u * 0.12, g = u * 0.07, pitch = u + g, rise = r + g;
+    const bracket = (x: number, y: number, width: number, height: number, fill: string) => {
+      c.fillStyle = fill;
+      c.fillRect(x, y, s, height);
+      c.fillRect(x + width - s, y, s, height);
+      c.fillRect(x, y + height - s, width, s);
+    };
+    for (let j = -1; j * rise < h + rise; j++) {
+      const offset = j % 2 ? pitch / 2 : 0;
+      for (let i = -1; i * pitch < w + pitch; i++) {
+        const x = i * pitch + offset, y = j * rise;
+        bracket(x, y, u, r, colour(1));
+        bracket(x + s + g, y + r * 0.18, u - 2 * (s + g), r * 0.82 - s - g, colour(2));
+      }
+    }
+  },
+  hex: () => (c, w, h, colour) => {
+    field(c, w, h, colour(0));
+    const R = h / 6.2, gap = R * 0.42, across = Math.sqrt(3) * R + gap, down = (across * Math.sqrt(3)) / 2;
+    const hexagon = (x: number, y: number, radius: number, fill: string) => polygon(c, Array.from({ length: 6 }, (_, n) => {
+      const angle = Math.PI / 6 + (n * Math.PI) / 3;
+      return [x + radius * Math.cos(angle), y + radius * Math.sin(angle)] as Point;
+    }), fill);
+    const dot = (x: number, y: number, radius: number, fill: string) => { c.fillStyle = fill; c.beginPath(); c.arc(x, y, radius, 0, 2 * Math.PI); c.fill(); };
+    for (let j = -1; j * down < h + down; j++) for (let i = -1; i * across < w + across; i++) {
+      const x = i * across + (j % 2 ? across / 2 : 0), y = j * down;
+      hexagon(x, y, R, colour(2));
+      hexagon(x, y, R * 0.8, colour(1));
+      dot(x, y, R * 0.27, colour(0));
+      dot(x + across / 2, y, R * 0.11, colour(3));
+    }
+  },
+  groove: () => (c, w, h, colour) => {
+    // Bands drawn from the bottom up, each filling all above its lower edge; the edges move together, slowly apart.
+    const bands = 20, p = (h * 1.3) / bands, top = -h * 0.15;
+    const waves = Array.from({ length: 3 }, (_, m) => ({ a: (p * between(1.2, 2.2)) / (m + 1), k: (2 * Math.PI * between(0.5, 1.2) * (m + 1)) / w, phase: between(0, 2 * Math.PI), drift: between(0.04, 0.12) }));
+    field(c, w, h, colour(1));
+    for (let j = bands - 1; j >= 0; j--) {
+      const edge: Point[] = [];
+      for (let x = -8; x <= w + 8; x += 4) edge.push([x, top + (j + 1) * p + waves.reduce((sum, { a, k, phase, drift }) => sum + a * Math.sin(k * x + phase + j * drift), 0)]);
+      polygon(c, [...edge, [w + 8, -h], [-8, -h]], colour(1 + (j % 5)));
+    }
+  },
+  boxes: () => (c, w, h, colour) => {
+    field(c, w, h, colour(0));
+    const cell = h / 2.6, gap = cell * 0.035;
+    // Rings of rounded squares, from the outside in, the last in the field's colour.
+    const box = (x: number, y: number, size: number, rings: readonly number[]) => rings.forEach((ring, n) => {
+      const inner = size * [1, 0.8, 0.6, 0.36][n]!, at = (size - inner) / 2, round = inner * 0.3;
+      c.fillStyle = colour(ring);
+      corners(c, x + at, y + at, inner, [round, round, round, round]);
+    });
+    for (let i = -1; i * cell < w + cell; i++) for (let j = -1; j * cell < h + cell; j++) {
+      const x = i * cell, y = j * cell;
+      if ((i + j + 64) % 2 === 0) box(x + gap, y + gap, cell - 2 * gap, [1, 5, 3, 0]);
+      else {
+        const small = cell / 2;
+        for (const [dx, dy] of [[0, 0], [1, 0], [0, 1], [1, 1]] as const) box(x + dx * small + gap, y + dy * small + gap, small - 2 * gap, random() < 0.5 ? [2, 1, 3, 0] : [1, 2, 3, 0]);
+      }
+    }
+  },
+  zigzag: () => (c, w, h, colour) => {
+    field(c, w, h, colour(0));
+    // A triangle wave with rounded turns, each edge a little after the last; a band stops half a light line short of
+    // each of its edges, measured square to the edge, so the line keeps its width on the slopes.
+    const p = h / 9, a = p * 1.3, period = p * 3.6, k = (2 * Math.PI) / period, line = p * 0.16, drift = 0.3;
+    const zig = (x: number, j: number) => j * p + a * (2 / Math.PI) * Math.asin(0.96 * Math.sin(k * x + j * drift));
+    const edge = (j: number, inset: number) => {
+      const points: Point[] = [];
+      for (let x = -period; x <= w + period; x += 3) {
+        const slope = (zig(x + 0.5, j) - zig(x - 0.5, j)), length = Math.hypot(1, slope);
+        points.push([x - (slope / length) * inset, zig(x, j) + inset / length]);
+      }
+      return points;
+    };
+    const first = Math.floor(random() * 5);
+    for (let j = -3; j * p < h + 3 * p; j++) polygon(c, [...edge(j, line / 2), ...edge(j + 1, -line / 2).reverse()], colour(1 + ((j + 64 + first) % 5)));
+  },
+  strips: () => (c, w, h, colour) => {
+    const width = h / 14;
+    for (let i = 0; i * width < w; i++) {
+      let y = -between(0, h * 0.4), last = -1;
+      while (y < h) {
+        const length = h * between(0.08, 0.55);
+        let pick = Math.floor(random() * 6);
+        if (pick === last) pick = (pick + 1) % 6;
+        c.fillStyle = colour(pick);
+        c.fillRect(i * width, y, width + 0.5, length + 0.5);
+        last = pick;
+        y += length;
+      }
     }
   },
 };
+
+/** The orange peel's grid from (x0, y0): a colour per cell, then a light lens on each edge between two cells, so
+ *  what is left of each cell is a four-point star. */
+function peel(c: Pen, x0: number, y0: number, w: number, h: number, t: number, cell: (i: number, j: number) => string, light: string) {
+  const r = t / Math.SQRT2, q = Math.PI / 4;
+  const cols = Math.ceil(w / t) + 1, rows = Math.ceil(h / t) + 1;
+  for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) { c.fillStyle = cell(i, j); c.fillRect(x0 + i * t, y0 + j * t, t + 0.5, t + 0.5); }
+  c.fillStyle = light;
+  for (let i = 0; i <= cols; i++) for (let j = 0; j <= rows; j++) {
+    const x = x0 + i * t, y = y0 + j * t;
+    c.beginPath();
+    c.arc(x - t / 2, y + t / 2, r, -q, q);
+    c.arc(x + t / 2, y + t / 2, r, 3 * q, 5 * q);
+    c.closePath();
+    c.fill();
+    c.beginPath();
+    c.arc(x + t / 2, y - t / 2, r, q, 3 * q);
+    c.arc(x + t / 2, y + t / 2, r, 5 * q, 7 * q);
+    c.closePath();
+    c.fill();
+  }
+}
+
 
 /** A tile's kind, colours and seed, from its attributes. */
 function settings(read: (name: string) => string | undefined) {
