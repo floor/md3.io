@@ -802,6 +802,60 @@
 /* Layouts' tablets are seen closer, where the page is wide enough to hold them (the owner, 2026-12-22). */
 @media (min-width: 1200px) { .property-device--scaffold.property-device--wide { zoom: 0.72; } }
 @media (min-width: 1400px) { .property-device--scaffold.property-device--wide { zoom: 0.86; } }
+/* A scaffold screen's caption is for screen readers only: the figure has no label column, and its screen is centred. */
+.catalog-visual--scaffold .property-value:not(:has(> figcaption > :not(.sr-only))) { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+/* Without scripts nothing fits a figure to its stage (fit.ts), and the stage's width depends on the rail, the section's
+   list and the page's outline: each scaffold screen (tablet 1040px, foldable 700px; a phone, 360px, always fits) takes
+   the largest step its stage holds, measured by the stage itself. Below 500px a screen's number goes above it. */
+@media (scripting: none) {
+    .playground:has(.property-device--scaffold) { container-type: inline-size; }
+    @container (max-width: 499px) {
+        .playground .property-value:has(> .property-device--scaffold) { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+        .playground .property-value:has(> .property-device--scaffold) > figcaption { grid-column: 1; grid-row: 1; justify-self: center; }
+    }
+    .playground .property-value:not(:has(> figcaption > .property-number)) > .property-device--scaffold.property-device--wide { zoom: 0.2; }
+    @container (min-width: 254px) { .playground .property-value:not(:has(> figcaption > .property-number)) > .property-device--scaffold.property-device--wide { zoom: 0.24; } }
+    @container (min-width: 295px) { .playground .property-value:not(:has(> figcaption > .property-number)) > .property-device--scaffold.property-device--wide { zoom: 0.28; } }
+    @container (min-width: 337px) { .playground .property-value:not(:has(> figcaption > .property-number)) > .property-device--scaffold.property-device--wide { zoom: 0.32; } }
+    @container (min-width: 399px) { .playground .property-value:not(:has(> figcaption > .property-number)) > .property-device--scaffold.property-device--wide { zoom: 0.38; } }
+    @container (min-width: 462px) { .playground .property-value:not(:has(> figcaption > .property-number)) > .property-device--scaffold.property-device--wide { zoom: 0.44; } }
+    @container (min-width: 503px) { .playground .property-value:not(:has(> figcaption > .property-number)) > .property-device--scaffold.property-device--wide { zoom: 0.48; } }
+    @container (min-width: 576px) { .playground .property-value:not(:has(> figcaption > .property-number)) > .property-device--scaffold.property-device--wide { zoom: 0.55; } }
+    @container (min-width: 753px) { .playground .property-value:not(:has(> figcaption > .property-number)) > .property-device--scaffold.property-device--wide { zoom: 0.72; } }
+    @container (min-width: 898px) { .playground .property-value:not(:has(> figcaption > .property-number)) > .property-device--scaffold.property-device--wide { zoom: 0.86; } }
+    .playground .property-value:not(:has(> figcaption > .property-number)) > .property-device--scaffold.property-device--tablet:not(.property-device--wide) { zoom: 0.2; }
+    @container (min-width: 254px) { .playground .property-value:not(:has(> figcaption > .property-number)) > .property-device--scaffold.property-device--tablet:not(.property-device--wide) { zoom: 0.24; } }
+    @container (min-width: 295px) { .playground .property-value:not(:has(> figcaption > .property-number)) > .property-device--scaffold.property-device--tablet:not(.property-device--wide) { zoom: 0.28; } }
+    @container (min-width: 337px) { .playground .property-value:not(:has(> figcaption > .property-number)) > .property-device--scaffold.property-device--tablet:not(.property-device--wide) { zoom: 0.32; } }
+    @container (min-width: 399px) { .playground .property-value:not(:has(> figcaption > .property-number)) > .property-device--scaffold.property-device--tablet:not(.property-device--wide) { zoom: 0.38; } }
+    @container (min-width: 462px) { .playground .property-value:not(:has(> figcaption > .property-number)) > .property-device--scaffold.property-device--tablet:not(.property-device--wide) { zoom: 0.44; } }
+    @container (min-width: 503px) { .playground .property-value:not(:has(> figcaption > .property-number)) > .property-device--scaffold.property-device--tablet:not(.property-device--wide) { zoom: 0.48; } }
+    @container (min-width: 576px) { .playground .property-value:not(:has(> figcaption > .property-number)) > .property-device--scaffold.property-device--tablet:not(.property-device--wide) { zoom: 0.55; } }
+    .playground .property-value:not(:has(> figcaption > .property-number)) > .property-device--scaffold.property-device--foldable { zoom: 0.2; }
+    @container (min-width: 172px) { .playground .property-value:not(:has(> figcaption > .property-number)) > .property-device--scaffold.property-device--foldable { zoom: 0.24; } }
+    @container (min-width: 200px) { .playground .property-value:not(:has(> figcaption > .property-number)) > .property-device--scaffold.property-device--foldable { zoom: 0.28; } }
+    @container (min-width: 228px) { .playground .property-value:not(:has(> figcaption > .property-number)) > .property-device--scaffold.property-device--foldable { zoom: 0.32; } }
+    @container (min-width: 270px) { .playground .property-value:not(:has(> figcaption > .property-number)) > .property-device--scaffold.property-device--foldable { zoom: 0.38; } }
+    @container (min-width: 312px) { .playground .property-value:not(:has(> figcaption > .property-number)) > .property-device--scaffold.property-device--foldable { zoom: 0.44; } }
+    @container (min-width: 340px) { .playground .property-value:not(:has(> figcaption > .property-number)) > .property-device--scaffold.property-device--foldable { zoom: 0.48; } }
+    @container (min-width: 389px) { .playground .property-value:not(:has(> figcaption > .property-number)) > .property-device--scaffold.property-device--foldable { zoom: 0.55; } }
+    .playground .property-value:has(> figcaption > .property-number) > .property-device--scaffold.property-device--tablet { zoom: 0.2; }
+    @container (min-width: 254px) { .playground .property-value:has(> figcaption > .property-number) > .property-device--scaffold.property-device--tablet { zoom: 0.24; } }
+    @container (min-width: 295px) { .playground .property-value:has(> figcaption > .property-number) > .property-device--scaffold.property-device--tablet { zoom: 0.28; } }
+    @container (min-width: 337px) { .playground .property-value:has(> figcaption > .property-number) > .property-device--scaffold.property-device--tablet { zoom: 0.32; } }
+    @container (min-width: 511px) { .playground .property-value:has(> figcaption > .property-number) > .property-device--scaffold.property-device--tablet { zoom: 0.38; } }
+    @container (min-width: 574px) { .playground .property-value:has(> figcaption > .property-number) > .property-device--scaffold.property-device--tablet { zoom: 0.44; } }
+    @container (min-width: 615px) { .playground .property-value:has(> figcaption > .property-number) > .property-device--scaffold.property-device--tablet { zoom: 0.48; } }
+    @container (min-width: 688px) { .playground .property-value:has(> figcaption > .property-number) > .property-device--scaffold.property-device--tablet { zoom: 0.55; } }
+    .playground .property-value:has(> figcaption > .property-number) > .property-device--scaffold.property-device--foldable { zoom: 0.2; }
+    @container (min-width: 172px) { .playground .property-value:has(> figcaption > .property-number) > .property-device--scaffold.property-device--foldable { zoom: 0.24; } }
+    @container (min-width: 200px) { .playground .property-value:has(> figcaption > .property-number) > .property-device--scaffold.property-device--foldable { zoom: 0.28; } }
+    @container (min-width: 228px) { .playground .property-value:has(> figcaption > .property-number) > .property-device--scaffold.property-device--foldable { zoom: 0.32; } }
+    @container (min-width: 270px) { .playground .property-value:has(> figcaption > .property-number) > .property-device--scaffold.property-device--foldable { zoom: 0.38; } }
+    @container (min-width: 312px) { .playground .property-value:has(> figcaption > .property-number) > .property-device--scaffold.property-device--foldable { zoom: 0.44; } }
+    @container (min-width: 340px) { .playground .property-value:has(> figcaption > .property-number) > .property-device--scaffold.property-device--foldable { zoom: 0.48; } }
+    @container (min-width: 501px) { .playground .property-value:has(> figcaption > .property-number) > .property-device--scaffold.property-device--foldable { zoom: 0.55; } }
+}
 /* The header's tablet fits its half of the page. */
 .property-device--scaffold.property-device--small { zoom: 0.48; }
 .scaffold-pane { box-sizing: border-box; height: 100%; overflow: hidden; border-radius: 24px; background: var(--mtrl-sys-color-surface); }
