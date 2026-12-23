@@ -216,8 +216,9 @@ passes:
 ```
 
 **In 3.23:** the menu and the select's menu follow the same scale, with `density` on the menu and `menuDensity` on
-the select. At −3 their rows keep a 48px pitch, so each keeps a 48 × 48 target, while what is drawn stays compact.
-The `dense` option stays, for the look it has today.
+the select. At −3 their rows stay tight (36 to 38px) under a mouse or other fine pointer, and move to 48px slots on a
+touch screen, so each keeps a 48 × 48 target there; an app can choose either. The `dense` option stays, for the look it
+has today.
 
 ## Spacing as design
 
@@ -240,4 +241,4 @@ meaning. In short:
 | A layout grid | `.mtrl-layout-grid`, 4, 8 or 12 columns with M3's margins, and column spans |
 | Content rulers | `--mtrl-scaffold-content-1` to `-4` |
 | Full-width content | `.mtrl-scaffold--bleed`, `.mtrl-bleed-layout` and `.mtrl-bleed` |
-| Menu and select density | The −3 to 0 scale, with 48px targets |
+| Menu and select density | The −3 to 0 scale: tight under a fine pointer, 48px targets on touch |
