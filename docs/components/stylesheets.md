@@ -100,7 +100,7 @@ setPrefix('m');
 Setting it after the first component exists throws. `material/styles/m` is the main sheet under
 `--m-*`, the baseline and high contrast themes included; the pre-upgrade CSS is not in it, and
 follows the prefix set in code through `preupgradeStyles()`. A theme compiled with Sass takes the
-prefix from its configuration (`$prefix: "m"`, see [Theming](theming.md#sass-configuration));
+prefix from its configuration (`$prefix: "m"`, see [Custom properties](custom-properties.md#sass-configuration));
 the ready-made theme files keep the default prefix. Server rendering with inline styles, the
 default, emits `m-` CSS; link mode serves the `mtrl-` stylesheets and throws when the prefix has
 been changed.
@@ -109,11 +109,11 @@ been changed.
 
 The base and the per-component stylesheets are in ordered `mtrl.*` cascade layers, so your own unlayered CSS overrides
 them whatever its specificity. `material/styles` is in no layer: there, specificity and order decide. With Tailwind,
-see [Tailwind CSS](tailwind.md). To change a component's look, set its custom properties; for the theme, see [Theming](theming.md).
+see [Tailwind CSS](tailwind.md). To change a component's look, set its custom properties; for the theme, see [Custom properties](custom-properties.md).
 
 ## Compile them yourself
 
-The Sass sources ship in `material/src/styles`: the [Sass configuration](theming.md#sass-configuration) covers the
+The Sass sources ship in `material/src/styles`: the [Sass configuration](custom-properties.md#sass-configuration) covers the
 switches, and [Web Components](web-components.md#application-compiled-element-styles) the shadow styles. One that
 changes the size most is the contrast rules:
 

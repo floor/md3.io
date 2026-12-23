@@ -10,7 +10,7 @@ const previous = previousJson as MatrixFile;
 
 describe('Specs on material 3.17.2', () => {
   test('the page names the latest vendored release and the data measurement date', async () => {
-    const response = await handleRequest(new Request('http://localhost/specs/'));
+    const response = await handleRequest(new Request('http://localhost/core/design-tokens/'));
     const html = await response.text();
     expect(response.status).toBe(200);
     // The Overview's dates line (the owner, 2026-12-16): the export, the measurement, the commit and the M3 spec's update.

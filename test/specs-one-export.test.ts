@@ -304,12 +304,12 @@ describe('every Specs page reads one export and agrees on all shared figures', (
   test('when Compose is hidden (default), no Specs page contains "Compose"; flipping the option restores it', async () => {
     expect(isComposeShown()).toBe(false);
     const stripNotes = (html: string) => html.replace(/<span class="token-impl__detail">[\s\S]*?<\/span>/g, '').replace(/<dl class="matrix-detail"[\s\S]*?<\/dl>/g, '');
-    for (const path of ['/specs/', '/specs/coverage/', '/components/button/specs/']) {
+    for (const path of ['/core/design-tokens/', '/core/design-tokens/coverage/', '/components/button/specs/']) {
       const response = await handleRequest(new Request(`http://localhost${path}`));
       expect(response.status).toBe(200);
       expect(await response.text()).not.toContain('Compose');
     }
-    for (const path of ['/specs/matrix/', '/components/select/specs/']) {
+    for (const path of ['/core/design-tokens/reference/', '/components/select/specs/']) {
       const response = await handleRequest(new Request(`http://localhost${path}`));
       expect(response.status).toBe(200);
       const html = await response.text();

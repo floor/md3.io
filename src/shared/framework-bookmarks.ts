@@ -1,4 +1,5 @@
-export const frameworksPath = '/get-started/frameworks/';
+// The framework guides are Core's Frameworks, after Architecture (the owner, 2026-12-23).
+export const frameworksPath = '/core/frameworks/';
 
 export interface FrameworkBookmarkGuide {
   id: string;

@@ -280,3 +280,15 @@
 /get-started/upgrading/
 /core/layout/
 /core/architecture/web-components/
+/core/layout/breakpoints/
+/core/layout/grids-spacing/
+/core/layout/rtl/
+/core/frameworks/
+/core/frameworks/react/
+/core/frameworks/solid/
+/core/frameworks/svelte/
+/core/frameworks/vue/
+/core/accessibility/
+/styles/stylesheets/
+/styles/tailwind/
+/styles/custom-properties/

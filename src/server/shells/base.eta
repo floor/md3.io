@@ -56,7 +56,7 @@
       let framework; try { framework = localStorage.getItem('md3-example-framework'); } catch {}
       // Dedicated framework guides render their own framework and leave the saved choice alone.
       const path = location.pathname;
-      const asked = /^\/(get-started\/[a-z-]+\/|core\/|components\/[a-z-]+\/(develop|accessibility)\/)/.test(path) && !/^\/(get-started\/frameworks|core\/architecture\/(factory|web-components))\//.test(path) ? new URLSearchParams(location.search).get('framework') : null;
+      const asked = /^\/(get-started\/[a-z-]+\/|core\/|components\/[a-z-]+\/(develop|accessibility)\/)/.test(path) && !/^\/(core\/frameworks|core\/architecture\/(factory|web-components))\//.test(path) ? new URLSearchParams(location.search).get('framework') : null;
       if (ids.includes(asked)) { framework = asked; try { localStorage.setItem('md3-example-framework', asked); } catch {} }
       if (ids.includes(framework)) document.documentElement.dataset.framework = framework;
     })();

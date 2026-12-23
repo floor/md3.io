@@ -170,7 +170,7 @@ omitting global light-DOM ripple rules already carried by each element's shadow 
 Use `base` for factories or page-level `data-ripple`, or `material/styles/base-lite` for element
 pages omitting the reset and contrast modes. Explicit `data-theme-contrast` still needs
 `material/styles/contrast`. Choose one base; the typography JavaScript entry imports the full
-base, so see [Theming](theming.md#the-baseline) for loading typography CSS separately.
+base, so see [Custom properties](custom-properties.md#the-baseline) for loading typography CSS separately.
 
 The shadow root keeps the page's CSS out, except what inherits. The chosen base and themes
 stay in the page: the `--mtrl-sys-*` colour, type and shape tokens are custom properties, which
@@ -191,7 +191,7 @@ expose no `::part` yet: the custom properties are the styling surface.
 
 To opt custom elements into the Sass typography role-fallback profile (`$typescale-tokens: true`),
 or configure `$tag-prefix` and `$contrast-emit` once through `material/src/styles/config` (see
-[Theming](theming.md#typography-role-fallbacks)):
+[Custom properties](custom-properties.md#typography-role-fallbacks)):
 
 1. Compile matching pre-upgrade CSS through `material/src/styles/preupgrade` (which includes the
    `mtrl.preupgrade` layer and linked-SSR rollback; add `$tag-prefix: "md"` when registering

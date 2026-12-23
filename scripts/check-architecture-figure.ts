@@ -47,7 +47,7 @@ try {
  }
  const noScripts=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:1000}});
  try{const p=await noScripts.newPage();await p.goto(base+'/core/architecture/');const f=p.locator('figure.layer-stack');for(const card of [...spec.flow,spec.aside]){await f.getByText(card.text,{exact:true}).waitFor({state:'visible'});for(const path of card.paths)await f.getByText(path,{exact:true}).waitFor({state:'visible'});}console.log('PASS scripts disabled: every layer word and import visible.');}finally{await noScripts.close();}
- for(const slug of ['core/architecture','core/theming']){
+ for(const slug of ['core/architecture','styles/custom-properties']){
   const c=await browser.newContext();const p=await c.newPage();const urls:string[]=[];p.on('request',request=>urls.push(new URL(request.url()).pathname));
   await p.goto(`${base}/${slug}/`);await p.waitForLoadState('load');await c.close();
   assert(!urls.some(url=>/docs-figures|\/dist\/catalog\./.test(url)),`${slug}: no figure stylesheet, no catalog`);

@@ -10,9 +10,12 @@ import { GET_STARTED_HREF, getStartedSections } from './get-started';
 import MiniSearch, { type SearchResult as Hit } from 'minisearch';
 import { Marked, type Token } from 'marked';
 import { componentFamilyOf } from './component-directory';
-import { componentName, isGuide, docSlugs, documentSource, headingIds, docHref, isStylesGuide, isStartGuide, coreOrder, startOrder } from './content';
+import { componentName, isGuide, docSlugs, documentSource, headingIds, docHref, isStylesGuide, isStartGuide, coreOrder, startOrder, stylesGuides } from './content';
 /** The guides' reading order, Get started's then Core's: the earlier of two guides is the more primary. */
-const readingOrder = new Map([...startOrder, ...coreOrder].map((item, index) => [item.href, index]));
+// Styles' CSS guides read after Core, in their drawer's order (Stylesheets, Custom properties, Tailwind CSS).
+const readingOrder = new Map([...startOrder, ...coreOrder, ...stylesGuides].map((item, index) => [item.href, index]));
+/** A guide's former or plain names, found as its title is: Custom properties was Theming until 2026-12-23. */
+const guideTags: Record<string, string> = { 'custom-properties': 'theme theming' };
 const orderOf = (page: string) => readingOrder.get(page) ?? Infinity;
 import { elementMeta } from './elements-meta';
 import { isHiddenComponent } from '../shared/visibility';
@@ -137,7 +140,7 @@ function docDocuments(): IndexDocument[] {
     const intro = plainText(sections[0]!.text.join('\n'));
     return sections.map(({ heading, id, text }, index): IndexDocument => ({
       id: `docs:${slug}${id ? `#${id}` : ''}`, section: isStartGuide(slug) ? 'Get started' : slug === 'why-material' ? 'Why material' : isStylesGuide(docHref(slug)) ? 'Styles' : isGuide(slug) ? 'Core' : 'Develop', title: index ? '' : title, heading, group,
-      description: index ? '' : intro.slice(0, 200), tags: '', api: '',
+      description: index ? '' : intro.slice(0, 200), tags: index ? '' : guideTags[slug] ?? '', api: '',
       body: plainText(text.join('\n')), url: url(id), page,
     }));
   });
@@ -154,7 +157,7 @@ function styleDocuments(): IndexDocument[] {
     },
     '/styles/themes/': {
       api: 'material/theme/variants createSchemeByName applyScheme data-theme data-theme-mode data-theme-contrast',
-      body: `Themes, theme builder, light scheme, dark scheme, tonal palettes, seed color, Material Theme Builder. ${themes.map(name => name.replaceAll('-', ' ')).join(', ')}.`,
+      body: `Color system, themes, theme builder, light scheme, dark scheme, tonal palettes, seed color, Material Theme Builder. ${themes.map(name => name.replaceAll('-', ' ')).join(', ')}.`,
     },
     '/styles/color/': {
       api: colorGroups.flatMap(group => group.roles.map(role => `--mtrl-sys-color-${role}`)).join(' '),
@@ -303,6 +306,7 @@ function hitTier(hit: Hit, queryLower: string): number {
   const normQuery = normalizeHeading(queryLower);
   if (isRoot && docTitle === queryLower) return 6;
   if (isRoot && titleMatchesQuery(docTitle, queryLower)) return 5;
+  if (isRoot && (hit.section as Section) !== 'Components' && ((hit.tags as string) || '').split(' ').includes(queryLower)) return 5;
   if ((hit.section as Section) === 'Components' && hasExactApiOrTag(hit, queryLower)) return 5;
   if (!isRoot && normHeading === normQuery) return 4;
   if ((hit.section as Section) === 'Components' && !queryLower.includes(' ') && queryLower.length >= 3 && `${hit.api as string} ${hit.tags as string}`.toLowerCase().split(/\s+/).some(t => t.startsWith(queryLower))) return 3;

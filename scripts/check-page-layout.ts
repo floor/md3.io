@@ -28,7 +28,7 @@ const fixedRoutes = [
   ['installation', '/get-started/installation/'],
   ['upgrading', '/get-started/upgrading/'],
   ['documentation', '/core/'],
-  ['guide', '/get-started/frameworks/'],
+  ['guide', '/core/frameworks/'],
   ['api-reference', '/components/button/develop/'],
   ['privacy', '/privacy/'],
   ['credits', '/credits/'],

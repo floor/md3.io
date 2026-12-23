@@ -29,6 +29,13 @@ The scaffold measures its own width. From that width it picks a size class, and 
 panes. A phone-sized scaffold shows one pane, and a wide one shows two. [By width](scaffold.md#by-width) gives the
 widths.
 
+## Breakpoints, grids and spacing
+
+The widths at which a layout changes are M3's five [breakpoints](breakpoints.md), the same in the stylesheets, in
+plain CSS and in script. The scaffold's columns, its rulers, the spacing scale and density are in
+[grids and spacing](grids-spacing.md). How the layout mirrors in Arabic, Hebrew, Persian and Urdu is in
+[right-to-left](rtl.md).
+
 ## On the server
 
 A scaffold is drawn on the server like every other component. Its panes are in place on the first paint, before

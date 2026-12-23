@@ -1,11 +1,11 @@
 ---
 created: 2026-09-30
-updated: 2026-12-21
+updated: 2026-12-23
 status: published
 lead: Built-in themes, generated schemes and contrast.
 ---
 
-# Theming
+# Custom properties
 
 A theme in `material` is a set of CSS custom properties: one per Material 3 colour role, named
 `--mtrl-sys-color-<role>`. `primary`, `on-primary`, `primary-container`, the surfaces, the
