@@ -52,7 +52,7 @@ type GuideMenu = readonly (string | { name: string; id: string; overview?: strin
 /** Styles' guides, before its pages (the owner, 2026-12-23): the CSS, out of Get started: what to load, the custom
  *  properties a theme sets (once Theming, renamed 2026-12-23), and Tailwind CSS. */
 const STYLES_MENU: GuideMenu = [
-  { name: 'CSS', id: 'css', slugs: ['stylesheets', 'custom-properties', 'tailwind'] },
+  { name: 'Stylesheets', id: 'stylesheets', overview: 'stylesheets', slugs: ['custom-properties', 'tailwind'] },
 ];
 
 // Develop left the rail (the owner, 2026-12-22): the library's own systems are Core, setting it up in a
@@ -266,7 +266,7 @@ export const startOverviewGroups = menuGroups(startMenu);
 /** Is the guide one of Get started's? */
 export const isStartGuide = (slug: string) => START_SLUGS.includes(slug);
 export const stylesGuides = STYLES.map(entry);
-/** Styles' drawer rows for its guides: the CSS group. */
+/** Styles' drawer rows for its guides: the Stylesheets group, whose page is Stylesheets. */
 export const stylesMenu = guideMenu(STYLES_MENU);
 /** The Styles overview's guide cards, a group per drawer row: CSS. */
 export const stylesGuideGroups = menuGroups(stylesMenu);

@@ -157,7 +157,7 @@ function styleDocuments(): IndexDocument[] {
     },
     '/styles/themes/': {
       api: 'material/theme/variants createSchemeByName applyScheme data-theme data-theme-mode data-theme-contrast',
-      body: `Themes, theme builder, light scheme, dark scheme, tonal palettes, seed color, Material Theme Builder. ${themes.map(name => name.replaceAll('-', ' ')).join(', ')}.`,
+      body: `Color system, themes, theme builder, light scheme, dark scheme, tonal palettes, seed color, Material Theme Builder. ${themes.map(name => name.replaceAll('-', ' ')).join(', ')}.`,
     },
     '/styles/color/': {
       api: colorGroups.flatMap(group => group.roles.map(role => `--mtrl-sys-color-${role}`)).join(' '),
