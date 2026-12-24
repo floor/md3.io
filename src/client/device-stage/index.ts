@@ -49,6 +49,13 @@ function mountStage(figure: HTMLElement): () => void {
   });
   const scale = figure.querySelector<HTMLButtonElement>('.device-stage__scale')!;
   listen(scale, 'click', () => zoomTo(1 / view.zoom));
+  // Extra small for a mouse, as the server drew them; small for a finger, which needs 48 px and finds 32 there.
+  const sized = [...(group ? [group] : []), ...figure.querySelectorAll<HTMLElement>('.device-stage__camera m-icon-button')];
+  const coarse = matchMedia('(pointer: coarse)');
+  const size = () => { for (const control of sized) control.setAttribute('size', coarse.matches ? 's' : 'xs'); };
+  size();
+  coarse.addEventListener('change', size);
+  undo.push(() => coarse.removeEventListener('change', size));
   const zooms: Record<string, () => void> = { out: () => zoomTo(1 / 1.25), in: () => zoomTo(1.25), fit: () => fit() };
   const named = [...figure.querySelectorAll<HTMLElement>('[data-zoom]')];
   for (const button of named) listen(button, 'click', () => zooms[button.dataset.zoom!]?.());

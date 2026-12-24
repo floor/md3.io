@@ -43,17 +43,18 @@ const placeScript = `<script>(${placeStage.toString()})(document.currentScript.p
 const iconButton = (attributes: Record<string, string | true>) => `<m-icon-button${Object.entries(attributes)
   .map(([name, value]) => (value === true ? ` ${name}` : ` ${name}="${escape(value)}"`)).join('')}></m-icon-button>`;
 
-/** The controls, drawn on the server: the devices, material's connected button group with the chosen one selected
+/** The controls, drawn on the server, extra small for a mouse (the owner, 2026-12-24); the client makes them small on a
+ * touch screen, where 32 px is under a finger's 48. The devices, material's connected button group with the chosen one selected
  * (M3's control for one choice among a few), then the camera's zoom, its scale (placeStage writes it) and Fit. */
 const controls = (config: StageConfig) => serverRender('<div class="device-stage__controls">'
-  + (config.devices.length > 1 ? `<m-button-group class="device-stage__devices" kind="connected" selection="single" required size="s" variant="tonal" value="${config.device}" aria-label="Device">`
+  + (config.devices.length > 1 ? `<m-button-group class="device-stage__devices" kind="connected" selection="single" required size="xs" variant="tonal" value="${config.device}" aria-label="Device">`
     + config.devices.map(id => `<m-button-group-item value="${id}" icon="${escape(symbols[DEVICES[id].icon])}" aria-label="${DEVICES[id].label}"></m-button-group-item>`).join('')
     + '</m-button-group>' : '')
   + '<div class="device-stage__camera" role="group" aria-label="Zoom">'
-  + iconButton({ icon: symbols.zoomOut, 'aria-label': 'Zoom out', variant: 'standard', size: 's', 'data-zoom': 'out' })
+  + iconButton({ icon: symbols.zoomOut, 'aria-label': 'Zoom out', variant: 'standard', size: 'xs', 'data-zoom': 'out' })
   + '<button type="button" class="device-stage__scale" aria-label="Real size"></button>'
-  + iconButton({ icon: symbols.zoomIn, 'aria-label': 'Zoom in', variant: 'standard', size: 's', 'data-zoom': 'in' })
-  + iconButton({ icon: symbols.fitScreen, 'aria-label': 'Fit the device', variant: 'standard', size: 's', 'data-zoom': 'fit' })
+  + iconButton({ icon: symbols.zoomIn, 'aria-label': 'Zoom in', variant: 'standard', size: 'xs', 'data-zoom': 'in' })
+  + iconButton({ icon: symbols.fitScreen, 'aria-label': 'Fit the device', variant: 'standard', size: 'xs', 'data-zoom': 'fit' })
   + '</div></div>');
 
 /**

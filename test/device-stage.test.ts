@@ -67,6 +67,9 @@ describe('device stage markup', () => {
     for (const attribute of ['class="device-stage__devices"', 'kind="connected"', 'selection="single"', 'required', 'value="phone"', 'aria-label="Device"']) expect(group).toContain(attribute);
     expect(html).toContain('<m-button-group-item value="desktop"');
     expect(html).toContain('data-zoom="fit"');
+    // Extra small for a mouse, as drawn; the client makes them small on a touch screen.
+    expect(group).toContain('size="xs"');
+    expect(html.match(/<m-icon-button [^>]*data-zoom="in"[^>]*>/)?.[0]).toContain('size="xs"');
   });
   test('a real window is a document of its own, written into the page', () => {
     const html = deviceStage({ content: 'inbox', title: 'Inbox', window: true, devices: ['phone'], device: 'phone' }, () => '<!doctype html><p class="app">"hi"</p>');

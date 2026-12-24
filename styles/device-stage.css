@@ -53,8 +53,8 @@
 .device-stage__camera { display: flex; align-items: center; gap: 2px; }
 .device-stage__camera { margin-inline-start: auto; }
 .device-stage__scale {
-  min-width: 56px; padding: 6px 4px; border: 0; border-radius: 8px; background: none; color: var(--mtrl-sys-color-on-surface-variant);
-  font: 500 13px/20px Roboto, system-ui, sans-serif; font-variant-numeric: tabular-nums; cursor: pointer;
+  min-width: 48px; padding: 6px 4px; border: 0; border-radius: 8px; background: none; color: var(--mtrl-sys-color-on-surface-variant);
+  font: 500 12px/16px Roboto, system-ui, sans-serif; font-variant-numeric: tabular-nums; cursor: pointer;
 }
 .device-stage__scale:hover { background: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 8%, transparent); }
 .device-stage__scale:focus-visible { outline: 2px solid var(--mtrl-sys-color-primary); }
