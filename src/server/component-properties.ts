@@ -439,8 +439,9 @@ const SCAFFOLD_COMMENTS = [['Lily MacDonald', 'now', 'Thanks for the plan. Could
 // One message is drawn, the first; the others are its text, which the page puts in its place when one is chosen
 // (src/client/catalog/scaffold.ts). Seven drawn messages per screen were most of the page's weight.
 const SCAFFOLD_MAIL_TEXT = escape(JSON.stringify(SCAFFOLD_MAIL));
+// Back points to the list, on the start side: its arrow is mirrored in right to left (icon-directional).
 const scaffoldMessage = (message: typeof SCAFFOLD_MAIL[number], back: boolean) => `<article class="scaffold-mail" data-mail="${SCAFFOLD_MAIL_TEXT}">`
-  + `<div class="scaffold-mail__bar">${back ? m('icon-button', { icon: symbols.arrowBack, 'aria-label': 'Back to the inbox', 'data-scaffold-back': '' }) : ''}<span></span>`
+  + `<div class="scaffold-mail__bar">${back ? m('icon-button', { icon: symbols.arrowBack, 'icon-directional': true, 'aria-label': 'Back to the inbox', 'data-scaffold-back': '' }) : ''}<span></span>`
   + `${m('icon-button', { icon: symbols.archive, 'aria-label': 'Archive' })}${m('icon-button', { icon: symbols.delete, 'aria-label': 'Delete' })}${m('icon-button', { icon: symbols.moreVert, 'aria-label': 'More' })}</div>`
   + `<p class="scaffold-title" data-mail-subject>${escape(message.subject)}</p><div class="scaffold-mail__from"><span class="scaffold-avatar" aria-hidden="true" data-mail-initial>${message.from.charAt(0)}</span><p><strong data-mail-from>${escape(message.from)}</strong><span data-mail-time>to me · ${escape(message.time)}</span></p></div>`
   + `<div data-mail-body>${message.body.map(line => `<p>${escape(line)}</p>`).join('')}</div>`
