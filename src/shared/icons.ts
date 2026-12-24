@@ -32,6 +32,7 @@ import palette from '../../icons/palette.svg' with { type: 'text' };
 import category from '../../icons/category.svg' with { type: 'text' };
 import zoomIn from '../../icons/zoom_in.svg' with { type: 'text' };
 import zoomOut from '../../icons/zoom_out.svg' with { type: 'text' };
+import screenRotation from '../../icons/screen_rotation.svg' with { type: 'text' };
 import fitScreen from '../../icons/fit_screen.svg' with { type: 'text' };
 import smartphone from '../../icons/smartphone.svg' with { type: 'text' };
 import tablet from '../../icons/tablet.svg' with { type: 'text' };
@@ -177,6 +178,7 @@ export const symbols = {
   category: trim(category),
   zoomIn: trim(zoomIn),
   zoomOut: trim(zoomOut),
+  screenRotation: trim(screenRotation),
   fitScreen: trim(fitScreen),
   smartphone: trim(smartphone),
   tablet: trim(tablet),
@@ -352,6 +354,7 @@ const files: Record<keyof typeof symbols, string> = {
   category: 'category',
   zoomIn: 'zoom_in',
   zoomOut: 'zoom_out',
+  screenRotation: 'screen_rotation',
   fitScreen: 'fit_screen',
   smartphone: 'smartphone',
   tablet: 'tablet',
