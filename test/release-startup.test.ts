@@ -1,5 +1,9 @@
 import { expect, test } from 'bun:test';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+
+// The release this checkout is built with: production's Stable, whatever npm's latest says (OD-20261224-02).
+const installed = (JSON.parse(readFileSync(new URL('../node_modules/material/package.json', import.meta.url), 'utf8')) as { version: string }).version;
 
 type ServerEvent = 'dist-tags' | 'refreshed' | { origin: string };
 
@@ -50,23 +54,26 @@ test('the first HTML response has release versions and cached pages follow chang
   const server = releaseServer();
   try {
     expect(await server.next()).toBe('dist-tags');
-    server.answer({ latest: '3.18.4', next: '3.19.0-next.1' });
+    // npm's latest leads the release production is built with: Stable still names production's.
+    server.answer({ latest: '99.18.4', next: '99.19.0-next.1' });
     const origin = await server.origin();
     for (const path of ['/', '/components/button/']) {
       const first = await html(origin, path);
-      expect(first).toContain('aria-label="Stable 3.18.4"');
-      expect(first).toContain('aria-label="Preview 3.19.0-next.1"');
+      expect(first).toContain(`aria-label="Stable ${installed}"`);
+      expect(first).not.toContain('aria-label="Stable 99.18.4"');
+      expect(first).toContain(`<meta name="md3-release" content="material ${installed}">`);
+      expect(first).toContain('aria-label="Preview 99.19.0-next.1"');
     }
 
-    await server.refresh({ latest: '3.18.4', next: '3.19.0-next.2' });
+    await server.refresh({ latest: '99.18.4', next: '99.19.0-next.2' });
     for (const path of ['/', '/components/button/']) {
       const refreshed = await html(origin, path);
-      expect(refreshed).toContain('aria-label="Preview 3.19.0-next.2"');
-      expect(refreshed).not.toContain('aria-label="Preview 3.19.0-next.1"');
+      expect(refreshed).toContain('aria-label="Preview 99.19.0-next.2"');
+      expect(refreshed).not.toContain('aria-label="Preview 99.19.0-next.1"');
     }
 
     await server.refresh(null);
-    expect(await html(origin, '/components/switch/')).toContain('aria-label="Preview 3.19.0-next.2"');
+    expect(await html(origin, '/components/switch/')).toContain('aria-label="Preview 99.19.0-next.2"');
   } finally { await server.close(); }
 }, 15_000);
 

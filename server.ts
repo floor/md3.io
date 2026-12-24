@@ -42,7 +42,7 @@ import { withFigures } from './src/server/accessibility-figures';
 import { accessibilitySpec } from './src/server/accessibility';
 import { HEADER_SCOPE, frameworkChipsRow, linkedStylesheets, materialPanel, panelMarkup, renderStyles, frameworkLogo } from './src/server/playground-panel';
 import { renderElement } from 'material/ssr';
-import { offeredReleases, previewNumber, refreshPreviewBuild, refreshReleases, releaseVersion, setPreviewBuild, switchVersion, watchReleases } from './src/server/releases';
+import { offeredReleases, ownRelease, previewNumber, refreshPreviewBuild, refreshProductionBuild, refreshReleases, releaseVersion, setPreviewBuild, switchVersion, watchReleases } from './src/server/releases';
 import { searchSite } from './src/server/search';
 import { componentSize, treeShaking } from './src/server/sizes';
 import { LAB_SEEDS, LAB_VARIANTS, LAB_SAMPLES, LAB_ROLE_GROUPS } from './src/shared/colour-lab';
@@ -302,7 +302,7 @@ function page(path: string, title: string, description: string, template: string
   const releaseToolbar = previewToolbar(hiddenBlog ? new URL('/', current).href : current.href, preview ? 'next' : 'latest');
   return html(eta.render('base', {
     address: hiddenBlog ? null : `https://md3.io${path}`,
-    preview, shareImage, blogFeedHref: blogPublic ? '/blog/feed.xml' : null,
+    preview, stableRelease: preview ? undefined : ownRelease(), shareImage, blogFeedHref: blogPublic ? '/blog/feed.xml' : null,
     icon, docFigures: data.docFigures === true,
     skipTarget: isComponentDetail ? 'component-content' : 'content',
     // The page's Markdown twin, for AI tools (a guide, or a component's Develop or Accessibility tab).
@@ -886,7 +886,7 @@ const processHtmlCache = new HtmlCache();
 export const handleRequest = createRequestHandler(previewMetadata, { cache: processHtmlCache });
 if (import.meta.main) {
   // Both versions before the first page: never a page naming an older preview.
-  await Promise.all([refreshReleases(), refreshPreviewBuild()]);
+  await Promise.all([refreshReleases(), refreshPreviewBuild(), refreshProductionBuild()]);
   const server = Bun.serve({ port: Number(process.env.PORT || 4300), hostname: process.env.HOST || '127.0.0.1', fetch: handleRequest });
   watchReleases(() => processHtmlCache.clear());
   console.log(`md3.io ready at ${server.url}`);
