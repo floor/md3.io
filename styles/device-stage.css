@@ -38,7 +38,7 @@
 .device-stage__screen > m-scaffold { display: block; height: 100%; }
 /* A phone's and a tablet's status bar (catalog.ts, statusBar). */
 .device-stage__bar .catalog-frame__status { display: flex; justify-content: space-between; align-items: center; height: 100%; box-sizing: border-box; padding: 4px 28px 0; font: 500 14px/20px Roboto, system-ui, sans-serif; }
-.device-stage__bar .status-icons { height: 14px; width: auto; fill: currentColor; }
+.device-stage__bar .status-icons { height: 12px; width: auto; }
 /* The camera's cutout in the status bar, upright: an island, a notch from the top edge, or a punch hole. Turned, the
    cutout is at a side, in the app's way; the stage leaves it out. */
 .device-stage__device[data-cutout] .device-stage__bar::after { content: ''; position: absolute; left: 50%; translate: -50% 0; background: #000; }

@@ -5,6 +5,7 @@
 // The overlay cards build theirs from the same factory in a live host
 // (src/client/catalog/<slug>.ts): a trigger inside the card, and the real
 // overlay, which opens in the top layer or as a modal and closes normally.
+import { STATUS_ICONS } from '../shared/status-icons';
 import 'material/components/scaffold/server';
 import { symbols } from '../shared/icons';
 import { addonSlugs } from '../shared/addons';
@@ -146,7 +147,7 @@ const frames: Partial<Record<ComponentSlug, FrameKind>> = {
   switch: 'right',
   'navigation-drawer': 'drawer', 'side-sheet': 'side',
 };
-export const statusBar = '<div class="catalog-frame__status" aria-hidden="true"><span data-clock>9:30</span><svg class="status-icons" viewBox="0 0 46 16" width="46" height="16" fill="currentColor"><path d="M8 15 .4 5.6a12 12 0 0 1 15.2 0z"/><path d="M18 15 30 3v12z"/><rect x="36.5" y=".5" width="3" height="1.5" rx=".5" opacity=".38"/><path d="M35 3.5A1.5 1.5 0 0 1 36.5 2h3A1.5 1.5 0 0 1 41 3.5V8h-6z" opacity=".38"/><path d="M35 8h6v5.5a1.5 1.5 0 0 1-1.5 1.5h-3a1.5 1.5 0 0 1-1.5-1.5z"/></svg></div>';
+export const statusBar = `<div class="catalog-frame__status" aria-hidden="true"><span data-clock>9:30</span>${STATUS_ICONS}</div>`;
 const frame = (kind: FrameKind, content: string) =>
   `<div class="catalog-frame catalog-frame--${kind}">${kind === 'top' ? statusBar : ''}<div class="catalog-frame__screen">${content}</div></div>`;
 
