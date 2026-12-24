@@ -11,7 +11,7 @@ import { resolve } from 'node:path';
 import { Marked, Renderer, type Tokens } from 'marked';
 import hljs from 'highlight.js';
 import { renderExample } from './example-block';
-import { treeCodes } from './tree-code';
+import { LIST_DETAIL_NOTE, treeCodes } from './tree-code';
 import { authoredHtml } from './authored-html';
 import { frameworkLogo } from './framework-logos';
 import { FRAMEWORKS } from '../shared/frameworks';
@@ -194,7 +194,9 @@ export const defaultRelease = (): typeof RELEASES[number]['id'] => 'latest';
  * shown, as the playgrounds and the examples show it (:root[data-framework]). The owner, 2026-12-24.
  */
 export function renderTree(markup: string): string {
-  const codes: Record<string, string> = { ...treeCodes(markup), html: authoredHtml(markup) };
+  // A list-detail screen's code says how a message opens, as its playground's does.
+  const note = /<m-scaffold\b[^>]*\blayout="list-detail"/.test(markup) ? { note: LIST_DETAIL_NOTE } : {};
+  const codes: Record<string, string> = { ...treeCodes(markup, note), html: authoredHtml(markup) };
   const panels = FRAMEWORKS.map(({ id, language }) => {
     const code = codes[id];
     if (!code) return '';

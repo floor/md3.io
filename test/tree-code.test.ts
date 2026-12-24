@@ -1,7 +1,8 @@
 // A screen's tree in every framework (src/server/tree-code.ts): the whole tree, each framework's names and slots,
 // its icons imported, the site's data-* hooks left out, and Vanilla built from the factory with material elements.
 import { describe, expect, test } from 'bun:test';
-import { treeCodes } from '../src/server/tree-code';
+import { LIST_DETAIL_NOTE, treeCodes } from '../src/server/tree-code';
+import { renderTree } from '../src/server/content';
 import { symbols } from '../src/shared/icons';
 
 // As the server's markup writes an attribute (an icon's SVG in it, escaped whole).
@@ -43,5 +44,14 @@ describe('treeCodes', () => {
     expect(codes.vanilla).not.toContain("createElement('div')");
     expect(codes.vanilla).toContain("navigationRail.querySelector('m-fab[aria-label=\"Compose\"]').setAttribute('icon', editIcon);");
     expect(codes.vanilla).toContain("  panes: { list, detail },\n  labels: { list: 'Inbox', detail: 'Message' },\n  leading: navigationRail,\n");
+  });
+});
+
+describe('renderTree', () => {
+  test("a list-detail block's code says how a message opens, in every framework", () => {
+    const block = renderTree('<m-scaffold layout="list-detail"><m-list slot="list"></m-list><article slot="detail"><p>Hi</p></article></m-scaffold>');
+    const said = LIST_DETAIL_NOTE.replace(/'/g, '&#x27;').split(':')[0]!;
+    for (const framework of ['vanilla', 'react', 'vue', 'svelte', 'solid'])
+      expect(block.split(`doc-code__panel" data-framework="${framework}"`)[1]!.split('</pre>')[0]).toContain(said);
   });
 });
