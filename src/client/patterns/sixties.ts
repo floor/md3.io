@@ -701,7 +701,7 @@ function settings(read: (name: string) => string | undefined) {
   const bold = read('colors') === 'colorful' ? COLORFUL[palette] ?? null : null;
   const roles = bold ? null : RETRO[palette] ? null : PALETTES[palette] ?? null;
   const fixed = bold ?? (roles ? null : RETRO[palette] ?? RETRO[OWN[scene]]!);
-  return { scene, fixed, retro: !bold && !roles, roles, seed: read('seed') ?? scene, zoom: patternScale(read('scale')) };
+  return { scene, fixed, retro: !bold && !roles, roles, seed: read('seed') ?? scene, zoom: patternScale(read('scale'), sixtiesScenes[scene].unit ? 0.2 : 1) };
 }
 
 /**
@@ -767,7 +767,8 @@ export function drawSixties(tile: HTMLElement, read: (name: string) => string | 
     if (!repeat) return;
     repeat.setTransform(new DOMMatrix().scale(uw / piece.width, uh / piece.height));
     context.fillStyle = repeat;
-    context.fillRect(0, 0, width, height);
+    // The tile's area in the zoomed space: wider than the tile when zoomed out.
+    context.fillRect(width / 2 - width / (2 * zoom), height / 2 - height / (2 * zoom), width / zoom, height / zoom);
   };
   const resize = new ResizeObserver(([entry]) => {
     if (!entry) return;

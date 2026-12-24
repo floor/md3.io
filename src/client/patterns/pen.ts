@@ -185,7 +185,7 @@ export class SvgPen implements Pen {
   }
 }
 
-/** Zooms a pen (an SvgPen or a canvas's context) in on the centre of a width × height drawing, by `scale` ≥ 1. */
+/** Zooms a pen (an SvgPen or a canvas's context) on the centre of a width × height drawing: in above 1, out below. */
 export function zoomPen(pen: Pen, width: number, height: number, scale: number): void {
   if (scale === 1) return;
   pen.translate(width / 2, height / 2);

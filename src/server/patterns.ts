@@ -208,6 +208,9 @@ const values = (label: string, icon: string, attribute: string, choices: readonl
 // A 2D pattern's scale (src/client/patterns/waves.ts patternScale): it zooms in on the drawing's centre, so the
 // pattern always fills its tile.
 const SCALE = values('Scale', 'zoomIn', 'data-scale', [['1×', null], ['1.25×', '1.25'], ['1.5×', '1.5'], ['2×', '2'], ['3×', '3']]);
+// The Sixties also zoom out (the owner, 2026-12-24: "unzoom 3 to 0.2"): their repeating kinds fill any view with copies;
+// one drawn once (Liquid, Rainbow) stops at 1×.
+const SIXTIES_SCALE = values('Scale', 'zoomIn', 'data-scale', [['0.2×', '0.2'], ['0.33×', '0.33'], ['0.5×', '0.5'], ['0.75×', '0.75'], ['1×', null], ['1.5×', '1.5'], ['2×', '2'], ['3×', '3']]);
 const PARAMETERS: Record<string, PlaygroundControl[]> = {
   layers: [
     values('Waves', 'waves', 'data-waves', [['3', '3'], ['5', '5'], ['7', null], ['10', '10'], ['16', '16']]),
@@ -219,6 +222,7 @@ const PARAMETERS: Record<string, PlaygroundControl[]> = {
   ],
   shapes: [values('Density', 'grain', 'data-density', [['0.5', '0.5'], ['0.75', '0.75'], ['1', null], ['1.5', '1.5'], ['2', '2']]), SCALE],
   m3: [SCALE],
+  sixties: [SIXTIES_SCALE],
 };
 const controlsFor = (group: Group): PlaygroundControls => {
   const names = [...new Set(group.subgroups.flatMap(sub => Object.keys(sub.base)))];
