@@ -42,9 +42,27 @@ export function previewNumber(build: string | undefined, stable: string | undefi
   if (!commit) return Bun.semver.order(build, stable!) > 0 ? build : undefined;
   return Bun.semver.order(`${ahead}.${step}.0`, `${major}.${minor}.0`) > 0 ? build : `${major}.${Number(minor) + 1}.0+${commit}`;
 }
-/** The version a release shows: Stable npm's latest, Preview the build next.md3.io runs (npm's next tag until it is known). */
+// The stable release: the material md3.io production is built with, not npm's latest (the owner, 2026-12-24,
+// OD-20261224-02: Stable reads the version production runs; npm's latest can lead it until production deploys).
+// Production knows it from its own install and writes it into its pages; the preview site reads it from there, as
+// production reads the preview's build from the preview's pages. npm's latest stands in until it is known.
+const release = /^\d+\.\d+\.\d+$/;
+let productionBuild: string | undefined;
+const PRODUCTION_ORIGIN = process.env.MD3_PRODUCTION_ORIGIN || 'https://md3.io';
+/** The release this site is built with, when it is the production site: the one its pages name. */
+export const ownRelease = (): string | undefined => !process.env.MD3_PREVIEW && installed && release.test(installed) ? installed : undefined;
+/** The material release named by a production page's marker, `<meta name="md3-release" content="material <version>">` (base.eta). */
+export function releaseBuildOf(html: string): string | undefined {
+  const version = /<meta name="md3-release" content="material ([^"]+)"/.exec(html)?.[1];
+  return version && release.test(version) ? version : undefined;
+}
+/** The production release as the preview site has read it. */
+export function setProductionBuild(version: string | undefined): void {
+  productionBuild = version && release.test(version) ? version : undefined;
+}
+/** The version a release shows: Stable the release production is built with, Preview the build next.md3.io runs (npm's tags until each is known). */
 export const releaseVersion = (id: string): string | undefined => id === 'next' ? previewNumber(previewBuild ?? versions.next, releaseVersion('latest'))
-  : versions[id] ?? (id === 'latest' && installed && /^\d+\.\d+\.\d+$/.test(installed) ? installed : undefined);
+  : id === 'latest' ? ownRelease() ?? productionBuild ?? versions.latest : versions[id];
 
 /** The number a release switch writes out. The preview is its minor alone (the owner, 2026-12-21: "we just want 3.22 as simple as this"); the release toolbar's label names the full build. */
 export const switchVersion = (id: string, version: string | undefined): string | undefined => id === 'next' ? /^\d+\.\d+/.exec(version ?? '')?.[0] : version;
@@ -62,6 +80,21 @@ export async function refreshPreviewBuild(onChange?: () => void): Promise<void> 
     onChange?.();
   } catch {
     // Unreachable: keep the build already known.
+  }
+}
+
+/** Reads the release md3.io production is built with. Only on the preview site: production knows its own. */
+export async function refreshProductionBuild(onChange?: () => void): Promise<void> {
+  if (!process.env.MD3_PREVIEW) return;
+  try {
+    const response = await fetch(`${PRODUCTION_ORIGIN}/?release=${Date.now()}`, { signal: AbortSignal.timeout(8000), headers: { accept: 'text/html' } });
+    if (!response.ok) return;
+    const version = releaseBuildOf(await response.text());
+    if (!version || version === productionBuild) return;
+    productionBuild = version;
+    onChange?.();
+  } catch {
+    // Unreachable: keep the release already known.
   }
 }
 
@@ -91,9 +124,10 @@ export function isNewer(a: string, b: string): boolean {
 /** The releases a reader can choose: both, always (the owner, 2026-12-05: "do not remove the preview"). */
 export const offeredReleases = () => RELEASES;
 
-/** Refresh npm's tags every ten minutes after the startup read, and the preview's build every two minutes
+/** Refresh npm's tags every ten minutes after the startup read, and each site's build every two minutes
  *  (next.md3.io's updater runs every two). */
 export function watchReleases(onChange: () => void): void {
   setInterval(() => refreshReleases(onChange), 600_000).unref();
   setInterval(() => refreshPreviewBuild(onChange), 120_000).unref();
+  setInterval(() => refreshProductionBuild(onChange), 120_000).unref();
 }
