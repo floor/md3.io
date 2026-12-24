@@ -18,7 +18,7 @@ import { components } from '../shared/components';
 import { MENU_PROPERTIES, MENU_SPLIT, MENU_TRIGGERS, type MenuScene } from '../shared/content/menu-properties';
 import { nameIcons } from '../shared/icon-code';
 import { authoredHtml } from './authored-html';
-import { treeCodes } from './tree-code';
+import { LIST_DETAIL_NOTE, treeCodes } from './tree-code';
 import { renderStyles, scaffoldStyles } from './element-styles';
 import { codeSet } from './code-set';
 import { frameworkLogo } from './playground-panel';
@@ -479,7 +479,7 @@ const scaffoldScreen = (settings: ScaffoldScreen): Made => {
   const html = authoredHtml(`<m-scaffold${attributes({ layout, ...labels[layout], ...(pane ? { pane } : {}) })}>${children}</m-scaffold>`);
   // Every framework's code is the same tree (the owner, 2026-12-24: "all the code"), its icons imported.
   const frameworks = treeCodes(`<m-scaffold${attributes({ layout, ...labels[layout], ...(pane ? { pane } : {}) })}>${children}</m-scaffold>`,
-    layout === 'list-detail' ? { note: "Choosing a message opens it: the scaffold's show('detail'); Back is its dismiss()." } : {});
+    layout === 'list-detail' ? { note: LIST_DETAIL_NOTE } : {});
   const camelLabels = Object.fromEntries(Object.entries(labels[layout]!).map(([name, value]) => [name.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase()), value]));
   return { config: { layout, ...camelLabels, ...(pane ? { pane } : {}) }, markup: `<div class="property-device property-device--scaffold property-device--${device}${near ? ' property-device--near' : ''}${small ? ' property-device--small' : ''}${wide ? ' property-device--wide' : ''}"><div class="property-device__screen scaffold-screen">${statusBar}${scaffold}</div></div>`, html, frameworks };
 };

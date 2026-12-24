@@ -87,6 +87,9 @@ function imports(used: ReadonlySet<string>, framework: Framework, indent = ''): 
   return `${lines.join('\n')}\n`;
 }
 
+/** What a list-detail screen does that its tree does not show: the code view's note on it (playground and post). */
+export const LIST_DETAIL_NOTE = "Choosing a message opens it: the scaffold's show('detail'); Back is its dismiss().";
+
 export interface TreeCodeOptions {
   /** A comment about behaviour the tree does not show (a list-detail screen's show and dismiss), in each language. */
   note?: string;
