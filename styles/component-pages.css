@@ -24,7 +24,7 @@
 .component-hero__scene--playground .catalog-visual.property-stage.playground { justify-content: center; }
 .component-hero__scene--playground .catalog-visual.property-stage.playground:has(> [data-playground-set]) { align-items: center; }
 /* A device with no bottom (the app bar's, the rail's, the tabs') runs off the tile's bottom edge (the owner, 2026-11-29). */
-.component-hero__scene--playground .catalog-visual.property-stage.playground:has(.property-top, .property-device--dialog, .playground__frame--crop-top) { padding-bottom: 0; align-items: flex-end; }
+.component-hero__scene--playground .catalog-visual.property-stage.playground:has(.property-top, .playground__frame--crop-top) { padding-bottom: 0; align-items: flex-end; }
 .component-hero__scene--playground .property-top { height: 360px; }
 /* A playground at a glance is as tall as the points beside it (the owner, 2026-11-28): the row takes the
    points' height, the tile fills it (its figure fits, withFit), the caption hangs below. */
@@ -307,8 +307,6 @@
 .property-app--snack > picture { display: block; width: 100%; height: 100%; }
 .property-app--snack > img, .property-app--snack > picture > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .property-app--snack > .property-surface { position: absolute; inset: auto 0 16px; display: block; }
-.catalog-visual--dialog.playground .property-device--dialog { height: 420px; border-bottom: 0; border-radius: 40px 40px 0 0; }
-.catalog-visual--dialog.playground .property-dialog-screen > .property-surface { zoom: 1; }
 .catalog-visual:is(.catalog-visual--timepicker, .catalog-visual--datepicker).playground .property-picker { zoom: 1; }
 /* The header's scroll time picker, larger: it is small in the stage at its own size. */
 .component-hero__visual .catalog-visual--timepicker.playground .property-picker { zoom: 1.5; }
@@ -463,7 +461,6 @@
 /* The dialog sections: drawn at 70%, so the three sizes read side by side with the page. */
 .catalog-visual--dialog.property-stage .property-surface { zoom: 0.7; }
 /* The dialog's glance: a phone with a clock's alarm settings, dimmed, the dialog over them. */
-.property-device--dialog { width: 320px; height: 560px; }
 .property-dialog-screen { position: relative; background: var(--mtrl-sys-color-surface); }
 .property-device__screen.property-dialog-screen > * { height: auto; }
 .property-dialog-screen h3, .md .property-dialog-screen h3 { margin: 16px 24px 8px; font-size: 28px; font-weight: 400; }
@@ -471,7 +468,6 @@
 .property-dialog-screen__scrim { position: absolute !important; inset: 0; height: auto !important; background: color-mix(in srgb, var(--mtrl-sys-color-scrim, #000) 32%, transparent); }
 .property-dialog-screen > .property-surface { position: absolute !important; inset: 0; display: grid !important; place-items: center; height: auto !important; zoom: 0.85; }
 .catalog-visual--dialog.property-note__stage { height: auto; padding: 32px 16px 0; display: grid; place-items: end center; overflow: hidden; }
-.catalog-visual--dialog.property-note__stage .property-device { border-bottom: 0; border-radius: 40px 40px 0 0; height: 480px; }
 .property-dialog-screen > .property-surface { display: grid !important; place-items: center; zoom: 0.8; top: 80px !important; }
 /* The glance's alarm screen, after M3's layout (component-properties.ts cites the pages): a small top app bar,
    two-line list items with leading icons and no dividers, and a switch. */
@@ -787,11 +783,11 @@
    breakpoint in CSS pixels, so the scaffold, which reads its own width, shows that breakpoint's panes; zoom fits it
    to the stage. A phone is compact (under 600), a foldable medium (600 to 839), a tablet expanded (840 and up). */
 .property-device--scaffold { background: var(--mtrl-sys-color-surface); zoom: 0.55; border-width: 12px; border-radius: 48px; }
-.property-device--scaffold.property-device--phone { width: 360px; height: 720px; }
+.property-device--scaffold.property-device--phone { --device-zoom: 0.45; zoom: var(--device-zoom); }
 .property-device--scaffold.property-device--foldable { width: 700px; height: 680px; }
 .property-device--scaffold.property-device--tablet { width: 1040px; height: 680px; }
 /* At a glance holds one phone: it is shown near, its text read at full size. */
-.property-device--scaffold.property-device--near { zoom: 0.8; }
+.property-device--scaffold.property-device--near { --device-zoom: 0.66; zoom: var(--device-zoom); }
 .property-device--scaffold m-scaffold { height: 100%; }
 /* As M3's scaffold figures: the window is the surface container, the status bar and the rail sit on it, and each pane
    is a rounded surface of its own (https://m3.material.io/foundations/layout/scaffold/panes, read 2026-12-06). */
@@ -802,6 +798,24 @@
 /* Layouts' tablets are seen closer, where the page is wide enough to hold them (the owner, 2026-12-22). */
 @media (min-width: 1200px) { .property-device--scaffold.property-device--wide { zoom: 0.72; } }
 @media (min-width: 1400px) { .property-device--scaffold.property-device--wide { zoom: 0.86; } }
+/* A phone's frame is a real compact window (the owner, 2026-12-24): 412 x 892 CSS pixels below its status bar, its
+   components at their own size. The whole frame is zoomed to its place (and further by fit.ts where the block is
+   narrower or shorter); nothing in it is cropped or shrunk on its own. */
+.property-device:is(.property-device--dialog, .property-device--scaffold.property-device--phone) {
+  --device-border: 8px; --device-status: 28px;
+  width: calc(412px + 2 * var(--device-border)); height: calc(892px + var(--device-status) + 2 * var(--device-border));
+  border-width: var(--device-border); border-style: solid; border-radius: 48px;
+}
+.property-device--scaffold.property-device--phone { --device-border: 12px; --device-status: 34px; }
+.property-device--dialog,
+.catalog-visual--dialog.playground .property-device--dialog,
+.catalog-visual--dialog.property-note__stage .property-device--dialog { --device-zoom: 0.55; zoom: var(--device-zoom); }
+.catalog-visual--dialog.property-note__stage { place-items: center; padding: 32px 16px; }
+.property-dialog-screen > .property-surface,
+.catalog-visual--dialog.playground .property-dialog-screen > .property-surface { zoom: 1; top: 0 !important; }
+/* A status bar lays itself out wherever its frame is shown (a post does not load catalog.css): time first, icons last. */
+.property-device__screen > .catalog-frame__status { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 500; }
+.property-device__screen > .catalog-frame__status .status-icons { height: 12px; width: auto; }
 /* A scaffold screen's caption is for screen readers only: the figure has no label column, and its screen is centred. */
 .catalog-visual--scaffold .property-value:not(:has(> figcaption > :not(.sr-only))) { grid-template-columns: minmax(0, 1fr); justify-items: center; }
 /* Without scripts nothing fits a figure to its stage (fit.ts), and the stage's width depends on the rail, the section's
