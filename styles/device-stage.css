@@ -8,7 +8,7 @@
   /* One finger scrolls the page, as anywhere; two are the stage's (src/client/device-stage): no pinch for the page here. */
   background: var(--mtrl-sys-color-surface-container); cursor: grab; touch-action: pan-x pan-y;
 }
-.device-stage__viewport[data-dragging] { cursor: grabbing; }
+.device-stage__viewport[data-dragging] { cursor: grabbing; -webkit-user-select: none; user-select: none; }
 .device-stage__viewport:focus-visible { outline: 2px solid var(--mtrl-sys-color-primary); outline-offset: 2px; }
 .device-stage__device {
   position: absolute; inset: 0 auto auto 0; display: flex; flex-direction: column; box-sizing: border-box;

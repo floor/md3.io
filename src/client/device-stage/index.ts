@@ -90,6 +90,10 @@ function mountStage(figure: HTMLElement): () => void {
   listen(viewport, 'pointerdown', event => {
     // A finger is the touch events' (below): one scrolls the page, two move the device.
     if (event.button !== 0 || event.pointerType === 'touch' || inApp(event)) return;
+    // A drag is not a selection: the press would start one, which the move would spread into the app's text. The
+    // stage still takes the focus, for its keys.
+    event.preventDefault();
+    viewport.focus({ preventScroll: true });
     drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
     viewport.setPointerCapture(event.pointerId);
     viewport.dataset.dragging = '';
