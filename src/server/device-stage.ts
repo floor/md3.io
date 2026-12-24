@@ -90,7 +90,8 @@ export function deviceStage(config: StageConfig, frameDocument?: FrameDocument):
     : `<div class="device-stage__window device-stage__screen catalog-visual catalog-visual--${content.module}" role="region" aria-label="${escape(label)}">${drawn(content, params)}</div>`;
   return `<figure class="device-stage" data-device-stage="${escape(JSON.stringify(config))}"${config.height ? ` style="--stage-height:${config.height}px"` : ''}>`
     + `<div class="device-stage__viewport" tabindex="0" role="group" aria-roledescription="device stage" aria-label="${escape(label)}: drag the frame to move it, Ctrl and the wheel or a pinch to zoom">`
-    + `<div${attributes(deviceAttributes(device))}>${bar}${screen}</div></div>`
+    // The display, the bar and the window, rounded as one: a corner is never taller than the bar under it.
+    + `<div${attributes(deviceAttributes(device))}><div class="device-stage__display">${bar}${screen}</div></div></div>`
     + controls(config, device)
     + placeScript
     + '</figure>';
