@@ -22,8 +22,13 @@ const controls = (figure: HTMLElement, focus: boolean) => {
   })
     // A native input that takes no room is its label (a radio).
     .map(node => !node.getBoundingClientRect().width && (node as HTMLInputElement).labels?.[0] || node)
-    // An input that takes no press is pressed through what is around it (a select's field).
-    .map(node => { let pressed: HTMLElement | null = node; while (pressed && getComputedStyle(pressed).pointerEvents === 'none') pressed = pressed.parentElement; return pressed ?? node; })
+    // An input that takes no press is pressed through what is around it (a select's field). A wrapper with no box of
+    // its own (display: contents, as material 3.23 wraps a field's input) is passed for the element that draws.
+    .map(node => {
+      let pressed: HTMLElement | null = node;
+      while (pressed && (getComputedStyle(pressed).pointerEvents === 'none' || pressed !== node && getComputedStyle(pressed).display === 'contents')) pressed = pressed.parentElement;
+      return pressed ?? node;
+    })
     .filter(node => node.getBoundingClientRect().width > 0 && getComputedStyle(node).visibility === 'visible');
   return focus ? found : [...new Set(found)];
 };
