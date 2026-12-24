@@ -82,6 +82,16 @@ const hex = ([h, s, l]: [number, number, number]) => {
  * field is already dark stays as it is.
  */
 export function darkPalette(palette: readonly string[]): string[] {
+  // A soft palette, every colour light (Pastel, Melon), stays soft in the dark (the owner, 2026-12-24: it "does not
+  // render pastel at all", nor on "a very dark color for background"): a dusk field in the hue of its greyest colour
+  // (a warm one turns muddy when dark), its colours a little dimmer and dustier, none turned dark.
+  if (palette.slice(1).every(colour => hsl(colour)[2] >= 0.58)) {
+    const grey = palette.slice(1).map(hsl).reduce((a, b) => (b[1] < a[1] ? b : a));
+    return palette.map((colour, index) => {
+      const [h, s, l] = hsl(colour);
+      return index === 0 ? hex([grey[0], Math.min(grey[1], 0.14), 0.32]) : hex([h, s * 0.55, Math.min(0.78, Math.max(0.6, l * 0.92))]);
+    });
+  }
   if (hsl(palette[0]!)[2] <= 0.8) return [...palette];
   return palette.map(colour => {
     const [h, s, l] = hsl(colour);
