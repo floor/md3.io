@@ -67,11 +67,14 @@ export function deviceStage(config: StageConfig, frameDocument?: FrameDocument):
   const content = frameContent(config.content);
   if (!content) throw new Error(`No device stage content named ${config.content}`);
   const params = new URLSearchParams(config.params ?? {});
-  const page = config.window && frameDocument ? frameDocument(config.content, params) : null;
+  const page = config.window === true && frameDocument ? frameDocument(config.content, params) : null;
+  const query = params.toString();
+  const address = `/frame/${encodeURIComponent(config.content)}/${query ? `?${query}` : ''}`;
   // The title bar of a desktop's browser window; a phone's and a tablet's status bar.
   const bar = `<div class="device-stage__bar" aria-hidden="true">${statusBar}<div class="device-stage__titlebar"><span></span><span></span><span></span><span class="device-stage__address">md3.io</span></div></div>`;
-  const screen = page
-    ? `<iframe class="device-stage__window" srcdoc="${escape(page)}" title="${escape(label)}" width="${DEVICES[device].width}" height="${DEVICES[device].height}"></iframe>`
+  const frame = (source: string) => `<iframe class="device-stage__window" ${source} title="${escape(label)}" width="${DEVICES[device].width}" height="${DEVICES[device].height}"></iframe>`;
+  const screen = config.window === 'near' ? frame(`src="${escape(address)}" loading="lazy"`)
+    : page ? frame(`srcdoc="${escape(page)}"`)
     // The screen is the app's root: catalog.js defines its elements when it nears the screen, as on a component page.
     : `<div class="device-stage__window device-stage__screen catalog-visual catalog-visual--${content.module}" role="region" aria-label="${escape(label)}">${drawn(content, params)}</div>`;
   return `<figure class="device-stage" data-device-stage="${escape(JSON.stringify(config))}"${config.height ? ` style="--stage-height:${config.height}px"` : ''}>`
@@ -93,6 +96,6 @@ export const deviceStagePrototype = (frameDocument: FrameDocument): string => [
   deviceStage({ content: 'inbox', title: 'Inbox', devices: ['phone', 'tablet'], device: 'phone', height: 420,
     cameras: { phone: { zoom: 0.8, at: [0.5, 1], on: [0.5, 0.96] }, tablet: { zoom: 0.5, at: [0, 1], on: [0.04, 0.96] } } }),
   '<h2 id="window">In a real window</h2>',
-  '<p>The same inbox in a real window, a document of its own written into the page: for content that reads the window itself, as a dialog does for its full-screen layout on a phone.</p>',
-  deviceStage({ content: 'inbox', title: 'Inbox', window: true, devices: ['phone', 'tablet', 'desktop'], device: 'phone', height: 640 }, frameDocument),
+  '<p>The same inbox in a real window: for content that reads the window itself, as a dialog does for its full-screen layout on a phone. Seen on load, its document is written into the page; further down, as here, it loads its own address as the stage nears the screen.</p>',
+  deviceStage({ content: 'inbox', title: 'Inbox', window: 'near', devices: ['phone', 'tablet', 'desktop'], device: 'phone', height: 640 }, frameDocument),
 ].join('\n');

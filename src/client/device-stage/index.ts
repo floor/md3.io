@@ -4,7 +4,7 @@
 // wheel, a pinch, or + and -) and moves the device (a drag on the stage or the frame, or the arrow keys); Fit shows the
 // whole device; the device never leaves the stage whole. On a touch screen one finger scrolls the page, as anywhere
 // else, and two move and zoom the device. The server drew the stage, placed it and drew its controls
-// (src/server/device-stage.ts). A real window keeps the site's theme and mode as the reader changes them.
+// (src/server/device-stage.ts). A real window keeps the site's theme, mode and direction as the reader changes them.
 import 'material/elements/css/button';
 import 'material/elements/css/button-group';
 import 'material/elements/css/icon-button';
@@ -150,7 +150,7 @@ function mountStage(figure: HTMLElement): () => void {
   resized.observe(viewport);
   undo.push(() => resized.disconnect());
 
-  // A real window follows the site's theme and mode (a screen in the page has them already).
+  // A real window follows the site's theme, mode and direction (a screen in the page has them already).
   const site = document.documentElement;
   const sync = () => {
     const doc = frame?.contentDocument;
@@ -160,12 +160,13 @@ function mountStage(figure: HTMLElement): () => void {
       if (site.dataset[name] !== undefined) root.dataset[name] = site.dataset[name];
     }
     root.style.colorScheme = site.style.colorScheme;
+    if (site.dir) root.dir = site.dir; else root.removeAttribute('dir');
     const theme = site.dataset.siteTheme ?? site.dataset.theme;
     if (theme && root.dataset.theme !== theme) void applyTheme(doc, theme);
   };
   if (frame) {
     const watched = new MutationObserver(sync);
-    watched.observe(site, { attributes: true, attributeFilter: ['data-site-theme', 'data-theme', 'data-theme-mode', 'data-theme-contrast', 'style'] });
+    watched.observe(site, { attributes: true, attributeFilter: ['data-site-theme', 'data-theme', 'data-theme-mode', 'data-theme-contrast', 'style', 'dir'] });
     undo.push(() => watched.disconnect());
     listen(frame, 'load', sync);
     sync();

@@ -38,12 +38,14 @@ export type Camera = { zoom?: number | 'fit'; at?: readonly [number, number]; on
 /**
  * A stage: its content, the devices offered and each one's camera. The content is drawn in the page, by the server,
  * in a screen at the device's size: what sizes itself by its container (material's scaffold) adapts as in a window.
- * `window: true` gives it a real window instead, a document of its own written into the page (srcdoc): for content
- * that reads the window itself (its media queries, its overlays on the body or in the top layer).
+ * A real window instead is for content that reads the window itself (its media queries, its overlays on the body or
+ * in the top layer): `window: true` writes its document into the page (srcdoc), for a stage seen on load;
+ * `window: 'near'` loads its own address (/frame/<content>/) as the stage nears the screen, for one further down,
+ * where the request costs nothing seen and the page stays light.
  */
 export type StageConfig = {
   content: string;
-  window?: boolean;
+  window?: boolean | 'near';
   params?: Record<string, string>;
   title: string;
   devices: readonly DeviceId[];

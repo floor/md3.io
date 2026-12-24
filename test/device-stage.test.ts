@@ -74,6 +74,11 @@ describe('device stage markup', () => {
     expect(html).toContain('width="412" height="892"');
     expect(html).not.toContain(' src=');
   });
+  test('a real window further down loads its own address as it nears the screen', () => {
+    const html = deviceStage({ content: 'inbox', title: 'Inbox', window: 'near', devices: ['phone'], device: 'phone', params: { at: '2' } }, () => 'unused');
+    expect(html).toContain('<iframe class="device-stage__window" src="/frame/inbox/?at=2" loading="lazy" title="Inbox on a phone" width="412" height="892">');
+    expect(html).not.toContain('srcdoc');
+  });
   test('the inbox is one scaffold whose navigation follows its size', () => {
     expect(frameContent('nothing')).toBeNull();
     expect(() => deviceStage({ content: 'nothing', title: 'x', devices: ['phone'], device: 'phone' })).toThrow();
