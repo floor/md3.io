@@ -6,6 +6,7 @@ import { renderElement } from 'material/ssr';
 import { FRAMEWORKS, type Framework } from '../shared/frameworks';
 import { renderPlaygrounds } from '../client/playground/render';
 import { frameworkLogo, renderStyles } from './playground-panel';
+import { scaffoldStyles } from './element-styles';
 import { escapeHTML, highlightCode } from './content';
 
 export interface LayerCard { name: string; text: string; paths: string[] }
@@ -44,7 +45,7 @@ function markup(spec: DocsFigure, framework: Exclude<Framework, 'vanilla'> | 'ss
     const ssrCard = (value: LayerCard) =>
       renderElement('m-card', { variant: 'filled', headline: value.name }, body(value), renderStyles);
     const flow = `<div class="docs-flow" slot="main">${spec.flow.map((value, i) => `${ssrCard(value)}${i < spec.flow.length - 1 ? '<span aria-hidden="true">↓</span>' : ''}`).join('')}${ssrCard(spec.aside)}</div>`;
-    return renderScaffold({ layout: 'single-pane' }, '', { trustedChildren: flow, ...renderStyles });
+    return renderScaffold({ layout: 'single-pane' }, '', { trustedChildren: flow, ...scaffoldStyles });
   }
   const tag = framework === 'html' ? 'm-card' : framework === 'vue' ? 'MCard' : 'Card';
   const cls = framework === 'react' ? 'className' : 'class';
