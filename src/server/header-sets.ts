@@ -31,8 +31,9 @@ export type HeaderSet = {
 
 /** The sets, in the order a menu lists them. */
 export const HEADER_SETS: readonly HeaderSet[] = [layers, sixties, m3];
-/** The site's set: every page draws it unless another is asked for. */
-export const DEFAULT_HEADER_SET = 'sixties';
+/** The site's set: every page draws it unless another is asked for. Layers again (the owner, 2026-12-24); Sixties
+ * and M3 Design stay, by ?headers=. */
+export const DEFAULT_HEADER_SET = 'layers';
 
 const byId = new Map(HEADER_SETS.map(set => [set.id, set]));
 // Each set's paths, longest first, so the most precise one wins: worked out once.
