@@ -37,6 +37,7 @@ import { componentDrawerEntries, drawerItems, renderSectionDrawer } from './src/
 import { elementMeta } from './src/server/elements-meta';
 import { catalogCard, docCard, catalogTokens, catalogVisuals, upcomingCard } from './src/server/catalog';
 import { blogFeed, blogGroups, blogHref, blogPostAt, blogPosts, formatShortDate, renderPost } from './src/server/blog';
+import { deviceStagePrototype, frameBody, frameContent } from './src/server/device-stage';
 import { PATTERN_GROUPS, patternsDrawer, patternsGroup, patternsOrder, patternsOverview, patternsSubgroup } from './src/server/patterns';
 import { blogArt } from './src/server/blog-art';
 import { typographyPage } from './src/server/typography-page';
@@ -303,7 +304,7 @@ function page(path: string, title: string, description: string, template: string
   const catalogStyles = isAddons ? 'addons-catalog' : 'catalog';
   const panelStyles = isAddons ? 'addon-panel' : 'material-panel';
   // A blog post shows live components and Overview playgrounds: the component tabs' sheets.
-  const css: StylesheetBundle = template === 'blog-post' || isBlogList ? 'component-tab' : template === 'get-started' ? 'get-started' : template === 'docs' || isStylesDoc ? 'page' : isHome ? 'home' : isCatalog ? catalogStyles : isComponentDetail && data.panel ? panelStyles : template === 'component-tab' && data.specs ? 'specs-tab' : template === 'component-tab' ? (isAddons ? 'addon-tab' : 'component-tab') : template === 'styles-themes' ? 'themes' : template === 'styles-color-lab' ? 'colour-lab' : isStyles && /^\/styles\/patterns\/[^/]+\/[^/]+\/$/.test(path) ? 'patterns' : isStyles ? 'styles' : template === 'specs' ? 'specs' : 'page';
+  const css: StylesheetBundle = (data.css as StylesheetBundle | undefined) ?? (template === 'blog-post' || isBlogList ? 'component-tab' : template === 'get-started' ? 'get-started' : template === 'docs' || isStylesDoc ? 'page' : isHome ? 'home' : isCatalog ? catalogStyles : isComponentDetail && data.panel ? panelStyles : template === 'component-tab' && data.specs ? 'specs-tab' : template === 'component-tab' ? (isAddons ? 'addon-tab' : 'component-tab') : template === 'styles-themes' ? 'themes' : template === 'styles-color-lab' ? 'colour-lab' : isStyles && /^\/styles\/patterns\/[^/]+\/[^/]+\/$/.test(path) ? 'patterns' : isStyles ? 'styles' : template === 'specs' ? 'specs' : 'page');
   const pageName = title.replace(/ — material$/, '');
   const jsonLd = status === 200 ? structuredData(path, pageName, description, section, data.article as ArticleDates | undefined).map(jsonForScript) : [];
   const current = requestUrl.getStore() ?? new URL(path, 'https://next.md3.io');
@@ -318,7 +319,7 @@ function page(path: string, title: string, description: string, template: string
     // The page's Markdown twin, for AI tools (a guide, or a component's Develop or Accessibility tab).
     frameworkBoot: guide || path === frameworksPath ? frameworkNavigationBoot(guide) : '',
     markdown: path === GET_STARTED_HREF ? '/get-started.md' : guideSlug ? markdownHref(guideSlug) : /^\/components\/[a-z-]+\/(develop|accessibility)\/$/.test(path) ? `${path.slice(0, -1)}.md` : null,
-    path, title: documentTitle(path, pageName), description, noindex: isHiddenPath(path), isHome, themes, noscriptThemeSheet, appBar, primaryRail: primaryRail(path === '/' ? '/' : primaryDestinations.find(item => item.label === section)?.href ?? ''), colorButton, colorMenu, themeButton, themeMenu, modeButton, headerScope: HEADER_SCOPE, releases: JSON.stringify(offeredReleases().map(({ id }) => id)), homeIcon: HOME_ICON, themeSheets, appearanceBoot: themeBootScript(), releaseToolbar, isCatalog, heroScene: isComponentDetail || isHome || template === 'blog-post' || isBlogList, catalogTokens, firstFit: content.includes('data-playground') || content.includes('class="playground-group') ? FIRST_FIT : '', panelStylesheets: [...new Set([...[...new Set([...headerStylesheets, ...linkedStylesheets(primaryRail('/'))])], ...linkedStylesheets(content), ...(data.panel ? linkedStylesheets(panelMarkup(data.panel as ReturnType<typeof materialPanel>)) : []), ...linkedStylesheets(releaseToolbar)])], section, sectionDrawer, primaryDestinations, railSections: railSections(), railDrawer, jsonLd, css, script: template === 'styles-themes' ? 'theme-app' : template === 'styles-color-lab' ? 'colour-lab' : template === 'specs' || data.specs === true ? 'specs' : undefined,
+    path, title: documentTitle(path, pageName), description, noindex: isHiddenPath(path), isHome, themes, noscriptThemeSheet, appBar, primaryRail: primaryRail(path === '/' ? '/' : primaryDestinations.find(item => item.label === section)?.href ?? ''), colorButton, colorMenu, themeButton, themeMenu, modeButton, headerScope: HEADER_SCOPE, releases: JSON.stringify(offeredReleases().map(({ id }) => id)), homeIcon: HOME_ICON, themeSheets, appearanceBoot: themeBootScript(), releaseToolbar, isCatalog, heroScene: isComponentDetail || isHome || template === 'blog-post' || isBlogList || !!data.deviceStage, catalogTokens, firstFit: content.includes('data-playground') || content.includes('class="playground-group') ? FIRST_FIT : '', panelStylesheets: [...new Set([...[...new Set([...headerStylesheets, ...linkedStylesheets(primaryRail('/'))])], ...linkedStylesheets(content), ...(data.panel ? linkedStylesheets(panelMarkup(data.panel as ReturnType<typeof materialPanel>)) : []), ...linkedStylesheets(releaseToolbar)])], section, sectionDrawer, primaryDestinations, railSections: railSections(), railDrawer, jsonLd, css, script: template === 'styles-themes' ? 'theme-app' : template === 'styles-color-lab' ? 'colour-lab' : template === 'specs' || data.specs === true ? 'specs' : undefined,
     // The pager takes the page's own content width: the overviews' inset body, or a component
     // page's side padding.
     roboto: (stylesheetBundles[css] as readonly string[]).includes('roboto'),
@@ -724,6 +725,17 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
   else if (path === '/components/') response = page(path, 'Components — material', 'Material 3 Expressive components for the web, Material Design 3\'s latest: try each one live, then copy its code for React, Vue, Svelte, Solid or vanilla JS.', 'catalog', { catalogCard, catalogVisuals });
   // The add-ons overview is the components overview (the owner, 2026-11-27): cards with their tabs' actions.
   else if (path === '/addons/') response = page(path, 'Add-ons — material', 'Explore add-on components built on Material design tokens.', 'catalog', { catalogCard, catalogVisuals, upcomingCard });
+  // A device stage's window (src/server/device-stage.ts): the content as an app of its own, at the device's size.
+  else if (/^\/frame\/[a-z0-9-]+\/$/.test(path) && frameContent(path.split('/')[2]!)) {
+    const name = path.split('/')[2]!;
+    response = internalHtml(eta.render('device-frame', { title: frameContent(name)!.title, themeSheets, appearanceBoot: themeBootScript(), body: frameBody(name, url.searchParams) }));
+  }
+  // The device stage's prototype (the owner, 2026-12-24): local only, until it replaces the playgrounds' devices.
+  else if (path === '/lab/device-stage/' && stylesPublic) response = page(path, 'Device stage — material', 'One content, seen on a phone, a tablet and a desktop, in a real window.', 'document', {
+    title: 'Device stage', heading: '<h1>Device stage</h1>', lead: 'One content in a real window on a phone, a tablet or a desktop. Choose the device, zoom, and drag the stage to move it.', css: 'device-stage', playground: null, toc: [],
+    html: deviceStagePrototype((name, params) => { const body = frameBody(name, params); return body && eta.render('device-frame', { title: frameContent(name)!.title, themeSheets, appearanceBoot: themeBootScript(), body }); }),
+    deviceStage: true,
+  });
   else if (path === '/preview/scroll-field/') {
     const slug = 'scroll-fields' as const;
     response = internalHtml(eta.render('preview', { themes, themeSheets, appearanceBoot: themeBootScript(), slug, component: components[slug], styles: previewStyles(components[slug]), addonStyles: [] }));

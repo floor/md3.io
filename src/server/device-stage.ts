@@ -1,0 +1,100 @@
+// The device stage's server side (src/shared/device-stage.ts): the stage as first painted, and the documents its
+// windows load. A window is a document of its own at the device's size (/frame/<content>/), so its content meets a
+// real window: material's components follow its size class, as on a phone, a tablet or a desktop.
+import { DEVICES, cameraView, deviceStyle, type StageConfig } from '../shared/device-stage';
+import { symbols } from '../shared/icons';
+import { statusBar } from './catalog';
+import { scaffoldApp } from './component-properties';
+import { serverRender } from './server-render';
+
+const escape = (text: string) => text.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+/** What a window can show: its title, the module that brings it to life (src/client/device-frame.ts) and its markup. */
+type FrameContent = { title: string; module: 'scaffold'; markup: (params: URLSearchParams) => string };
+/** The content as first painted: its elements drawn on the server (declarative shadow DOM), as a playground's are. */
+const drawn = (content: FrameContent, params: URLSearchParams) => serverRender(content.markup(params));
+const CONTENTS: Record<string, FrameContent> = {
+  // The mail app: list-detail, the bar or the rail as the window's size class says.
+  inbox: { title: 'Inbox', module: 'scaffold', markup: () => scaffoldApp('list-detail') },
+  // The trip plans: a document and its comments, supporting-pane.
+  trips: { title: 'Trip plans', module: 'scaffold', markup: () => scaffoldApp('supporting-pane') },
+  // The travel feed.
+  feed: { title: 'Places', module: 'scaffold', markup: () => scaffoldApp('feed') },
+};
+export const frameContent = (name: string): FrameContent | null => (Object.hasOwn(CONTENTS, name) ? CONTENTS[name]! : null);
+
+/** A window's document body: the content in its app root, named for the client that defines its elements. */
+export function frameBody(name: string, params: URLSearchParams): string | null {
+  const content = frameContent(name);
+  return content ? `<main class="device-frame" data-module="${content.module}">${drawn(content, params)}</main>` : null;
+}
+
+/** A window's whole document, for a stage with `window: true` (server.ts renders it, with the site's theme sheets). */
+export type FrameDocument = (name: string, params: URLSearchParams) => string | null;
+
+/**
+ * The device placed by its camera before the stage's first paint: the camera's view (cameraView, as is) from the
+ * stage's size, then the transform and the scale's label. The stage's last child, after the controls. The client keeps it from there (src/client/device-stage); a stage that comes with
+ * a page swapped in by the site's navigation, whose scripts do not run, is placed by the client.
+ */
+const placeScript = '<script>(f=>{const c=JSON.parse(f.dataset.deviceStage),d=f.querySelector(".device-stage__device"),v=f.querySelector(".device-stage__viewport");'
+  + `const w=(${cameraView.toString()})({width:parseFloat(d.style.getPropertyValue("--device-width")),height:parseFloat(d.style.getPropertyValue("--device-height"))},(c.cameras||{})[c.device],{width:v.clientWidth,height:v.clientHeight});`
+  + 'd.style.transform="translate("+w.x+"px, "+w.y+"px) scale("+w.zoom+")";const z=f.querySelector(".device-stage__scale");if(z)z.textContent=Math.round(w.zoom*100)+"%";f.dataset.placed="";})(document.currentScript.parentElement)</script>';
+
+/** One of material's icon buttons, as the server draws it (serverRender). */
+const iconButton = (attributes: Record<string, string | true>) => `<m-icon-button${Object.entries(attributes)
+  .map(([name, value]) => (value === true ? ` ${name}` : ` ${name}="${escape(value)}"`)).join('')}></m-icon-button>`;
+
+/** The controls, drawn on the server: the devices (the chosen one selected), then the camera's zoom, its scale (the
+ * placement script writes it) and Fit. */
+const controls = (config: StageConfig) => serverRender('<div class="device-stage__controls">'
+  + (config.devices.length > 1 ? `<div class="device-stage__devices" role="group" aria-label="Device">${config.devices.map(id => iconButton({
+    icon: symbols[DEVICES[id].icon], 'aria-label': DEVICES[id].label, variant: 'standard', size: 's', toggle: true, ...(id === config.device ? { selected: true } : {}), value: id, 'data-device': id,
+  })).join('')}</div>` : '')
+  + '<div class="device-stage__camera" role="group" aria-label="Zoom">'
+  + iconButton({ icon: symbols.zoomOut, 'aria-label': 'Zoom out', variant: 'standard', size: 's', 'data-zoom': 'out' })
+  + '<button type="button" class="device-stage__scale" title="Real size"></button>'
+  + iconButton({ icon: symbols.zoomIn, 'aria-label': 'Zoom in', variant: 'standard', size: 's', 'data-zoom': 'in' })
+  + iconButton({ icon: symbols.fitScreen, 'aria-label': 'Fit the device', variant: 'standard', size: 's', 'data-zoom': 'fit' })
+  + '</div></div>');
+
+/**
+ * A stage as first painted, in the page's own response: the device in its frame, placed, its content drawn at the
+ * device's size, and the controls' row (src/client/device-stage). The content is the page's (catalog.js defines its
+ * elements, as on a component page), or, with `window: true`, a real window whose document is written in (srcdoc).
+ */
+export function deviceStage(config: StageConfig, frameDocument?: FrameDocument): string {
+  const { device } = config;
+  const label = `${config.title} on a ${DEVICES[device].label.toLowerCase()}`;
+  const content = frameContent(config.content);
+  if (!content) throw new Error(`No device stage content named ${config.content}`);
+  const params = new URLSearchParams(config.params ?? {});
+  const page = config.window && frameDocument ? frameDocument(config.content, params) : null;
+  // The title bar of a desktop's browser window; a phone's and a tablet's status bar.
+  const bar = `<div class="device-stage__bar" aria-hidden="true">${statusBar}<div class="device-stage__titlebar"><span></span><span></span><span></span><span class="device-stage__address">md3.io</span></div></div>`;
+  const screen = page
+    ? `<iframe class="device-stage__window" srcdoc="${escape(page)}" title="${escape(label)}" width="${DEVICES[device].width}" height="${DEVICES[device].height}"></iframe>`
+    // The screen is the app's root: catalog.js defines its elements when it nears the screen, as on a component page.
+    : `<div class="device-stage__window device-stage__screen catalog-visual catalog-visual--${content.module}" role="region" aria-label="${escape(label)}">${drawn(content, params)}</div>`;
+  return `<figure class="device-stage" data-device-stage="${escape(JSON.stringify(config))}"${config.height ? ` style="--stage-height:${config.height}px"` : ''}>`
+    + `<div class="device-stage__viewport" tabindex="0" role="group" aria-roledescription="device stage" aria-label="${escape(label)}: drag the frame to move it, Ctrl and the wheel or a pinch to zoom">`
+    + `<div class="device-stage__device device-stage__device--${device}" style="${deviceStyle(device)}">${bar}${screen}</div></div>`
+    + controls(config)
+    + placeScript
+    + '</figure>';
+}
+
+/** The prototype's page (/lab/device-stage/, local only): one content on every device, a camera that frames a part,
+ * and the same content in a real window, to compare. */
+export const deviceStagePrototype = (frameDocument: FrameDocument): string => [
+  '<h2 id="every-device">Every device</h2>',
+  '<p>The inbox is drawn by the server at the device\'s size. On a phone the scaffold shows one pane and the navigation bar; on a tablet, the navigation rail; on a desktop, both panes and the expanded rail. Switch the device: the screen changes size, and the app follows its size class.</p>',
+  deviceStage({ content: 'inbox', title: 'Inbox', devices: ['phone', 'tablet', 'desktop'], device: 'phone', height: 640 }),
+  '<h2 id="a-part">A part of the device</h2>',
+  '<p>A camera can frame a part of the device: here the phone\'s lower half, its navigation bar near the stage\'s edge. The rest of the phone runs off the stage; its frame is never cut.</p>',
+  deviceStage({ content: 'inbox', title: 'Inbox', devices: ['phone', 'tablet'], device: 'phone', height: 420,
+    cameras: { phone: { zoom: 0.8, at: [0.5, 1], on: [0.5, 0.96] }, tablet: { zoom: 0.5, at: [0, 1], on: [0.04, 0.96] } } }),
+  '<h2 id="window">In a real window</h2>',
+  '<p>The same inbox in a real window, a document of its own written into the page: for content that reads the window itself, as a dialog does for its full-screen layout on a phone.</p>',
+  deviceStage({ content: 'inbox', title: 'Inbox', window: true, devices: ['phone', 'tablet', 'desktop'], device: 'phone', height: 640 }, frameDocument),
+].join('\n');

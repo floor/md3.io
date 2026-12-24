@@ -17,7 +17,7 @@ const scenes = [
   ['m-icon-button', () => import('./icon-button')],
 ] as const;
 
-type Scaffold = HTMLElement & { show?: (pane: string) => boolean; dismiss?: () => boolean };
+type Scaffold = HTMLElement & { show?: (pane: string) => boolean; dismiss?: () => boolean; visible?: readonly string[] };
 
 type Mail = { from: string; subject: string; time: string; body: string[] };
 /** A list-detail screen: the message chosen in the list is the one the detail pane shows, its text put in the one drawn. */
@@ -40,9 +40,14 @@ function messages(scaffold: Scaffold): () => void {
   };
   const back = (event: Event) => { if ((event.target as Element).closest('[data-scaffold-back]')) scaffold.dismiss?.(); };
   const list = scaffold.querySelector('[slot="list"]'), detail = scaffold.querySelector('[slot="detail"]');
+  // Back is there only while one pane shows: beside the list, the message has nowhere to go back to. The scaffold
+  // tells when it crosses a breakpoint (sizechange), as its window or its container changes size.
+  const panes = () => { for (const button of scaffold.querySelectorAll<HTMLElement>('[data-scaffold-back]')) button.hidden = (scaffold.visible?.length ?? 1) > 1; };
   list?.addEventListener('change', open);
   detail?.addEventListener('click', back);
-  return () => { list?.removeEventListener('change', open); detail?.removeEventListener('click', back); };
+  scaffold.addEventListener('sizechange', panes);
+  void customElements.whenDefined(scaffold.localName).then(panes);
+  return () => { list?.removeEventListener('change', open); detail?.removeEventListener('click', back); scaffold.removeEventListener('sizechange', panes); };
 }
 
 export const define = (visual?: Element): void | (() => void) => {

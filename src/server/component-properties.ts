@@ -483,6 +483,22 @@ const scaffoldScreen = (settings: ScaffoldScreen): Made => {
   const camelLabels = Object.fromEntries(Object.entries(labels[layout]!).map(([name, value]) => [name.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase()), value]));
   return { config: { layout, ...camelLabels, ...(pane ? { pane } : {}) }, markup: `<div class="property-device property-device--scaffold property-device--${device}${near ? ' property-device--near' : ''}${small ? ' property-device--small' : ''}${wide ? ' property-device--wide' : ''}"><div class="property-device__screen scaffold-screen">${statusBar}${scaffold}</div></div>`, html, frameworks };
 };
+/**
+ * The same screens as a whole app, for a device stage's real window (src/server/device-stage.ts): one scaffold with a
+ * bottom navigation bar and a navigation rail, and `navigation="auto"`, so material's scaffold shows the bar in a
+ * compact window, the rail from medium, and expands the rail from large, as the window's size class says.
+ */
+export const scaffoldApp = (layout: NonNullable<ScaffoldScreen['layout']> = 'list-detail'): string => {
+  const places = layout === 'list-detail' ? SCAFFOLD_PLACES : SCAFFOLD_TRAVEL;
+  const labels: Record<string, Record<string, string>> = { 'list-detail': { 'list-label': 'Inbox', 'detail-label': 'Message' }, 'supporting-pane': { 'main-label': 'Three days in Lisbon', 'supporting-label': 'Comments' }, feed: { 'feed-label': 'Places' } };
+  const title = layout === 'feed' ? 'Places' : layout === 'supporting-pane' ? 'Trip plans' : 'Inbox';
+  const regions = m('app-bar', { slot: 'top', headline: title, 'no-scroll': true }, m('icon-button', { slot: 'trailing', icon: symbols.search, 'aria-label': 'Search' }))
+    + m('navigation-bar', { slot: 'bottom', value: 'inbox', 'aria-label': 'Main' }, places.slice(0, 3).map(([value, label, icon]) => m('navigation-bar-item', { value, icon }, label)).join(''))
+    + m('navigation-rail', { slot: 'leading', value: 'inbox', 'aria-label': 'Main', 'expanded-width': 220, 'no-toggle': true },
+      m('fab', { slot: 'header', icon: layout === 'list-detail' ? symbols.edit : symbols.add, 'aria-label': layout === 'list-detail' ? 'Compose' : 'New trip', variant: 'tertiary' })
+      + places.map(([value, label, icon]) => m('navigation-rail-item', { value, icon }, label)).join(''));
+  return renderScaffold({ layout, navigation: 'auto', ...labels[layout] }, regions + scaffoldPanes(layout, true), scaffoldStyles);
+};
 const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>, options: Record<string, unknown>, layout?: PlaygroundLayout) => Made> = {
   // The component as it is, its options the settings: one, or several in a row.
   element: (slug, settings) => elementOf(slug, settings),

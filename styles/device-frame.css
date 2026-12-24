@@ -1,0 +1,5 @@
+/* A device stage's window (src/server/device-stage.ts): the app fills it, as an app fills its window. */
+html, body { height: 100%; margin: 0; }
+body { overflow: hidden; background: var(--mtrl-sys-color-surface); color: var(--mtrl-sys-color-on-surface); font-family: Roboto, system-ui, sans-serif; }
+.device-frame { height: 100%; }
+.device-frame > m-scaffold { display: block; height: 100%; }
