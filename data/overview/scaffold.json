@@ -140,5 +140,20 @@
         }
       ]
     }
-  ]
+  ],
+  "posts": {
+    "layouts": {
+      "label": "hero",
+      "background": "none",
+      "layout": "stage",
+      "name": "mail app on a phone",
+      "content": {
+        "template": "scaffold-screen",
+        "device": "phone",
+        "layout": "list-detail",
+        "top": true,
+        "bottom": true
+      }
+    }
+  }
 }
