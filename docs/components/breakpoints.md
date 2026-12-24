@@ -20,7 +20,7 @@ unfolds, a tablet rotates.
 from them. It measures **its own box**, not the window. A scaffold in a dialog, a card or one pane of another scaffold takes the
 breakpoint of the space it is given.
 
-Version 3.23 completes the breakpoints. What is marked **in 3.23** is being built; its example comes with it.
+Version 3.23 completes the breakpoints. What is marked **since 3.23** needs material 3.23 or later.
 
 ## The five breakpoints
 
@@ -119,7 +119,7 @@ stylesheet without Sass asks them directly:
 
 The scaffold also sets `--mtrl-scaffold-size` to its breakpoint's name, for a rule that only needs to know it.
 
-**In 3.23:** `material/styles/breakpoints` sets `--mtrl-breakpoint-compact`, `-medium`, `-expanded`, `-large` and
+**Since 3.23:** `material/styles/breakpoints` sets `--mtrl-breakpoint-compact`, `-medium`, `-expanded`, `-large` and
 `-extra-large` from the same map. They can't go in a query condition, but script and other rules can read them.
 
 ### Hide or show by breakpoint
@@ -132,7 +132,7 @@ The visibility utilities follow the window, with the legacy names: `.mtrl-hide-s
 <nav class="mtrl-hide-md-up">Shown below 840px</nav>
 ```
 
-**In 3.23:** the same classes with the M3 names, `.mtrl-hide-expanded-up` and `.mtrl-show-medium-down`, and a pane form,
+**Since 3.23:** the same classes with the M3 names, `.mtrl-hide-expanded-up` and `.mtrl-show-medium-down`, and a pane form,
 `.mtrl-pane-hide-expanded-up`, that follows the scaffold pane. Compact is the base, so "compact only" is
 `medium-down`. The legacy classes stay.
 
@@ -168,7 +168,7 @@ scaffold.on('sizechange', ({ size }) => {
 
 ### Anywhere else
 
-**In 3.23:** `observeSize()` from `material/core/breakpoints` reads the breakpoint of the window, or of any element as a
+**Since 3.23:** `observeSize()` from `material/core/breakpoints` reads the breakpoint of the window, or of any element as a
 container, after mount: `get()` returns the name (or `null` before the first measure), `on('change', …)` tells of the
 next one, and `destroy()` stops it. It does nothing on the server.
 
@@ -182,7 +182,7 @@ The [scaffold](scaffold.md#by-width) applies these rules itself, from its own wi
 | `medium` | The selected pane; two in `split-pane` | 24px |
 | `expanded` | Two; the fixed one is 360px | 24px |
 | `large` | Two; the fixed one is 412px | 24px |
-| `extra-large` | Two, and the [extra pane](scaffold.md#the-extra-pane) when it is asked for and fits | 24px |
+| `extra-large` | Two, and the [extra pane](scaffold.md#by-width) when it is asked for and fits | 24px |
 
 `split-pane` keeps its spacer in the middle of the window, even with a rail, as M3 asks, and its drag handle can take
 a pane to the full width. `twoPaneMinWidth` and `fixedPaneWidth` move the two-pane width and the fixed pane's width for
@@ -194,14 +194,14 @@ pixels.
 M3's navigation by breakpoint is a bar at compact; at medium, a rail with one pane and a bar with two; from expanded, a
 rail, collapsed or expanded. With `navigation="auto"` the scaffold swaps a slotted navigation bar and rail by these rules,
 and expands the rail from `large`. The factory does the same with `createAdaptiveNavigation()`, whose `expandAt` is
-`'large'`, `'extra-large'` or `'never'`. [Navigation that adapts](scaffold.md#navigation-that-adapts) has both.
+`'large'`, `'extra-large'` or `'never'`. [Regions](scaffold.md#regions) has both.
 
 ## Dialogs and selection
 
 M3 also swaps two kinds of component by breakpoint: a dialog is full-screen or basic at compact and basic from medium,
 and a supplemental choice is a bottom sheet at compact and a menu from medium.
 
-**In 3.23:** `createAdaptiveDialog()` from `material/components/dialog/adaptive`, full-screen at compact and basic
+**Since 3.23:** `createAdaptiveDialog()` from `material/components/dialog/adaptive`, full-screen at compact and basic
 above, and `createAdaptiveSelection()` from `material/components/menu/adaptive`, a bottom sheet with a radio list at
 compact and a menu above. Each follows the window after mount, and keeps the same choice when the window crosses
 600px while it is open.
@@ -216,14 +216,14 @@ The values in the table above are Sass maps, so a build can change them:
 | `$pane-spacer` | The space between panes: 24px |
 | `$pane-fixed-widths` | The fixed pane by breakpoint: 360px at `expanded`, 412px at `large` and `extra-large` |
 
-At `extra-large`, M3 makes the third pane a standard side sheet, at most 400px wide. The scaffold's [extra pane](scaffold.md#the-extra-pane)
+At `extra-large`, M3 makes the third pane a standard side sheet, at most 400px wide. The scaffold's [extra pane](scaffold.md#by-width)
 takes that place, without the side sheet's 400px limit.
 
 ## Line length
 
 M3 asks for 40 to 60 characters a line at every breakpoint, by adjusting margins and type.
 
-**In 3.23:** the `measure()` mixin and the `.mtrl-measure` class cap a block's width at 60 characters, or the width
+**Since 3.23:** the `measure()` mixin and the `.mtrl-measure` class cap a block's width at 60 characters, or the width
 you give.
 
 ## Reachability
