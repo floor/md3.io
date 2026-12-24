@@ -3,13 +3,13 @@
 // playground's HTML code does (`import editIcon from './icons/edit.svg?raw'`; src/shared/icon-code.ts).
 import { createIconNamer } from '../shared/icon-code';
 
-interface Element { tag: string; attrs: [string, string | null][]; children: Node[] }
-type Node = Element | string;
+export interface Element { tag: string; attrs: [string, string | null][]; children: Node[] }
+export type Node = Element | string;
 
-const VOID = new Set(['br', 'hr', 'img', 'input', 'meta', 'link', 'source']);
-const unescape = (value: string) => value.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+export const VOID = new Set(['br', 'hr', 'img', 'input', 'meta', 'link', 'source']);
+export const unescape = (value: string) => value.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 
-function parse(markup: string): Node[] {
+export function parse(markup: string): Node[] {
   const root: Element = { tag: '#root', attrs: [], children: [] };
   const stack = [root];
   for (const token of markup.split(/(<[^>]+>)/)) {

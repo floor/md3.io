@@ -18,6 +18,7 @@ import { components } from '../shared/components';
 import { MENU_PROPERTIES, MENU_SPLIT, MENU_TRIGGERS, type MenuScene } from '../shared/content/menu-properties';
 import { nameIcons } from '../shared/icon-code';
 import { authoredHtml } from './authored-html';
+import { treeCodes } from './tree-code';
 import { renderStyles, scaffoldStyles } from './element-styles';
 import { codeSet } from './code-set';
 import { frameworkLogo } from './playground-panel';
@@ -136,7 +137,7 @@ const appBarAnatomySection: PropertySection = { key: 'anatomy', title: 'Anatomy'
 // vanilla from the factory, the others from the element's spec). A section may write the vanilla code out
 // (`vanilla`) where the value needs more than its config, as the dialog's radios.
 // A value may be another component's code (a split button's menu), and add to the vanilla code.
-const codesOf = (page: string, value: { config?: Record<string, unknown>; vanilla?: string; html?: string; slug?: string; after?: string; items?: { label: string; config: Record<string, unknown>; slug?: string }[]; parent?: { slug: string; config: Record<string, unknown>; childrenKey: string } }): Partial<Record<Framework, string>> => {
+const codesOf = (page: string, value: { config?: Record<string, unknown>; vanilla?: string; html?: string; frameworks?: Record<string, string>; slug?: string; after?: string; items?: { label: string; config: Record<string, unknown>; slug?: string }[]; parent?: { slug: string; config: Record<string, unknown>; childrenKey: string } }): Partial<Record<Framework, string>> => {
   if (value.items) {
     const parent = value.parent
       ? { code: exampleCode({ slug: value.parent.slug, config: value.parent.config, handlers: [], actions: [] }).code, childrenKey: value.parent.childrenKey }
@@ -165,7 +166,9 @@ const codesOf = (page: string, value: { config?: Record<string, unknown>; vanill
   if (generated.vanilla) generated.vanilla = nameIcons(generated.vanilla);
   // A screen's own HTML (authored-html.ts) is its real markup, children and all.
   const own = value.html ? { ...generated, html: value.html } : generated;
-  return value.vanilla ? { ...own, vanilla: value.vanilla } : own;
+  const written = value.vanilla ? { ...own, vanilla: value.vanilla } : own;
+  // A screen written out whole in each framework (a scaffold's tree) replaces the code made from its config.
+  return value.frameworks ? { ...written, ...value.frameworks } : written;
 };
 
 // The full-screen variant: a task with fields to fill in, which M3 gives a full-screen dialog on compact windows only;
@@ -328,7 +331,7 @@ const snack = (config: Record<string, unknown>) => `<div class="property-snackba
 // A page's playgrounds are data: each group a property, each value its content (a named template, below), its
 // layout (playground/layouts.ts, the frame drawn around the content) and its config, from which its
 // code comes. A template makes the markup, and may give the config and the vanilla code it implies.
-type Made = { markup: string; config?: Record<string, unknown>; vanilla?: string; html?: string; slug?: string; after?: string; items?: { label: string; config: Record<string, unknown>; slug?: string }[]; parent?: { slug: string; config: Record<string, unknown>; childrenKey: string } };
+type Made = { markup: string; config?: Record<string, unknown>; vanilla?: string; html?: string; /** Each framework's code written out (tree-code.ts), over the generated. */ frameworks?: Record<string, string>; slug?: string; after?: string; items?: { label: string; config: Record<string, unknown>; slug?: string }[]; parent?: { slug: string; config: Record<string, unknown>; childrenKey: string } };
 /** An icon named in the JSON (`"icon": "edit"`) is its symbol's markup. */
 const withIcons = (options: Record<string, unknown>): Record<string, unknown> => Object.fromEntries(Object.entries(options).map(([key, value]) =>
   [key, (/icon(AtMin)?$/i.test(key) || key === 'avatar') && typeof value === 'string' ? symbols[value as keyof typeof symbols] ?? value : Array.isArray(value) ? value.map(item => item && typeof item === 'object' ? withIcons(item as Record<string, unknown>) : item as unknown)
@@ -474,15 +477,11 @@ const scaffoldScreen = (settings: ScaffoldScreen): Made => {
   const scaffold = renderScaffold({ layout, ...labels[layout], ...(pane ? { pane } : {}) }, children, scaffoldStyles);
   // Its code is the same tree, as written: the scaffold with its bars, rails and panes.
   const html = authoredHtml(`<m-scaffold${attributes({ layout, ...labels[layout], ...(pane ? { pane } : {}) })}>${children}</m-scaffold>`);
-  const names = layout === 'feed' ? ['feed'] : layout === 'supporting-pane' ? ['main', 'supporting'] : ['list', 'detail'];
-  const vanilla = "import { createScaffold } from 'material/components/scaffold';\nimport 'material/styles/base';\nimport 'material/styles/scaffold';\n\n"
-    + names.map(name => `const ${name} = document.createElement('div');\n`).join('')
-    + `\nconst scaffold = createScaffold({\n  layout: '${layout}',\n  panes: { ${names.join(', ')} },\n  labels: { ${names.map(name => `${name}: '${labels[layout]![`${name}-label`]}'`).join(', ')} },\n`
-    + (top ? '  top: appBar.element,\n' : '') + (bottom ? '  bottom: navigationBar.element,\n' : '') + (leading ? '  leading: navigationRail.element,\n' : '')
-    + (pane ? `  pane: '${pane}',\n` : '') + '});\ndocument.body.append(scaffold.element);\n'
-    + (layout === 'list-detail' ? "\n// A message chosen opens: beside the list when both fit, in its place when one does.\n// scaffold.show('detail');  ·  Back: scaffold.dismiss();\n" : '');
+  // Every framework's code is the same tree (the owner, 2026-12-24: "all the code"), its icons imported.
+  const frameworks = treeCodes(`<m-scaffold${attributes({ layout, ...labels[layout], ...(pane ? { pane } : {}) })}>${children}</m-scaffold>`,
+    layout === 'list-detail' ? { note: "Choosing a message opens it: the scaffold's show('detail'); Back is its dismiss()." } : {});
   const camelLabels = Object.fromEntries(Object.entries(labels[layout]!).map(([name, value]) => [name.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase()), value]));
-  return { config: { layout, ...camelLabels, ...(pane ? { pane } : {}) }, markup: `<div class="property-device property-device--scaffold property-device--${device}${near ? ' property-device--near' : ''}${small ? ' property-device--small' : ''}${wide ? ' property-device--wide' : ''}"><div class="property-device__screen scaffold-screen">${statusBar}${scaffold}</div></div>`, vanilla, html };
+  return { config: { layout, ...camelLabels, ...(pane ? { pane } : {}) }, markup: `<div class="property-device property-device--scaffold property-device--${device}${near ? ' property-device--near' : ''}${small ? ' property-device--small' : ''}${wide ? ' property-device--wide' : ''}"><div class="property-device__screen scaffold-screen">${statusBar}${scaffold}</div></div>`, html, frameworks };
 };
 const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>, options: Record<string, unknown>, layout?: PlaygroundLayout) => Made> = {
   // The component as it is, its options the settings: one, or several in a row.
@@ -928,7 +927,7 @@ export function figuresOf(slug: string): { at: string; slug: string; markup: str
   return values.map(([at, value]) => {
     const made = makeValue(slug, value);
     const config = made.config || value.config ? { ...value.config, ...made.config, ...value.config } : undefined;
-    const codes = codesOf(slug, { config, vanilla: value.vanilla ?? made.vanilla, html: made.html, slug: made.slug, after: made.after, items: made.items, parent: made.parent });
+    const codes = codesOf(slug, { config, vanilla: value.vanilla ?? made.vanilla, html: made.html, frameworks: made.frameworks, slug: made.slug, after: made.after, items: made.items, parent: made.parent });
     return { at, slug: made.slug ?? slug, markup: made.markup, html: codes.html ?? '', preview: value.preview };
   });
 }
@@ -946,7 +945,7 @@ function playgroundSections(slug: string): PropertySection[] | undefined {
       return {
         label: value.label, name: value.name, tools: value.tools,
         markup: serverRender(renderFrame(resolveLayout(value.layout ?? group.layout), made.markup)),
-        config: made.config || value.config ? { ...value.config, ...made.config, ...value.config } : undefined, vanilla: value.vanilla ?? made.vanilla, html: made.html, slug: made.slug, after: made.after, items: made.items, parent: made.parent,
+        config: made.config || value.config ? { ...value.config, ...made.config, ...value.config } : undefined, vanilla: value.vanilla ?? made.vanilla, html: made.html, frameworks: made.frameworks, slug: made.slug, after: made.after, items: made.items, parent: made.parent,
       };
     }),
   }));
@@ -965,7 +964,7 @@ export function playgroundOf(slug: string, value: PlaygroundValueSpec, id: strin
   const config = made.config || value.config ? { ...value.config, ...made.config, ...value.config } : undefined;
   const codes = optionCodes(value.tools, on => {
     const again = Object.keys(on).length && made.vanilla && value.content ? makeValue(slug, { ...value, content: { ...value.content, ...on } }) : made;
-    return codesOf(slug, { config: withOptionsOn(config, on), vanilla: value.vanilla ?? again.vanilla, html: again.html, slug: made.slug, after: made.after, items: made.items, parent: made.parent });
+    return codesOf(slug, { config: withOptionsOn(config, on), vanilla: value.vanilla ?? again.vanilla, html: again.html, frameworks: again.frameworks, slug: made.slug, after: made.after, items: made.items, parent: made.parent });
   });
   const payload = codes.length ? registerPlaygroundCode(slug, `${id}-${key}-code`, codes) : null;
   return withDays(renderPlaygrounds({
