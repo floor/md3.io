@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { FIT_MARGIN, KEEP_IN_VIEW, KINDS, MODELS, ZOOM_MAX, ZOOM_MIN, cameraView, deviceOf, deviceSize, deviceStyle, deviceSummary, fitZoom, keepInView, modelFor, modelsOf, sizeClass, viewOf, zoomAround } from '../src/shared/device-stage';
 import { deviceStage, frameBody, frameContent } from '../src/server/device-stage';
+import { showsDeviceStage } from '../src/shared/visibility';
 
 const phone = deviceOf('pixel-10-pro'), desktop = deviceOf('window-1440');
 
@@ -137,5 +138,20 @@ describe('device stage markup', () => {
     expect(body).toMatch(/<m-scaffold[^>]*navigation="auto"/);
     expect(body).toContain('<m-navigation-bar');
     expect(body).toContain('<m-navigation-rail');
+  });
+});
+
+describe('device stage pages', () => {
+  test('shown in development and on next, not on md3.io', () => {
+    expect(showsDeviceStage({ MD3_LIVE_RELOAD_PORT: '4303' })).toBe(true);
+    expect(showsDeviceStage({ MD3_PREVIEW: 'next' })).toBe(true);
+    expect(showsDeviceStage({})).toBe(false);
+  });
+  test('md3.io answers 404 at its pages, its windows and the former lab page', async () => {
+    const { handleRequest } = await import('../server');
+    for (const path of ['/addons/device-stage/', '/addons/device-stage/develop/', '/addons/device-stage/accessibility/', '/frame/inbox/', '/lab/device-stage/']) {
+      const response = await handleRequest(new Request(`http://localhost${path}`));
+      expect([path, response.status]).toEqual([path, 404]);
+    }
   });
 });

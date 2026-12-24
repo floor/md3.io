@@ -97,20 +97,25 @@ export function deviceStage(config: StageConfig, frameDocument?: FrameDocument):
     + '</figure>';
 }
 
-/** The prototype's page (/lab/device-stage/, local only): one content on every device, a camera that frames a part,
- * and the same content in a real window, to compare. */
-export const deviceStagePrototype = (frameDocument: FrameDocument): string => [
-  '<h2 id="every-device">Every device</h2>',
-  '<p>The inbox is drawn by the server at the device\'s size. On a phone the scaffold shows one pane and the navigation bar; on a tablet, the navigation rail; on a desktop, both panes and the expanded rail. Switch the device, choose its model, or turn it: the screen changes size, and the app follows its size class.</p>',
-  deviceStage({ content: 'inbox', title: 'Inbox', devices: ['phone', 'tablet', 'desktop'], device: 'phone', height: 640 }),
-  '<h2 id="turned">Turned</h2>',
-  '<p>An iPhone 17 turned sideways: 874 px wide, so expanded. The scaffold shows the list and the message side by side, with the navigation rail.</p>',
-  deviceStage({ content: 'inbox', title: 'Inbox', devices: ['phone', 'tablet'], device: 'phone', models: { phone: 'iphone-17' }, landscape: true, height: 560 }),
-  '<h2 id="a-part">A part of the device</h2>',
-  '<p>A camera can frame a part of the device: here the phone\'s lower half, its navigation bar near the stage\'s edge. The rest of the phone runs off the stage; its frame is never cut.</p>',
-  deviceStage({ content: 'inbox', title: 'Inbox', devices: ['phone', 'tablet'], device: 'phone', height: 420,
-    cameras: { phone: { zoom: 0.8, at: [0.5, 1], on: [0.5, 0.96] }, tablet: { zoom: 0.5, at: [0, 1], on: [0.04, 0.96] } } }),
-  '<h2 id="window">In a real window</h2>',
-  '<p>The same inbox in a real window: for content that reads the window itself, as a dialog does for its full-screen layout on a phone. Seen on load, its document is written into the page; further down, as here, it loads its own address as the stage nears the screen.</p>',
-  deviceStage({ content: 'inbox', title: 'Inbox', window: 'near', devices: ['phone', 'tablet', 'desktop'], device: 'phone', height: 640 }, frameDocument),
-].join('\n');
+/** The add-on's name and line, for its header and its page's description. */
+export const DEVICE_STAGE = { name: 'Device stage', description: 'Show content on a phone, a tablet or a desktop, at the device\'s own size: choose the model, turn it, zoom and move it.' };
+
+/** The add-on's Overview (/addons/device-stage/, on next and in development): one content on every device, turned, a
+ * camera that frames a part, and the same content in a real window. Each section is a heading of On this page. */
+export function deviceStageOverview(frameDocument: FrameDocument): { html: string; toc: { id: string; title: string }[] } {
+  const sections: [id: string, title: string, text: string, stage: string][] = [
+    ['every-device', 'Every device', 'The inbox is drawn by the server at the device\'s size. On a phone the scaffold shows one pane and the navigation bar; on a tablet, the navigation rail; on a desktop, both panes and the expanded rail. Choose the kind, its model, or turn it: the screen changes size, and the app follows its window size class.',
+      deviceStage({ content: 'inbox', title: 'Inbox', devices: ['phone', 'tablet', 'desktop'], device: 'phone', height: 640 })],
+    ['turned', 'Turned', 'An iPhone 17 turned sideways is 874 px wide, so expanded: the scaffold shows the list and the message side by side, with the navigation rail.',
+      deviceStage({ content: 'inbox', title: 'Inbox', devices: ['phone', 'tablet'], device: 'phone', models: { phone: 'iphone-17' }, landscape: true, height: 560 })],
+    ['a-part', 'A part of the device', 'A camera can frame a part of the device: here the phone\'s lower half, its navigation bar near the stage\'s edge. The rest of the phone runs off the stage; its frame is never cut.',
+      deviceStage({ content: 'inbox', title: 'Inbox', devices: ['phone', 'tablet'], device: 'phone', height: 420,
+        cameras: { phone: { zoom: 0.8, at: [0.5, 1], on: [0.5, 0.96] }, tablet: { zoom: 0.5, at: [0, 1], on: [0.04, 0.96] } } })],
+    ['in-a-window', 'In a real window', 'The same inbox in a real window, for content that reads the window itself, as a dialog does for its full-screen layout on a phone. Further down a page, as here, the window loads as the stage nears the screen.',
+      deviceStage({ content: 'inbox', title: 'Inbox', window: 'near', devices: ['phone', 'tablet', 'desktop'], device: 'phone', height: 640 }, frameDocument)],
+  ];
+  return {
+    html: sections.map(([id, title, text, stage]) => `<h2 id="${id}">${title}</h2>\n<p>${escape(text)}</p>\n${stage}`).join('\n'),
+    toc: sections.map(([id, title]) => ({ id, title })),
+  };
+}

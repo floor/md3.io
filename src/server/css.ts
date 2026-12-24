@@ -30,9 +30,9 @@ export const stylesheetBundles = {
   // Docs, a component playground, and every other page: the shell, without the homepage.
   'get-started': [...shell, 'site', 'component:navigation-tabs', 'search', 'preupgrade', 'get-started', 'mtrl:card', 'mtrl:icon-button', 'mtrl:menu'],
   page: [...shell, 'site', 'component:navigation-tabs', 'search', 'mtrl:icon-button'],
-  // A page with a device stage (src/client/device-stage): the page's sheet, the stage's controls and the stage.
-  // Its screens are the page's, as a component page's figures are: the elements' pre-upgrade rules and the content's.
-  'device-stage': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'scaffold-screens', 'mtrl:icon-button', 'mtrl:menu', 'mtrl:tooltip', 'device-stage'],
+  // The device stage's Overview (src/client/device-stage): a component tab's sheets, with the stage's. Its screens are
+  // the page's, as a component page's figures are: the elements' pre-upgrade rules and the content's.
+  'device-stage': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'component-pages', 'scaffold-screens', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'component:playground', 'mtrl:tooltip', 'device-stage'],
   // A device stage's window (src/server/device-stage.ts): an app of its own, so material's base sheet with its resets
   // and body styles, its type, the elements' pre-upgrade rules, and the app's content.
   'device-frame': ['mtrl:base', 'mtrl:typography', 'roboto', 'preupgrade', 'scaffold-screens', 'device-frame'],

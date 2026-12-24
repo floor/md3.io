@@ -15,12 +15,12 @@ import { DAY_CACHE, IMMUTABLE_CACHE, SHORT_CACHE, isImmutableAsset, isStockTheme
 import { rewriteLocalPhotos } from './src/server/photos';
 import { HtmlCache, htmlCacheKey, isCacheableHtmlResponse } from './src/server/html-cache';
 import { headerAttributes, headerPattern, headerSet, type HeaderPlace } from './src/server/header-sets';
-import { root, componentName, documentMeta, docHref, guideAt, movedDoc, movedGuide, docSlugs, guideGroups, isGuide, renderDocument, renderInstall, coreDrawer, coreOrder, coreOverview, designTokensPath, stylesMenu, stylesGuideGroups, coreOverviewGroups, startDrawer, stylesGuides, isStylesGuide, frameworkCards, frameworkGuides, frameworkGuideHref, frameworksPath, frameworkNavigationBoot } from './src/server/content';
+import { root, componentName, documentMeta, docHref, guideAt, movedDoc, movedGuide, docSlugs, guideGroups, isGuide, renderDocument, renderMarkdown, renderInstall, coreDrawer, coreOrder, coreOverview, designTokensPath, stylesMenu, stylesGuideGroups, coreOverviewGroups, startDrawer, stylesGuides, isStylesGuide, frameworkCards, frameworkGuides, frameworkGuideHref, frameworksPath, frameworkNavigationBoot } from './src/server/content';
 import { themes } from './src/shared/button';
 import { SCENE_WIDTH } from './src/shared/hero-scene';
 import { components, componentDeprecations, componentIcons, componentSlugs, isComponent } from './src/shared/components';
 import { addons, addonSlugs, addonsPublic, isAddon, isListedAddon, playgroundHref, retiredAddons, upcomingAddons } from './src/shared/addons';
-import { blogPublic, componentSpecsPublic, isBlogPath, isHiddenComponent, isHiddenPath, playgroundPublic, stylesPublic, specsPublic } from './src/shared/visibility';
+import { DEVICE_STAGE_SLUG, blogPublic, componentSpecsPublic, deviceStagePublic, isBlogPath, isHiddenComponent, isHiddenPath, playgroundPublic, stylesPublic, specsPublic } from './src/shared/visibility';
 import { specsComponent, specsCoverage, specsCoverageRows, specsIndex, specsList, specsRows, specsSummary, specsVersions, loadMatrix } from './src/server/specs';
 import { handleSpecsApi } from './src/server/specs-api';
 import { isComposeShown } from './src/server/specs-tokens';
@@ -37,7 +37,7 @@ import { componentDrawerEntries, drawerItems, renderSectionDrawer } from './src/
 import { elementMeta } from './src/server/elements-meta';
 import { catalogCard, docCard, catalogTokens, catalogVisuals, upcomingCard } from './src/server/catalog';
 import { blogFeed, blogGroups, blogHref, blogPostAt, blogPosts, formatShortDate, renderPost } from './src/server/blog';
-import { deviceStagePrototype, frameBody, frameContent } from './src/server/device-stage';
+import { DEVICE_STAGE, deviceStageOverview, frameBody, frameContent } from './src/server/device-stage';
 import { PATTERN_GROUPS, patternsDrawer, patternsGroup, patternsOrder, patternsOverview, patternsSubgroup } from './src/server/patterns';
 import { blogArt } from './src/server/blog-art';
 import { typographyPage } from './src/server/typography-page';
@@ -247,6 +247,9 @@ const playgroundDirectory = componentDirectory([...componentSlugs.filter(slug =>
 const addonEntries = addonSlugs.filter(isListedAddon).map(slug => ({ slug, name: addons[slug].name, href: playgroundHref(slug) }))
   .sort((a, b) => a.name.localeCompare(b.name, 'en'));
 // The overview also shows the listed add-ons not built yet, as cards without a link; the drawer and the pager do not.
+// The drawer and the pager also list the device stage where it is shown (visibility.ts): it has no overview card.
+const addonDrawerEntries = [...addonEntries, ...(deviceStagePublic ? [{ slug: DEVICE_STAGE_SLUG, name: DEVICE_STAGE.name, href: `/addons/${DEVICE_STAGE_SLUG}/` }] : [])]
+  .sort((a, b) => a.name.localeCompare(b.name, 'en'));
 const addonDirectory = { entries: addonEntries, sections: [{ id: 'addons', name: 'Add-ons', items: [...addonEntries, ...upcomingAddons.map(addon => ({ ...addon, href: '', upcoming: true }))]
   .sort((a, b) => a.name.localeCompare(b.name, 'en')) }] };
 function page(path: string, title: string, description: string, template: string, data: Record<string, unknown> = {}, status = 200) {
@@ -280,7 +283,7 @@ function page(path: string, title: string, description: string, template: string
     : sidebar.length ? pagerHtml(readingOrder, path, true) : '';
   const componentDrawer = isComponents
     ? isAddons
-      ? renderSectionDrawer(path.replace(/(?:develop|accessibility|playground)\/$/, ''), 'Add-ons list', [{ name: 'Add-ons overview', href: '/addons/' }, ...addonEntries])
+      ? renderSectionDrawer(path.replace(/(?:develop|accessibility|playground)\/$/, ''), 'Add-ons list', [{ name: 'Add-ons overview', href: '/addons/' }, ...addonDrawerEntries])
       // A component's Develop or Accessibility tab marks the component itself.
       : renderSectionDrawer(path.replace(/(?:develop|accessibility|specs)\/$/, ''), 'Component list', componentDrawerEntries(playgroundDirectory.entries))
     : '';
@@ -483,6 +486,34 @@ function componentHeader(slug: string, current: ComponentTab): string {
     + tabs;
 }
 
+/**
+ * The device stage's pages (src/server/device-stage.ts), an add-on's three tabs: its Overview, the stages; Develop and
+ * Accessibility, its document (docs/lab/device-stage.md, outside the published documents until it is in
+ * material-addons), split at its Accessibility section as a component's is.
+ */
+type DeviceStageTab = 'overview' | 'develop' | 'accessibility';
+const DEVICE_STAGE_TABS: DeviceStageTab[] = ['overview', 'develop', 'accessibility'];
+const deviceStageTabHref = (tab: DeviceStageTab) => `/addons/${DEVICE_STAGE_SLUG}/${tab === 'overview' ? '' : `${tab}/`}`;
+function deviceStageHeader(current: DeviceStageTab): string {
+  const tabs = renderNavigationTabs(`${DEVICE_STAGE.name} pages`, DEVICE_STAGE_TABS.map(tab => ({ href: deviceStageTabHref(tab), label: componentTabLabels[tab], icon: icon(componentTabIcons[tab]), current: tab === current })));
+  return `<header class="page-hero component-hero"><div class="page-hero__text"><h1>${DEVICE_STAGE.name}</h1><p>${escapeHtml(DEVICE_STAGE.description)}</p></div>`
+    + `<div class="component-hero__visual"><div class="mtrl-pattern" aria-hidden="true"${headerArt(`/addons/${DEVICE_STAGE_SLUG}/`, 'stage')} data-seed="${DEVICE_STAGE_SLUG}"></div></div></header>`
+    + tabs;
+}
+function deviceStageDocument() {
+  const source = readFileSync(resolve(root, 'docs/lab/device-stage.md'), 'utf8').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '');
+  // The tab's header carries the title: the document's own h1 goes.
+  const html = renderMarkdown(source).html.replace(/<h1 id="[^"]*">[\s\S]*?<\/h1>\n?/, '');
+  const start = html.indexOf('<h2 id="accessibility">');
+  const end = start < 0 ? -1 : html.indexOf('<h2 ', start + 1);
+  const develop = start < 0 ? html : html.slice(0, start) + (end < 0 ? '' : html.slice(end));
+  return {
+    intro: html.match(/<p>[\s\S]*?<\/p>/)?.[0] ?? '',
+    develop: apiTables(develop), developToc: headingsToc(develop),
+    accessibility: start < 0 ? '' : html.slice(start, end < 0 ? undefined : end),
+  };
+}
+
 /** The previous and next links for a page, from the sidebar's items in order. */
 type PagerItem = { name: string; href: string; section?: string };
 function pagerHtml(items: PagerItem[], path: string, cycle = false): string {
@@ -547,7 +578,7 @@ function railSections(): string {
     '/get-started/': { label: 'Get started links', rows: drawerItems(startDrawer) },
     '/core/': { label: 'Core links', rows: drawerItems(coreDrawer) },
   };
-  if (addonsPublic) sections['/addons/'] = { label: 'Add-ons list', rows: drawerItems([{ name: 'Add-ons overview', href: '/addons/' }, ...addonEntries]) };
+  if (addonsPublic) sections['/addons/'] = { label: 'Add-ons list', rows: drawerItems([{ name: 'Add-ons overview', href: '/addons/' }, ...addonDrawerEntries]) };
   // Safe inside a script element: no "</script" can survive the escape.
   return railSectionsJson = JSON.stringify(sections).replaceAll('<', '\\u003c');
 }
@@ -561,8 +592,10 @@ const componentsOrder: PagerItem[] = [{ name: 'Components overview', href: '/com
   .flatMap(({ name, slug }) => componentTabs(slug).map(tab => ({ name: tab === 'overview' ? name : `${name}: ${componentTabLabels[tab]}`, href: componentTabHref(slug, tab) })))]
   .map(({ name, href }) => ({ name, href, section: 'Components' }));
 /** The add-ons overview, then every add-on's tabs: a loop of its own. */
-const addonsOrder: PagerItem[] = [{ name: 'Add-ons overview', href: '/addons/' }, ...addonEntries
-  .flatMap(({ name, slug }) => componentTabs(slug).map(tab => ({ name: tab === 'overview' ? name : `${name}: ${componentTabLabels[tab]}`, href: componentTabHref(slug, tab) })))]
+const addonsOrder: PagerItem[] = [{ name: 'Add-ons overview', href: '/addons/' }, ...addonDrawerEntries
+  .flatMap(({ name, slug }) => slug === DEVICE_STAGE_SLUG
+    ? DEVICE_STAGE_TABS.map(tab => ({ name: tab === 'overview' ? name : `${name}: ${componentTabLabels[tab]}`, href: deviceStageTabHref(tab) }))
+    : componentTabs(slug).map(tab => ({ name: tab === 'overview' ? name : `${name}: ${componentTabLabels[tab]}`, href: componentTabHref(slug, tab) })))]
   .map(({ name, href }) => ({ name, href, section: 'Add-ons' }));
 const startReadingOrder: PagerItem[] = [{ name: 'Get started', href: GET_STARTED_HREF, section: 'Get started' }, ...startItems.map(item => ({ ...item, section: 'Get started' }))];
 // Styles reads in its drawer's order: an entry, then the pages under it (Shape's four, each pattern group's kinds).
@@ -715,6 +748,7 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
   // The section in the address must be the slug's own: /addons/button/ is not a page.
   const inSection = (slug: string) => path.startsWith(`/${componentSection(slug)}/`);
   const componentTabMatch = /^\/(?:components|addons|core\/layout)\/([a-z-]+)\/(develop|accessibility)\/$/.exec(path);
+  const deviceStageTab = /^\/addons\/device-stage\/(?:(develop|accessibility)\/)?$/.exec(path);
   if (path === '/get-started.md') response = text(request.method === 'HEAD' ? null : getStartedMarkdown(), 'text/markdown');
   else if (path === GET_STARTED_HREF) response = page(path, 'Get started — material', 'Install material, choose your framework and theme the components. APIs, measured bundle sizes and implementation guides.', 'get-started', { html: getStartedHtml(homeInstall(), icon) });
   else if (path === '/') response = page(path, 'material — Material Design for the web', 'Material Design 3 components in TypeScript. Explore the components, make them your own, and bring them to any web project.', 'homepage', { install: heroInstall(), releaseSwitch: heroReleaseToolbar(), homeCode: homeCode(), frameworkLogos: Object.fromEntries(FRAMEWORKS.map(({ id }) => [id, frameworkLogo(id)])), expressiveCards: ['button-group', 'split-button', 'fab-menu', 'loading-indicator', 'toolbar', 'progress', 'carousel', 'datepicker'].map(slug => catalogCard(slug as Parameters<typeof catalogCard>[0], playgroundHref(slug), false)).concat(scrollTimePickerCard()), shaking: treeShaking(Object.fromEntries(componentSlugs.map(slug => [slug, components[slug].name])), [['Actions', ['button', 'fab']], ['Selection & input', ['checkbox', 'text-field']], ['Navigation', ['tabs', 'navigation-bar']], ['Containment', ['card', 'dialog']], ['Communication', ['snackbar', 'tooltip']]]) });
@@ -726,16 +760,29 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
   // The add-ons overview is the components overview (the owner, 2026-11-27): cards with their tabs' actions.
   else if (path === '/addons/') response = page(path, 'Add-ons — material', 'Explore add-on components built on Material design tokens.', 'catalog', { catalogCard, catalogVisuals, upcomingCard });
   // A device stage's window (src/server/device-stage.ts): the content as an app of its own, at the device's size.
-  else if (/^\/frame\/[a-z0-9-]+\/$/.test(path) && frameContent(path.split('/')[2]!)) {
+  else if (deviceStagePublic && /^\/frame\/[a-z0-9-]+\/$/.test(path) && frameContent(path.split('/')[2]!)) {
     const name = path.split('/')[2]!;
     response = internalHtml(eta.render('device-frame', { title: frameContent(name)!.title, themeSheets, appearanceBoot: themeBootScript(), body: frameBody(name, url.searchParams) }));
   }
-  // The device stage's prototype (the owner, 2026-12-24): local only, until it replaces the playgrounds' devices.
-  else if (path === '/lab/device-stage/' && stylesPublic) response = page(path, 'Device stage — material', 'One content, seen on a phone, a tablet and a desktop, in a real window.', 'document', {
-    title: 'Device stage', heading: '<h1>Device stage</h1>', lead: 'One content in a real window on a phone, a tablet or a desktop. Choose the device, zoom, and drag the stage to move it.', css: 'device-stage', playground: null, toc: [],
-    html: deviceStagePrototype((name, params) => { const body = frameBody(name, params); return body && eta.render('device-frame', { title: frameContent(name)!.title, themeSheets, appearanceBoot: themeBootScript(), body }); }),
-    deviceStage: true,
-  });
+  // The device stage, an add-on's three tabs on next and in development (src/shared/visibility.ts).
+  else if (deviceStageTab && deviceStagePublic) {
+    const tab = (deviceStageTab[1] ?? 'overview') as DeviceStageTab;
+    const document = deviceStageDocument();
+    const shared = { slug: DEVICE_STAGE_SLUG, componentHeader: deviceStageHeader(tab), title: DEVICE_STAGE.name };
+    if (tab === 'overview') {
+      const overview = deviceStageOverview((name, params) => { const body = frameBody(name, params); return body && eta.render('device-frame', { title: frameContent(name)!.title, themeSheets, appearanceBoot: themeBootScript(), body }); });
+      response = page(path, `${DEVICE_STAGE.name} — material`, DEVICE_STAGE.description, 'component-tab', {
+        ...shared, frameworksRow: `<div class="component-intro component-intro--overview">${document.intro}</div>`, html: overview.html, toc: overview.toc, css: 'device-stage', deviceStage: true,
+      });
+    } else response = page(path, `${DEVICE_STAGE.name}: ${componentTabLabels[tab]} — material`, tab === 'develop'
+      ? `How to set up a device stage: its content, devices and models, the turn, cameras, and a real window.`
+      : `How the device stage works with a keyboard, a pointer, touch and a screen reader.`, 'component-tab', {
+      ...shared, frameworksRow: '', html: tab === 'develop' ? document.develop : document.accessibility,
+      toc: tab === 'develop' ? document.developToc : headingsToc(document.accessibility).filter(({ level }) => level > 2).map(({ id, title }) => ({ id, title })),
+    });
+  }
+  // The prototype's address (2026-12-24) went to the add-on's.
+  else if (path === '/lab/device-stage/' && deviceStagePublic) response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: deviceStageTabHref('overview') } });
   else if (path === '/preview/scroll-field/') {
     const slug = 'scroll-fields' as const;
     response = internalHtml(eta.render('preview', { themes, themeSheets, appearanceBoot: themeBootScript(), slug, component: components[slug], styles: previewStyles(components[slug]), addonStyles: [] }));
