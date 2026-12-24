@@ -98,10 +98,13 @@ const WAVES_LIMIT = 24, POINTS_LIMITS = [2, 32] as const, AMPLITUDE_LIMITS = [0,
  * A tile's options: its data attributes over the defaults, read any way (a tile's in the browser, with the page
  * address over them to try a look: ?hero-shape=blobs&hero-seed=7&hero-amplitude=60-120; its markup's on the server).
  */
-/** A pattern's scale (`data-scale`), 1 to 3: it zooms in on the drawing's centre, so the pattern always fills its tile. */
-export const patternScale = (value: string | undefined): number => {
+/**
+ * A pattern's scale (`data-scale`), `low` to 3, on the drawing's centre. One drawing only zooms in, from 1, so it
+ * always fills its tile; a repeating one also zooms out, to 0.2, as its copies fill whatever the tile shows.
+ */
+export const patternScale = (value: string | undefined, low = 1): number => {
   const number = Number(value);
-  return value !== undefined && Number.isFinite(number) ? Math.min(3, Math.max(1, number)) : 1;
+  return value !== undefined && Number.isFinite(number) ? Math.min(3, Math.max(low, number)) : 1;
 };
 export function wavesOptionsFrom(read: (name: string) => string | undefined): WavesOptions {
   const [shape, waves, roles, depth, points, amplitude, seed, gradient] = ['shape', 'waves', 'roles', 'depth', 'points', 'amplitude', 'seed', 'gradient'].map(read);

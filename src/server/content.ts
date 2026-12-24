@@ -11,6 +11,9 @@ import { resolve } from 'node:path';
 import { Marked, Renderer, type Tokens } from 'marked';
 import hljs from 'highlight.js';
 import { renderExample } from './example-block';
+import { treeCodes } from './tree-code';
+import { authoredHtml } from './authored-html';
+import { frameworkLogo } from './framework-logos';
 import { FRAMEWORKS } from '../shared/frameworks';
 import { addons, addonsPublic, isAddon, retiredAddons } from '../shared/addons';
 import { components } from '../shared/components';
@@ -184,6 +187,23 @@ const libraryVersion = (): string => installedPreviewMaterial(root).version;
 
 /** The release an install block shows until the reader chooses: npm's latest (the owner, 2026-12-02). */
 export const defaultRelease = (): typeof RELEASES[number]['id'] => 'latest';
+
+/**
+ * A `tree` fence (its text is a screen's markup, `<m-scaffold>` and what it holds) as its code in every framework
+ * (tree-code.ts), with the playgrounds' framework menu (src/client/site/code-frameworks.ts): the reader's framework is
+ * shown, as the playgrounds and the examples show it (:root[data-framework]). The owner, 2026-12-24.
+ */
+export function renderTree(markup: string): string {
+  const codes: Record<string, string> = { ...treeCodes(markup), html: authoredHtml(markup) };
+  const panels = FRAMEWORKS.map(({ id, language }) => {
+    const code = codes[id];
+    if (!code) return '';
+    return `<div class="doc-example__panel doc-code__panel" data-framework="${id}"><pre tabindex="0" role="group" aria-label="${escapeHTML(codeLabel(language))}"><code class="hljs language-${language}">${hljs.highlight(code, { language }).value}</code></pre></div>`;
+  }).join('');
+  const logos = FRAMEWORKS.map(({ id, label }) => `<span data-framework="${id}" data-label="${escapeHTML(label)}">${frameworkLogo(id)}</span>`).join('');
+  return `<div class="doc-code" data-doc-code><button type="button" class="doc-code__framework" aria-label="Framework" aria-haspopup="menu"></button><span class="doc-code__frameworks" hidden>${logos}</span>${panels}</div>
+`;
+}
 
 /**
  * An `install` fence (its text is the packages) as one command per package manager, with a
@@ -396,6 +416,7 @@ export function renderMarkdown(source: string, guide?: FrameworkGuide) {
         return renderExample(token.text, guide?.id);
       }
       if (token.lang === 'install') return renderInstall(token.text);
+      if (token.lang === 'tree') return renderTree(token.text);
       // Every other block highlighted like the examples: the fence's first word is the
       // language (after it come docs:check's flags, such as `fragment`).
       const language = codeLanguage(token.lang);

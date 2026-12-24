@@ -16,7 +16,7 @@ rulers, and spaces it on an 8px scale ([M3, grids and spacing](https://m3.materi
 In `material` the [scaffold](scaffold.md) carries the grid and the rulers for the space it is given, and the
 stylesheets carry the spacing and the density.
 
-Version 3.23 completes grids and spacing. What is marked **coming in 3.23** isn't in a released version yet.
+Version 3.23 completes grids and spacing. What is marked **since 3.23** needs material 3.23 or later.
 
 ## The grid
 
@@ -68,7 +68,7 @@ the other counts, up to 12, fix the number. Neither follows M3's 4, 8 and 12 col
 </div>
 ```
 
-**Coming in 3.23:** `material/styles/layout-grid` and its `.mtrl-layout-grid` class: 4, 8 or 12 columns with M3's margins and
+**Since 3.23:** `material/styles/layout-grid` and its `.mtrl-layout-grid` class: 4, 8 or 12 columns with M3's margins and
 a 24px gap, by the window, by a container of your own, or by the scaffold pane. Its `.mtrl-col-span-1` to `-12` and
 `-full` span columns, and never more than there are. `.mtrl-layout--grid` keeps its auto-fit.
 
@@ -90,7 +90,7 @@ publishes them as CSS custom properties, and as numbers in `getRulers()`:
 | Bar or safety region | `--mtrl-scaffold-safe-top`, `-bottom`, `-left`, `-right`, `-start` and `-end`; `--mtrl-scaffold-bar-top` and `-bar-bottom` |
 | Title | `--mtrl-scaffold-title-ruler`: the rail's edge plus the leading margin |
 | Rail | `--mtrl-scaffold-rail-edge` |
-| Content 1 to 4 | **Coming in 3.23:** `--mtrl-scaffold-content-1` to `-4` |
+| Content 1 to 4 | **Since 3.23:** `--mtrl-scaffold-content-1` to `-4` |
 
 A title over the panes starts where the content does:
 
@@ -100,7 +100,7 @@ A title over the panes starts where the content does:
 }
 ```
 
-M3 gives no numbers for the content rulers. Coming in 3.23, they are the library's own: four lines from the top of a pane's
+M3 gives no numbers for the content rulers. In 3.23 they are the library's own: four lines from the top of a pane's
 content, a step apart that grows with the columns (8px at 4 columns, 16px at 8, 24px at 12), and yours to change.
 
 ## Margins
@@ -112,7 +112,7 @@ rulers](scaffold.md#by-width) shows them.
 
 M3 also lets some content go full width, like a photo grid, while the rest keeps its margins.
 
-**Coming in 3.23:** `.mtrl-scaffold--bleed` on a single-pane or feed scaffold, with `.mtrl-bleed-layout` in the pane and
+**Since 3.23:** `.mtrl-scaffold--bleed` on a single-pane or feed scaffold, with `.mtrl-bleed-layout` in the pane and
 `.mtrl-bleed` on the content that goes edge to edge. Safe areas, rails and bars stay where they are.
 
 ## The spacing scale
@@ -122,7 +122,7 @@ hundredths, so `space50` is 4dp and `space200` 16dp
 ([M3, spacing tokens](https://m3.material.io/styles/spacing/tokens)). M3 publishes the tokens for Jetpack Compose and
 lists the web as unavailable, so the web names below are the library's.
 
-| M3 token | Value | `$spacing-scale` today | **Coming in 3.23** |
+| M3 token | Value | `$spacing-scale` today | **Since 3.23** |
 |---|---|---|---|
 | `space0` | 0 | `'0'` | `--mtrl-space-0` |
 | `space25` | 2px | — | `--mtrl-space-25` |
@@ -155,7 +155,7 @@ doesn't. `spacing()` reads it:
 }
 ```
 
-**Coming in 3.23:** `material/styles/space` sets the eighteen `--mtrl-space-*` properties, and `space()` reads the same scale
+**Since 3.23:** `material/styles/space` sets the eighteen `--mtrl-space-*` properties, and `space()` reads the same scale
 in Sass: `v.space(125)` is 10px. `$spacing-scale` and `spacing()` stay, as deprecated names. For a step M3 doesn't
 have, follow its rule: a token is its number × 8px / 100, so `space225` is 18px.
 
@@ -173,7 +173,7 @@ sides are physical (`.mtrl-pl-4`, `.mtrl-mr-4`): they stay on the left or right 
 <div class="mtrl-p-4 mtrl-gap-4">The content</div>
 ```
 
-**Coming in 3.23:** `material/styles/spacing` and utilities on M3's scale with logical sides:
+**Since 3.23:** `material/styles/spacing` and utilities on M3's scale with logical sides:
 `.mtrl-padding-leading-100`, `.mtrl-margin-block-200`, `.mtrl-gap-150`, `.mtrl-row-gap-100` and the rest. Leading is
 the start of the line, so it follows the page's direction. The physical classes keep working. In Sass,
 `m.spacing(padding-inline-start, 125)` writes the token with its pixel fallback.
@@ -216,7 +216,7 @@ passes:
 }
 ```
 
-**Coming in 3.23:** the menu and the select's menu follow the same scale, with `density` on the menu and `menuDensity` on
+**Since 3.23:** the menu and the select's menu follow the same scale, with `density` on the menu and `menuDensity` on
 the select (`density` on the menu, `menuDensity` on the select). What is drawn stays compact; the space each row
 takes follows the pointer. With a mouse or other fine pointer, a row keeps its compact pitch (36 to 38px at −3) and a
 target of at least 24 × 24px. On a touch screen, or when the pointer is unknown, each row sits in its own 48px slot, so

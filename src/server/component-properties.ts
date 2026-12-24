@@ -17,6 +17,9 @@ import { elementMeta } from './elements-meta';
 import { components } from '../shared/components';
 import { MENU_PROPERTIES, MENU_SPLIT, MENU_TRIGGERS, type MenuScene } from '../shared/content/menu-properties';
 import { nameIcons } from '../shared/icon-code';
+import { authoredHtml } from './authored-html';
+import { treeCodes } from './tree-code';
+import { renderStyles, scaffoldStyles } from './element-styles';
 import { codeSet } from './code-set';
 import { frameworkLogo } from './playground-panel';
 import { serverRender } from './server-render';
@@ -53,7 +56,7 @@ export interface PropertySection {
   /** `name` is the legend's wording (the label, capitalised, otherwise). */
   /** `config` is the value as the component's options: the frameworks' code comes from it (codesOf);
    *  `vanilla` writes the vanilla code out where the generator has none. */
-  values: readonly { label: string; markup: string; name?: string; config?: Record<string, unknown>; vanilla?: string; tools?: PlaygroundTools; slug?: string; after?: string; items?: { label: string; config: Record<string, unknown>; slug?: string }[]; parent?: { slug: string; config: Record<string, unknown>; childrenKey: string } }[];
+  values: readonly { label: string; markup: string; name?: string; config?: Record<string, unknown>; vanilla?: string; html?: string; tools?: PlaygroundTools; slug?: string; after?: string; items?: { label: string; config: Record<string, unknown>; slug?: string }[]; parent?: { slug: string; config: Record<string, unknown>; childrenKey: string } }[];
   /** The stage lays the values out in a column (wide or tall values). */
   stack?: boolean; pairs?: boolean; quads?: boolean;
   /** Room above each value for an open menu, and between them. */
@@ -64,6 +67,8 @@ export interface PropertySection {
   set?: boolean;
   /** One value alone: shown without a number or a legend. */
   single?: boolean;
+  /** No numbers and no legend: each value is a playground that names itself. */
+  plain?: boolean;
   /** Each value in a block of its own, one under the other (values that act on their own, such as dialogs). */
   apart?: boolean;
   /** Kept in the source but not shown, while it is reworked (the owner, 2026-12-18: Scroll fields' Usage). */
@@ -132,13 +137,14 @@ const appBarAnatomySection: PropertySection = { key: 'anatomy', title: 'Anatomy'
 // vanilla from the factory, the others from the element's spec). A section may write the vanilla code out
 // (`vanilla`) where the value needs more than its config, as the dialog's radios.
 // A value may be another component's code (a split button's menu), and add to the vanilla code.
-const codesOf = (page: string, value: { config?: Record<string, unknown>; vanilla?: string; slug?: string; after?: string; items?: { label: string; config: Record<string, unknown>; slug?: string }[]; parent?: { slug: string; config: Record<string, unknown>; childrenKey: string } }): Partial<Record<Framework, string>> => {
+const codesOf = (page: string, value: { config?: Record<string, unknown>; vanilla?: string; html?: string; frameworks?: Record<string, string>; slug?: string; after?: string; items?: { label: string; config: Record<string, unknown>; slug?: string }[]; parent?: { slug: string; config: Record<string, unknown>; childrenKey: string } }): Partial<Record<Framework, string>> => {
   if (value.items) {
     const parent = value.parent
       ? { code: exampleCode({ slug: value.parent.slug, config: value.parent.config, handlers: [], actions: [] }).code, childrenKey: value.parent.childrenKey }
       : undefined;
     const codes = codeSet(value.items.map(item => ({ label: item.label, code: exampleCode({ slug: item.slug ?? page, config: item.config, handlers: [], actions: [] }).code })), parent);
-    return codes.vanilla ? { ...codes, vanilla: nameIcons(codes.vanilla) } : codes;
+    const named = codes.vanilla ? { ...codes, vanilla: nameIcons(codes.vanilla) } : codes;
+    return value.html ? { ...named, html: value.html } : named;
   }
   const slug = value.slug ?? page;
   const generated = value.config ? exampleCode({ slug, config: value.config, handlers: [], actions: [] }).code : {};
@@ -158,7 +164,11 @@ const codesOf = (page: string, value: { config?: Record<string, unknown>; vanill
   // Icons as named imports (`visibilityIcon`), as the other frameworks' code has them, not their markup.
   if (generated.vanilla && value.after) generated.vanilla += value.after;
   if (generated.vanilla) generated.vanilla = nameIcons(generated.vanilla);
-  return value.vanilla ? { ...generated, vanilla: value.vanilla } : generated;
+  // A screen's own HTML (authored-html.ts) is its real markup, children and all.
+  const own = value.html ? { ...generated, html: value.html } : generated;
+  const written = value.vanilla ? { ...own, vanilla: value.vanilla } : own;
+  // A screen written out whole in each framework (a scaffold's tree) replaces the code made from its config.
+  return value.frameworks ? { ...written, ...value.frameworks } : written;
 };
 
 // The full-screen variant: a task with fields to fill in, which M3 gives a full-screen dialog on compact windows only;
@@ -321,7 +331,7 @@ const snack = (config: Record<string, unknown>) => `<div class="property-snackba
 // A page's playgrounds are data: each group a property, each value its content (a named template, below), its
 // layout (playground/layouts.ts, the frame drawn around the content) and its config, from which its
 // code comes. A template makes the markup, and may give the config and the vanilla code it implies.
-type Made = { markup: string; config?: Record<string, unknown>; vanilla?: string; slug?: string; after?: string; items?: { label: string; config: Record<string, unknown>; slug?: string }[]; parent?: { slug: string; config: Record<string, unknown>; childrenKey: string } };
+type Made = { markup: string; config?: Record<string, unknown>; vanilla?: string; html?: string; /** Each framework's code written out (tree-code.ts), over the generated. */ frameworks?: Record<string, string>; slug?: string; after?: string; items?: { label: string; config: Record<string, unknown>; slug?: string }[]; parent?: { slug: string; config: Record<string, unknown>; childrenKey: string } };
 /** An icon named in the JSON (`"icon": "edit"`) is its symbol's markup. */
 const withIcons = (options: Record<string, unknown>): Record<string, unknown> => Object.fromEntries(Object.entries(options).map(([key, value]) =>
   [key, (/icon(AtMin)?$/i.test(key) || key === 'avatar') && typeof value === 'string' ? symbols[value as keyof typeof symbols] ?? value : Array.isArray(value) ? value.map(item => item && typeof item === 'object' ? withIcons(item as Record<string, unknown>) : item as unknown)
@@ -411,7 +421,7 @@ const sheetElement = (slug: string, options: Record<string, unknown>, content: s
 // container, the status bar and the rail sit on it, and each pane is a rounded surface of its own. Each screen is
 // material's <m-scaffold>, drawn on the server, in a device as wide as its breakpoint: the scaffold reads its own width,
 // so the phone shows one pane and the tablet two. In list-detail a message chosen opens (src/client/catalog/scaffold.ts).
-type ScaffoldScreen = { device?: 'phone' | 'foldable' | 'tablet'; layout?: 'list-detail' | 'supporting-pane' | 'feed'; top?: boolean; bottom?: boolean; leading?: boolean; pane?: string; near?: boolean; small?: boolean; expanded?: boolean };
+type ScaffoldScreen = { device?: 'phone' | 'foldable' | 'tablet'; layout?: 'list-detail' | 'supporting-pane' | 'feed'; top?: boolean; bottom?: boolean; leading?: boolean; pane?: string; near?: boolean; small?: boolean; wide?: boolean; expanded?: boolean };
 const SCAFFOLD_MAIL = [
   { from: 'Ali Connors', subject: 'Brunch this weekend?', time: '10:12', body: ['Are you free on Saturday? There is a new place by the river, and they keep a table for us until noon.', 'Sam and Ada are in. Bring the camera: the light on the water is lovely in the morning.'] },
   { from: 'Trevor Hansen', subject: 'Summer BBQ', time: '9:40', body: ['We are planning the BBQ for the last Sunday of June, in the garden as last year.', 'Could you bring the long table? I will sort out the grill and the drinks.'] },
@@ -425,45 +435,53 @@ const SCAFFOLD_PLACES = [['inbox', 'Mail', symbols.inbox], ['chat', 'Chat', symb
 const SCAFFOLD_TRAVEL = [['inbox', 'Explore', symbols.explore], ['saved', 'Saved', symbols.bookmark], ['photos', 'Photos', symbols.image], ['albums', 'Albums', symbols.photoLibrary]] as const;
 const SCAFFOLD_FEED = [['City lights', 'The skyline at dusk', 1067], ['The castle', 'On its hill above the forest', 1040], ['The valley', 'Pines along the river', 1043], ['First snow', 'A winter morning', 1036], ['The falls', 'A walk to the waterfall', 1039], ['High ground', 'Above the clouds', 1018], ['The river', 'Through the gorge', 1015]] as const;
 const SCAFFOLD_COMMENTS = [['Lily MacDonald', 'now', 'Thanks for the plan. Could we add Sintra on day two?'], ['Ziad Aouad', '23 minutes ago', 'The castle opens at nine: early is best, before the queues.'], ['Ada Vale', '1 hour ago', 'I booked the fado table for Saturday at eight.']] as const;
-const scaffoldMessage = (message: typeof SCAFFOLD_MAIL[number], at: number, back: boolean) => `<article class="scaffold-mail" data-message="${at}"${at ? ' hidden' : ''}>`
+// The screens' titles are the app's, not the page's: paragraphs, out of the page's outline.
+// One message is drawn, the first; the others are its text, which the page puts in its place when one is chosen
+// (src/client/catalog/scaffold.ts). Seven drawn messages per screen were most of the page's weight.
+const SCAFFOLD_MAIL_TEXT = escape(JSON.stringify(SCAFFOLD_MAIL));
+const scaffoldMessage = (message: typeof SCAFFOLD_MAIL[number], back: boolean) => `<article class="scaffold-mail" data-mail="${SCAFFOLD_MAIL_TEXT}">`
   + `<div class="scaffold-mail__bar">${back ? m('icon-button', { icon: symbols.arrowBack, 'aria-label': 'Back to the inbox', 'data-scaffold-back': '' }) : ''}<span></span>`
   + `${m('icon-button', { icon: symbols.archive, 'aria-label': 'Archive' })}${m('icon-button', { icon: symbols.delete, 'aria-label': 'Delete' })}${m('icon-button', { icon: symbols.moreVert, 'aria-label': 'More' })}</div>`
-  + `<h3>${escape(message.subject)}</h3><div class="scaffold-mail__from"><span class="scaffold-avatar" aria-hidden="true">${message.from.charAt(0)}</span><p><strong>${escape(message.from)}</strong><span>to me · ${escape(message.time)}</span></p></div>`
-  + message.body.map(line => `<p>${escape(line)}</p>`).join('')
+  + `<p class="scaffold-title" data-mail-subject>${escape(message.subject)}</p><div class="scaffold-mail__from"><span class="scaffold-avatar" aria-hidden="true" data-mail-initial>${message.from.charAt(0)}</span><p><strong data-mail-from>${escape(message.from)}</strong><span data-mail-time>to me · ${escape(message.time)}</span></p></div>`
+  + `<div data-mail-body>${message.body.map(line => `<p>${escape(line)}</p>`).join('')}</div>`
   + `<div class="scaffold-mail__actions">${m('button', { variant: 'tonal', icon: symbols.reply }, 'Reply')}${m('button', { variant: 'outlined', icon: symbols.share }, 'Forward')}</div></article>`;
 const scaffoldPanes = (layout: NonNullable<ScaffoldScreen['layout']>, back: boolean): string => {
   if (layout === 'feed') return `<div slot="feed" class="scaffold-pane scaffold-feed">${SCAFFOLD_FEED.map(([city, line, photo]) => m('card', { variant: 'filled' },
     `<img src="https://picsum.photos/id/${photo}/480/300" alt="" width="480" height="300" loading="lazy"><p class="scaffold-feed__name">${escape(city)}</p><p class="scaffold-feed__line">${escape(line)}</p>`)).join('')}</div>`;
-  if (layout === 'supporting-pane') return '<article slot="main" class="scaffold-pane scaffold-doc"><h3>Three days in Lisbon</h3><p class="scaffold-doc__meta">Shared with 3 people · Edited 10 minutes ago</p>'
-    + '<h4>Day one: Baixa and Alfama</h4><p>The 28 tram climbs from Martim Moniz to the castle. Walk down through Alfama in the late afternoon, and stay for fado: the small houses keep a few tables for those who come early.</p>'
-    + '<h4>Day two: Belém</h4><p>The monastery opens at ten. Take the train along the river, and leave the tower and the custard tarts for the afternoon, when the queues are shorter.</p>'
-    + '<h4>Day three: Sintra</h4><p>An early train from Rossio, forty minutes. The palace gardens are best before noon.</p></article>'
-    + `<aside slot="supporting" class="scaffold-pane scaffold-comments"><div class="scaffold-comments__head"><h4>Comments</h4>${m('icon-button', { icon: symbols.close, 'aria-label': 'Close comments' })}</div>`
+  if (layout === 'supporting-pane') return '<article slot="main" class="scaffold-pane scaffold-doc"><p class="scaffold-title">Three days in Lisbon</p><p class="scaffold-doc__meta">Shared with 3 people · Edited 10 minutes ago</p>'
+    + '<p class="scaffold-heading">Day one: Baixa and Alfama</p><p>The 28 tram climbs from Martim Moniz to the castle. Walk down through Alfama in the late afternoon, and stay for fado: the small houses keep a few tables for those who come early.</p>'
+    + '<p class="scaffold-heading">Day two: Belém</p><p>The monastery opens at ten. Take the train along the river, and leave the tower and the custard tarts for the afternoon, when the queues are shorter.</p>'
+    + '<p class="scaffold-heading">Day three: Sintra</p><p>An early train from Rossio, forty minutes. The palace gardens are best before noon.</p></article>'
+    + `<aside slot="supporting" class="scaffold-pane scaffold-comments"><div class="scaffold-comments__head"><p class="scaffold-heading">Comments</p>${m('icon-button', { icon: symbols.close, 'aria-label': 'Close comments' })}</div>`
     + SCAFFOLD_COMMENTS.map(([who, when, said]) => `<div class="scaffold-comment"><div class="scaffold-mail__from"><span class="scaffold-avatar" aria-hidden="true">${who.charAt(0)}</span><p><strong>${escape(who)}</strong><span>${escape(when)}</span></p></div><p>${escape(said)}</p></div>`).join('')
     + '</aside>';
   return `<div slot="list" class="scaffold-pane scaffold-inbox">${m('list', { 'aria-label': 'Inbox', selection: 'single', value: '0' }, SCAFFOLD_MAIL.map((message, at) => m('list-item', { value: String(at), headline: message.from, 'supporting-text': message.subject, 'trailing-text': message.time, 'leading-avatar': message.from.charAt(0) })).join(''))}</div>`
-    + `<div slot="detail" class="scaffold-pane scaffold-detail">${SCAFFOLD_MAIL.map((message, at) => scaffoldMessage(message, at, back)).join('')}</div>`;
+    + `<div slot="detail" class="scaffold-pane scaffold-detail">${scaffoldMessage(SCAFFOLD_MAIL[0]!, back)}</div>`;
 };
 const scaffoldScreen = (settings: ScaffoldScreen): Made => {
-  const { device = 'tablet', layout = 'list-detail', top, bottom, leading, pane, near, small, expanded } = settings;
-  // A feed is a travel app's: its own destinations; the bar holds three, an expanded rail all four.
-  const places = layout === 'feed' ? SCAFFOLD_TRAVEL : SCAFFOLD_PLACES;
+  const { device = 'tablet', layout = 'list-detail', top, bottom, leading, pane, near, small, wide, expanded } = settings;
+  // Mail is list-detail's; the trip plans and the feed are a travel app's, with its own destinations: the bar holds
+  // three, a rail all four.
+  const places = layout === 'list-detail' ? SCAFFOLD_PLACES : SCAFFOLD_TRAVEL;
   const labels: Record<string, Record<string, string>> = { 'list-detail': { 'list-label': 'Inbox', 'detail-label': 'Message' }, 'supporting-pane': { 'main-label': 'Three days in Lisbon', 'supporting-label': 'Comments' }, feed: { 'feed-label': 'Places' } };
   const title = layout === 'feed' ? 'Places' : layout === 'supporting-pane' ? 'Trip plans' : 'Inbox';
+  // The rail's FAB is the default 56dp one: material's rail pads its header for it (20dp each side of 96dp); the 80dp
+  // medium FAB overflowed it and was cut.
   const regions = (top ? m('app-bar', { slot: 'top', headline: title, 'no-scroll': true }, m('icon-button', { slot: 'trailing', icon: symbols.search, 'aria-label': 'Search' })) : '')
     + (bottom ? m('navigation-bar', { slot: 'bottom', value: 'inbox', 'aria-label': 'Main' }, places.slice(0, 3).map(([value, label, icon]) => m('navigation-bar-item', { value, icon }, label)).join('')) : '')
     + (leading ? m('navigation-rail', { slot: 'leading', value: 'inbox', 'aria-label': 'Main', ...(expanded ? { expanded: true, 'expanded-width': 220 } : { 'no-toggle': true }) },
-      (expanded ? m('extended-fab', { slot: 'header', icon: symbols.add, size: 'medium', variant: 'tertiary' }, layout === 'feed' ? 'New trip' : 'Compose') : m('fab', { slot: 'header', icon: symbols.edit, 'aria-label': 'Compose', size: 'medium', variant: 'tertiary' })) + places.map(([value, label, icon]) => m('navigation-rail-item', { value, icon }, label)).join('')) : '');
-  const scaffold = renderScaffold({ layout, ...labels[layout], ...(pane ? { pane } : {}) }, regions + scaffoldPanes(layout, device !== 'tablet'));
-  const names = layout === 'feed' ? ['feed'] : layout === 'supporting-pane' ? ['main', 'supporting'] : ['list', 'detail'];
-  const vanilla = "import { createScaffold } from 'material/components/scaffold';\nimport 'material/styles/base';\nimport 'material/styles/scaffold';\n\n"
-    + names.map(name => `const ${name} = document.createElement('div');\n`).join('')
-    + `\nconst scaffold = createScaffold({\n  layout: '${layout}',\n  panes: { ${names.join(', ')} },\n  labels: { ${names.map(name => `${name}: '${labels[layout]![`${name}-label`]}'`).join(', ')} },\n`
-    + (top ? '  top: appBar.element,\n' : '') + (bottom ? '  bottom: navigationBar.element,\n' : '') + (leading ? '  leading: navigationRail.element,\n' : '')
-    + (pane ? `  pane: '${pane}',\n` : '') + '});\ndocument.body.append(scaffold.element);\n'
-    + (layout === 'list-detail' ? "\n// A message chosen opens: beside the list when both fit, in its place when one does.\n// scaffold.show('detail');  ·  Back: scaffold.dismiss();\n" : '');
+      (expanded ? m('extended-fab', { slot: 'header', icon: symbols.add, size: 'medium', variant: 'tertiary' }, layout === 'list-detail' ? 'Compose' : 'New trip')
+        : m('fab', { slot: 'header', icon: layout === 'list-detail' ? symbols.edit : symbols.add, 'aria-label': layout === 'list-detail' ? 'Compose' : 'New trip', variant: 'tertiary' })) + places.map(([value, label, icon]) => m('navigation-rail-item', { value, icon }, label)).join('')) : '');
+  const children = regions + scaffoldPanes(layout, device !== 'tablet');
+  // Its stylesheet linked, as every element's is (element-styles.ts): a page of nine scaffolds carried nine copies.
+  const scaffold = renderScaffold({ layout, ...labels[layout], ...(pane ? { pane } : {}) }, children, scaffoldStyles);
+  // Its code is the same tree, as written: the scaffold with its bars, rails and panes.
+  const html = authoredHtml(`<m-scaffold${attributes({ layout, ...labels[layout], ...(pane ? { pane } : {}) })}>${children}</m-scaffold>`);
+  // Every framework's code is the same tree (the owner, 2026-12-24: "all the code"), its icons imported.
+  const frameworks = treeCodes(`<m-scaffold${attributes({ layout, ...labels[layout], ...(pane ? { pane } : {}) })}>${children}</m-scaffold>`,
+    layout === 'list-detail' ? { note: "Choosing a message opens it: the scaffold's show('detail'); Back is its dismiss()." } : {});
   const camelLabels = Object.fromEntries(Object.entries(labels[layout]!).map(([name, value]) => [name.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase()), value]));
-  return { config: { layout, ...camelLabels, ...(pane ? { pane } : {}) }, markup: `<div class="property-device property-device--scaffold property-device--${device}${near ? ' property-device--near' : ''}${small ? ' property-device--small' : ''}"><div class="property-device__screen scaffold-screen">${statusBar}${scaffold}</div></div>`, vanilla };
+  return { config: { layout, ...camelLabels, ...(pane ? { pane } : {}) }, markup: `<div class="property-device property-device--scaffold property-device--${device}${near ? ' property-device--near' : ''}${small ? ' property-device--small' : ''}${wide ? ' property-device--wide' : ''}"><div class="property-device__screen scaffold-screen">${statusBar}${scaffold}</div></div>`, html, frameworks };
 };
 const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>, options: Record<string, unknown>, layout?: PlaygroundLayout) => Made> = {
   // The component as it is, its options the settings: one, or several in a row.
@@ -565,7 +583,7 @@ const showAll = createButton({ text: ${quoted(action)}, variant: 'text' });
       rows.map(([headline, supporting, trailing]) => m('list-item', { headline: headline!, 'supporting-text': supporting!, ...(trailing ? { 'trailing-text': trailing } : {}) })).join(''))).join('');
     const content = `<div class="property-app__lists">${shown}</div>`;
     // Over a bar: material's scaffold holds the screen (the owner, 2026-11-30: for small pieces of UI too), drawn on the server.
-    if (frame === 'bar') return { config, markup: `<div class="property-app property-app--scaffold" data-places>${renderScaffold({ layout: 'single-pane' }, `<div slot="main">${shown}</div>${markup.replace('<m-navigation-bar', '<m-navigation-bar slot="bottom"')}`)}</div>` };
+    if (frame === 'bar') return { config, markup: `<div class="property-app property-app--scaffold" data-places>${renderScaffold({ layout: 'single-pane' }, `<div slot="main">${shown}</div>${markup.replace('<m-navigation-bar', '<m-navigation-bar slot="bottom"')}`, scaffoldStyles)}</div>` };
     return { config, markup: `<div class="property-app property-app--${frame}" data-places>${frame === 'side' ? markup + content : m('app-bar', { headline: title!, 'no-scroll': true }, m('icon-button', { slot: 'leading', icon: symbols.arrowBack, 'aria-label': 'Back' })) + markup + content}</div>` };
   },
   // A music app's downloads, as M3's segmented button figure: a title, the choice of what to show, and the list.
@@ -909,7 +927,7 @@ export function figuresOf(slug: string): { at: string; slug: string; markup: str
   return values.map(([at, value]) => {
     const made = makeValue(slug, value);
     const config = made.config || value.config ? { ...value.config, ...made.config, ...value.config } : undefined;
-    const codes = codesOf(slug, { config, vanilla: value.vanilla ?? made.vanilla, slug: made.slug, after: made.after, items: made.items, parent: made.parent });
+    const codes = codesOf(slug, { config, vanilla: value.vanilla ?? made.vanilla, html: made.html, frameworks: made.frameworks, slug: made.slug, after: made.after, items: made.items, parent: made.parent });
     return { at, slug: made.slug ?? slug, markup: made.markup, html: codes.html ?? '', preview: value.preview };
   });
 }
@@ -921,13 +939,13 @@ function playgroundSections(slug: string): PropertySection[] | undefined {
   const errors = validatePlaygroundPage(spec);
   if (errors.length) throw new Error(`data/overview/${slug}.json: ${errors.join('; ')}`);
   return spec.groups.map(group => ({
-    key: group.key, title: group.title, text: group.text, hidden: group.hidden, apart: true, row: group.row, single: group.single, set: group.set, stack: group.stack, pairs: group.pairs, quads: group.quads, tools: group.tools,
+    key: group.key, title: group.title, text: group.text, hidden: group.hidden, apart: true, row: group.row, single: group.single, plain: group.plain, set: group.set, stack: group.stack, pairs: group.pairs, quads: group.quads, tools: group.tools,
     values: group.values.map(value => {
       const made = makeValue(slug, value);
       return {
         label: value.label, name: value.name, tools: value.tools,
         markup: serverRender(renderFrame(resolveLayout(value.layout ?? group.layout), made.markup)),
-        config: made.config || value.config ? { ...value.config, ...made.config, ...value.config } : undefined, vanilla: value.vanilla ?? made.vanilla, slug: made.slug, after: made.after, items: made.items, parent: made.parent,
+        config: made.config || value.config ? { ...value.config, ...made.config, ...value.config } : undefined, vanilla: value.vanilla ?? made.vanilla, html: made.html, frameworks: made.frameworks, slug: made.slug, after: made.after, items: made.items, parent: made.parent,
       };
     }),
   }));
@@ -946,7 +964,7 @@ export function playgroundOf(slug: string, value: PlaygroundValueSpec, id: strin
   const config = made.config || value.config ? { ...value.config, ...made.config, ...value.config } : undefined;
   const codes = optionCodes(value.tools, on => {
     const again = Object.keys(on).length && made.vanilla && value.content ? makeValue(slug, { ...value, content: { ...value.content, ...on } }) : made;
-    return codesOf(slug, { config: withOptionsOn(config, on), vanilla: value.vanilla ?? again.vanilla, slug: made.slug, after: made.after, items: made.items, parent: made.parent });
+    return codesOf(slug, { config: withOptionsOn(config, on), vanilla: value.vanilla ?? again.vanilla, html: again.html, frameworks: again.frameworks, slug: made.slug, after: made.after, items: made.items, parent: made.parent });
   });
   const payload = codes.length ? registerPlaygroundCode(slug, `${id}-${key}-code`, codes) : null;
   return withDays(renderPlaygrounds({
@@ -1563,12 +1581,14 @@ export function propertyOverview(slug: string, links: { playground: string; deve
   const html = sections.map(section => {
     const id = `property-${section.key}`;
     const name = (value: PropertySection['values'][number]) => value.name ?? value.label.charAt(0).toUpperCase() + value.label.slice(1);
-    const figure = (value: PropertySection['values'][number], index: number) => `<figure class="property-value">${value.markup}<figcaption><span class="property-number" aria-hidden="true">${index + 1}</span><span class="sr-only">${escape(value.name ?? value.label)}</span></figcaption></figure>`;
+    const figure = (value: PropertySection['values'][number], index: number) => `<figure class="property-value">${value.markup}<figcaption>${section.plain ? '' : `<span class="property-number" aria-hidden="true">${index + 1}</span>`}<span class="sr-only">${escape(value.name ?? value.label)}</span></figcaption></figure>`;
     const stage = section.apart
       ? renderPlaygrounds({
         id, slug, row: section.row, tools: section.tools, frameworks: FRAMEWORK_LOGOS(),
         values: section.set ? (() => {
-          const codes = optionCodes(section.tools, on => codesOf(slug, { items: section.values.flatMap(value => (value.items ?? [{ label: value.label, config: value.config ?? {}, slug: value.slug }]).map(item => ({ ...item, config: withOptionsOn(item.config, on)! }))) }));
+          const codes = optionCodes(section.tools, on => codesOf(slug, { items: section.values.flatMap(value => (value.items ?? [{ label: value.label, config: value.config ?? {}, slug: value.slug }]).map(item => ({ ...item, config: withOptionsOn(item.config, on)! }))),
+            // Screens with their own HTML (the scaffold's) show it, each in turn.
+            ...(section.values.every(value => value.html) ? { html: section.values.map(value => value.html).join('\n') } : {}) }));
           const payload = codes.length ? registerPlaygroundCode(slug, `${id}-set-code`, codes) : null;
           return [{
             key: 'set', name: `${section.title.toLowerCase()} ${slug}`,
@@ -1593,7 +1613,7 @@ export function propertyOverview(slug: string, links: { playground: string; deve
       // still need serverRender; as M3's figures: a number under each value, and a legend below the stage.
       + serverRender(section.anatomy || section.single ? section.values.map(value => value.markup).join('')
         : section.values.map(figure).join('')) + `</div>`;
-    const legend = section.single ? '' : section.anatomy
+    const legend = section.single || section.plain ? '' : section.anatomy
       ? `<ol class="property-legend">${section.anatomy.map((part, index) => `<li><span class="property-number" aria-hidden="true">${index + 1}</span>${escape(part)}</li>`).join('')}</ol>`
       : `<ol class="property-legend">${section.values.map((value, index) => `<li><span class="property-number" aria-hidden="true">${index + 1}</span>${escape(name(value))}</li>`).join('')}</ol>`;
     return `<section class="property-section" aria-labelledby="${id}"><div class="property-section__heading"><div><h2 id="${id}">${escape(section.title)}</h2><p>${section.textHtml ?? escape(section.text)}</p></div></div>${stage}${legend}</section>`;

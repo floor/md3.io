@@ -1,4 +1,5 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
+import { shareFrameworkLogos } from './src/server/shared-logos';
 import { loadPreviewMetadata, previewResponse, type PreviewMetadata } from './src/server/next-preview';
 import { previewToolbar } from './src/server/preview-toolbar';
 import { guidelinesFullName, composeFullName } from './src/server/specs-references';
@@ -13,6 +14,7 @@ import { resolve, extname, sep } from 'node:path';
 import { DAY_CACHE, IMMUTABLE_CACHE, SHORT_CACHE, isImmutableAsset, isStockThemeSheet, loadAssetManifest } from './src/server/assets';
 import { rewriteLocalPhotos } from './src/server/photos';
 import { HtmlCache, htmlCacheKey, isCacheableHtmlResponse } from './src/server/html-cache';
+import { headerAttributes, headerPattern, headerSet, type HeaderPlace } from './src/server/header-sets';
 import { root, componentName, documentMeta, docHref, guideAt, movedDoc, movedGuide, docSlugs, guideGroups, isGuide, renderDocument, renderInstall, coreDrawer, coreOrder, coreOverview, designTokensPath, stylesMenu, stylesGuideGroups, coreOverviewGroups, startDrawer, stylesGuides, isStylesGuide, frameworkCards, frameworkGuides, frameworkGuideHref, frameworksPath, frameworkNavigationBoot } from './src/server/content';
 import { themes } from './src/shared/button';
 import { SCENE_WIDTH } from './src/shared/hero-scene';
@@ -35,7 +37,7 @@ import { componentDrawerEntries, drawerItems, renderSectionDrawer } from './src/
 import { elementMeta } from './src/server/elements-meta';
 import { catalogCard, docCard, catalogTokens, catalogVisuals, upcomingCard } from './src/server/catalog';
 import { blogFeed, blogGroups, blogHref, blogPostAt, blogPosts, formatShortDate, renderPost } from './src/server/blog';
-import { PATTERN_GROUPS, patternsDrawer, patternsGroup, patternsOrder, patternsOverview, patternsSubgroup } from './src/server/hero-patterns';
+import { PATTERN_GROUPS, patternsDrawer, patternsGroup, patternsOrder, patternsOverview, patternsSubgroup } from './src/server/patterns';
 import { blogArt } from './src/server/blog-art';
 import { typographyPage } from './src/server/typography-page';
 import { withFigures } from './src/server/accessibility-figures';
@@ -142,6 +144,9 @@ const icon = (name: string): string => {
 // Baseline is in the map too: since the site's own colours take the theme's roles
 // at <html data-theme>, the default palette needs its sheet like any other.
 const sheetHash = (path: string) => assetManifest[path]?.match(/\.([a-f0-9]{10})\.css$/)?.[1] ?? '';
+// Without scripts no theme is chosen (the head's script writes the chosen one): the default theme's sheet, which follows
+// the system's dark mode, still gives the page and its material elements their colours (base.eta, noscript).
+const noscriptThemeSheet = assetManifest['/dist/material/themes/baseline.css'] ?? '/dist/material/themes/baseline.css';
 const themeSheets = JSON.stringify(Object.fromEntries(themes
   .map(theme => [theme, [sheetHash(`/dist/material/themes/${theme}.css`), resolveTheme(theme).color === 'purple' ? sheetHash(`/dist/material/themes/${theme}-contrast.css`) : null]])))
   .replaceAll('<', '\\u003c');
@@ -230,9 +235,9 @@ const hinted = (body: string, status: number, headers: Record<string, string>) =
   if (link) headers.Link = link;
   return new Response(body, { status, headers });
 };
-const html = (body: string, status = 200) => hinted(versionAssets(withLiveReload(rewriteLocalPhotos(externalLinksInNewTab(drawPatterns(body))))), status, { ...commonHeaders, 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': status >= 400 ? 'no-store' : SHORT_CACHE });
+const html = (body: string, status = 200) => hinted(versionAssets(withLiveReload(rewriteLocalPhotos(externalLinksInNewTab(shareFrameworkLogos(drawPatterns(body)))))), status, { ...commonHeaders, 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': status >= 400 ? 'no-store' : SHORT_CACHE });
 // Previews are pages inside pages: never a search result of their own.
-const internalHtml = (body: string) => hinted(versionAssets(rewriteLocalPhotos(externalLinksInNewTab(body))), 200, { ...commonHeaders, 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex', 'Cache-Control': SHORT_CACHE });
+const internalHtml = (body: string) => hinted(versionAssets(rewriteLocalPhotos(externalLinksInNewTab(shareFrameworkLogos(body)))), 200, { ...commonHeaders, 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex', 'Cache-Control': SHORT_CACHE });
 // The scaffold is a Core guide (the owner, 2026-12-22); Components still lists it, at that address.
 const playgroundDirectory = componentDirectory([...componentSlugs.filter(slug => !isHiddenComponent(slug)).map(slug => ({
   slug, name: components[slug].name, href: `/components/${slug}/`,
@@ -252,7 +257,8 @@ function page(path: string, title: string, description: string, template: string
   const isHome = path === '/';
   const isCatalog = template === 'catalog';
   const isComponentDetail = template === 'component' || template === 'component-tab';
-  const isComponents = isCatalog || isComponentDetail;
+  // The scaffold's component page is a Core page: Core's drawer, not the component list.
+  const isComponents = (isCatalog || isComponentDetail) && !isCore;
   const isAddons = path.startsWith('/addons/');
   const directory = isAddons ? addonDirectory : playgroundDirectory;
   const sidebar = isStart ? startDrawer : isCore ? coreDrawer : isStyles ? (isHiddenPath(path) ? reviewDrawer : stylesDrawer) : [];
@@ -278,9 +284,13 @@ function page(path: string, title: string, description: string, template: string
       : renderSectionDrawer(path.replace(/(?:develop|accessibility|specs)\/$/, ''), 'Component list', componentDrawerEntries(playgroundDirectory.entries))
     : '';
   const onThisPage = renderOnThisPage({ path, title: typeof data.title === 'string' ? data.title : title.replace(/ — material$/, ''), toc: data.toc as ContentsItem[] | undefined, tocs: data.tocs as { framework: string; items: ContentsItem[] }[] | undefined, component: isComponentDetail || path === designTokensPath });
-  const content = eta.render(template, { ...data, preview, onThisPage, path, isStart, isCatalog, isAddons, icon, playgroundHref, linkable: (slug: string) => addonsPublic || !isAddon(slug), groups: isBlogList ? blogGroups() : path === '/styles/' ? stylesGroups : path === frameworksPath ? [{ label: 'Framework guides', items: frameworkCards }] : coreOverviewGroups, components, componentDeprecations, playgroundDirectory: directory, componentDrawer, pager });
+  // Its header's place on the site, for the header set (header-sets.ts).
+  const place: HeaderPlace = template === 'homepage' ? 'home' : template === 'blog-post' ? 'post' : template === 'catalog' ? 'catalog'
+    : template === 'docs' ? 'overview' : data.heading && data.headline ? 'feature' : 'page';
+  const content = eta.render(template, { ...data, headerArt: headerArt(path, place), preview, onThisPage, path, isStart, isCatalog, isAddons, icon, playgroundHref, linkable: (slug: string) => addonsPublic || !isAddon(slug), groups: isBlogList ? blogGroups() : path === '/styles/' ? stylesGroups : path === frameworksPath ? [{ label: 'Framework guides', items: frameworkCards }] : coreOverviewGroups, components, componentDeprecations, playgroundDirectory: directory, componentDrawer, pager });
   const section = isStart ? 'Get started' : isCore ? 'Core' : isStyles ? 'Styles' : isAddons ? 'Add-ons' : blogPublic && isBlogPath(path) ? 'Blog' : isComponents ? 'Components' : '';
-  const sectionDrawer = sidebar.length ? renderSectionDrawer(path, `${section} links`, sidebar) : '';
+  // A component's tab in Core marks the component's row, as the component list does.
+  const sectionDrawer = sidebar.length ? renderSectionDrawer(isComponentDetail ? path.replace(/(?:develop|accessibility)\/$/, '') : path, `${section} links`, sidebar) : '';
   // From 1600px the page's own section is docked beside the rail on arrival. It comes drawn, so it is there before any
   // script (the owner, 2026-12-17: the drawer showed late on reload); the CSS shows it only docked, and
   // site-navigation.ts takes it over. Its expand-all button gets the shell drawer's id.
@@ -308,7 +318,7 @@ function page(path: string, title: string, description: string, template: string
     // The page's Markdown twin, for AI tools (a guide, or a component's Develop or Accessibility tab).
     frameworkBoot: guide || path === frameworksPath ? frameworkNavigationBoot(guide) : '',
     markdown: path === GET_STARTED_HREF ? '/get-started.md' : guideSlug ? markdownHref(guideSlug) : /^\/components\/[a-z-]+\/(develop|accessibility)\/$/.test(path) ? `${path.slice(0, -1)}.md` : null,
-    path, title: documentTitle(path, pageName), description, noindex: isHiddenPath(path), isHome, themes, appBar, primaryRail: primaryRail(path === '/' ? '/' : primaryDestinations.find(item => item.label === section)?.href ?? ''), colorButton, colorMenu, themeButton, themeMenu, modeButton, headerScope: HEADER_SCOPE, releases: JSON.stringify(offeredReleases().map(({ id }) => id)), homeIcon: HOME_ICON, themeSheets, appearanceBoot: themeBootScript(), releaseToolbar, isCatalog, heroScene: isComponentDetail || isHome || template === 'blog-post' || isBlogList, catalogTokens, firstFit: content.includes('data-playground') || content.includes('class="playground-group') ? FIRST_FIT : '', panelStylesheets: [...new Set([...[...new Set([...headerStylesheets, ...linkedStylesheets(primaryRail('/'))])], ...linkedStylesheets(content), ...(data.panel ? linkedStylesheets(panelMarkup(data.panel as ReturnType<typeof materialPanel>)) : []), ...linkedStylesheets(releaseToolbar)])], section, sectionDrawer, primaryDestinations, railSections: railSections(), railDrawer, jsonLd, css, script: template === 'styles-themes' ? 'theme-app' : template === 'styles-color-lab' ? 'colour-lab' : template === 'specs' || data.specs === true ? 'specs' : undefined,
+    path, title: documentTitle(path, pageName), description, noindex: isHiddenPath(path), isHome, themes, noscriptThemeSheet, appBar, primaryRail: primaryRail(path === '/' ? '/' : primaryDestinations.find(item => item.label === section)?.href ?? ''), colorButton, colorMenu, themeButton, themeMenu, modeButton, headerScope: HEADER_SCOPE, releases: JSON.stringify(offeredReleases().map(({ id }) => id)), homeIcon: HOME_ICON, themeSheets, appearanceBoot: themeBootScript(), releaseToolbar, isCatalog, heroScene: isComponentDetail || isHome || template === 'blog-post' || isBlogList, catalogTokens, firstFit: content.includes('data-playground') || content.includes('class="playground-group') ? FIRST_FIT : '', panelStylesheets: [...new Set([...[...new Set([...headerStylesheets, ...linkedStylesheets(primaryRail('/'))])], ...linkedStylesheets(content), ...(data.panel ? linkedStylesheets(panelMarkup(data.panel as ReturnType<typeof materialPanel>)) : []), ...linkedStylesheets(releaseToolbar)])], section, sectionDrawer, primaryDestinations, railSections: railSections(), railDrawer, jsonLd, css, script: template === 'styles-themes' ? 'theme-app' : template === 'styles-color-lab' ? 'colour-lab' : template === 'specs' || data.specs === true ? 'specs' : undefined,
     // The pager takes the page's own content width: the overviews' inset body, or a component
     // page's side padding.
     roboto: (stylesheetBundles[css] as readonly string[]).includes('roboto'),
@@ -345,7 +355,8 @@ type ComponentTab = 'overview' | 'playground' | 'develop' | 'specs' | 'accessibi
 const componentTabLabels: Record<ComponentTab, string> = { overview: 'Overview', playground: 'Playground', develop: 'Develop', specs: 'Specs', accessibility: 'Accessibility' };
 const componentTabIcons: Record<ComponentTab, string> = { overview: 'explore', playground: 'play_circle', develop: 'article', specs: 'style', accessibility: 'accessibility_new' };
 // An add-on's pages are a component's, under /addons/ (the owner, 2026-11-27).
-const componentSection = (slug: string) => isAddon(slug) ? 'addons' : 'components';
+// The scaffold's component page lives in Core, under Layout (the owner, 2026-12-22): same hero and tabs, new place.
+const componentSection = (slug: string) => slug === 'scaffold' ? 'core/layout' : isAddon(slug) ? 'addons' : 'components';
 const componentTabHref = (slug: string, tab: ComponentTab) => tab === 'overview' ? `/${componentSection(slug)}/${slug}/` : `/${componentSection(slug)}/${slug}/${tab}/`;
 /**
  * The API reference tables (options, methods, events, properties, fields) stay tables (the owner, 2026-11-28:
@@ -396,7 +407,7 @@ function componentDocument(slug: string) {
 }
 /** A component's presentation: its document's opening paragraph. */
 const componentIntro = (slug: string): string => componentDocument(slug)?.develop.match(/<p>[\s\S]*?<\/p>/)?.[0] ?? '';
-const componentTabs = (slug: string): ComponentTab[] => ['overview', ...(playgroundPublic ? ['playground' as const] : []), 'develop', ...(componentSpecsPublic && specsComponent(slug) ? ['specs' as const] : []), ...(componentDocument(slug)?.accessibility ? ['accessibility' as const] : [])];
+const componentTabs = (slug: string): ComponentTab[] => ['overview', ...(playgroundPublic && slug !== 'scaffold' ? ['playground' as const] : []), 'develop', ...(componentSpecsPublic && specsComponent(slug) ? ['specs' as const] : []), ...(componentDocument(slug)?.accessibility ? ['accessibility' as const] : [])];
 const resolveComponentSlug = (slug: string): string | null => {
   const singular = slug.replace(/s$/, '');
   const candidates = [slug, idOf(slug), idOf(`${slug}s`), idOf(singular), slug.replace(/es$/, ''), singular];
@@ -431,13 +442,20 @@ const specsTabs: { id: SpecsTab; label: string; icon: string; href: string }[] =
   { id: 'matrix', label: 'Reference', icon: 'table', href: `${designTokensPath}reference/` },
   { id: 'coverage', label: 'Coverage', icon: 'bar_chart', href: `${designTokensPath}coverage/` },
 ];
+// A header's pattern, as its tile's attributes, in the set this request draws: the site's, or another one asked for
+// with ?headers=<id> (header-sets.ts).
+const headerArt = (path: string, place: HeaderPlace): string =>
+  headerAttributes(headerPattern(headerSet(requestUrl.getStore()?.searchParams.get('headers')), path, place));
+// A component page's stage, seeded by the component so each page draws its own. The Scaffold's is in the Core.
+const componentArt = (slug: string): string =>
+  headerArt(slug === 'scaffold' ? '/core/layout/scaffold/' : isAddon(slug) ? `/addons/${slug}/` : `/components/${slug}/`, 'stage');
 function specsHeader(current: SpecsTab): string {
   const tabs = renderNavigationTabs('Design tokens pages', specsTabs.map(tab => ({ href: tab.href, label: tab.label, icon: icon(tab.icon), current: tab.id === current })));
   const heroText = isComposeShown()
     ? `How material follows ${escapeHtml(guidelinesFullName)} and ${escapeHtml(composeFullName)}, component by component and property by property.`
     : `How material follows ${escapeHtml(guidelinesFullName)}, component by component and token by token.`;
   return `<header class="page-hero component-hero specs-hero"><div class="page-hero__text"><h1>Design tokens</h1><p>${heroText}</p></div>`
-    + `<div class="component-hero__visual"><div class="mtrl-pattern" aria-hidden="true" data-seed="specs"></div></div></header>`
+    + `<div class="component-hero__visual"><div class="mtrl-pattern" aria-hidden="true" ${headerArt(designTokensPath, 'stage')} data-seed="specs"></div></div></header>`
     + tabs;
 }
 
@@ -456,9 +474,11 @@ function componentHeader(slug: string, current: ComponentTab): string {
   return `<header class="page-hero component-hero"><div class="page-hero__text"><h1>${escapeHtml(component.name)}</h1><p>${escapeHtml(component.description)}</p></div>`
     // The art is a stage: the generated waves, and over them the component's live scene from
     // its overview card (a demo app bar's headline is not a heading of this page).
-    + `<div class="component-hero__visual"><div class="mtrl-pattern" aria-hidden="true" data-seed="${escapeHtml(slug)}"></div><h2 class="sr-only">Preview</h2>`
+    + `<div class="component-hero__visual"><div class="mtrl-pattern" aria-hidden="true"${componentArt(slug)} data-seed="${escapeHtml(slug)}"></div><h2 class="sr-only">Preview</h2>`
     // A page whose JSON declares a hero shows it as a playground (data/overview/<slug>.json).
-    + `<div class="component-hero__scene${hero ? ' component-hero__scene--playground' : ''}">${hero ?? (slug === 'scroll-fields' ? serverRender(fallbackHero) : fallbackHero).replaceAll('<h1 part="headline"', '<h1 part="headline" role="presentation"')}</div>${hero ? '' : heroSceneFitScript}</div></header>`
+    // The scaffold's art is the waves alone: its Overview shows nine scaffolds (the owner, 2026-12-22).
+    + (slug === 'scaffold' ? '' : `<div class="component-hero__scene${hero ? ' component-hero__scene--playground' : ''}">${hero ?? (slug === 'scroll-fields' ? serverRender(fallbackHero) : fallbackHero).replaceAll('<h1 part="headline"', '<h1 part="headline" role="presentation"')}</div>${hero ? '' : heroSceneFitScript}`)
+    + '</div></header>'
     + tabs;
 }
 
@@ -688,12 +708,12 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
     return new Response(null, { status: 301, headers: { ...commonHeaders, Location: frameworkGuideHref(asked) + (query.size ? '?' + query : '') } });
   }
   let response: Response;
-  const componentMatch = /^\/(components|addons|preview)\/([a-z-]+)\/$/.exec(path);
+  const componentMatch = /^\/(components|addons|preview|core\/layout)\/([a-z-]+)\/$/.exec(path);
   // A component's Playground tab: the playground, on its own page.
   const playgroundMatch = /^\/(?:components|addons)\/([a-z-]+)\/playground\/$/.exec(path);
   // The section in the address must be the slug's own: /addons/button/ is not a page.
   const inSection = (slug: string) => path.startsWith(`/${componentSection(slug)}/`);
-  const componentTabMatch = /^\/(?:components|addons)\/([a-z-]+)\/(develop|accessibility)\/$/.exec(path);
+  const componentTabMatch = /^\/(?:components|addons|core\/layout)\/([a-z-]+)\/(develop|accessibility)\/$/.exec(path);
   if (path === '/get-started.md') response = text(request.method === 'HEAD' ? null : getStartedMarkdown(), 'text/markdown');
   else if (path === GET_STARTED_HREF) response = page(path, 'Get started — material', 'Install material, choose your framework and theme the components. APIs, measured bundle sizes and implementation guides.', 'get-started', { html: getStartedHtml(homeInstall(), icon) });
   else if (path === '/') response = page(path, 'material — Material Design for the web', 'Material Design 3 components in TypeScript. Explore the components, make them your own, and bring them to any web project.', 'homepage', { install: heroInstall(), releaseSwitch: heroReleaseToolbar(), homeCode: homeCode(), frameworkLogos: Object.fromEntries(FRAMEWORKS.map(({ id }) => [id, frameworkLogo(id)])), expressiveCards: ['button-group', 'split-button', 'fab-menu', 'loading-indicator', 'toolbar', 'progress', 'carousel', 'datepicker'].map(slug => catalogCard(slug as Parameters<typeof catalogCard>[0], playgroundHref(slug), false)).concat(scrollTimePickerCard()), shaking: treeShaking(Object.fromEntries(componentSlugs.map(slug => [slug, components[slug].name])), [['Actions', ['button', 'fab']], ['Selection & input', ['checkbox', 'text-field']], ['Navigation', ['tabs', 'navigation-bar']], ['Containment', ['card', 'dialog']], ['Communication', ['snackbar', 'tooltip']]]) });
@@ -709,7 +729,7 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
     response = internalHtml(eta.render('preview', { themes, themeSheets, appearanceBoot: themeBootScript(), slug, component: components[slug], styles: previewStyles(components[slug]), addonStyles: [] }));
   }
   else if (componentMatch && isComponent(componentMatch[2]!) &&
-    (componentMatch[1] === 'preview' || path === playgroundHref(componentMatch[2]!))
+    (componentMatch[1] === 'preview' || path === componentTabHref(componentMatch[2]!, 'overview'))
     || (playgroundMatch && isComponent(playgroundMatch[1]!) && inSection(playgroundMatch[1]!))) {
     const slug = (playgroundMatch?.[1] ?? componentMatch![2])! as keyof typeof components;
     const component = components[slug];
@@ -784,7 +804,7 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
     });
   }
   // The Blog (src/server/blog.ts): the list, each post, and the RSS feed.
-  // The patterns (not only for headers, the owner, 2026-12-19): an overview, then a page per group (src/server/hero-patterns.ts). Hidden with Styles.
+  // The patterns (not only for headers, the owner, 2026-12-19): an overview, then a page per group (src/server/patterns.ts). Hidden with Styles.
   else if (path === '/styles/patterns/' && stylesPublic) response = page(path, 'Patterns — material', 'Patterns drawn from material\'s shapes and the theme\'s colours, by group.', 'document', { title: 'Patterns', heading: '<h1>Patterns</h1>', lead: `Patterns drawn from material's shapes and the theme's colours, for a page's header, a card's media or a background, in ${PATTERN_GROUPS.length} groups. Each tile is the same drawing on every visit; its code shows the markup that draws it, and an edit of the code redraws it.`, html: patternsOverview().html, playground: null });
   else if (/^\/styles\/patterns\/[a-z0-9]+\/$/.test(path) && stylesPublic && patternsGroup(path.split('/')[3]!)) {
     const group = patternsGroup(path.split('/')[3]!)!;

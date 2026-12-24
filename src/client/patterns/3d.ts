@@ -21,12 +21,12 @@
 //   data-roles="r1,r2,r3"  the theme's roles for the forms (default primary-container, tertiary-container,
 //                          secondary-container); the field is surface-container.
 //   data-colors="colorful" with data-palette="violet|green|orange|blue|…|black|white": the M3 Design group's bold sets
-//                          (hero-m3.ts COLORFUL) and two of black and white, the field as the floor, three of its
+//                          (m3.ts COLORFUL) and two of black and white, the field as the floor, three of its
 //                          colours as the forms, its dark colour as the deep one.
-// The 3D Abstract group (hero-3d-sculpt.ts: veils, twist, slices…) is drawn here too, each scene with its own shader.
+// The 3D Abstract group (3d-sculpt.ts: veils, twist, slices…) is drawn here too, each scene with its own shader.
 // Their names differ from the 2D patterns' (rings, blobs, pebbles…), which keep theirs.
-import { COLORFUL } from './hero-m3';
-import { SCULPTURES, sculpt, sculpture, type Sculpture } from './hero-3d-sculpt';
+import { COLORFUL } from './m3';
+import { SCULPTURES, sculpt, sculpture, type Sculpture } from './3d-sculpt';
 import { watchTheme } from '../theme/theme-watch';
 
 export const SCENES = ['melt', 'folds', 'links', 'pillars', 'stones', 'crests', 'cookies', 'pills', 'arches', 'stack', 'ripple', 'blocks', 'clouds', 'helix'] as const;
@@ -309,7 +309,7 @@ function program(r: NonNullable<typeof shared>, scene: ThreeD): WebGLProgram | n
   gl.attachShader(built, compile(gl.FRAGMENT_SHADER, isSculpture(scene) ? sculpture(scene) : FRAGMENT));
   gl.bindAttribLocation(built, 0, 'p');
   gl.linkProgram(built);
-  if (!gl.getProgramParameter(built, gl.LINK_STATUS)) { console.error(`hero-3d: the ${key} shader did not build`, gl.getProgramInfoLog(built)); built = null; }
+  if (!gl.getProgramParameter(built, gl.LINK_STATUS)) { console.error(`patterns/3d: the ${key} shader did not build`, gl.getProgramInfoLog(built)); built = null; }
   r.programs.set(key, built);
   return built;
 }
@@ -327,7 +327,7 @@ const seeded = (seed: number) => () => { seed = (seed + 0x6d2b79f5) | 0; let t =
 /** Draws a 3D scene in the tile, under whatever it holds. Returns a cleanup. */
 export function drawScene(tile: HTMLElement, scene: ThreeD): () => void {
   const canvas = document.createElement('canvas');
-  canvas.className = 'blog-shapes';
+  canvas.className = 'pattern-canvas';
   canvas.setAttribute('aria-hidden', 'true');
   tile.prepend(canvas);
   // The same drawing on every visit (the owner, 2026-12-19): the scene's name is the seed when the tile names none.

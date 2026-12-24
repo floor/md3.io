@@ -5,7 +5,7 @@ import { docHref, frameworkCards, ownApiCards, escapeHTML, PACKAGE_MANAGERS, ins
 import { mtrlVersion } from './tokens';
 import { renderStyles } from './playground-panel';
 import { shapePath } from '../shared/shape-library';
-import { WAVES_DEFAULTS, wavesMarkup, type WavesShape } from '../client/site/hero-waves';
+import { WAVES_DEFAULTS, wavesMarkup, type WavesShape } from '../client/patterns/waves';
 
 export const GET_STARTED_HREF = '/get-started/';
 const shaking = treeShaking(Object.fromEntries(componentSlugs.map(slug => [slug, components[slug].name])), []);

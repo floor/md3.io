@@ -343,6 +343,12 @@ body {
     .layout .component-list-layout--detail > .component-list { grid-column: 1; grid-row: 1; }
     .layout .component-list-layout--detail > .component-page { grid-column: 2; grid-row: 1; }
 }
+/* Without scripts the section's list is its side navigation from 840px: shown in its column, open whatever the
+   disclosure's state, with no summary (site-navigation.ts does this with scripts). On a phone it stays a disclosure. */
+@media (scripting: none) and (min-width: 840px) {
+    #section-index > .section-index__toggle { display: none; }
+    #section-index::details-content { content-visibility: visible; display: contents; }
+}
 @media (scripting: enabled) and (min-width: 840px) and (hover: none) {
     #site-nav-open { display: grid; }
     .layout :is(#section-index, #component-catalog-index, .component-list-layout--detail > .component-list) { display: none; }
@@ -442,8 +448,15 @@ body {
     .layout .component-tab-layout > .component-list { display: block; grid-column: 1; grid-row: 1; }
     .layout .component-tab-layout > :not(.component-list) { grid-column: 2; }
 }
+/* A page whose section has its own list (Core) sends an empty component list: it takes no column and no space. */
+@media (scripting: none) {
+    .layout .component-tab-layout:has(> .component-list):not(:has(> .component-list > *)) { display: block; }
+    .layout .component-tab-layout > .component-list:not(:has(*)) { display: none; }
+}
+/* On a phone it follows the page, so the page comes first and the list stays a way to the next component. */
 @media (scripting: none) and (max-width: 839px) {
-    .layout .component-tab-layout > .component-list { display: block; }
+    .layout .component-tab-layout { display: flex; flex-direction: column; }
+    .layout .component-tab-layout > .component-list { display: block; order: 1; border-block-start: 1px solid var(--border); }
 }
 
 /* The preview site's switch back to stable: the floating toolbar in the bottom end

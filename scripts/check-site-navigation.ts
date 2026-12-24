@@ -479,7 +479,8 @@ try {
   for (const width of [390, 700, 1440]) {
     await staticPage.setViewportSize({ width, height: 900 });
     await staticPage.goto(url('/core/frameworks/react/'));
-    await staticPage.locator('#section-index > summary').click();
+    // Without scripts the section list is the side navigation from 840px, open beside the page (styles/navigation.css).
+    if (width < 840) await staticPage.locator('#section-index > summary').click();
     const docs = staticPage.getByRole('navigation', { name: 'Core links', exact: true });
     assert.deepEqual(await docs.locator('a[part~="item"]').evaluateAll(links => links.map(link => link.getAttribute('href'))), coreLinks);
     assert.equal(await docs.locator('[aria-current="page"]').getAttribute('href'), '/core/frameworks/react/');

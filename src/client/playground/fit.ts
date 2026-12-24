@@ -55,13 +55,16 @@ export function firstFit(block: HTMLElement, fit: (block: HTMLElement) => unknow
   const photo = !!block.querySelector('img') || components.some(node => !!node.shadowRoot?.querySelector('img'));
   const photoReady = photo && undrawn.every(node => node.localName.startsWith('md3-catalog-'));
   if (undrawn.length && !photoReady) return;
+  // A scaffold the server drew is whole: its panes are laid out by its stylesheet, and no script measures it again.
+  // Its screen shows as a photo does, as soon as its sheets are in, not after the rest of a long page is parsed.
+  const drawnScaffold = !undrawn.length && components.some(node => node.localName.endsWith('-scaffold'));
   const sheets = components.flatMap(node => node.shadowRoot ? [...node.shadowRoot.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')] : []);
   // A sheet that never loads must not hide the figure for ever.
   const until = performance.now() + 6000;
   const look = () => {
     if (block.dataset.playgroundFitted !== undefined || !block.isConnected) return;
     // A picker has no photo. Waiting on a frame would measure it on every frame until its script finished.
-    if (!photoReady && document.readyState === 'loading') { document.addEventListener('readystatechange', look, { once: true }); return; }
+    if (!photoReady && !drawnScaffold && document.readyState === 'loading') { document.addEventListener('readystatechange', look, { once: true }); return; }
     const pageSheets = [...document.querySelectorAll<HTMLLinkElement>('head link[rel="stylesheet"]')];
     const pending = block.clientWidth === 0
       || sheets.some(link => link.isConnected && !link.sheet)

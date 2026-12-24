@@ -198,7 +198,7 @@ export function docCard({ name, href, summary, kicker, date, hero, art, media }:
   // A blog post's card: the live component it is about as its media, as a component's card (catalogCard).
   // Its own art first (src/server/blog-art.ts), on a catalog stage.
   const own = blogArt(art);
-  // Or the media it brings, as the patterns' cards do (src/server/hero-patterns.ts).
+  // Or the media it brings, as the patterns' cards do (src/server/patterns.ts).
   const visual = media ? media : own ? `<div slot="media" class="${CATALOG_SCOPE} ${CATALOG_SCOPE}--blog-art">${own}</div>`
     : hero && hero in catalogVisuals ? catalogVisuals[hero as ComponentSlug].replace('<div class="', '<div slot="media" class="') : '';
   return renderElement('m-card', { variant: 'filled', class: visual ? 'doc-card doc-card--post' : 'doc-card' }, visual + body, renderStyles);

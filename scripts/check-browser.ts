@@ -33,7 +33,9 @@ try {
   });
   try {
     const carousel = await cornerContext.newPage();
-    await carousel.goto(new URL('/components/carousel/', base).href);
+    // The corner is measured against one even fill: the Layers header set's rings (header-sets.ts), whatever the
+    // site's default set draws.
+    await carousel.goto(new URL('/components/carousel/?headers=layers', base).href);
     await carousel.evaluate(() => document.fonts.ready.then(() => undefined));
     const hero = carousel.locator('.component-hero__visual');
     await hero.locator('.mtrl-pattern__waves').waitFor();

@@ -63,7 +63,7 @@ import { createIconButtonScene } from './scenes/icon-button';
 import createButtonGroup from 'material/components/button-group';
 import createSplitButton from 'material/components/split-button';
 import { createSegmentedScene } from './scenes/segmented';
-import { createScaffold } from 'material/components/scaffold';
+import { createScaffold, feed, listDetail, singlePane, splitPane, supportingPane, type LayoutDefinition } from 'material/components/scaffold';
 import createFab from 'material/components/fab';
 import { createFabScene } from './scenes/fab';
 import createFabMenu from 'material/components/fab-menu';
@@ -997,11 +997,10 @@ function create(state: ComponentState) {
     case 'scaffold': {
       // A frame with its panes named, each a placeholder: the scaffold has no playground of its own yet.
       const config = components.scaffold.config(state);
-      const names: Record<string, string[]> = { 'list-detail': ['list', 'detail'], 'supporting-pane': ['main', 'supporting'], 'split-pane': ['primary', 'secondary'], feed: ['feed'], 'single-pane': ['main'] };
-      // A preset by its name, or (from material 3.23) a layout given as data, which names its own panes.
-      const layout: unknown = config.layout ?? 'list-detail';
-      const named = typeof layout === 'string' ? names[layout] ?? [] : ((layout as { panes?: readonly { name: string }[] }).panes ?? []).map(pane => pane.name);
-      const panes = Object.fromEntries(named.map(pane => { const box = document.createElement('div'); box.textContent = pane; return [pane, box]; }));
+      const layout = config.layout ?? 'list-detail';
+      const presets: Record<string, LayoutDefinition> = { 'list-detail': listDetail, 'supporting-pane': supportingPane, 'split-pane': splitPane, feed, 'single-pane': singlePane };
+      const names = (typeof layout === 'string' ? presets[layout] ?? listDetail : layout).panes.map(pane => pane.name);
+      const panes = Object.fromEntries(names.map(pane => { const box = document.createElement('div'); box.textContent = pane; return [pane, box]; }));
       return createScaffold({ ...config, panes });
     }
     case 'segmented-button': return createSegmentedScene(state, message);

@@ -14,7 +14,7 @@
         <p>Every Material 3 component, built for the web: plain JavaScript, web components, React, Vue, Svelte and Solid. Try one live, adjust the details, and copy what works.</p>
         <% } %>
       </div>
-      <div class="mtrl-pattern" aria-hidden="true"></div>
+      <div class="mtrl-pattern" aria-hidden="true"<%~ it.headerArt %>></div>
     </header>
     <div class="page-hero-body">
     <% it.playgroundDirectory.sections.forEach(section => { %>

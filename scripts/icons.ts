@@ -190,7 +190,7 @@ const names = [
   'add_circle',
   // The rail's Core entry, a cube (the owner, 2026-12-22).
   'deployed_code',
-  // A pattern playground's controls (src/server/hero-patterns.ts): kind, scale, a new seed and the layers' settings.
+  // A pattern playground's controls (src/server/patterns.ts): kind, scale, a new seed and the layers' settings.
   'category',
   'zoom_in',
   'casino',

@@ -95,7 +95,7 @@ M3 asks for touch targets of at least 48 × 48dp, counting the padding around a 
 it draws: a small icon button keeps a 48px target. Density changes what is drawn, 4px per step, and keeps the
 targets where it can; [Grids and spacing](grids-spacing.md#density) has the rules.
 
-**Coming in 3.23:** under a fine pointer, dense menu and select rows sit 36 to 38px apart, closer than M3's 48dp; on touch, or when the
+Under a fine pointer, dense menu and select rows sit 36 to 38px apart, closer than M3's 48dp; on touch, or when the
 pointer is unknown, they keep 48px. That is a trade-off for mouse-driven apps, and an app can choose touch targets
 everywhere ([Grids and spacing](grids-spacing.md#density)).
 

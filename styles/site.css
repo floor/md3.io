@@ -100,9 +100,9 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 @container (max-width: 759px) {
   .page-hero:has(> .mtrl-pattern) { grid-template-rows: auto minmax(200px, 1fr); min-height: calc(2 * 280px + 8px); }
 }
-/* Waves drawn in the theme's colours (src/client/site/hero-waves.ts) cover the tile without sizing it. */
+/* Waves drawn in the theme's colours (src/client/patterns/waves.ts) cover the tile without sizing it. */
 .mtrl-pattern__waves, .mtrl-pattern__svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-/* The flat patterns' palettes (hero-m3.ts): 1 on a light page or block, 0 on a dark one, which picks each fixed role's
+/* The flat patterns' palettes (m3.ts): 1 on a light page or block, 0 on a dark one, which picks each fixed role's
    tone for the mode in CSS. The nearest data-theme-mode wins, a playground block's own included. */
 :root { --mtrl-pattern-light: 0; }
 [data-theme-mode="light"] { --mtrl-pattern-light: 1; }
@@ -519,16 +519,16 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 .blog-art--first-use m-list { width: 100%; max-width: 340px; border-radius: 16px; overflow: hidden; background: var(--mtrl-sys-color-surface-container-lowest); }
 .blog-art--teams m-chips { justify-content: center; max-width: 360px; }
 /* In a post's hero the art stands on a surface over the shapes, as a card would. */
-.blog-hero__art > :not(.blog-shapes, .mtrl-pattern__svg) { background: var(--mtrl-sys-color-surface-container-low); border-radius: 28px; height: auto; min-height: 200px; width: min(100%, 420px); padding: 32px; box-sizing: border-box; box-shadow: var(--mtrl-sys-elevation-level2, 0 2px 6px rgb(0 0 0 / 0.15)); }
+.blog-hero__art > :not(.pattern-canvas, .mtrl-pattern__svg) { background: var(--mtrl-sys-color-surface-container-low); border-radius: 28px; height: auto; min-height: 200px; width: min(100%, 420px); padding: 32px; box-sizing: border-box; box-shadow: var(--mtrl-sys-elevation-level2, 0 2px 6px rgb(0 0 0 / 0.15)); }
 /* A post's header playground (the owner, 2026-12-22: "remove the outer frame"): its phone on the pattern, no card. */
 .blog-hero__art > .blog-hero__playground { background: none; border-radius: 0; box-shadow: none; padding: 0; min-height: 0; width: min(100%, 440px); }
 .blog-hero__playground .catalog-visual.property-stage.playground { padding: 0; background: none; min-height: 0; }
-/* Its phone, cut at the bottom, stands on the tile's bottom edge. */
-.blog-hero__art:has(> .blog-hero__playground) { padding-bottom: 0; }
-.blog-hero__art > .blog-hero__playground { align-self: end; }
-/* The Blog's shapes (src/client/site/blog-shapes.ts) fill the tile, under a post's own art. */
-.blog-shapes { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.blog-hero__art > :not(.blog-shapes, .mtrl-pattern__svg) { position: relative; z-index: 1; }
+/* A phone cut at the bottom stands on the tile's bottom edge; a whole phone is centred in the tile (the owner, 2026-12-24). */
+.blog-hero__art:has(> .blog-hero__playground .playground__frame--crop-top) { padding-bottom: 0; }
+.blog-hero__art > .blog-hero__playground:has(.playground__frame--crop-top) { align-self: end; }
+/* The Blog's shapes (src/client/patterns/shapes.ts) fill the tile, under a post's own art. */
+.pattern-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.blog-hero__art > :not(.pattern-canvas, .mtrl-pattern__svg) { position: relative; z-index: 1; }
 /* The Blog's list (the owner, 2026-12-19, after m3.material.io/blog): its cards two by two, "On this page" beside. */
 .page-wrap > .page-hero + .blog-index > .blog-index__main { padding-top: clamp(48px, 7cqi, 96px); min-width: 0; }
 .blog-index .docs-group + .docs-group { margin-top: 48px; }
@@ -551,12 +551,12 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 .blog-art--road m-chips { flex-direction: column; align-items: flex-start; max-width: 180px; }
 /* The patterns: the overview's and each group's cards (/styles/patterns/…), their tiles drawn like a header's. */
 .pattern-art { position: relative; overflow: hidden; }
-.hero-patterns__groups .pattern-art { height: 220px; }
+.patterns__groups .pattern-art { height: 220px; }
 /* A kind's page: one large playground (playground), as high as a group's three rows of 180px tiles
    and their two 16px gaps were; its controls in a toolbar at its top left, its code in its place, its own mode. */
 .catalog-visual--pattern { position: relative; display: block; padding: 0; border-radius: 28px; overflow: hidden; contain: layout paint; }
-.hero-patterns-detail .catalog-visual--pattern { height: 572px; }
-@media (max-width: 599px) { .hero-patterns-detail .catalog-visual--pattern { height: 420px; } }
+.patterns-detail .catalog-visual--pattern { height: 572px; }
+@media (max-width: 599px) { .patterns-detail .catalog-visual--pattern { height: 420px; } }
 .catalog-visual--pattern .pattern-figure, .catalog-visual--pattern .pattern-figure > .mtrl-pattern { position: absolute; inset: 0; height: 100%; border-radius: 0; }
 /* On a card's 240px the teams and the road's picker take less room than in a post's hero. */
 .blog-grid .blog-art--teams { zoom: 0.78; }
