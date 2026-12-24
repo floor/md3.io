@@ -123,7 +123,7 @@ export const PATTERN_GROUPS: Group[] = [
     m3('split', 'Split', 'Two halves: a tall oval, and a vase between two knobs.'),
     m3('beads', 'Beads', 'Three large lobes pinched together, then a string of small beads.'),
   ] },
-  { slug: 'sixties', title: 'Sixties', summary: 'Our own patterns in the manner of the sixties and seventies: loops, lava, bands, tiles, stars, brackets, hexagons, zigzags and strips, in the period\'s colours or the theme\'s. Those marked Repeats are one tile, seamless at any size.', sample: { shape: 'loops' }, subgroups: [
+  { slug: 'sixties', title: 'Sixties', summary: 'Our own patterns in the manner of the sixties and seventies: loops, lava, bands, tiles, stars, brackets, hexagons, zigzags, strips, paisleys, serpents, onions and frames, in the period\'s colours or the theme\'s. Those marked Repeats are one tile, seamless at any size.', sample: { shape: 'loops' }, subgroups: [
     sixties('loops', 'Loops', 'Rings in columns, each a figure nine: its right half runs down to the next ring, its left half up to the last.'),
     sixties('lava', 'Lava', 'Columns of beads, each out of step with the next, an even gap between them.'),
     sixties('liquid', 'Liquid', 'Bands of colour flowing and curling across the tile.'),
@@ -140,6 +140,10 @@ export const PATTERN_GROUPS: Group[] = [
     sixties('boxes', 'Boxes', 'Rounded squares in rings: one large where four small ones sit in the next cell.'),
     sixties('zigzag', 'Zigzag', 'Leaning columns that swing far to each side, a light line between, each column its colour.'),
     sixties('strips', 'Strips', 'Narrow columns cut into pieces of random lengths.'),
+    sixties('agate', 'Agate', 'Banded beans on a slanted lattice, light worms, dots and yellow blobs between them.'),
+    sixties('serpent', 'Serpent', 'Striped columns winding round a light dot at each turn.'),
+    sixties('ogee', 'Ogee', 'Onion-shaped cells in light lines, ringed circles in each.'),
+    sixties('frames', 'Frames', 'Nested light frames in columns, each column a half step from the next.'),
   ] },
   { slug: 'abstract', title: '3D Abstract', summary: 'Abstract sculptures in three dimensions that fill the tile: translucent veils, a vortex of slats, contour layers, paper craft, chrome folds, marble and more; in the theme\'s colours, a colour set, or black and white.', sample: { shape: 'lattice', colors: 'colorful', palette: 'black' }, subgroups: [
     sculpture('veils', 'Veils', 'Translucent ribbons fanned out, bending as they go, deeper in colour away from their bright edges.'),

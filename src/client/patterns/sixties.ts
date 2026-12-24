@@ -24,6 +24,10 @@
 //              "boxes"      repeats: rounded squares in rings, one large where four small ones sit in the next cell
 //              "zigzag"     repeats: thin zigzag bands with rounded turns, a light line between, each tooth its colour
 //              "strips"     repeats: narrow columns cut into pieces of random lengths
+//              "agate"      repeats: banded beans on a slanted lattice, light worms, dots and yellow blobs between
+//              "serpent"    repeats: striped columns winding round a light dot at each turn
+//              "ogee"       repeats: onion-shaped cells in light lines, ringed circles in each
+//              "frames"     repeats: nested light frames in columns, each column a half step from the next
 //   data-palette="sunset|seaside|groovy|pastel|tangerine|…" a fixed set of the period's colours (RETRO), which follows
 //                light and dark; "a|b|c|d" the theme's roles (m3.ts's PALETTES); with data-colors="colorful", one of
 //                the M3 Design group's bold sets (COLORFUL)
@@ -32,7 +36,7 @@ import { patternScale, source } from './waves';
 import { SvgPen, zoomPen, type Pen } from './pen';
 import { watchTheme } from '../theme/theme-watch';
 
-export const SIXTIES = ['loops', 'lava', 'liquid', 'clover', 'halfmoons', 'rainbow', 'mesh', 'peel', 'stars', 'weave', 'brackets', 'hex', 'groove', 'boxes', 'zigzag', 'strips'] as const;
+export const SIXTIES = ['loops', 'lava', 'liquid', 'clover', 'halfmoons', 'rainbow', 'mesh', 'peel', 'stars', 'weave', 'brackets', 'hex', 'groove', 'boxes', 'zigzag', 'strips', 'agate', 'serpent', 'ogee', 'frames'] as const;
 export type Sixties = (typeof SIXTIES)[number];
 type Palette = readonly [string, string, string, string, string, string];
 
@@ -55,6 +59,10 @@ export const RETRO: Record<string, Palette> = {
   tv: ['#efe8d8', '#ff6a1a', '#f5a010', '#6b2a10', '#f7b23a', '#e85a14'],
   coast: ['#fff6ea', '#1d4878', '#e85c5c', '#f4a49c', '#fdd4a8', '#5aa894'],
   strips: ['#fbe8c8', '#6cc0c0', '#7a4a3a', '#e05038', '#f08050', '#f8c878'],
+  psych: ['#fd5a53', '#fe910b', '#86d8c8', '#eae6d2', '#fa8baa', '#feb202'],
+  cherry: ['#fdfdfd', '#dabcc8', '#c36c84', '#a60307', '#560106', '#a60307'],
+  toffee: ['#f9e4b2', '#4b260b', '#e5820c', '#8b4709', '#4b260b', '#e5820c'],
+  olive: ['#b4b237', '#fdfbea', '#fdfbea', '#fdfbea', '#fdfbea', '#fdfbea'],
 };
 const hsl = (hex: string): [number, number, number] => {
   const [r, g, b] = [1, 3, 5].map(at => parseInt(hex.slice(at, at + 2), 16) / 255) as [number, number, number];
@@ -88,6 +96,7 @@ const modeColour = (light: string, dark: string) =>
 const OWN: Record<Sixties, string> = {
   loops: 'flame', lava: 'seaside', liquid: 'groovy', clover: 'tangerine', halfmoons: 'maroon', rainbow: 'spectrum', mesh: 'grid', peel: 'pastel',
   stars: 'ember', weave: 'melon', brackets: 'rust', hex: 'cocoa', groove: 'mint', boxes: 'tv', zigzag: 'coast', strips: 'strips',
+  agate: 'psych', serpent: 'cherry', ogee: 'toffee', frames: 'olive',
 };
 
 type Colour = (index: number) => string;
@@ -535,6 +544,146 @@ export const sixtiesScenes: Record<Sixties, Scene> = {
       for (let i = 0; i <= n; i++) for (const { from, to, k } of columns[i % n]!) for (const copy of [-uh, 0, uh]) {
         c.fillStyle = colour(k);
         c.fillRect(i * width, from + copy, width + 0.5, to - from + 0.5);
+      }
+    },
+  },
+  agate: {
+    // Five paisleys on a slanted lattice, (3, 1) and (−2, 1) units apart: five units square.
+    unit: h => [(5 * h) / 6.1, (5 * h) / 6.1],
+    draw: (c, uw, uh, colour) => {
+      field(c, uw, uh, colour(0));
+      const u = uw / 5, tilt = 0.4;
+      type Shape = { points: Point[]; fill: string };
+      // A closed blob round (x, y): radii from `radius(θ)`, in units, turned by `turn`.
+      const blob = (x: number, y: number, turn: number, radius: (t: number) => [number, number], fill: string): Shape => {
+        const points: Point[] = [], cos = Math.cos(turn), sin = Math.sin(turn);
+        for (let k = 0; k < 48; k++) {
+          const t = (k / 48) * TAU, [rx, ry] = radius(t), px = rx * Math.cos(t) * u, py = ry * Math.sin(t) * u;
+          points.push([x + px * cos - py * sin, y + px * sin + py * cos]);
+        }
+        return { points, fill };
+      };
+      // A band along a path, `from` to `to` units either side of it, tapering at both ends.
+      const band = (path: Point[], from: number, to: number, fill: string): Shape => {
+        const n = path.length - 1, taper = (i: number) => Math.sqrt(Math.sin((Math.PI * i) / n)) * 0.85 + 0.15;
+        const normal = offset(path, 1);
+        const side = (by: number) => path.map((p, i) => {
+          const q = normal[i]!, k = by * u * taper(i);
+          return [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k] as Point;
+        });
+        return { points: [...side(to), ...side(from).reverse()], fill };
+      };
+      // The bean: outside in, a pink edge, the field, a cream line, the field, teal, the field, an orange heart.
+      const bean = (scale: number, heart: number) => (t: number): [number, number] => {
+        const r = scale * (1 + 0.06 * Math.cos(t) + 0.04 * Math.sin(3 * t)) - heart * 0.06 * (1 - Math.cos(t + 0.6));
+        return [r * 0.66, r * 0.88];
+      };
+      const motif = (x: number, y: number): Shape[][] => {
+        const tail: Point[] = [];
+        for (let s = 0; s <= 30; s++) { const v = s / 30; tail.push([x + (0.45 + 1.95 * v) * u, y + (0.05 + 0.42 * v - 0.16 * Math.sin(TAU * v)) * u]); }
+        return [
+          [blob(x - 0.95 * u, y + 0.2 * u, 0.5, t => { const r = 0.62 * (1 + 0.32 * Math.cos(3 * t + 0.4) + 0.08 * Math.cos(5 * t)); return [r, r * 0.95]; }, colour(5))],
+          [band(tail, -0.32, 0.3, colour(4)), band(tail, -0.2, 0.3, colour(2)), band(tail, -0.2, 0.21, colour(0))],
+          [blob(x - 0.06 * u, y - 1.08 * u, -0.3, t => [0.46 * (1 + 0.12 * Math.sin(2 * t)), 0.19 * (1 + 0.3 * Math.cos(t))], colour(3)),
+            blob(x + 0.12 * u, y + 0.8 * u, -0.1, t => [0.21, 0.12 * (1 + 0.5 * Math.sin(t))], colour(3)),
+            blob(x - 0.9 * u, y - 0.7 * u, 0, () => [0.12, 0.12], colour(3))],
+          ([[1, 4], [0.86, 0], [0.8, 3], [0.74, 0], [0.66, 2], [0.53, 0], [0.4, 1]] as const).map(([scale, k]) => blob(x, y, tilt, bean(scale, k === 1 ? 1 : 0), colour(k))),
+        ];
+      };
+      // Motifs near the tile, layer by layer: each layer draws every shape that reaches the tile or anything drawn under
+      // it, so a repeated copy redraws in order whatever it covers.
+      const base: Point[] = [[0, 0], [3, 1], [1, 2], [4, 3], [2, 4]];
+      const motifs = base.flatMap(([bx, by]) => [-2, -1, 0, 1, 2].flatMap(i => [-2, -1, 0, 1, 2].map(j => motif((bx + 5 * i) * u, (by + 5 * j) * u))));
+      const box = (points: readonly Point[]) => points.reduce(([a, b, c2, d], [x, y]) => [Math.min(a, x), Math.min(b, y), Math.max(c2, x), Math.max(d, y)], [Infinity, Infinity, -Infinity, -Infinity]);
+      let reach = [-1, -1, uw + 1, uh + 1];
+      for (let layer = 0; layer < 4; layer++) {
+        const drawn = motifs.map(m => m[layer]!).filter(shapes => shapes.some(({ points }) => {
+          const [x0, y0, x1, y1] = box(points);
+          return x1! > reach[0]! && x0! < reach[2]! && y1! > reach[1]! && y0! < reach[3]!;
+        }));
+        const next = [...reach];
+        for (const shapes of drawn) for (const { points, fill } of shapes) {
+          polygon(c, points, fill);
+          const [x0, y0, x1, y1] = box(points);
+          next[0] = Math.min(next[0]!, x0!); next[1] = Math.min(next[1]!, y0!); next[2] = Math.max(next[2]!, x1!); next[3] = Math.max(next[3]!, y1!);
+        }
+        reach = next;
+      }
+    },
+  },
+  serpent: {
+    // One column, and two targets down it.
+    unit: h => [(1.71 * h) / 6.2, (2 * h) / 6.2],
+    draw: (c, uw, uh, colour) => {
+      field(c, uw, uh, colour(0));
+      const D = uh / 2, x = uw / 2;
+      // Two targets by turns down the column, each a light dot in five rings: light pink, pink, red, dark, red outward
+      // round the larger dot, and the same rings mirrored round the smaller, so a ring ρ from one dot meets the same
+      // ring D − ρ from the next and the line between them never shows. The larger lie over the smaller on the right
+      // and under them on the left, so the rings wind as an S.
+      const large: readonly [number, number][] = [[0.855, 3], [0.73, 4], [0.575, 3], [0.43, 2], [0.285, 1], [0.13, 0]];
+      const small: readonly [number, number][] = [[0.855, 1], [0.715, 2], [0.57, 3], [0.425, 4], [0.27, 3], [0.123, 0]];
+      const target = (k: number, half?: 'left' | 'right') => {
+        for (const [ring, [r, n]] of (wrap(k, 2) ? small : large).entries()) {
+          c.fillStyle = colour(n); c.beginPath();
+          // A half runs a sliver past the axis, each ring further than the one under it, so every ring's edge lies on
+          // the next half, in the same colour there, and no seam shows.
+          if (half) { const over = (half === 'left' ? 1 : -1) * D * 0.004 * (ring + 1); c.arc(x, k * D, r * D, -Math.PI / 2, Math.PI / 2, half === 'left'); c.lineTo(x + over, k * D + r * D); c.lineTo(x + over, k * D - r * D); c.closePath(); }
+          else c.arc(x, k * D, r * D, 0, TAU);
+          c.fill();
+        }
+      };
+      // Whole targets first, then the halves that lie over: each half's straight edge falls on its own colours, so it
+      // never shows, and a copy draws every half over a target it draws.
+      for (let k = -1; k <= 3; k++) target(k);
+      for (let k = -2; k <= 4; k++) target(k, wrap(k, 2) ? 'left' : 'right');
+    },
+  },
+  ogee: {
+    // One onion wide and two rows, the second a half step over.
+    unit: h => [h / 3.44, (2 * h) / 3.94],
+    draw: (c, uw, uh, colour) => {
+      field(c, uw, uh, colour(0));
+      const P = uw, H = uh / 2, W = P / 2, line = P * 0.09;
+      // An onion: its sides swell from a point at the top to its widest at the middle and back, g(v) + g(1 − v) = 1, so
+      // the onions of one row fit those of the next; each is cut in by half the light line round it.
+      const g = (v: number) => (1 + Math.cos(Math.PI * v)) / 2, slope = (v: number) => (W * Math.PI * Math.sin(Math.PI * v)) / (2 * H);
+      const side: Point[] = [];
+      for (let s = 0; s <= 48; s++) {
+        const y = -H + (s / 48) * 2 * H, v = Math.abs(y) / H, x = W * g(v) - (line / 2) * Math.sqrt(1 + slope(v) ** 2);
+        if (x > 0) side.push([x, y]);
+      }
+      const onion = (x: number, y: number) => polygon(c, [...side.map(([px, py]) => [x + px, y + py] as Point), ...side.map(([px, py]) => [x - px, y + py] as Point).reverse()], colour(1));
+      for (let j = -1; j <= 2; j++) for (let i = -1; i <= 1; i++) {
+        const x = i * P + (wrap(j, 2) ? P / 2 : 0), y = j * H;
+        onion(x, y);
+        disc(c, x, y, P * 0.39, colour(2));
+        disc(c, x, y, P * 0.28, colour(3));
+        disc(c, x, y, P * 0.165, colour(4));
+      }
+    },
+  },
+  frames: {
+    // Two columns of frames and one frame's height, the second column a half step down.
+    unit: h => [(2 * 9.33 * h) / (17 * 2.91), h / 2.91],
+    draw: (c, uw, uh, colour) => {
+      field(c, uw, uh, colour(0));
+      const P = uw / 2, T = uh, l = T / 17, H = T - 2.5 * l, inset = l / 2 + 1.3 * l;
+      const light = (x: number, y: number, w: number, h: number) => { c.fillStyle = colour(1); c.fillRect(x, y, w, h); };
+      // Each frame: a light outline, its sides shared with the next columns' and cut where theirs have their gap, then
+      // the field, a light ring, and the field inside. Light is only drawn on the field, so the order never shows.
+      const gap = [H - T / 2 + l / 2, T / 2 - l / 2]; // a neighbour's gap, from a frame's top
+      for (let j = -1; j <= 2; j++) for (let k = -2; k <= 1; k++) {
+        const x = j * P, y = k * T + (wrap(j, 2) ? T / 2 : 0);
+        light(x - l / 2, y - l / 2, P + l, l);
+        light(x - l / 2, y + H - l / 2, P + l, l);
+        for (const side of [x - l / 2, x + P - l / 2]) {
+          light(side, y - l / 2, l, gap[0]! + l / 2);
+          light(side, y + gap[1]!, l, H + l / 2 - gap[1]!);
+        }
+        light(x + inset, y + inset, P - 2 * inset, H - 2 * inset);
+        c.fillStyle = colour(0);
+        c.fillRect(x + inset + l, y + inset + l, P - 2 * inset - 2 * l, H - 2 * inset - 2 * l);
       }
     },
   },
