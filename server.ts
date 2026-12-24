@@ -36,7 +36,7 @@ import { componentDrawerEntries, drawerItems, renderSectionDrawer } from './src/
 import { elementMeta } from './src/server/elements-meta';
 import { catalogCard, docCard, catalogTokens, catalogVisuals, upcomingCard } from './src/server/catalog';
 import { blogFeed, blogGroups, blogHref, blogPostAt, blogPosts, formatShortDate, renderPost } from './src/server/blog';
-import { PATTERN_GROUPS, sectionArt, patternsDrawer, patternsGroup, patternsOrder, patternsOverview, patternsSubgroup } from './src/server/patterns';
+import { PATTERN_GROUPS, sectionArt, sectionLook, patternsDrawer, patternsGroup, patternsOrder, patternsOverview, patternsSubgroup } from './src/server/patterns';
 import { blogArt } from './src/server/blog-art';
 import { typographyPage } from './src/server/typography-page';
 import { withFigures } from './src/server/accessibility-figures';
@@ -283,7 +283,8 @@ function page(path: string, title: string, description: string, template: string
       : renderSectionDrawer(path.replace(/(?:develop|accessibility|specs)\/$/, ''), 'Component list', componentDrawerEntries(playgroundDirectory.entries))
     : '';
   const onThisPage = renderOnThisPage({ path, title: typeof data.title === 'string' ? data.title : title.replace(/ — material$/, ''), toc: data.toc as ContentsItem[] | undefined, tocs: data.tocs as { framework: string; items: ContentsItem[] }[] | undefined, component: isComponentDetail || path === designTokensPath });
-  const content = eta.render(template, { ...data, art: (data.art as string | undefined) ?? sectionArt(path), preview, onThisPage, path, isStart, isCatalog, isAddons, icon, playgroundHref, linkable: (slug: string) => addonsPublic || !isAddon(slug), groups: isBlogList ? blogGroups() : path === '/styles/' ? stylesGroups : path === frameworksPath ? [{ label: 'Framework guides', items: frameworkCards }] : coreOverviewGroups, components, componentDeprecations, playgroundDirectory: directory, componentDrawer, pager });
+  const art = (data.art as string | undefined) ?? sectionArt(path);
+  const content = eta.render(template, { ...data, art, artLook: sectionLook(art), preview, onThisPage, path, isStart, isCatalog, isAddons, icon, playgroundHref, linkable: (slug: string) => addonsPublic || !isAddon(slug), groups: isBlogList ? blogGroups() : path === '/styles/' ? stylesGroups : path === frameworksPath ? [{ label: 'Framework guides', items: frameworkCards }] : coreOverviewGroups, components, componentDeprecations, playgroundDirectory: directory, componentDrawer, pager });
   const section = isStart ? 'Get started' : isCore ? 'Core' : isStyles ? 'Styles' : isAddons ? 'Add-ons' : blogPublic && isBlogPath(path) ? 'Blog' : isComponents ? 'Components' : '';
   // A component's tab in Core marks the component's row, as the component list does.
   const sectionDrawer = sidebar.length ? renderSectionDrawer(isComponentDetail ? path.replace(/(?:develop|accessibility)\/$/, '') : path, `${section} links`, sidebar) : '';
@@ -442,7 +443,7 @@ const specsTabs: { id: SpecsTab; label: string; icon: string; href: string }[] =
 // seeded by the component so each page draws its own; an add-on keeps the waves.
 const componentArt = (slug: string): string => {
   const shape = sectionArt(slug === 'scaffold' ? '/core/layout/scaffold/' : isAddon(slug) ? `/addons/${slug}/` : `/components/${slug}/`);
-  return shape ? ` data-shape="${shape}"` : '';
+  return shape ? ` data-shape="${shape}"${sectionLook(shape)}` : '';
 };
 function specsHeader(current: SpecsTab): string {
   const tabs = renderNavigationTabs('Design tokens pages', specsTabs.map(tab => ({ href: tab.href, label: tab.label, icon: icon(tab.icon), current: tab.id === current })));
@@ -450,7 +451,7 @@ function specsHeader(current: SpecsTab): string {
     ? `How material follows ${escapeHtml(guidelinesFullName)} and ${escapeHtml(composeFullName)}, component by component and property by property.`
     : `How material follows ${escapeHtml(guidelinesFullName)}, component by component and token by token.`;
   return `<header class="page-hero component-hero specs-hero"><div class="page-hero__text"><h1>Design tokens</h1><p>${heroText}</p></div>`
-    + `<div class="component-hero__visual"><div class="mtrl-pattern" aria-hidden="true" data-shape="${sectionArt('/core/design-tokens/')}"></div></div></header>`
+    + `<div class="component-hero__visual"><div class="mtrl-pattern" aria-hidden="true" data-shape="${sectionArt('/core/design-tokens/')}"${sectionLook(sectionArt('/core/design-tokens/'))}></div></div></header>`
     + tabs;
 }
 

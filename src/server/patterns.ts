@@ -6,7 +6,7 @@ import { docCard } from './catalog';
 import { highlightCode } from './content';
 import { controlsScript, renderPlaygrounds, type PlaygroundControl, type PlaygroundControls } from '../client/playground/render';
 import { patternSvg } from '../client/patterns/svg';
-import { sixtiesRepeats } from '../client/patterns/sixties';
+import { SIXTIES, sixtiesRepeats } from '../client/patterns/sixties';
 
 const escape = (text: string) => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 type Attributes = Record<string, string>;
@@ -103,6 +103,11 @@ const SECTION_ART: readonly [string, string][] = [
 /** The pattern a page's header draws: its section's Sixties kind, or undefined for the page's usual one. */
 export const sectionArt = (path: string): string | undefined =>
   path === '/styles/' ? 'loops' : SECTION_ART.find(([prefix]) => path.startsWith(prefix))?.[1];
+// Every section's header in pastels, zoomed out to a third (the owner, 2026-12-24: "adapt all the header and use pastel
+// color and scale 0.33"). One drawn once, as Liquid, cannot zoom out and stays at 1×, its least.
+const SECTION_LOOK = ' data-palette="pastel" data-scale="0.33"';
+/** A header's attributes for its section's look, after its data-shape: empty for a kind outside the Sixties. */
+export const sectionLook = (art: string | undefined): string => art && (SIXTIES as readonly string[]).includes(art) ? SECTION_LOOK : '';
 
 export const PATTERN_GROUPS: Group[] = [
   { slug: 'm3', title: 'M3 Design', summary: 'Bold, flat compositions after the headers of Material Design 3\'s own site: a field and two or three strong forms.', sample: { shape: 'focus', colors: 'colorful', palette: 'violet' }, subgroups: [
