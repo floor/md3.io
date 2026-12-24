@@ -1,31 +1,138 @@
 // The device stage: a playground that shows its content in a real window on a device, and a camera that looks at the
-// device. The content runs at the device's own size (a phone's 412 px window is a 412 px window, so every component
-// follows the window size classes as M3 says); the camera only places and scales what is seen: zoom, and which point
+// device. A device is a model of its kind (a phone, a tablet, a desktop's window), upright or turned. The content runs
+// at the device's own size (an iPhone 17's 402 px window is a 402 px window, so every component follows the window
+// size classes as M3 says); the camera only places and scales what is seen: zoom, and which point
 // of the device sits where on the stage. A part of the device that leaves the stage is cut by the stage, never by the
 // device's frame. Shared by the server (the first paint) and the client (the camera, the device switch).
 
-/** The devices a stage can show: each window's size in CSS pixels and the frame around it. */
-export const DEVICES = {
-  // A phone in portrait: compact (under 600).
-  phone: { label: 'Phone', icon: 'smartphone', width: 412, height: 892, bezel: 10, status: 32, radius: 44 },
-  // A tablet in portrait: medium (600 to 839).
-  tablet: { label: 'Tablet', icon: 'tablet', width: 834, height: 1194, bezel: 14, status: 28, radius: 32 },
-  // A browser window on a desktop: large (1200 to 1599).
-  desktop: { label: 'Desktop', icon: 'desktopWindows', width: 1440, height: 900, bezel: 1, status: 36, radius: 12 },
+/** The kinds of device a stage offers, each a group of models, and the bar over their windows: a phone's and a
+ * tablet's status bar, a desktop's browser title bar. */
+export const KINDS = {
+  phone: { label: 'Phone', icon: 'smartphone', model: 'pixel-10-pro', status: 32 },
+  tablet: { label: 'Tablet', icon: 'tablet', model: 'ipad-pro-11', status: 28 },
+  desktop: { label: 'Desktop', icon: 'desktopWindows', model: 'window-1440', status: 36 },
 } as const;
-export type DeviceId = keyof typeof DEVICES;
-export type Device = typeof DEVICES[DeviceId];
-export const isDevice = (id: unknown): id is DeviceId => typeof id === 'string' && Object.hasOwn(DEVICES, id);
+export type DeviceKind = keyof typeof KINDS;
+export const isKind = (id: unknown): id is DeviceKind => typeof id === 'string' && Object.hasOwn(KINDS, id);
 
-/** The whole device as drawn: its window, the status or title bar over it, and the bezel around both. */
+/** The frames, drawn rather than measured: one per family, its bezel, its corners and the camera's cutout. `chin` is
+ * the bezel above and below the screen of a phone with a home button, whose screen corners are square. */
+type Frame = { bezel: number; radius: number; cutout?: 'island' | 'notch' | 'punch'; chin?: number; home?: true };
+const FRAMES = {
+  island: { bezel: 10, radius: 56, cutout: 'island' },
+  notch: { bezel: 10, radius: 50, cutout: 'notch' },
+  home: { bezel: 12, radius: 52, chin: 72, home: true },
+  android: { bezel: 10, radius: 46, cutout: 'punch' },
+  flip: { bezel: 9, radius: 40, cutout: 'punch' },
+  fold: { bezel: 10, radius: 26, cutout: 'punch' },
+  ipad: { bezel: 16, radius: 34 },
+  tab: { bezel: 14, radius: 28 },
+  window: { bezel: 1, radius: 12 },
+} as const satisfies Record<string, Frame>;
+
+/**
+ * The models, by kind. A phone's and a tablet's size is its whole screen in CSS pixels, in portrait; its app's window
+ * is the screen under the status bar. A desktop's is its browser window's page.
+ * - The iPhones but the SE, the Pixels and the Galaxy foldables: the screen sizes of Playwright 1.63's device list
+ *   (playwright-core, deviceDescriptorsSource.json, read 2026-12-24), the list its emulation uses.
+ * - The iPhone SE and the iPads: their makers' resolution in pixels (Apple's Tech Specs, read 2026-12-24) at 2 pixels
+ *   to the CSS pixel, Playwright's scale for them: SE 1334 by 750 (https://support.apple.com/en-us/111866), iPad mini
+ *   (A17 Pro) 2266 by 1488 (https://support.apple.com/en-us/121456), iPad Air 11-inch (M3) 2360 by 1640
+ *   (https://support.apple.com/en-us/122241), iPad Pro 11-inch (M5) 2420 by 1668 (https://support.apple.com/en-us/125406).
+ * - The Galaxy Tab S9: Playwright's size, which for a tablet is its whole screen (640 by 1024 at its scale of 2.5).
+ * - A desktop: common browser windows.
+ */
+export const MODELS = {
+  'iphone-se': { kind: 'phone', group: 'iPhone', label: 'iPhone SE', width: 375, height: 667, frame: FRAMES.home },
+  'iphone-13-mini': { kind: 'phone', group: 'iPhone', label: 'iPhone 13 mini', width: 375, height: 812, frame: FRAMES.notch },
+  'iphone-17': { kind: 'phone', group: 'iPhone', label: 'iPhone 17', width: 402, height: 874, frame: FRAMES.island },
+  'iphone-air': { kind: 'phone', group: 'iPhone', label: 'iPhone Air', width: 420, height: 912, frame: FRAMES.island },
+  'iphone-17-pro-max': { kind: 'phone', group: 'iPhone', label: 'iPhone 17 Pro Max', width: 440, height: 956, frame: FRAMES.island },
+  'pixel-10': { kind: 'phone', group: 'Android', label: 'Pixel 10', width: 360, height: 808, frame: FRAMES.android },
+  'pixel-10-pro': { kind: 'phone', group: 'Android', label: 'Pixel 10 Pro', width: 427, height: 952, frame: FRAMES.android },
+  'galaxy-z-flip-7': { kind: 'phone', group: 'Android', label: 'Galaxy Z Flip 7', width: 360, height: 840, frame: FRAMES.flip },
+  'galaxy-z-fold-7': { kind: 'phone', group: 'Android', label: 'Galaxy Z Fold 7, open', width: 984, height: 1092, frame: FRAMES.fold },
+  'ipad-mini': { kind: 'tablet', group: 'iPad', label: 'iPad mini', width: 744, height: 1133, frame: FRAMES.ipad },
+  'ipad-air-11': { kind: 'tablet', group: 'iPad', label: 'iPad Air 11-inch', width: 820, height: 1180, frame: FRAMES.ipad },
+  'ipad-pro-11': { kind: 'tablet', group: 'iPad', label: 'iPad Pro 11-inch', width: 834, height: 1210, frame: FRAMES.ipad },
+  'galaxy-tab-s9': { kind: 'tablet', group: 'Android', label: 'Galaxy Tab S9', width: 640, height: 1024, frame: FRAMES.tab },
+  'window-1024': { kind: 'desktop', label: '1024 × 768', width: 1024, height: 768, frame: FRAMES.window },
+  'window-1280': { kind: 'desktop', label: '1280 × 800', width: 1280, height: 800, frame: FRAMES.window },
+  'window-1440': { kind: 'desktop', label: '1440 × 900', width: 1440, height: 900, frame: FRAMES.window },
+  'window-1920': { kind: 'desktop', label: '1920 × 1080', width: 1920, height: 1080, frame: FRAMES.window },
+} as const satisfies Record<string, { kind: DeviceKind; group?: string; label: string; width: number; height: number; frame: Frame }>;
+export type ModelId = keyof typeof MODELS;
+export const isModel = (id: unknown): id is ModelId => typeof id === 'string' && Object.hasOwn(MODELS, id);
+/** A kind's models, in the menu's order. */
+export const modelsOf = (kind: DeviceKind): ModelId[] => (Object.keys(MODELS) as ModelId[]).filter(id => MODELS[id].kind === kind);
+/** The model a stage shows for a kind: its configuration's, if of that kind, or the kind's own. */
+export const modelFor = (kind: DeviceKind, chosen?: string): ModelId =>
+  (isModel(chosen) && MODELS[chosen].kind === kind ? chosen : KINDS[kind].model);
+/** Phones and tablets turn; a desktop's window does not. */
+export const turns = (kind: DeviceKind): boolean => kind !== 'desktop';
+
+/** A device as drawn: a model, turned or not. Its window is what its app gets; the bar is over it, the bezel around. */
+export type Device = {
+  kind: DeviceKind; model: ModelId; label: string; landscape: boolean;
+  /** The screen as named (a phone's whole screen, a desktop's page), turned. */
+  screen: { width: number; height: number };
+  width: number; height: number; status: number;
+  bezelX: number; bezelY: number; radius: number; screenRadius: number;
+  cutout: 'island' | 'notch' | 'punch' | null; home: boolean;
+};
+
+export function deviceOf(model: ModelId, landscape = false): Device {
+  const { kind, label, width, height, frame } = MODELS[model] as { kind: DeviceKind; label: string; width: number; height: number; frame: Frame };
+  const turned = landscape && turns(kind);
+  const screen = turned ? { width: height, height: width } : { width, height };
+  const status = KINDS[kind].status;
+  const chin = frame.chin ?? frame.bezel;
+  return {
+    kind, model, label, landscape: turned, screen,
+    // A phone's and a tablet's status bar is part of its screen; a desktop's title bar is the browser's, above the page.
+    width: screen.width, height: kind === 'desktop' ? screen.height : screen.height - status, status,
+    bezelX: turned ? chin : frame.bezel, bezelY: turned ? frame.bezel : chin,
+    radius: frame.radius, screenRadius: frame.home ? 0 : frame.radius - frame.bezel,
+    cutout: frame.cutout ?? null, home: !!frame.home,
+  };
+}
+
+/**
+ * M3's window size classes by the window's width: compact under 600 dp, medium 600 to 839, expanded 840 to 1199,
+ * large 1200 to 1599, extra-large 1600 and up (https://m3.material.io/foundations/layout/applying-layout/window-size-classes,
+ * read 2026-12-24; material's own defaults are the same). The stage names the class its content meets; the client
+ * reads it from material (observeSize) once there.
+ */
+export const SIZE_CLASSES = [['Compact', 0], ['Medium', 600], ['Expanded', 840], ['Large', 1200], ['Extra-large', 1600]] as const;
+export const sizeClass = (width: number): string => SIZE_CLASSES.reduce<string>((name, [label, min]) => (width >= min ? label : name), 'Compact');
+
+/** The device's size and class as the controls write them, "402 × 874 · Compact"; a desktop's class alone, its
+ * window named by its size. */
+export const deviceSummary = (device: Device, size = sizeClass(device.width)): string =>
+  (device.kind === 'desktop' ? size : `${device.screen.width} × ${device.screen.height} · ${size}`);
+
+/** The stage's name for a device: "Inbox on iPhone 17, landscape", "Inbox on a 1440 × 900 window". */
+export const deviceLabel = (title: string, device: Device): string =>
+  `${title} on ${device.kind === 'desktop' ? `a ${device.label} window` : device.label}${device.landscape ? ', landscape' : ''}`;
+
+/** The whole device as drawn: its window, the bar over it, and the bezel around both. */
 export const deviceSize = (device: Device): { width: number; height: number } =>
-  ({ width: device.width + 2 * device.bezel, height: device.height + device.status + 2 * device.bezel });
+  ({ width: device.width + 2 * device.bezelX, height: device.height + device.status + 2 * device.bezelY });
 
 /** The device's size and frame as custom properties: the stage's sheet draws the frame from them. */
-export const deviceStyle = (id: DeviceId): string => {
-  const device = DEVICES[id], size = deviceSize(device);
-  return `--window-width:${device.width}px;--window-height:${device.height}px;--bezel:${device.bezel}px;--bar:${device.status}px;--radius:${device.radius}px;--device-width:${size.width}px;--device-height:${size.height}px`;
+export const deviceStyle = (device: Device): string => {
+  const size = deviceSize(device);
+  return `--window-width:${device.width}px;--window-height:${device.height}px;--bezel-x:${device.bezelX}px;--bezel-y:${device.bezelY}px;--bar:${device.status}px;--radius:${device.radius}px;--screen-radius:${device.screenRadius}px;--device-width:${size.width}px;--device-height:${size.height}px`;
 };
+
+/** The device element's own attributes: its kind, its turn, its cutout and its home button, for the sheet. */
+export const deviceAttributes = (device: Device): Record<string, string | null> => ({
+  class: `device-stage__device device-stage__device--${device.kind}`,
+  'data-orientation': device.landscape ? 'landscape' : 'portrait',
+  'data-cutout': device.landscape ? null : device.cutout,
+  'data-home': device.home ? '' : null,
+  style: deviceStyle(device),
+});
 
 /**
  * Where the camera looks. `zoom` is the device's scale (1: its real size) or `fit`, the whole device in the stage.
@@ -48,9 +155,14 @@ export type StageConfig = {
   window?: boolean | 'near';
   params?: Record<string, string>;
   title: string;
-  devices: readonly DeviceId[];
-  device: DeviceId;
-  cameras?: Partial<Record<DeviceId, Camera>>;
+  /** The kinds offered, and the one shown first. */
+  devices: readonly DeviceKind[];
+  device: DeviceKind;
+  /** The model each kind shows first (the kind's own otherwise); the reader chooses another in the stage's menu. */
+  models?: Partial<Record<DeviceKind, ModelId>>;
+  /** Phones and tablets turned sideways first; the reader turns them with the stage's button. */
+  landscape?: boolean;
+  cameras?: Partial<Record<DeviceKind, Camera>>;
   /** The stage's height in CSS pixels. */
   height?: number;
 };

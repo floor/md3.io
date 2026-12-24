@@ -1,6 +1,6 @@
 // The device stage (src/shared/device-stage.ts): a device chooser, like a browser's device toolbar, and a camera.
-// Choosing a device resizes its screen, the same app, so the content reflows to the new size class as an app would
-// when its window changes; the camera then takes that device's view. The reader zooms (the buttons, Ctrl and the
+// Choosing a kind, a model in its menu, or turning it resizes the screen, the same app, so the content reflows to the
+// new size class as an app would when its window changes; the camera then takes that device's view. The reader zooms (the buttons, Ctrl and the
 // wheel, a pinch, or + and -) and moves the device (a drag on the stage or the frame, or the arrow keys); Fit shows the
 // whole device; the device never leaves the stage whole. On a touch screen one finger scrolls the page, as anywhere
 // else, and two move and zoom the device. The server drew the stage, placed it and drew its controls
@@ -8,9 +8,14 @@
 import 'material/elements/css/button';
 import 'material/elements/css/button-group';
 import 'material/elements/css/icon-button';
-import { defineButtonGroup, defineIconButton } from 'material/elements';
+import { defineButton, defineButtonGroup, defineIconButton } from 'material/elements';
+import createMenu from 'material/components/menu';
 import createTooltip from 'material/components/tooltip';
-import { DEVICES, deviceSize, deviceStyle, isDevice, keepInView, viewOf, zoomAround, type DeviceId, type StageConfig, type View } from '../../shared/device-stage';
+import { observeSize } from 'material/core/breakpoints';
+import {
+  KINDS, MODELS, SIZE_CLASSES, deviceAttributes, deviceLabel, deviceOf, deviceSize, deviceSummary, isKind, isModel, keepInView, modelFor, modelsOf,
+  sizeClass, turns, viewOf, zoomAround, type Device, type DeviceKind, type ModelId, type StageConfig, type View,
+} from '../../shared/device-stage';
 import { applyTheme } from '../theme/theme-sheets';
 
 export function mountDeviceStages(root: ParentNode): () => void {
@@ -31,7 +36,11 @@ function mountStage(figure: HTMLElement): () => void {
     undo.push(() => target.removeEventListener(type, handler, options));
   };
 
-  let current: DeviceId = isDevice(config.device) ? config.device : 'phone';
+  // The kind shown, the model chosen for each kind (kept as the reader switches kinds), and the turn.
+  let kind: DeviceKind = isKind(config.device) ? config.device : 'phone';
+  const chosen = Object.fromEntries((Object.keys(KINDS) as DeviceKind[]).map(id => [id, modelFor(id, config.models?.[id])])) as Record<DeviceKind, ModelId>;
+  let landscape = !!config.landscape;
+  let current: Device = deviceOf(chosen[kind], landscape);
   let view: View = { zoom: 1, x: 0, y: 0 };
   // Until the reader moves or zooms, the view is the camera's, and follows the stage's size.
   let own = false;
@@ -39,18 +48,48 @@ function mountStage(figure: HTMLElement): () => void {
 
   // The controls are the server's: the devices in material's connected button group (one chosen), then the camera's
   // icon buttons, zoom out, its scale (to the real size), zoom in and Fit, each named in material's plain tooltip.
+  defineButton();
   defineButtonGroup();
   defineIconButton();
   const group = figure.querySelector<HTMLElement & { value: unknown }>('.device-stage__devices');
   if (group) listen(group, 'change', event => {
     const value = (event as CustomEvent<{ value?: unknown }>).detail?.value ?? group.value;
     const id = Array.isArray(value) ? value[0] : value;
-    if (isDevice(id)) setDevice(id);
+    if (isKind(id) && id !== kind) { kind = id; show(); }
   });
+  // The model: material's dense menu of the kind's models, by maker, each with its size (a desktop's, its class).
+  const modelButton = figure.querySelector<HTMLElement>('.device-stage__model')!;
+  const summary = figure.querySelector<HTMLElement>('.device-stage__summary')!;
+  const items = (of: DeviceKind) => modelsOf(of).flatMap((id, index, ids) => {
+    const model = MODELS[id] as { group?: string; label: string; width: number; height: number };
+    const before = index > 0 ? (MODELS[ids[index - 1]!] as { group?: string }).group : undefined;
+    const heading = model.group && model.group !== before ? [...(index > 0 ? [{ type: 'divider' as const }] : []), { type: 'section-label' as const, text: model.group }] : [];
+    return [...heading, { id, text: model.label, shortcut: of === 'desktop' ? sizeClass(model.width) : `${model.width} × ${model.height}` }];
+  });
+  let listed = kind;
+  const menu = createMenu({ opener: modelButton, class: 'device-stage__menu', items: items(kind), position: 'bottom-start', dense: true, ariaLabel: 'Model' } as never) as unknown as {
+    on?: (event: string, handler: (event: { itemId?: string; item?: { id?: string } }) => void) => void;
+    setItems: (items: unknown[]) => void; setSelected?: (id: string) => void; close: () => void; destroy: () => void;
+  };
+  menu.setSelected?.(current.model);
+  menu.on?.('select', event => {
+    const id = event?.itemId ?? event?.item?.id;
+    if (isModel(id) && MODELS[id].kind === kind && id !== chosen[kind]) { chosen[kind] = id; show(); }
+  });
+  undo.push(() => menu.destroy());
+  // The turn: phones and tablets, upright or sideways.
+  const turn = figure.querySelector<HTMLElement>('[data-turn]')!;
+  listen(turn, 'click', () => { landscape = !landscape; show(); });
+  // The window size class, as material measures it on the screen the content meets (the server wrote it from M3's
+  // widths, sizeClass): the same, unless a page gives material other breakpoints.
+  const classes = Object.fromEntries(SIZE_CLASSES.map(([label]) => [label.toLowerCase(), label]));
+  const measured = observeSize(screen);
+  measured.on('change', size => { summary.textContent = deviceSummary(current, classes[size]); });
+  undo.push(() => measured.destroy());
   const scale = figure.querySelector<HTMLButtonElement>('.device-stage__scale')!;
   listen(scale, 'click', () => zoomTo(1 / view.zoom));
   // Extra small for a mouse, as the server drew them; small for a finger, which needs 48 px and finds 32 there.
-  const sized = [...(group ? [group] : []), ...figure.querySelectorAll<HTMLElement>('.device-stage__camera m-icon-button')];
+  const sized = [...(group ? [group] : []), modelButton, turn, ...figure.querySelectorAll<HTMLElement>('.device-stage__camera m-icon-button')];
   const coarse = matchMedia('(pointer: coarse)');
   const size = () => { for (const control of sized) control.setAttribute('size', coarse.matches ? 's' : 'xs'); };
   size();
@@ -59,7 +98,7 @@ function mountStage(figure: HTMLElement): () => void {
   const zooms: Record<string, () => void> = { out: () => zoomTo(1 / 1.25), in: () => zoomTo(1.25), fit: () => fit() };
   const named = [...figure.querySelectorAll<HTMLElement>('[data-zoom]')];
   for (const button of named) listen(button, 'click', () => zooms[button.dataset.zoom!]?.());
-  for (const target of [...named, scale]) {
+  for (const target of [...named, scale, turn]) {
     const tooltip = createTooltip({ text: target.getAttribute('aria-label') ?? '', variant: 'plain', target, position: 'bottom' }) as { destroy?: () => void };
     undo.push(() => tooltip.destroy?.());
   }
@@ -70,24 +109,31 @@ function mountStage(figure: HTMLElement): () => void {
     scale.setAttribute('aria-label', `Zoom ${Math.round(view.zoom * 100)}%: real size`);
     figure.dataset.placed = '';
   };
-  const reset = () => { own = false; view = viewOf(DEVICES[current], config.cameras?.[current], stage()); apply(); };
-  const fit = () => { own = true; view = viewOf(DEVICES[current], { zoom: 'fit' }, stage()); apply(); };
+  const reset = () => { own = false; view = viewOf(current, config.cameras?.[kind], stage()); apply(); };
+  const fit = () => { own = true; view = viewOf(current, { zoom: 'fit' }, stage()); apply(); };
   // The reader's own view: moved or zoomed, the device keeps a part of itself on the stage.
-  const setOwnView = (next: View) => { own = true; view = keepInView(next, deviceSize(DEVICES[current]), stage()); apply(); };
+  const setOwnView = (next: View) => { own = true; view = keepInView(next, deviceSize(current), stage()); apply(); };
   const zoomTo = (factor: number, x = stage().width / 2, y = stage().height / 2) => setOwnView(zoomAround(view, factor, x, y));
   const move = (dx: number, dy: number) => setOwnView({ ...view, x: view.x + dx, y: view.y + dy });
 
-  function setDevice(id: DeviceId) {
-    if (id === current) return;
-    device.classList.replace(`device-stage__device--${current}`, `device-stage__device--${id}`);
-    current = id;
-    device.setAttribute('style', deviceStyle(id));
-    // The same app at the new size (the device's custom properties size its screen): it reflows, as an app does when
-    // its window changes.
-    const label = `${config.title} on a ${DEVICES[id].label.toLowerCase()}`;
-    if (frame) { frame.width = String(DEVICES[id].width); frame.height = String(DEVICES[id].height); frame.title = label; }
+  // The device shown: the kind's chosen model, turned or not. The same app at the new size (the device's custom
+  // properties size its screen): it reflows, as an app does when its window changes.
+  function show() {
+    current = deviceOf(chosen[kind], landscape);
+    for (const [name, value] of Object.entries(deviceAttributes(current))) {
+      if (value === null) device.removeAttribute(name); else device.setAttribute(name, value);
+    }
+    const label = deviceLabel(config.title, current);
+    if (frame) { frame.width = String(current.width); frame.height = String(current.height); frame.title = label; }
     else screen.setAttribute('aria-label', label);
     viewport.setAttribute('aria-label', `${label}: drag the frame to move it, Ctrl and the wheel or a pinch to zoom`);
+    modelButton.textContent = current.label;
+    modelButton.setAttribute('aria-label', `Model: ${current.label}`);
+    summary.textContent = deviceSummary(current);
+    turn.hidden = !turns(kind);
+    turn.toggleAttribute('selected', current.landscape);
+    if (listed !== kind) { menu.setItems(items(kind)); listed = kind; }
+    menu.setSelected?.(current.model);
     reset();
   }
 

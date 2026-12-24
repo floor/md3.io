@@ -1,26 +1,57 @@
 import { describe, expect, test } from 'bun:test';
-import { DEVICES, FIT_MARGIN, KEEP_IN_VIEW, ZOOM_MAX, ZOOM_MIN, cameraView, deviceSize, deviceStyle, fitZoom, keepInView, viewOf, zoomAround } from '../src/shared/device-stage';
+import { FIT_MARGIN, KEEP_IN_VIEW, KINDS, MODELS, ZOOM_MAX, ZOOM_MIN, cameraView, deviceOf, deviceSize, deviceStyle, deviceSummary, fitZoom, keepInView, modelFor, modelsOf, sizeClass, viewOf, zoomAround } from '../src/shared/device-stage';
 import { deviceStage, frameBody, frameContent } from '../src/server/device-stage';
+
+const phone = deviceOf('pixel-10-pro'), desktop = deviceOf('window-1440');
+
+describe('device stage models', () => {
+  test('a phone\'s window is its screen under the status bar; a desktop\'s, the page under the title bar', () => {
+    expect(phone).toMatchObject({ width: 427, height: 952 - 32, status: 32, bezelX: 10, bezelY: 10 });
+    expect(deviceSize(phone)).toEqual({ width: 427 + 20, height: 952 + 20 });
+    expect(desktop).toMatchObject({ width: 1440, height: 900, status: 36 });
+    expect(deviceStyle(deviceOf('ipad-pro-11'))).toContain('--window-width:834px');
+  });
+  test('a turned phone is as wide as it was tall; a desktop does not turn', () => {
+    const turned = deviceOf('iphone-17', true);
+    expect(turned).toMatchObject({ landscape: true, screen: { width: 874, height: 402 }, width: 874, height: 402 - 32 });
+    expect(deviceOf('window-1440', true)).toMatchObject({ landscape: false, width: 1440 });
+    // A home button's chins go to the sides.
+    expect(deviceOf('iphone-se')).toMatchObject({ bezelX: 12, bezelY: 72, screenRadius: 0, home: true });
+    expect(deviceOf('iphone-se', true)).toMatchObject({ bezelX: 72, bezelY: 12 });
+  });
+  test('the size class is M3\'s, by the window\'s width', () => {
+    expect([599, 600, 839, 840, 1199, 1200, 1599, 1600].map(sizeClass)).toEqual(['Compact', 'Medium', 'Medium', 'Expanded', 'Expanded', 'Large', 'Large', 'Extra-large']);
+    expect(deviceSummary(deviceOf('iphone-17'))).toBe('402 × 874 · Compact');
+    expect(deviceSummary(deviceOf('iphone-17', true))).toBe('874 × 402 · Expanded');
+    expect(deviceSummary(deviceOf('ipad-pro-11'))).toBe('834 × 1210 · Medium');
+    expect(deviceSummary(deviceOf('window-1920'))).toBe('Extra-large');
+  });
+  test('each kind has its models and its own default; a model of another kind is not taken', () => {
+    for (const kind of Object.keys(KINDS) as (keyof typeof KINDS)[]) {
+      expect(modelsOf(kind).length).toBeGreaterThan(2);
+      expect(MODELS[KINDS[kind].model].kind).toBe(kind);
+    }
+    expect(modelFor('phone', 'iphone-se')).toBe('iphone-se');
+    expect(modelFor('tablet', 'iphone-se')).toBe(KINDS.tablet.model);
+    expect(modelFor('phone', 'nothing')).toBe(KINDS.phone.model);
+  });
+});
 
 describe('device stage camera', () => {
   const stage = { width: 1000, height: 600 };
-  test('a device is its window, its bar and its bezel', () => {
-    expect(deviceSize(DEVICES.phone)).toEqual({ width: 412 + 20, height: 892 + 32 + 20 });
-    expect(deviceStyle('tablet')).toContain('--window-width:834px');
-  });
   test('fit shows the whole device inside the margin, centred', () => {
-    const view = viewOf(DEVICES.phone, undefined, stage);
-    const size = deviceSize(DEVICES.phone);
+    const view = viewOf(phone, undefined, stage);
+    const size = deviceSize(phone);
     expect(view.zoom).toBeCloseTo((600 - 2 * FIT_MARGIN) / size.height);
     expect(view.x + size.width * view.zoom / 2).toBeCloseTo(500);
     expect(view.y).toBeCloseTo(FIT_MARGIN);
-    const desktop = deviceSize(DEVICES.desktop);
-    expect(fitZoom(DEVICES.desktop, stage)).toBeCloseTo(Math.min((1000 - 2 * FIT_MARGIN) / desktop.width, (600 - 2 * FIT_MARGIN) / desktop.height));
-    expect(fitZoom(DEVICES.desktop, { width: 600, height: 1000 })).toBeCloseTo((600 - 2 * FIT_MARGIN) / desktop.width);
+    const wide = deviceSize(desktop);
+    expect(fitZoom(desktop, stage)).toBeCloseTo(Math.min((1000 - 2 * FIT_MARGIN) / wide.width, (600 - 2 * FIT_MARGIN) / wide.height));
+    expect(fitZoom(desktop, { width: 600, height: 1000 })).toBeCloseTo((600 - 2 * FIT_MARGIN) / wide.width);
   });
   test('a camera puts the device point `at` on the stage point `on`', () => {
-    const view = viewOf(DEVICES.phone, { zoom: 0.8, at: [0.5, 1], on: [0.5, 0.96] }, stage);
-    const size = deviceSize(DEVICES.phone);
+    const view = viewOf(phone, { zoom: 0.8, at: [0.5, 1], on: [0.5, 0.96] }, stage);
+    const size = deviceSize(phone);
     expect(view.x + 0.5 * size.width * 0.8).toBeCloseTo(500);
     expect(view.y + size.height * 0.8).toBeCloseTo(576);
   });
@@ -56,7 +87,8 @@ describe('device stage markup', () => {
     expect(html).not.toContain('<iframe');
     expect(html).toContain('class="device-stage__window device-stage__screen catalog-visual catalog-visual--scaffold"');
     expect(html).toMatch(/<m-scaffold[^>]*navigation="auto"/);
-    expect(html).toContain('--window-width:412px;--window-height:892px');
+    expect(html).toContain('--window-width:427px;--window-height:920px');
+    expect(html).toContain('data-cutout="punch"');
     expect(html).toContain('--stage-height:500px');
     // The placing and the camera's maths, written as is, the stage's last child, so the device is placed at its first
     // paint, its zoom's label written.
@@ -70,16 +102,31 @@ describe('device stage markup', () => {
     // Extra small for a mouse, as drawn; the client makes them small on a touch screen.
     expect(group).toContain('size="xs"');
     expect(html.match(/<m-icon-button [^>]*data-zoom="in"[^>]*>/)?.[0]).toContain('size="xs"');
+    // The model's button, its size and class, and the turn.
+    const model = html.slice(html.indexOf('class="device-stage__model"'), html.indexOf('</m-button>', html.indexOf('class="device-stage__model"')));
+    for (const part of ['aria-haspopup="menu"', 'aria-label="Model: Pixel 10 Pro"', 'mtrl-button__icon--end', '</template>Pixel 10 Pro']) expect(model).toContain(part);
+    expect(html).toContain('<span class="device-stage__summary">427 × 952 · Compact</span>');
+    expect(html.match(/<m-icon-button [^>]*data-turn[^>]*>/)?.[0]).not.toMatch(/ hidden(=""|\s|>)/);
+  });
+  test('a stage can start on a model, turned; a desktop has no turn', () => {
+    const html = deviceStage({ content: 'inbox', title: 'Inbox', devices: ['phone'], device: 'phone', models: { phone: 'iphone-17' }, landscape: true });
+    expect(html).toContain('data-orientation="landscape"');
+    expect(html).not.toContain('data-cutout');
+    expect(html).toContain('aria-label="Inbox on iPhone 17, landscape"');
+    expect(html).toContain('874 × 402 · Expanded');
+    const desk = deviceStage({ content: 'inbox', title: 'Inbox', devices: ['desktop'], device: 'desktop', landscape: true });
+    expect(desk).toContain('data-orientation="portrait"');
+    expect(desk.match(/<m-icon-button [^>]*data-turn[^>]*>/)?.[0]).toMatch(/ hidden(=""|\s|>)/);
   });
   test('a real window is a document of its own, written into the page', () => {
     const html = deviceStage({ content: 'inbox', title: 'Inbox', window: true, devices: ['phone'], device: 'phone' }, () => '<!doctype html><p class="app">"hi"</p>');
     expect(html).toContain('<iframe class="device-stage__window" srcdoc="&lt;!doctype html&gt;&lt;p class=&quot;app&quot;&gt;&quot;hi&quot;&lt;/p&gt;"');
-    expect(html).toContain('width="412" height="892"');
+    expect(html).toContain('width="427" height="920"');
     expect(html).not.toContain(' src=');
   });
   test('a real window further down loads its own address as it nears the screen', () => {
     const html = deviceStage({ content: 'inbox', title: 'Inbox', window: 'near', devices: ['phone'], device: 'phone', params: { at: '2' } }, () => 'unused');
-    expect(html).toContain('<iframe class="device-stage__window" src="/frame/inbox/?at=2" loading="lazy" title="Inbox on a phone" width="412" height="892">');
+    expect(html).toContain('<iframe class="device-stage__window" src="/frame/inbox/?at=2" loading="lazy" title="Inbox on Pixel 10 Pro" width="427" height="920">');
     expect(html).not.toContain('srcdoc');
   });
   test('the inbox is one scaffold whose navigation follows its size', () => {

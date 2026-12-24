@@ -1,7 +1,9 @@
 /* The device stage (src/client/device-stage, src/shared/device-stage.ts): a stage that cuts what leaves it, a device
    on it placed by the camera (a transform from its top-left corner), and the controls under it. The device's sizes
-   come from its custom properties (deviceStyle): its window at its real size, the status or title bar over it, and
-   the bezel. The frame's colour is the site's device frame's (component-pages.css, .property-device). */
+   come from its custom properties (deviceStyle): its window at its real size, the status or title bar over it, the
+   bezel on each axis and the screen's corners; its attributes (deviceAttributes) give its turn, its camera cutout and
+   its home button, drawn simply: no maker's hardware. The frame's colour is the site's device frame's
+   (component-pages.css, .property-device). */
 .device-stage { margin: 24px 0 32px; display: grid; gap: 8px; }
 .device-stage__viewport {
   position: relative; height: var(--stage-height, 600px); overflow: hidden; border-radius: 24px;
@@ -12,31 +14,43 @@
 .device-stage__viewport:focus-visible { outline: 2px solid var(--mtrl-sys-color-primary); outline-offset: 2px; }
 .device-stage__device {
   position: absolute; inset: 0 auto auto 0; display: flex; flex-direction: column; box-sizing: border-box;
-  width: var(--device-width); height: var(--device-height); padding: var(--bezel); border-radius: var(--radius);
+  width: var(--device-width); height: var(--device-height); padding: var(--bezel-y) var(--bezel-x); border-radius: var(--radius);
   background: color-mix(in srgb, var(--mtrl-sys-color-outline) 70%, transparent); transform-origin: 0 0;
   /* Hidden until the camera has placed it (data-placed), so it never shows at another place first. */
   visibility: hidden;
 }
 .device-stage[data-placed] .device-stage__device { visibility: visible; }
 .device-stage__bar {
-  flex: none; height: var(--bar); overflow: hidden; border-radius: calc(var(--radius) - var(--bezel)) calc(var(--radius) - var(--bezel)) 0 0;
+  position: relative; flex: none; height: var(--bar); overflow: hidden; border-radius: var(--screen-radius) var(--screen-radius) 0 0;
   background: var(--mtrl-sys-color-surface); color: var(--mtrl-sys-color-on-surface);
 }
 .device-stage__window {
   display: block; flex: none; width: var(--window-width); height: var(--window-height); border: 0;
-  border-radius: 0 0 calc(var(--radius) - var(--bezel)) calc(var(--radius) - var(--bezel)); background: var(--mtrl-sys-color-surface);
+  border-radius: 0 0 var(--screen-radius) var(--screen-radius); background: var(--mtrl-sys-color-surface);
 }
 /* A screen drawn in the page (src/server/device-stage.ts): the app's root at the window's size, in the theme's own
    colours, not a card's stage (catalog.css, .catalog-visual). The app keeps its own pointer: no grab there. */
 .device-stage .device-stage__screen.catalog-visual {
   display: block; height: var(--window-height); padding: 0; gap: 0; overflow: hidden; cursor: auto;
-  border-radius: 0 0 calc(var(--radius) - var(--bezel)) calc(var(--radius) - var(--bezel));
+  border-radius: 0 0 var(--screen-radius) var(--screen-radius);
   background: var(--mtrl-sys-color-surface); color: var(--mtrl-sys-color-on-surface); font-family: Roboto, system-ui, sans-serif;
 }
 .device-stage__screen > m-scaffold { display: block; height: 100%; }
 /* A phone's and a tablet's status bar (catalog.ts, statusBar). */
 .device-stage__bar .catalog-frame__status { display: flex; justify-content: space-between; align-items: center; height: 100%; box-sizing: border-box; padding: 4px 28px 0; font: 500 14px/20px Roboto, system-ui, sans-serif; }
 .device-stage__bar .status-icons { height: 14px; width: auto; fill: currentColor; }
+/* The camera's cutout in the status bar, upright: an island, a notch from the top edge, or a punch hole. Turned, the
+   cutout is at a side, in the app's way; the stage leaves it out. */
+.device-stage__device[data-cutout] .device-stage__bar::after { content: ''; position: absolute; left: 50%; translate: -50% 0; background: #000; }
+.device-stage__device[data-cutout="island"] .device-stage__bar::after { top: 4px; width: 96px; height: 24px; border-radius: 999px; }
+.device-stage__device[data-cutout="notch"] .device-stage__bar::after { top: 0; width: 40%; height: 26px; border-radius: 0 0 18px 18px; }
+.device-stage__device[data-cutout="punch"] .device-stage__bar::after { top: 9px; width: 14px; height: 14px; border-radius: 50%; }
+/* A home button in the chin under the screen, the earpiece in the one above; to the sides, turned. */
+.device-stage__device[data-home]::before, .device-stage__device[data-home]::after { content: ''; position: absolute; left: 50%; translate: -50% -50%; }
+.device-stage__device[data-home]::before { top: calc(var(--bezel-y) / 2); width: 56px; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--mtrl-sys-color-surface) 45%, transparent); }
+.device-stage__device[data-home]::after { top: calc(100% - var(--bezel-y) / 2); width: 44px; height: 44px; box-sizing: border-box; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--mtrl-sys-color-surface) 45%, transparent); }
+.device-stage__device[data-home][data-orientation="landscape"]::before { top: 50%; left: calc(var(--bezel-x) / 2); width: 6px; height: 56px; }
+.device-stage__device[data-home][data-orientation="landscape"]::after { top: 50%; left: calc(100% - var(--bezel-x) / 2); }
 /* A desktop's browser window: its title bar, three buttons and the address. */
 .device-stage__titlebar { display: none; }
 .device-stage__device--desktop .catalog-frame__status { display: none; }
@@ -48,8 +62,16 @@
   margin-inline: auto; padding: 2px 96px; border-radius: 999px; font: 400 13px/20px Roboto, system-ui, sans-serif;
   background: var(--mtrl-sys-color-surface-container); color: var(--mtrl-sys-color-on-surface-variant);
 }
-/* The controls: the devices at the start, the camera at the end. */
+/* The controls: the device (its kind, its model, its size and class, its turn) at the start, the camera at the end. */
 .device-stage__controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; min-height: 40px; }
+.device-stage__choice { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.device-stage__choice > [hidden] { display: none; }
+/* The model's menu (material's, dense) keeps its own spacing under the site's reset, as the playground's menus do. */
+.device-stage__menu, .device-stage__menu * { padding: revert-layer; margin: revert-layer; }
+.device-stage__summary {
+  color: var(--mtrl-sys-color-on-surface-variant); font: 400 12px/16px Roboto, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
 .device-stage__camera { display: flex; align-items: center; gap: 2px; }
 .device-stage__camera { margin-inline-start: auto; }
 .device-stage__scale {
