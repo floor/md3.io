@@ -46,6 +46,15 @@ describe('header sets', () => {
     expect(headerPattern(sixties, '/addons/accordion/', 'stage')).toEqual({ shape: 'rings' });
   });
 
+  test('M3 Design: a bold kind and colour set for each section, Focus on a stage, Flow elsewhere', () => {
+    const m3 = headerSet('m3');
+    expect(headerPattern(m3, '/', 'home')).toEqual({ shape: 'meet', colors: 'colorful', palette: 'violet' });
+    expect(headerPattern(m3, '/styles/shape/', 'page').shape).toBe('bloom');
+    expect(headerPattern(m3, '/components/button/', 'stage').shape).toBe('focus');
+    expect(headerPattern(m3, '/core/layout/scaffold/', 'stage').shape).toBe('spine');
+    expect(headerPattern(m3, '/get-started/frameworks/', 'feature')).toEqual({ shape: 'flow', colors: 'colorful', palette: 'blue' });
+  });
+
   test("a pattern as its tile's attributes, escaped", () => {
     expect(headerAttributes({ shape: 'boxes', scale: '0.33' })).toBe(' data-shape="boxes" data-scale="0.33"');
     expect(headerAttributes({ shape: '"><b>' })).toBe(' data-shape="&quot;&gt;&lt;b&gt;"');

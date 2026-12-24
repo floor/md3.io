@@ -3,6 +3,7 @@
 // by path and by a header's place on the site, from any family, over a base set for whatever it does not name.
 import { layers } from './header-sets/layers';
 import { sixties } from './header-sets/sixties';
+import { m3 } from './header-sets/m3';
 
 /**
  * Where a header sits: home's hero, a text page with a headline, a page, an overview, a catalog of components, a
@@ -29,7 +30,7 @@ export type HeaderSet = {
 };
 
 /** The sets, in the order a menu lists them. */
-export const HEADER_SETS: readonly HeaderSet[] = [layers, sixties];
+export const HEADER_SETS: readonly HeaderSet[] = [layers, sixties, m3];
 /** The site's set: every page draws it unless another is asked for. */
 export const DEFAULT_HEADER_SET = 'sixties';
 
