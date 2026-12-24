@@ -165,6 +165,9 @@ export type StageConfig = {
   cameras?: Partial<Record<DeviceKind, Camera>>;
   /** The stage's height in CSS pixels. */
   height?: number;
+  /** A stage shown, not handled, as in a page's header: no controls, no drag or zoom; its camera places the device,
+   * again as the stage resizes. The content stays live. */
+  still?: boolean;
 };
 
 export const ZOOM_MIN = 0.1;

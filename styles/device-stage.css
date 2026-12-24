@@ -12,6 +12,11 @@
 }
 .device-stage__viewport[data-dragging] { cursor: grabbing; -webkit-user-select: none; user-select: none; }
 .device-stage__viewport:focus-visible { outline: 2px solid var(--mtrl-sys-color-primary); outline-offset: 2px; }
+/* A still stage (a page's header): its place's size and background, nothing to grab. */
+.device-stage--still { margin: 0; height: 100%; }
+.device-stage--still .device-stage__viewport { height: 100%; border-radius: 0; background: transparent; cursor: auto; touch-action: auto; }
+/* In a component's header, over its art, as a component's live scene (component-pages.css, .component-hero__scene). */
+.component-hero__scene.component-hero__scene--stage { position: absolute; inset: 0; width: auto; height: auto; scale: 1; }
 .device-stage__device {
   position: absolute; inset: 0 auto auto 0; display: flex; flex-direction: column; box-sizing: border-box;
   width: var(--device-width); height: var(--device-height); padding: var(--bezel-y) var(--bezel-x); border-radius: var(--radius);

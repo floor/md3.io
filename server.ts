@@ -37,7 +37,7 @@ import { componentDrawerEntries, drawerItems, renderSectionDrawer } from './src/
 import { elementMeta } from './src/server/elements-meta';
 import { catalogCard, docCard, catalogTokens, catalogVisuals, upcomingCard } from './src/server/catalog';
 import { blogFeed, blogGroups, blogHref, blogPostAt, blogPosts, formatShortDate, renderPost } from './src/server/blog';
-import { DEVICE_STAGE, deviceStageOverview, frameBody, frameContent } from './src/server/device-stage';
+import { DEVICE_STAGE, deviceStageHero, deviceStageOverview, frameBody, frameContent } from './src/server/device-stage';
 import { PATTERN_GROUPS, patternsDrawer, patternsGroup, patternsOrder, patternsOverview, patternsSubgroup } from './src/server/patterns';
 import { blogArt } from './src/server/blog-art';
 import { typographyPage } from './src/server/typography-page';
@@ -497,7 +497,9 @@ const deviceStageTabHref = (tab: DeviceStageTab) => `/addons/${DEVICE_STAGE_SLUG
 function deviceStageHeader(current: DeviceStageTab): string {
   const tabs = renderNavigationTabs(`${DEVICE_STAGE.name} pages`, DEVICE_STAGE_TABS.map(tab => ({ href: deviceStageTabHref(tab), label: componentTabLabels[tab], icon: icon(componentTabIcons[tab]), current: tab === current })));
   return `<header class="page-hero component-hero"><div class="page-hero__text"><h1>${DEVICE_STAGE.name}</h1><p>${escapeHtml(DEVICE_STAGE.description)}</p></div>`
-    + `<div class="component-hero__visual"><div class="mtrl-pattern" aria-hidden="true"${headerArt(`/addons/${DEVICE_STAGE_SLUG}/`, 'stage')} data-seed="${DEVICE_STAGE_SLUG}"></div></div></header>`
+    // Over the art, the add-on itself, live, as a component's header shows its own: a still stage.
+    + `<div class="component-hero__visual"><div class="mtrl-pattern" aria-hidden="true"${headerArt(`/addons/${DEVICE_STAGE_SLUG}/`, 'stage')} data-seed="${DEVICE_STAGE_SLUG}"></div>`
+    + `<h2 class="sr-only">Preview</h2><div class="component-hero__scene component-hero__scene--stage">${deviceStageHero()}</div></div></header>`
     + tabs;
 }
 function deviceStageDocument() {
@@ -768,11 +770,12 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
   else if (deviceStageTab && deviceStagePublic) {
     const tab = (deviceStageTab[1] ?? 'overview') as DeviceStageTab;
     const document = deviceStageDocument();
-    const shared = { slug: DEVICE_STAGE_SLUG, componentHeader: deviceStageHeader(tab), title: DEVICE_STAGE.name };
+    // Every tab's header holds a stage: the stage's sheets, and the elements its screen draws (heroScene).
+    const shared = { slug: DEVICE_STAGE_SLUG, componentHeader: deviceStageHeader(tab), title: DEVICE_STAGE.name, css: 'device-stage', deviceStage: true };
     if (tab === 'overview') {
       const overview = deviceStageOverview((name, params) => { const body = frameBody(name, params); return body && eta.render('device-frame', { title: frameContent(name)!.title, themeSheets, appearanceBoot: themeBootScript(), body }); });
       response = page(path, `${DEVICE_STAGE.name} — material`, DEVICE_STAGE.description, 'component-tab', {
-        ...shared, frameworksRow: `<div class="component-intro component-intro--overview">${document.intro}</div>`, html: overview.html, toc: overview.toc, css: 'device-stage', deviceStage: true,
+        ...shared, frameworksRow: `<div class="component-intro component-intro--overview">${document.intro}</div>`, html: overview.html, toc: overview.toc,
       });
     } else response = page(path, `${DEVICE_STAGE.name}: ${componentTabLabels[tab]} — material`, tab === 'develop'
       ? `How to set up a device stage: its content, devices and models, the turn, cameras, and a real window.`

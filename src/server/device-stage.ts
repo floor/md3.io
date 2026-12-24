@@ -88,14 +88,23 @@ export function deviceStage(config: StageConfig, frameDocument?: FrameDocument):
     : page ? frame(`srcdoc="${escape(page)}"`)
     // The screen is the app's root: catalog.js defines its elements when it nears the screen, as on a component page.
     : `<div class="device-stage__window device-stage__screen catalog-visual catalog-visual--${content.module}" role="region" aria-label="${escape(label)}">${drawn(content, params)}</div>`;
-  return `<figure class="device-stage" data-device-stage="${escape(JSON.stringify(config))}"${config.height ? ` style="--stage-height:${config.height}px"` : ''}>`
-    + `<div class="device-stage__viewport" tabindex="0" role="group" aria-roledescription="device stage" aria-label="${escape(label)}: drag the frame to move it, Ctrl and the wheel or a pinch to zoom">`
+  return `<figure class="device-stage${config.still ? ' device-stage--still' : ''}" data-device-stage="${escape(JSON.stringify(config))}"${config.height ? ` style="--stage-height:${config.height}px"` : ''}>`
+    // A still stage is not handled: no focus, no name of its own; its screen is named.
+    + (config.still ? '<div class="device-stage__viewport">'
+      : `<div class="device-stage__viewport" tabindex="0" role="group" aria-roledescription="device stage" aria-label="${escape(label)}: drag the frame to move it, Ctrl and the wheel or a pinch to zoom">`)
     // The display, the bar and the window, rounded as one: a corner is never taller than the bar under it.
     + `<div${attributes(deviceAttributes(device))}><div class="device-stage__display">${bar}${screen}</div></div></div>`
-    + controls(config, device)
+    + (config.still ? '' : controls(config, device))
     + placeScript
     + '</figure>';
 }
+
+/** The add-on's header scene, as a component's shows its own live (server.ts, deviceStageHeader): a still stage, the
+ * iPhone 17 rising from the header's bottom edge, its top a fifth of the way down. */
+export const deviceStageHero = (): string => deviceStage({
+  content: 'inbox', title: 'Inbox', devices: ['phone'], device: 'phone', models: { phone: 'iphone-17' }, still: true,
+  cameras: { phone: { zoom: 0.66, at: [0.5, 0], on: [0.5, 0.2] } },
+});
 
 /** The add-on's name and line, for its header and its page's description. */
 export const DEVICE_STAGE = { name: 'Device stage', description: 'Show content on a phone, a tablet or a desktop, at the device\'s own size: choose the model, turn it, zoom and move it.' };

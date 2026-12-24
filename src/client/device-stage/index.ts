@@ -13,8 +13,8 @@ import createMenu from 'material/components/menu';
 import createTooltip from 'material/components/tooltip';
 import { observeSize } from 'material/core/breakpoints';
 import {
-  KINDS, MODELS, SIZE_CLASSES, deviceAttributes, deviceLabel, deviceOf, deviceSize, deviceSummary, isKind, isModel, keepInView, modelFor, modelsOf,
-  sizeClass, turns, viewOf, zoomAround, type Device, type DeviceKind, type ModelId, type StageConfig, type View,
+  KINDS, MODELS, SIZE_CLASSES, cameraView, deviceAttributes, deviceLabel, deviceOf, deviceSize, deviceSummary, isKind, isModel, keepInView, modelFor, modelsOf,
+  placeStage, sizeClass, turns, viewOf, zoomAround, type Device, type DeviceKind, type ModelId, type StageConfig, type View,
 } from '../../shared/device-stage';
 import { applyTheme } from '../theme/theme-sheets';
 
@@ -30,6 +30,12 @@ function mountStage(figure: HTMLElement): () => void {
   // The screen drawn in the page, or a real window (an iframe) for content that reads the window itself.
   const screen = figure.querySelector<HTMLElement>('.device-stage__window')!;
   const frame = screen instanceof HTMLIFrameElement ? screen : null;
+  // A still stage (a page's header) is only placed: by its camera, again as it resizes.
+  if (config.still) {
+    const placed = new ResizeObserver(() => placeStage(figure, cameraView));
+    placed.observe(viewport);
+    return () => placed.disconnect();
+  }
   const undo: (() => void)[] = [];
   const listen = <K extends keyof HTMLElementEventMap>(target: HTMLElement, type: K, handler: (event: HTMLElementEventMap[K]) => void, options?: AddEventListenerOptions) => {
     target.addEventListener(type, handler, options);
