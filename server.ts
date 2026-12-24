@@ -14,6 +14,7 @@ import { resolve, extname, sep } from 'node:path';
 import { DAY_CACHE, IMMUTABLE_CACHE, SHORT_CACHE, isImmutableAsset, isStockThemeSheet, loadAssetManifest } from './src/server/assets';
 import { rewriteLocalPhotos } from './src/server/photos';
 import { HtmlCache, htmlCacheKey, isCacheableHtmlResponse } from './src/server/html-cache';
+import { headerAttributes, headerPattern, headerSet, type HeaderPlace } from './src/server/header-sets';
 import { root, componentName, documentMeta, docHref, guideAt, movedDoc, movedGuide, docSlugs, guideGroups, isGuide, renderDocument, renderInstall, coreDrawer, coreOrder, coreOverview, designTokensPath, stylesMenu, stylesGuideGroups, coreOverviewGroups, startDrawer, stylesGuides, isStylesGuide, frameworkCards, frameworkGuides, frameworkGuideHref, frameworksPath, frameworkNavigationBoot } from './src/server/content';
 import { themes } from './src/shared/button';
 import { SCENE_WIDTH } from './src/shared/hero-scene';
@@ -36,7 +37,7 @@ import { componentDrawerEntries, drawerItems, renderSectionDrawer } from './src/
 import { elementMeta } from './src/server/elements-meta';
 import { catalogCard, docCard, catalogTokens, catalogVisuals, upcomingCard } from './src/server/catalog';
 import { blogFeed, blogGroups, blogHref, blogPostAt, blogPosts, formatShortDate, renderPost } from './src/server/blog';
-import { PATTERN_GROUPS, sectionArt, sectionLook, patternsDrawer, patternsGroup, patternsOrder, patternsOverview, patternsSubgroup } from './src/server/patterns';
+import { PATTERN_GROUPS, patternsDrawer, patternsGroup, patternsOrder, patternsOverview, patternsSubgroup } from './src/server/patterns';
 import { blogArt } from './src/server/blog-art';
 import { typographyPage } from './src/server/typography-page';
 import { withFigures } from './src/server/accessibility-figures';
@@ -283,8 +284,10 @@ function page(path: string, title: string, description: string, template: string
       : renderSectionDrawer(path.replace(/(?:develop|accessibility|specs)\/$/, ''), 'Component list', componentDrawerEntries(playgroundDirectory.entries))
     : '';
   const onThisPage = renderOnThisPage({ path, title: typeof data.title === 'string' ? data.title : title.replace(/ — material$/, ''), toc: data.toc as ContentsItem[] | undefined, tocs: data.tocs as { framework: string; items: ContentsItem[] }[] | undefined, component: isComponentDetail || path === designTokensPath });
-  const art = (data.art as string | undefined) ?? sectionArt(path);
-  const content = eta.render(template, { ...data, art, artLook: sectionLook(art), preview, onThisPage, path, isStart, isCatalog, isAddons, icon, playgroundHref, linkable: (slug: string) => addonsPublic || !isAddon(slug), groups: isBlogList ? blogGroups() : path === '/styles/' ? stylesGroups : path === frameworksPath ? [{ label: 'Framework guides', items: frameworkCards }] : coreOverviewGroups, components, componentDeprecations, playgroundDirectory: directory, componentDrawer, pager });
+  // Its header's place on the site, for the header set (header-sets.ts).
+  const place: HeaderPlace = template === 'homepage' ? 'home' : template === 'blog-post' ? 'post' : template === 'catalog' ? 'catalog'
+    : template === 'docs' ? 'overview' : data.heading && data.headline ? 'feature' : 'page';
+  const content = eta.render(template, { ...data, headerArt: headerArt(path, place), preview, onThisPage, path, isStart, isCatalog, isAddons, icon, playgroundHref, linkable: (slug: string) => addonsPublic || !isAddon(slug), groups: isBlogList ? blogGroups() : path === '/styles/' ? stylesGroups : path === frameworksPath ? [{ label: 'Framework guides', items: frameworkCards }] : coreOverviewGroups, components, componentDeprecations, playgroundDirectory: directory, componentDrawer, pager });
   const section = isStart ? 'Get started' : isCore ? 'Core' : isStyles ? 'Styles' : isAddons ? 'Add-ons' : blogPublic && isBlogPath(path) ? 'Blog' : isComponents ? 'Components' : '';
   // A component's tab in Core marks the component's row, as the component list does.
   const sectionDrawer = sidebar.length ? renderSectionDrawer(isComponentDetail ? path.replace(/(?:develop|accessibility)\/$/, '') : path, `${section} links`, sidebar) : '';
@@ -439,19 +442,20 @@ const specsTabs: { id: SpecsTab; label: string; icon: string; href: string }[] =
   { id: 'matrix', label: 'Reference', icon: 'table', href: `${designTokensPath}reference/` },
   { id: 'coverage', label: 'Coverage', icon: 'bar_chart', href: `${designTokensPath}coverage/` },
 ];
-// A component page's stage: its section's pattern (Boxes for the components, Mesh for the Scaffold in the Core),
-// seeded by the component so each page draws its own; an add-on keeps the waves.
-const componentArt = (slug: string): string => {
-  const shape = sectionArt(slug === 'scaffold' ? '/core/layout/scaffold/' : isAddon(slug) ? `/addons/${slug}/` : `/components/${slug}/`);
-  return shape ? ` data-shape="${shape}"${sectionLook(shape)}` : '';
-};
+// A header's pattern, as its tile's attributes, in the set this request draws: the site's, or another one asked for
+// with ?headers=<id> (header-sets.ts).
+const headerArt = (path: string, place: HeaderPlace): string =>
+  headerAttributes(headerPattern(headerSet(requestUrl.getStore()?.searchParams.get('headers')), path, place));
+// A component page's stage, seeded by the component so each page draws its own. The Scaffold's is in the Core.
+const componentArt = (slug: string): string =>
+  headerArt(slug === 'scaffold' ? '/core/layout/scaffold/' : isAddon(slug) ? `/addons/${slug}/` : `/components/${slug}/`, 'stage');
 function specsHeader(current: SpecsTab): string {
   const tabs = renderNavigationTabs('Design tokens pages', specsTabs.map(tab => ({ href: tab.href, label: tab.label, icon: icon(tab.icon), current: tab.id === current })));
   const heroText = isComposeShown()
     ? `How material follows ${escapeHtml(guidelinesFullName)} and ${escapeHtml(composeFullName)}, component by component and property by property.`
     : `How material follows ${escapeHtml(guidelinesFullName)}, component by component and token by token.`;
   return `<header class="page-hero component-hero specs-hero"><div class="page-hero__text"><h1>Design tokens</h1><p>${heroText}</p></div>`
-    + `<div class="component-hero__visual"><div class="mtrl-pattern" aria-hidden="true" data-shape="${sectionArt('/core/design-tokens/')}"${sectionLook(sectionArt('/core/design-tokens/'))}></div></div></header>`
+    + `<div class="component-hero__visual"><div class="mtrl-pattern" aria-hidden="true" ${headerArt(designTokensPath, 'stage')} data-seed="specs"></div></div></header>`
     + tabs;
 }
 
