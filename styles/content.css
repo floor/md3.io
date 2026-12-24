@@ -581,3 +581,10 @@ pre.doc-install__command[data-package-manager="npm"],
   .md .layer-stack { grid-template-columns: minmax(0, 1fr); }
   .md .layer-stack__layer, .md .layer-stack__aside { padding: 16px 20px; border-radius: 20px; }
 }
+
+/* ─── A screen's code in every framework (content.ts, renderTree): the framework menu at its start ─── */
+.doc-code { position: relative; margin: 16px 0; }
+.doc-code > .doc-code__panel { margin: 0; }
+/* The copy button wraps the pre (site-content.ts); the examples' label above is not here, so the pre keeps its edge. */
+.doc-code .doc-code__panel pre { padding-top: 56px; border-top: 1px solid var(--border); border-radius: var(--radius); }
+.doc-code > .doc-code__framework { position: absolute; z-index: 1; inset-block-start: 12px; inset-inline-start: 12px; }

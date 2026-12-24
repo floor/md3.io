@@ -452,7 +452,7 @@ const methodology = () => {
       + `<li><strong>Every night,</strong> CI builds one pinned revision of the next branch, verifies every record, and generates the whole matrix twice, independently. Both runs must match each other and the published records byte for byte.</li>`
       + `<li><strong>On every merge into next,</strong> CI exports the results for this site and verifies the totals. This page reads that export; the dates under the table name the commit it measured and when.</li>`
       + `</ul>`)
-    + sub('browse', 'Browse the results', `<p>Every token, with its M3 value and material’s, is in the <a href="/specs/matrix/">Matrix</a>. The <a href="/specs/coverage/">Coverage</a> tab counts what is measured, component by component, and each component’s page has a Specs tab with its own tokens.</p>`)
+    + sub('browse', 'Browse the results', `<p>Every token, with its M3 value and material’s, is in the <a href="/core/design-tokens/reference/">Reference</a>. The <a href="/core/design-tokens/coverage/">Coverage</a> tab counts what is measured, component by component, and each component’s page has a Specs tab with its own tokens.</p>`)
     + `</section>`;
 };
 
@@ -577,7 +577,7 @@ export function specsComponent(id: string): { html: string; name: string; toc: {
     + `<p class="matrix-lede">Every token of the ${escape(component.name.toLowerCase())}, set by set: its value in M3, and in ${showCompose ? 'each implementation' : 'material'}.</p>${tokenTableLegend(m3.tokens)}</header>`;
   // The page's title names the component, as large as M3's own (the owner, 2026-12-11: display large, 57px).
   const masthead = `<header class="matrix-masthead"><h2 id="matrix-summary">${escape(component.name)} specs</h2>`
-    + `<p class="matrix-lede">${lede}${specsPublic ? ' <a class="text-link" href="/specs/">Every component</a>' : ''}</p>`
+    + `<p class="matrix-lede">${lede}${specsPublic ? ' <a class="text-link" href="/core/design-tokens/">Every component</a>' : ''}</p>`
     + `</header>`;
 
   const ownedTokens = m3.tokens.filter(t => !t.shared);
@@ -826,7 +826,7 @@ function componentCoveragePage(figures: ReturnType<typeof componentTokenCoverage
   // No cards on Coverage either (the owner, 2026-12-17): one introduction, then the list.
   const head = `<p class="specs-intro">${showCompose
     ? "Coverage counts, for each component, how many of its M3 tokens each implementation has a value for: measured in material's browser runs, declared in Compose Material 3's token files."
-    : "Coverage counts, for each component, how many of its M3 tokens material has measured in the browser, whether the value matches or not."} Whether those values conform is on the <a href="/specs/">Overview</a>. Tokens that don't apply to material are left out of each count. Sort, search, or filter the list by full, partial or no coverage.</p>`;
+    : "Coverage counts, for each component, how many of its M3 tokens material has measured in the browser, whether the value matches or not."} Whether those values conform is on the <a href="/core/design-tokens/">Overview</a>. Tokens that don't apply to material are left out of each count. Sort, search, or filter the list by full, partial or no coverage.</p>`;
   const cards = '';
   return { html: serverRender(`<div class="matrix matrix--tokens matrix--component-coverage matrix--scripted" data-impls="${showCompose ? 2 : 1}">${liveBanner()}${head}${cards}<div class="matrix-panel token-table matrix-token-table">${toolbar}${filters}<p class="matrix-footer" role="status"><strong data-matrix-count>${figures.length}</strong> of ${figures.length} components shown</p><div class="component-coverage__head" aria-hidden="true"><span>Component</span><span>M3 tokens</span><span>material</span>${showCompose ? '<span>Compose Material 3</span>' : ''}</div><ul class="component-coverage__rows">${rows}</ul><p class="matrix-empty" hidden>No component matches</p></div></div>`, ['m-card', 'm-progress', 'm-select', 'm-select-option', 'm-search', 'm-chips']) };
 }

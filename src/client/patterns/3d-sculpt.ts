@@ -2,7 +2,7 @@
 // forms in the style of studio 3D renders: translucent veils, a vortex of slats, a sliced block, banded tubes, a woven
 // lattice, folded frills, layered strata, paper craft, an opal, chrome folds, raised stripes, marble, a relief. Our own
 // drawings in those styles, not copies. Each is its own small fragment shader (HEAD + its map + MARCH + its pixel +
-// TAIL), built when its first tile comes near the view; the 3D Forms (hero-3d.ts) keep their shared shader.
+// TAIL), built when its first tile comes near the view; the 3D Forms (3d.ts) keep their shared shader.
 // Colours: c1, c2, c3 the forms, c4 the deep colour (shadows, cores, the dark side), bg the field; all linear.
 // A scene may set FIELD (how much its distances are scaled down: shadows and occlusion measure in true units) and
 // SAMPLES (2 or 4 a pixel) before MARCH.

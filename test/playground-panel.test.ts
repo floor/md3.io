@@ -97,7 +97,8 @@ describe('the material playground panel', () => {
   });
 
   test('every component page renders the material panel, native rows only where no element is used yet', async () => {
-    for (const slug of componentSlugs) {
+    // The scaffold's pages moved to Core (2026-12-22): its component addresses answer 301.
+    for (const slug of componentSlugs.filter(slug => slug !== 'scaffold')) {
       const html = await (await get(`/components/${slug}/playground/`)).text();
       expect(html, slug).toContain('playground--material');
       expect(html, slug).toContain('id="configuration"');

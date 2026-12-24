@@ -12,7 +12,7 @@ const root = resolve(import.meta.dir, '..');
 const manifest = JSON.parse(readFileSync(resolve(root, 'dist/asset-manifest.json'), 'utf8')) as Record<string, string>;
 const get = (path: string) => handleRequest(new Request(`http://localhost${path}`));
 
-const pages = ['/', '/components/button/', '/develop/', '/preview/button/', '/styles/frame/'];
+const pages = ['/', '/components/button/', '/core/', '/preview/button/'];
 
 describe('Early Hints', () => {
   test('the HTML Link header matches the font and page-sheet preloads', async () => {
@@ -32,7 +32,7 @@ describe('Early Hints', () => {
     expect(button.headers.get('Link')).toContain('</fonts/Roboto-latin-wght.woff2>; rel=preload; as=font; type=font/woff2; crossorigin');
     expect(buttonHtml).toContain('href="/fonts/Roboto-latin-wght.woff2" as="font"');
 
-    const guide = await get('/develop/');
+    const guide = await get('/core/');
     expect(guide.headers.get('Link')).not.toContain('Roboto');
   });
 });

@@ -1,18 +1,5 @@
 {
   "component": "scaffold",
-  "hero": {
-    "label": "hero",
-    "background": "none",
-    "layout": "stage",
-    "name": "mail app on a tablet",
-    "content": {
-      "template": "scaffold-screen",
-      "device": "tablet",
-      "layout": "list-detail",
-      "leading": true,
-      "small": true
-    }
-  },
   "glance": {
     "label": "glance",
     "background": "none",
@@ -31,7 +18,7 @@
     {
       "key": "layout",
       "title": "Layouts",
-      "text": "M3's three canonical layouts. List-detail shows a list beside the chosen item's details. Supporting pane keeps the main content large, with related content beside it. Feed arranges cards in a grid that adds columns as the width grows.",
+      "text": "M3's three canonical layouts. List-detail shows a list beside the chosen item's details. Supporting pane keeps the main content large, with related content beside it. Feed arranges cards in a grid that adds columns as the width grows. material adds split-pane, two flexible panes side by side, and layouts of your own.",
       "layout": "stage",
       "values": [
         {
@@ -40,7 +27,9 @@
           "content": {
             "template": "scaffold-screen",
             "device": "tablet",
-            "layout": "list-detail"
+            "layout": "list-detail",
+            "leading": true,
+            "wide": true
           }
         },
         {
@@ -49,7 +38,10 @@
           "content": {
             "template": "scaffold-screen",
             "device": "tablet",
-            "layout": "supporting-pane"
+            "layout": "supporting-pane",
+            "top": true,
+            "leading": true,
+            "wide": true
           }
         },
         {
@@ -58,17 +50,19 @@
           "content": {
             "template": "scaffold-screen",
             "device": "tablet",
-            "layout": "feed"
+            "layout": "feed",
+            "top": true,
+            "leading": true,
+            "wide": true
           }
         }
       ],
-      "set": true,
-      "stack": true
+      "plain": true
     },
     {
       "key": "breakpoint",
       "title": "Breakpoints",
-      "text": "The scaffold reads its own width, not the window's. Compact, under 600dp, shows one pane: the one selected. Medium, from 600dp, still shows one, as M3 recommends. Expanded, from 840dp, shows two side by side.",
+      "text": "The scaffold reads its own width, not the window's. Compact, under 600dp, shows one pane: the one selected. Medium, from 600dp, still shows one, as M3 recommends. Expanded, from 840dp, shows two side by side. Large, from 1200dp, and extra-large, from 1600dp, widen the fixed pane from 360 to 412dp. These are M3's window size classes; since 3.23.0 material's responsive utilities use the same widths.",
       "layout": "stage",
       "values": [
         {
@@ -77,7 +71,9 @@
           "content": {
             "template": "scaffold-screen",
             "device": "phone",
-            "layout": "list-detail"
+            "layout": "list-detail",
+            "top": true,
+            "bottom": true
           }
         },
         {
@@ -86,7 +82,9 @@
           "content": {
             "template": "scaffold-screen",
             "device": "foldable",
-            "layout": "list-detail"
+            "layout": "list-detail",
+            "top": true,
+            "leading": true
           }
         },
         {
@@ -95,12 +93,11 @@
           "content": {
             "template": "scaffold-screen",
             "device": "tablet",
-            "layout": "list-detail"
+            "layout": "list-detail",
+            "leading": true
           }
         }
-      ],
-      "set": true,
-      "stack": true
+      ]
     },
     {
       "key": "region",
@@ -141,9 +138,22 @@
             "expanded": true
           }
         }
-      ],
-      "set": true,
-      "stack": true
+      ]
     }
-  ]
+  ],
+  "posts": {
+    "layouts": {
+      "label": "hero",
+      "background": "none",
+      "layout": "stage",
+      "name": "mail app on a phone",
+      "content": {
+        "template": "scaffold-screen",
+        "device": "phone",
+        "layout": "list-detail",
+        "top": true,
+        "bottom": true
+      }
+    }
+  }
 }

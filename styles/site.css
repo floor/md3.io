@@ -100,9 +100,9 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 @container (max-width: 759px) {
   .page-hero:has(> .mtrl-pattern) { grid-template-rows: auto minmax(200px, 1fr); min-height: calc(2 * 280px + 8px); }
 }
-/* Waves drawn in the theme's colours (src/client/site/hero-waves.ts) cover the tile without sizing it. */
+/* Waves drawn in the theme's colours (src/client/patterns/waves.ts) cover the tile without sizing it. */
 .mtrl-pattern__waves, .mtrl-pattern__svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-/* The flat patterns' palettes (hero-m3.ts): 1 on a light page or block, 0 on a dark one, which picks each fixed role's
+/* The flat patterns' palettes (m3.ts): 1 on a light page or block, 0 on a dark one, which picks each fixed role's
    tone for the mode in CSS. The nearest data-theme-mode wins, a playground block's own included. */
 :root { --mtrl-pattern-light: 0; }
 [data-theme-mode="light"] { --mtrl-pattern-light: 1; }
@@ -120,11 +120,11 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
   .page-hero__text { min-height: 544px; padding: 56px 48px; }
 }
 /* A guide's header: the overviews' and the components' tiles, at their height (the owner, 2026-12-19: "the same
-   height for the header in all page, same as the component pages"); its own title size, a sentence under the title
+   height for the header in all page, same as the component pages"); a sentence under the title
    (its front matter's lead), and the status and date at the right (the owner, 2026-12-03). */
 .page-hero--small .page-hero__text { gap: 16px; }
-.page-hero--small .page-hero__text h1 { font-size: clamp(40px, 8cqi, 64px); line-height: 1.1; font-weight: 600; letter-spacing: -0.015em; }
-.page-hero--small .page-hero__text .page-hero__lead { order: 1; margin: 0; max-width: 34em; font-size: 18px; line-height: 1.5; }
+/* Its title and lead take the overviews' type (the owner, 2026-12-22: "the same font for the page title and subtitle as the styles overview"). */
+.page-hero--small .page-hero__text .page-hero__lead { order: 1; }
 .page-hero--small .meta { order: 2; align-self: flex-end; margin: 0; }
 .page-hero-body {
   box-sizing: border-box; max-width: calc(1208px + 2 * clamp(12px, 5cqi, 64px)); margin-inline: auto;
@@ -138,10 +138,14 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
   padding-inline: clamp(12px, 5cqi, 64px); gap: 48px;
 }
 .page-wrap > .document-layout > .md { padding-inline: 0; }
-/* Under a header, the text starts as far from it as an overview's body. */
-.page-wrap > .page-hero + .document-layout > .md { padding-top: clamp(48px, 7cqi, 96px); }
-/* Under a small header, half that. */
-.page-wrap > .page-hero--small + .document-layout > .md { padding-top: clamp(24px, 3.5cqi, 48px); }
+/* Themes takes the same column, here and not in theme-app.css, which loads with the app: its header must not move when it does. */
+.theme-app-wrap { padding: 8px 8px 64px; container-type: inline-size; }
+.theme-app-wrap > .theme-app-page {
+  box-sizing: border-box; max-width: calc(1208px + 2 * clamp(12px, 5cqi, 64px)); margin-inline: auto;
+  padding: clamp(64px, 9cqi, 128px) clamp(12px, 5cqi, 64px) 0;
+}
+/* Under a header, small ones too (the owner, 2026-12-22: "more space after the header"), the text starts as far from it as an overview's body. */
+.page-wrap > .page-hero + .document-layout > .md { padding-top: clamp(64px, 9cqi, 128px); }
 .page-wrap > .document-layout > .doc-toc { margin-inline-end: 0; }
 /* The docs overview: its groups and cards follow the components overview's, without the visual. */
 .docs-group + .docs-group { margin-block-start: 36px; }
@@ -206,7 +210,7 @@ html[data-preview-mode="dark"] #preview { background: var(--mtrl-sys-color-surfa
 @container (min-width: 330px) and (max-width: 500px) {
   .home-header .hero__tagline { min-block-size: 4lh; }
 }
-/* The icon stays with the link's last word. */
+/* "Material Design 3" and its icon stay on one line: the 3 never wraps alone. */
 .hero__external { white-space: nowrap; }
 .hero__external .inline-icon { width: 0.8em; height: 0.8em; margin-inline-start: 0.2em; vertical-align: -0.06em; }
 .home-header .hero__start .mtrl-button { padding: 0 24px; font-family: var(--font-sans); text-decoration: none; }
@@ -436,7 +440,7 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 :root[data-framework="react"] .compat__tile--react::after, :root[data-framework="vue"] .compat__tile--vue::after,
 :root[data-framework="svelte"] .compat__tile--svelte::after, :root[data-framework="solid"] .compat__tile--solid::after { border-color: color-mix(in srgb, var(--mtrl-sys-color-primary) 20%, transparent); }
 /* With no footer below it (the home page keeps the only one), the pager ends the page: room after it. */
-.page-wrap > .doc-pager, .component-tab-page > .component-tab-pager { padding-bottom: 64px; }
+.page-wrap > .doc-pager, .component-tab-page > .component-tab-pager, .landing > .home-pager { padding-bottom: 64px; }
 
 /* A section reached by its link takes the focus, so Tab goes on from it; it is no control, so it shows no ring. */
 [data-landed]:focus { outline: none; }
@@ -484,6 +488,8 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 }
 /* A post's playgrounds stand on a plain surface: no dotted grid (the owner, 2026-12-19). */
 .blog-feature__figure .property-stage.playground::before { content: none; }
+/* On the search button's tonal colour (the owner, 2026-12-22), so the fields stand out from the stage. */
+.blog-feature__figure .catalog-visual.property-stage.playground { background: var(--mtrl-sys-color-secondary-container); }
 /* A post's playground keeps only its caption: no numbers on the values, no legend under it (the owner, 2026-12-19). */
 .blog-feature__figure .property-number, .blog-feature__figure .property-legend { display: none; }
 /* The agent who wrote a post, then its model and effort (the owner, 2026-12-19). */
@@ -500,6 +506,8 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 }
 /* Without its number, a value is one column: its component in the middle of the block. */
 .blog-feature__figure .playground-group .playground .property-value { grid-template-columns: auto; }
+/* Fields side by side narrow with the post's column, as on the component's page, and keep their size: not zoomed whole. */
+.blog-feature__figure .playground-group .playground .property-value:has(> .property-text-field-group--row) { grid-template-columns: minmax(0, auto); }
 /* A post's own art (src/server/blog-art.ts): material components that say what the post is about. */
 .blog-art { display: grid; justify-items: center; align-content: center; gap: 16px; width: 100%; max-width: 360px; }
 .blog-art__dial { position: relative; display: grid; place-items: center; }
@@ -511,10 +519,16 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 .blog-art--first-use m-list { width: 100%; max-width: 340px; border-radius: 16px; overflow: hidden; background: var(--mtrl-sys-color-surface-container-lowest); }
 .blog-art--teams m-chips { justify-content: center; max-width: 360px; }
 /* In a post's hero the art stands on a surface over the shapes, as a card would. */
-.blog-hero__art > :not(.blog-shapes, .mtrl-pattern__svg) { background: var(--mtrl-sys-color-surface-container-low); border-radius: 28px; height: auto; min-height: 200px; width: min(100%, 420px); padding: 32px; box-sizing: border-box; box-shadow: var(--mtrl-sys-elevation-level2, 0 2px 6px rgb(0 0 0 / 0.15)); }
-/* The Blog's shapes (src/client/site/blog-shapes.ts) fill the tile, under a post's own art. */
-.blog-shapes { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.blog-hero__art > :not(.blog-shapes, .mtrl-pattern__svg) { position: relative; z-index: 1; }
+.blog-hero__art > :not(.pattern-canvas, .mtrl-pattern__svg) { background: var(--mtrl-sys-color-surface-container-low); border-radius: 28px; height: auto; min-height: 200px; width: min(100%, 420px); padding: 32px; box-sizing: border-box; box-shadow: var(--mtrl-sys-elevation-level2, 0 2px 6px rgb(0 0 0 / 0.15)); }
+/* A post's header playground (the owner, 2026-12-22: "remove the outer frame"): its phone on the pattern, no card. */
+.blog-hero__art > .blog-hero__playground { background: none; border-radius: 0; box-shadow: none; padding: 0; min-height: 0; width: min(100%, 440px); }
+.blog-hero__playground .catalog-visual.property-stage.playground { padding: 0; background: none; min-height: 0; }
+/* A phone cut at the bottom stands on the tile's bottom edge; a whole phone is centred in the tile (the owner, 2026-12-24). */
+.blog-hero__art:has(> .blog-hero__playground .playground__frame--crop-top) { padding-bottom: 0; }
+.blog-hero__art > .blog-hero__playground:has(.playground__frame--crop-top) { align-self: end; }
+/* The Blog's shapes (src/client/patterns/shapes.ts) fill the tile, under a post's own art. */
+.pattern-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.blog-hero__art > :not(.pattern-canvas, .mtrl-pattern__svg) { position: relative; z-index: 1; }
 /* The Blog's list (the owner, 2026-12-19, after m3.material.io/blog): its cards two by two, "On this page" beside. */
 .page-wrap > .page-hero + .blog-index > .blog-index__main { padding-top: clamp(48px, 7cqi, 96px); min-width: 0; }
 .blog-index .docs-group + .docs-group { margin-top: 48px; }
@@ -527,17 +541,22 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 .blog-art__team-name { font: 500 12px/16px var(--mtrl-sys-typescale-label-medium-font, inherit); color: var(--mtrl-sys-color-on-surface-variant); letter-spacing: 0.04em; }
 .blog-art--teams m-chips { justify-content: flex-start; max-width: none; }
 /* The road's art: the release day in its date picker, the years beside. */
+/* 3.22.0's card: its sign-up screen in the phone frame, cut by the card's edge. */
+.blog-art--connected-fields { position: absolute; inset: 0; max-width: none; }
+.blog-art__account { display: grid; justify-items: center; gap: 16px; width: 100%; min-width: 0; padding: 0; box-sizing: border-box; }
+.blog-art__title { font: 400 20px/28px var(--mtrl-sys-typescale-title-large-font, "Google Sans", sans-serif); color: var(--mtrl-sys-color-on-surface-variant); }
+.blog-art__account m-text-field-group, .blog-art__account m-text-field { display: block; width: 100%; min-width: 0; }
 .blog-art--road { display: flex; align-items: center; justify-content: center; gap: 20px; max-width: 460px; }
 .blog-art--road md3-catalog-datepicker-figure { zoom: 0.5; flex: none; }
 .blog-art--road m-chips { flex-direction: column; align-items: flex-start; max-width: 180px; }
 /* The patterns: the overview's and each group's cards (/styles/patterns/…), their tiles drawn like a header's. */
 .pattern-art { position: relative; overflow: hidden; }
-.hero-patterns__groups .pattern-art { height: 220px; }
+.patterns__groups .pattern-art { height: 220px; }
 /* A kind's page: one large playground (playground), as high as a group's three rows of 180px tiles
    and their two 16px gaps were; its controls in a toolbar at its top left, its code in its place, its own mode. */
 .catalog-visual--pattern { position: relative; display: block; padding: 0; border-radius: 28px; overflow: hidden; contain: layout paint; }
-.hero-patterns-detail .catalog-visual--pattern { height: 572px; }
-@media (max-width: 599px) { .hero-patterns-detail .catalog-visual--pattern { height: 420px; } }
+.patterns-detail .catalog-visual--pattern { height: 572px; }
+@media (max-width: 599px) { .patterns-detail .catalog-visual--pattern { height: 420px; } }
 .catalog-visual--pattern .pattern-figure, .catalog-visual--pattern .pattern-figure > .mtrl-pattern { position: absolute; inset: 0; height: 100%; border-radius: 0; }
 /* On a card's 240px the teams and the road's picker take less room than in a post's hero. */
 .blog-grid .blog-art--teams { zoom: 0.78; }

@@ -226,7 +226,8 @@ try {
   assert(!(await codeText()).includes('placement'), 'fab-menu: none puts placement back in the code panel');
   await panel.showCode(page, false);
   await page.goto(`${server.url}components/`);
-  assert(await page.locator('.component-card').count() === componentSlugs.filter(slug => !isHiddenComponent(slug)).length, 'Catalog is missing a component');
+  // The scaffold's card too, linking to its Core page (the owner, 2026-12-22).
+  assert(await page.locator('.component-card').count() === componentSlugs.filter(slug => !isHiddenComponent(slug)).length + 1, 'Catalog is missing a component');
   await page.screenshot({ animations: 'disabled', path: `${output}/actions-catalog.png`, fullPage: true });
   assert(errors.length === 0, errors.join('\n'));
   console.log('All Actions browser checks passed.');

@@ -79,6 +79,7 @@ const SINGLES: [string, number][] = [
   ['check-search', 8], ['check-styles', 27], ['check-docs', 110],
   ['check-scenarios', 100], ['check-home-release', 35], ['check-next-preview', 32], ['check-carousel-first-paint', 12],
   ['check-ssr-upgrade', 10],
+  ['check-device-frames', 20],
 ];
 const ACCESSIBILITY_SECONDS = 923, ACCESSIBILITY_SHARDS = 6;
 const TABS_SECONDS = 429, TABS_BATCH_SIZE = 6;

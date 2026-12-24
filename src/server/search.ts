@@ -1,4 +1,4 @@
-import { GET_STARTED_HREF, START_GUIDES, getStartedSections } from './get-started';
+import { GET_STARTED_HREF, getStartedSections } from './get-started';
 // Site search: one MiniSearch index over the components, the docs and the
 // examples, built once when the server starts. GET /api/search?q= reads it.
 //
@@ -10,7 +10,13 @@ import { GET_STARTED_HREF, START_GUIDES, getStartedSections } from './get-starte
 import MiniSearch, { type SearchResult as Hit } from 'minisearch';
 import { Marked, type Token } from 'marked';
 import { componentFamilyOf } from './component-directory';
-import { componentName, isGuide, docSlugs, documentSource, headingIds, docHref, isStylesGuide } from './content';
+import { componentName, isGuide, docSlugs, documentSource, headingIds, docHref, isStylesGuide, isStartGuide, coreOrder, startOrder, stylesGuides } from './content';
+/** The guides' reading order, Get started's then Core's: the earlier of two guides is the more primary. */
+// Styles' CSS guides read after Core, in their drawer's order (Stylesheets, Custom properties, Tailwind CSS).
+const readingOrder = new Map([...startOrder, ...coreOrder, ...stylesGuides].map((item, index) => [item.href, index]));
+/** A guide's former or plain names, found as its title is: Custom properties was Theming until 2026-12-23. */
+const guideTags: Record<string, string> = { 'custom-properties': 'theme theming' };
+const orderOf = (page: string) => readingOrder.get(page) ?? Infinity;
 import { elementMeta } from './elements-meta';
 import { isHiddenComponent } from '../shared/visibility';
 import { components, componentDeprecations, componentSlugs, isComponent } from '../shared/components';
@@ -21,7 +27,8 @@ import { stylePages } from './styles';
 import { colorGroups, shapeScale, typescale } from './tokens';
 import { themes } from '../shared/button';
 
-export const SECTIONS = ['Components', 'Add-ons', 'Styles', 'Develop', 'Get started', 'Why material'] as const;
+// Develop is a component's tab (its API), no longer a rail section: Core holds the guides (the owner, 2026-12-22).
+export const SECTIONS = ['Components', 'Add-ons', 'Styles', 'Core', 'Develop', 'Get started', 'Why material'] as const;
 type Section = (typeof SECTIONS)[number];
 
 interface IndexDocument {
@@ -132,8 +139,8 @@ function docDocuments(): IndexDocument[] {
     }
     const intro = plainText(sections[0]!.text.join('\n'));
     return sections.map(({ heading, id, text }, index): IndexDocument => ({
-      id: `docs:${slug}${id ? `#${id}` : ''}`, section: START_GUIDES.includes(slug) ? 'Get started' : slug === 'why-material' ? 'Why material' : isStylesGuide(docHref(slug)) ? 'Styles' : 'Develop', title: index ? '' : title, heading, group,
-      description: index ? '' : intro.slice(0, 200), tags: '', api: '',
+      id: `docs:${slug}${id ? `#${id}` : ''}`, section: isStartGuide(slug) ? 'Get started' : slug === 'why-material' ? 'Why material' : isStylesGuide(docHref(slug)) ? 'Styles' : isGuide(slug) ? 'Core' : 'Develop', title: index ? '' : title, heading, group,
+      description: index ? '' : intro.slice(0, 200), tags: index ? '' : guideTags[slug] ?? '', api: '',
       body: plainText(text.join('\n')), url: url(id), page,
     }));
   });
@@ -150,7 +157,7 @@ function styleDocuments(): IndexDocument[] {
     },
     '/styles/themes/': {
       api: 'material/theme/variants createSchemeByName applyScheme data-theme data-theme-mode data-theme-contrast',
-      body: `Themes, theme builder, light scheme, dark scheme, tonal palettes, seed color, Material Theme Builder. ${themes.map(name => name.replaceAll('-', ' ')).join(', ')}.`,
+      body: `Color system, themes, theme builder, light scheme, dark scheme, tonal palettes, seed color, Material Theme Builder. ${themes.map(name => name.replaceAll('-', ' ')).join(', ')}.`,
     },
     '/styles/color/': {
       api: colorGroups.flatMap(group => group.roles.map(role => `--mtrl-sys-color-${role}`)).join(' '),
@@ -299,6 +306,7 @@ function hitTier(hit: Hit, queryLower: string): number {
   const normQuery = normalizeHeading(queryLower);
   if (isRoot && docTitle === queryLower) return 6;
   if (isRoot && titleMatchesQuery(docTitle, queryLower)) return 5;
+  if (isRoot && (hit.section as Section) !== 'Components' && ((hit.tags as string) || '').split(' ').includes(queryLower)) return 5;
   if ((hit.section as Section) === 'Components' && hasExactApiOrTag(hit, queryLower)) return 5;
   if (!isRoot && normHeading === normQuery) return 4;
   if ((hit.section as Section) === 'Components' && !queryLower.includes(' ') && queryLower.length >= 3 && `${hit.api as string} ${hit.tags as string}`.toLowerCase().split(/\s+/).some(t => t.startsWith(queryLower))) return 3;
@@ -309,11 +317,14 @@ function hitTier(hit: Hit, queryLower: string): number {
 
 function compareHits(a: { hit: Hit; tier: number }, b: { hit: Hit; tier: number }): number {
   if (b.tier !== a.tier) return b.tier - a.tier;
-  // Within exact-heading matches (e.g. Styles "Theming › Dark mode" vs Develop "Tailwind CSS › Dark mode"),
-  // prefer the more primary section order before falling back to raw TF-IDF score.
+  // Within exact-heading matches, prefer the more primary section, then, in one section, the guide that
+  // comes first in its reading order ("Theming › Dark mode" before "Tailwind CSS › Dark mode"), before
+  // falling back to raw TF-IDF score.
   if (a.tier >= 4) {
     const secDiff = SECTIONS.indexOf(a.hit.section as Section) - SECTIONS.indexOf(b.hit.section as Section);
     if (secDiff !== 0) return secDiff;
+    const orderA = orderOf(a.hit.page as string), orderB = orderOf(b.hit.page as string);
+    if (orderA !== orderB) return orderA < orderB ? -1 : 1;
   }
   return b.hit.score - a.hit.score;
 }

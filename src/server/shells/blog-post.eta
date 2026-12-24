@@ -1,9 +1,9 @@
 <%/* A blog post (the owner, 2026-12-19, after m3.material.io/blog/2026-wrapped): the overviews' two tiles, the date,
    title and summary in the first and a live component in the second, over the blog's Stroke pattern (the owner,
    2026-12-19: "same as blog"); then who posted it, and the post. */%>
-<div class="page-wrap blog-post"><header class="page-hero blog-hero"><div class="page-hero__text"><time class="blog-hero__date" datetime="<%= it.post.date %>"><%= it.dateLabel %></time><h1><%= it.post.title %></h1><p><%= it.post.summary %></p></div><div class="mtrl-pattern blog-hero__art" data-shape="stroke"><%~ it.heroArt %></div></header>
+<div class="page-wrap blog-post"><header class="page-hero blog-hero"><div class="page-hero__text"><time class="blog-hero__date" datetime="<%= it.post.date %>"><%= it.dateLabel %></time><h1><%= it.post.title %></h1><p><%= it.post.summary %></p></div><div class="mtrl-pattern blog-hero__art"<%~ it.headerArt %>><%~ it.heroArt %></div></header>
 <div class="document-layout"><%~ it.onThisPage %><article class="md">
   <div class="blog-byline"><span class="blog-byline__label">Posted by</span><span class="blog-byline__author"><span class="blog-byline__mark" aria-hidden="true"><%= it.post.author.charAt(0) %></span><span class="blog-byline__who"><span class="blog-byline__name"><%= it.post.author %></span><% const about = [it.post.role && it.post.role.charAt(0).toUpperCase() + it.post.role.slice(1), it.post.model, it.post.effort && `${it.post.effort} effort`].filter(Boolean); %><% if (about.length) { %><span class="blog-byline__model"><%= about.join(' · ') %></span><% } %></span></span></div>
   <m-divider></m-divider>
   <%~ it.html %>
-</article></div></div>
+</article></div><% if (it.pager) { %><div class="doc-pager"><%~ it.pager %></div><% } %></div>

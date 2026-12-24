@@ -2,8 +2,8 @@
 // Expressive shapes, material's own (material/core/shapes), scattered over the tile in the theme's colours. Still
 // (the owner: motion beside the text disturbs the reading). A post's own art stands over them.
 import { materialShape, type MaterialShapeName } from 'material/core/shapes';
-import { patternScale, source } from './hero-waves';
-import { SvgPen, zoomPen, type Pen } from '../styles/svg-pen';
+import { patternScale, source } from './waves';
+import { SvgPen, zoomPen, type Pen } from './pen';
 import { watchTheme } from '../theme/theme-watch';
 
 const NAMES: MaterialShapeName[] = ['cookie9Sided', 'flower', 'clover4Leaf', 'pill', 'softBurst', 'sunny', 'gem', 'cookie4Sided', 'puffy', 'arch', 'clover8Leaf', 'heart', 'pentagon', 'oval'];
@@ -113,7 +113,7 @@ export function shapesSvg(read: (name: string) => string | undefined, width: num
 /** Draws the shapes on a canvas in the tile, under whatever it holds: the browser's way, a bitmap. Returns a cleanup. */
 export function drawShapes(tile: HTMLElement, read: (name: string) => string | undefined): () => void {
   const canvas = document.createElement('canvas');
-  canvas.className = 'blog-shapes';
+  canvas.className = 'pattern-canvas';
   canvas.setAttribute('aria-hidden', 'true');
   tile.prepend(canvas);
   const context = canvas.getContext('2d');

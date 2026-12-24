@@ -38,7 +38,9 @@ describe('the components overview', () => {
     expect(html).toContain(catalogTokens);
     expect(html).not.toContain('material/styles/base.css');
     const cards = html.split('class="component-card"').slice(1);
-    expect(cards.length).toBe(componentSlugs.filter(slug => !isHiddenComponent(slug)).length);
+    // The scaffold's card too, which links to its Core page (the owner, 2026-12-22).
+    expect(cards.length).toBe(componentSlugs.filter(slug => !isHiddenComponent(slug)).length + 1);
+    expect(cards.find(card => card.includes('>Scaffold</a>'))).toContain('href="/core/layout/scaffold/"');
     for (const card of cards) expect(card.split('</a>')[0]).not.toContain('↗');
   });
   test("the overlay cards' configs are the playground's initial ones", () => {
@@ -61,7 +63,7 @@ describe('the components overview', () => {
   // A component's pages load it too, for the live scene in their hero.
   test('the elements bundle stays off the other pages', async () => {
     // The home loads it for its Expressive cards; the docs and styles pages do not.
-    for (const path of ['/develop/', '/styles/theming/', '/styles/']) expect(await get(path), path).not.toMatch(/<script[^>]+src="\/dist\/catalog(?:\.[a-f0-9]{10})?\.js"/);
+    for (const path of ['/core/', '/styles/custom-properties/', '/styles/']) expect(await get(path), path).not.toMatch(/<script[^>]+src="\/dist\/catalog(?:\.[a-f0-9]{10})?\.js"/);
   });
 });
 

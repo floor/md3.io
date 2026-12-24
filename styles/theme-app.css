@@ -3,38 +3,43 @@
    :root (features/withScheme.ts); this sheet lays the app out. */
 
 .theme-app-page { min-width: 0; }
+/* Under the Styles pages' header (src/server/shells/styles-themes.eta), in the other pages'
+   column and spacing (site.css: .page-wrap > .document-layout), without "On this page". */
+.theme-app-wrap .theme-app { min-height: 0; background: none; }
+.theme-app-wrap .theme-app__controls { padding: 0; }
+.theme-app-wrap .theme-app__content { padding: 24px 0 0; }
 .theme-app {
   min-height: calc(100vh - var(--header-height));
   background: var(--mtrl-sys-color-surface-container-low, var(--bg));
   color: var(--mtrl-sys-color-on-surface, var(--text));
   font-family: var(--mtrl-ref-typeface-plain);
 }
-/* mtrl's top-app-bar and select drop a `class` option (createComponentConfig renames it
+/* mtrl's select drops a `class` option (createComponentConfig renames it
    className, they read class): they are styled by where they sit.
    The site's reset (shell.css, `* { margin: 0; padding: 0 }`) is unlayered and would
    beat mtrl's layered component styles: give these back to mtrl's layers, here and in
    the select's menu and the snackbar, which live on <body>. */
-.theme-app > .mtrl-top-app-bar, .theme-app > .mtrl-top-app-bar *, .theme-app__controls *, .mtrl-menu, .mtrl-menu *, .mtrl-snackbar, .mtrl-snackbar *, .mtrl-tooltip, .mtrl-tooltip * { margin: revert-layer; padding: revert-layer; }
+.theme-app__controls *, .mtrl-menu, .mtrl-menu *, .mtrl-snackbar, .mtrl-snackbar *, .mtrl-tooltip, .mtrl-tooltip * { margin: revert-layer; padding: revert-layer; }
 
-.theme-app > .mtrl-top-app-bar { position: sticky; left: auto; right: auto; top: var(--header-height); z-index: 5; background: var(--mtrl-sys-color-surface-container); }
-.theme-app__actions { display: flex; align-items: center; gap: 4px; }
-.theme-app :is(.mtrl-icon-button, .mtrl-button-group__button, .mtrl-text-field__input, .mtrl-menu__item) {
-  min-inline-size: var(--site-target-size);
-  min-block-size: var(--site-target-size);
+/* The actions close the controls' row, at its end, centred on the fields. */
+.theme-app__actions { display: flex; align-items: center; gap: 4px; min-block-size: 40px; margin-inline-start: auto; }
+/* Dense controls for a mouse (the owner, 2026-12-22): material's compact fields and small buttons,
+   40 px. On touch the site's 48 px targets hold, as elsewhere ((hover: hover) and (pointer: fine) is a mouse). */
+@media not ((hover: hover) and (pointer: fine)) {
+  .theme-app :is(.mtrl-icon-button, .mtrl-button-group__button, .mtrl-text-field__input, .mtrl-menu__item) {
+    min-inline-size: var(--site-target-size);
+    min-block-size: var(--site-target-size);
+  }
 }
+/* A field shows focus with material's own border: no site outline when a click opens a select (the owner, 2026-12-22). */
+.theme-app__controls .mtrl-text-field__input:focus-visible { outline: none; }
+
 .theme-app__controls { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px 16px; padding: 16px 24px 0; }
-.theme-app__controls > .mtrl-select, .theme-app__controls > .mtrl-text-field { width: 200px; }
+.theme-app__controls > .mtrl-select { width: 200px; }
 /* The next select is 280px unless the page sets a width (the text field's min
    width). 100% fills the 200px slot on the line above and beats a `.mtrl-select` width. */
 .theme-app__controls > .mtrl-select { width: 100%; max-width: 200px; }
 .theme-app__controls > .mtrl-select[data-seeded] .mtrl-menu__item[data-id="original"] { display: none; }
-/* The name field's supporting row holds one line from the start. mtrl's row (mtrl's
-   _text-field.scss: 4px inset + body-small) is only as tall as its text, and the blank
-   helper — a whitespace-only text node, which draws no line box — is 0 px tall, so the
-   refusal message would grow the field and push the Scheme card down. A non-blank
-   character would hold the line instead, but the helper is an aria-live region: the
-   blank stays blank and the row's height is reserved here. 4px inset + 16px line. */
-.theme-app__controls > .mtrl-text-field:not(.mtrl-select) > .mtrl-text-field__supporting { min-height: 20px; }
 .theme-app[data-dropping] .theme-app__content { outline: 2px dashed var(--mtrl-sys-color-primary); outline-offset: -8px; border-radius: 16px; }
 .theme-app__content { display: grid; gap: 20px; padding: 20px 24px 48px; }
 .theme-app__heading { margin: 12px 0 4px; font: 500 16px/24px var(--mtrl-ref-typeface-brand); letter-spacing: 0.15px; }
@@ -86,7 +91,7 @@
   .md3-scheme-card { padding: 14px; }
   .md3-palette__tone { height: 40px; font-size: 9px; letter-spacing: -0.3px; }
   .theme-app__controls { padding: 12px 12px 0; }
-  .theme-app__controls > .mtrl-select, .theme-app__controls > .mtrl-text-field { width: auto; flex: 1 1 150px; min-width: 0; }
+  .theme-app__controls > .mtrl-select { width: auto; flex: 1 1 150px; min-width: 0; }
   .theme-app__controls > .mtrl-select { max-width: none; }
 }
 

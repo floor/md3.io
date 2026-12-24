@@ -15,7 +15,8 @@ import { elementMeta } from '../src/server/elements-meta';
 const get = (path: string, method = 'GET') => handleRequest(new Request(`http://localhost${path}`, { method }));
 describe('site routes and documentation', () => {
   test('landing, catalog, playground, and docs render', async () => {
-    for (const path of ['/', '/components/', '/develop/', ...componentSlugs.flatMap(slug => [`/components/${slug}/`, `/preview/${slug}/`])]) {
+    // The scaffold's component page moved to Core (2026-12-22); its preview stays.
+    for (const path of ['/', '/components/', '/core/', ...componentSlugs.flatMap(slug => [...slug === 'scaffold' ? [] : [`/components/${slug}/`], `/preview/${slug}/`])]) {
       const response = await get(path);
       expect(response.status).toBe(200);
       expect(await response.text()).toContain('<!doctype html>');
@@ -24,7 +25,7 @@ describe('site routes and documentation', () => {
   test('the header is the logo and the navigation: no section crumb, no brand dot', async () => {
     // The "/ <section>" after the logo and the dot after "material" are gone; the page's
     // eyebrow and the sidebar's label still name the section. The logo link keeps a name.
-    for (const path of ['/develop/', '/get-started/installation/', '/components/button/']) {
+    for (const path of ['/core/', '/get-started/installation/', '/components/button/']) {
       const html = await (await get(path)).text();
       expect(html.match(/<m-top-app-bar [^>]*class="([^"]*)"/)?.[1], path).toBe('header');
       expect(html, path).not.toContain('header__sep');
@@ -735,7 +736,10 @@ test('scripts and stylesheets are the hashed files from the manifest', async () 
   // (link mode), from a folder named for its content; the page's own sheet is
   // still the one bundle.
   const elementSheets = (href: string) => ELEMENT_CSS.test(href);
-  const sheets = [...page.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(match => match[1]!);
+  // Without scripts the default theme's sheet is linked from a noscript (base.eta): it is not one of the page's sheets.
+  const noscript = [...page.matchAll(/<noscript><link rel="stylesheet" href="([^"]+)"/g)].map(match => match[1]!);
+  expect(noscript).toEqual([manifest['/dist/material/themes/baseline.css']]);
+  const sheets = [...page.replace(/<noscript>[\s\S]*?<\/noscript>/g, '').matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(match => match[1]!);
   expect(sheets.filter(href => !elementSheets(href))).toEqual([manifest['/dist/css/material-panel.css']]);
   expect(sheets.filter(elementSheets).length).toBeGreaterThan(0);
   expect(assets).toContain(manifest['/dist/site.js']);
@@ -745,7 +749,7 @@ test('scripts and stylesheets are the hashed files from the manifest', async () 
   const home = await (await get('/')).text();
   // The header's Themes button links material's element sheets from its shadow root
   // (every page); the page's own sheet is still the one bundle.
-  const homeSheets = [...home.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(match => match[1]!);
+  const homeSheets = [...home.replace(/<noscript>[\s\S]*?<\/noscript>/g, '').matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(match => match[1]!);
   expect(homeSheets.filter(href => !elementSheets(href))).toEqual([manifest['/dist/css/home.css']]);
   expect(homeSheets.filter(elementSheets).length).toBeGreaterThan(0);
   expect(home).toContain('aria-label="Search (⌘K)"');
@@ -950,7 +954,10 @@ test('hidden sections are served for review but never linked or indexed', async 
   const get = async (path: string) => (await handleRequest(new Request(`http://localhost${path}`))).text();
   const components = await get('/components/button/');
   const rail = [...components.matchAll(/class="site-nav-link__label"[^>]*>([^<]*)</g)].map(match => match[1]);
-  expect(rail).toContain('Develop');
+  // The owner, 2026-12-22: Home, Get started, Core, Styles, Components, Add-ons, Blog; Develop is no longer in the rail.
+  // The page names its destinations twice: in the header, then with Home in the navigation dialog.
+  expect(rail.slice(rail.indexOf('Home')).filter(label => label !== 'Specs')).toEqual(['Home', 'Get started', 'Core', 'Styles', 'Components', ...addonsPublic ? ['Add-ons'] : [], 'Blog']);
+  expect(rail).not.toContain('Develop');
   expect(rail).not.toContain('Documentation');
   expect(rail.includes('Add-ons')).toBe(addonsPublic);
   expect(rail).not.toContain('Showcase');

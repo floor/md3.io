@@ -279,11 +279,6 @@ body {
     padding-block: 12px;
 }
 
-/* The docked Styles preview sits above the fixed bar. */
-@media (width < 600px) {
-    #styles-preview { bottom: var(--site-nav-bar-space); }
-}
-
 @media (min-width: 600px) {
     :root { --site-nav-bar-space: 0px; }
     .site-primary-bar { display: none; }
@@ -347,6 +342,12 @@ body {
     .layout .component-list-layout.component-list-layout--detail { grid-template-columns: clamp(160px, 19vw, 256px) minmax(0, 1fr); }
     .layout .component-list-layout--detail > .component-list { grid-column: 1; grid-row: 1; }
     .layout .component-list-layout--detail > .component-page { grid-column: 2; grid-row: 1; }
+}
+/* Without scripts the section's list is its side navigation from 840px: shown in its column, open whatever the
+   disclosure's state, with no summary (site-navigation.ts does this with scripts). On a phone it stays a disclosure. */
+@media (scripting: none) and (min-width: 840px) {
+    #section-index > .section-index__toggle { display: none; }
+    #section-index::details-content { content-visibility: visible; display: contents; }
 }
 @media (scripting: enabled) and (min-width: 840px) and (hover: none) {
     #site-nav-open { display: grid; }
@@ -447,8 +448,15 @@ body {
     .layout .component-tab-layout > .component-list { display: block; grid-column: 1; grid-row: 1; }
     .layout .component-tab-layout > :not(.component-list) { grid-column: 2; }
 }
+/* A page whose section has its own list (Core) sends an empty component list: it takes no column and no space. */
+@media (scripting: none) {
+    .layout .component-tab-layout:has(> .component-list):not(:has(> .component-list > *)) { display: block; }
+    .layout .component-tab-layout > .component-list:not(:has(*)) { display: none; }
+}
+/* On a phone it follows the page, so the page comes first and the list stays a way to the next component. */
 @media (scripting: none) and (max-width: 839px) {
-    .layout .component-tab-layout > .component-list { display: block; }
+    .layout .component-tab-layout { display: flex; flex-direction: column; }
+    .layout .component-tab-layout > .component-list { display: block; order: 1; border-block-start: 1px solid var(--border); }
 }
 
 /* The preview site's switch back to stable: the floating toolbar in the bottom end

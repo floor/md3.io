@@ -23,7 +23,8 @@ test('a live named select choice survives parent synchronization and appears in 
   await sceneBrowser(async page => {
     for (const [scenario, label, value] of [['state', 'State', 'AZ'], ['diet', 'Diet', 'Vegan']]) {
       const frame = await openScene(page, 'select', scenario);
-      const field = frame.getByRole('combobox', { name: label, exact: true });
+      // From material 3.23 a required field's accessible name ends with its asterisk: the label, then optionally ' *'.
+      const field = frame.getByRole('combobox', { name: new RegExp(`^${label}(?:\\s*\\*)?$`) });
       expect(await page.locator('#configuration [name="value"] m-select-option').evaluateAll(options => options.map(option => option.getAttribute('value'))))
         .toEqual(selectValueOptions({ selectSet: scenario }).map(option => option.value));
       await frame.locator('.mtrl-select').click();

@@ -1,4 +1,4 @@
-// The part of a canvas's 2D context the flat patterns draw with (hero-m3.ts, blog-shapes.ts), written out as SVG
+// The part of a canvas's 2D context the flat patterns draw with (m3.ts, shapes.ts), written out as SVG
 // instead of pixels, so the same drawing code runs on the server and in the browser (the owner, 2026-12-19: the
 // patterns rendered on the server). Each fill is one element, in the order drawn; arcs and ellipses are cubic
 // curves; a transform is applied to the points, which an affine map keeps exact for lines and curves.
@@ -24,6 +24,7 @@ export interface Pen {
   closePath(): void;
   fill(): void;
   fillRect(x: number, y: number, width: number, height: number): void;
+  roundRect(x: number, y: number, width: number, height: number, radius: number): void;
 }
 
 const TAU = Math.PI * 2;
@@ -38,8 +39,12 @@ export class SvgPen implements Pen {
   private start: Point | null = null;
   /** The path is one whole circle, nothing else: drawn as a <circle>. */
   private circle: { x: number; y: number; r: number } | null = null;
+  /** The path is one rounded rectangle, nothing else, under a map that only moves and scales: drawn as a <rect>. */
+  private rect: { x: number; y: number; width: number; height: number; r: number } | null = null;
   private parts: string[] = [];
   private lastFill = '';
+  /** The tiles the drawing repeats (repeat), each drawn once and used where it repeats. */
+  private defs: string[] = [];
 
   constructor(readonly width: number, readonly height: number) {}
 
@@ -57,7 +62,7 @@ export class SvgPen implements Pen {
     this.matrix = [a * cos + c * sin, b * cos + d * sin, c * cos - a * sin, d * cos - b * sin, e, f];
   }
 
-  beginPath() { this.d = []; this.current = null; this.start = null; this.circle = null; }
+  beginPath() { this.d = []; this.current = null; this.start = null; this.circle = null; this.rect = null; }
   moveTo(x: number, y: number) {
     const p = this.map(x, y);
     this.d.push(`M${n(p[0])} ${n(p[1])}`); this.current = this.start = [x, y]; this.circle = null;
@@ -104,6 +109,21 @@ export class SvgPen implements Pen {
     }
   }
   closePath() { if (this.current && this.start) { this.d.push('Z'); this.current = this.start; } }
+  roundRect(x: number, y: number, width: number, height: number, radius: number) {
+    const empty = !this.d.length, r = Math.min(radius, width / 2, height / 2), q = Math.PI / 2;
+    this.moveTo(x + r, y);
+    this.arc(x + width - r, y + r, r, -q, 0);
+    this.arc(x + width - r, y + height - r, r, 0, q);
+    this.arc(x + r, y + height - r, r, q, 2 * q);
+    this.arc(x + r, y + r, r, 2 * q, 3 * q);
+    this.closePath();
+    // Alone in its path and only moved and scaled the same both ways: a <rect>, a fraction of the markup.
+    const [a, b, c, d] = this.matrix;
+    if (empty && b === 0 && c === 0 && a > 0 && Math.abs(a - d) < 1e-9) {
+      const [px, py] = this.map(x, y);
+      this.rect = { x: px, y: py, width: width * a, height: height * a, r: r * a };
+    }
+  }
 
   private emit(element: string) {
     if (this.fillStyle !== this.lastFill) {
@@ -114,7 +134,8 @@ export class SvgPen implements Pen {
     this.parts.push(element);
   }
   fill() {
-    if (this.circle) this.emit(`<circle cx="${n(this.circle.x)}" cy="${n(this.circle.y)}" r="${n(this.circle.r)}"/>`);
+    if (this.rect) this.emit(`<rect x="${n(this.rect.x)}" y="${n(this.rect.y)}" width="${n(this.rect.width)}" height="${n(this.rect.height)}" rx="${n(this.rect.r)}"/>`);
+    else if (this.circle) this.emit(`<circle cx="${n(this.circle.x)}" cy="${n(this.circle.y)}" r="${n(this.circle.r)}"/>`);
     else if (this.d.length) this.emit(`<path d="${this.d.join('')}"/>`);
   }
   fillRect(x: number, y: number, width: number, height: number) {
@@ -122,14 +143,49 @@ export class SvgPen implements Pen {
     this.emit(`<path d="M${corners.map(([px, py]) => `${n(px)} ${n(py)}`).join('L')}Z"/>`);
   }
 
+  /**
+   * Fills the whole drawing with a tile, repeated: `draw` draws the tile in [0, width] × [0, height] (what crosses its
+   * edges is cut there, so a seamless tile draws its edge motifs on both sides), under the current transform. Written
+   * once as an SVG <pattern>, named by what it holds, so a page renders the same on every request.
+   */
+  repeat(width: number, height: number, draw: (pen: SvgPen) => void) {
+    const [a, b, c, d, e, f] = this.matrix;
+    const outer = { parts: this.parts, lastFill: this.lastFill, stack: this.stack, fillStyle: this.fillStyle };
+    this.parts = []; this.lastFill = ''; this.stack = []; this.matrix = [1, 0, 0, 1, 0, 0];
+    draw(this);
+    const body = this.parts.join('') + (this.lastFill ? '</g>' : '');
+    Object.assign(this, outer);
+    this.matrix = [a, b, c, d, e, f];
+    let hash = 2166136261;
+    const key = `${width}x${height}:${body}`;
+    for (let i = 0; i < key.length; i++) hash = Math.imul(hash ^ key.charCodeAt(i), 16777619);
+    const id = `mtrl-tile-${(hash >>> 0).toString(36)}`;
+    const m = (value: number) => String(Math.round(value * 1000) / 1000);
+    // The copies are not cut at the tile's edges: what one draws past them lies over the copy before, which draws the
+    // same there, so no hairline shows where two copies meet (as one does between <pattern> tiles, or cut copies, at
+    // most sizes). `draw` must draw only whole shapes past the edges, in the order the tile has them.
+    this.defs.push(`<g id="${id}">${body}</g>`);
+    // The copies that cover the drawing, found in the tile's own space (the drawing's map undone).
+    const det = a * d - b * c;
+    const corners = [[0, 0], [this.width, 0], [0, this.height], [this.width, this.height]].map(([x, y]) => [(d * (x! - e) - c * (y! - f)) / det, (a * (y! - f) - b * (x! - e)) / det] as const);
+    const xs = corners.map(([x]) => x), ys = corners.map(([, y]) => y);
+    const uses: string[] = [];
+    for (let j = Math.floor(Math.min(...ys) / height); j * height < Math.max(...ys); j++)
+      for (let i = Math.floor(Math.min(...xs) / width); i * width < Math.max(...xs); i++)
+        uses.push(`<use href="#${id}"${i ? ` x="${m(i * width)}"` : ''}${j ? ` y="${m(j * height)}"` : ''}/>`);
+    if (this.lastFill) { this.parts.push('</g>'); this.lastFill = ''; }
+    const identity = a === 1 && b === 0 && c === 0 && d === 1 && e === 0 && f === 0;
+    this.parts.push(identity ? uses.join('') : `<g transform="matrix(${[a, b, c, d, e, f].map(m).join(' ')})">${uses.join('')}</g>`);
+  }
+
   /** The drawing: an SVG that covers its tile, cut at the sides it overflows (as a background image would be). */
   svg(style = ''): string {
-    const body = this.parts.join('') + (this.lastFill ? '</g>' : '');
+    const body = (this.defs.length ? `<defs>${this.defs.join('')}</defs>` : '') + this.parts.join('') + (this.lastFill ? '</g>' : '');
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n(this.width)} ${n(this.height)}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" class="mtrl-pattern__svg"${style ? ` style="${style.replace(/"/g, '&quot;')}"` : ''}>${body}</svg>`;
   }
 }
 
-/** Zooms a pen (an SvgPen or a canvas's context) in on the centre of a width × height drawing, by `scale` ≥ 1. */
+/** Zooms a pen (an SvgPen or a canvas's context) on the centre of a width × height drawing: in above 1, out below. */
 export function zoomPen(pen: Pen, width: number, height: number, scale: number): void {
   if (scale === 1) return;
   pen.translate(width / 2, height / 2);

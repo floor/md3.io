@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import { renderMarkdown, root } from './content';
 import { SITE } from './seo';
 
-export interface BlogPost { slug: string; title: string; date: string; summary: string; kind: 'post' | 'release'; category: BlogCategory; canonical?: string; hero?: string; art?: string; author: string; role?: string; model?: string; effort?: string; file: string; source: string }
+export interface BlogPost { slug: string; title: string; date: string; summary: string; kind: 'post' | 'release'; category: BlogCategory; canonical?: string; hero?: string; art?: string; playground?: string; author: string; role?: string; model?: string; effort?: string; file: string; source: string }
 
 /** The categories (the owner, 2026-12-19): a post's `category:`, in the list's order. A release's notes are Releases. */
 export const BLOG_CATEGORIES = [['releases', 'Releases'], ['components', 'Components'], ['engineering', 'Engineering'], ['team', 'Team']] as const;
@@ -32,10 +32,12 @@ export const blogPosts: BlogPost[] = (existsSync(blogDir) ? readdirSync(blogDir)
     const { meta, body } = frontMatter(readFileSync(resolve(blogDir, name), 'utf8'));
     return {
       slug: slug!, title: meta.title ?? slug!, date: meta.date ?? fileDate!, summary: meta.summary ?? '',
-      kind: meta.kind === 'release' ? 'release' as const : 'post' as const, category: categoryOf(meta.category, meta.kind), canonical: meta.canonical, hero: meta.hero, art: meta.art, author: meta.author ?? 'md3.io', role: meta.role, model: meta.model, effort: meta.effort, file: `docs/blog/${name}`, source: body,
+      kind: meta.kind === 'release' ? 'release' as const : 'post' as const, category: categoryOf(meta.category, meta.kind), canonical: meta.canonical, hero: meta.hero, art: meta.art, playground: meta.playground, author: meta.author ?? 'md3.io', role: meta.role, model: meta.model, effort: meta.effort, file: `docs/blog/${name}`, source: body,
     };
   })
-  .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+  // The latest first (the owner, 2026-12-22): by date, then two releases of one day by version (3.22.0 before 3.21.0).
+  .sort((a, b) => b.date.localeCompare(a.date)
+    || (a.kind === 'release' && b.kind === 'release' ? b.slug.localeCompare(a.slug, 'en', { numeric: true }) : a.slug.localeCompare(b.slug)));
 
 export const blogHref = (post: Pick<BlogPost, 'slug'>) => `/blog/${post.slug}/`;
 export const blogPostAt = (path: string) => blogPosts.find(post => blogHref(post) === path);
@@ -50,12 +52,33 @@ export const blogGroups = () => BLOG_CATEGORIES.filter(([id]) => blogPosts.some(
   .map(([id, label]) => ({ id: `category-${id}`, label, items: blogPosts.filter(post => post.category === id).map(post => ({ name: post.title, href: blogHref(post), summary: post.summary, kicker: `${formatPostDate(post.date)} · ${label}`, date: post.date, hero: post.hero, art: post.art })) }));
 
 /** One section of a component's Overview (its live playground), without its heading: what a post shows beside its text. */
-function overviewSection(overview: string, key: string): string {
+/** The section's own values only, when the line names some (`connected:stacked+row`): each value is one playground block. */
+function onlyValues(chunk: string, key: string, values: string[]): string {
+  const blocks = /<div class="catalog-visual[^"]*property-stage playground[^"]*">/g;
+  let out = '', from = 0;
+  for (let match = blocks.exec(chunk); match; match = blocks.exec(chunk)) {
+    // The block's end: its <div>s balanced.
+    let depth = 0, at = match.index;
+    const tags = /<(\/?)div[\s>]/g;
+    tags.lastIndex = at;
+    for (let tag = tags.exec(chunk); tag; tag = tags.exec(chunk)) { depth += tag[1] ? -1 : 1; if (!depth) { at = tags.lastIndex; break; } }
+    const end = chunk.indexOf('>', at - 1) + 1;
+    const block = chunk.slice(match.index, end);
+    const value = new RegExp(`id="property-${key}-([a-z-]+?)(?:-set)?-code"`).exec(block)?.[1];
+    out += chunk.slice(from, match.index) + (value && !values.includes(value) ? '' : block);
+    from = blocks.lastIndex = end;
+  }
+  return out + chunk.slice(from);
+}
+
+function overviewSection(overview: string, part: string): string {
+  const [key, list] = part.split(':') as [string, string | undefined];
   const start = overview.indexOf(`<section class="property-section" aria-labelledby="property-${key}">`);
   if (start < 0) return '';
   const next = overview.indexOf('<section class="property-section" ', start + 1);
   const chunk = next < 0 ? overview.slice(start, overview.lastIndexOf('</section>') + '</section>'.length) : overview.slice(start, next);
-  return chunk.replace(/<div class="property-section__heading">[\s\S]*?<\/div><\/div>/, '');
+  const section = chunk.replace(/<div class="property-section__heading">[\s\S]*?<\/div><\/div>/, '');
+  return list ? onlyValues(section, key, list.split('+')) : section;
 }
 
 /**
@@ -66,13 +89,13 @@ function overviewSection(overview: string, key: string): string {
  */
 export function renderPost(post: BlogPost, overviewOf: (slug: string) => string | null = () => null) {
   const { html, toc } = renderMarkdown(post.source.replace(/^\s*#\s+.*\r?\n/, ''));
-  const PLAYGROUND = /<!-- playground: ([a-z-]+) ([a-z,-]+) "([^"]*)" -->\n?/;
+  const PLAYGROUND = /<!-- playground: ([a-z-]+) ([a-z,:+-]+) "([^"]*)" -->\n?/;
   const laidOut = html.replace(/(<h3[\s\S]*?)(?=<h[23][\s>]|$)/g, part => {
     const match = PLAYGROUND.exec(part);
     if (!match) return part;
     const [, slug, key, caption] = match;
     const overview = overviewOf(slug!);
-    // One section, or several in a row (`card header-icon,link`).
+    // One section, or several in a row (`card header-icon,link`), or some of a section's values (`text-field connected:stacked+row`).
     const stage = overview ? key!.split(',').map(part => overviewSection(overview, part)).join('') : '';
     const text = part.replace(PLAYGROUND, '');
     return `<div class="blog-feature"><div class="blog-feature__text">${text}</div><figure class="blog-feature__figure">${stage}<figcaption>${escapeXml(caption!)}</figcaption></figure></div>\n`;

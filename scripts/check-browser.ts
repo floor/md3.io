@@ -33,7 +33,9 @@ try {
   });
   try {
     const carousel = await cornerContext.newPage();
-    await carousel.goto(new URL('/components/carousel/', base).href);
+    // The corner is measured against one even fill: the Layers header set's rings (header-sets.ts), whatever the
+    // site's default set draws.
+    await carousel.goto(new URL('/components/carousel/?headers=layers', base).href);
     await carousel.evaluate(() => document.fonts.ready.then(() => undefined));
     const hero = carousel.locator('.component-hero__visual');
     await hero.locator('.mtrl-pattern__waves').waitFor();
@@ -411,7 +413,7 @@ try {
     { name: 'home', path: '' },
     { name: 'playground', path: 'components/button/playground/' },
     { name: 'catalog', path: 'components/' },
-    { name: 'docs', path: 'develop/frameworks/' },
+    { name: 'docs', path: 'core/frameworks/' },
     { name: 'styles', path: 'styles/' },
     { name: 'colour-lab', path: 'styles/color-lab/' },
     { name: 'themes', path: 'styles/themes/' },
@@ -490,19 +492,19 @@ try {
 
   await page.goto(`${base}components/button/playground/`);
   await page.setViewportSize({ width: 599, height: 900 });
-  await bar.getByRole('link', { name: 'Develop', exact: true }).focus();
+  await bar.getByRole('link', { name: 'Core', exact: true }).focus();
   await page.setViewportSize({ width: 600, height: 900 });
   // The rail's links live in m-navigation-rail's shadow root: follow focus into it.
   await page.waitForFunction(() => {
     let active = document.activeElement;
     while (active?.shadowRoot?.activeElement) active = active.shadowRoot.activeElement;
-    return !!active?.closest('a[href="/develop/"]') && !!document.getElementById('site-primary-rail')?.contains((active.getRootNode() as ShadowRoot).host ?? active);
+    return !!active?.closest('a[href="/core/"]') && !!document.getElementById('site-primary-rail')?.contains((active.getRootNode() as ShadowRoot).host ?? active);
   });
   await page.setViewportSize({ width: 599, height: 900 });
-  await page.waitForFunction(() => document.activeElement === document.querySelector('#site-primary-bar a[href="/develop/"]'));
+  await page.waitForFunction(() => document.activeElement === document.querySelector('#site-primary-bar a[href="/core/"]'));
 
   await page.setViewportSize({ width: 1200, height: 900 });
-  await page.goto(`${base}develop/frameworks/react/`);
+  await page.goto(`${base}core/frameworks/react/`);
   const tocLink = page.locator('.doc-toc a[href^="#"]:visible').first();
   const headingId = (await tocLink.getAttribute('href'))!.slice(1);
   await tocLink.focus();
@@ -666,8 +668,8 @@ try {
   await switchView(true);
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Mobile code view overflows the page');
   await page.screenshot({ animations: 'disabled', path: `${output}/button-code-mobile.png`, fullPage: true });
-  await page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Develop', exact: true }).click();
-  await page.getByRole('heading', { name: 'Develop', exact: true }).waitFor();
+  await page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Core', exact: true }).click();
+  await page.getByRole('heading', { name: 'Core', exact: true }).waitFor();
   await page.goto(base);
   await page.screenshot({ animations: 'disabled', path: `${output}/home-mobile.png`, fullPage: true });
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Mobile landing overflows');

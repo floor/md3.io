@@ -48,6 +48,8 @@ export interface PlaygroundGroupSpec {
   quads?: boolean;
   /** One value: no number, no legend. */
   single?: boolean;
+  /** Each value its own playground with no number or legend: each names itself (the scaffold's layouts). */
+  plain?: boolean;
   /** Kept in the file but not shown, while it is reworked. */
   hidden?: boolean;
 }
@@ -60,6 +62,8 @@ export interface PlaygroundPageSpec {
   hero?: PlaygroundValueSpec;
   /** At a glance's figure, as a playground. */
   glance?: PlaygroundValueSpec;
+  /** A blog post's header figure, as a playground, by name (front matter `playground: <component> <name>`). */
+  posts?: Record<string, PlaygroundValueSpec>;
 }
 
 const CORNERS: readonly PlaygroundCorner[] = ['top-start', 'top-end', 'bottom-start', 'bottom-end'];
@@ -126,6 +130,7 @@ export function validatePlaygroundPage(spec: unknown): string[] {
     if (group.single && group.values.length !== 1) errors.push(`${at}.single: one value only`);
   });
   for (const key of ['hero', 'glance'] as const) if (spec[key] !== undefined) checkValue(spec[key], key, errors);
+  for (const [name, value] of Object.entries(spec.posts ?? {})) checkValue(value, `posts.${name}`, errors);
   return errors;
 }
 

@@ -28,7 +28,7 @@ try {
    const page=await context.newPage();page.on('pageerror',error=>allErrors.push(error.message));
    // Scripts held back: the diagram is plain markup and CSS, so its first frame is its last.
    await page.route(/\/dist\/.*\.js(?:\?|$)/,async route=>{await new Promise(resolve=>setTimeout(resolve,1800));await route.continue().catch(()=>{});});
-   await page.goto(base+'/develop/architecture/',{waitUntil:'domcontentloaded'});
+   await page.goto(base+'/core/architecture/',{waitUntil:'domcontentloaded'});
    const early=await page.evaluate(measure);
    await page.waitForLoadState('load');await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(800);
    const layout=await page.evaluate(measure);
@@ -46,8 +46,8 @@ try {
   }finally{await context.close();}
  }
  const noScripts=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:1000}});
- try{const p=await noScripts.newPage();await p.goto(base+'/develop/architecture/');const f=p.locator('figure.layer-stack');for(const card of [...spec.flow,spec.aside]){await f.getByText(card.text,{exact:true}).waitFor({state:'visible'});for(const path of card.paths)await f.getByText(path,{exact:true}).waitFor({state:'visible'});}console.log('PASS scripts disabled: every layer word and import visible.');}finally{await noScripts.close();}
- for(const slug of ['develop/architecture','styles/theming']){
+ try{const p=await noScripts.newPage();await p.goto(base+'/core/architecture/');const f=p.locator('figure.layer-stack');for(const card of [...spec.flow,spec.aside]){await f.getByText(card.text,{exact:true}).waitFor({state:'visible'});for(const path of card.paths)await f.getByText(path,{exact:true}).waitFor({state:'visible'});}console.log('PASS scripts disabled: every layer word and import visible.');}finally{await noScripts.close();}
+ for(const slug of ['core/architecture','styles/custom-properties']){
   const c=await browser.newContext();const p=await c.newPage();const urls:string[]=[];p.on('request',request=>urls.push(new URL(request.url()).pathname));
   await p.goto(`${base}/${slug}/`);await p.waitForLoadState('load');await c.close();
   assert(!urls.some(url=>/docs-figures|\/dist\/catalog\./.test(url)),`${slug}: no figure stylesheet, no catalog`);

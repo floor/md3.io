@@ -15,9 +15,9 @@
 //   data-colors="colorful" with data-palette="violet|chartreuse|coral|pink": a fixed set of bold colours (COLORFUL),
 //                          the same whatever the theme
 import type { MaterialShapeName } from 'material/core/shapes';
-import { traceShape } from './blog-shapes';
-import { patternScale, source } from './hero-waves';
-import { SvgPen, zoomPen, type Pen } from '../styles/svg-pen';
+import { traceShape } from './shapes';
+import { patternScale, source } from './waves';
+import { SvgPen, zoomPen, type Pen } from './pen';
 import { watchTheme } from '../theme/theme-watch';
 
 export const M3_SCENES = ['meet', 'arrows', 'flow', 'focus', 'collage', 'pods', 'stroke', 'nest', 'cluster', 'splash', 'spine', 'bloom', 'valley', 'drop', 'split', 'beads'] as const;
@@ -26,7 +26,7 @@ type Palette = readonly [string, string, string, string, string, string];
 // field, main form, accent, dark form, and two more for the scenes with many forms (collage). The fixed roles keep
 // their tone in light and dark, so a palette's contrasts hold in both; the role after | stands in for a style that
 // has no fixed roles (md2).
-const PALETTES: Record<string, Palette> = {
+export const PALETTES: Record<string, Palette> = {
   a: ['on-primary-fixed-variant|primary', 'tertiary-fixed|tertiary-container', 'secondary-fixed|secondary-container', 'on-primary-fixed|on-primary-container', 'tertiary-fixed-dim|tertiary', 'primary-fixed-dim|inverse-primary'],
   b: ['tertiary-fixed|tertiary-container', 'on-primary-fixed-variant|primary', 'primary-fixed-dim|inverse-primary', 'on-tertiary-fixed|on-tertiary-container', 'secondary-fixed-dim|secondary', 'primary-fixed|primary-container'],
   c: ['on-secondary-fixed|inverse-surface', 'primary-fixed|primary-container', 'tertiary-fixed-dim|tertiary', 'primary-fixed-dim|inverse-primary', 'tertiary-fixed|tertiary-container', 'secondary-fixed-dim|secondary'],
@@ -44,7 +44,7 @@ export const COLORFUL: Record<string, Palette> = {
 };
 const FIELD = 0, MAIN = 1, ACCENT = 2, DARK = 3, EXTRA = 4, EXTRA2 = 5;
 // A fixed role's mirror tone for a light page: 30 ↔ 90, 10 → 80, 80 → the role itself (40 on a light page).
-const mirror = (name: string) => {
+export const mirror = (name: string) => {
   const [, on, hue, end] = /^(on-)?(\w+)-fixed(-variant|-dim)?$/.exec(name) ?? [];
   if (!hue) return name;
   if (on) return end === '-variant' ? `${hue}-fixed` : `${hue}-fixed-dim`;
@@ -53,7 +53,7 @@ const mirror = (name: string) => {
 // A palette place's colour, as CSS: the fixed role on a dark page, its mirror tone on a light one, chosen by
 // --mtrl-pattern-light (1 under data-theme-mode="light", 0 otherwise; site.css), so the drawing follows the mode, a
 // playground block's own mode too, with no script. The role after | stands in where the first is not defined.
-const roleColour = (names: string) => {
+export const roleColour = (names: string) => {
   const [first, fallback] = names.split('|') as [string, string | undefined];
   const of = (name: string) => `var(--mtrl-sys-color-${name}${fallback ? `, var(--mtrl-sys-color-${fallback})` : ''})`;
   const dark = of(first), light = of(mirror(first));
@@ -451,7 +451,7 @@ export function m3Svg(read: (name: string) => string | undefined, width: number,
 }
 
 // How light a colour is, 0 to 1, read through the canvas so any CSS colour works.
-const luminance = (context: CanvasRenderingContext2D, colour: string): number => {
+export const luminance = (context: CanvasRenderingContext2D, colour: string): number => {
   context.fillStyle = '#000';
   context.fillStyle = colour || '#000';
   const hex = /^#([0-9a-f]{6})$/i.exec(context.fillStyle as string)?.[1];
@@ -467,7 +467,7 @@ const luminance = (context: CanvasRenderingContext2D, colour: string): number =>
  */
 export function drawM3(tile: HTMLElement, read: (name: string) => string | undefined): () => void {
   const canvas = document.createElement('canvas');
-  canvas.className = 'blog-shapes';
+  canvas.className = 'pattern-canvas';
   canvas.setAttribute('aria-hidden', 'true');
   tile.prepend(canvas);
   const context = canvas.getContext('2d');

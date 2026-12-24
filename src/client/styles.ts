@@ -1,7 +1,7 @@
-// The Styles pages: copy buttons, the Color page's theme and mode, the Typography
-// page's sample text and the overview's summary; the Shape page has its own module. Values
+// The Styles pages: copy buttons, the Color page's theme and mode and the
+// overview's summary; the Shape page has its own module. Values
 // come from the JSON the server embeds, read from mtrl's CSS; theme changes go
-// through the store (theme-store.ts), which the preview and the export follow.
+// through the store (theme-store.ts), which the export follows.
 import { AA_TEXT, contrastRatio, pairOf } from '../shared/color';
 import { themeBase, themeStore } from './theme/theme-store';
 import { announce, changes, copy, themeName } from './styles/styles-panel';
@@ -75,18 +75,6 @@ registerPage('styles', (content, life) => {
     }));
     life.events(themeSelect).addEventListener('change', () => themeStore.set({ base: themeSelect.value }));
     for (const input of modeInputs) life.events(input).addEventListener('change', () => themeStore.set({ mode: input.value === 'dark' ? 'dark' : 'light' }));
-  }
-
-  // ─── Typography ─────────────────────────────────────────────────────
-
-  const sampleInput = content.querySelector<HTMLInputElement>('#type-sample');
-  if (sampleInput) {
-    const samples = [...content.querySelectorAll<HTMLElement>('.type-sample')];
-    const fallback = sampleInput.defaultValue;
-    life.events(sampleInput).addEventListener('input', () => {
-      const text = sampleInput.value.trim() ? sampleInput.value : fallback;
-      for (const sample of samples) sample.textContent = text;
-    });
   }
 
   // ─── Overview: what you changed ─────────────────────────────────────

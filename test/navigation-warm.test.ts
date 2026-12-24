@@ -100,7 +100,7 @@ describe('navigation warm-up cache', () => {
       onReady: entry => ready.push(entry.url),
     });
 
-    const url = new URL('https://md3.io/develop/');
+    const url = new URL('https://md3.io/core/');
     cache.warm(url);
     cache.abort(url);
     expect(cache.size()).toBe(0);
@@ -116,7 +116,7 @@ describe('navigation warm-up cache', () => {
     // Third attempt succeeds.
     const ok = await cache.warm(url);
     expect(ok.html).toBe('<html>ok</html>');
-    expect(ready).toEqual(['https://md3.io/develop/']);
+    expect(ready).toEqual(['https://md3.io/core/']);
     void rejectFirst;
   });
 

@@ -18,11 +18,11 @@
   "parts": {
     "field": {
       "role": "textbox",
-      "name": "Bio"
+      "name": "Bio*"
     },
     "typed": {
       "role": "textbox",
-      "name": "Bio",
+      "name": "Bio*",
       "reach": {
         "from": "field",
         "press": [
@@ -207,7 +207,7 @@
       {
         "name": "error field tree",
         "root": "field",
-        "tree": "- textbox \"Bio\" [invalid]:\n  - /placeholder: \" \"\n  - text: Hi"
+        "tree": "- textbox \"Bio*\" [invalid]:\n  - /placeholder: \" \"\n  - text: Hi"
       },
       {
         "name": "trailing action tree",

@@ -1,0 +1,28 @@
+<%/* What a Styles page with theme controls shares: the theme store's base values (src/client/theme/theme-store.ts),
+   the status line copy and reset announce to, and, where it.exportTheme, the Export theme dialog
+   (src/client/styles/styles-panel.ts). */%>
+<% if (it.exportTheme) { %><dialog class="styles-export" id="styles-export" aria-labelledby="styles-export-title">
+  <div class="styles-export__panel">
+    <header class="styles-export__head">
+      <h2 id="styles-export-title">Export theme</h2>
+      <button type="button" class="ui-btn styles-export__close" id="styles-export-close">Close</button>
+    </header>
+    <p class="styles-export__summary" id="styles-export-summary"></p>
+    <section aria-labelledby="styles-export-css-title">
+      <div class="styles-export__row"><h3 id="styles-export-css-title">CSS</h3>
+        <span class="styles-export__actions"><button type="button" class="ui-btn" id="styles-export-copy">Copy CSS</button><button type="button" class="ui-btn" id="styles-export-download">Download mtrl-theme.css</button></span></div>
+      <pre class="styles-export__css" tabindex="0" aria-label="Theme CSS"><code id="styles-export-css"></code></pre>
+      <p class="styles-export__hint">The same file for web components, React, Vue, Svelte, Solid and the factories: custom properties reach into every component, shadow roots included.</p>
+    </section>
+    <section aria-labelledby="styles-export-link-title">
+      <div class="styles-export__row"><h3 id="styles-export-link-title">Share link</h3><button type="button" class="ui-btn" id="styles-export-copy-link">Copy link</button></div>
+      <input class="ui-input styles-export__link" id="styles-export-link" type="text" readonly aria-labelledby="styles-export-link-title" />
+    </section>
+    <section aria-labelledby="styles-export-reset-title">
+      <div class="styles-export__row"><h3 id="styles-export-reset-title">Reset</h3>
+        <span class="styles-export__actions" id="styles-export-resets"><button type="button" class="ui-btn ui-btn--danger" data-theme-reset="">Reset everything</button></span></div>
+    </section>
+  </div>
+</dialog><% } %>
+<span class="styles-status sr-only" id="styles-status" role="status" aria-live="polite"></span>
+<script type="application/json" id="theme-base"><%~ JSON.stringify(it.themeBase).replaceAll('<', '\\u003c') %></script>

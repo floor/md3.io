@@ -41,19 +41,54 @@ describe('published URLs', () => {
       expect((await at(to)).status, `${path} -> ${to}`).toBe(200);
     }
     for (const [from, to] of [
-      ['/docs/', '/develop/'], ['/docs/theming/?x=1', '/styles/theming/?x=1'], ['/docs/stylesheets/', '/develop/stylesheets/'],
+      ['/docs/', '/core/'], ['/docs/theming/?x=1', '/styles/custom-properties/?x=1'], ['/docs/stylesheets/', '/styles/stylesheets/'],
       ['/docs/getting-started/', '/get-started/installation/'], ['/docs/why-material/', '/why/'],
-      ['/docs/components/getting-started/', '/get-started/installation/'], ['/docs/frameworks/?framework=html&x=1', '/develop/web-components/?x=1'],
-      ['/docs/components/drawer/', '/components/navigation-drawer/develop/'], ['/docs/theming.md', '/styles/theming.md'],
+      ['/docs/components/getting-started/', '/get-started/installation/'], ['/docs/frameworks/?framework=html&x=1', '/core/architecture/web-components/?x=1'],
+      ['/docs/components/drawer/', '/components/navigation-drawer/develop/'], ['/docs/theming.md', '/styles/custom-properties.md'],
     ]) expect((await at(from!)).headers.get('Location'), from).toBe(to!);
+    // Develop left the rail for Core and Get started (2026-12-22); Theming went back to Styles, the framework guides
+    // from Get started to Core's Frameworks, and Specs to Core's Design tokens (2026-12-23): each old address moves
+    // once, query kept, a Markdown twin to its twin.
+    for (const [from, to] of [
+      // Theming was renamed Custom properties (the owner, 2026-12-23): its addresses of both sections answer 301 to it.
+      ['/styles/theming/', '/styles/custom-properties/'], ['/styles/theming/?x=1', '/styles/custom-properties/?x=1'], ['/styles/theming.md', '/styles/custom-properties.md'],
+      ['/core/theming/', '/styles/custom-properties/'], ['/core/theming/?x=1', '/styles/custom-properties/?x=1'], ['/core/theming.md', '/styles/custom-properties.md'],
+      ['/get-started/frameworks/', '/core/frameworks/'], ['/get-started/frameworks/react/', '/core/frameworks/react/'],
+      ['/get-started/frameworks/?framework=vue', '/core/frameworks/vue/'], ['/get-started/frameworks/solid.md', '/core/frameworks/solid.md'],
+      ['/get-started/frameworks.md', '/core/frameworks.md'],
+      // Styling's two guides went to Styles' CSS group (the owner, 2026-12-23).
+      ['/get-started/stylesheets/', '/styles/stylesheets/'], ['/get-started/stylesheets/?x=1', '/styles/stylesheets/?x=1'],
+      ['/get-started/tailwind/', '/styles/tailwind/'], ['/get-started/tailwind.md', '/styles/tailwind.md'], ['/get-started/stylesheets.md', '/styles/stylesheets.md'],
+      ['/develop/', '/core/'], ['/develop/theming/', '/styles/custom-properties/'], ['/develop/architecture/', '/core/architecture/'],
+      ['/develop/factory/', '/core/architecture/factory/'], ['/develop/web-components/?x=1', '/core/architecture/web-components/?x=1'],
+      ['/develop/server-rendering.md', '/core/architecture/server-rendering.md'], ['/develop/scaffold/', '/core/layout/scaffold/'],
+      ['/develop/frameworks/', '/core/frameworks/'], ['/develop/frameworks/react/', '/core/frameworks/react/'],
+      ['/develop/frameworks/?framework=vue', '/core/frameworks/vue/'], ['/develop/stylesheets/', '/styles/stylesheets/'],
+      ['/develop/bundle-size.md', '/get-started/bundle-size.md'], ['/develop/upgrading/', '/get-started/upgrading/'],
+      ['/components/scaffold/', '/core/layout/scaffold/'], ['/components/scaffold/develop.md', '/core/layout/scaffold.md'],
+    ]) {
+      const moved = await at(from!);
+      expect(moved.status, from).toBe(301);
+      expect(moved.headers.get('Location'), from).toBe(to!);
+      expect((await at(to!)).status, to).toBe(200);
+    }
+    // Specs (dev-only) became Design tokens: its pages answer 301 wherever they are served.
+    for (const [from, to] of [['/specs/', '/core/design-tokens/'], ['/specs/matrix/?x=1', '/core/design-tokens/reference/?x=1'], ['/conformance/matrix/', '/core/design-tokens/reference/'], ['/specs/coverage/', '/core/design-tokens/coverage/'], ['/conformance/', '/core/design-tokens/']]) {
+      const moved = await at(from!);
+      expect(moved.status, from).toBe(301);
+      expect(moved.headers.get('Location'), from).toBe(to!);
+    }
     for (const path of ['/docs/missing/', '/docs/constructor/', '/docs/components/constructor/', '/docs/frameworks/missing/']) expect((await at(path)).status, path).toBe(404);
   }, 30_000);
 
-  test('a link to a section of a public Styles page stays a link', async () => {
-    expect(isHiddenPath('/styles/theming/#dark-mode')).toBe(false);
-    expect(isHiddenPath('/styles/theming/?x=1#dark-mode')).toBe(false);
+  test('a link to a section of a moved or public page stays a link', async () => {
+    // Custom properties (once Theming) and the other CSS guides are published Styles pages, while Styles' review pages stay hidden.
+    expect(isHiddenPath('/styles/custom-properties/#dark-mode')).toBe(false);
+    expect(isHiddenPath('/styles/custom-properties/?x=1#dark-mode')).toBe(false);
+    expect(isHiddenPath('/styles/stylesheets/')).toBe(false);
+    expect(isHiddenPath('/styles/tailwind/#dark-mode')).toBe(false);
     expect(isHiddenPath('/styles/color/#primary')).toBe(true);
-    expect(await (await handleRequest(new Request('http://localhost/develop/tailwind/'))).text()).toContain('href="/styles/theming/#dark-mode"');
+    expect(await (await handleRequest(new Request('http://localhost/styles/tailwind/'))).text()).toContain('href="/styles/custom-properties/#dark-mode"');
   });
 
   test('every sitemap path is in the list', () => {

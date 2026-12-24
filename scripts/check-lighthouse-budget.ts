@@ -267,7 +267,7 @@ function findNode(details: unknown): Record<string, unknown> | null {
 }
 
 export function budgetPages(listed: string[]): string[] {
-  const sections = ['/', '/components/', '/get-started/', '/develop/', '/styles/'];
+  const sections = ['/', '/components/', '/get-started/', '/core/', '/styles/'];
   for (const path of sections) if (!listed.includes(path)) throw new Error(`${path} is not in the sitemap`);
   return [...sections, ...listed.filter(path => /^\/components\/[a-z0-9-]+\/$/.test(path))];
 }

@@ -48,7 +48,7 @@ utilities reach. A utility on the element styles its host, so it can place it:
 <m-button class="mt-4">Save</m-button>
 ```
 
-To change how the component looks, set its custom properties or its tokens ([Theming](theming.md)).
+To change how the component looks, set its custom properties or its tokens ([Custom properties](custom-properties.md)).
 
 ## Tokens as utilities
 
@@ -86,7 +86,7 @@ leaves Tailwind's own `rounded-xl` as it is.
 ## Dark mode
 
 Tailwind's `dark:` follows the system. material's themes follow `data-theme-mode`, and the baseline follows the system
-when no theme is set ([Dark mode](theming.md#dark-mode)). This variant follows both:
+when no theme is set ([Dark mode](custom-properties.md#dark-mode)). This variant follows both:
 
 ```css
 @custom-variant dark {
@@ -102,5 +102,5 @@ The color utilities above need no `dark:`: their roles change with the mode.
 ## Sass
 
 Tailwind CSS 4 [is not designed to be used with CSS preprocessors](https://tailwindcss.com/docs/compatibility). Compile
-material's Sass ([configuration](theming.md#sass-configuration)) to a stylesheet of its own, and import it beside
+material's Sass ([configuration](custom-properties.md#sass-configuration)) to a stylesheet of its own, and import it beside
 `app.css`.

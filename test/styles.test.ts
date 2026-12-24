@@ -25,12 +25,16 @@ describe('Styles pages', () => {
       expect(html).not.toContain('/styles/roboto.css');
       // mtrl's base.css would restyle the site: the Styles pages never load it.
       expect(html).not.toContain('material/styles/base.css');
-      // Every Styles page has the live preview, the export panel and one status region.
-      expect(html).toContain('<iframe src="/styles/frame/"');
-      expect(html).toContain('id="styles-export"');
-      expect(html.match(/id="styles-status"/g)?.length).toBe(1);
-      const base = JSON.parse(/<script type="application\/json" id="theme-base">([\s\S]*?)<\/script>/.exec(html)![1]!);
-      expect(base).toEqual(JSON.parse(JSON.stringify(themeBase)));
+      // The live preview and its frame are gone (the owner, 2026-12-22).
+      expect(html).not.toContain('id="styles-preview"');
+      expect(html).not.toContain('/styles/frame/');
+      // A page with theme controls has the store's base values and one status region; the workbench, the export.
+      if (path !== '/styles/typography/') {
+        expect(html.match(/id="styles-status"/g)?.length).toBe(1);
+        const base = JSON.parse(/<script type="application\/json" id="theme-base">([\s\S]*?)<\/script>/.exec(html)![1]!);
+        expect(base).toEqual(JSON.parse(JSON.stringify(themeBase)));
+      }
+      expect(html.includes('id="styles-export"')).toBe(path === '/styles/workbench/');
     });
   }
   test('the overview lists the coming pages as disabled cards, and Shape as a page', async () => {
@@ -79,18 +83,16 @@ describe('Styles pages', () => {
       expect(typeof (shapes as Record<string, unknown>)[shapeExport(name)]).toBe('function');
       expect(library).toContain(`<code>${shapeExport(name)}()</code>`);
     }
+    // In use: shows both the tree-shaking polygonClip(shapeArch()) form and shapeClip('arch').
+    expect(library).toContain('<code>polygonClip(shapeArch())</code>');
+    expect(library).toContain("<code>shapeClip('arch')</code>");
+    expect(library).toContain(`style="clip-path:${shapes.polygonClip(shapes.shapeArch())}"`);
   });
   test('every component shown under a step reads that step in its material stylesheet', () => {
     for (const { step, component } of STEP_COMPONENTS) expect(shapeUsage[step]).toContain(component);
   });
-  test('the preview frame is real mtrl, isolated and not indexed', async () => {
-    const response = await get('/styles/frame/');
-    expect(response.status).toBe(200);
-    expect(response.headers.get('X-Robots-Tag')).toBe('noindex');
-    const html = await response.text();
-    expect(html).toMatch(/\/dist\/material\/styles\/base\.[a-f0-9]{10}\.css/);
-    for (const style of ['card', 'dialog', 'button', 'chips', 'text-field', 'checkbox']) expect(html).toMatch(new RegExp(`/dist/material/styles/${style}\\.[a-f0-9]{10}\\.css`));
-    expect(html).toMatch(/\/dist\/styles-frame\.[a-f0-9]{10}\.js/);
+  test('the preview frame is gone', async () => {
+    expect((await get('/styles/frame/')).status).toBe(404);
   });
   test('the shape page is in the sitemap and the sidebar', async () => {
     expect((await (await get('/sitemap.xml')).text()).includes('<loc>https://md3.io/styles/shape/</loc>')).toBe(stylesPublic);
@@ -110,12 +112,14 @@ describe('Styles pages', () => {
     expect(json).not.toContain('<');
     expect(html).toContain('data-copy="var(--mtrl-sys-color-primary-container)"');
   });
-  test('the typography page shows all 15 roles with copyable class and variable', async () => {
+  test('the typography page: the 15 roles and the font weights as material cards, in the document layout', async () => {
     const html = await (await get('/styles/typography/')).text();
-    expect(html.match(/class="type-card" data-role=/g)?.length).toBe(15);
-    expect(html).toContain('data-copy="mtrl-display-large"');
-    // Where mtrl uses a role, read from its component styles, linked to the playground
-    expect(html).toMatch(/data-role="label-large"[\s\S]*?Used by [^<]*<a href="\/components\/button\/">Buttons<\/a>/);
-    expect(html).toContain('data-copy="mtrl-font-bold"');
+    expect(html).toContain('class="page-hero page-hero--small"');
+    expect(html.match(/<m-card[^>]*class="type-card"/g)?.length).toBe(15 + (html.match(/<code>\.mtrl-font-/g)?.length ?? 0));
+    expect(html).toContain('<code>.mtrl-display-large</code>');
+    // Where mtrl uses a role, read from its component styles, linked to the component
+    expect(html).toMatch(/<h3>Label large<\/h3>[\s\S]*?Used by [^<]*<a href="\/components\/button\/">Buttons<\/a>/);
+    expect(html).toContain('<code>.mtrl-font-bold</code>');
+    for (const id of ['display-headline-and-title', 'body-and-label', 'font-weights']) expect(html).toContain(`href="#${id}"`);
   });
 });

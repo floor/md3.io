@@ -1,10 +1,9 @@
-// The Themes app's download, unit-tested: the menu's items, the files it writes and the
-// Theme name field the file is named for. scripts/check-styles.ts runs the same flows in a
+// The Themes app's download, unit-tested: the menu's items and the files it writes, named
+// custom (Themes has no name field). scripts/check-styles.ts runs the same flows in a
 // browser.
 import { describe, expect, test } from 'bun:test';
-import createTextField from 'material/components/text-field';
 import { layout } from '../src/client/theme-app/config/layout';
-import { FORMAT_ITEMS, nameSupportingText, themeFile } from '../src/client/theme-app/features/withDownload';
+import { FORMAT_ITEMS, themeFile } from '../src/client/theme-app/features/withDownload';
 import type { ThemeData } from '../src/client/theme-app/features/withThemeSource';
 import { THEME_ROLES } from '../src/shared/theme-engine';
 
@@ -37,18 +36,11 @@ describe('theme download', () => {
     expect(themeFile('css', desert, ROLES, 'desert').name).toBe('mtrl-theme-custom.css');
     expect(themeFile('json', desert, ROLES, 'Desert').text).toContain('"name": "custom"');
   });
-  test('the controls hold the Theme name field: outlined, compact, on custom, its supporting row reserved', () => {
+  test('the controls hold no Theme name field: the download is named custom (the owner, 2026-12-22)', () => {
     const controls = layout({ themes: [{ name: 'desert', label: 'Desert' }], roles: [], selected: 'desert' })
       .find(entry => Array.isArray(entry) && entry[0] === 'controls') as unknown[] | undefined;
-    const field = (controls ?? []).find(child => Array.isArray(child) && child[1] === 'name') as unknown[] | undefined;
-    expect(field?.[0]).toBe(createTextField);
-    expect(field?.[2]).toEqual({ variant: 'outlined', density: 'compact', label: 'Theme name', value: 'custom', supportingText: ' ' });
-  });
-  test('a refused name says so in the field; any other keeps its row a reserved blank', () => {
-    expect(nameSupportingText('desert')).toBe('Built-in name: taken');
-    expect(nameSupportingText('My Theme')).toBe(' ');
-    expect(nameSupportingText('')).toBe(' ');
-    expect(nameSupportingText(undefined)).toBe(' ');
+    expect((controls ?? []).some(child => Array.isArray(child) && child[1] === 'name')).toBe(false);
+    expect(themeFile('css', desert, ROLES).name).toBe('mtrl-theme-custom.css');
   });
   test('the CSS header says what the theme was generated from: seed, variant and contrast', () => {
     const css = themeFile('css', desert, ROLES, 'custom');

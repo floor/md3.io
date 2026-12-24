@@ -1,14 +1,13 @@
 import { renderElement } from 'material/ssr';
 import { treeShaking } from './sizes';
 import { components, componentSlugs } from '../shared/components';
-import { frameworkCards, ownApiCards, escapeHTML, PACKAGE_MANAGERS, installSpecifier } from './content';
+import { docHref, frameworkCards, ownApiCards, escapeHTML, PACKAGE_MANAGERS, installSpecifier } from './content';
 import { mtrlVersion } from './tokens';
 import { renderStyles } from './playground-panel';
 import { shapePath } from '../shared/shape-library';
-import { WAVES_DEFAULTS, wavesMarkup, type WavesShape } from '../client/site/hero-waves';
+import { WAVES_DEFAULTS, wavesMarkup, type WavesShape } from '../client/patterns/waves';
 
 export const GET_STARTED_HREF = '/get-started/';
-export const START_GUIDES = ['installation'];
 const shaking = treeShaking(Object.fromEntries(componentSlugs.map(slug => [slug, components[slug].name])), []);
 const card = (name: string, href: string, summary: string) => ({ name, href, summary });
 const guideCard = ({ name, href }: { name: string; href: string }) => card(name, href, name === 'Factory' ? 'Imports, rendering and events with JavaScript factories.' : name === 'Web Components' ? 'Imports, rendering and events with custom elements.' : `Imports, rendering and events in ${name}.`);
@@ -16,20 +15,21 @@ const guideCard = ({ name, href }: { name: string; href: string }) => card(name,
 export const getStartedSections = [
   { id: 'install', title: 'Install', shape: 'dunes', mark: 'pixelTriangle', icon: 'download', href: '#install',
     summary: 'Package managers and the first component.', text: 'Install material, import its styles, render a component.',
-    cards: [card('Installation', '/get-started/installation/', 'The first import, stylesheet and component.'), card('Upgrading', '/develop/upgrading/', 'Changes in 3.17 and compatibility with 3.16.')] },
+    cards: [card('Installation', '/get-started/installation/', 'The first import, stylesheet and component.'), card('Upgrading', docHref('upgrading'), 'What changes in each release, latest first.')] },
   { id: 'architecture', title: 'Architecture', shape: 'petals', mark: 'flower', icon: 'layers', href: '#architecture',
     summary: 'Composition, lifecycle and the component APIs.', text: 'One implementation behind the factories, the elements and the framework components.',
-    cards: [card('Architecture', '/develop/architecture/', 'Composition, lifecycle and the component APIs.'), ...ownApiCards.map(guideCard)] },
+    // A whole app's frame first: the scaffold, in Core (the owner, 2026-12-22).
+    cards: [card('Build an app', docHref('layout'), 'The scaffold: one frame for a whole app, its panes laid out by width.'), card('Architecture', docHref('architecture'), 'Composition, lifecycle and the component APIs.'), ...ownApiCards.map(guideCard)] },
   { id: 'frameworks', title: 'Frameworks', shape: 'rings', mark: 'clover4Leaf', icon: 'code', href: '#frameworks',
     summary: 'React, Vue, Svelte and Solid.', text: 'The components in React, Vue, Svelte and Solid.',
     cards: frameworkCards.map(guideCard) },
   { id: 'server-rendering', title: 'Server rendering', shape: 'ribbons', mark: 'burst', icon: 'cloud', href: '#server-rendering',
     summary: 'What the server sends, layout shift and each framework.', text: 'Render on the server, then hydrate in the browser.',
-    cards: [card('Server rendering', '/develop/server-rendering/', 'What the server sends, layout shift and each framework.')] },
+    cards: [card('Server rendering', docHref('server-rendering'), 'What the server sends, layout shift and each framework.')] },
   // Its topic goes to Styles (the owner, 2026-12-01).
   { id: 'make-it-yours', title: 'Make it yours', shape: 'pebbles', mark: 'cookie6Sided', icon: 'palette', href: '/styles/',
     summary: 'Built-in themes, generated schemes and contrast.', text: 'Choose your color roles, type and shapes.',
-    cards: [card('Styles', '/styles/', 'Color roles, type, shapes and density as CSS custom properties.'), card('Theming', '/styles/theming/', 'Built-in themes, generated schemes and contrast.')] },
+    cards: [card('Styles', '/styles/', 'Color roles, type, shapes and density as CSS custom properties.'), card('Custom properties', docHref('custom-properties'), 'Built-in themes, generated schemes and contrast.')] },
 ] as const;
 
 const mark = (name: Parameters<typeof shapePath>[0]) => `<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="${shapePath(name)}"/></svg>`;

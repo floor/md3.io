@@ -5,7 +5,7 @@
 - `site.ts` — every page's shell: navigation, theme, search, drawers.
 - `playground.ts` — a component's Playground page.
 - `preview.ts` — the preview iframe: renders what the playground configures.
-- `styles.ts` / `styles-frame.ts` — the Styles pages and their example frames.
+- `styles.ts` — the Styles pages.
 - `theme-app.ts` — the Themes page's app.
 - `colour-lab.ts` — the Colour Lab.
 - `specs.ts` — the Specs pages.

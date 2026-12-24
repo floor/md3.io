@@ -36,7 +36,7 @@ describe('named Docs figures',()=>{
   }
  });
  test('the layer stack needs no added assets: neither page loads the figure stylesheet or the catalog',async()=>{
-  for(const path of ['/develop/architecture/','/styles/theming/']){
+  for(const path of ['/core/architecture/','/styles/custom-properties/']){
    const response=await handleRequest(new Request('http://localhost'+path));expect(response.status).toBe(200);const html=await response.text();
    if(path.includes('architecture')){expect(html).toContain('<figure class="layer-stack"');expect(html).not.toContain('<code class="language-text">core');}
    expect(html).not.toContain('docs-figures');expect(html).not.toMatch(/<script[^>]+src="\/dist\/catalog(?:\.[a-f0-9]+)?\.js"/);
