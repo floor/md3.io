@@ -5,7 +5,8 @@
 .device-stage { margin: 24px 0 32px; display: grid; gap: 8px; }
 .device-stage__viewport {
   position: relative; height: var(--stage-height, 600px); overflow: hidden; border-radius: 24px;
-  background: var(--mtrl-sys-color-surface-container); cursor: grab; touch-action: none;
+  /* One finger scrolls the page, as anywhere; two are the stage's (src/client/device-stage): no pinch for the page here. */
+  background: var(--mtrl-sys-color-surface-container); cursor: grab; touch-action: pan-x pan-y;
 }
 .device-stage__viewport[data-dragging] { cursor: grabbing; }
 .device-stage__viewport:focus-visible { outline: 2px solid var(--mtrl-sys-color-primary); outline-offset: 2px; }
@@ -49,7 +50,7 @@
 }
 /* The controls: the devices at the start, the camera at the end. */
 .device-stage__controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; min-height: 40px; }
-.device-stage__devices, .device-stage__camera { display: flex; align-items: center; gap: 2px; }
+.device-stage__camera { display: flex; align-items: center; gap: 2px; }
 .device-stage__camera { margin-inline-start: auto; }
 .device-stage__scale {
   min-width: 56px; padding: 6px 4px; border: 0; border-radius: 8px; background: none; color: var(--mtrl-sys-color-on-surface-variant);

@@ -1,7 +1,7 @@
 // The device stage's server side (src/shared/device-stage.ts): the stage as first painted, and the documents its
 // windows load. A window is a document of its own at the device's size (/frame/<content>/), so its content meets a
 // real window: material's components follow its size class, as on a phone, a tablet or a desktop.
-import { DEVICES, cameraView, deviceStyle, type StageConfig } from '../shared/device-stage';
+import { DEVICES, cameraView, deviceStyle, placeStage, type StageConfig } from '../shared/device-stage';
 import { symbols } from '../shared/icons';
 import { statusBar } from './catalog';
 import { scaffoldApp } from './component-properties';
@@ -37,23 +37,21 @@ export type FrameDocument = (name: string, params: URLSearchParams) => string | 
  * stage's size, then the transform and the scale's label. The stage's last child, after the controls. The client keeps it from there (src/client/device-stage); a stage that comes with
  * a page swapped in by the site's navigation, whose scripts do not run, is placed by the client.
  */
-const placeScript = '<script>(f=>{const c=JSON.parse(f.dataset.deviceStage),d=f.querySelector(".device-stage__device"),v=f.querySelector(".device-stage__viewport");'
-  + `const w=(${cameraView.toString()})({width:parseFloat(d.style.getPropertyValue("--device-width")),height:parseFloat(d.style.getPropertyValue("--device-height"))},(c.cameras||{})[c.device],{width:v.clientWidth,height:v.clientHeight});`
-  + 'd.style.transform="translate("+w.x+"px, "+w.y+"px) scale("+w.zoom+")";const z=f.querySelector(".device-stage__scale");if(z)z.textContent=Math.round(w.zoom*100)+"%";f.dataset.placed="";})(document.currentScript.parentElement)</script>';
+const placeScript = `<script>(${placeStage.toString()})(document.currentScript.parentElement, ${cameraView.toString()})</script>`;
 
 /** One of material's icon buttons, as the server draws it (serverRender). */
 const iconButton = (attributes: Record<string, string | true>) => `<m-icon-button${Object.entries(attributes)
   .map(([name, value]) => (value === true ? ` ${name}` : ` ${name}="${escape(value)}"`)).join('')}></m-icon-button>`;
 
-/** The controls, drawn on the server: the devices (the chosen one selected), then the camera's zoom, its scale (the
- * placement script writes it) and Fit. */
+/** The controls, drawn on the server: the devices, material's connected button group with the chosen one selected
+ * (M3's control for one choice among a few), then the camera's zoom, its scale (placeStage writes it) and Fit. */
 const controls = (config: StageConfig) => serverRender('<div class="device-stage__controls">'
-  + (config.devices.length > 1 ? `<div class="device-stage__devices" role="group" aria-label="Device">${config.devices.map(id => iconButton({
-    icon: symbols[DEVICES[id].icon], 'aria-label': DEVICES[id].label, variant: 'standard', size: 's', toggle: true, ...(id === config.device ? { selected: true } : {}), value: id, 'data-device': id,
-  })).join('')}</div>` : '')
+  + (config.devices.length > 1 ? `<m-button-group class="device-stage__devices" kind="connected" selection="single" required size="s" variant="tonal" value="${config.device}" aria-label="Device">`
+    + config.devices.map(id => `<m-button-group-item value="${id}" icon="${escape(symbols[DEVICES[id].icon])}" aria-label="${DEVICES[id].label}"></m-button-group-item>`).join('')
+    + '</m-button-group>' : '')
   + '<div class="device-stage__camera" role="group" aria-label="Zoom">'
   + iconButton({ icon: symbols.zoomOut, 'aria-label': 'Zoom out', variant: 'standard', size: 's', 'data-zoom': 'out' })
-  + '<button type="button" class="device-stage__scale" title="Real size"></button>'
+  + '<button type="button" class="device-stage__scale" aria-label="Real size"></button>'
   + iconButton({ icon: symbols.zoomIn, 'aria-label': 'Zoom in', variant: 'standard', size: 's', 'data-zoom': 'in' })
   + iconButton({ icon: symbols.fitScreen, 'aria-label': 'Fit the device', variant: 'standard', size: 's', 'data-zoom': 'fit' })
   + '</div></div>');

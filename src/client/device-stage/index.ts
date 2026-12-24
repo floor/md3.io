@@ -2,11 +2,15 @@
 // Choosing a device resizes its screen, the same app, so the content reflows to the new size class as an app would
 // when its window changes; the camera then takes that device's view. The reader zooms (the buttons, Ctrl and the
 // wheel, a pinch, or + and -) and moves the device (a drag on the stage or the frame, or the arrow keys); Fit shows the
-// whole device. The server drew the stage, placed it and drew its controls (src/server/device-stage.ts).
-// A real window keeps the site's theme and mode as the reader changes them.
+// whole device; the device never leaves the stage whole. On a touch screen one finger scrolls the page, as anywhere
+// else, and two move and zoom the device. The server drew the stage, placed it and drew its controls
+// (src/server/device-stage.ts). A real window keeps the site's theme and mode as the reader changes them.
+import 'material/elements/css/button';
+import 'material/elements/css/button-group';
 import 'material/elements/css/icon-button';
-import { defineIconButton } from 'material/elements';
-import { DEVICES, deviceStyle, isDevice, viewOf, zoomAround, type DeviceId, type StageConfig, type View } from '../../shared/device-stage';
+import { defineButtonGroup, defineIconButton } from 'material/elements';
+import createTooltip from 'material/components/tooltip';
+import { DEVICES, deviceSize, deviceStyle, isDevice, keepInView, viewOf, zoomAround, type DeviceId, type StageConfig, type View } from '../../shared/device-stage';
 import { applyTheme } from '../theme/theme-sheets';
 
 export function mountDeviceStages(root: ParentNode): () => void {
@@ -33,17 +37,25 @@ function mountStage(figure: HTMLElement): () => void {
   let own = false;
   const stage = () => ({ width: viewport.clientWidth, height: viewport.clientHeight });
 
-  // The controls are the server's, material's icon buttons: the devices (one selected), then the camera's zoom, its
-  // scale (to the real size), and Fit.
+  // The controls are the server's: the devices in material's connected button group (one chosen), then the camera's
+  // icon buttons, zoom out, its scale (to the real size), zoom in and Fit, each named in material's plain tooltip.
+  defineButtonGroup();
   defineIconButton();
-  type Toggle = HTMLElement & { selected: boolean };
-  const devices = new Map([...figure.querySelectorAll<Toggle>('[data-device]')].map(button => [button.dataset.device as DeviceId, button]));
-  // A toggle flips on a press: the device chosen stays selected, the others not (setDevice).
-  for (const [id, button] of devices) listen(button, 'click', () => setDevice(id));
+  const group = figure.querySelector<HTMLElement & { value: unknown }>('.device-stage__devices');
+  if (group) listen(group, 'change', event => {
+    const value = (event as CustomEvent<{ value?: unknown }>).detail?.value ?? group.value;
+    const id = Array.isArray(value) ? value[0] : value;
+    if (isDevice(id)) setDevice(id);
+  });
   const scale = figure.querySelector<HTMLButtonElement>('.device-stage__scale')!;
   listen(scale, 'click', () => zoomTo(1 / view.zoom));
   const zooms: Record<string, () => void> = { out: () => zoomTo(1 / 1.25), in: () => zoomTo(1.25), fit: () => fit() };
-  for (const button of figure.querySelectorAll<HTMLElement>('[data-zoom]')) listen(button, 'click', () => zooms[button.dataset.zoom!]?.());
+  const named = [...figure.querySelectorAll<HTMLElement>('[data-zoom]')];
+  for (const button of named) listen(button, 'click', () => zooms[button.dataset.zoom!]?.());
+  for (const target of [...named, scale]) {
+    const tooltip = createTooltip({ text: target.getAttribute('aria-label') ?? '', variant: 'plain', target, position: 'bottom' }) as { destroy?: () => void };
+    undo.push(() => tooltip.destroy?.());
+  }
 
   const apply = () => {
     device.style.transform = `translate(${view.x}px, ${view.y}px) scale(${view.zoom})`;
@@ -53,11 +65,12 @@ function mountStage(figure: HTMLElement): () => void {
   };
   const reset = () => { own = false; view = viewOf(DEVICES[current], config.cameras?.[current], stage()); apply(); };
   const fit = () => { own = true; view = viewOf(DEVICES[current], { zoom: 'fit' }, stage()); apply(); };
-  const zoomTo = (factor: number, x = stage().width / 2, y = stage().height / 2) => { own = true; view = zoomAround(view, factor, x, y); apply(); };
-  const move = (dx: number, dy: number) => { own = true; view = { ...view, x: view.x + dx, y: view.y + dy }; apply(); };
+  // The reader's own view: moved or zoomed, the device keeps a part of itself on the stage.
+  const setOwnView = (next: View) => { own = true; view = keepInView(next, deviceSize(DEVICES[current]), stage()); apply(); };
+  const zoomTo = (factor: number, x = stage().width / 2, y = stage().height / 2) => setOwnView(zoomAround(view, factor, x, y));
+  const move = (dx: number, dy: number) => setOwnView({ ...view, x: view.x + dx, y: view.y + dy });
 
   function setDevice(id: DeviceId) {
-    for (const [other, button] of devices) button.selected = other === id;
     if (id === current) return;
     device.classList.replace(`device-stage__device--${current}`, `device-stage__device--${id}`);
     current = id;
@@ -75,7 +88,8 @@ function mountStage(figure: HTMLElement): () => void {
   const inApp = (event: Event) => event.target instanceof Node && screen.contains(event.target);
   let drag: { id: number; x: number; y: number } | null = null;
   listen(viewport, 'pointerdown', event => {
-    if (event.button !== 0 || inApp(event)) return;
+    // A finger is the touch events' (below): one scrolls the page, two move the device.
+    if (event.button !== 0 || event.pointerType === 'touch' || inApp(event)) return;
     drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
     viewport.setPointerCapture(event.pointerId);
     viewport.dataset.dragging = '';
@@ -88,6 +102,25 @@ function mountStage(figure: HTMLElement): () => void {
   const end = (event: PointerEvent) => { if (drag?.id === event.pointerId) { drag = null; delete viewport.dataset.dragging; } };
   listen(viewport, 'pointerup', end);
   listen(viewport, 'pointercancel', end);
+  // Two fingers, anywhere on the stage, move the device with their midpoint and zoom it as they spread; one finger is
+  // left to the page, which scrolls (touch-action: pan-x pan-y, device-stage.css), or to the app it touches.
+  let pinch: { distance: number; x: number; y: number } | null = null;
+  const pair = (event: TouchEvent) => {
+    const [a, b] = [event.touches[0]!, event.touches[1]!], box = viewport.getBoundingClientRect();
+    return { distance: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) || 1, x: (a.clientX + b.clientX) / 2 - box.left, y: (a.clientY + b.clientY) / 2 - box.top };
+  };
+  listen(viewport, 'touchstart', event => { if (event.touches.length === 2) { pinch = pair(event); event.preventDefault(); } }, { passive: false });
+  listen(viewport, 'touchmove', event => {
+    if (!pinch || event.touches.length !== 2) return;
+    event.preventDefault();
+    const next = pair(event);
+    const zoomed = zoomAround(view, next.distance / pinch.distance, pinch.x, pinch.y);
+    setOwnView({ ...zoomed, x: zoomed.x + next.x - pinch.x, y: zoomed.y + next.y - pinch.y });
+    pinch = next;
+  }, { passive: false });
+  const lift = (event: TouchEvent) => { if (event.touches.length < 2) pinch = null; };
+  listen(viewport, 'touchend', lift);
+  listen(viewport, 'touchcancel', lift);
   // Ctrl and the wheel, or a pinch (which a browser sends as one), zooms around the pointer; the wheel alone scrolls
   // the page.
   listen(viewport, 'wheel', event => {

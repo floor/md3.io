@@ -1,3 +1,4 @@
+import { cameraView, placeStage } from '../../shared/device-stage';
 import { containsFocus, currentFocus, initSiteNavigation } from './site-navigation';
 import { copyText } from '../site';
 import { registerPage, mountPage } from '../page-lifecycle';
@@ -236,6 +237,8 @@ registerPage('site-content', (content, life) => {
   if (content.querySelector('[data-doc-code]')) void import('./code-frameworks').then(({ mountCodeFrameworks }) => { if (life.active) life.add(mountCodeFrameworks(content)); });
 
   // A device stage: its devices, its camera, and its window kept in the site's theme (src/client/device-stage).
+  // Placed now, as the server's script places them on a load: a page the site's navigation swaps in runs none.
+  for (const stage of content.querySelectorAll<HTMLElement>('[data-device-stage]:not([data-placed])')) placeStage(stage, cameraView);
   if (content.querySelector('[data-device-stage]')) void import('../device-stage').then(({ mountDeviceStages }) => { if (life.active) life.add(mountDeviceStages(content)); });
 
   // The Overview's property blocks (playground): their icon buttons, code view and own mode.

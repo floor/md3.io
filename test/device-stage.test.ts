@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { DEVICES, FIT_MARGIN, ZOOM_MAX, ZOOM_MIN, cameraView, deviceSize, deviceStyle, fitZoom, viewOf, zoomAround } from '../src/shared/device-stage';
+import { DEVICES, FIT_MARGIN, KEEP_IN_VIEW, ZOOM_MAX, ZOOM_MIN, cameraView, deviceSize, deviceStyle, fitZoom, keepInView, viewOf, zoomAround } from '../src/shared/device-stage';
 import { deviceStage, frameBody, frameContent } from '../src/server/device-stage';
 
 describe('device stage camera', () => {
@@ -30,6 +30,14 @@ describe('device stage camera', () => {
     expect(cameraView(size, { zoom: 0 }, { width: 10, height: 10 }).zoom).toBe(ZOOM_MIN);
     expect(cameraView(size, { zoom: 'fit' }, { width: 1000, height: 100 + 2 * FIT_MARGIN }).zoom).toBeCloseTo(1);
   });
+  test('a device moved or zoomed away keeps a part of itself on the stage', () => {
+    const size = { width: 400, height: 800 };
+    const far = keepInView({ zoom: 0.5, x: 5000, y: -5000 }, size, stage);
+    expect(far.x).toBe(stage.width - KEEP_IN_VIEW);
+    expect(far.y).toBe(KEEP_IN_VIEW - 400);
+    const near = { zoom: 0.5, x: 100, y: 50 };
+    expect(keepInView(near, size, stage)).toEqual(near);
+  });
   test('zooming keeps the point under the pointer and stays in its bounds', () => {
     const view = { zoom: 0.5, x: 100, y: 50 };
     const next = zoomAround(view, 2, 300, 200);
@@ -50,9 +58,15 @@ describe('device stage markup', () => {
     expect(html).toMatch(/<m-scaffold[^>]*navigation="auto"/);
     expect(html).toContain('--window-width:412px;--window-height:892px');
     expect(html).toContain('--stage-height:500px');
-    // The camera's maths, written as is, right after the viewport, so the device is placed at its first paint.
-    expect(html).toMatch(/<\/div><\/div><script>\(f=>\{const c=JSON\.parse\(f\.dataset\.deviceStage\)/);
-    expect(html).toContain('document.currentScript.parentElement');
+    // The placing and the camera's maths, written as is, the stage's last child, so the device is placed at its first
+    // paint, its zoom's label written.
+    expect(html).toMatch(/<script>\(function placeStage\(figure, view\) \{[\s\S]*\}\)\(document\.currentScript\.parentElement, function cameraView\(/);
+    expect(html).toMatch(/<\/script><\/figure>$/);
+    // The devices: material's connected group, the chosen one its value; the camera's controls.
+    const group = html.match(/<m-button-group [^>]*>/)?.[0] ?? '';
+    for (const attribute of ['class="device-stage__devices"', 'kind="connected"', 'selection="single"', 'required', 'value="phone"', 'aria-label="Device"']) expect(group).toContain(attribute);
+    expect(html).toContain('<m-button-group-item value="desktop"');
+    expect(html).toContain('data-zoom="fit"');
   });
   test('a real window is a document of its own, written into the page', () => {
     const html = deviceStage({ content: 'inbox', title: 'Inbox', window: true, devices: ['phone'], device: 'phone' }, () => '<!doctype html><p class="app">"hi"</p>');

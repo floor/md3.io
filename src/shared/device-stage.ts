@@ -93,3 +93,30 @@ export function zoomAround(view: View, factor: number, px: number, py: number): 
   const k = zoom / view.zoom;
   return { zoom, x: px - (px - view.x) * k, y: py - (py - view.y) * k };
 }
+
+/** How much of the device stays on the stage, on each axis, however the reader moves or zooms it: never lost. */
+export const KEEP_IN_VIEW = 64;
+
+/** The view moved back, if need be, so at least KEEP_IN_VIEW pixels of the device stay on the stage on each axis. */
+export function keepInView(view: View, size: { width: number; height: number }, stage: { width: number; height: number }): View {
+  const width = size.width * view.zoom, height = size.height * view.zoom;
+  const keepX = Math.min(KEEP_IN_VIEW, width, stage.width), keepY = Math.min(KEEP_IN_VIEW, height, stage.height);
+  return { ...view, x: Math.min(stage.width - keepX, Math.max(keepX - width, view.x)), y: Math.min(stage.height - keepY, Math.max(keepY - height, view.y)) };
+}
+
+/**
+ * Places a stage's device by its camera, and writes the zoom's label. Self-contained, with the camera given: the
+ * server writes it into the page as is, with cameraView, so the device is placed before the first paint; the site's
+ * script calls it for a stage that arrives with its navigation, whose inline scripts do not run.
+ */
+export function placeStage(figure: HTMLElement, view: typeof cameraView): void {
+  const config = JSON.parse(figure.dataset.deviceStage || '{}');
+  const device = figure.querySelector<HTMLElement>('.device-stage__device'), viewport = figure.querySelector<HTMLElement>('.device-stage__viewport');
+  if (!device || !viewport) return;
+  const size = { width: parseFloat(device.style.getPropertyValue('--device-width')), height: parseFloat(device.style.getPropertyValue('--device-height')) };
+  const placed = view(size, (config.cameras || {})[config.device], { width: viewport.clientWidth, height: viewport.clientHeight });
+  device.style.transform = `translate(${placed.x}px, ${placed.y}px) scale(${placed.zoom})`;
+  const scale = figure.querySelector('.device-stage__scale');
+  if (scale) scale.textContent = `${Math.round(placed.zoom * 100)}%`;
+  figure.dataset.placed = '';
+}
