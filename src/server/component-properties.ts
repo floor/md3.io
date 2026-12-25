@@ -28,6 +28,7 @@ import { renderFrame, resolveLayout, type PlaygroundLayout } from '../client/pla
 import { validatePlaygroundPage, type PlaygroundPageSpec, type PlaygroundStageSpec, type PlaygroundValueSpec } from '../client/playground/schema';
 import { deviceStage } from './device-stage';
 import { scaffoldScreen, type ScaffoldScreen } from './scaffold-screens';
+import { INFO_CODE, SETTINGS_CODE, infoApp, settingsApp, mapApp, PHOTO_CODE, photoApp, PLACE_CODE, SHARE_CODE, shareApp, SONG_CODE, songApp, staysApp, staysCode } from './sheet-screens';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { ADDON_NOTES, ADDON_PROPERTIES } from './addon-properties';
@@ -288,46 +289,22 @@ const cardAnatomy: PropertySection[] = [
   { key: 'anatomy', title: 'Anatomy', text: 'The parts of a card, top to bottom, in the order the card places them.',
     values: [{ label: 'anatomy', name: 'Anatomy', markup: anatomyCard() }], anatomy: anatomyParts },
 ];
-const sheetText = '<p class="property-sheet__text">A place for useful context, related information and settings.</p>';
-const sideSheet = (position: string) => screen(`<div class="property-sheet-page">Page content</div>` + m('side-sheet', { open: true, headline: 'Details', width: 220, position }, sheetText), 'sheet');
-const bottomSheet = (attrs: Attributes) => screen(`<div class="property-sheet-page">Page content</div>` + m('bottom-sheet', { open: true, headline: 'Plan your visit', ...attrs }, sheetText), 'sheet');
 // A modal sheet opens in the top layer, over the whole page: its figure is the sheet in place with the
 // scrim a modal sheet has, drawn in the screen.
-const scrim = '<div class="property-sheet-scrim" data-playground-scrim aria-hidden="true"></div>';
 // The side sheet's scene: a shop's lamps, the sheet its filters; the bottom sheet's, a city and a place in it.
 // The shop's lamps, a two-line list as M3's: the name, the price under it. Beside a standard sheet, the page
 // keeps clear of it (at the end or the start); a modal one lies over it.
-const lamps = [['Arc floor lamp', '€189'], ['Linen table lamp', '€69'], ['Brass reading lamp', '€119'], ['Paper pendant', '€45']];
-const shopPage = (beside = '') => `<div class="property-shop${beside ? ` property-shop--beside-${beside}` : ''}"><h3>Lamps</h3>${m('list', { 'aria-label': 'Lamps', selection: 'none' }, lamps.map(([name, price]) => m('list-item', { headline: name, 'supporting-text': price })).join(''))}</div>`;
-const filters = () => `<div class="property-shop__filters">${m('checkbox', { checked: true }, 'Floor lamps')}${m('checkbox', { checked: true }, 'Table lamps')}${m('checkbox', {}, 'Pendants')}${m('checkbox', {}, 'Under €100')}</div>`;
 // data-playground-surface: the property block follows the sheet's open attribute (playground).
-const sideOf = (attrs: Attributes, modal = false) => screen(`${shopPage(modal ? "" : String(attrs.position ?? "end"))}${modal ? scrim : ''}` + m('side-sheet', { open: true, 'data-playground-surface': 'attribute', headline: 'Filters', width: 220, ...attrs }, filters()), 'sheet');
 // A sheet value's code: the factory's options for what the figure shows.
-const sideCode = (options: Record<string, unknown>) => ({ config: { title: 'Filters', width: 220, ...options } });
-const bottomCode = (options: Record<string, unknown>) => ({ config: { title: 'Ristorante Lumen', peekHeight: 196, ...options } });
-const cityPage = '<img class="property-map__photo" src="https://picsum.photos/id/1067/840/600" alt="" width="420" height="300">';
-const place = () => `<p class="property-sheet__text">Italian · 400 m · Open until 23:00</p><div class="property-map__actions">${m('button', { variant: 'filled', icon: symbols.schedule }, 'Book')}${m('button', { variant: 'tonal', icon: symbols.share }, 'Share')}</div>`
-  + '<p class="property-sheet__text property-sheet__more">Hand-made pasta, a terrace over the river, and a wine list from small Italian growers.</p>';
-const bottomOf = (attrs: Attributes, modal = false) => screen(`${cityPage}${modal ? scrim : ''}` + m('bottom-sheet', { open: true, 'data-playground-surface': 'attribute', headline: 'Ristorante Lumen', 'peek-height': 196, ...attrs }, place()), 'sheet property-screen--bottom');
 // Bottom sheet content, as M3's figures: actions as a list with icons, or as a grid, a divider between kinds.
 // Bottom sheet content as M3's figures, in material's components (the owner, 2026-11-28: always use material
 // components when possible; FLO-1740): actions as a list with leading icons, or as clickable cards in a grid;
 // people as clickable cards; dividers as m-divider.
 const sheetRows = (rows: [string, string][]) => m('list', { 'aria-label': 'Actions', selection: 'none', class: 'property-sheet-list' },
   rows.map(([label, icon]) => m('list-item', { headline: label, 'leading-icon': icon })).join(''));
-const sheetGrid = (cells: [string, string][]) => `<div class="property-sheet-grid" role="group" aria-label="Actions">${cells.map(([label, icon]) => m('card', { clickable: true, variant: 'filled', 'aria-label': label, class: 'property-sheet-tile' }, `${icon}<span>${label}</span>`)).join('')}</div>`;
-const sheetDivider = () => m('divider', { class: 'property-sheet-divider' });
-const people = [['Ada Vale', 64], ['Sam Holt', 91], ['Lee Chen', 177], ['Rosa Diaz', 338], ['Tom Reyes', 1005]] as const;
 const phoneSheet = (photo: string, alt: string, content: string, handle = true) => `<div class="property-welcome property-welcome--sheet"><div class="property-bottom"><img src="${photo}" alt="${alt}" width="420" height="260">`
   + m('bottom-sheet', { open: true, 'data-playground-surface': 'attribute', expanded: true, 'aria-label': alt, ...(handle ? {} : { 'no-drag-handle': true }) }, content)
   + '<div class="property-phone__home" aria-hidden="true"><span></span></div></div></div>';
-// A phone's bottom sheet without its phone: the layout draws the frame (data/overview/bottom-sheet.json).
-const sheetOnPhoto = (photo: string, alt: string, content: string, options: Record<string, unknown>) => `<div class="property-bottom"><img src="${photo}" alt="${alt}" width="420" height="260">${sheetElement('bottom-sheet', options, content)}</div>`;
-const musicContent = m('list', { 'aria-label': 'Album', selection: 'none', class: 'property-sheet-list' },
-  m('list-item', { headline: 'Sunday morning', 'supporting-text': 'Various artists', 'leading-image': 'https://picsum.photos/id/160/112/112' })) + sheetDivider()
-  + sheetRows([['Add to playlist…', symbols.playlistAdd], ['Go to album', symbols.album], ['Go to artist', symbols.personSearch], ['Sleep timer', symbols.bedtime]]);
-const photosContent = () => sheetGrid([['Share', symbols.share], ['Add to', symbols.add], ['Trash', symbols.delete], ['Archive', symbols.archive]])
-  + `${sheetDivider()}<p class="property-sheet-label">Send</p><div class="property-sheet-people" role="group" aria-label="Send to">${people.map(([name, id]) => m('card', { clickable: true, variant: 'filled', 'aria-label': `Send to ${name}`, class: 'property-sheet-tile property-sheet-person' }, `<img src="https://picsum.photos/id/${id}/96/96" alt="" width="48" height="48"><span>${name.split(' ')[0]}</span>`)).join('')}</div>`;
 // Sheets in property blocks (playground): each closes as itself (its close button, its scrim,
 // Escape), and the block's button opens it again.
 
@@ -832,8 +809,14 @@ document.body.append(screen);
     const { markup } = elementOf(slug, config);
     return { config, markup: `<div class="marks__sheet">${markup.replace(/^<m-[\w-]+/, '$& open')}</div>` };
   },
-  // A shop's lamps, the side sheet its filters.
-  'shop-side-sheet': (slug, settings, options) => ({ config: { content: SIDE_SHEET_CODE }, markup: `${shopPage(settings.modal ? '' : String(options.position ?? 'end'))}${settings.modal ? scrim : ''}${sheetElement(slug, options, filters())}` }),
+  // In a device stage, the sheets' apps are whole screens (sheet-screens.ts).
+  'stays-side-sheet': (slug, settings, options) => ({ config: { content: staysCode(settings.modal === true) }, markup: staysApp(settings.modal === true, settings.list === true, content => sheetElement(slug, options, content)) }),
+  'photo-side-sheet': (slug, _, options) => ({ config: { content: INFO_CODE }, markup: infoApp(content => sheetElement(slug, options, content)) }),
+  'settings-side-sheet': (slug, _, options) => ({ config: { content: SETTINGS_CODE }, markup: settingsApp(content => sheetElement(slug, options, content)) }),
+  'map-bottom-sheet': (slug, settings, options) => ({ config: { content: PLACE_CODE }, markup: mapApp(settings.modal === true, content => sheetElement(slug, options, content)) }),
+  'song-bottom-sheet': (slug, settings, options) => ({ config: { content: SONG_CODE }, markup: songApp(settings.modal === true, content => sheetElement(slug, options, content)) }),
+  'share-bottom-sheet': (slug, settings, options) => ({ config: { content: SHARE_CODE }, markup: shareApp(settings.modal === true, content => sheetElement(slug, options, content)) }),
+  'photo-bottom-sheet': (slug, settings, options) => ({ config: { content: PHOTO_CODE }, markup: photoApp(settings.modal === true, content => sheetElement(slug, options, content)) }),
   // An app bar alone, as M3's variants figure; and in a phone over a library, following its scrolling.
   // Each adds its buttons to the code, with their icons (the JSON cannot hold icon markup).
   'app-bar-variant': (_, settings, options) => ({ markup: variantBar(String(settings.type), settings.insetLayout as string | undefined, options.subtitle as string | undefined, options.titleAlign as string | undefined),
@@ -843,31 +826,7 @@ document.body.append(screen);
     return { markup: phoneTop(String(settings.type), settings.follow === true, settings.scrolled === true, settings.inStage === true, name),
       config: { leading: { icon: symbols[leading[0]], ariaLabel: leading[1] }, actions: actions.map(([icon, ariaLabel]) => ({ icon: symbols[icon], ariaLabel })) } };
   },
-  // A city's photo, the bottom sheet a restaurant in it. Each sheet's code holds its content (SHEET_CODE), as the
-  // figure shows it (the owner, 2026-11-28: the code represents the playground).
-  'restaurant-bottom-sheet': (slug, settings, options) => ({ config: { content: SHEET_CODE.restaurant }, markup: `${cityPage}${settings.modal ? scrim : ''}${sheetElement(slug, options, place())}` }),
-  // A photo's actions, a list in a sheet without its handle: the bottom sheet's At a glance (as M3's figure).
-  'photo-actions-bottom-sheet': (_, __, options) => ({ config: { content: SHEET_CODE.photoActions }, markup: sheetOnPhoto('https://picsum.photos/id/1080/840/520', 'Strawberries in a punnet', sheetRows([['Share', symbols.share], ['Get link', symbols.link], ['Edit name', symbols.edit]]), options) }),
-  'music-bottom-sheet': (_, __, options) => ({ config: { content: SHEET_CODE.music }, markup: sheetOnPhoto('https://picsum.photos/id/145/840/520', 'Album art', musicContent, options) }),
-  'photos-bottom-sheet': (_, __, options) => ({ config: { content: SHEET_CODE.photos }, markup: sheetOnPhoto('https://picsum.photos/id/1011/840/520', 'Photos', photosContent(), options) }),
 };
-
-/** A sheet's content as its code writes it: markup in one root, the figure's text and buttons, no icons. */
-const sheetCode = (...parts: string[]) => `<div>${parts.join('')}</div>`;
-const codeButtons = (...labels: [string, string][]) => `<div>${labels.map(([variant, text]) => `<m-button variant="${variant}">${text}</m-button>`).join('')}</div>`;
-// The same components as the figure (FLO-1740), so an edit finds its place in the preview (edit.ts).
-const codeList = (...labels: string[]) => `<m-list>${labels.map(text => `<m-list-item headline="${text}"></m-list-item>`).join('')}</m-list>`;
-const codeCards = (...labels: string[]) => `<div>${labels.map(text => `<m-card clickable="" variant="filled"><span>${text}</span></m-card>`).join('')}</div>`;
-const codeDivider = '<m-divider></m-divider>';
-const SHEET_CODE: Record<string, string> = {
-  restaurant: sheetCode('<p>Italian · 400 m · Open until 23:00</p>', codeButtons(['filled', 'Book'], ['tonal', 'Share']), '<p>Hand-made pasta, a terrace over the river, and a wine list from small Italian growers.</p>'),
-  photoActions: sheetCode(codeList('Share', 'Get link', 'Edit name')),
-  music: sheetCode('<m-list><m-list-item headline="Sunday morning" supporting-text="Various artists"></m-list-item></m-list>', codeDivider, codeList('Add to playlist…', 'Go to album', 'Go to artist', 'Sleep timer')),
-  photos: sheetCode(codeCards('Share', 'Add to', 'Trash', 'Archive'), codeDivider, '<p>Send</p>', codeCards(...people.map(([name]) => name.split(' ')[0]!))),
-};
-
-// The side sheet's filters, as its code writes them (the owner, 2026-11-28: the code represents the preview).
-const SIDE_SHEET_CODE = `<div>${[['Floor lamps', true], ['Table lamps', true], ['Pendants', false], ['Under €100', false]].map(([label, checked]) => `<m-checkbox${checked ? ' checked=""' : ''}>${label}</m-checkbox>`).join('')}</div>`;
 
 const OVERVIEW = resolve(import.meta.dir, '../../data/overview');
 /** A day ahead in the JSON (`{day+7}`), written when the page is served: the figure and its code have the same one. */
@@ -1176,7 +1135,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Standard, beside the page, which stays in use; or modal, over a scrim, for a task to finish first.</li>'
       + '<li>At the end edge, or the start, in the reading direction.</li>'
       + '<li>Modal, it keeps focus inside, and Escape or the scrim closes it.</li></ul>',
-    caption: 'A shop\'s filters in a modal side sheet, over its results under a scrim.', kind: 'side-sheet',
+    caption: 'A travel app\'s filters in a modal side sheet, over its places under a scrim.', kind: 'side-sheet',
   },
   'bottom-sheet': {
     points: '<ul><li>Secondary content anchored to the bottom of the screen, most often on a phone.</li>'

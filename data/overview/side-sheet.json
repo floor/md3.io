@@ -3,44 +3,59 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": {
-      "name": "screen",
-      "width": 560,
-      "height": 360
-    },
-    "name": "shop's side sheet",
+    "layout": "stage",
+    "name": "stays app's side sheet",
     "tools": {
       "open": "filterList"
     },
     "content": {
-      "template": "shop-side-sheet"
+      "template": "stays-side-sheet"
     },
     "config": {
       "title": "Filters",
-      "width": 220,
+      "width": 300,
       "position": "end",
       "open": true
+    },
+    "stage": {
+      "devices": [
+        "desktop"
+      ],
+      "device": "desktop",
+      "still": true,
+      "cameras": {
+        "desktop": {
+          "zoom": 0.72,
+          "at": [
+            1,
+            0
+          ],
+          "on": [
+            0.93,
+            0.14
+          ]
+        }
+      },
+      "models": {
+        "desktop": "window-1024"
+      }
     }
   },
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": {
-      "name": "screen",
-      "width": 520,
-      "height": 340
-    },
-    "name": "shop's modal side sheet",
+    "layout": "stage",
+    "name": "stays app's modal side sheet",
     "tools": {
       "open": "filterList"
     },
     "content": {
-      "template": "shop-side-sheet",
+      "template": "stays-side-sheet",
       "modal": true
     },
     "config": {
       "title": "Filters",
-      "width": 220,
+      "width": 300,
       "variant": "modal",
       "position": "end",
       "open": true
@@ -50,6 +65,56 @@
         "variant": "standard"
       },
       "because": "A modal sheet opens over the whole page; here it opens in its screen, under its own scrim."
+    },
+    "stage": {
+      "devices": [
+        "phone",
+        "tablet",
+        "desktop"
+      ],
+      "device": "tablet",
+      "height": 480,
+      "cameras": {
+        "tablet": {
+          "zoom": 0.8,
+          "at": [
+            1,
+            0
+          ],
+          "on": [
+            0.93,
+            0.1
+          ]
+        },
+        "desktop": {
+          "zoom": 0.47,
+          "margin": 44,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.08
+          ]
+        },
+        "phone": {
+          "zoom": 0.8,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.08
+          ]
+        }
+      },
+      "models": {
+        "tablet": "ipad-mini",
+        "desktop": "window-1024",
+        "phone": "iphone-17"
+      }
     }
   },
   "groups": [
@@ -57,7 +122,7 @@
       "key": "variant",
       "title": "Variant",
       "text": "Standard, beside the page, which stays in use; or modal, over a scrim, until it is closed.",
-      "layout": "screen",
+      "layout": "stage",
       "row": true,
       "tools": {
         "open": "filterList"
@@ -67,11 +132,12 @@
           "label": "standard",
           "name": "Standard",
           "content": {
-            "template": "shop-side-sheet"
+            "template": "stays-side-sheet",
+            "list": true
           },
           "config": {
             "title": "Filters",
-            "width": 220,
+            "width": 300,
             "position": "end",
             "open": true
           }
@@ -80,12 +146,13 @@
           "label": "modal",
           "name": "Modal, over a scrim",
           "content": {
-            "template": "shop-side-sheet",
-            "modal": true
+            "template": "stays-side-sheet",
+            "modal": true,
+            "list": true
           },
           "config": {
             "title": "Filters",
-            "width": 220,
+            "width": 300,
             "variant": "modal",
             "position": "end",
             "open": true
@@ -97,13 +164,125 @@
             "because": "A modal sheet opens over the whole page; here it opens in its screen, under its own scrim."
           }
         }
-      ]
+      ],
+      "stage": {
+        "devices": [
+          "tablet",
+          "desktop"
+        ],
+        "device": "tablet",
+        "height": 560,
+        "cameras": {
+          "tablet": {
+            "zoom": 0.85,
+            "at": [
+              1,
+              0
+            ],
+            "on": [
+              0.93,
+              0.12
+            ]
+          },
+          "desktop": {
+            "zoom": 0.8,
+            "at": [
+              1,
+              0
+            ],
+            "on": [
+              0.93,
+              0.12
+            ]
+          }
+        },
+        "models": {
+          "tablet": "ipad-mini",
+          "desktop": "window-1024"
+        }
+      }
+    },
+    {
+      "key": "content",
+      "title": "Content",
+      "text": "Anything that goes with the page: a photo's information, or the settings that change the page as they are chosen.",
+      "layout": "stage",
+      "row": true,
+      "tools": {
+        "open": "filterList"
+      },
+      "values": [
+        {
+          "label": "info",
+          "name": "A photo's information",
+          "content": {
+            "template": "photo-side-sheet"
+          },
+          "config": {
+            "title": "Info",
+            "width": 300,
+            "position": "end",
+            "open": true
+          }
+        },
+        {
+          "label": "settings",
+          "name": "Form controls",
+          "content": {
+            "template": "settings-side-sheet"
+          },
+          "config": {
+            "title": "Settings",
+            "width": 300,
+            "position": "end",
+            "open": true
+          }
+        }
+      ],
+      "stage": {
+        "devices": [
+          "tablet",
+          "desktop"
+        ],
+        "device": "tablet",
+        "height": 480,
+        "cameras": {
+          "tablet": {
+            "zoom": 0.6,
+            "margin": 28,
+            "at": [
+              0.5,
+              0
+            ],
+            "on": [
+              0.5,
+              0.08
+            ]
+          },
+          "desktop": {
+            "zoom": 0.44,
+            "margin": 20,
+            "at": [
+              0.5,
+              0
+            ],
+            "on": [
+              0.5,
+              0.08
+            ]
+          }
+        },
+        "models": {
+          "tablet": "ipad-mini",
+          "desktop": "window-1024"
+        }
+      }
     },
     {
       "key": "position",
       "title": "Position",
       "text": "The edge it docks to, in the reading direction: the end, or the start.",
-      "layout": "screen",
+      "layout": "stage",
       "row": true,
       "tools": {
         "open": "filterList"
@@ -113,11 +292,12 @@
           "label": "end",
           "name": "End",
           "content": {
-            "template": "shop-side-sheet"
+            "template": "stays-side-sheet",
+            "list": true
           },
           "config": {
             "title": "Filters",
-            "width": 220,
+            "width": 300,
             "position": "end",
             "open": true
           }
@@ -126,22 +306,154 @@
           "label": "start",
           "name": "Start",
           "content": {
-            "template": "shop-side-sheet"
+            "template": "stays-side-sheet",
+            "list": true
           },
           "config": {
             "title": "Filters",
-            "width": 220,
+            "width": 300,
             "position": "start",
             "open": true
           }
         }
-      ]
+      ],
+      "stage": {
+        "devices": [
+          "tablet",
+          "desktop"
+        ],
+        "device": "tablet",
+        "height": 480,
+        "cameras": {
+          "tablet": {
+            "zoom": 0.6,
+            "margin": 28,
+            "at": [
+              0.5,
+              0
+            ],
+            "on": [
+              0.5,
+              0.08
+            ]
+          },
+          "desktop": {
+            "zoom": 0.44,
+            "margin": 20,
+            "at": [
+              0.5,
+              0
+            ],
+            "on": [
+              0.5,
+              0.08
+            ]
+          }
+        },
+        "models": {
+          "tablet": "ipad-mini",
+          "desktop": "window-1024"
+        }
+      }
+    },
+    {
+      "key": "detached",
+      "title": "Detached",
+      "text": "Docked to the screen's edge, or set in from every edge by 16 px, its four corners rounded.",
+      "layout": "stage",
+      "row": true,
+      "tools": {
+        "open": "filterList"
+      },
+      "values": [
+        {
+          "label": "docked",
+          "name": "Docked",
+          "content": {
+            "template": "stays-side-sheet",
+            "modal": true,
+            "list": true
+          },
+          "config": {
+            "title": "Filters",
+            "width": 300,
+            "variant": "modal",
+            "position": "end",
+            "open": true
+          },
+          "preview": {
+            "set": {
+              "variant": "standard"
+            },
+            "because": "A modal sheet opens over the whole page; here it opens in its screen, under its own scrim."
+          }
+        },
+        {
+          "label": "detached",
+          "name": "Detached",
+          "content": {
+            "template": "stays-side-sheet",
+            "modal": true,
+            "list": true
+          },
+          "config": {
+            "title": "Filters",
+            "width": 300,
+            "variant": "modal",
+            "position": "end",
+            "open": true,
+            "detached": true
+          },
+          "preview": {
+            "set": {
+              "variant": "standard"
+            },
+            "because": "A modal sheet opens over the whole page; here it opens in its screen, under its own scrim."
+          }
+        }
+      ],
+      "stage": {
+        "devices": [
+          "tablet",
+          "desktop"
+        ],
+        "device": "tablet",
+        "height": 560,
+        "cameras": {
+          "tablet": {
+            "zoom": 0.85,
+            "at": [
+              1,
+              0
+            ],
+            "on": [
+              0.93,
+              0.12
+            ]
+          },
+          "desktop": {
+            "zoom": 0.8,
+            "at": [
+              1,
+              0
+            ],
+            "on": [
+              0.93,
+              0.12
+            ]
+          }
+        },
+        "models": {
+          "tablet": "ipad-mini",
+          "desktop": "window-1024"
+        }
+      }
     },
     {
       "key": "close",
       "title": "Close button",
       "text": "A close button in its header, or none where the sheet stays open.",
-      "layout": "screen",
+      "layout": "stage",
       "row": true,
       "tools": {
         "open": "filterList"
@@ -151,11 +463,12 @@
           "label": "on",
           "name": "With a close button",
           "content": {
-            "template": "shop-side-sheet"
+            "template": "stays-side-sheet",
+            "list": true
           },
           "config": {
             "title": "Filters",
-            "width": 220,
+            "width": 300,
             "position": "end",
             "open": true
           }
@@ -164,17 +477,56 @@
           "label": "off",
           "name": "Without",
           "content": {
-            "template": "shop-side-sheet"
+            "template": "stays-side-sheet",
+            "list": true
           },
           "config": {
             "title": "Filters",
-            "width": 220,
+            "width": 300,
             "position": "end",
             "closeButton": false,
             "open": true
           }
         }
-      ]
+      ],
+      "stage": {
+        "devices": [
+          "tablet",
+          "desktop"
+        ],
+        "device": "tablet",
+        "height": 480,
+        "cameras": {
+          "tablet": {
+            "zoom": 0.6,
+            "margin": 28,
+            "at": [
+              0.5,
+              0
+            ],
+            "on": [
+              0.5,
+              0.08
+            ]
+          },
+          "desktop": {
+            "zoom": 0.44,
+            "margin": 20,
+            "at": [
+              0.5,
+              0
+            ],
+            "on": [
+              0.5,
+              0.08
+            ]
+          }
+        },
+        "models": {
+          "tablet": "ipad-mini",
+          "desktop": "window-1024"
+        }
+      }
     }
   ]
 }
