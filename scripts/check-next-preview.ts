@@ -67,7 +67,10 @@ if (baseline) {
 
 await refreshReleases();
 const stable = Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: handleRequest });
-const env = { ...process.env, HOST: '127.0.0.1', PORT: '0', MD3_PREVIEW: 'next' };
+// The preview site reads Stable from production's pages (releases.ts, refreshProductionBuild): here, from this check's
+// own stable site. Read from the live md3.io, the label followed what production ran that day, and a material bump
+// failed until production had deployed it.
+const env = { ...process.env, HOST: '127.0.0.1', PORT: '0', MD3_PREVIEW: 'next', MD3_PRODUCTION_ORIGIN: stable.url.origin };
 const child = Bun.spawn([process.execPath, 'server.ts'], { cwd: root, env, stdout: 'pipe', stderr: 'pipe' });
 let startup = '';
 let readyResolve!: (origin: string) => void, readyReject!: (error: Error) => void;
