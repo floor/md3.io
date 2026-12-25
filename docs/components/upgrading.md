@@ -2,7 +2,7 @@
 created: 2026-11-30
 updated: 2026-12-23
 status: published
-lead: What changes from one release to the next, latest first, and how to keep the former look.
+lead: What changes in each release, latest first, and how to keep the former look.
 ---
 
 <!-- From material's CHANGELOG.md (each release's Changed and Deprecated entries) and MIGRATING.md, read 2026-12-23. -->
