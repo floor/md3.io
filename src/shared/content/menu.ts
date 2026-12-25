@@ -133,7 +133,7 @@ const menuScenarios: readonly Scenario[] = [
 
 export const menuComponent = {
   group: 'Navigation', name: 'Menus', factory: 'createMenu', variable: 'menu',
-  description: 'Open a menu of actions. Explore placement, color, supporting text, and nested choices.',
+  description: 'Open a menu of actions. Try placement, color, supporting text, and submenus.',
   summary: 'Actions and nested choices on demand.', styles: ['menu', 'button', 'progress'],
   scenarios: menuScenarios,
   controls: [

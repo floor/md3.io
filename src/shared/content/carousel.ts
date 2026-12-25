@@ -85,7 +85,7 @@ const carouselScenarios: readonly Scenario[] = [
 
 export const carouselComponent = {
   group: 'Containment', name: 'Carousel', factory: 'createCarousel', variable: 'carousel',
-  description: 'Browse a collection with Material carousel layouts. Swipe, scroll, or use the arrow keys.',
+  description: 'Browse a collection with carousel layouts. Swipe, scroll, or use the arrow keys.',
   summary: 'Five ways to browse a visual collection.', styles: ['carousel'],
   // The preview's remote (icon buttons and a slider), which the copied code does not build.
   previewStyles: ['icon-button', 'slider'],

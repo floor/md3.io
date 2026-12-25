@@ -343,7 +343,7 @@ const stylesGroups = [...stylesGuideGroups, ...(stylesPublic ? [{ label: 'To rev
 const startHref = GET_STARTED_HREF;
 const startItems = guideGroups[0]!.items;
 const startLines: Record<string, string> = {
-  'why-material': 'M3 coverage, bundle sizes, browser support, frameworks and server rendering.',
+  'why-material': 'M3 coverage, bundle sizes, browsers, frameworks and server rendering.',
   installation: 'Install the package, import the styles, render a component.',
 };
 const escapeHtml = (text: string) => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
