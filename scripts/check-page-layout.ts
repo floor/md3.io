@@ -70,6 +70,27 @@ function stableBox(before: Box | null, after: Box | null, keys: (keyof Box)[], t
   assert.deepEqual(movement, [], `${label} moved: ${JSON.stringify({ before, after })}`);
 }
 
+// How much narrower a centred header's text must fit on the same lines, in pixels.
+const LEAD_ROOM = 6;
+/**
+ * A centred title moves by half a line when the text under it takes another line, as the font arrives or on a machine
+ * that draws it a little wider. So that text keeps its lines in a tile LEAD_ROOM narrower: near the edge fails here, on
+ * every machine, rather than on one of them.
+ */
+async function checkLeadRoom(page: Page, label: string) {
+  const tight = await page.evaluate(room => {
+    const tile = document.querySelector<HTMLElement>('main .page-hero__text');
+    const lead = tile?.querySelector('p');
+    if (!tile || !lead || getComputedStyle(tile).justifyContent !== 'center') return null;
+    const before = lead.getBoundingClientRect().height, padding = tile.style.paddingInlineEnd;
+    tile.style.paddingInlineEnd = `${parseFloat(getComputedStyle(tile).paddingInlineEnd) + room}px`;
+    const after = lead.getBoundingClientRect().height;
+    tile.style.paddingInlineEnd = padding;
+    return after > before ? lead.textContent?.trim() : null;
+  }, LEAD_ROOM);
+  assert.equal(tight, null, `${label}: the header's text is within ${LEAD_ROOM}px of another line; shorten it`);
+}
+
 async function checkChrome(page: Page, destinations: string[], width: number, label: string) {
   // The media-query handler updates the inactive landmark on its next frame.
   await page.locator(width < 600 ? '#site-primary-bar' : '#site-primary-rail').waitFor();
@@ -231,6 +252,7 @@ export async function checkPageLayout(browser: Browser, base: string, output: st
           const headingPosition = (heading: Box | null) => (entry.name === 'privacy' || entry.name === 'credits') && heading
             ? { ...heading, x: heading.x + heading.width / 2 }
             : heading;
+          await checkLeadRoom(page, label);
           stableBox(headingPosition(cold.heading), headingPosition(settled.heading), ['x', 'y'], 8, `${label} heading`);
           assert.deepEqual(cold.frames.map(frame => frame.key), settled.frames.map(frame => frame.key), `${label}: frame identity`);
           for (const [index, frame] of cold.frames.entries()) {
