@@ -1,46 +1,6 @@
-// The search card: <m-search>. In the Overview's Search view section (component-properties.ts), each
-// figure shows its view open, as a copy in the page: material opens a real view in the top layer, with a
-// scrim over the page, so two could not sit side by side, and both would float over the page as it
-// scrolls. The copy is built from the search's own view (its header and suggestions), hidden from
-// assistive technology; its bar stays live, and pressing the copy opens the real view over it.
+// The search card: <m-search>, and the apps of the Overview's figures (src/server/search-screens.ts).
 import 'material/elements/css/search';
 import { defineSearch } from 'material/elements';
-import { symbols } from '../../shared/icons';
-
-const shownOpen = (): (() => void) | void => {
-  // Every figure on the page, once: the module is defined from the page's first search box.
-  const searches = [...document.querySelectorAll<HTMLElement>('m-search[data-shown-open]:not([data-shown])')];
-  if (!searches.length) return;
-  const cleanups: (() => void)[] = [];
-  for (const search of searches) {
-    const root = search.shadowRoot ?? search;
-    const surface = root.querySelector<HTMLDialogElement>('dialog');
-    if (!surface) continue;
-    search.setAttribute('data-shown', '');
-    const copy = document.createElement('div');
-    copy.className = `${surface.className} catalog-search__shown`;
-    copy.setAttribute('aria-hidden', 'true');
-    copy.innerHTML = surface.innerHTML;
-    for (const node of copy.querySelectorAll('[id]')) node.removeAttribute('id');
-    // Open, the view's header leads with a back arrow, as the live view does.
-    const lead = copy.querySelector<HTMLElement>('[class*="leading"] svg, button svg');
-    if (lead) lead.outerHTML = symbols.arrowBack;
-    for (const node of copy.querySelectorAll<HTMLElement>('input, button, [tabindex]')) node.setAttribute('tabindex', '-1');
-    const open = (event: Event) => { event.preventDefault(); root.querySelector<HTMLInputElement>('input')?.focus(); };
-    copy.addEventListener('pointerdown', open);
-    // Inside the search's own tree, where its styles apply, in a box with its classes in the view state.
-    const bar = surface.closest<HTMLElement>('[class*="mtrl-search "], .mtrl-search') ?? surface.parentElement!;
-    const box = document.createElement('div');
-    box.className = `${bar.className.replace(/mtrl-search--bar/g, '')} mtrl-search--view catalog-search__box`;
-    box.append(copy);
-    // Over the bar, as the open view takes its place; the live bar stays under it, for the press.
-    box.style.cssText = 'position:absolute;inset:0 0 auto 0;z-index:1';
-    bar.after(box);
-    copy.style.cssText = 'position:static;display:flex;flex-direction:column;inset:auto;margin:0;transform:none;opacity:1;visibility:visible;width:100%;max-height:none';
-    cleanups.push(() => { copy.removeEventListener('pointerdown', open); box.remove(); });
-  }
-  return () => { for (const cleanup of cleanups) cleanup(); };
-};
 
 // A search in a phone's frame opens its view in the phone, not over the page (the owner, 2026-12-10, an exception:
 // material always opens it in the top layer, modal when fullscreen, a popover when docked). The view opens as a plain
@@ -53,13 +13,15 @@ const inPhone = (visual: Element): (() => void) | void => {
     const surface = (search.shadowRoot ?? search).querySelector<HTMLDialogElement>('dialog');
     if (!surface || surface.dataset.inPhone) continue;
     surface.dataset.inPhone = '';
-    const show = HTMLDialogElement.prototype.show;
-    surface.showModal = function () { show.call(this); };
-    surface.showPopover = function () { this.removeAttribute('popover'); show.call(this); };
+    // Its `open`, not show(), which would focus its first button: material focuses the field itself.
+    surface.showModal = function () { this.open = true; };
+    surface.showPopover = function () { this.removeAttribute('popover'); this.open = true; };
     const fit = () => {
       if (!surface.open) return;
       const box = frame.getBoundingClientRect(), bar = search.getBoundingClientRect();
-      for (const [name, value] of [['--mtrl-search-top', bar.top - box.top], ['--mtrl-search-left', bar.left - box.left]] as const) {
+      // A device stage draws its device at a scale, which the view's own pixels don't have.
+      const scale = box.width / frame.offsetWidth || 1;
+      for (const [name, value] of [['--mtrl-search-top', (bar.top - box.top) / scale], ['--mtrl-search-left', (bar.left - box.left) / scale], ['--mtrl-search-width', bar.width / scale]] as const) {
         if (surface.style.getPropertyValue(name) !== `${value}px`) surface.style.setProperty(name, `${value}px`);
       }
     };
@@ -70,20 +32,57 @@ const inPhone = (visual: Element): (() => void) | void => {
   return () => { for (const observer of observers) observer.disconnect(); };
 };
 
+// What is typed narrows the app's list and the suggestions; a suggestion chosen does too, and the view closes on its results.
+const searchList = (app: HTMLElement, signal: AbortSignal) => {
+  const search = app.querySelector<HTMLElement & { show(): void; value: string }>('m-search')!, list = app.querySelector('m-list')!, none = app.querySelector<HTMLElement>('[data-search-none]')!;
+  const rows = [...list.children], recent = [...search.querySelectorAll('m-search-suggestion')];
+  const matches = (value: string) => { const query = value.trim().toLowerCase(); return rows.filter(row => `${row.getAttribute('headline')} ${row.getAttribute('supporting-text')}`.toLowerCase().includes(query)); };
+  const narrow = (value: string) => {
+    const found = matches(value);
+    list.replaceChildren(...found);
+    list.hidden = !found.length;
+    none.hidden = found.length > 0;
+    return found;
+  };
+  search.addEventListener('input', event => {
+    const value = (event as CustomEvent<{ value?: string }>).detail?.value;
+    if (value === undefined) return;
+    const found = narrow(value);
+    if (!value.trim()) { search.replaceChildren(...recent); return; }
+    search.replaceChildren(...found.slice(0, 6).map(row => {
+      const suggestion = recent[0]!.cloneNode() as Element;
+      suggestion.removeAttribute('group');
+      suggestion.textContent = row.getAttribute(row.getAttribute('headline')!.toLowerCase().includes(value.trim().toLowerCase()) ? 'headline' : 'supporting-text')!;
+      suggestion.setAttribute('value', suggestion.textContent);
+      return suggestion;
+    }));
+  }, { signal });
+  for (const type of ['select', 'change']) search.addEventListener(type, event => { const value = (event as CustomEvent<{ value?: string }>).detail?.value; if (value !== undefined) narrow(value); }, { signal });
+  // Shown open as the page loads, without taking the focus, which the view asks for a frame later.
+  if (app.matches('[data-search-opened]')) {
+    const input = (search.shadowRoot ?? search).querySelector('input');
+    if (!input) return;
+    input.focus = () => {};
+    search.show();
+    requestAnimationFrame(() => requestAnimationFrame(() => { delete (input as Partial<HTMLInputElement>).focus; }));
+  }
+};
+
 export const define = (visual?: Element): void | (() => void) => {
   defineSearch();
-  // A figure's scene may hold results lists, dividers, and star toggles.
+  // A figure's scene may hold a list and a divider, in material's scaffold.
+  if (visual?.querySelector('m-scaffold')) void import('./scaffold').then(scene => scene.define());
   if (visual?.querySelector('m-list')) void import('./list').then(scene => scene.define());
   if (visual?.querySelector('m-divider')) void import('./divider').then(scene => scene.define());
-  if (visual?.querySelector('m-icon-button')) void import('./icon-button').then(scene => scene.define(visual));
-  // Once the searches have built their views.
-  let cleanup: (() => void) | void;
-  let active = true;
+  const app = visual?.querySelector<HTMLElement>('.property-search-frame');
+  if (!visual || !app) return;
+  const stop = new AbortController();
   let confined: (() => void) | void;
+  // Once the search has built its view.
   void customElements.whenDefined('m-search').then(() => requestAnimationFrame(() => requestAnimationFrame(() => {
-    if (!active) return;
-    cleanup = shownOpen();
-    if (visual) confined = inPhone(visual);
+    if (stop.signal.aborted) return;
+    confined = inPhone(visual);
+    searchList(app, stop.signal);
   })));
-  return () => { active = false; cleanup?.(); confined?.(); };
+  return () => { stop.abort(); confined?.(); };
 };

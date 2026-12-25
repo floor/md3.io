@@ -3,11 +3,7 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": {
-      "name": "phone-bottom",
-      "height": 380,
-      "homeBar": false
-    },
+    "layout": "stage",
     "name": "saved photo's snackbar",
     "tools": {
       "open": "notifications"
@@ -16,16 +12,32 @@
       "template": "photo-snackbar",
       "message": "Photo saved to your album",
       "action": "View"
+    },
+    "stage": {
+      "devices": [
+        "phone"
+      ],
+      "device": "phone",
+      "still": true,
+      "cameras": {
+        "phone": {
+          "zoom": 0.8,
+          "at": [
+            0.5,
+            1
+          ],
+          "on": [
+            0.5,
+            0.93
+          ]
+        }
+      }
     }
   },
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": {
-      "name": "phone-bottom",
-      "height": 300,
-      "homeBar": false
-    },
+    "layout": "stage",
     "name": "archived message's snackbar",
     "tools": {
       "open": "notifications"
@@ -34,6 +46,43 @@
       "template": "mail-snackbar",
       "message": "Email archived",
       "action": "Undo"
+    },
+    "stage": {
+      "devices": [
+        "phone",
+        "tablet"
+      ],
+      "device": "phone",
+      "height": 440,
+      "cameras": {
+        "phone": {
+          "zoom": 0.7,
+          "margin": 44,
+          "at": [
+            0.5,
+            1
+          ],
+          "on": [
+            0.5,
+            0.92
+          ]
+        },
+        "tablet": {
+          "zoom": 0.6,
+          "margin": 44,
+          "at": [
+            0.5,
+            1
+          ],
+          "on": [
+            0.5,
+            0.92
+          ]
+        }
+      },
+      "models": {
+        "tablet": "ipad-mini"
+      }
     }
   },
   "groups": [

@@ -305,11 +305,24 @@
 .property-app--refresh > m-list { width: 100%; }
 .playground > .property-app--refresh { height: 216px; }
 /* The search spans the list's width (the owner, 2026-12-10): material's own inset (24px at rest, 12px open) is its only margin. */
-.property-app--search { display: flex; flex-direction: column; gap: 8px; padding: 8px 0 0; box-sizing: border-box; }
-.property-app--search > m-search { flex: none; }
-.property-app--snack > m-list { display: block; }
-.property-app--snack > picture { display: block; width: 100%; height: 100%; }
-.property-app--snack > img, .property-app--snack > picture > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* The apps of the snackbar and the toolbar (src/server/message-screens.ts): a bar, what scrolls, and the component over it. */
+.property-app--snack, .property-mail, .property-note { transform: translateZ(0); }
+.property-app--snack [slot="main"] > m-list { padding-bottom: 80px; }
+.property-saved[hidden] { display: none; }
+.property-saved { position: absolute; inset: 0; z-index: 3; background: var(--mtrl-sys-color-surface); }
+.property-saved__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); align-content: start; gap: 4px; padding: 4px; }
+.property-saved__grid img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 4px; }
+.property-mail__message { max-width: 640px; padding-bottom: 8px; }
+.property-mail__message p, .property-note__text p { margin: 0; padding: 8px 16px; font-size: 16px; line-height: 24px; color: var(--mtrl-sys-color-on-surface); }
+.property-mail__message .property-mail__subject { padding-block: 4px 8px; font-size: 24px; line-height: 32px; }
+.property-mail__photos { display: grid; gap: 8px; padding: 12px 16px; }
+.property-mail__photos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
+.property-mail__reply { max-width: 640px; padding: 8px 16px 16px; }
+.property-mail__reply m-text-field { display: block; width: 100%; }
+.property-mail--floating [slot="main"] { padding-bottom: 104px; }
+.property-app--scaffold m-toolbar[slot="bottom"] { display: block; }
+.property-note__text { min-height: 100%; box-sizing: border-box; padding: 0 8px 24px; outline: none; cursor: text; -webkit-user-select: text; user-select: text; }
+.property-note__text .property-note__title { font-size: 24px; line-height: 32px; }
 .property-app--snack > .property-surface { position: absolute; inset: auto 0 16px; display: block; }
 .catalog-visual:is(.catalog-visual--timepicker, .catalog-visual--datepicker).playground .property-picker { zoom: 1; }
 /* The header's scroll time picker, larger: it is small in the stage at its own size. */
@@ -321,7 +334,6 @@
 /* An app without a device around it. */
 .playground > .property-app { width: 400px; max-width: 100%; height: 320px; border-radius: 16px; }
 /* Short enough to stand at its size in At a glance, as tall as its points. */
-.playground > .property-app--search { width: 360px; height: 184px; }
 .property-app__lists { flex: 1; min-width: 0; min-height: 0; overflow-y: auto; scrollbar-width: none; }
 .property-app__lists > m-list { display: block; }
 .property-app--side, .property-app--tabs { display: flex; }
@@ -351,16 +363,11 @@
 .property-app--tabs > m-app-bar { position: relative; display: block; flex: none; height: 64px; }
 .property-app--tabs > m-tabs { flex: none; }
 .property-app--side > :is(m-navigation-rail, m-navigation-drawer) { flex: none; height: 100%; }
-.property-app--mail { padding: 8px 8px 0; box-sizing: border-box; height: calc(100% - 16px); }
 /* A playground's rail is its own size, as its lists (the overview's card shrinks its rail). */
 .catalog-visual--navigation-rail.playground m-navigation-rail { zoom: 1; height: 100%; }
 /* Its drawers show all their destinations. */
 .playground .property-screen--drawer { height: 480px; }
 .playground .property-screen--tall { height: 360px; }
-.property-app--mail > :is(h3, p), .property-memo > :is(h3, p) { margin: 0; padding: 8px 16px; font-size: 14px; line-height: 20px; color: var(--mtrl-sys-color-on-surface-variant); }
-.property-app--mail > h3, .property-memo > h3 { font-size: 22px; line-height: 28px; font-weight: 400; color: var(--mtrl-sys-color-on-surface); }
-.property-memo { width: 400px; max-width: 100%; box-sizing: border-box; padding-top: 12px; border-radius: 16px; overflow: hidden; background: var(--mtrl-sys-color-surface); }
-.property-memo > m-toolbar { display: block; margin-top: 16px; }
 /* A scene in material's scaffold: its list goes edge to edge. */
 .property-app--scaffold > m-scaffold { display: block; height: 100%; --mtrl-scaffold-margin-leading: 0px; --mtrl-scaffold-margin-trailing: 0px; }
 .property-app--scaffold m-list { display: block; }
@@ -622,7 +629,6 @@
 /* Search: a bar at a phone's width; an open view's stage tall enough for its suggestions. */
 .property-search { width: 360px; max-width: 100%; }
 .property-search > * { display: block; width: 100%; }
-.property-search--open { min-height: 300px; }
 .property-device--search { width: 340px; height: 520px; }
 .property-search-screen { display: flex; flex-direction: column; gap: 8px; padding: 0 12px; background: var(--mtrl-sys-color-surface); }
 .property-device__screen.property-search-screen > * { height: auto; }
@@ -631,31 +637,19 @@
 .catalog-visual--search.property-note__stage { height: auto; padding: 32px 16px 0; display: grid; place-items: end center; overflow: hidden; }
 .catalog-visual--search.property-note__stage .property-device { border-bottom: 0; border-radius: 40px 40px 0 0; height: 460px; }
 .property-search-screen > m-search { height: 56px; flex: none; }
-.property-search--open > m-search { position: relative; }
 /* Style & Layout phone-frame search results (M3 Search specs & guidelines). */
-.property-search-frame { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; overflow: hidden; }
-/* The open view stays in the phone (src/client/catalog/search.ts): the frame is its containing block, and clips it. */
+/* An app with its search (src/server/search-screens.ts). The open view stays in the device (src/client/catalog/search.ts):
+   the app is its containing block, and clips it. */
 .property-search-frame { position: relative; contain: layout paint; }
-.property-search-frame--fullscreen.property-search-frame--contained { background: var(--mtrl-sys-color-surface); }
-/* An app's surface behind the divided bar too (the owner, 2026-12-10): in the view's own colour, the resting bar (a pill in
-   surface-container-high) vanished and read as the open header, so material's open and close looked erratic. */
-.property-search-frame--fullscreen.property-search-frame--divided { background: var(--mtrl-sys-color-surface); }
-.property-search-frame--docked { padding: 10px; background: color-mix(in srgb, var(--mtrl-sys-color-scrim, #000) 14%, var(--mtrl-sys-color-surface)); }
-.property-search-frame__card { display: flex; flex-direction: column; flex: 1; min-height: 0; border-radius: 28px; overflow: hidden; background: var(--mtrl-sys-color-surface); box-shadow: 0 2px 12px color-mix(in srgb, var(--mtrl-sys-color-scrim, #000) 18%, transparent); }
-.property-search-frame--divided .property-search-frame__card { background: var(--mtrl-sys-color-surface-container-high); }
-.property-search-results__bar { padding: 8px 10px 4px; flex: none; }
-.property-search-results__bar > m-search { display: block; width: 100%; }
-/* Contained and fullscreen, the search spans the phone's screen, as the open view does (the owner, 2026-12-10), so
-   material's own motion shows: its bar rests 24px in from each edge and opens to 12px, at the same top. */
-.property-search-frame--fullscreen.property-search-frame--contained .property-search-results__bar { padding: 12px 0 4px; }
-/* Divided and fullscreen, the scene's divider sits where the open view draws its own, under its 72px header (the owner,
-   2026-12-10), so the line stays put as the view opens and closes. */
-.property-search-frame--fullscreen.property-search-frame--divided .property-search-results__bar { padding-bottom: 8px; }
-.property-search-results__heading { margin: 8px 16px 2px; font: 500 12px/16px Roboto, sans-serif; letter-spacing: 0.4px; color: var(--mtrl-sys-color-on-surface-variant); flex: none; }
-.property-search-results__list { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: hidden; }
-.property-search-results__row { display: flex; align-items: center; gap: 2px; padding-inline-end: 6px; }
-.property-search-results__row > m-list { flex: 1; min-width: 0; --mtrl-list-item-container-color: transparent; }
-.property-search-results__row > m-icon-button { flex: none; }
+.property-search-frame__bar { position: relative; z-index: 2; flex: none; padding: 8px 0; }
+.property-search-frame__bar > m-search { display: block; width: 100%; }
+.property-search-frame--divided .property-search-frame__bar { padding-inline: 12px; }
+.property-search-frame__bar > m-divider { display: block; margin: 8px -12px -8px; }
+.property-search-frame__scrim { position: absolute; inset: 0; z-index: 1; opacity: 0; pointer-events: none; background: color-mix(in srgb, var(--mtrl-sys-color-scrim, #000) 32%, transparent); transition: opacity 200ms; }
+.property-search-frame:has(m-search[open][view-mode="docked"]) .property-search-frame__scrim { opacity: 1; }
+.property-search-frame__none { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 0; padding: 64px 24px; font-size: 14px; line-height: 20px; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-search-frame__none[hidden], .property-search-frame m-list[hidden] { display: none; }
+.property-search-frame__none svg { width: 40px; height: 40px; }
 /* Sheets: a modal figure's scrim in its screen; the side sheet's shop and the bottom sheet's map. */
 .property-sheet-scrim { position: absolute; inset: 0; background: color-mix(in srgb, var(--mtrl-sys-color-scrim, #000) 32%, transparent); }
 /* Beside a standard sheet (220px), the page keeps clear of it. */

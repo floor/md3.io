@@ -29,6 +29,8 @@ import { validatePlaygroundPage, type PlaygroundPageSpec, type PlaygroundStageSp
 import { deviceStage } from './device-stage';
 import { scaffoldScreen, type ScaffoldScreen } from './scaffold-screens';
 import { INFO_CODE, SETTINGS_CODE, infoApp, settingsApp, mapApp, PHOTO_CODE, photoApp, PLACE_CODE, SHARE_CODE, shareApp, SONG_CODE, songApp, staysApp, staysCode } from './sheet-screens';
+import { inboxApp, messageApp, noteApp, savedPhotoApp } from './message-screens';
+import { SEARCH_APPS, searchApp } from './search-screens';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { ADDON_NOTES, ADDON_PROPERTIES } from './addon-properties';
@@ -640,10 +642,9 @@ document.body.append(screen);
   },
   // The component in a plain window of a size of its own (`screen`).
   'in-screen': (slug, settings) => { const { markup, config } = elementOf(slug, { ...settings, screen: undefined }); return { config, markup: screen(markup, String(settings.screen)) }; },
-  // A message open in a mail app, its actions in a toolbar over it.
-  'mail-message': (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-app property-app--mail">${m('list', { 'aria-label': 'From', selection: 'none' }, m('list-item', { headline: 'Ada Vale', 'supporting-text': 'to me', 'trailing-text': '9:24', 'leading-avatar': 'A' }))}<h3>Saturday at the lake</h3><p>The boat is ours from ten until four. I will bring the basil and the good bread, so you only need the towels.</p><p>Shall we meet at the pier?</p>${markup}</div>` }; },
-  // A note being written, its formatting in a toolbar under it.
-  note: (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-memo"><h3>Packing for the coast</h3><p>Walking shoes, a warm layer for the evenings, and the small tent. Ask Sam about the stove.</p>${markup}</div>` }; },
+  // A message being read, and a note being written, each with its toolbar (message-screens.ts).
+  'mail-message': (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: messageApp(markup, settings.variant === 'docked') }; },
+  note: (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: noteApp(markup) }; },
   // A bar whose destinations carry badges; in a phone, under its messages.
   'badged-bar': (_, settings) => { const { markup, config } = elementOf('navigation-bar', settings); return { config, slug: 'navigation-bar', markup: screen(markup, 'wide') }; },
   'badged-item': (_, settings) => { const { markup, config } = elementOf('navigation-bar', settings); return { config, slug: 'navigation-bar', markup: `<div class="property-badge-item">${screen(markup, 'wide')}</div>` }; },
@@ -659,44 +660,21 @@ document.body.append(screen);
   },
   // A list refreshing under its indicator.
   refresh: (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-app property-app--refresh">${markup}${m('list', { 'aria-label': 'Tables tonight', selection: 'none' }, [['Ristorante Lumen', 'Italian, 400 m', '19:30'], ['The Old Mill', 'Grill, 1.2 km', '20:00']].map(([headline, supporting, time]) => m('list-item', { headline: headline!, 'supporting-text': supporting!, 'trailing-text': time! })).join(''))}</div>` }; },
-  // A search bar; its view open in a phone frame (Style & Layout, backed by M3 Search specs & guidelines
-  // read 2026-12-09: https://m3.material.io/components/search/overview, /specs, /guidelines); and over a mail app's list.
+  // A search bar.
   'search-bar': (slug, settings) => { const { markup, config } = searchElement(slug, settings); return { config, markup: `<div class="property-search">${markup}</div>` }; },
-  'search-view': (slug, settings) => { const { markup, config } = searchElement(slug, settings); return { config, markup: `<div class="property-search property-search--open">${markup.replace('<m-search', '<m-search data-shown-open')}</div>` }; },
-  'search-results': (slug, settings) => {
-    const results = (settings.results as { sender: string; subject: string; preview: string; time: string; photo?: number; starred?: boolean }[]) ?? [];
-    const variant = settings.variant === 'divided' ? 'divided' : 'contained';
-    const viewMode = settings.viewMode === 'docked' ? 'docked' : 'fullscreen';
-    const { markup, config } = searchElement(slug, { ...settings, results: undefined });
-    const rows = results.map(row => {
-      const leadingAvatar = row.photo
-        ? `<img src="https://picsum.photos/id/${row.photo}/80/80" alt="" width="40" height="40">`
-        : row.sender.charAt(0);
-      const item = m('list', { 'aria-label': row.subject, selection: 'none' },
-        m('list-item', { overline: row.sender, headline: row.subject, 'supporting-text': row.preview, 'leading-avatar': leadingAvatar, 'trailing-text': row.time }));
-      const star = m('icon-button', { variant: 'standard', toggle: true, ...(row.starred ? { selected: true } : {}), icon: symbols.star, 'aria-label': `Star ${row.subject}` });
-      return `<div class="property-search-results__row">${item}${star}</div>`;
-    }).join('');
-    const divider = variant === 'divided' ? m('divider', {}) : '';
-    const inner = `<div class="property-search-results__bar">${markup}</div>${divider}<p class="property-search-results__heading">Results</p><div class="property-search-results__list">${rows}</div>`;
-    const body = viewMode === 'docked'
-      ? `<div class="property-search-frame property-search-frame--docked property-search-frame--${variant}"><div class="property-search-frame__card">${inner}</div></div>`
-      : `<div class="property-search-frame property-search-frame--fullscreen property-search-frame--${variant}">${inner}</div>`;
-    return { config, markup: body };
+  // An app with its search over its list (search-screens.ts).
+  'search-app': (slug, { app, opened, ...settings }) => {
+    const name = app as keyof typeof SEARCH_APPS, { markup, config } = searchElement(slug, { suggestions: SEARCH_APPS[name].recent.map(text => ({ text, icon: 'schedule', group: 'Recent' })), ...settings });
+    return { config, markup: searchApp(name, markup, { divided: settings.variant === 'divided', opened: opened === true }) };
   },
-  'search-app': (slug, settings) => { const { markup, config } = searchElement(slug, { ...settings, rows: undefined }); return { config, markup: `<div class="property-app property-app--search">${markup}${m('list', { 'aria-label': 'Results', selection: 'none' }, (settings.rows as string[][]).map(([headline, supporting, trailing]) => m('list-item', { headline: headline!, 'supporting-text': supporting!, 'trailing-text': trailing!, 'leading-avatar': headline!.charAt(0) })).join(''))}</div>` }; },
   // A tooltip shown by its button (src/client/catalog/tooltip.ts), alone or at the top of a phone.
   tooltip: (slug, settings) => { const { template: _, ...config } = withIcons(settings); return { config, markup: `<div class="playground__tooltip">${figureOf(slug, config)}</div>` }; },
   'tooltip-corner': (slug, settings) => { const { template: _, ...config } = withIcons(settings); return { config, markup: `<div class="property-corner property-corner--tooltip"><div class="property-corner__screen playground__tooltip-screen">${statusBar}${figureOf(slug, config, { in: 'corner' })}</div></div>` }; },
   // A picker, open in place (src/client/catalog/timepicker.ts, datepicker.ts).
   picker: (slug, { template: _, opener: __, ...options }) => ({ config: { ...options, open: true }, markup: `<md3-catalog-${slug}-figure class="property-picker" config="${escape(JSON.stringify(options))}"></md3-catalog-${slug}-figure>` }),
-  // A mail app: a message chosen is archived, the snackbar says so, Undo brings it back (src/client/catalog/snackbar.ts).
-  'mail-snackbar': (slug, settings) => { const { template: _, ...config } = settings, row = ([headline, supporting, time]: string[]) => m('list-item', { value: headline!, headline: headline!, 'supporting-text': supporting!, 'trailing-text': time! });
-    return { config, markup: `<div class="property-app property-app--snack">${m('list', { 'aria-label': 'Inbox', selection: 'single' }, [['Ali Connors', 'Brunch this weekend?', '10:12'], ['Trevor Hansen', 'The train tickets', 'Thu'], ['Britta Holt', 'Birthday gift', 'Wed']].map(row).join(''))}<template data-archived>${row(['Sandra Adams', 'Summer barbecue', '9:41'])}</template>${figureOf(slug, config)}</div>` }; },
-  // A photo saved.
-  // The hero frame is 420px wide (phone-bottom) and the source is 840×640, so the slot is
-  // half of that. A larger slot makes the 2x candidate an upscale, and that file is the LCP image.
-  'photo-snackbar': (slug, settings) => { const { template: _, ...config } = settings; return { config, markup: `<div class="property-app property-app--snack"><img src="https://picsum.photos/id/1080/420/320" alt="Strawberries in a punnet" width="420" height="320">${figureOf(slug, config)}</div>` }; },
+  // An inbox and a saved photo, with what their snackbars say (message-screens.ts).
+  'mail-snackbar': (slug, { template: _, inStage: __, ...config }) => ({ config, markup: inboxApp(figureOf(slug, config)) }),
+  'photo-snackbar': (slug, { template: _, inStage: __, ...config }) => ({ config, markup: savedPhotoApp(figureOf(slug, config)) }),
   // A clock's alarm settings, the dialog over them.
   // In a device stage (`inStage`, makeValue), the screen alone: the stage draws the phone.
   'alarm-screen': (_, settings) => { const made = alarmDialog(settings.option as Record<string, unknown>); return { markup: alarmScreen(made.config, !settings.inStage), ...made }; },

@@ -51,13 +51,32 @@ const inPlace = (snackbarConfig: SnackbarConfig) => {
   return { element: host, destroy: () => { host.removeEventListener('click', onPress, true); snackbar.destroy(); } };
 };
 
+// A photo (message-screens.ts): saved again, the snackbar shows; View opens its album, whose back button returns.
+const savedPhoto = (scene: HTMLElement, showAgain: () => void): (() => void) => {
+  const album = scene.querySelector<HTMLElement>('[data-album]')!, page = scene.querySelector<HTMLElement>('.property-photo-page')!, stop = new AbortController();
+  const open = (shown: boolean) => {
+    album.hidden = !shown;
+    page.inert = shown;
+    scene.querySelector<HTMLElement>(shown ? '[data-album] m-icon-button' : '[data-save-photo]')?.focus({ preventScroll: true });
+  };
+  scene.addEventListener('catalog-snackbar-action', () => open(true), { signal: stop.signal });
+  scene.querySelector('[data-save-photo]')?.addEventListener('click', showAgain, { signal: stop.signal });
+  album.querySelector('m-icon-button')?.addEventListener('click', () => open(false), { signal: stop.signal });
+  return () => stop.abort();
+};
+
 export const define = (visual?: Element): void | (() => void) => {
   figure('md3-catalog-snackbar-figure', ['progress', 'button', 'icon-button', 'snackbar', 'catalog-snackbar', SETTLE_STYLES], options => inPlace(options as never));
   defineCard();
   // A mail app (component-properties.ts): a message chosen is archived and the snackbar shows; Undo brings back the
   // last one. The page loads with one just archived.
   const scene = visual?.querySelector<HTMLElement>('.property-app--snack'), list = scene?.querySelector('m-list');
-  if (!scene || !list) return;
+  if (!scene) return;
+  void import('./app-bar').then(bar => bar.define());
+  void import('./scaffold').then(screen => screen.define());
+  void import('./icon-button').then(button => button.define(visual));
+  const showAgain = () => scene.querySelector('md3-catalog-snackbar-figure')?.dispatchEvent(new CustomEvent(SURFACE_EVENTS.OPEN));
+  if (!list) return savedPhoto(scene, showAgain);
   void import('./list').then(listScene => listScene.define());
   const loaded = scene.querySelector<HTMLTemplateElement>('template[data-archived]')?.content.firstElementChild?.cloneNode(true) as Element | undefined;
   let archived: { item: Element; before: Element | null } | undefined = loaded && { item: loaded, before: list.children[1] ?? null };
@@ -69,7 +88,7 @@ export const define = (visual?: Element): void | (() => void) => {
     event.preventDefault();
     archived = { item, before: item.nextElementSibling };
     item.remove();
-    scene.querySelector('md3-catalog-snackbar-figure')?.dispatchEvent(new CustomEvent(SURFACE_EVENTS.OPEN));
+    showAgain();
   };
   const onUndo = () => {
     if (!archived) return;

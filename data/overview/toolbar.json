@@ -3,10 +3,7 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": {
-      "name": "phone-bottom",
-      "height": 400
-    },
+    "layout": "stage",
     "name": "message's toolbar",
     "content": {
       "template": "mail-message",
@@ -37,6 +34,26 @@
         "ariaLabel": "Reply",
         "variant": "tertiary-container"
       }
+    },
+    "stage": {
+      "devices": [
+        "phone"
+      ],
+      "device": "phone",
+      "still": true,
+      "cameras": {
+        "phone": {
+          "zoom": 0.8,
+          "at": [
+            0.5,
+            1
+          ],
+          "on": [
+            0.5,
+            0.93
+          ]
+        }
+      }
     }
   },
   "glance": {
@@ -52,8 +69,7 @@
         {
           "icon": "bold",
           "ariaLabel": "Bold",
-          "toggle": true,
-          "selected": true
+          "toggle": true
         },
         {
           "icon": "italic",
@@ -67,29 +83,64 @@
         },
         {
           "icon": "formatColorText",
-          "ariaLabel": "Text color"
+          "ariaLabel": "Text color",
+          "toggle": true
         },
         {
-          "icon": "link",
-          "ariaLabel": "Add a link"
+          "icon": "undo",
+          "ariaLabel": "Undo"
         }
       ]
+    },
+    "stage": {
+      "devices": [
+        "phone",
+        "tablet"
+      ],
+      "device": "phone",
+      "height": 480,
+      "cameras": {
+        "phone": {
+          "zoom": 0.7,
+          "margin": 44,
+          "at": [
+            0.5,
+            1
+          ],
+          "on": [
+            0.5,
+            0.92
+          ]
+        },
+        "tablet": {
+          "zoom": 0.6,
+          "margin": 44,
+          "at": [
+            0.5,
+            1
+          ],
+          "on": [
+            0.5,
+            0.92
+          ]
+        }
+      },
+      "models": {
+        "tablet": "ipad-mini"
+      }
     }
   },
   "groups": [
     {
       "key": "variant",
       "title": "Variant",
-      "text": "Full width at the bottom, or a pill above the content.",
+      "text": "Docked, full width at the bottom of the screen; or floating, a pill above the content.",
       "layout": "stage",
-      "set": true,
-      "stack": true,
       "values": [
         {
           "label": "docked",
           "content": {
-            "template": "in-screen",
-            "screen": "wide",
+            "template": "mail-message",
             "variant": "docked",
             "ariaLabel": "Message actions",
             "items": [
@@ -115,7 +166,7 @@
         {
           "label": "floating",
           "content": {
-            "template": "element",
+            "template": "mail-message",
             "variant": "floating",
             "ariaLabel": "Message actions",
             "items": [
@@ -135,10 +186,49 @@
                 "icon": "snooze",
                 "ariaLabel": "Snooze"
               }
-            ]
+            ],
+            "placement": "bottom"
           }
         }
-      ]
+      ],
+      "row": true,
+      "stage": {
+        "devices": [
+          "phone",
+          "tablet"
+        ],
+        "device": "phone",
+        "height": 520,
+        "cameras": {
+          "phone": {
+            "zoom": 0.7,
+            "margin": 32,
+            "at": [
+              0.5,
+              1
+            ],
+            "on": [
+              0.5,
+              0.92
+            ]
+          },
+          "tablet": {
+            "zoom": 0.6,
+            "margin": 32,
+            "at": [
+              0.5,
+              1
+            ],
+            "on": [
+              0.5,
+              0.92
+            ]
+          }
+        },
+        "models": {
+          "tablet": "ipad-mini"
+        }
+      }
     },
     {
       "key": "color",
