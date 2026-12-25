@@ -1,13 +1,14 @@
-// Fetch every Lorem Picsum photo used by the site once, at the largest width and
-// height any slot needs, into assets/photos/<id>.jpg. The site never fetches from
+// Fetch every Lorem Picsum photo used by the site once, at twice the largest width
+// and height any slot needs (a dense screen's), into assets/photos/<id>.jpg. The site never fetches from
 // picsum.photos at build or run time: scripts/build-photos.ts encodes from these
 // committed sources into dist/photos/.
 //
-// Run: bun run photos          (downloads missing photos only)
+// Run: bun run photos          (downloads the photos missing, or smaller than a slot that uses them)
 //      bun run photos --force  (re-downloads all photos)
 import { existsSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import sharp from 'sharp';
 import { collectPhotoSlots, photoSourceSizes } from '../src/server/photo-inventory';
 
 const root = resolve(import.meta.dir, '..');
@@ -19,7 +20,13 @@ const sources = photoSourceSizes(slots);
 await mkdir(outDir, { recursive: true });
 
 const entries = [...sources.entries()].sort((a, b) => a[0] - b[0]);
-const pending = entries.filter(([id]) => force || !existsSync(resolve(outDir, `${id}.jpg`)));
+/** A photo first used small, then larger elsewhere, would be drawn stretched. */
+const tooSmall = async (id: number, need: { width: number; height: number }) => {
+  const { width = 0, height = 0 } = await sharp(resolve(outDir, `${id}.jpg`)).metadata();
+  return width < need.width || height < need.height;
+};
+const wanted = await Promise.all(entries.map(async ([id, need]) => force || !existsSync(resolve(outDir, `${id}.jpg`)) || await tooSmall(id, need)));
+const pending = entries.filter((_, index) => wanted[index]);
 
 console.log(`Photos: ${sources.size} unique ids across ${slots.length} slots (${pending.length} to fetch).`);
 
@@ -28,7 +35,8 @@ let fetched = 0;
 let failed = 0;
 
 async function fetchOne(id: number, width: number, height: number): Promise<void> {
-  const url = `https://picsum.photos/id/${id}/${width}/${height}.jpg`;
+  const scale = Math.min(2, 1600 / Math.max(width, height));
+  const url = `https://picsum.photos/id/${id}/${Math.round(width * Math.max(1, scale))}/${Math.round(height * Math.max(1, scale))}.jpg`;
   const dest = resolve(outDir, `${id}.jpg`);
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
