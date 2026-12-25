@@ -1,5 +1,5 @@
 {
-  "material": "3.23.4",
+  "material": "3.23.5",
   "measured": "2026-12-25",
   "gzip": 9,
   "core": {
@@ -28,26 +28,26 @@
       "element": {
         "alone": 21562,
         "lazy": 7170,
-        "added": 6575
+        "added": 6573
       }
     },
     "button-group": {
       "factory": {
-        "alone": 23090,
+        "alone": 23091,
         "lazy": 17760,
-        "added": 14592
+        "added": 14593
       },
       "element": {
-        "alone": 31430,
-        "lazy": 17843,
+        "alone": 31431,
+        "lazy": 17848,
         "added": 17380
       }
     },
     "split-button": {
       "factory": {
-        "alone": 22910,
+        "alone": 22909,
         "lazy": 26568,
-        "added": 14341
+        "added": 14340
       },
       "element": {
         "alone": 46649,
@@ -64,7 +64,7 @@
       "element": {
         "alone": 19992,
         "lazy": 0,
-        "added": 5405
+        "added": 5411
       }
     },
     "fab": {
@@ -86,16 +86,16 @@
         "added": 16139
       },
       "element": {
-        "alone": 32052,
-        "lazy": 17735,
-        "added": 17419
+        "alone": 32048,
+        "lazy": 17734,
+        "added": 17416
       }
     },
     "extended-fab": {
       "factory": {
-        "alone": 12907,
+        "alone": 12909,
         "lazy": 0,
-        "added": 3142
+        "added": 3144
       },
       "element": {
         "alone": 19864,
@@ -124,7 +124,7 @@
       "element": {
         "alone": 20436,
         "lazy": 0,
-        "added": 4358
+        "added": 4359
       }
     },
     "radios": {
@@ -141,9 +141,9 @@
     },
     "chips": {
       "factory": {
-        "alone": 16786,
+        "alone": 16787,
         "lazy": 0,
-        "added": 7822
+        "added": 7823
       },
       "element": {
         "alone": 24419,
@@ -158,7 +158,7 @@
         "added": 10816
       },
       "element": {
-        "alone": 27854,
+        "alone": 27855,
         "lazy": 0,
         "added": 12748
       }
@@ -170,16 +170,16 @@
         "added": 13634
       },
       "element": {
-        "alone": 30041,
+        "alone": 30042,
         "lazy": 2060,
         "added": 14954
       }
     },
     "select": {
       "factory": {
-        "alone": 34177,
+        "alone": 34178,
         "lazy": 20685,
-        "added": 25403
+        "added": 25404
       },
       "element": {
         "alone": 39398,
@@ -189,9 +189,9 @@
     },
     "search": {
       "factory": {
-        "alone": 18291,
+        "alone": 18292,
         "lazy": 0,
-        "added": 9918
+        "added": 9919
       },
       "element": {
         "alone": 25979,
@@ -261,9 +261,9 @@
     },
     "navigation-drawer": {
       "factory": {
-        "alone": 19778,
+        "alone": 19779,
         "lazy": 0,
-        "added": 10311
+        "added": 10312
       },
       "element": {
         "alone": 27247,
@@ -273,14 +273,14 @@
     },
     "tabs": {
       "factory": {
-        "alone": 23368,
+        "alone": 23369,
         "lazy": 8682,
-        "added": 14651
+        "added": 14652
       },
       "element": {
         "alone": 31797,
         "lazy": 8764,
-        "added": 17857
+        "added": 17854
       }
     },
     "menu": {
@@ -345,9 +345,9 @@
     },
     "carousel": {
       "factory": {
-        "alone": 30402,
+        "alone": 30403,
         "lazy": 0,
-        "added": 22173
+        "added": 22174
       },
       "element": {
         "alone": 37742,
@@ -362,7 +362,7 @@
         "added": 917
       },
       "element": {
-        "alone": 14566,
+        "alone": 14567,
         "lazy": 0,
         "added": 914
       }
@@ -388,19 +388,19 @@
       "element": {
         "alone": 21803,
         "lazy": 0,
-        "added": 7163
+        "added": 7166
       }
     },
     "side-sheet": {
       "factory": {
-        "alone": 19724,
+        "alone": 19674,
         "lazy": 7002,
-        "added": 10226
+        "added": 10176
       },
       "element": {
-        "alone": 26692,
+        "alone": 26674,
         "lazy": 7001,
-        "added": 11442
+        "added": 11424
       }
     },
     "badge": {
