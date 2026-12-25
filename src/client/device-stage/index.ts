@@ -19,8 +19,14 @@ import {
 import { applyTheme } from '../theme/theme-sheets';
 
 export function mountDeviceStages(root: ParentNode): () => void {
-  const undo = [...root.querySelectorAll<HTMLElement>('[data-device-stage]')].map(mountStage);
-  return () => { for (const step of undo) step(); };
+  // Each stage is made as it nears the view, as a pattern gallery's blocks are: one further down costs nothing on load
+  // (its menu, its tooltips, its observers). The server's script has placed it already.
+  const undo: (() => void)[] = [];
+  const near = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) { near.unobserve(entry.target); undo.push(mountStage(entry.target as HTMLElement)); }
+  }, { rootMargin: '100% 0px' });
+  for (const figure of root.querySelectorAll<HTMLElement>('[data-device-stage]')) near.observe(figure);
+  return () => { near.disconnect(); for (const step of undo) step(); };
 }
 
 function mountStage(figure: HTMLElement): () => void {
@@ -67,8 +73,9 @@ function mountStage(figure: HTMLElement): () => void {
     if (isKind(id) && id !== kind) { kind = id; show(); }
   });
   // The model: material's dense menu of the kind's models, by maker, each with its size (a desktop's, its class).
-  const modelButton = figure.querySelector<HTMLElement>('.device-stage__model')!;
-  const summary = figure.querySelector<HTMLElement>('.device-stage__summary')!;
+  // Only a stage with a device has them, and only one with a phone or a tablet has the turn (the server's controls).
+  const modelButton = figure.querySelector<HTMLElement>('.device-stage__model');
+  const summary = figure.querySelector<HTMLElement>('.device-stage__summary');
   const items = (of: DeviceKind) => modelsOf(of).flatMap((id, index, ids) => {
     const model = MODELS[id] as { group?: string; label: string; width: number; height: number };
     const before = index > 0 ? (MODELS[ids[index - 1]!] as { group?: string }).group : undefined;
@@ -76,29 +83,34 @@ function mountStage(figure: HTMLElement): () => void {
     return [...heading, { id, text: model.label, shortcut: of === 'desktop' ? sizeClass(model.width) : `${model.width} × ${model.height}` }];
   });
   let listed = kind;
-  const menu = createMenu({ opener: modelButton, class: 'device-stage__menu', items: items(kind), position: 'bottom-start', dense: true, ariaLabel: 'Model' } as never) as unknown as {
+  type Menu = {
     on?: (event: string, handler: (event: { itemId?: string; item?: { id?: string } }) => void) => void;
     setItems: (items: unknown[]) => void; setSelected?: (id: string) => void; close: () => void; destroy: () => void;
   };
-  menu.setSelected?.(current.model);
-  menu.on?.('select', event => {
-    const id = event?.itemId ?? event?.item?.id;
-    if (isModel(id) && MODELS[id].kind === kind && id !== chosen[kind]) { chosen[kind] = id; show(); }
-  });
-  undo.push(() => menu.destroy());
+  const menu = modelButton ? createMenu({ opener: modelButton, class: 'device-stage__menu', items: items(kind), position: 'bottom-start', dense: true, ariaLabel: 'Model' } as never) as unknown as Menu : null;
+  if (menu) {
+    menu.setSelected?.(current.model);
+    menu.on?.('select', event => {
+      const id = event?.itemId ?? event?.item?.id;
+      if (isModel(id) && MODELS[id].kind === kind && id !== chosen[kind]) { chosen[kind] = id; show(); }
+    });
+    undo.push(() => menu.destroy());
+  }
   // The turn: phones and tablets, upright or sideways.
-  const turn = figure.querySelector<HTMLElement>('[data-turn]')!;
-  listen(turn, 'click', () => { landscape = !landscape; show(); });
+  const turn = figure.querySelector<HTMLElement>('[data-turn]');
+  if (turn) listen(turn, 'click', () => { landscape = !landscape; show(); });
   // The window size class, as material measures it on the screen the content meets (the server wrote it from M3's
   // widths, sizeClass): the same, unless a page gives material other breakpoints.
   const classes = Object.fromEntries(SIZE_CLASSES.map(([label]) => [label.toLowerCase(), label]));
-  const measured = observeSize(screen);
-  measured.on('change', size => { summary.textContent = deviceSummary(current, classes[size]); });
-  undo.push(() => measured.destroy());
+  if (summary) {
+    const measured = observeSize(screen);
+    measured.on('change', size => { summary.textContent = deviceSummary(current, classes[size]); });
+    undo.push(() => measured.destroy());
+  }
   const scale = figure.querySelector<HTMLButtonElement>('.device-stage__scale')!;
   listen(scale, 'click', () => zoomTo(1 / view.zoom));
   // Extra small for a mouse, as the server drew them; small for a finger, which needs 48 px and finds 32 there.
-  const sized = [...(group ? [group] : []), modelButton, turn, ...figure.querySelectorAll<HTMLElement>('.device-stage__camera m-icon-button')];
+  const sized = [...(group ? [group] : []), ...(modelButton ? [modelButton] : []), ...(turn ? [turn] : []), ...figure.querySelectorAll<HTMLElement>('.device-stage__camera m-icon-button')];
   const coarse = matchMedia('(pointer: coarse)');
   const size = () => { for (const control of sized) control.setAttribute('size', coarse.matches ? 's' : 'xs'); };
   size();
@@ -107,7 +119,7 @@ function mountStage(figure: HTMLElement): () => void {
   const zooms: Record<string, () => void> = { out: () => zoomTo(1 / 1.25), in: () => zoomTo(1.25), fit: () => fit() };
   const named = [...figure.querySelectorAll<HTMLElement>('[data-zoom]')];
   for (const button of named) listen(button, 'click', () => zooms[button.dataset.zoom!]?.());
-  for (const target of [...named, scale, turn]) {
+  for (const target of [...named, scale, ...(turn ? [turn] : [])]) {
     const tooltip = createTooltip({ text: target.getAttribute('aria-label') ?? '', variant: 'plain', target, position: 'bottom' }) as { destroy?: () => void };
     undo.push(() => tooltip.destroy?.());
   }
@@ -137,14 +149,18 @@ function mountStage(figure: HTMLElement): () => void {
     if (frame) { frame.width = String(current.width); frame.height = String(current.height); frame.title = label; }
     else screen.setAttribute('aria-label', label);
     viewport.setAttribute('aria-label', `${label}: drag the frame to move it, Ctrl and the wheel or a pinch to zoom`);
-    modelButton.textContent = current.label;
-    modelButton.setAttribute('aria-label', `Model: ${current.label}`);
-    modelButton.hidden = summary.hidden = kind === 'none';
-    summary.textContent = deviceSummary(current);
-    turn.hidden = !turns(kind);
-    turn.toggleAttribute('selected', current.landscape);
-    if (listed !== kind) { menu.setItems(items(kind)); listed = kind; }
-    menu.setSelected?.(current.model);
+    if (modelButton && summary) {
+      modelButton.textContent = current.label;
+      modelButton.setAttribute('aria-label', `Model: ${current.label}`);
+      modelButton.hidden = summary.hidden = kind === 'none';
+      summary.textContent = deviceSummary(current);
+    }
+    if (turn) {
+      turn.hidden = !turns(kind);
+      turn.toggleAttribute('selected', current.landscape);
+    }
+    if (menu && listed !== kind) { menu.setItems(items(kind)); listed = kind; }
+    menu?.setSelected?.(current.model);
     reset();
   }
 

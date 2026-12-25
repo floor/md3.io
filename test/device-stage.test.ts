@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { FIT_MARGIN, KEEP_IN_VIEW, KINDS, MODELS, ZOOM_MAX, ZOOM_MIN, cameraView, deviceOf, deviceSize, deviceStyle, deviceSummary, fitZoom, keepInView, modelFor, modelsOf, sizeClass, viewOf, zoomAround } from '../src/shared/device-stage';
-import { deviceStage, frameBody, frameContent } from '../src/server/device-stage';
+import { STAGE_PLACE, deviceStage, frameBody, frameContent } from '../src/server/device-stage';
 import { showsDeviceStage } from '../src/shared/visibility';
 
 const phone = deviceOf('pixel-10-pro'), desktop = deviceOf('window-1440');
@@ -92,10 +92,11 @@ describe('device stage markup', () => {
     expect(html).toContain('--window-width:427px;--window-height:920px');
     expect(html).toContain('data-cutout="punch"');
     expect(html).toContain('--stage-height:500px');
-    // The placing and the camera's maths, written as is, the stage's last child, so the device is placed at its first
-    // paint, its zoom's label written.
-    expect(html).toMatch(/<script>\(function placeStage\(figure, view\) \{[\s\S]*\}\)\(document\.currentScript\.parentElement, function cameraView\(/);
-    expect(html).toMatch(/<\/script><\/figure>$/);
+    // The placing and the camera's maths, written as is once in the page's head; each stage calls it as its last
+    // child, so the device is placed at its first paint, its zoom's label written.
+    expect(STAGE_PLACE).toMatch(/^<script>window\.placeDeviceStage = figure => \(function placeStage\(figure, view\) \{[\s\S]*\}\)\(figure, function cameraView\(/);
+    expect(html).toMatch(/<script>window\.placeDeviceStage\?\.\(document\.currentScript\.parentElement\)<\/script><\/figure>$/);
+    expect(html).not.toContain('function placeStage');
     // The devices: material's connected group, the chosen one its value; the camera's controls.
     const group = html.match(/<m-button-group [^>]*>/)?.[0] ?? '';
     for (const attribute of ['class="device-stage__devices"', 'kind="connected"', 'selection="single"', 'required', 'value="phone"', 'aria-label="Device"']) expect(group).toContain(attribute);
@@ -118,7 +119,10 @@ describe('device stage markup', () => {
     expect(html).toContain('874 × 402 · Expanded');
     const desk = deviceStage({ content: 'inbox', title: 'Inbox', devices: ['desktop'], device: 'desktop', landscape: true });
     expect(desk).toContain('data-orientation="portrait"');
-    expect(desk.match(/<m-icon-button [^>]*data-turn[^>]*>/)?.[0]).toMatch(/ hidden(=""|\s|>)/);
+    // Only a desktop on offer: no turn drawn; with a phone too, it is drawn, hidden while the desktop shows.
+    expect(desk).not.toContain('data-turn');
+    const both = deviceStage({ content: 'inbox', title: 'Inbox', devices: ['phone', 'desktop'], device: 'desktop' });
+    expect(both.match(/<m-icon-button [^>]*data-turn[^>]*>/)?.[0]).toMatch(/ hidden(=""|\s|>)/);
   });
   test('a real window is a document of its own, written into the page', () => {
     const html = deviceStage({ content: 'inbox', title: 'Inbox', window: true, devices: ['phone'], device: 'phone' }, { frameDocument: () => '<!doctype html><p class="app">"hi"</p>' });
@@ -145,6 +149,10 @@ describe('device stage markup', () => {
     expect(html.match(/<m-button [^>]*class="device-stage__model"[^>]*>/)?.[0] ?? html.match(/<m-button class="device-stage__model"[^>]*>/)?.[0]).toMatch(/ hidden(=""|\s|>)/);
     expect(html).toContain('<span class="device-stage__summary" hidden></span>');
     expect(html.match(/<m-icon-button [^>]*data-turn[^>]*>/)?.[0]).toMatch(/ hidden(=""|\s|>)/);
+    // A stage with no device alone has neither a model nor a turn to offer: only the camera's controls.
+    const alone = deviceStage({ content: 'dialog', title: 'Alarm sound dialog', devices: ['none'], device: 'none' }, { markup: '<p></p>' });
+    for (const part of ['device-stage__choice', 'device-stage__model', 'device-stage__summary', 'data-turn', '<m-button-group']) expect(alone).not.toContain(part);
+    expect(alone).toContain('data-zoom="fit"');
     // Its camera, with none given: the real size, in the middle of a stage of any size.
     expect(cameraView({ width: 800, height: 400 }, { zoom: 1 }, { width: 800, height: 400 })).toEqual({ zoom: 1, x: 0, y: 0 });
   });
