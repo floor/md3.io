@@ -389,6 +389,13 @@
 .property-app--fab [slot="main"] { padding-bottom: 96px; }
 .property-app--fab [data-fab-editor] [slot="main"] { padding-bottom: 0; }
 .property-app__count, .md .property-app__count { margin: 0; padding: 4px 16px 8px; font-size: 14px; line-height: 20px; color: var(--mtrl-sys-color-on-surface-variant); }
+/* A conversation (src/server/chat-screens.ts): what was said on one side, the answers on the other. */
+.property-chat { display: grid; box-sizing: border-box; min-height: 100%; align-content: end; gap: 8px; max-width: 640px; padding: 8px 16px 24px; }
+[data-chat] [slot="main"] { height: 100%; }
+.property-chat .property-chat__line { margin: 0; justify-self: start; max-width: 80%; padding: 10px 16px; border-radius: 20px 20px 20px 4px; font-size: 16px; line-height: 24px; overflow-wrap: anywhere; background: var(--mtrl-sys-color-surface-container-high); color: var(--mtrl-sys-color-on-surface); }
+.property-chat .property-chat__line--mine { justify-self: end; border-radius: 20px 20px 4px; background: var(--mtrl-sys-color-primary-container); color: var(--mtrl-sys-color-on-primary-container); }
+.property-chat__answer { padding: 8px 16px 16px; }
+.property-chat__answer m-text-field { display: block; width: 100%; }
 .property-app__fields { display: grid; gap: 16px; max-width: 640px; padding: 8px 16px 24px; }
 .property-app__fields m-text-field { display: block; width: 100%; }
 /* FAB menus open upwards: room above them. */

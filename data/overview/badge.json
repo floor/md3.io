@@ -3,32 +3,11 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": {
-      "name": "phone-bottom",
-      "height": 400,
-      "homeBar": false
-    },
+    "layout": "stage",
     "name": "phone's badges",
     "content": {
-      "template": "badged-phone",
+      "template": "badged-app",
       "ariaLabel": "Messages",
-      "rows": [
-        [
-          "Ada Vale",
-          "Saturday works, I will bring the basil",
-          "9:24"
-        ],
-        [
-          "Sam Holt",
-          "Photos from the lake",
-          "8:10"
-        ],
-        [
-          "Lee Chen",
-          "See you at the station",
-          "Thu"
-        ]
-      ],
       "items": [
         {
           "id": "chat",
@@ -50,7 +29,123 @@
           "badge": true,
           "badgeLabel": "New"
         }
-      ]
+      ],
+      "lists": {
+        "chat": [
+          [
+            "Ada Vale",
+            "Saturday works, I will bring the basil",
+            "9:24",
+            2
+          ],
+          [
+            "Sam Holt",
+            "The photos from the lake are in the album",
+            "8:10"
+          ],
+          [
+            "Lee Chen",
+            "See you at the station at 8:40",
+            "Tue"
+          ],
+          [
+            "Garden club",
+            "We swap seeds on Sunday, bring yours",
+            "Mon"
+          ],
+          [
+            "Omar Said",
+            "I left the spare keys with Dana",
+            "Mon"
+          ],
+          [
+            "Mia Torres",
+            "What was the name of that bakery?",
+            "Sun"
+          ],
+          [
+            "Tom Berg",
+            "Your bike is ready, new brakes and all",
+            "Sat",
+            1
+          ],
+          [
+            "Rosa Lind",
+            "Can you water the plants this week?",
+            "Fri"
+          ]
+        ],
+        "calls": [
+          [
+            "Ada Vale",
+            "Missed, 9:02",
+            "9:02"
+          ],
+          [
+            "Tom Berg",
+            "4 minutes",
+            "Mon"
+          ],
+          [
+            "Rosa Lind",
+            "12 minutes",
+            "Sun"
+          ],
+          [
+            "Lee Chen",
+            "1 minute",
+            "Sat"
+          ],
+          [
+            "Sam Holt",
+            "32 minutes",
+            "Fri"
+          ]
+        ],
+        "groups": [
+          [
+            "Garden club",
+            "We swap seeds on Sunday, bring yours",
+            "Mon",
+            1
+          ],
+          [
+            "Lake weekend",
+            "The 8:52 train, platform six",
+            "Mon"
+          ],
+          [
+            "Book club",
+            "Chapter nine for next time",
+            "Sun"
+          ],
+          [
+            "Neighbors",
+            "The lift is working again",
+            "Fri"
+          ]
+        ]
+      }
+    },
+    "stage": {
+      "devices": [
+        "phone"
+      ],
+      "device": "phone",
+      "still": true,
+      "cameras": {
+        "phone": {
+          "zoom": 0.55,
+          "at": [
+            0.5,
+            1
+          ],
+          "on": [
+            0.5,
+            0.97
+          ]
+        }
+      }
     }
   },
   "glance": {

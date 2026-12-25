@@ -31,6 +31,7 @@ import { scaffoldScreen, type ScaffoldScreen } from './scaffold-screens';
 import { INFO_CODE, SETTINGS_CODE, infoApp, settingsApp, mapApp, PHOTO_CODE, photoApp, PLACE_CODE, SHARE_CODE, shareApp, SONG_CODE, songApp, staysApp, staysCode } from './sheet-screens';
 import { alarmApp, alarmsApp } from './alarm-screens';
 import { appScreen } from './app-screen';
+import { badgedApp, chatsApp, type Chat } from './chat-screens';
 import { albumApp, composeApp, filesApp, notesApp, notesMenuApp, tripApp } from './fab-screens';
 import { inboxApp, messageApp, noteApp, savedPhotoApp } from './message-screens';
 import { SEARCH_APPS, searchApp } from './search-screens';
@@ -478,7 +479,7 @@ const showAll = createButton({ text: ${quoted(action)}, variant: 'text' });
     }, layout);
   },
   // An app's list, filling its screen.
-  'list-screen': (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-app">${markup}</div>` }; },
+  'chats-app': (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: chatsApp(markup) }; },
   // Tasks to tick (src/client/catalog/list.ts).
   tasks: (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-tasks"><h3>${escape(String(settings.scene))}</h3>${markup}</div>` }; },
   // A divider between two rows; or, vertical, between a row's actions.
@@ -623,7 +624,12 @@ document.body.append(screen);
   // A bar whose destinations carry badges; in a phone, under its messages.
   'badged-bar': (_, settings) => { const { markup, config } = elementOf('navigation-bar', settings); return { config, slug: 'navigation-bar', markup: screen(markup, 'wide') }; },
   'badged-item': (_, settings) => { const { markup, config } = elementOf('navigation-bar', settings); return { config, slug: 'navigation-bar', markup: `<div class="property-badge-item">${screen(markup, 'wide')}</div>` }; },
-  'badged-phone': (_, settings) => { const { markup, config } = elementOf('navigation-bar', { ...settings, rows: undefined }); return { config, slug: 'navigation-bar', markup: `<div class="property-app property-app--bar">${m('list', { 'aria-label': 'Chats' }, (settings.rows as string[][]).map(([headline, supporting, time]) => m('list-item', { headline, 'supporting-text': supporting, 'trailing-text': time, 'leading-avatar': headline!.charAt(0) })).join(''))}${markup}</div>` }; },
+  // The bar and each unread chat's badge, all in its code.
+  'badged-app': (_, { lists, ...settings }) => {
+    const bar = elementOf('navigation-bar', settings), badges: { label: string; slug: string; markup: string; config: Record<string, unknown> }[] = [];
+    const markup = badgedApp(lists as Record<string, Chat[]>, bar.markup, ([from, , , unread]) => { const badge = elementOf('badge', { label: String(unread), ariaLabel: `${unread} unread` }); badges.push({ label: from, slug: 'badge', ...badge }); return badge.markup; });
+    return { markup, items: [{ label: 'bar', slug: 'navigation-bar', ...bar }, ...badges] };
+  },
   // The component in a card, its task: a form to fill, a wait to follow.
   'in-card': (slug, settings) => {
     const card = settings.card as { headline: string; subhead: string; actions: [string, string][] };

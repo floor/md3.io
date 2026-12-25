@@ -4,6 +4,7 @@
 import 'material/elements/css/list';
 import { defineList } from 'material/elements';
 import { symbols } from '../../shared/icons';
+import { runChatApp } from './chat-app';
 import 'material/elements/css/checkbox';
 import { defineCheckbox } from 'material/elements';
 
@@ -18,6 +19,7 @@ const checkboxes = (list: Element & { values?: string[] }): void => {
 export const define = (visual?: Element): void | (() => void) => {
   defineList();
   defineCheckbox();
+  if (visual?.matches('.catalog-visual--list') && visual.querySelector('[data-chat-app]')) return runChatApp(visual);
   const list = visual?.querySelector<Element & { values?: string[] }>('.property-tasks m-list');
   if (!list) return;
   const update = () => checkboxes(list);

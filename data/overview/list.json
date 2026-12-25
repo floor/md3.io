@@ -3,14 +3,12 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": {
-      "name": "phone-bottom",
-      "height": 400
-    },
+    "layout": "stage",
     "name": "messages",
     "content": {
-      "template": "list-screen",
+      "template": "chats-app",
       "ariaLabel": "Messages",
+      "selection": "single",
       "items": [
         {
           "id": "ada",
@@ -28,7 +26,7 @@
         {
           "id": "sam",
           "headline": "Sam Holt",
-          "supportingText": "Photos from the lake",
+          "supportingText": "The photos from the lake are in the album",
           "leading": {
             "type": "avatar",
             "content": "S"
@@ -41,7 +39,7 @@
         {
           "id": "mill",
           "headline": "The Old Mill",
-          "supportingText": "Your tickets for Waterhouse",
+          "supportingText": "Your tickets for Waterhouse are ready",
           "leading": {
             "type": "avatar",
             "content": "T"
@@ -53,18 +51,116 @@
         },
         {
           "id": "lib",
-          "headline": "Library",
+          "headline": "City library",
           "supportingText": "Two books are due on Friday",
+          "leading": {
+            "type": "avatar",
+            "content": "C"
+          },
+          "trailing": {
+            "type": "text",
+            "content": "Wed"
+          }
+        },
+        {
+          "id": "rosa",
+          "headline": "Rosa Lind",
+          "supportingText": "Can you water the plants this week?",
+          "leading": {
+            "type": "avatar",
+            "content": "R"
+          },
+          "trailing": {
+            "type": "text",
+            "content": "Wed"
+          }
+        },
+        {
+          "id": "lee",
+          "headline": "Lee Chen",
+          "supportingText": "See you at the station at 8:40",
           "leading": {
             "type": "avatar",
             "content": "L"
           },
           "trailing": {
             "type": "text",
-            "content": "Wed"
+            "content": "Tue"
+          }
+        },
+        {
+          "id": "garden",
+          "headline": "Garden club",
+          "supportingText": "We swap seeds on Sunday, bring yours",
+          "leading": {
+            "type": "avatar",
+            "content": "G"
+          },
+          "trailing": {
+            "type": "text",
+            "content": "Mon"
+          }
+        },
+        {
+          "id": "omar",
+          "headline": "Omar Said",
+          "supportingText": "I left the spare keys with Dana",
+          "leading": {
+            "type": "avatar",
+            "content": "O"
+          },
+          "trailing": {
+            "type": "text",
+            "content": "Mon"
+          }
+        },
+        {
+          "id": "mia",
+          "headline": "Mia Torres",
+          "supportingText": "What was the name of that bakery?",
+          "leading": {
+            "type": "avatar",
+            "content": "M"
+          },
+          "trailing": {
+            "type": "text",
+            "content": "Sun"
+          }
+        },
+        {
+          "id": "tom",
+          "headline": "Tom Berg",
+          "supportingText": "Your bike is ready, new brakes and all",
+          "leading": {
+            "type": "avatar",
+            "content": "T"
+          },
+          "trailing": {
+            "type": "text",
+            "content": "Sat"
           }
         }
       ]
+    },
+    "stage": {
+      "devices": [
+        "phone"
+      ],
+      "device": "phone",
+      "still": true,
+      "cameras": {
+        "phone": {
+          "zoom": 0.55,
+          "at": [
+            0.5,
+            1
+          ],
+          "on": [
+            0.5,
+            0.97
+          ]
+        }
+      }
     }
   },
   "glance": {
