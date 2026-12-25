@@ -1,6 +1,6 @@
 {
-  "material": "3.23.1",
-  "measured": "2026-12-24",
+  "material": "3.23.3",
+  "measured": "2026-12-25",
   "gzip": 9,
   "core": {
     "factory": 18744,
@@ -45,9 +45,9 @@
     },
     "split-button": {
       "factory": {
-        "alone": 22910,
+        "alone": 22909,
         "lazy": 26568,
-        "added": 14341
+        "added": 14340
       },
       "element": {
         "alone": 46649,
@@ -213,9 +213,9 @@
     },
     "timepicker": {
       "factory": {
-        "alone": 41357,
+        "alone": 41356,
         "lazy": 0,
-        "added": 32215
+        "added": 32214
       },
       "element": {
         "alone": 47991,
@@ -237,9 +237,9 @@
     },
     "navigation-rail": {
       "factory": {
-        "alone": 15211,
+        "alone": 15210,
         "lazy": 0,
-        "added": 7079
+        "added": 7078
       },
       "element": {
         "alone": 23232,
