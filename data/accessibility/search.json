@@ -567,7 +567,7 @@
         "name": "search tree with a query",
         "root": "search",
         "after": "clear",
-        "tree": "- search:\n  - button \"Go back\":\n    - img\n  - combobox \"Find recipes\" [expanded]: a\n  - button \"Clear search\":\n    - img\n  - listbox \"Search suggestions\":\n    - option \"Apple pie\":\n      - img\n      - text: Apple pie\n    - option \"Bean stew\":\n      - img\n      - text: Bean stew\n    - option \"Corn bread\":\n      - img\n      - text: Corn bread\n  - status: 3 suggestions"
+        "tree": "- search:\n  - button \"Go back\":\n    - img\n  - combobox \"Find recipes\" [expanded]: a\n  - button \"Clear search\":\n    - img\n  - listbox \"Search suggestions\":\n    - option \"Apple pie\":\n      - img\n      - strong: A\n      - text: pple pie\n    - option \"Bean stew\":\n      - img\n      - text: Be\n      - strong: a\n      - text: n stew\n    - option \"Corn bread\":\n      - img\n      - text: Corn bre\n      - strong: a\n      - text: d\n  - status: 3 suggestions"
       },
       {
         "name": "highlighted suggestion tree",
