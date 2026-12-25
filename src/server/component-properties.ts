@@ -120,16 +120,19 @@ const library: readonly [song: string, artist: string, album: keyof typeof cover
 /** The apps under a phone's app bar: its title, its buttons, and what scrolls under it. */
 const barApps = {
   library: { title: 'My library', leading: ['menu', 'Open navigation'], actions: [['search', 'Search'], ['moreVert', 'More options']],
-    content: () => m('list', { 'aria-label': 'My library', selection: 'none' }, library.map(([song, artist, album, length]) => m('list-item', { headline: song, 'supporting-text': `${artist} · ${album}`, 'leading-image': `https://picsum.photos/id/${covers[album]}/112/112`, 'trailing-text': length })).join('')) },
+    content: () => m('list', { 'aria-label': 'My library', variant: 'segmented', tone: 'surface-container' }, library.map(([song, artist, album, length], index) => m('list-item', { headline: song, selected: index === 1, 'supporting-text': `${artist} · ${album}`, 'leading-image': `https://picsum.photos/id/${covers[album]}/112/112`, 'trailing-text': length })).join('')) },
   article: { title: 'A week on the lake', leading: ['arrowBack', 'Back'], actions: [['bookmark', 'Save the article'], ['share', 'Share']],
-    content: () => '<article class="property-article"><img src="https://picsum.photos/id/1011/840/520" alt="A canoe on a mountain lake" width="420" height="260">'
-      + '<p class="property-article__by">Mia Torres · 6 min read</p>'
+    content: () => `<article class="property-article">${m('carousel', { variant: 'hero', 'item-width': 480, 'aria-label': 'Photos of the lake' },
+      ([[1011, 'A canoe on the lake'], [873, 'The lake between its mountains'], [594, 'The boathouse at night'], [1015, 'The view from the ridge']] as const).map(([id, alt]) => m('carousel-item', { src: `https://picsum.photos/id/${id}/800/600`, alt })).join(''))}`
+      + m('list', { 'aria-label': 'Author', selection: 'none' }, m('list-item', { headline: 'Mia Torres', 'supporting-text': '6 min read', 'leading-avatar': 'M' }))
       + '<p>We had planned five huts in seven days. By the second morning the boat had changed our minds: the shortest way between two points here is over the water, and nobody is in a hurry.</p>'
       + '<p class="property-article__heading">Pack for the evenings</p><p>The days are warm and the nights are not. Bring a wool layer, a dry bag for the camera, and a second pair of socks for the crossing back.</p>'
       + '<p class="property-article__heading">Where to start</p><p>The boathouse at the north end rents canoes by the week. Ask for the map with the springs on it; they are not marked on any other.</p>'
       + '<p>From there it is two easy hours to the first island. Land on the east side, where the beach is sand rather than stone, and you will have the afternoon sun until six.</p>'
       + '<p class="property-article__heading">When the wind turns</p><p>It comes from the west after lunch, most days. Cross in the morning, keep to the shore after two, and leave the long stretch for the last day.</p>'
-      + '<p>We came home with one hut stamped out of five, and no regrets.</p></article>' },
+      + '<p>We came home with one hut stamped out of five, and no regrets.</p>'
+      + `${m('divider')}<p class="property-article__heading">Read next</p>${m('list', { 'aria-label': 'Read next', variant: 'segmented', tone: 'surface-container' },
+        ([['Five huts in seven days', 'The route on foot', 1018], ['A first canoe', 'What to rent, what to buy', 1015], ['Rain plans', 'Two days indoors, well spent', 1059]] as const).map(([headline, text, id]) => m('list-item', { headline, 'supporting-text': text, 'leading-image': `https://picsum.photos/id/${id}/112/112` })).join(''))}</article>` },
 } as const satisfies Record<string, { title: string; leading: readonly [keyof typeof symbols, string]; actions: readonly (readonly [keyof typeof symbols, string])[]; content: () => string }>;
 type BarApp = keyof typeof barApps;
 let screens = 0;

@@ -12,6 +12,8 @@ export const define = (visual?: Element): void | (() => void) => {
   // The phones' library (component-properties.ts).
   defineList();
   defineAppBar();
+  // The article's photos.
+  if (visual?.querySelector('m-carousel')) void import('./carousel').then(scene => scene.define());
   // The demo's headline is not the page's title: material renders it as an <h1>, which
   // would give the overview a second page heading (the site's own bar does the same, site.ts).
   // Again a frame later: upgrading a server-rendered bar rebuilds its headline.

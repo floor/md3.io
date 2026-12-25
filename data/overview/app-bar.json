@@ -216,7 +216,44 @@
             "scrollTarget": "library"
           }
         }
-      ]
+      ],
+      "stage": {
+        "devices": [
+          "phone",
+          "tablet"
+        ],
+        "device": "phone",
+        "height": 460,
+        "cameras": {
+          "phone": {
+            "zoom": 0.7,
+            "margin": 32,
+            "at": [
+              0.5,
+              0
+            ],
+            "on": [
+              0.5,
+              0.08
+            ]
+          },
+          "tablet": {
+            "zoom": 0.6,
+            "margin": 32,
+            "at": [
+              0.5,
+              0
+            ],
+            "on": [
+              0.5,
+              0.08
+            ]
+          }
+        },
+        "models": {
+          "tablet": "ipad-mini"
+        }
+      }
     },
     {
       "key": "inset",
