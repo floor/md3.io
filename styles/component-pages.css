@@ -475,6 +475,10 @@
 /* The dialog over its app (src/server/alarm-screens.ts): it fills the screen, above the app's switches and FAB, and lets
    the pointer through once it is closed. */
 .catalog-visual .property-app.property-dialog-screen > .property-surface { position: absolute !important; inset: 0; display: block !important; height: auto !important; z-index: 10; zoom: 1; }
+/* A dialog's and a picker's scrim covers the device's status bar too: one layer up to the screen's top edge, which clips it.
+   Two that met at the bar showed a line where the zoom put their edge between two pixels. */
+.device-stage__display > .device-stage__screen:has(> .property-dialog-screen--scrim), .device-stage__screen > .property-dialog-screen--scrim { overflow: visible; }
+.catalog-visual .device-stage__screen > .property-dialog-screen--scrim > .property-surface { inset-block-start: calc(-1 * var(--bar)); }
 .property-dialog-screen.is-dialog-closed > .property-surface { pointer-events: none; }
 /* The apps around the pickers (src/server/picker-screens.ts). The alarm's picker arrives with its script: its place is kept. */
 .property-alarm { display: grid; gap: 16px; justify-items: center; padding: 16px 16px 8px; }
@@ -758,6 +762,8 @@
 /* A modal sheet's scrim covers the screen, the device's status bar too. */
 .device-stage__display:has(.property-sheet-scrim)::before { content: ''; position: absolute; z-index: 1; inset: 0 0 auto; height: var(--bar); background: color-mix(in srgb, var(--mtrl-sys-color-scrim, #000) 40%, transparent); pointer-events: none; opacity: 0; transition: opacity 200ms linear; }
 .device-stage__display:has(.property-sheet-scrim):has([data-playground-surface="attribute"][open])::before { opacity: 1; }
+/* A full-screen dialog has no scrim: its colour runs up under the bar (catalog/dialog.ts). */
+.device-stage__display:has(.is-dialog-full), .device-stage__display:has(.is-dialog-full) > .device-stage__bar { background: var(--mtrl-sys-color-surface-container-high); }
 
 /* The playgrounds' success colour is the site's (src/client/site/success-color.ts). */
 .playground { --playground-success: var(--md3-success, #1b873f); }

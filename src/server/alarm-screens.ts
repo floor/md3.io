@@ -8,7 +8,7 @@ import { symbols } from '../shared/icons';
 import { m } from '../shared/markup';
 import { appBar, appScreen } from './app-screen';
 
-const app = (screen: string, over: string) => `<div class="property-app property-app--scaffold property-dialog-screen">${screen}${over}</div>`;
+const app = (screen: string, over: string, full = false) => `<div class="property-app property-app--scaffold property-dialog-screen${full ? '' : ' property-dialog-screen--scrim'}">${screen}${over}</div>`;
 const row = (icon: keyof typeof symbols, headline: string, text: string, rest: Record<string, unknown> = {}, control = '') =>
   m('list-item', { headline, 'supporting-text': text, 'leading-icon': symbols[icon], ...rest }, control);
 const toggle = (label: string, checked: boolean) => m('switch', { slot: 'trailing', checked, 'aria-label': label });
@@ -19,4 +19,4 @@ export const alarmApp = (dialog: string) => app(appScreen({ top: appBar('Alarm',
 
 export const alarmsApp = (dialog: string) => app(appScreen({ top: appBar('Alarms'),
   main: m('list', { 'aria-label': 'Alarms', selection: 'none' }, row('alarm', '7:00 AM', 'Weekdays', {}, toggle('7:00 AM', true)) + row('alarm', '9:30 AM', 'Weekends', {}, toggle('9:30 AM', false))) }),
-  m('fab', { icon: symbols.add, 'aria-label': 'New alarm', 'aria-haspopup': 'dialog', class: 'property-dialog-screen__fab', 'data-opens-dialog': true }) + dialog);
+  m('fab', { icon: symbols.add, 'aria-label': 'New alarm', 'aria-haspopup': 'dialog', class: 'property-dialog-screen__fab', 'data-opens-dialog': true }) + dialog, true);

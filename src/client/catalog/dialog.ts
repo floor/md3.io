@@ -91,7 +91,12 @@ const dialogSurface = (config: DialogConfig = {}, sized = false) => {
   const open = () => {
     if (!active) return;
     current?.destroy();
-    if (config.scene) { wire(); screen()?.classList.remove('is-dialog-closed'); }
+    if (config.scene) {
+      wire();
+      screen()?.classList.remove('is-dialog-closed');
+      // The device's status bar takes a full-screen dialog's colour (styles/component-pages.css).
+      if (config.options?.size === 'fullscreen') screen()?.classList.add('is-dialog-full');
+    }
     closed = false;
     if (config.section) kit.announce(true);
     // The figure's options are its code's (the radios in its content too); the card, which has no code, has its own:
@@ -121,6 +126,7 @@ const dialogSurface = (config: DialogConfig = {}, sized = false) => {
       const shell = screen();
       const hadFocus = !!shell && shell.contains(document.activeElement);
       shell?.classList.add('is-dialog-closed');
+      shell?.classList.remove('is-dialog-full');
       // Focus goes back to what opened it, as a dialog returns it.
       const opener = hadFocus ? shell?.querySelector<HTMLElement>('[data-opens-dialog]') : undefined;
       (opener?.closest<HTMLElement>('m-list') ?? opener)?.focus({ preventScroll: true });

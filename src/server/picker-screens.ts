@@ -11,7 +11,7 @@ const row = (icon: Icon, headline: string, text: string, rest: Record<string, un
   m('list-item', { headline, 'supporting-text': text, 'leading-icon': symbols[icon], ...rest }, inside);
 const toggle = (label: string, checked: boolean) => m('switch', { slot: 'trailing', checked, 'aria-label': label });
 const app = (screen: string, { over = '', ...data }: Record<string, string> = {}) =>
-  `<div class="property-app property-app--scaffold property-dialog-screen" data-playground-set data-picker-app${Object.entries(data).map(([name, value]) => ` data-${name}="${value}"`).join('')}>${screen}${over}</div>`;
+  `<div class="property-app property-app--scaffold property-dialog-screen property-dialog-screen--scrim" data-playground-set data-picker-app${Object.entries(data).map(([name, value]) => ` data-${name}="${value}"`).join('')}>${screen}${over}</div>`;
 
 const DAYS = [['Mon', 'Monday'], ['Tue', 'Tuesday'], ['Wed', 'Wednesday'], ['Thu', 'Thursday'], ['Fri', 'Friday'], ['Sat', 'Saturday'], ['Sun', 'Sunday']] as const;
 const alarmApp = (picker: string) => app(appScreen({ top: appBar('Alarm', ['arrowBack', 'All alarms']),
