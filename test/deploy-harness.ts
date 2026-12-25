@@ -164,6 +164,8 @@ export type DeployOptions = {
   pm2PidAfterBuild?: string | number; missingCheckout?: boolean; failSeq?: boolean;
   changeDaemonBeforeRecheck?: boolean;
   args?: string[]; site?: 'next'; exerciseRelease?: boolean; badRelease?: string;
+  /** TERM right after the rollback link is made, or after PREVIOUS is written. */
+  signalAfter?: 'link' | 'previous';
 };
 export function runRemote(fixture: DeployFixture, options: DeployOptions = {}): RemoteRun {
   const path = `${fixture.bin}:${process.env.PATH ?? ''}`;
@@ -198,6 +200,8 @@ readlink() {
   case "$1" in /proc/*/cwd) (cd "$live" && pwd -P) ;; *) command readlink "$@" ;; esac
 }
 sleep() { :; }
+${options.signalAfter === 'link' ? 'ln() { command ln "$@" && case "${!#}" in "$releases"/[0-9a-f]*) kill -TERM "$BASHPID" ;; esac; }' : ''}
+${options.signalAfter === 'previous' ? 'mv() { command mv "$@" && case "${!#}" in "$releases/PREVIOUS") kill -TERM "$BASHPID" ;; esac; }' : ''}
 ` : ''}`);
   const run = spawnSync('bash', ['-s'], {
     cwd: repoRoot,
