@@ -21,7 +21,8 @@ describe('site routes and documentation', () => {
       expect(response.status).toBe(200);
       expect(await response.text()).toContain('<!doctype html>');
     }
-  });
+    // Every component's page and preview, one after another: more than a test's usual five seconds on a busy machine.
+  }, 20_000);
   test('the header is the logo and the navigation: no section crumb, no brand dot', async () => {
     // The "/ <section>" after the logo and the dot after "material" are gone; the page's
     // eyebrow and the sidebar's label still name the section. The logo link keeps a name.
