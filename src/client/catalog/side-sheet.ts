@@ -70,13 +70,16 @@ const settleMail = (visual: Element): (() => void) | void => {
 
 // <m-side-sheet variant="modal"> opens in the browser's top layer, over the whole page. In a device's window the sheet is
 // a standard one, dressed as material's modal: its own class has the corners, the color and the elevation, and no
-// divider. The window's scrim lies under it (sheet-screens.ts), and takes the presses beside the sheet.
+// divider. The window's scrim lies under it (sheet-screens.ts), and takes the presses beside the sheet: a rule in the sheet's root, as the element clears
+// its own inline style each time it opens.
+let pressesPass: CSSStyleSheet | undefined;
 const dressAsModal = (): void => {
   for (const sheet of document.querySelectorAll('.property-app--modal m-side-sheet')) {
     const root = sheet.shadowRoot?.querySelector<HTMLElement>('.mtrl-side-sheet--standard');
     if (!root) continue;
     root.classList.replace('mtrl-side-sheet--standard', 'mtrl-side-sheet--modal');
-    root.style.pointerEvents = 'none';
+    if (!pressesPass) { pressesPass = new CSSStyleSheet(); pressesPass.replaceSync('.mtrl-side-sheet { pointer-events: none !important; }'); }
+    sheet.shadowRoot!.adoptedStyleSheets.push(pressesPass);
   }
 };
 

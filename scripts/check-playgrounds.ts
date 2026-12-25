@@ -175,7 +175,14 @@ try {
   await sideBlock.hover();
   await sideBlock.locator('.playground__tool--open').click();
   await until(sideOpen, true, 'the block\'s button opens it again');
-  await sideBlock.locator('.property-sheet-scrim').click({ position: { x: 10, y: 10 }, force: true });
+  // Pressed where the reader sees it: the stage's camera cuts the screen, and the sheet and its toolbar lie over it.
+  const seen = await sideBlock.evaluate(block => {
+    const scrim = block.querySelector('.property-sheet-scrim')!, stage = block.querySelector('.device-stage__viewport')!.getBoundingClientRect();
+    for (let y = Math.max(stage.top, 0) + 8; y < Math.min(stage.bottom, innerHeight); y += 12) for (let x = stage.left + 8; x < stage.right; x += 12) if (document.elementFromPoint(x, y) === scrim) return { x, y };
+    return null;
+  });
+  assert(seen, 'a part of its scrim shows, on top of the page behind it');
+  await page.mouse.click(seen.x, seen.y);
   await until(sideOpen, false, 'its scrim closes it');
 
   // A snackbar, in place: its action closes it and it stays in the page; the block's button shows it again.
