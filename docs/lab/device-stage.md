@@ -38,7 +38,7 @@ The server draws the whole stage before the first paint: the device's frame, its
 | `device` | `'phone' \| 'tablet' \| 'desktop' \| 'none'` | (required) | The kind shown first. |
 | `models` | `{ phone?, tablet?, desktop? }` | each kind's own | The model each kind shows first, such as `{ phone: 'iphone-17' }`. |
 | `landscape` | `boolean` | `false` | Phones and tablets start turned. |
-| `cameras` | `{ phone?, tablet?, desktop? }` | `fit` | Where each kind's camera looks (see [Cameras](#cameras)). A device the reader turns is shown whole. |
+| `cameras` | `{ phone?, tablet?, desktop? }` | `fit` | Where each kind's camera looks (see [Cameras](#cameras)). A device the reader turns is shown whole, within the camera's `margin`. |
 | `window` | `boolean \| 'near'` | `false` | Draws the content in a real window (see [In the page or in a window](#in-the-page-or-in-a-window)). |
 | `params` | `Record<string, string>` | `{}` | Passed to the content. |
 | `height` | `number` | `600` | The stage's height in CSS pixels. |

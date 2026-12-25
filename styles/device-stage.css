@@ -27,8 +27,9 @@
 }
 .device-stage[data-placed] .device-stage__device { visibility: visible; }
 /* The display: the bar and the window inside the bezel, its corners rounded as one. Rounded each on its own, a 32 px
-   bar could not hold a 46 px corner, and the browser would shrink it. */
-.device-stage__display { display: flex; flex-direction: column; flex: none; overflow: hidden; border-radius: var(--screen-radius); }
+   bar could not hold a 46 px corner, and the browser would shrink it. Its own surface: scaled, the bar and the window
+   can meet between two pixels, where the bezel showed as a line. */
+.device-stage__display { display: flex; flex-direction: column; flex: none; overflow: hidden; border-radius: var(--screen-radius); background: var(--mtrl-sys-color-surface); }
 .device-stage__bar {
   position: relative; flex: none; height: var(--bar); overflow: hidden;
   background: var(--mtrl-sys-color-surface); color: var(--mtrl-sys-color-on-surface);
@@ -49,7 +50,7 @@
 /* No device: the content alone on the stage, as a playground shows a component; no frame, no bar, the stage's size,
    the content in its middle on the stage's own background. */
 .device-stage__device--none { width: 100%; height: 100%; padding: 0; border-radius: 0; background: none; }
-.device-stage__device--none .device-stage__display { height: 100%; border-radius: 0; overflow: visible; }
+.device-stage__device--none .device-stage__display { height: 100%; border-radius: 0; overflow: visible; background: none; }
 .device-stage__device--none .device-stage__bar { display: none; }
 .device-stage .device-stage__device--none .device-stage__window { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; width: 100%; height: 100%; overflow: visible; background: none; }
 /* A catalog figure's screen at its real size, its status bar the stage's, above it (src/client/catalog/dialog.ts). */

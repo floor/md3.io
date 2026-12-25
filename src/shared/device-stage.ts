@@ -212,11 +212,15 @@ export function cameraView(size: { width: number; height: number }, camera: Came
 
 /**
  * The camera a stage gives a device. A camera is set for the stage's own orientation: a device the reader turned from
- * it is shown whole (undefined, fitted). No device is at its real size unless its camera says otherwise.
+ * it is shown whole (fitted), within the camera's margin if it has one. No device is at its real size unless its
+ * camera says otherwise.
  */
-export const cameraFor = (config: Pick<StageConfig, 'cameras' | 'landscape'>, device: Device): Camera | undefined =>
-  device.kind === 'none' ? config.cameras?.none ?? { zoom: 1 }
-    : !turns(device.kind) || device.landscape === !!config.landscape ? config.cameras?.[device.kind] : undefined;
+export const cameraFor = (config: Pick<StageConfig, 'cameras' | 'landscape'>, device: Device): Camera | undefined => {
+  if (device.kind === 'none') return config.cameras?.none ?? { zoom: 1 };
+  const own = config.cameras?.[device.kind];
+  if (!turns(device.kind) || device.landscape === !!config.landscape) return own;
+  return own?.margin === undefined ? undefined : { margin: own.margin };
+};
 
 /** The view a camera gives in a stage of this size. */
 export const viewOf = (device: Device, camera: Camera | undefined, stage: { width: number; height: number }): View =>

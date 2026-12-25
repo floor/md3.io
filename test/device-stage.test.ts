@@ -71,6 +71,12 @@ describe('device stage camera', () => {
     expect(cameraFor({ cameras }, turned)).toBeUndefined();
     expect(cameraFor({ cameras, landscape: true }, turned)).toBe(phone);
     expect(cameraFor({ cameras, landscape: true }, upright)).toBeUndefined();
+    // Turned, a device keeps the room its camera leaves for the stage's corner buttons.
+    const room = cameraFor({ cameras: { phone: { zoom: 0.7, margin: 44, on: [0.5, 0.9] } } }, turned);
+    expect(room).toEqual({ margin: 44 });
+    const size = deviceSize(turned), view = viewOf(turned, room, { width: 568, height: 480 });
+    expect(view.x).toBeGreaterThanOrEqual(44);
+    expect(view.y).toBeCloseTo((480 - size.height * view.zoom) / 2);
     // A desktop does not turn: its camera holds on either stage.
     const screen = deviceOf(modelFor('desktop'));
     expect(cameraFor({ cameras }, screen)).toBe(desktop);
