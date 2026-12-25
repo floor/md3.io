@@ -738,14 +738,48 @@
 .property-app--sheet .property-sheet-list { width: auto; margin: 0 -24px; --mtrl-list-item-container-color: transparent; }
 .property-map-page, .property-photo-page { position: absolute; inset: 0; }
 .property-map-page__chips { position: absolute; inset: 12px 16px auto; }
-.property-town { display: block; width: 100%; height: 100%; background: var(--mtrl-sys-color-surface-container-high); }
-.property-town__park { fill: color-mix(in srgb, #4caf50 28%, var(--mtrl-sys-color-surface-container-high)); }
-.property-town__water { fill: color-mix(in srgb, #2196f3 34%, var(--mtrl-sys-color-surface-container-high)); }
-.property-town__street { fill: none; stroke: var(--mtrl-sys-color-surface); stroke-width: 9; }
-.property-town__street--wide { stroke-width: 18; }
-.property-town__pin { fill: var(--mtrl-sys-color-tertiary); }
-.property-town__pin--chosen { fill: var(--mtrl-sys-color-error); }
-.property-town__pin circle { fill: var(--mtrl-sys-color-surface); }
+.property-map-page { overflow: hidden; }
+/* The town covers its window from the top, and slides to its sides; its colors are the theme's, water and green mixed in. */
+.property-town {
+  --town-street: var(--mtrl-sys-color-surface-container-lowest); --town-ground: var(--mtrl-sys-color-surface-container);
+  --town-edge: color-mix(in srgb, var(--mtrl-sys-color-outline-variant) 70%, var(--town-ground)); --town-avenue: color-mix(in srgb, #ffc107 26%, var(--town-street));
+  cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none;
+  position: absolute; top: 0; left: 50%; height: max(100%, 112.5cqi); aspect-ratio: 8 / 9; translate: calc(-50% + var(--town-x, 0px)) 0; transition: translate 400ms cubic-bezier(.2, 0, 0, 1); background: var(--town-ground);
+}
+[data-preview-mode="dark"] .property-town { --town-street: var(--mtrl-sys-color-surface-container-highest); --town-ground: var(--mtrl-sys-color-surface-container-low); --town-avenue: color-mix(in srgb, #ffc107 22%, var(--town-street)); }
+.property-town[data-dragging] { cursor: grabbing; transition: none; }
+.property-town__map { display: block; width: 100%; height: 100%; }
+.property-town__park { fill: color-mix(in srgb, #4caf50 30%, var(--town-ground)); }
+.property-town__water { fill: color-mix(in srgb, #2196f3 38%, var(--town-ground)); fill-rule: evenodd; }
+.property-town__square { fill: var(--town-street); }
+.property-town__walk, .property-town__street, .property-town__road, .property-town__case, .property-town__avenue { fill: none; stroke: var(--town-street); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.property-town__walk { stroke-width: 4; }
+.property-town__road { stroke-width: 9; }
+.property-town__case { stroke: var(--town-edge); stroke-width: 10.5; }
+.property-town__case--wide { stroke-width: 13.5; }
+.property-town__avenue { stroke: var(--town-avenue); stroke-width: 12; }
+.property-town__sight { fill: var(--mtrl-sys-color-primary); stroke: var(--town-street); stroke-width: 1.5; }
+.property-town text.property-town__sight-name { font-size: 11px; fill: var(--mtrl-sys-color-primary); }
+.property-town__credit { position: absolute; inset-inline-end: 8px; bottom: 216px; padding: 1px 6px; border-radius: 4px; font: 400 10px/14px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface); background: color-mix(in srgb, var(--mtrl-sys-color-surface) 78%, transparent); text-decoration: none; }
+.property-town__credit:hover { text-decoration: underline; }
+.property-town text { font: 500 10px Roboto, system-ui, sans-serif; text-anchor: middle; fill: var(--mtrl-sys-color-on-surface-variant); paint-order: stroke; stroke: var(--town-street); stroke-width: 2.5; stroke-linejoin: round; }
+.property-town text.property-town__water-name { font-style: italic; font-size: 13px; letter-spacing: 1px; fill: color-mix(in srgb, #1565c0 60%, var(--mtrl-sys-color-on-surface)); stroke: none; }
+.property-town text.property-town__park-name { font-size: 11px; fill: color-mix(in srgb, #1b5e20 60%, var(--mtrl-sys-color-on-surface)); stroke: none; }
+.property-town text.property-town__quarter-name { font-size: 12px; letter-spacing: 3px; opacity: .75; }
+.property-town__marker { position: absolute; display: grid; justify-items: center; width: 48px; height: 48px; margin: -48px 0 0 -24px; padding: 0; border: 0; background: none; color: var(--mtrl-sys-color-on-tertiary-container); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.property-town__marker[hidden] { display: none; }
+.property-town__pin { position: absolute; bottom: 0; left: 8px; width: 32px; height: 41px; transform-origin: 50% 100%; transition: scale 250ms cubic-bezier(.2, 0, 0, 1); filter: drop-shadow(0 1px 2px #0006); }
+.property-town__pin > svg { position: absolute; }
+.property-town__pin > svg:first-child { inset: 0; width: 100%; height: 100%; fill: var(--mtrl-sys-color-tertiary-container); stroke: var(--mtrl-sys-color-tertiary); stroke-width: 1; }
+.property-town__pin > svg:last-child { top: 7px; left: 8px; width: 16px; height: 16px; fill: currentColor; }
+.property-town__name { position: absolute; top: 100%; margin-top: 1px; font: 500 12px/16px Roboto, system-ui, sans-serif; white-space: nowrap; color: var(--mtrl-sys-color-on-surface); text-shadow: 0 0 2px var(--town-street), 0 0 2px var(--town-street), 0 0 4px var(--town-street); }
+.property-town__marker:hover .property-town__pin { scale: 1.12; }
+.property-town__marker:focus-visible { outline: 3px solid var(--mtrl-sys-color-secondary); outline-offset: 2px; border-radius: 16px; }
+.property-town__marker[aria-pressed="true"] { z-index: 1; color: var(--mtrl-sys-color-on-error); }
+.property-town__marker[aria-pressed="true"] .property-town__pin { scale: 1.35; }
+.property-town__marker[aria-pressed="true"] .property-town__pin > svg:first-child { fill: var(--mtrl-sys-color-error); stroke: none; }
+.property-town__marker[aria-pressed="true"] .property-town__name { font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .property-town, .property-town__pin { transition: none; } }
 .property-app--sheet .property-sheet__text, .md .property-app--sheet .property-sheet__text { margin: 0; font-size: 14px; line-height: 20px; }
 .property-app--sheet .property-place__rating, .md .property-app--sheet .property-place__rating { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
 .property-place__rating svg { width: 18px; height: 18px; color: var(--mtrl-sys-color-primary); }

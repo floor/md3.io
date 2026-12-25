@@ -2,42 +2,27 @@
 // stays search with its filters in a side sheet. Each sheet's content is here twice, as the figure draws it and as its
 // code writes it, so the code stays what the figure shows (the owner, 2026-11-28).
 import { symbols } from '../shared/icons';
+import { m } from '../shared/markup';
+import { detailsOf, hoursOf, PLACE_ACTIONS, PLACES, placeSheet, ratingOf, type Place } from '../shared/town-places';
+import { TOWN, townCredit, townMap } from './town-map';
 import { STAY_FILTERS, STAYS, STAYS_CHOSEN, staysCount, stayShown } from '../shared/stays';
 
-type Attributes = Record<string, string | number | boolean | undefined>;
-const escape = (text: string) => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
-const m = (name: string, attrs: Attributes = {}, content = '') => `<m-${name}${Object.entries(attrs)
-  .map(([key, value]) => value === true ? ` ${key}` : value === false || value === undefined ? '' : ` ${key}="${escape(String(value))}"`).join('')}>${content}</m-${name}>`;
 const photo = (id: number, width: number, height: number, alt = '') => `<img src="https://picsum.photos/id/${id}/${width}/${height}" alt="${escape(alt)}" width="${width}" height="${height}">`;
 /** The app and its sheet in the stage's window, which holds the sheet: material fixes it to the nearest transformed box. */
 const app = (name: string, page: string, modal: boolean, sheet: string) =>
   `<div class="property-app property-app--sheet property-app--${name}">${page}${modal ? '<div class="property-sheet-scrim" data-playground-scrim aria-hidden="true"></div>' : ''}${sheet}</div>`;
 
-// A town's map, in the theme's colors: its blocks and streets, a park, a river, and the places found.
-const pin = (x: number, y: number, chosen = false) => `<g class="property-town__pin${chosen ? ' property-town__pin--chosen' : ''}" transform="translate(${x} ${y})${chosen ? ' scale(1.5)' : ''}"><path d="M0 0C-5-8-13-13-13-23a13 13 0 0 1 26 0C13-13 5-8 0 0Z"/><circle cy="-23" r="5"/></g>`;
-const townMap = '<svg class="property-town" viewBox="0 0 800 900" preserveAspectRatio="xMidYMin slice" aria-hidden="true">'
-  + '<path class="property-town__park" d="M470 60h220v150H500zM90 500h170v140H60z"/>'
-  + '<path class="property-town__water" d="M-20 330C120 300 200 400 330 390S560 270 820 330v90C600 370 520 470 350 480S120 400-20 425Z"/>'
-  + '<g class="property-town__street"><path d="M-20 110 820 40M-20 250 820 225M-20 560 820 520M-20 700 820 690M130-20 90 920M300-20 290 920M450-20 480 920M650-20 690 920"/></g>'
-  + '<g class="property-town__street property-town__street--wide"><path d="M-20 185C200 170 420 190 820 120M375-20C360 300 400 520 390 920"/></g>'
-  + `${pin(262, 470)}${pin(530, 610)}${pin(512, 330)}${pin(285, 625)}${pin(500, 215)}${pin(385, 545, true)}</svg>`;
-const mapPage = `<div class="property-map-page">${townMap}<div class="property-map-page__chips">${m('chips', { 'aria-label': 'Places' },
-  ([['restaurant', 'Restaurants'], ['schedule', 'Open now'], ['star', 'Top rated']] as const).map(([icon, label], index) => m('chip', { variant: 'filter', selected: index === 0, icon: symbols[icon] }, label)).join(''))}</div></div>`;
-const PLACE = {
-  rating: '4.7 · 318 reviews · Italian · €€', hours: 'Open until 23:00 · 6 min walk',
-  actions: [['filled', 'schedule', 'Book'], ['tonal', 'nearMe', 'Directions'], ['tonal', 'share', 'Share']],
-  about: 'Hand-made pasta, a terrace over the river, and a wine list from small Italian growers.',
-  details: [['Via del Porto 14', 'On the river, by the old bridge', 'explore'], ['Lunch 12:00 to 15:00', 'Dinner 19:00 to 23:00, closed on Mondays', 'schedule'], ['ristorantelumen.example', 'Menu and wine list', 'language']],
-} as const;
-const placeSheet = `<p class="property-sheet__text property-place__rating">${symbols.star}<span>${PLACE.rating}</span></p><p class="property-sheet__text">${PLACE.hours}</p>`
-  + `<div class="property-map__actions">${PLACE.actions.map(([variant, icon, label]) => m('button', { variant, icon: symbols[icon] }, label)).join('')}</div>`
-  + `${m('carousel', { class: 'property-place__photos', 'item-width': 160, padding: 24, 'corner-radius': 16, 'aria-label': 'Photos of the restaurant' },
-    ([[42, 'A long wooden table by the window'], [882, 'Coffee on the terrace'], [674, 'Grapes from the grower'], [766, 'The coffee beans']] as const).map(([id, alt]) => m('carousel-item', { src: `https://picsum.photos/id/${id}/320/240`, alt })).join(''))}`
-  + `<p class="property-sheet__text">${PLACE.about}</p>`
-  + m('list', { 'aria-label': 'Details', selection: 'none', class: 'property-sheet-list property-place__details' }, PLACE.details.map(([headline, supporting, icon]) => m('list-item', { headline, 'supporting-text': supporting, 'leading-icon': symbols[icon] })).join(''));
-export const PLACE_CODE = `<div><p>${PLACE.rating}</p><p>${PLACE.hours}</p><div>${PLACE.actions.map(([variant, , label]) => `<m-button variant="${variant}">${label}</m-button>`).join('')}</div>`
-  + `<p>${PLACE.about}</p><m-list>${PLACE.details.map(([headline, supporting]) => `<m-list-item headline="${headline}" supporting-text="${supporting}"></m-list-item>`).join('')}</m-list></div>`;
-export const mapApp = (modal: boolean, sheet: (content: string) => string) => app('map', mapPage, modal, sheet(placeSheet));
+// Rome's map (town-map.ts) and the invented restaurants found on it: a marker brings its restaurant into the sheet, and the
+// chips leave the ones that fit (src/client/catalog/bottom-sheet.ts).
+const FIRST = PLACES[0]!;
+export const PLACE_CODE = `<div><p>${ratingOf(FIRST)}</p><p>${hoursOf(FIRST)}</p><div>${PLACE_ACTIONS.map(([variant, , text]) => `<m-button variant="${variant}">${text}</m-button>`).join('')}</div>`
+  + `<p>${FIRST.about}</p><m-list>${detailsOf(FIRST).map(([headline, supporting]) => `<m-list-item headline="${headline}" supporting-text="${supporting}"></m-list-item>`).join('')}</m-list></div>`;
+// A marker is a button of the map's own, which material has none for: a pin with its name, its tip on the place.
+const marker = (place: Place, index: number) => `<button type="button" class="property-town__marker" style="left:${place.at[0] / TOWN.width * 100}%;top:${place.at[1] / TOWN.height * 100}%" data-place="${index}" data-fits="${[place.until && 'open', Number(place.score) >= 4.5 && 'top', place.price === '€' && 'budget'].filter(Boolean).join(' ')}" aria-pressed="${index === 0}" aria-label="${place.name}, ${place.kind}, rated ${place.score}">`
+  + `<span class="property-town__pin" aria-hidden="true"><svg viewBox="0 0 28 36"><path d="M14 36C10 28 1 22 1 13.5a13 13 0 0 1 26 0C27 22 18 28 14 36Z"/></svg>${symbols.restaurant}</span><span class="property-town__name" aria-hidden="true">${place.name}</span></button>`;
+const mapPage = `<div class="property-map-page"><div class="property-town">${townMap}<div role="group" aria-label="Restaurants on the map">${PLACES.map(marker).join('')}</div></div><div class="property-map-page__chips">${m('chips', { 'aria-label': 'Restaurants that are', 'data-map-filters': true },
+  ([['open', 'schedule', 'Open now'], ['top', 'star', 'Top rated'], ['budget', 'payments', 'Budget']] as const).map(([value, icon, text]) => m('chip', { variant: 'filter', value, icon: symbols[icon] }, text)).join(''))}</div>${townCredit}</div>`;
+export const mapApp = (modal: boolean, sheet: (content: string) => string) => app('map', mapPage, modal, sheet(placeSheet(FIRST)));
 
 // Actions in a sheet: rows a press runs, each its own rounded tile; the sheet closes (src/client/catalog/bottom-sheet.ts).
 const actionList = (label: string, rows: readonly (readonly [string, keyof typeof symbols])[]) => m('list', { 'aria-label': label, variant: 'segmented', tone: 'surface-container', class: 'property-sheet-rows', 'data-sheet-actions': true },
