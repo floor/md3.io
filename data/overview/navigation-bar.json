@@ -3,10 +3,26 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": {
-      "name": "phone-bottom",
-      "height": 400,
-      "homeBar": false
+    "layout": "stage",
+    "stage": {
+      "devices": [
+        "phone"
+      ],
+      "device": "phone",
+      "still": true,
+      "cameras": {
+        "phone": {
+          "zoom": 0.8,
+          "at": [
+            0.5,
+            1
+          ],
+          "on": [
+            0.5,
+            0.92
+          ]
+        }
+      }
     },
     "name": "recipe app's bar",
     "content": {
@@ -54,6 +70,46 @@
             "Flat bread",
             "Eight pieces",
             "90 min"
+          ],
+          [
+            "Tomato tart",
+            "Six slices",
+            "55 min"
+          ],
+          [
+            "Mushroom risotto",
+            "Four people",
+            "45 min"
+          ],
+          [
+            "Green salad",
+            "Two bowls",
+            "10 min"
+          ],
+          [
+            "Apple crumble",
+            "Six bowls",
+            "50 min"
+          ],
+          [
+            "Chickpea curry",
+            "Four people",
+            "35 min"
+          ],
+          [
+            "Onion soup",
+            "Four bowls",
+            "70 min"
+          ],
+          [
+            "Banana bread",
+            "Ten slices",
+            "65 min"
+          ],
+          [
+            "Potato gratin",
+            "Six people",
+            "80 min"
           ]
         ],
         "saved": [
@@ -66,6 +122,56 @@
             "Flat bread",
             "Saved last week",
             "90 min"
+          ],
+          [
+            "Tomato tart",
+            "Saved last week",
+            "55 min"
+          ],
+          [
+            "Onion soup",
+            "Saved last week",
+            "70 min"
+          ],
+          [
+            "Apple crumble",
+            "Saved in May",
+            "50 min"
+          ],
+          [
+            "Mushroom risotto",
+            "Saved in May",
+            "45 min"
+          ],
+          [
+            "Raspberry jam",
+            "Saved in May",
+            "40 min"
+          ],
+          [
+            "Chickpea curry",
+            "Saved in April",
+            "35 min"
+          ],
+          [
+            "Potato gratin",
+            "Saved in April",
+            "80 min"
+          ],
+          [
+            "Green salad",
+            "Saved in April",
+            "10 min"
+          ],
+          [
+            "Banana bread",
+            "Saved in March",
+            "65 min"
+          ],
+          [
+            "Lentil soup",
+            "Saved in March",
+            "50 min"
           ]
         ],
         "shopping": [
@@ -88,6 +194,46 @@
             "Flour",
             "For the bread",
             "1 kg"
+          ],
+          [
+            "Sugar",
+            "For the jam",
+            "1 kg"
+          ],
+          [
+            "Spaghetti",
+            "For the pasta",
+            "250 g"
+          ],
+          [
+            "Carrots",
+            "For the soup",
+            "3"
+          ],
+          [
+            "Onions",
+            "For the soup",
+            "2"
+          ],
+          [
+            "Yeast",
+            "For the bread",
+            "1 sachet"
+          ],
+          [
+            "Olive oil",
+            "For the pasta",
+            "1 bottle"
+          ],
+          [
+            "Parmesan",
+            "For the pasta",
+            "100 g"
+          ],
+          [
+            "Jam jars",
+            "For the jam",
+            "4"
           ]
         ]
       }
@@ -96,11 +242,41 @@
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": {
-      "name": "phone-bottom",
-      "width": 420,
-      "height": 400,
-      "homeBar": false
+    "layout": "stage",
+    "stage": {
+      "devices": [
+        "phone",
+        "tablet"
+      ],
+      "device": "phone",
+      "height": 420,
+      "cameras": {
+        "phone": {
+          "zoom": 0.7,
+          "at": [
+            0.5,
+            1
+          ],
+          "on": [
+            0.5,
+            0.94
+          ]
+        },
+        "tablet": {
+          "zoom": 0.55,
+          "at": [
+            0.5,
+            1
+          ],
+          "on": [
+            0.5,
+            0.94
+          ]
+        }
+      },
+      "models": {
+        "tablet": "ipad-mini"
+      }
     },
     "name": "music app's bar",
     "content": {
@@ -147,6 +323,61 @@
             "Late night",
             "Slow and low",
             "31 songs"
+          ],
+          [
+            "New this week",
+            "Picked for you",
+            "30 songs"
+          ],
+          [
+            "Rainy day",
+            "Soft and warm",
+            "36 songs"
+          ],
+          [
+            "Kitchen radio",
+            "Your playlist",
+            "72 songs"
+          ],
+          [
+            "Deep sleep",
+            "Ambient",
+            "18 songs"
+          ],
+          [
+            "Running",
+            "Fast and steady",
+            "44 songs"
+          ],
+          [
+            "Sunday vinyl",
+            "Your playlist",
+            "27 songs"
+          ],
+          [
+            "Old favourites",
+            "Played often",
+            "50 songs"
+          ],
+          [
+            "Piano",
+            "Solo pieces",
+            "22 songs"
+          ],
+          [
+            "Summer evenings",
+            "Your playlist",
+            "41 songs"
+          ],
+          [
+            "Film scores",
+            "Orchestral",
+            "33 songs"
+          ],
+          [
+            "First coffee",
+            "Slow start",
+            "20 songs"
           ]
         ],
         "music": [
@@ -169,6 +400,61 @@
             "Small hours",
             "Waterhouse",
             "3:39"
+          ],
+          [
+            "Open window",
+            "The Lindens",
+            "4:12"
+          ],
+          [
+            "Northbound",
+            "Ada Vale",
+            "3:46"
+          ],
+          [
+            "Glass garden",
+            "Marlow",
+            "4:33"
+          ],
+          [
+            "First train",
+            "The Lindens",
+            "2:58"
+          ],
+          [
+            "Salt air",
+            "Marlow",
+            "3:31"
+          ],
+          [
+            "Lanterns",
+            "Waterhouse",
+            "4:05"
+          ],
+          [
+            "Half awake",
+            "Ada Vale",
+            "3:17"
+          ],
+          [
+            "Long way down",
+            "Marlow",
+            "5:22"
+          ],
+          [
+            "Small maps",
+            "Waterhouse",
+            "3:52"
+          ],
+          [
+            "Harbour lights",
+            "The Lindens",
+            "4:44"
+          ],
+          [
+            "Winter coat",
+            "Ada Vale",
+            "3:09"
           ]
         ],
         "podcasts": [
@@ -186,6 +472,66 @@
             "Small engines",
             "Workshop, episode 71",
             "33 min"
+          ],
+          [
+            "The first maps",
+            "Far Places, episode 18",
+            "41 min"
+          ],
+          [
+            "Bread and salt",
+            "Table Talk, episode 60",
+            "29 min"
+          ],
+          [
+            "Bridges",
+            "Urban Notes, episode 41",
+            "35 min"
+          ],
+          [
+            "A comet returns",
+            "Look Up, episode 8",
+            "24 min"
+          ],
+          [
+            "Bicycle gears",
+            "Workshop, episode 70",
+            "31 min"
+          ],
+          [
+            "Island ferries",
+            "Far Places, episode 17",
+            "44 min"
+          ],
+          [
+            "The tea trade",
+            "Table Talk, episode 59",
+            "37 min"
+          ],
+          [
+            "Street trees",
+            "Urban Notes, episode 40",
+            "33 min"
+          ],
+          [
+            "Reading the moon",
+            "Look Up, episode 7",
+            "26 min"
+          ],
+          [
+            "Clock repair",
+            "Workshop, episode 69",
+            "36 min"
+          ],
+          [
+            "Mountain huts",
+            "Far Places, episode 16",
+            "39 min"
+          ],
+          [
+            "Pepper",
+            "Table Talk, episode 58",
+            "28 min"
           ]
         ]
       }

@@ -345,7 +345,8 @@ const iconConstants = new Map(Object.values(symbols).map(svg => [`${(symbolFile(
  * carries, waits for the catalog's module (data-indeterminate).
  */
 const elementOf = (slug: string, settings: Record<string, unknown>): { markup: string; config: Record<string, unknown> } => {
-  const { template: _, id: __, scene: ___, ...options } = settings;
+  // The figure's own settings, not the component's options: its template, its place and whether a stage holds it.
+  const { template: _, id: __, scene: ___, inStage: ____, ...options } = settings;
   const config = withIcons(options);
   const [element, script = ''] = exampleCode({ slug, config, handlers: [], actions: [] }).code.html!.split('<script type="module">');
   let markup = element!.trim();
