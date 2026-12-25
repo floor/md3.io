@@ -108,18 +108,42 @@ const appBar = (type: string) => screen(m('app-bar', { type, headline: 'My libra
   m('icon-button', { slot: 'leading', icon: symbols.menu, 'aria-label': 'Open navigation' }) + m('icon-button', { slot: 'trailing', icon: symbols.heart, 'aria-label': 'Favorite' })), 'appbar');
 // The top of a phone: an app bar over a list that scrolls under it. With `scrollTarget` the bar follows
 // that list (its scrolled state, and a medium or large bar compresses), as the app bar's document says.
-const library = [['Mirror lake', 'Waterhouse'], ['Honeydew', 'Waterhouse'], ['Paper boats', 'The Lindens'], ['Northern line', 'Ada Vale'], ['Glasshouse', 'The Lindens'],
-  ['Slow river', 'Ada Vale'], ['Small hours', 'Waterhouse'], ['Harbour lights', 'The Lindens'], ['Open water', 'Ada Vale'], ['Late bloom', 'Waterhouse']];
+// A music library: each song with its album's cover.
+const covers = { 'Mirror lake': 1015, Glasshouse: 1060, 'Northern line': 1016, 'Open water': 1011, 'Slow tide': 1043, 'Paper streets': 1059, 'Winter garden': 1036, 'Field notes': 1039, 'Low light': 1018 } as const;
+const library: readonly [song: string, artist: string, album: keyof typeof covers, length: string][] = [
+  ['Honeydew', 'Waterhouse', 'Mirror lake', '3:25'], ['Paper boats', 'The Lindens', 'Glasshouse', '3:58'], ['Slow river', 'Ada Vale', 'Open water', '5:01'], ['Small hours', 'Waterhouse', 'Mirror lake', '3:39'],
+  ['Northbound', 'Ada Vale', 'Northern line', '3:46'], ['Glass garden', 'Marlow', 'Slow tide', '4:33'], ['First train', 'The Lindens', 'Paper streets', '2:58'], ['Lanterns', 'Waterhouse', 'Winter garden', '4:05'],
+  ['Half awake', 'Ada Vale', 'Field notes', '3:17'], ['Long way down', 'Marlow', 'Low light', '5:22'], ['Small maps', 'Waterhouse', 'Mirror lake', '3:52'], ['Harbour lights', 'The Lindens', 'Glasshouse', '4:44'],
+  ['Winter coat', 'Ada Vale', 'Northern line', '3:09'], ['Salt air', 'Marlow', 'Slow tide', '3:31'], ['Open window', 'The Lindens', 'Paper streets', '4:12'], ['Late bloom', 'Waterhouse', 'Winter garden', '3:48'],
+  ['High tide', 'Ada Vale', 'Open water', '4:20'], ['Quiet engine', 'Marlow', 'Low light', '3:55'], ['Greenhouse', 'The Lindens', 'Glasshouse', '3:12'], ['Letters home', 'Ada Vale', 'Field notes', '4:01'],
+];
+/** The apps under a phone's app bar: its title, its buttons, and what scrolls under it. */
+const barApps = {
+  library: { title: 'My library', leading: ['menu', 'Open navigation'], actions: [['search', 'Search'], ['moreVert', 'More options']],
+    content: () => m('list', { 'aria-label': 'My library', selection: 'none' }, library.map(([song, artist, album, length]) => m('list-item', { headline: song, 'supporting-text': `${artist} · ${album}`, 'leading-image': `https://picsum.photos/id/${covers[album]}/112/112`, 'trailing-text': length })).join('')) },
+  article: { title: 'A week on the lake', leading: ['arrowBack', 'Back'], actions: [['bookmark', 'Save the article'], ['share', 'Share']],
+    content: () => '<article class="property-article"><img src="https://picsum.photos/id/1011/840/520" alt="A canoe on a mountain lake" width="420" height="260">'
+      + '<p class="property-article__by">Mia Torres · 6 min read</p>'
+      + '<p>We had planned five huts in seven days. By the second morning the boat had changed our minds: the shortest way between two points here is over the water, and nobody is in a hurry.</p>'
+      + '<p class="property-article__heading">Pack for the evenings</p><p>The days are warm and the nights are not. Bring a wool layer, a dry bag for the camera, and a second pair of socks for the crossing back.</p>'
+      + '<p class="property-article__heading">Where to start</p><p>The boathouse at the north end rents canoes by the week. Ask for the map with the springs on it; they are not marked on any other.</p>'
+      + '<p>From there it is two easy hours to the first island. Land on the east side, where the beach is sand rather than stone, and you will have the afternoon sun until six.</p>'
+      + '<p class="property-article__heading">When the wind turns</p><p>It comes from the west after lunch, most days. Cross in the morning, keep to the shore after two, and leave the long stretch for the last day.</p>'
+      + '<p>We came home with one hut stamped out of five, and no regrets.</p></article>' },
+} as const satisfies Record<string, { title: string; leading: readonly [keyof typeof symbols, string]; actions: readonly (readonly [keyof typeof symbols, string])[]; content: () => string }>;
+type BarApp = keyof typeof barApps;
 let screens = 0;
-const phoneTop = (type: string, follow = false, scrolled = false) => {
+// In a device stage (`inStage`), the screen alone: the stage draws the phone and its status bar.
+const phoneTop = (type: string, follow = false, scrolled = false, inStage = false, name: BarApp = 'library') => {
+  const app = barApps[name];
   const id = `property-scroll-${++screens}`;
   // The phone's status bar (the time, signal, battery), as the overview cards' frames show it.
-  return `<div class="property-top property-top--${type}"><div class="property-top__screen">${statusBar}<div class="property-top__body">`
-    + m('app-bar', { type, headline: 'My library', ...(follow ? { 'scroll-target': id } : { 'no-scroll': true }) },
-      m('icon-button', { slot: 'leading', icon: symbols.menu, 'aria-label': 'Open navigation' }) + m('icon-button', { slot: 'trailing', icon: symbols.heart, 'aria-label': 'Favorite' }))
-    // The library, material's list (FLO-1740), in the element the bar follows as it scrolls.
-    + `<div class="property-top__list" id="${id}" tabindex="0" aria-label="My library"${scrolled ? ' data-start-scroll' : ''}>`
-    + m('list', { 'aria-label': 'My library', selection: 'none' }, library.map(([title, artist]) => m('list-item', { headline: title!, 'supporting-text': artist! })).join(''))
+  return `<div class="${inStage ? 'property-app' : 'property-top'} property-top--${type}"><div class="property-top__screen">${inStage ? '' : statusBar}<div class="property-top__body">`
+    + m('app-bar', { type, headline: app.title, ...(follow ? { 'scroll-target': id } : { 'no-scroll': true }) },
+      m('icon-button', { slot: 'leading', icon: symbols[app.leading[0]], 'aria-label': app.leading[1] }) + app.actions.map(([icon, label]) => m('icon-button', { slot: 'trailing', icon: symbols[icon], 'aria-label': label })).join(''))
+    // The app's content (its list is material's, FLO-1740), in the element the bar follows as it scrolls.
+    + `<div class="property-top__list" id="${id}" tabindex="0" aria-label="${app.title}"${scrolled ? ' data-start-scroll' : ''}>`
+    + app.content()
     + `</div></div></div></div>`;
 };
 // The variants, as M3's figure: each bar alone, at its own height, stacked and numbered.
@@ -811,8 +835,11 @@ document.body.append(screen);
   // Each adds its buttons to the code, with their icons (the JSON cannot hold icon markup).
   'app-bar-variant': (_, settings, options) => ({ markup: variantBar(String(settings.type), settings.insetLayout as string | undefined, options.subtitle as string | undefined, options.titleAlign as string | undefined),
     config: { leading: { icon: symbols.arrowBack, ariaLabel: 'Back' }, actions: [{ icon: symbols.search, ariaLabel: 'Search' }, { icon: symbols.heart, ariaLabel: 'Favorite' }] } }),
-  'app-bar-phone': (_, settings) => ({ markup: phoneTop(String(settings.type), settings.follow === true, settings.scrolled === true),
-    config: { leading: { icon: symbols.menu, ariaLabel: 'Open navigation' }, actions: [{ icon: symbols.heart, ariaLabel: 'Favorite' }] } }),
+  'app-bar-phone': (_, settings) => {
+    const name = (settings.app ?? 'library') as BarApp, { leading, actions } = barApps[name];
+    return { markup: phoneTop(String(settings.type), settings.follow === true, settings.scrolled === true, settings.inStage === true, name),
+      config: { leading: { icon: symbols[leading[0]], ariaLabel: leading[1] }, actions: actions.map(([icon, ariaLabel]) => ({ icon: symbols[icon], ariaLabel })) } };
+  },
   // A city's photo, the bottom sheet a restaurant in it. Each sheet's code holds its content (SHEET_CODE), as the
   // figure shows it (the owner, 2026-11-28: the code represents the playground).
   'restaurant-bottom-sheet': (slug, settings, options) => ({ config: { content: SHEET_CODE.restaurant }, markup: `${cityPage}${settings.modal ? scrim : ''}${sheetElement(slug, options, place())}` }),
@@ -1311,7 +1338,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Medium flexible and large flexible add a subtitle, centred text and an optional image above the title.</li>'
       + '<li>As the page scrolls, the bar takes its scrolled colour and a level of elevation. Medium, large and flexible bars can compress to one row.</li>'
       + '<li>It follows the window\'s scrolling, or an element\'s, named by <code>scroll-target</code>.</li></ul>',
-    stage: phoneTop('large', true), caption: 'A large app bar over a library: scroll the list to compress it.', kind: 'app-bar',
+    stage: phoneTop('large', true, false, false, 'article'), caption: 'A large app bar over an article: scroll to read, and its title compresses to one row.', kind: 'app-bar',
     // M3's app bars page, read 2026-12-13: medium flexible and large flexible replace medium and large.
     endNote: 'M3 Expressive recommends medium flexible and large flexible app bars over the baseline medium and large variants. material has shipped both since 3.17.0. <a class="text-link" href="https://m3.material.io/components/app-bars/overview#0d652c97-f778-4d07-819b-58386137aa32">M3\'s note</a>',
   },

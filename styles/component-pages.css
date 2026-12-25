@@ -464,6 +464,20 @@
 .property-tasks m-list { width: 100%; }
 .property-top__screen .catalog-frame__status { transition: background-color 200ms; }
 .property-top__screen.is-scrolled .catalog-frame__status { background: var(--mtrl-sys-color-surface-container); }
+/* An article under an app bar: its photo edge to edge, its text in a readable column on a wide screen. */
+.property-article { padding-bottom: 48px; font: 400 16px/26px Roboto, system-ui, sans-serif; letter-spacing: .2px; color: var(--mtrl-sys-color-on-surface); }
+.property-article img { display: block; width: 100%; height: auto; max-height: 420px; object-fit: cover; }
+.property-article > :not(img) { box-sizing: border-box; max-width: 640px; margin: 0 auto; padding: 16px 16px 0; }
+/* Its headings are the example's, not the page's: text, out of the page's outline. */
+.property-article .property-article__heading { padding-top: 28px; font: 500 20px/28px Roboto, system-ui, sans-serif; letter-spacing: 0; }
+.property-article .property-article__by { font: 500 14px/20px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface-variant); }
+/* Zoomed, the bar's top edge falls between two pixels: what scrolls under it stops short of that edge, or shows in it. */
+.property-app .property-top__list { clip-path: inset(2px 0 0); background: var(--mtrl-sys-color-surface); }
+.property-app .property-top__screen { transition: background-color 200ms; }
+.property-app .property-top__screen.is-scrolled { background: var(--mtrl-sys-color-surface-container); }
+/* In a device stage, the stage's own status bar does. */
+.device-stage__display, .device-stage__bar { transition: background-color 200ms; }
+.device-stage__display:has(.property-top__screen.is-scrolled), .device-stage__display:has(.property-top__screen.is-scrolled) > .device-stage__bar { background: var(--mtrl-sys-color-surface-container); }
 /* The dialog sections: drawn at 70%, so the three sizes read side by side with the page. */
 .catalog-visual--dialog.property-stage .property-surface { zoom: 0.7; }
 /* The dialog's glance: a phone with a clock's alarm settings, dimmed, the dialog over them. */
