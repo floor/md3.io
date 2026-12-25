@@ -55,8 +55,9 @@ const controls = (config: StageConfig, device: Device) => serverRender('<div cla
   + (config.devices.length > 1 ? `<m-button-group class="device-stage__devices" kind="connected" selection="single" required size="xs" variant="tonal" value="${config.device}" aria-label="Device">`
     + config.devices.map(id => `<m-button-group-item value="${id}" icon="${escape(symbols[KINDS[id].icon])}" aria-label="${KINDS[id].label}"></m-button-group-item>`).join('')
     + '</m-button-group>' : '')
-  + `<m-button class="device-stage__model"${attributes({ variant: 'text', size: 'xs', icon: symbols.expandMore, 'icon-position': 'end', 'aria-haspopup': 'menu', 'aria-label': `Model: ${device.label}` })}>${escape(device.label)}</m-button>`
-  + `<span class="device-stage__summary">${escape(deviceSummary(device))}</span>`
+  // No device has no model nor size to show.
+  + `<m-button class="device-stage__model"${attributes({ variant: 'text', size: 'xs', icon: symbols.expandMore, 'icon-position': 'end', 'aria-haspopup': 'menu', 'aria-label': `Model: ${device.label}`, hidden: device.kind === 'none' || null })}>${escape(device.label)}</m-button>`
+  + `<span class="device-stage__summary"${device.kind === 'none' ? ' hidden' : ''}>${escape(deviceSummary(device))}</span>`
   + iconButton({ icon: symbols.screenRotation, 'aria-label': 'Landscape', variant: 'standard', size: 'xs', toggle: true, ...(device.landscape ? { selected: true } : {}), 'data-turn': '', ...(turns(device.kind) ? {} : { hidden: true }) })
   + '</div><div class="device-stage__camera" role="group" aria-label="Zoom">'
   + iconButton({ icon: symbols.zoomOut, 'aria-label': 'Zoom out', variant: 'standard', size: 'xs', 'data-zoom': 'out' })
@@ -70,24 +71,32 @@ const controls = (config: StageConfig, device: Device) => serverRender('<div cla
 const bar = `<div class="device-stage__bar" aria-hidden="true">${statusBar}<div class="device-stage__titlebar"><span></span><span></span><span></span><span class="device-stage__address">md3.io</span></div></div>`;
 
 /**
+ * How a stage is drawn, beyond its configuration: the document of its real window (`window: true`), or, in place of a
+ * named content, markup the caller has drawn (a playground's figure, its elements already rendered) and the catalog
+ * module that brings it to life, if the page does not already. Markup is drawn in the page, never in a window.
+ */
+export type StageOptions = { frameDocument?: FrameDocument; markup?: string; module?: string };
+
+/**
  * A stage as first painted, in the page's own response: the device in its frame, placed, its content drawn at the
  * device's size, and the controls' row (src/client/device-stage). The content is the page's (catalog.js defines its
  * elements, as on a component page), or, with `window: true`, a real window whose document is written in (srcdoc).
  */
-export function deviceStage(config: StageConfig, frameDocument?: FrameDocument): string {
+export function deviceStage(config: StageConfig, options: StageOptions = {}): string {
   const device = deviceOf(modelFor(config.device, config.models?.[config.device]), config.landscape);
   const label = deviceLabel(config.title, device);
-  const content = frameContent(config.content);
-  if (!content) throw new Error(`No device stage content named ${config.content}`);
+  const content = options.markup === undefined ? frameContent(config.content) : null;
+  if (options.markup === undefined && !content) throw new Error(`No device stage content named ${config.content}`);
   const params = new URLSearchParams(config.params ?? {});
-  const page = config.window === true && frameDocument ? frameDocument(config.content, params) : null;
+  const page = config.window === true && content && options.frameDocument ? options.frameDocument(config.content, params) : null;
+  const module = options.module ?? content?.module;
   const query = params.toString();
   const address = `/frame/${encodeURIComponent(config.content)}/${query ? `?${query}` : ''}`;
   const frame = (source: string) => `<iframe class="device-stage__window" ${source} title="${escape(label)}" width="${device.width}" height="${device.height}"></iframe>`;
-  const screen = config.window === 'near' ? frame(`src="${escape(address)}" loading="lazy"`)
+  const screen = config.window === 'near' && content ? frame(`src="${escape(address)}" loading="lazy"`)
     : page ? frame(`srcdoc="${escape(page)}"`)
     // The screen is the app's root: catalog.js defines its elements when it nears the screen, as on a component page.
-    : `<div class="device-stage__window device-stage__screen catalog-visual catalog-visual--${content.module}" role="region" aria-label="${escape(label)}">${drawn(content, params)}</div>`;
+    : `<div class="device-stage__window device-stage__screen${module ? ` catalog-visual catalog-visual--${module}` : ''}" role="region" aria-label="${escape(label)}">${options.markup ?? drawn(content!, params)}</div>`;
   return `<figure class="device-stage${config.still ? ' device-stage--still' : ''}" data-device-stage="${escape(JSON.stringify(config))}"${config.height ? ` style="--stage-height:${config.height}px"` : ''}>`
     // A still stage is not handled: no focus, no name of its own; its screen is named.
     + (config.still ? '<div class="device-stage__viewport">'
@@ -113,15 +122,15 @@ export const DEVICE_STAGE = { name: 'Device stage', description: 'Show content o
  * camera that frames a part, and the same content in a real window. Each section is a heading of On this page. */
 export function deviceStageOverview(frameDocument: FrameDocument): { html: string; toc: { id: string; title: string }[] } {
   const sections: [id: string, title: string, text: string, stage: string][] = [
-    ['every-device', 'Every device', 'The inbox is drawn by the server at the device\'s size. On a phone the scaffold shows one pane and the navigation bar; on a tablet, the navigation rail; on a desktop, both panes and the expanded rail. Choose the kind, its model, or turn it: the screen changes size, and the app follows its window size class.',
-      deviceStage({ content: 'inbox', title: 'Inbox', devices: ['phone', 'tablet', 'desktop'], device: 'phone', height: 640 })],
+    ['every-device', 'Every device', 'The inbox is drawn by the server at the device\'s size. On a phone the scaffold shows one pane and the navigation bar; on a tablet, the navigation rail; on a desktop, both panes and the expanded rail. Choose the kind, its model, or turn it: the screen changes size, and the app follows its window size class. With no device, the app is alone on the stage, at the stage\'s own size.',
+      deviceStage({ content: 'inbox', title: 'Inbox', devices: ['phone', 'tablet', 'desktop', 'none'], device: 'phone', height: 640 })],
     ['turned', 'Turned', 'An iPhone 17 turned sideways is 874 px wide, so expanded: the scaffold shows the list and the message side by side, with the navigation rail.',
       deviceStage({ content: 'inbox', title: 'Inbox', devices: ['phone', 'tablet'], device: 'phone', models: { phone: 'iphone-17' }, landscape: true, height: 560 })],
     ['a-part', 'A part of the device', 'A camera can frame a part of the device: here the phone\'s lower half, its navigation bar near the stage\'s edge. The rest of the phone runs off the stage; its frame is never cut.',
       deviceStage({ content: 'inbox', title: 'Inbox', devices: ['phone', 'tablet'], device: 'phone', height: 420,
         cameras: { phone: { zoom: 0.8, at: [0.5, 1], on: [0.5, 0.96] }, tablet: { zoom: 0.5, at: [0, 1], on: [0.04, 0.96] } } })],
     ['in-a-window', 'In a real window', 'The same inbox in a real window, for content that reads the window itself, as a dialog does for its full-screen layout on a phone. Further down a page, as here, the window loads as the stage nears the screen.',
-      deviceStage({ content: 'inbox', title: 'Inbox', window: 'near', devices: ['phone', 'tablet', 'desktop'], device: 'phone', height: 640 }, frameDocument)],
+      deviceStage({ content: 'inbox', title: 'Inbox', window: 'near', devices: ['phone', 'tablet', 'desktop'], device: 'phone', height: 640 }, { frameDocument })],
   ];
   return {
     html: sections.map(([id, title, text, stage]) => `<h2 id="${id}">${title}</h2>\n<p>${escape(text)}</p>\n${stage}`).join('\n'),

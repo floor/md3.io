@@ -6,8 +6,10 @@
 // device's frame. Shared by the server (the first paint) and the client (the camera, the device switch).
 
 /** The kinds of device a stage offers, each a group of models, and the bar over their windows: a phone's and a
- * tablet's status bar, a desktop's browser title bar. */
+ * tablet's status bar, a desktop's browser title bar. No device is the content alone on the stage, at the stage's size,
+ * as a playground shows a component. */
 export const KINDS = {
+  none: { label: 'No device', icon: 'category', model: 'none', status: 0 },
   phone: { label: 'Phone', icon: 'smartphone', model: 'pixel-10-pro', status: 32 },
   tablet: { label: 'Tablet', icon: 'tablet', model: 'ipad-pro-11', status: 28 },
   desktop: { label: 'Desktop', icon: 'desktopWindows', model: 'window-1440', status: 36 },
@@ -28,6 +30,7 @@ const FRAMES = {
   ipad: { bezel: 16, radius: 34 },
   tab: { bezel: 14, radius: 28 },
   window: { bezel: 1, radius: 12 },
+  none: { bezel: 0, radius: 0 },
 } as const satisfies Record<string, Frame>;
 
 /**
@@ -41,8 +44,10 @@ const FRAMES = {
  *   (https://support.apple.com/en-us/122241), iPad Pro 11-inch (M5) 2420 by 1668 (https://support.apple.com/en-us/125406).
  * - The Galaxy Tab S9: Playwright's size, which for a tablet is its whole screen (640 by 1024 at its scale of 2.5).
  * - A desktop: common browser windows.
+ * - No device: no size of its own; the stage's.
  */
 export const MODELS = {
+  none: { kind: 'none', label: 'No device', width: 0, height: 0, frame: FRAMES.none },
   'iphone-se': { kind: 'phone', group: 'iPhone', label: 'iPhone SE', width: 375, height: 667, frame: FRAMES.home },
   'iphone-13-mini': { kind: 'phone', group: 'iPhone', label: 'iPhone 13 mini', width: 375, height: 812, frame: FRAMES.notch },
   'iphone-17': { kind: 'phone', group: 'iPhone', label: 'iPhone 17', width: 402, height: 874, frame: FRAMES.island },
@@ -68,8 +73,8 @@ export const modelsOf = (kind: DeviceKind): ModelId[] => (Object.keys(MODELS) as
 /** The model a stage shows for a kind: its configuration's, if of that kind, or the kind's own. */
 export const modelFor = (kind: DeviceKind, chosen?: string): ModelId =>
   (isModel(chosen) && MODELS[chosen].kind === kind ? chosen : KINDS[kind].model);
-/** Phones and tablets turn; a desktop's window does not. */
-export const turns = (kind: DeviceKind): boolean => kind !== 'desktop';
+/** Phones and tablets turn; a desktop's window does not, nor the content alone. */
+export const turns = (kind: DeviceKind): boolean => kind === 'phone' || kind === 'tablet';
 
 /** A device as drawn: a model, turned or not. Its window is what its app gets; the bar is over it, the bezel around. */
 export type Device = {
@@ -109,18 +114,21 @@ export const sizeClass = (width: number): string => SIZE_CLASSES.reduce<string>(
 /** The device's size and class as the controls write them, "402 × 874 · Compact"; a desktop's class alone, its
  * window named by its size. */
 export const deviceSummary = (device: Device, size = sizeClass(device.width)): string =>
-  (device.kind === 'desktop' ? size : `${device.screen.width} × ${device.screen.height} · ${size}`);
+  (device.kind === 'none' ? '' : device.kind === 'desktop' ? size : `${device.screen.width} × ${device.screen.height} · ${size}`);
 
-/** The stage's name for a device: "Inbox on iPhone 17, landscape", "Inbox on a 1440 × 900 window". */
-export const deviceLabel = (title: string, device: Device): string =>
+/** The stage's name for a device: "Inbox on iPhone 17, landscape", "Inbox on a 1440 × 900 window"; with no device,
+ * the content's own. */
+export const deviceLabel = (title: string, device: Device): string => device.kind === 'none' ? title :
   `${title} on ${device.kind === 'desktop' ? `a ${device.label} window` : device.label}${device.landscape ? ', landscape' : ''}`;
 
 /** The whole device as drawn: its window, the bar over it, and the bezel around both. */
 export const deviceSize = (device: Device): { width: number; height: number } =>
   ({ width: device.width + 2 * device.bezelX, height: device.height + device.status + 2 * device.bezelY });
 
-/** The device's size and frame as custom properties: the stage's sheet draws the frame from them. */
+/** The device's size and frame as custom properties: the stage's sheet draws the frame from them. No device has
+ * none: the sheet gives it the stage's size. */
 export const deviceStyle = (device: Device): string => {
+  if (device.kind === 'none') return '';
   const size = deviceSize(device);
   return `--window-width:${device.width}px;--window-height:${device.height}px;--bezel-x:${device.bezelX}px;--bezel-y:${device.bezelY}px;--bar:${device.status}px;--radius:${device.radius}px;--screen-radius:${device.screenRadius}px;--device-width:${size.width}px;--device-height:${size.height}px`;
 };
@@ -131,7 +139,7 @@ export const deviceAttributes = (device: Device): Record<string, string | null> 
   'data-orientation': device.landscape ? 'landscape' : 'portrait',
   'data-cutout': device.landscape ? null : device.cutout,
   'data-home': device.home ? '' : null,
-  style: deviceStyle(device),
+  style: deviceStyle(device) || null,
 });
 
 /**
@@ -230,8 +238,11 @@ export function placeStage(figure: HTMLElement, view: typeof cameraView): void {
   const config = JSON.parse(figure.dataset.deviceStage || '{}');
   const device = figure.querySelector<HTMLElement>('.device-stage__device'), viewport = figure.querySelector<HTMLElement>('.device-stage__viewport');
   if (!device || !viewport) return;
-  const size = { width: parseFloat(device.style.getPropertyValue('--device-width')), height: parseFloat(device.style.getPropertyValue('--device-height')) };
-  const placed = view(size, (config.cameras || {})[config.device], { width: viewport.clientWidth, height: viewport.clientHeight });
+  const stage = { width: viewport.clientWidth, height: viewport.clientHeight };
+  const own = { width: parseFloat(device.style.getPropertyValue('--device-width')), height: parseFloat(device.style.getPropertyValue('--device-height')) };
+  // No device (no size of its own) is the stage's size, at its real size unless its camera says otherwise.
+  const size = own.width ? own : stage;
+  const placed = view(size, (config.cameras || {})[config.device] || (own.width ? undefined : { zoom: 1 }), stage);
   device.style.transform = `translate(${placed.x}px, ${placed.y}px) scale(${placed.zoom})`;
   const scale = figure.querySelector('.device-stage__scale');
   if (scale) scale.textContent = `${Math.round(placed.zoom * 100)}%`;

@@ -29,7 +29,8 @@ describe('device stage models', () => {
   });
   test('each kind has its models and its own default; a model of another kind is not taken', () => {
     for (const kind of Object.keys(KINDS) as (keyof typeof KINDS)[]) {
-      expect(modelsOf(kind).length).toBeGreaterThan(2);
+      // A device's kind offers a choice of models; no device, its one.
+      expect(modelsOf(kind).length).toBeGreaterThan(kind === 'none' ? 0 : 2);
       expect(MODELS[KINDS[kind].model].kind).toBe(kind);
     }
     expect(modelFor('phone', 'iphone-se')).toBe('iphone-se');
@@ -120,15 +121,32 @@ describe('device stage markup', () => {
     expect(desk.match(/<m-icon-button [^>]*data-turn[^>]*>/)?.[0]).toMatch(/ hidden(=""|\s|>)/);
   });
   test('a real window is a document of its own, written into the page', () => {
-    const html = deviceStage({ content: 'inbox', title: 'Inbox', window: true, devices: ['phone'], device: 'phone' }, () => '<!doctype html><p class="app">"hi"</p>');
+    const html = deviceStage({ content: 'inbox', title: 'Inbox', window: true, devices: ['phone'], device: 'phone' }, { frameDocument: () => '<!doctype html><p class="app">"hi"</p>' });
     expect(html).toContain('<iframe class="device-stage__window" srcdoc="&lt;!doctype html&gt;&lt;p class=&quot;app&quot;&gt;&quot;hi&quot;&lt;/p&gt;"');
     expect(html).toContain('width="427" height="920"');
     expect(html).not.toContain(' src=');
   });
   test('a real window further down loads its own address as it nears the screen', () => {
-    const html = deviceStage({ content: 'inbox', title: 'Inbox', window: 'near', devices: ['phone'], device: 'phone', params: { at: '2' } }, () => 'unused');
+    const html = deviceStage({ content: 'inbox', title: 'Inbox', window: 'near', devices: ['phone'], device: 'phone', params: { at: '2' } }, { frameDocument: () => 'unused' });
     expect(html).toContain('<iframe class="device-stage__window" src="/frame/inbox/?at=2" loading="lazy" title="Inbox on Pixel 10 Pro" width="427" height="920">');
     expect(html).not.toContain('srcdoc');
+  });
+  test('with no device, the content is alone on the stage, at the stage\'s size: no frame, no model, no turn', () => {
+    const none = deviceOf('none');
+    expect(none).toMatchObject({ kind: 'none', width: 0, height: 0, status: 0, bezelX: 0, bezelY: 0, radius: 0, screenRadius: 0, cutout: null });
+    expect(modelsOf('none')).toEqual(['none']);
+    expect(deviceStyle(none)).toBe('');
+    expect(deviceSummary(none)).toBe('');
+    const html = deviceStage({ content: 'dialog', title: 'Alarm sound dialog', devices: ['none', 'phone'], device: 'none' }, { markup: '<p class="drawn">A dialog</p>' });
+    expect(html).toContain('<div class="device-stage__device device-stage__device--none" data-orientation="portrait">');
+    // The caller's markup, in a screen named for the content, with no catalog module of its own (its page has one).
+    expect(html).toContain('<div class="device-stage__window device-stage__screen" role="region" aria-label="Alarm sound dialog"><p class="drawn">A dialog</p></div>');
+    expect(html).toContain('<m-button-group-item value="none"');
+    expect(html.match(/<m-button [^>]*class="device-stage__model"[^>]*>/)?.[0] ?? html.match(/<m-button class="device-stage__model"[^>]*>/)?.[0]).toMatch(/ hidden(=""|\s|>)/);
+    expect(html).toContain('<span class="device-stage__summary" hidden></span>');
+    expect(html.match(/<m-icon-button [^>]*data-turn[^>]*>/)?.[0]).toMatch(/ hidden(=""|\s|>)/);
+    // Its camera, with none given: the real size, in the middle of a stage of any size.
+    expect(cameraView({ width: 800, height: 400 }, { zoom: 1 }, { width: 800, height: 400 })).toEqual({ zoom: 1, x: 0, y: 0 });
   });
   test('the inbox is one scaffold whose navigation follows its size', () => {
     expect(frameContent('nothing')).toBeNull();

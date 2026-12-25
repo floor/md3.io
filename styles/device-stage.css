@@ -38,12 +38,19 @@
 }
 /* A screen drawn in the page (src/server/device-stage.ts): the app's root at the window's size, in the theme's own
    colours, not a card's stage (catalog.css, .catalog-visual). The app keeps its own pointer: no grab there. */
-.device-stage .device-stage__screen.catalog-visual {
+.device-stage .device-stage__screen {
   display: block; height: var(--window-height); padding: 0; gap: 0; overflow: hidden; cursor: auto;
   border-radius: 0;
   background: var(--mtrl-sys-color-surface); color: var(--mtrl-sys-color-on-surface); font-family: Roboto, system-ui, sans-serif;
 }
-.device-stage__screen > m-scaffold { display: block; height: 100%; }
+/* An app fills its window, with no device too, where a component sits in the stage's middle. */
+.device-stage__screen > m-scaffold { display: block; height: 100%; place-self: stretch; background: var(--mtrl-sys-color-surface); }
+/* No device: the content alone on the stage, as a playground shows a component; no frame, no bar, the stage's size,
+   the content in its middle on the stage's own background. */
+.device-stage__device--none { width: 100%; height: 100%; padding: 0; border-radius: 0; background: none; }
+.device-stage__device--none .device-stage__display { height: 100%; border-radius: 0; overflow: visible; }
+.device-stage__device--none .device-stage__bar { display: none; }
+.device-stage .device-stage__device--none .device-stage__window { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; width: 100%; height: 100%; overflow: visible; background: none; }
 /* A phone's and a tablet's status bar (catalog.ts, statusBar). */
 .device-stage__bar .catalog-frame__status { display: flex; justify-content: space-between; align-items: center; height: 100%; box-sizing: border-box; padding: 4px 28px 0; font: 500 14px/20px Roboto, system-ui, sans-serif; }
 .device-stage__bar .status-icons { height: 12px; width: auto; }

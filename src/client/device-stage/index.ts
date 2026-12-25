@@ -14,7 +14,7 @@ import createTooltip from 'material/components/tooltip';
 import { observeSize } from 'material/core/breakpoints';
 import {
   KINDS, MODELS, SIZE_CLASSES, cameraView, deviceAttributes, deviceLabel, deviceOf, deviceSize, deviceSummary, isKind, isModel, keepInView, modelFor, modelsOf,
-  placeStage, sizeClass, turns, viewOf, zoomAround, type Device, type DeviceKind, type ModelId, type StageConfig, type View,
+  placeStage, sizeClass, turns, zoomAround, type Device, type DeviceKind, type ModelId, type StageConfig, type View,
 } from '../../shared/device-stage';
 import { applyTheme } from '../theme/theme-sheets';
 
@@ -51,6 +51,9 @@ function mountStage(figure: HTMLElement): () => void {
   // Until the reader moves or zooms, the view is the camera's, and follows the stage's size.
   let own = false;
   const stage = () => ({ width: viewport.clientWidth, height: viewport.clientHeight });
+  // The device's whole size; no device is the stage's, at its real size unless its camera says otherwise.
+  const sizeOf = () => (current.kind === 'none' ? stage() : deviceSize(current));
+  const cameraOf = () => config.cameras?.[kind] ?? (kind === 'none' ? { zoom: 1 } : undefined);
 
   // The controls are the server's: the devices in material's connected button group (one chosen), then the camera's
   // icon buttons, zoom out, its scale (to the real size), zoom in and Fit, each named in material's plain tooltip.
@@ -115,10 +118,11 @@ function mountStage(figure: HTMLElement): () => void {
     scale.setAttribute('aria-label', `Zoom ${Math.round(view.zoom * 100)}%: real size`);
     figure.dataset.placed = '';
   };
-  const reset = () => { own = false; view = viewOf(current, config.cameras?.[kind], stage()); apply(); };
-  const fit = () => { own = true; view = viewOf(current, { zoom: 'fit' }, stage()); apply(); };
+  const reset = () => { own = false; view = cameraView(sizeOf(), cameraOf(), stage()); apply(); };
+  // Fit shows the whole device; the content alone, at its real size in the middle.
+  const fit = () => { own = true; view = cameraView(sizeOf(), { zoom: current.kind === 'none' ? 1 : 'fit' }, stage()); apply(); };
   // The reader's own view: moved or zoomed, the device keeps a part of itself on the stage.
-  const setOwnView = (next: View) => { own = true; view = keepInView(next, deviceSize(current), stage()); apply(); };
+  const setOwnView = (next: View) => { own = true; view = keepInView(next, sizeOf(), stage()); apply(); };
   const zoomTo = (factor: number, x = stage().width / 2, y = stage().height / 2) => setOwnView(zoomAround(view, factor, x, y));
   const move = (dx: number, dy: number) => setOwnView({ ...view, x: view.x + dx, y: view.y + dy });
 
@@ -135,6 +139,7 @@ function mountStage(figure: HTMLElement): () => void {
     viewport.setAttribute('aria-label', `${label}: drag the frame to move it, Ctrl and the wheel or a pinch to zoom`);
     modelButton.textContent = current.label;
     modelButton.setAttribute('aria-label', `Model: ${current.label}`);
+    modelButton.hidden = summary.hidden = kind === 'none';
     summary.textContent = deviceSummary(current);
     turn.hidden = !turns(kind);
     turn.toggleAttribute('selected', current.landscape);

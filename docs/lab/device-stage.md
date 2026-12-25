@@ -10,7 +10,7 @@ A device stage shows content on a phone, a tablet or a desktop, at the device's 
 
 ## Where it lives
 
-The device stage is part of md3.io for now, not of material-addons yet; its import will change when it moves there. The server draws a stage with `deviceStage(config)` in `src/server/device-stage.ts`. In the browser, `src/client/device-stage` takes over every `[data-device-stage]` figure. The model, the cameras and the sizes are in `src/shared/device-stage.ts`, shared by both.
+The device stage is part of md3.io for now, not of material-addons yet; its import will change when it moves there. The server draws a stage with `deviceStage(config, options?)` in `src/server/device-stage.ts`. In the browser, `src/client/device-stage` takes over every `[data-device-stage]` figure. The model, the cameras and the sizes are in `src/shared/device-stage.ts`, shared by both.
 
 ## Create a stage
 
@@ -34,14 +34,17 @@ The server draws the whole stage before the first paint: the device's frame, its
 | --- | --- | --- | --- |
 | `content` | `string` | (required) | The content to show, by name: `inbox`, `trips` or `feed`. |
 | `title` | `string` | (required) | Names the stage with its device: "Inbox on iPhone 17". |
-| `devices` | `('phone' \| 'tablet' \| 'desktop')[]` | (required) | The kinds of device offered, in order. |
-| `device` | `'phone' \| 'tablet' \| 'desktop'` | (required) | The kind shown first. |
+| `devices` | `('phone' \| 'tablet' \| 'desktop' \| 'none')[]` | (required) | The kinds of device offered, in order; `none` is no device (see [No device](#no-device)). |
+| `device` | `'phone' \| 'tablet' \| 'desktop' \| 'none'` | (required) | The kind shown first. |
 | `models` | `{ phone?, tablet?, desktop? }` | each kind's own | The model each kind shows first, such as `{ phone: 'iphone-17' }`. |
 | `landscape` | `boolean` | `false` | Phones and tablets start turned. |
 | `cameras` | `{ phone?, tablet?, desktop? }` | `fit` | Where each kind's camera looks (see [Cameras](#cameras)). |
 | `window` | `boolean \| 'near'` | `false` | Draws the content in a real window (see [In the page or in a window](#in-the-page-or-in-a-window)). |
 | `params` | `Record<string, string>` | `{}` | Passed to the content. |
 | `height` | `number` | `600` | The stage's height in CSS pixels. |
+| `still` | `boolean` | `false` | Shown, not handled, as in a page's header: no controls, no drag or zoom; the camera places the device as the stage resizes. |
+
+The second argument holds what a configuration cannot, as JSON: `frameDocument`, the document of a real window (`window: true`), and `markup`, content the caller has drawn (a playground's figure, its elements already rendered), shown in place of a named content, in the page. With `markup`, `module` names the catalog module that brings it to life, when the page does not already.
 
 ## Devices and models
 
@@ -70,6 +73,10 @@ Each kind has its models; the reader chooses one in the stage's menu, and the st
 Playwright's sizes are those of its device list, the one its emulation uses. Apple's resolutions are read on its Tech Specs pages, at 2 pixels to the CSS pixel. Each kind starts on its own model unless the configuration names another: the Pixel 10 Pro, the iPad Pro 11-inch and the 1440 × 900 window.
 
 The frames are drawn, not measured: one per family, with its corners and its camera's cutout (an island, a notch or a punch hole), and the iPhone SE's chins and home button. Turned, a phone leaves its cutout out, as it would sit at a side, in the app's way.
+
+### No device
+
+`none` shows the content alone on the stage, as a playground shows a component: no frame, no bar, no model, no turn. The content is the stage's size, at its real size in the stage's middle unless its camera says otherwise; Fit brings it back there. An app fills it and paints its window, and its size class is the stage's; a component sits in the middle, on the stage's background.
 
 ## Window size classes
 
