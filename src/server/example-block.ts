@@ -180,6 +180,19 @@ function vanillaSlotted(block: ExampleBlock, config: Record<string, unknown>, va
 }
 
 /** The Vanilla code: the factory, its handlers, the element placed, and the actions. */
+/** The components material/styles leaves out: each ships its stylesheet on its own (material/styles/scaffold). */
+export const ownStyles = ['listbox', 'scaffold', 'segmented-button'];
+
+/** Vanilla code with the stylesheets it needs beside material/styles. The other frameworks' components bring theirs. */
+export function withOwnStyles(code: string): string {
+  const missing = ownStyles.filter(name => code.includes(`from 'material/components/${name}';`) && !code.includes(`'material/styles/${name}'`));
+  if (!missing.length) return code;
+  // After material's imports, which come first in the generated code.
+  const last = [...code.matchAll(/^import .* from 'material[^']*';\n/gm)].at(-1)!;
+  const at = last.index + last[0].length;
+  return `${code.slice(0, at)}${missing.map(name => `import 'material/styles/${name}';\n`).join('')}${code.slice(at)}`;
+}
+
 export function vanillaCode(block: ExampleBlock): string {
   const { factory, variable } = factoryOf(block.slug);
   const trigger = vanillaTrigger(block);
@@ -202,7 +215,7 @@ export function vanillaCode(block: ExampleBlock): string {
   const actions = block.actions.map(action => `\nfunction ${action.name}() {\n${action.steps.map(step => `  ${statement(step)}\n`).join('')}}\n`).join('');
   // Inline styles the element needs, as the playground's Vanilla code gives it: the carousel's height
   const styles = Object.entries(elementMeta(block.slug)?.style ?? {}).map(([name, value]) => `${variable}.element.style.${camel(name)} = '${value}';\n`).join('');
-  return `${imports}\n\n${trigger.code}const ${variable} = ${factory}(${config});\n${slotted.code}${styles}${handlers}document.body.append(${variable}.element);\n${actions}`;
+  return withOwnStyles(`${imports}\n\n${trigger.code}const ${variable} = ${factory}(${config});\n${slotted.code}${styles}${handlers}document.body.append(${variable}.element);\n${actions}`);
 }
 
 export interface ExampleCode {

@@ -12,7 +12,7 @@ import { statusBar } from './catalog';
 import { shapeClip, type MaterialShapeName } from 'material/core/shapes';
 import { highlightCode } from './content';
 import { FRAMEWORKS, type ElementMeta, type Framework } from '../shared/frameworks';
-import { exampleCode } from './example-block';
+import { exampleCode, withOwnStyles } from './example-block';
 import { elementMeta } from './elements-meta';
 import { components } from '../shared/components';
 import { MENU_PROPERTIES, MENU_SPLIT, MENU_TRIGGERS, type MenuScene } from '../shared/content/menu-properties';
@@ -197,7 +197,7 @@ const codesOf = (page: string, value: { config?: Record<string, unknown>; vanill
   if (generated.vanilla) generated.vanilla = nameIcons(generated.vanilla);
   // A screen's own HTML (authored-html.ts) is its real markup, children and all.
   const own = value.html ? { ...generated, html: value.html } : generated;
-  const written = value.vanilla ? { ...own, vanilla: value.vanilla } : own;
+  const written = value.vanilla ? { ...own, vanilla: withOwnStyles(value.vanilla) } : own;
   // A screen written out whole in each framework (a scaffold's tree) replaces the code made from its config.
   return value.frameworks ? { ...written, ...value.frameworks } : written;
 };
@@ -850,7 +850,7 @@ const figureIn = (slug: string, name: string, stage: PlaygroundStageSpec | undef
 /** A staged figure's block opens its stage's controls with its settings button; a still stage has none. */
 const stagedAs = (stage: PlaygroundStageSpec | undefined) => (stage ? stage.still ? 'still' as const : 'settings' as const : undefined);
 /** Every figure of a component with its code's element, for the check that they are the same (test/playground.test.ts). */
-export function figuresOf(slug: string): { at: string; slug: string; markup: string; html: string; preview?: PlaygroundValueSpec['preview'] }[] {
+export function figuresOf(slug: string): { at: string; slug: string; markup: string; html: string; vanilla: string; preview?: PlaygroundValueSpec['preview'] }[] {
   const file = resolve(OVERVIEW, `${slug}.json`);
   if (!existsSync(file)) return [];
   const spec = JSON.parse(readFileSync(file, 'utf8')) as PlaygroundPageSpec;
@@ -859,7 +859,7 @@ export function figuresOf(slug: string): { at: string; slug: string; markup: str
     const made = makeValue(slug, value);
     const config = made.config || value.config ? { ...value.config, ...made.config, ...value.config } : undefined;
     const codes = codesOf(slug, { config, vanilla: value.vanilla ?? made.vanilla, html: made.html, frameworks: made.frameworks, slug: made.slug, after: made.after, items: made.items, parent: made.parent });
-    return { at, slug: made.slug ?? slug, markup: made.markup, html: codes.html ?? '', preview: value.preview };
+    return { at, slug: made.slug ?? slug, markup: made.markup, html: codes.html ?? '', vanilla: codes.vanilla ?? '', preview: value.preview };
   });
 }
 /** A component's playground groups from its JSON, validated; a template it names must exist. */
