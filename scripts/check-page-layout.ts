@@ -78,8 +78,8 @@ const LEAD_ROOM = 6;
  * misses fail here, on every machine, rather than on one of them. Only the text narrows: its size follows the tile's
  * width (site.css, cqi), and would shrink with it.
  */
-export async function checkLeadRoom(page: Page, label: string) {
-  const tight = await page.evaluate(room => {
+async function tightLead(page: Page) {
+  return page.evaluate(room => {
     const tile = document.querySelector<HTMLElement>('main .page-hero__text');
     const lead = tile?.querySelector('p');
     if (!tile || !lead) return null;
@@ -95,7 +95,6 @@ export async function checkLeadRoom(page: Page, label: string) {
       if (style === null) lead.removeAttribute('style'); else lead.setAttribute('style', style);
     }
   }, LEAD_ROOM);
-  assert.equal(tight, null, `${label}: the header's text is within ${LEAD_ROOM}px of another line; shorten it`);
 }
 
 async function checkChrome(page: Page, destinations: string[], width: number, label: string) {
@@ -210,6 +209,8 @@ export async function checkPageLayout(browser: Browser, base: string, output: st
   // Hidden sections (src/shared/visibility.ts) have no navigation entry.
   const destinations = ['/get-started/', '/core/', '/styles/', '/components/', ...(addonsPublic ? ['/addons/'] : []), ...(blogPublic ? ['/blog/'] : [])];
   const measurements: { viewport: typeof viewports[number]; path: string; cold: Geometry; settled: Geometry; delayed: { fonts: number; scripts: number } }[] = [];
+  // Every header near another line, reported together at the end.
+  const tight: string[] = [];
   const context = await browser.newContext({ hasTouch: true, reducedMotion: 'reduce', deviceScaleFactor: 1 });
   try {
     for (const [index, viewport] of viewports.entries()) {
@@ -259,7 +260,8 @@ export async function checkPageLayout(browser: Browser, base: string, output: st
           const headingPosition = (heading: Box | null) => (entry.name === 'privacy' || entry.name === 'credits') && heading
             ? { ...heading, x: heading.x + heading.width / 2 }
             : heading;
-          await checkLeadRoom(page, label);
+          const lead = await tightLead(page);
+          if (lead) tight.push(`${label}: ${lead}`);
           stableBox(headingPosition(cold.heading), headingPosition(settled.heading), ['x', 'y'], 8, `${label} heading`);
           assert.deepEqual(cold.frames.map(frame => frame.key), settled.frames.map(frame => frame.key), `${label}: frame identity`);
           for (const [index, frame] of cold.frames.entries()) {
@@ -306,6 +308,7 @@ export async function checkPageLayout(browser: Browser, base: string, output: st
       }
     }
     await writeFile(`${captures}/geometry.json`, JSON.stringify(measurements, null, 2) + '\n');
+    assert.deepEqual(tight, [], `These headers' texts are within ${LEAD_ROOM}px of another line; shorten them`);
   } finally {
     await context.close();
   }
