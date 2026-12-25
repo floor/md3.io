@@ -20,7 +20,8 @@
 .device-stage__device {
   position: absolute; inset: 0 auto auto 0; display: flex; flex-direction: column; box-sizing: border-box;
   width: var(--device-width); height: var(--device-height); padding: var(--bezel-y) var(--bezel-x); border-radius: var(--radius);
-  background: color-mix(in srgb, var(--mtrl-sys-color-outline) 70%, transparent); transform-origin: 0 0;
+  /* Opaque: the same over a header's art as on a plain stage. */
+  background: color-mix(in srgb, var(--mtrl-sys-color-outline) 70%, var(--mtrl-sys-color-surface)); transform-origin: 0 0;
   /* Hidden until the camera has placed it (data-placed), so it never shows at another place first. */
   visibility: hidden;
 }
@@ -95,7 +96,7 @@
 .device-stage__menu, .device-stage__menu * { padding: revert-layer; margin: revert-layer; }
 /* A narrow stage (a row of two in a playground) keeps the model and leaves its size, which its menu gives. */
 .device-stage { container-type: inline-size; }
-@container (width < 480px) { .device-stage__summary { display: none; } }
+@container (width < 600px) { .device-stage__summary { display: none; } }
 .device-stage__summary {
   color: var(--mtrl-sys-color-on-surface-variant); font: 400 12px/16px Roboto, system-ui, sans-serif;
   font-variant-numeric: tabular-nums; white-space: nowrap;

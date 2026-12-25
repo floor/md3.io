@@ -13,7 +13,7 @@ import createMenu from 'material/components/menu';
 import createTooltip from 'material/components/tooltip';
 import { observeSize } from 'material/core/breakpoints';
 import {
-  KINDS, MODELS, SIZE_CLASSES, cameraView, deviceAttributes, deviceLabel, deviceOf, deviceSize, deviceSummary, isKind, isModel, keepInView, modelFor, modelsOf,
+  KINDS, MODELS, SIZE_CLASSES, cameraFor, cameraView, deviceAttributes, deviceLabel, deviceOf, deviceSize, deviceSummary, isKind, isModel, keepInView, modelFor, modelsOf,
   placeStage, sizeClass, turns, zoomAround, type Device, type DeviceKind, type ModelId, type StageConfig, type View,
 } from '../../shared/device-stage';
 import { applyTheme } from '../theme/theme-sheets';
@@ -59,7 +59,6 @@ function mountStage(figure: HTMLElement): () => void {
   const stage = () => ({ width: viewport.clientWidth, height: viewport.clientHeight });
   // The device's whole size; no device is the stage's, at its real size unless its camera says otherwise.
   const sizeOf = () => (current.kind === 'none' ? stage() : deviceSize(current));
-  const cameraOf = () => config.cameras?.[kind] ?? (kind === 'none' ? { zoom: 1 } : undefined);
 
   // The controls are the server's: the devices in material's connected button group (one chosen), then the camera's
   // icon buttons, zoom out, its scale (to the real size), zoom in and Fit, each named in material's plain tooltip.
@@ -130,7 +129,7 @@ function mountStage(figure: HTMLElement): () => void {
     scale.setAttribute('aria-label', `Zoom ${Math.round(view.zoom * 100)}%: real size`);
     figure.dataset.placed = '';
   };
-  const reset = () => { own = false; view = cameraView(sizeOf(), cameraOf(), stage()); apply(); };
+  const reset = () => { own = false; view = cameraView(sizeOf(), cameraFor(config, current), stage()); apply(); };
   // Fit shows the whole device; the content alone, at its real size in the middle.
   const fit = () => { own = true; view = cameraView(sizeOf(), { zoom: current.kind === 'none' ? 1 : 'fit' }, stage()); apply(); };
   // The reader's own view: moved or zoomed, the device keeps a part of itself on the stage.

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { FIT_MARGIN, KEEP_IN_VIEW, KINDS, MODELS, ZOOM_MAX, ZOOM_MIN, cameraView, deviceOf, deviceSize, deviceStyle, deviceSummary, fitZoom, keepInView, modelFor, modelsOf, sizeClass, viewOf, zoomAround } from '../src/shared/device-stage';
+import { FIT_MARGIN, KEEP_IN_VIEW, KINDS, MODELS, ZOOM_MAX, ZOOM_MIN, cameraFor, cameraView, deviceOf, deviceSize, deviceStyle, deviceSummary, fitZoom, keepInView, modelFor, modelsOf, sizeClass, viewOf, zoomAround } from '../src/shared/device-stage';
 import { STAGE_PLACE, deviceStage, frameBody, frameContent } from '../src/server/device-stage';
 import { showsDeviceStage } from '../src/shared/visibility';
 
@@ -62,6 +62,20 @@ describe('device stage camera', () => {
     expect(cameraView(size, { zoom: 99 }, { width: 10, height: 10 }).zoom).toBe(ZOOM_MAX);
     expect(cameraView(size, { zoom: 0 }, { width: 10, height: 10 }).zoom).toBe(ZOOM_MIN);
     expect(cameraView(size, { zoom: 'fit' }, { width: 1000, height: 100 + 2 * FIT_MARGIN }).zoom).toBeCloseTo(1);
+  });
+
+  test("a camera is for the stage's own orientation: a device turned from it is shown whole", () => {
+    const phone = { zoom: 0.7 }, desktop = { zoom: 0.5 }, cameras = { phone, desktop };
+    const upright = deviceOf('pixel-10-pro'), turned = deviceOf('pixel-10-pro', true);
+    expect(cameraFor({ cameras }, upright)).toBe(phone);
+    expect(cameraFor({ cameras }, turned)).toBeUndefined();
+    expect(cameraFor({ cameras, landscape: true }, turned)).toBe(phone);
+    expect(cameraFor({ cameras, landscape: true }, upright)).toBeUndefined();
+    // A desktop does not turn: its camera holds on either stage.
+    const screen = deviceOf(modelFor('desktop'));
+    expect(cameraFor({ cameras }, screen)).toBe(desktop);
+    expect(cameraFor({ cameras, landscape: true }, screen)).toBe(desktop);
+    expect(cameraFor({}, deviceOf('none'))).toEqual({ zoom: 1 });
   });
   test('a device moved or zoomed away keeps a part of itself on the stage', () => {
     const size = { width: 400, height: 800 };
