@@ -4,6 +4,11 @@
    scene from its overview card stands on them, the tile's own size, with no surface of its
    own: the waves are its background. */
 .component-hero__visual { position: relative; display: grid; min-height: 280px; border-radius: 28px; overflow: hidden; }
+/* On a small screen: the date picker whole, its Cancel and OK too; the time picker with its alarm's days. */
+@media (max-width: 839px) {
+  .component-hero__visual:has(.catalog-visual--datepicker) { min-height: 480px; }
+  .component-hero__visual:has(.catalog-visual--timepicker) { min-height: 420px; }
+}
 .component-hero__visual > .mtrl-pattern { position: absolute; inset: 0; min-height: 0; border-radius: 0; }
 /* The scene keeps the card's layout and is scaled whole to the tile (site-content.ts sets
    the sizes; without it, the card's size, centred). Scaled, not zoomed: zoom misplaces the
@@ -323,8 +328,6 @@
 .property-note__text .property-note__title { font-size: 24px; line-height: 32px; }
 .property-app--snack > .property-surface { position: absolute; inset: auto 0 16px; display: block; }
 .catalog-visual:is(.catalog-visual--timepicker, .catalog-visual--datepicker).playground .property-picker { zoom: 1; }
-/* The header's scroll time picker, larger: it is small in the stage at its own size. */
-.component-hero__visual .catalog-visual--timepicker.playground .property-picker { zoom: 1.5; }
 .property-summary { margin: 0 -16px; }
 .property-summary m-list { display: block; }
 .property-divider m-list, .property-scene--divided m-list { display: block; }
@@ -473,6 +476,12 @@
    the pointer through once it is closed. */
 .catalog-visual .property-app.property-dialog-screen > .property-surface { position: absolute !important; inset: 0; display: block !important; height: auto !important; z-index: 10; zoom: 1; }
 .property-dialog-screen.is-dialog-closed > .property-surface { pointer-events: none; }
+/* The apps around the pickers (src/server/picker-screens.ts). The alarm's picker arrives with its script: its place is kept. */
+.property-alarm { display: grid; gap: 16px; justify-items: center; padding: 16px 16px 8px; }
+.property-alarm__time { display: grid; place-items: center; min-height: 152px; }
+.property-alarm__rings, .md .property-alarm__rings { margin: 0; font: 400 16px/24px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-alarm m-button-group { width: 100%; }
+.property-stay__photo { display: block; width: 100%; height: auto; aspect-ratio: 2; object-fit: cover; }
 .property-dialog-screen__fab { position: absolute; inset-block-end: 16px; inset-inline-end: 16px; }
 .catalog-visual--dialog.property-note__stage { height: auto; padding: 32px 16px 0; display: grid; place-items: end center; overflow: hidden; }
 /* A list in a flex row shrinks to its content (material, being fixed): fill the box. */

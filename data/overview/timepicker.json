@@ -3,23 +3,56 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "name": "scroll time picker",
+    "name": "alarm's time picker",
     "content": {
-      "template": "picker",
+      "template": "picker-app",
+      "app": "alarm",
       "type": "scroll",
       "inline": true,
       "value": "07:00"
+    },
+    "stage": {
+      "devices": [
+        "phone"
+      ],
+      "device": "phone",
+      "still": true,
+      "cameras": {
+        "phone": {
+          "zoom": 0.8,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.1
+          ]
+        }
+      }
     }
   },
   "glance": {
     "label": "glance",
     "background": "none",
-    "name": "time entry",
+    "name": "alarms' time picker",
     "content": {
-      "template": "picker",
+      "template": "picker-app",
+      "app": "alarms",
       "title": "Select time",
-      "type": "input",
-      "value": "11:00"
+      "type": "scroll",
+      "value": "07:00"
+    },
+    "stage": {
+      "devices": [
+        "phone",
+        "tablet"
+      ],
+      "device": "phone",
+      "height": 600,
+      "models": {
+        "tablet": "ipad-mini"
+      }
     }
   },
   "groups": [

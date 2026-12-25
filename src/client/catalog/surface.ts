@@ -8,6 +8,9 @@ registerStyles({
     + ':host .catalog-tooltip{display:flex;flex-direction:column;align-items:center}'
     + '.catalog-picker dialog{position:static;display:block;margin:0;inset:auto;transform:none;max-height:none}'
     + '.catalog-picker>.mtrl-datepicker{display:contents}'
+    // Over an app in a device: the picker's own scrim, which a dialog out of the top layer does not draw.
+    + '.catalog-picker--app{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;background:color-mix(in srgb,var(--mtrl-sys-color-scrim) 32%,transparent)}'
+    + '.catalog-picker--app[hidden]{display:none}'
     // An inline time picker has no dialog: its surface is the part shown.
     + '.catalog-picker>*>:not(dialog):not(:has(dialog)):not([part=inline]){display:none}',
 });
@@ -48,6 +51,15 @@ interface InPlacePicker extends ElementComponent {
   on: (event: 'open' | 'close', listener: () => void) => unknown;
 }
 
+// In place, not in the top layer. The library locks scrolling on the dialog's document,
+// so this one answers with a spare body and the page itself is never locked.
+const keepInPlace = (root: HTMLElement) => {
+  for (const dialog of root.querySelectorAll('dialog')) {
+    dialog.showModal = () => dialog.setAttribute('open', '');
+    Object.defineProperty(dialog, 'ownerDocument', { value: unlockableDocument });
+  }
+};
+
 /**
  * A picker shown open in its card, live, instead of over the page: its dialog opens in
  * place rather than in the top layer. It is inert while opening, so it cannot take
@@ -66,12 +78,7 @@ export function inPlace(build: () => InPlacePicker): ElementComponent {
     picker = next;
     element.inert = true;
     element.replaceChildren(next.element);
-    // In place, not in the top layer. The library locks scrolling on the dialog's document,
-    // so this one answers with a spare body and the page itself is never locked.
-    for (const dialog of next.element.querySelectorAll('dialog')) {
-      dialog.showModal = () => dialog.setAttribute('open', '');
-      Object.defineProperty(dialog, 'ownerDocument', { value: unlockableDocument });
-    }
+    keepInPlace(next.element);
     const overflow = document.body.style.overflow;
     let settled = false;
     const settle = () => {
@@ -91,6 +98,64 @@ export function inPlace(build: () => InPlacePicker): ElementComponent {
     if (!active) return;
     if (element.isConnected) mount();
     else requestAnimationFrame(whenConnected);
+  };
+  queueMicrotask(whenConnected);
+  return { element, destroy: () => { active = false; picker?.destroy(); picker = undefined; } } as ElementComponent;
+}
+
+/** What a picker over an app gives it (picker-app.ts): a time, or a date and a range's end. */
+export interface Picked { value: string | Date; end?: Date | null }
+export const PICK = 'catalog-pick', PICKER_OPEN = 'catalog-picker-open';
+
+/** The app around a figure hears what its picker gives. */
+export const tellApp = (element: HTMLElement, detail: Picked): void => {
+  const root = element.getRootNode();
+  if (root instanceof ShadowRoot) root.host.dispatchEvent(new CustomEvent<Picked>(PICK, { detail }));
+};
+
+/**
+ * A picker over the app that opens it, in a device: open when the page loads, and again when the app asks, with the value
+ * the app gives. Closed, it leaves the app alone, and the focus goes back to what opened it.
+ */
+export function overApp(build: (value?: string) => InPlacePicker & { close: () => unknown }): ElementComponent {
+  const element = document.createElement('div');
+  element.className = 'catalog-picker catalog-picker--app';
+  let picker: ReturnType<typeof build> | undefined, active = true;
+  const host = () => (element.getRootNode() as ShadowRoot).host as HTMLElement | undefined;
+  const closed = (shown: boolean) => {
+    element.hidden = shown;
+    host()?.closest('.property-dialog-screen')?.classList.toggle('is-dialog-closed', shown);
+  };
+  const show = (value?: string, asked = false) => {
+    if (!active) return;
+    // The app's own list or button, which a picker's dialog, out of the top layer, does not remember.
+    const root = host()?.getRootNode() as Document | ShadowRoot | undefined, opener = asked ? root?.activeElement as HTMLElement | null : null;
+    picker?.destroy();
+    const next = picker = build(value);
+    closed(false);
+    // It opens with the page: that must not take the focus, nor scroll to it.
+    element.inert = !asked;
+    element.replaceChildren(next.element);
+    keepInPlace(next.element);
+    const overflow = document.body.style.overflow;
+    next.on('open', () => {
+      document.body.style.overflow = overflow;
+      if (!asked) requestAnimationFrame(() => requestAnimationFrame(() => { element.inert = false; }));
+    });
+    next.on('close', () => {
+      if (picker !== next) return;
+      const inside = element.contains((element.getRootNode() as ShadowRoot).activeElement);
+      closed(true);
+      if (inside || asked) opener?.focus({ preventScroll: true });
+    });
+    next.open();
+  };
+  element.addEventListener('click', event => { if (event.target === element) picker?.close(); });
+  const whenConnected = () => {
+    if (!active) return;
+    if (!element.isConnected) { requestAnimationFrame(whenConnected); return; }
+    host()?.addEventListener(PICKER_OPEN, event => show((event as CustomEvent<string | undefined>).detail, true));
+    show();
   };
   queueMicrotask(whenConnected);
   return { element, destroy: () => { active = false; picker?.destroy(); picker = undefined; } } as ElementComponent;

@@ -29,6 +29,7 @@ import { deviceStage } from './device-stage';
 import { scaffoldScreen, type ScaffoldScreen } from './scaffold-screens';
 import { INFO_CODE, SETTINGS_CODE, infoApp, settingsApp, mapApp, PHOTO_CODE, photoApp, PLACE_CODE, SHARE_CODE, shareApp, SONG_CODE, songApp, staysApp, staysCode } from './sheet-screens';
 import { alarmApp, alarmsApp } from './alarm-screens';
+import { PICKER_APPS } from './picker-screens';
 import { appBar as smallBar, appScreen } from './app-screen';
 import { MODELS, modelFor } from '../shared/device-stage';
 import { badgedApp, chatsApp, type Chat } from './chat-screens';
@@ -681,6 +682,9 @@ ${scaffoldCode(title, downloadsBar, ['choice.element', '...Object.values(lists).
   'tooltip-corner': (slug, settings) => { const { template: _, ...config } = withIcons(settings); return { config, markup: `<div class="property-corner property-corner--tooltip"><div class="property-corner__screen playground__tooltip-screen">${statusBar}${figureOf(slug, config, { in: 'corner' })}</div></div>` }; },
   // A picker, open in place (src/client/catalog/timepicker.ts, datepicker.ts).
   picker: (slug, { template: _, opener: __, ...options }) => ({ config: { ...options, open: true }, markup: `<md3-catalog-${slug}-figure class="property-picker" config="${escape(JSON.stringify(options))}"></md3-catalog-${slug}-figure>` }),
+  // A picker in the app that uses it (picker-screens.ts).
+  'picker-app': (slug, { template: _, app, inStage: __, ...options }) => ({ config: { ...options, open: true },
+    markup: PICKER_APPS[app as keyof typeof PICKER_APPS](figureOf(slug, options, { in: 'app' }).replace(' class=', ` data-picker="${escape(String(options.value))}" class=`)) }),
   // An inbox and a saved photo, with what their snackbars say (message-screens.ts).
   'mail-snackbar': (slug, { template: _, inStage: __, ...config }) => ({ config, markup: inboxApp(figureOf(slug, config)) }),
   'photo-snackbar': (slug, { template: _, inStage: __, ...config }) => ({ config, markup: savedPhotoApp(figureOf(slug, config)) }),
@@ -818,10 +822,12 @@ ${scaffoldCode(title, downloadsBar, ['choice.element', '...Object.values(lists).
 };
 
 const OVERVIEW = resolve(import.meta.dir, '../../data/overview');
-/** A day ahead in the JSON (`{day+7}`), written when the page is served: the figure and its code have the same one. */
-const withDays = (html: string): string => html.replace(/\{day\+(\d+)\}/g, (_, days: string) => {
+/** A day ahead in the JSON (`{day+7}`), written when the page is served: the figure and its code have the same one. An app's
+    own text has it as people read it (`{short+7}`, Jan 1). */
+const withDays = (html: string): string => html.replace(/\{(day|short)\+(\d+)\}/g, (_, form: string, days: string) => {
   const day = new Date();
   day.setDate(day.getDate() + Number(days));
+  if (form === 'short') return day.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
   return `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, '0')}-${String(day.getDate()).padStart(2, '0')}`;
 });
 /** A value's figure and what its code is written from: the same options, save those its `preview` sets apart (schema.ts). */
@@ -1095,14 +1101,14 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Scroll fields in the page, a dial in a dialog, and a toggle to type the time instead.</li>'
       + '<li>12-hour or 24-hour, with seconds where they matter; the value is 24-hour either way.</li>'
       + '<li>Upright, or on its side with the dial beside the time.</li></ul>',
-    caption: 'A time typed rather than scrolled or dialled.', kind: 'timepicker',
+    caption: 'A clock\'s alarms. Press one to change its time, or the plus to add another.', kind: 'timepicker',
   },
   datepicker: {
     points: '<ul><li>A date, or a start and an end.</li>'
       + '<li>Docked under its field, in a dialog, or in a dialog opened on date entry.</li>'
       + '<li>The calendar opens on the days, the months or the years.</li>'
       + '<li>The arrow keys move through the calendar; Escape closes it.</li></ul>',
-    caption: 'A date typed in a dialog, with the calendar a press away.', kind: 'datepicker',
+    caption: 'A birthday typed in a dialog, with the calendar a press away.', kind: 'datepicker',
   },
   tooltip: {
     points: '<ul><li>A short label or a few lines of context for a button or another element.</li>'
