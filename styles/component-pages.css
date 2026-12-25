@@ -370,8 +370,6 @@
 .property-app__scroller { overflow-y: auto; }
 .property-app__scroller > m-list { box-sizing: border-box; padding: 8px 16px 24px; }
 .device-stage__display:has(.property-app--barred.is-scrolled), .device-stage__display:has(.property-app--barred.is-scrolled) > .device-stage__bar { background: var(--mtrl-sys-color-surface-container); }
-/* A drawer along the scaffold's side is as tall as its window, as a page gives it beside its lists. */
-.property-app--scaffold > m-scaffold > m-navigation-drawer { height: 100%; }
 .property-app--bar { display: flex; flex-direction: column; }
 .property-app--bar > m-list { flex: 1; min-height: 0; overflow: hidden; }
 .property-app--bar > m-navigation-bar { flex: none; }
