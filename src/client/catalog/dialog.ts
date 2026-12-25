@@ -76,10 +76,17 @@ const dialogSurface = (config: DialogConfig = {}, sized = false) => {
   };
   let wired = false;
   const wire = () => {
-    const row = screen()?.querySelector<HTMLButtonElement>('.property-dialog-screen__open');
-    if (wired || !row) return;
+    const opener = screen()?.querySelector<HTMLElement>('[data-opens-dialog]');
+    if (wired || !opener) return;
     wired = true;
-    row.addEventListener('click', () => { if (screen()?.classList.contains('is-dialog-closed')) open(); });
+    const reopen = () => { if (screen()?.classList.contains('is-dialog-closed')) open(); };
+    const list = opener.closest('m-list');
+    if (!list) return opener.addEventListener('click', reopen);
+    // A row of settings acts; it is not a choice that stays.
+    list.addEventListener('activate', event => {
+      (list as HTMLElement & { value: string | null }).value = null;
+      if ((event as CustomEvent<{ value: string }>).detail?.value === opener.getAttribute('value')) reopen();
+    });
   };
   const open = () => {
     if (!active) return;
@@ -99,8 +106,7 @@ const dialogSurface = (config: DialogConfig = {}, sized = false) => {
       buttons: buttons.map((button, index) => index < buttons.length - 1 ? button : { ...button, onClick: () => {
         if (!radios()) return;
         chosen = radios()?.value ?? null;
-        const shown = screen()?.querySelector('[data-alarm-sound]');
-        if (config.scene && shown) shown.textContent = labelOf(chosen);
+        if (config.scene) screen()?.querySelector('m-list-item[data-opens-dialog]')?.setAttribute('supporting-text', labelOf(chosen));
       } }),
     } as never);
     const radios = () => dialog.getContentElement()?.querySelector<HTMLElement & { value: string | null }>('m-radios');
@@ -116,7 +122,8 @@ const dialogSurface = (config: DialogConfig = {}, sized = false) => {
       const hadFocus = !!shell && shell.contains(document.activeElement);
       shell?.classList.add('is-dialog-closed');
       // Focus goes back to what opened it, as a dialog returns it.
-      if (hadFocus) shell?.querySelector<HTMLElement>('.property-dialog-screen__open')?.focus({ preventScroll: true });
+      const opener = hadFocus ? shell?.querySelector<HTMLElement>('[data-opens-dialog]') : undefined;
+      (opener?.closest<HTMLElement>('m-list') ?? opener)?.focus({ preventScroll: true });
     });
     dialog.open();
     current = { destroy: () => { cardRadios?.destroy(); dialog.destroy(); } };
@@ -128,7 +135,11 @@ const dialogSurface = (config: DialogConfig = {}, sized = false) => {
 };
 
 const styles = ['progress', 'button', 'icon-button', 'divider', 'dialog', 'radios', 'text-field', 'select', 'catalog-dialog', SETTLE_STYLES];
-export const define = (): void => {
+export const define = (visual?: Element): void => {
+  // The app under the dialog, on material's scaffold.
+  if (visual?.querySelector('m-scaffold')) void import('./scaffold').then(scene => scene.define());
+  if (visual?.querySelector('m-app-bar')) void import('./app-bar').then(scene => scene.define());
+  if (visual?.querySelector('m-list')) void import('./list').then(scene => scene.define());
   // The glance's alarm screen has a switch (Snooze); the dialog's content, radios.
   defineSwitch();
   defineRadios();

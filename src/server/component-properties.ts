@@ -29,6 +29,7 @@ import { validatePlaygroundPage, type PlaygroundPageSpec, type PlaygroundStageSp
 import { deviceStage } from './device-stage';
 import { scaffoldScreen, type ScaffoldScreen } from './scaffold-screens';
 import { INFO_CODE, SETTINGS_CODE, infoApp, settingsApp, mapApp, PHOTO_CODE, photoApp, PLACE_CODE, SHARE_CODE, shareApp, SONG_CODE, songApp, staysApp, staysCode } from './sheet-screens';
+import { alarmApp, alarmsApp } from './alarm-screens';
 import { appScreen } from './app-screen';
 import { inboxApp, messageApp, noteApp, savedPhotoApp } from './message-screens';
 import { SEARCH_APPS, searchApp } from './search-screens';
@@ -397,27 +398,6 @@ const elementsOf = (slug: string, settings: Record<string, unknown>) => (setting
 // setting that applies at once (https://m3.material.io/components/switch/guidelines). Heights are Compose's:
 // a 64dp small app bar, a 72dp two-line item.
 // Framed, in the site's drawn phone with its status bar; bare, the screen of a device stage, which draws both.
-const dialogScreen = (framed: boolean, modifier: string, body: string) => (framed
-  ? `<div class="property-device property-device--dialog"><div class="property-device__screen property-dialog-screen${modifier}">${statusBar}${body}</div></div>`
-  : `<div class="property-dialog-screen${modifier}">${body}</div>`);
-const alarmScreen = (config: Record<string, unknown>, framed = true) => dialogScreen(framed, '',
-      `<div class="alarm-bar"><span class="alarm-bar__back" aria-hidden="true">${symbols.arrowBack}</span><h3>Alarm</h3></div>`
-      + '<ul class="alarm-list">'
-      + `<li><span class="alarm-list__icon" aria-hidden="true">${symbols.schedule}</span><span class="alarm-list__text"><strong>Time</strong><span>7:00 AM</span></span></li>`
-      + `<li><span class="alarm-list__icon" aria-hidden="true">${symbols.calendarToday}</span><span class="alarm-list__text"><strong>Repeat</strong><span>Weekdays</span></span></li>`
-      // The row reopens the dialog once it is closed (src/client/catalog/dialog.ts), and shows the sound OK chose.
-      + `<li><button type="button" class="alarm-list__row property-dialog-screen__open" aria-haspopup="dialog"><span class="alarm-list__icon" aria-hidden="true">${symbols.musicNote}</span><span class="alarm-list__text"><strong>Alarm sound</strong><span data-alarm-sound>None</span></span></button></li>`
-      + `<li><span class="alarm-list__icon" aria-hidden="true">${symbols.snooze}</span><span class="alarm-list__text"><strong>Snooze</strong><span>10 minutes</span></span>${m('switch', { checked: true, 'aria-label': 'Snooze' })}</li>`
-      // The dialog's own overlay is the scrim, so it fades in and out with material's transitions.
-      + `</ul>${figureOf('dialog', config, { in: 'alarm' })}`);
-// The full-screen dialog's screen: the clock's alarms, and the FAB that opens a new one.
-const alarmsScreen = (config: Record<string, unknown>, framed = true) => dialogScreen(framed, ' property-dialog-screen--full',
-      '<div class="alarm-bar alarm-bar--top"><h3>Alarms</h3></div>'
-      + '<ul class="alarm-list">'
-      + `<li><span class="alarm-list__icon" aria-hidden="true">${symbols.alarm}</span><span class="alarm-list__text"><strong>7:00 AM</strong><span>Weekdays</span></span>${m('switch', { checked: true, 'aria-label': '7:00 AM' })}</li>`
-      + `<li><span class="alarm-list__icon" aria-hidden="true">${symbols.alarm}</span><span class="alarm-list__text"><strong>9:30 AM</strong><span>Weekends</span></span>${m('switch', { 'aria-label': '9:30 AM' })}</li>`
-      + `</ul>${m('fab', { icon: symbols.add, 'aria-label': 'New alarm', 'aria-haspopup': 'dialog', class: 'alarm-fab property-dialog-screen__open' })}`
-      + `${figureOf('dialog', config, { in: 'alarm' })}`);
 /** A sheet as its code writes it, around the figure's own content. The block follows its open attribute (playground). */
 const sheetElement = (slug: string, options: Record<string, unknown>, content: string) => {
   const open = /^<m-[^>]*>/.exec(elementOf(slug, { ...options, content: '<p></p>' }).markup)![0];
@@ -676,9 +656,9 @@ document.body.append(screen);
   'mail-snackbar': (slug, { template: _, inStage: __, ...config }) => ({ config, markup: inboxApp(figureOf(slug, config)) }),
   'photo-snackbar': (slug, { template: _, inStage: __, ...config }) => ({ config, markup: savedPhotoApp(figureOf(slug, config)) }),
   // A clock's alarm settings, the dialog over them.
-  // In a device stage (`inStage`, makeValue), the screen alone: the stage draws the phone.
-  'alarm-screen': (_, settings) => { const made = alarmDialog(settings.option as Record<string, unknown>); return { markup: alarmScreen(made.config, !settings.inStage), ...made }; },
-  'new-alarm-screen': (_, settings) => { const made = newAlarmDialog(); return { markup: alarmsScreen(made.config, !settings.inStage), ...made }; },
+  // The screen alone: the stage draws the phone.
+  'alarm-screen': (_, settings) => { const made = alarmDialog(settings.option as Record<string, unknown>); return { markup: alarmApp(figureOf('dialog', made.config, { in: 'alarm' })), ...made }; },
+  'new-alarm-screen': () => { const made = newAlarmDialog(); return { markup: alarmsApp(figureOf('dialog', made.config, { in: 'alarm' })), ...made }; },
   'scaffold-screen': (_, settings) => scaffoldScreen(settings as ScaffoldScreen),
   // A control at its width.
   field: (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-${slug}${settings.direction === 'horizontal' ? ` property-${slug}--row` : settings.orientation === 'vertical' ? ` property-${slug}--vertical` : ''}">${markup}</div>` }; },

@@ -3,7 +3,7 @@
 // code writes it, so the code stays what the figure shows (the owner, 2026-11-28).
 import { symbols } from '../shared/icons';
 import { m } from '../shared/markup';
-import { appScreen } from './app-screen';
+import { appBar, appScreen } from './app-screen';
 import { detailsOf, hoursOf, PLACE_ACTIONS, PLACES, placeSheet, ratingOf, type Place } from '../shared/town-places';
 import { TOWN, townCredit, townMap } from './town-map';
 import { STAY_FILTERS, STAYS, STAYS_CHOSEN, staysCount, stayShown } from '../shared/stays';
@@ -14,8 +14,7 @@ const photo = (id: number, width: number, height: number, alt = '') => `<img src
 const app = (name: string, page: string, modal: boolean, sheet: string, top = '') =>
   `<div class="property-app property-app--scaffold property-app--sheet property-app--${name}">${appScreen({ top, main: page })}${modal ? '<div class="property-sheet-scrim" data-playground-scrim aria-hidden="true"></div>' : ''}${sheet}</div>`;
 
-const bar = (headline: string, leading: readonly [keyof typeof symbols, string], action?: readonly [keyof typeof symbols, string]) => m('app-bar', { slot: 'top', type: 'small', headline, 'no-scroll': true },
-  m('icon-button', { slot: 'leading', icon: symbols[leading[0]], 'aria-label': leading[1] }) + (action ? m('icon-button', { slot: 'trailing', icon: symbols[action[0]], 'aria-label': action[1], 'data-catalog-open': 'side-sheet' }) : ''));
+const opensSheet = { 'data-catalog-open': 'side-sheet' };
 
 // Rome's map (town-map.ts) and the invented restaurants found on it: a marker brings its restaurant into the sheet, and the
 // chips leave the ones that fit (src/client/catalog/bottom-sheet.ts).
@@ -41,7 +40,7 @@ export const songApp = (modal: boolean, sheet: (content: string) => string) => a
   `<div class="property-song">${photo(1016, 480, 480, 'The album Northern line')}<p class="property-song__title">Northbound</p><p>Ada Vale · Northern line</p>${m('progress', { value: 38, 'aria-label': 'Northbound, 1:26 of 3:46' })}<div class="property-song__controls">`
   + `${m('icon-button', { icon: symbols.skipPrevious, 'aria-label': 'Previous' })}${m('icon-button', { variant: 'filled', size: 'm', icon: symbols.pause, 'aria-label': 'Pause' })}${m('icon-button', { icon: symbols.skipNext, 'aria-label': 'Next' })}${m('icon-button', { icon: symbols.moreVert, 'aria-label': 'Song actions', 'data-catalog-open': 'bottom-sheet' })}</div></div>`,
   modal, sheet(m('list', { 'aria-label': 'Song', selection: 'none', class: 'property-sheet-list' }, m('list-item', { headline: 'Northbound', 'supporting-text': 'Ada Vale', 'leading-image': 'https://picsum.photos/id/1016/112/112', 'trailing-text': '3:46' }))
-    + m('divider', { class: 'property-sheet-divider' }) + actionList('Song actions', SONG_ACTIONS)), bar('Now playing', ['arrowBack', 'Back']));
+    + m('divider', { class: 'property-sheet-divider' }) + actionList('Song actions', SONG_ACTIONS)), appBar('Now playing', ['arrowBack', 'Back']));
 
 // A photo open in a gallery, and what can be done with it.
 const photoPage = (id: number, alt: string) => `<div class="property-photo-page">${photo(id, 800, 960, alt)}<div class="property-photo-page__bar">${m('icon-button', { icon: symbols.arrowBack, 'aria-label': 'Back' })}<span></span>${m('icon-button', { icon: symbols.heart, 'aria-label': 'Favorite' })}${m('icon-button', { icon: symbols.moreVert, 'aria-label': 'Photo actions', 'data-catalog-open': 'bottom-sheet' })}</div></div>`;
@@ -71,7 +70,7 @@ const shownFirst = STAYS.filter(stay => stayShown(stay, STAYS_CHOSEN)).length;
 const staysFilters = (modal: boolean) => `<div class="property-stays__filters" data-stays-filters>${STAY_FILTERS.map(({ title, options }) => `<div role="group" aria-label="${title}"><p class="property-sheet-label">${title}</p>${options.map(option => m('checkbox', { value: option, checked: STAYS_CHOSEN.includes(option) }, option)).join('')}</div>`).join(m('divider'))}`
   + `<div class="property-stays__actions">${modal ? m('button', { variant: 'filled', 'data-stays-show': true }, `Show ${shownFirst} places`) : ''}${m('button', { variant: 'text', 'data-stays-clear': true }, 'Clear all')}</div></div>`;
 export const staysCode = (modal: boolean) => `<div>${STAY_FILTERS.map(({ title, options }) => `<p>${title}</p>${options.map(option => `<m-checkbox value="${option}"${STAYS_CHOSEN.includes(option) ? ' checked=""' : ''}>${option}</m-checkbox>`).join('')}`).join('<m-divider></m-divider>')}${modal ? `<m-button variant="filled">Show ${shownFirst} places</m-button>` : ''}<m-button variant="text">Clear all</m-button></div>`;
-export const staysApp = (modal: boolean, list: boolean, sheet: (content: string) => string) => app(`stays ${modal ? 'property-app--modal' : 'property-app--beside'}`, staysPage(list ? stayList : stayCards), modal, sheet(staysFilters(modal)), bar('Stays', ['arrowBack', 'Back'], ['filterList', 'Filters']));
+export const staysApp = (modal: boolean, list: boolean, sheet: (content: string) => string) => app(`stays ${modal ? 'property-app--modal' : 'property-app--beside'}`, staysPage(list ? stayList : stayCards), modal, sheet(staysFilters(modal)), appBar('Stays', ['arrowBack', 'Back'], [['filterList', 'Filters', opensSheet]]));
 
 // A photo and its information, in a sheet beside it: its caption, which the photo's bar follows as it is typed, and the
 // albums it is in, each ticked or not.
@@ -89,4 +88,4 @@ const MAILS: [string, string, string, string][] = [['Ada Vale', 'Pre-sale ticket
 const DENSITIES = ['Default', 'Comfortable', 'Compact'];
 const settingsSheet = `<div class="property-side-content" data-mail-settings><p class="property-sheet-label">Density</p>${m('radios', { value: 'default', 'aria-label': 'Density' }, DENSITIES.map(name => m('radio', { value: name.toLowerCase() }, name)).join(''))}${m('divider')}<p class="property-sheet-label">Inbox</p>${m('checkbox', { value: 'times', checked: true }, 'Show times')}</div>`;
 export const SETTINGS_CODE = `<div><p>Density</p><m-radios value="default" aria-label="Density">${DENSITIES.map(name => `<m-radio value="${name.toLowerCase()}">${name}</m-radio>`).join('')}</m-radios><m-divider></m-divider><p>Inbox</p><m-checkbox value="times" checked="">Show times</m-checkbox></div>`;
-export const settingsApp = (sheet: (content: string) => string) => app('mail property-app--beside', `<div class="property-stays"><p class="property-stays__count">${MAILS.length} messages</p>${m('list', { 'aria-label': 'Messages', variant: 'segmented', tone: 'surface-container', class: 'property-mail__list' }, MAILS.map(([from, about, initials, time]) => m('list-item', { headline: from, 'supporting-text': about, 'leading-avatar': initials, 'trailing-text': time })).join(''))}</div>`, false, sheet(settingsSheet), bar('Inbox', ['menu', 'Open navigation'], ['settings', 'Settings']));
+export const settingsApp = (sheet: (content: string) => string) => app('mail property-app--beside', `<div class="property-stays"><p class="property-stays__count">${MAILS.length} messages</p>${m('list', { 'aria-label': 'Messages', variant: 'segmented', tone: 'surface-container', class: 'property-mail__list' }, MAILS.map(([from, about, initials, time]) => m('list-item', { headline: from, 'supporting-text': about, 'leading-avatar': initials, 'trailing-text': time })).join(''))}</div>`, false, sheet(settingsSheet), appBar('Inbox', ['menu', 'Open navigation'], [['settings', 'Settings', opensSheet]]));

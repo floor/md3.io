@@ -493,45 +493,12 @@
 .device-stage__display, .device-stage__bar { transition: background-color 200ms; }
 /* The dialog sections: drawn at 70%, so the three sizes read side by side with the page. */
 .catalog-visual--dialog.property-stage .property-surface { zoom: 0.7; }
-/* The dialog's glance: a phone with a clock's alarm settings, dimmed, the dialog over them. */
-.property-dialog-screen { position: relative; background: var(--mtrl-sys-color-surface); }
-.property-device__screen.property-dialog-screen > * { height: auto; }
-.property-dialog-screen h3, .md .property-dialog-screen h3 { margin: 16px 24px 8px; font-size: 28px; font-weight: 400; }
-.property-dialog-screen .property-phone__list { margin: 0; padding: 0 24px; }
-.property-dialog-screen__scrim { position: absolute !important; inset: 0; height: auto !important; background: color-mix(in srgb, var(--mtrl-sys-color-scrim, #000) 32%, transparent); }
-.property-dialog-screen > .property-surface { position: absolute !important; inset: 0; display: grid !important; place-items: center; height: auto !important; zoom: 0.85; }
-.catalog-visual--dialog.property-note__stage { height: auto; padding: 32px 16px 0; display: grid; place-items: end center; overflow: hidden; }
-.property-dialog-screen > .property-surface { display: grid !important; place-items: center; zoom: 0.8; top: 80px !important; }
-/* The glance's alarm screen, after M3's layout (component-properties.ts cites the pages): a small top app bar,
-   two-line list items with leading icons and no dividers, and a switch. */
-.property-dialog-screen .alarm-bar { display: flex; align-items: center; gap: 4px; height: 64px; padding: 0 4px; flex: none; }
-.property-dialog-screen .alarm-bar__back { display: grid; place-items: center; width: 48px; height: 48px; color: var(--mtrl-sys-color-on-surface); }
-.property-dialog-screen .alarm-bar__back svg, .property-dialog-screen .alarm-list__icon svg { width: 24px; height: 24px; fill: currentColor; }
-.property-dialog-screen .alarm-bar h3, .md .property-dialog-screen .alarm-bar h3 { margin: 0; font-size: 22px; line-height: 28px; font-weight: 400; color: var(--mtrl-sys-color-on-surface); }
-.property-dialog-screen .alarm-list { list-style: none; margin: 0; padding: 0; }
-.property-dialog-screen .alarm-bar--top { padding: 0 16px; }
-.property-dialog-screen .alarm-fab { position: absolute; inset-block: auto 16px; inset-inline: auto 16px; }
-/* The full-screen dialog fills the screen: its status bar stays on top, over the dialog's container. */
-.property-device__screen.property-dialog-screen--full > .catalog-frame__status { position: relative; z-index: 11; }
-/* The dialog's overlay has its own z-index: the figure keeps it in one layer, over the screen's switches and FAB
-   and under the status bar. */
-.property-dialog-screen--full > .property-surface { z-index: 10; }
-.md .property-dialog-screen .alarm-list li { margin: 0; }
-.property-dialog-screen .alarm-list li { display: flex; align-items: center; gap: 16px; min-height: 72px; padding-block: 8px; padding-inline: 16px 24px; box-sizing: border-box; }
-.property-dialog-screen .alarm-list li:has(> .alarm-list__row) { padding: 0; }
-.property-dialog-screen .alarm-list__row { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 16px; width: 100%; min-height: 72px; padding-block: 8px; padding-inline: 16px 24px; cursor: pointer; }
-.property-dialog-screen .alarm-list__icon { display: grid; flex: none; color: var(--mtrl-sys-color-on-surface-variant); }
-.property-dialog-screen .alarm-list__text { display: grid; flex: 1; min-width: 0; }
-.property-dialog-screen .alarm-list__text strong { font-size: 16px; line-height: 24px; font-weight: 400; color: var(--mtrl-sys-color-on-surface); }
-.property-dialog-screen .alarm-list__text > span { font-size: 14px; line-height: 20px; color: var(--mtrl-sys-color-on-surface-variant); }
-.property-dialog-screen .alarm-list m-switch { flex: none; }
-.property-dialog-screen > md3-catalog-dialog-figure.property-surface { top: 0 !important; zoom: 1; display: block !important; }
-/* Closed, the dialog's overlay has faded out: the screen under it takes the pointer again. */
+/* The dialog over its app (src/server/alarm-screens.ts): it fills the screen, above the app's switches and FAB, and lets
+   the pointer through once it is closed. */
+.catalog-visual .property-app.property-dialog-screen > .property-surface { position: absolute !important; inset: 0; display: block !important; height: auto !important; z-index: 10; zoom: 1; }
 .property-dialog-screen.is-dialog-closed > .property-surface { pointer-events: none; }
-.alarm-list__row:hover { background: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 8%, transparent); }
-.alarm-list__row:active { background: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 10%, transparent); }
-.alarm-list__row:focus-visible { outline: 2px solid var(--mtrl-sys-color-secondary); outline-offset: -2px; }
-.property-device__screen.property-dialog-screen > .catalog-frame__status { display: flex; justify-content: space-between; align-items: center; padding: 14px 24px 0; }
+.property-dialog-screen__fab { position: absolute; inset-block-end: 16px; inset-inline-end: 16px; }
+.catalog-visual--dialog.property-note__stage { height: auto; padding: 32px 16px 0; display: grid; place-items: end center; overflow: hidden; }
 /* A list in a flex row shrinks to its content (material, being fixed): fill the box. */
 .property-list m-list { width: 100%; }
 /* The button family's glance scenes: a card on the stage, its context and the component. */
@@ -897,18 +864,13 @@
 /* A phone's frame is a real compact window (the owner, 2026-12-24): 412 x 892 CSS pixels below its status bar, its
    components at their own size. The whole frame is zoomed to its place (and further by fit.ts where the block is
    narrower or shorter); nothing in it is cropped or shrunk on its own. */
-.property-device:is(.property-device--dialog, .property-device--scaffold.property-device--phone) {
+.property-device--scaffold.property-device--phone {
   --device-border: 8px; --device-status: 28px;
   width: calc(412px + 2 * var(--device-border)); height: calc(892px + var(--device-status) + 2 * var(--device-border));
   border-width: var(--device-border); border-style: solid; border-radius: 48px;
 }
 .property-device--scaffold.property-device--phone { --device-border: 12px; --device-status: 34px; }
-.property-device--dialog,
-.catalog-visual--dialog.playground .property-device--dialog,
-.catalog-visual--dialog.property-note__stage .property-device--dialog { --device-zoom: 0.55; zoom: var(--device-zoom); }
 .catalog-visual--dialog.property-note__stage { place-items: center; padding: 32px 16px; }
-.property-dialog-screen > .property-surface,
-.catalog-visual--dialog.playground .property-dialog-screen > .property-surface { zoom: 1; top: 0 !important; }
 /* A status bar lays itself out wherever its frame is shown (a post does not load catalog.css): time first, icons last. */
 .property-device__screen > .catalog-frame__status { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 500; }
 .property-device__screen > .catalog-frame__status .status-icons { height: 12px; width: auto; }

@@ -55,7 +55,6 @@
 .device-stage .device-stage__device--none .device-stage__window { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; width: 100%; height: 100%; overflow: visible; background: none; }
 /* A catalog figure's screen at its real size, its status bar the stage's, above it (src/client/catalog/dialog.ts). */
 .device-stage__screen { --catalog-dialog-zoom: 1; --catalog-status-bar: 0px; }
-.device-stage__screen > .property-dialog-screen { height: 100%; }
 /* A playground's figure (src/client/playground/render.ts, staged): the stage fills its block, on the block's own
    background; a value's number stays beside it in a row, under it otherwise. */
 .catalog-visual.property-stage.playground.playground--staged { display: flex; align-items: stretch; padding: 0; }
