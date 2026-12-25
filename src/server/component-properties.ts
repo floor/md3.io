@@ -518,10 +518,11 @@ const showAll = createButton({ text: ${quoted(action)}, variant: 'text' });
       rows.map(([headline, supporting, trailing]) => m('list-item', { headline: headline!, 'supporting-text': supporting!, ...(trailing ? { 'trailing-text': trailing } : {}) })).join(''))).join('');
     const content = `<div class="property-app__lists">${shown}</div>`;
     // Material's scaffold holds the screen (the owner, 2026-11-30: for small pieces of UI too), drawn on the server: a bar
-    // at its bottom, and in a device stage a rail along its leading side.
-    const slot = frame === 'bar' ? 'bottom' : frame === 'side' && settings.inStage ? 'leading' : undefined;
-    if (slot) return { config, markup: `<div class="property-app property-app--scaffold" data-places>${renderScaffold({ layout: 'single-pane' }, `<div slot="main">${shown}</div>${markup.replace(`<m-${slug}`, `<m-${slug} slot="${slot}"`)}`, scaffoldStyles)}</div>` };
-    return { config, markup: `<div class="property-app property-app--${frame}" data-places>${frame === 'side' ? markup + content : m('app-bar', { headline: title!, 'no-scroll': true }, m('icon-button', { slot: 'leading', icon: symbols.arrowBack, 'aria-label': 'Back' })) + markup + content}</div>` };
+    // at its bottom, and in a device stage a rail or a drawer along its leading side, or tabs under its app bar.
+    const slot = frame === 'bar' ? 'bottom' : !settings.inStage ? undefined : frame === 'side' ? 'leading' : 'top';
+    const bar = (name?: string) => m('app-bar', { ...(name ? { slot: name } : {}), headline: title!, 'no-scroll': true }, m('icon-button', { slot: 'leading', icon: symbols.arrowBack, 'aria-label': 'Back' }));
+    if (slot) return { config, markup: `<div class="property-app property-app--scaffold" data-places>${renderScaffold({ layout: 'single-pane' }, `${frame === 'tabs' ? bar(slot) : ''}<div slot="main">${shown}</div>${markup.replace(`<m-${slug}`, `<m-${slug} slot="${slot}"`)}`, scaffoldStyles)}</div>` };
+    return { config, markup: `<div class="property-app property-app--${frame}" data-places>${frame === 'side' ? markup + content : bar() + markup + content}</div>` };
   },
   // A music app's downloads, as M3's segmented button figure: a title, the choice of what to show, and the list.
   // A phone's data usage, overall or today (as M3's figure): the amount used and its share of the limit, then the

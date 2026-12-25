@@ -3,10 +3,7 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": {
-      "name": "phone-top",
-      "height": 400
-    },
+    "layout": "stage",
     "name": "trip's tabs",
     "content": {
       "template": "places",
@@ -42,6 +39,31 @@
             "Lisbon to Geneva",
             "Mon 17 May, seat 9C",
             "19:40"
+          ],
+          [
+            "Cabin bag",
+            "8 kg, both ways",
+            "Included"
+          ],
+          [
+            "Checked bag",
+            "23 kg, both ways",
+            "€60"
+          ],
+          [
+            "Online check-in",
+            "Opens Thu 13 May",
+            "8:05"
+          ],
+          [
+            "Airport train",
+            "Red line to Saldanha",
+            "25 min"
+          ],
+          [
+            "Change or cancel",
+            "Until Wed 12 May",
+            "€35"
           ]
         ],
         "stays": [
@@ -53,6 +75,26 @@
           [
             "Late check-out",
             "Monday until 14:00",
+            "Free"
+          ],
+          [
+            "Breakfast",
+            "On the terrace, from 8:00",
+            "Included"
+          ],
+          [
+            "Check-in",
+            "Friday from 15:00",
+            "Code"
+          ],
+          [
+            "City tax",
+            "Paid at the desk",
+            "€12"
+          ],
+          [
+            "Luggage room",
+            "Open day and night",
             "Free"
           ]
         ],
@@ -71,8 +113,48 @@
             "Ristorante Lumen",
             "Dinner for two",
             "20:00"
+          ],
+          [
+            "Castle walk",
+            "Before the heat",
+            "Sunday"
+          ],
+          [
+            "Alfama market",
+            "Tuesday and Saturday",
+            "9:00"
+          ],
+          [
+            "Pastry class",
+            "Belém, two hours",
+            "15:00"
+          ],
+          [
+            "River ferry",
+            "To Cacilhas",
+            "18:10"
           ]
         ]
+      }
+    },
+    "stage": {
+      "devices": [
+        "phone"
+      ],
+      "device": "phone",
+      "still": true,
+      "cameras": {
+        "phone": {
+          "zoom": 0.8,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.1
+          ]
+        }
       }
     }
   },
@@ -123,6 +205,61 @@
             "Northern line",
             "Ada Vale",
             "2023"
+          ],
+          [
+            "Slow tide",
+            "Marlow",
+            "2025"
+          ],
+          [
+            "Paper streets",
+            "The Lindens",
+            "2022"
+          ],
+          [
+            "Quiet hours",
+            "Waterhouse",
+            "2024"
+          ],
+          [
+            "Field notes",
+            "Ada Vale",
+            "2021"
+          ],
+          [
+            "Late trains",
+            "Marlow",
+            "2023"
+          ],
+          [
+            "Winter garden",
+            "Waterhouse",
+            "2020"
+          ],
+          [
+            "Two rooms",
+            "The Lindens",
+            "2026"
+          ],
+          [
+            "Low light",
+            "Marlow",
+            "2021"
+          ],
+          [
+            "Homeward",
+            "Ada Vale",
+            "2019"
+          ],
+          [
+            "Salt and pine",
+            "Waterhouse",
+            "2018"
+          ],
+          [
+            "Long summer",
+            "The Lindens",
+            "2020"
           ]
         ],
         "songs": [
@@ -145,6 +282,61 @@
             "Small hours",
             "Waterhouse",
             "3:39"
+          ],
+          [
+            "Open window",
+            "The Lindens",
+            "4:12"
+          ],
+          [
+            "Northbound",
+            "Ada Vale",
+            "3:46"
+          ],
+          [
+            "Glass garden",
+            "Marlow",
+            "4:33"
+          ],
+          [
+            "First train",
+            "The Lindens",
+            "2:58"
+          ],
+          [
+            "Salt air",
+            "Marlow",
+            "3:31"
+          ],
+          [
+            "Lanterns",
+            "Waterhouse",
+            "4:05"
+          ],
+          [
+            "Half awake",
+            "Ada Vale",
+            "3:17"
+          ],
+          [
+            "Long way down",
+            "Marlow",
+            "5:22"
+          ],
+          [
+            "Small maps",
+            "Waterhouse",
+            "3:52"
+          ],
+          [
+            "Harbour lights",
+            "The Lindens",
+            "4:44"
+          ],
+          [
+            "Winter coat",
+            "Ada Vale",
+            "3:09"
           ]
         ],
         "artists": [
@@ -163,8 +355,85 @@
           [
             "Harbour lights",
             "2 albums"
+          ],
+          [
+            "Marlow",
+            "4 albums"
+          ],
+          [
+            "Nora Quill",
+            "1 album"
+          ],
+          [
+            "The Night Post",
+            "3 albums"
+          ],
+          [
+            "Isle of Pines",
+            "2 albums"
+          ],
+          [
+            "Juniper Road",
+            "6 albums"
+          ],
+          [
+            "Otto Lang",
+            "2 albums"
+          ],
+          [
+            "Paper Moon Trio",
+            "1 album"
+          ],
+          [
+            "Sol Arden",
+            "3 albums"
+          ],
+          [
+            "Tall Ships",
+            "5 albums"
+          ],
+          [
+            "Vera Lund",
+            "2 albums"
           ]
         ]
+      }
+    },
+    "stage": {
+      "devices": [
+        "phone",
+        "tablet"
+      ],
+      "device": "phone",
+      "height": 420,
+      "cameras": {
+        "phone": {
+          "zoom": 0.7,
+          "margin": 44,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.08
+          ]
+        },
+        "tablet": {
+          "zoom": 0.62,
+          "margin": 44,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.08
+          ]
+        }
+      },
+      "models": {
+        "tablet": "ipad-mini"
       }
     }
   },

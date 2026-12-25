@@ -364,6 +364,8 @@
 /* A scene in material's scaffold: its list goes edge to edge. */
 .property-app--scaffold > m-scaffold { display: block; height: 100%; --mtrl-scaffold-margin-leading: 0px; --mtrl-scaffold-margin-trailing: 0px; }
 .property-app--scaffold m-list { display: block; }
+/* A drawer along the scaffold's side is as tall as its window, as a page gives it beside its lists. */
+.property-app--scaffold > m-scaffold > m-navigation-drawer { height: 100%; }
 .property-app--bar { display: flex; flex-direction: column; }
 .property-app--bar > m-list { flex: 1; min-height: 0; overflow: hidden; }
 .property-app--bar > m-navigation-bar { flex: none; }
