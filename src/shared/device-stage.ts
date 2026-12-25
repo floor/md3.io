@@ -146,9 +146,10 @@ export const deviceAttributes = (device: Device): Record<string, string | null> 
  * Where the camera looks. `zoom` is the device's scale (1: its real size) or `fit`, the whole device in the stage.
  * The device's point `at` (fractions of its width and height) is put on the stage's point `on` (fractions of the
  * stage's): `{ zoom: 0.8, at: [0.5, 0], on: [0.5, 0.08] }` shows a phone's top from near the stage's top edge, its
- * bottom running off the stage.
+ * bottom running off the stage. `margin`: the least room, in CSS pixels, at each side of the device; a stage too narrow
+ * for it zooms out.
  */
-export type Camera = { zoom?: number | 'fit'; at?: readonly [number, number]; on?: readonly [number, number] };
+export type Camera = { zoom?: number | 'fit'; margin?: number; at?: readonly [number, number]; on?: readonly [number, number] };
 
 /**
  * A stage: its content, the devices offered and each one's camera. The content is drawn in the page, by the server,
@@ -201,8 +202,9 @@ export function fitZoom(device: Device, stage: { width: number; height: number }
  */
 export function cameraView(size: { width: number; height: number }, camera: Camera | undefined, stage: { width: number; height: number }): View {
   const clamp = (zoom: number) => Math.min(2, Math.max(0.1, zoom));
-  const zoom = camera?.zoom === undefined || camera.zoom === 'fit'
-    ? clamp(Math.min((stage.width - 48) / size.width, (stage.height - 48) / size.height)) : clamp(camera.zoom);
+  const wanted = camera?.zoom === undefined || camera.zoom === 'fit'
+    ? Math.min((stage.width - 48) / size.width, (stage.height - 48) / size.height) : camera.zoom;
+  const zoom = clamp(camera?.margin === undefined ? wanted : Math.min(wanted, (stage.width - 2 * camera.margin) / size.width));
   const [ax, ay] = camera?.at ?? [0.5, 0.5];
   const [ox, oy] = camera?.on ?? [0.5, 0.5];
   return { zoom, x: ox * stage.width - ax * size.width * zoom, y: oy * stage.height - ay * size.height * zoom };

@@ -84,9 +84,10 @@ export interface PlaygroundValue {
   /** Its figure is whole in the markup and fills the block (a pattern the server drew): shown at first paint, with
    *  nothing to fit or wait for (the owner, 2026-12-19: "the header takes no time to be displayed, not the playground"). */
   drawn?: boolean;
-  /** Its figure is a device stage (src/server/device-stage.ts): it fills the block and places its device itself; its
-   *  controls are the block's bottom row, so the block's buttons are at its top. */
-  staged?: boolean;
+  /** Its figure is a device stage (src/server/device-stage.ts): it fills the block and places its device itself.
+   *  `settings`: its controls fold away, and a button in the bottom corner, under the mode's, opens them (the owner,
+   *  2026-12-25); `still`: it has none. */
+  staged?: 'settings' | 'still';
 }
 
 export interface PlaygroundsOptions {
@@ -133,10 +134,11 @@ export function renderPlayground(options: PlaygroundsOptions, value: PlaygroundV
     ...(tools.options ?? []).map(option => [option.at ?? 'top-start', tool('option', option.icon, option.label,
       ` aria-pressed="false" data-playground-option="${escape(option.attribute)}" data-playground-target="m-${escape(options.slug)}"`)] as [PlaygroundCorner, string]),
   ];
-  // Each corner that holds a button, its buttons in order; over a stage, the bottom's at the top.
-  const corner = (at: PlaygroundCorner): PlaygroundCorner => (value.staged ? at.replace('bottom', 'top') as PlaygroundCorner : at);
+  // Under the mode's: a stage's corner is a column (device-stage.css).
+  if (value.staged === 'settings') placed.push(['bottom-start', tool('settings', 'settings', 'Show the settings', ' aria-expanded="false"')]);
+  // Each corner that holds a button, its buttons in order.
   const buttons = (['top-start', 'top-end', 'bottom-start', 'bottom-end'] as const)
-    .map(at => [at, placed.filter(([placedAt]) => corner(placedAt) === at).map(([, html]) => html).join('')] as const)
+    .map(at => [at, placed.filter(([placedAt]) => placedAt === at).map(([, html]) => html).join('')] as const)
     .filter(([, html]) => html)
     .map(([corner, html]) => `<div class="playground__corner playground__corner--${corner}">${html}</div>`).join('');
   const frameworks = (options.frameworks ?? []).filter(framework =>

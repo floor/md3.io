@@ -196,6 +196,22 @@ describe('device stage pages', () => {
   });
 });
 
+test("a camera's margin keeps room at each side: a narrow stage zooms out, a wide one keeps its zoom", () => {
+  const size = { width: 400, height: 900 }, camera = { zoom: 0.7, margin: 44 };
+  expect(cameraView(size, camera, { width: 600, height: 400 }).zoom).toBe(0.7);
+  expect(cameraView(size, camera, { width: 288, height: 400 }).zoom).toBeCloseTo(0.5);
+  expect(cameraView(size, { zoom: 0.7 }, { width: 288, height: 400 }).zoom).toBe(0.7);
+});
+
+test("a playground's stage starts with its controls folded, out of the keyboard's way; a page's own shows them", () => {
+  const config = { content: 'inbox', title: 'Inbox', devices: ['phone'], device: 'phone' } as const;
+  const folded = deviceStage({ ...config, devices: ['phone'] }, { markup: '<p>App</p>', folded: true });
+  expect(folded).toMatch(/<div class="device-stage__settings" data-playground-settings inert><div><div class="device-stage__controls">/);
+  const open = deviceStage({ ...config, devices: ['phone'] }, { markup: '<p>App</p>' });
+  expect(open).toContain('device-stage__controls');
+  expect(open).not.toContain('data-playground-settings');
+});
+
 test('the stage loads on its own, before the playgrounds that draw stages as they load', () => {
   // A process of its own: in this one, another test may have loaded the playgrounds already.
   const alone = Bun.spawnSync([process.execPath, '-e', "await import('./src/server/device-stage')"], { cwd: `${import.meta.dir}/..` });

@@ -83,8 +83,9 @@ const bar = `<div class="device-stage__bar" aria-hidden="true">${statusBar}<div 
  * How a stage is drawn, beyond its configuration: the document of its real window (`window: true`), or, in place of a
  * named content, markup the caller has drawn (a playground's figure, its elements already rendered) and the catalog
  * module that brings it to life, if the page does not already. Markup is drawn in the page, never in a window.
+ * `folded`: its controls start folded, for the settings button of the block around it (playground, withSettings).
  */
-export type StageOptions = { frameDocument?: FrameDocument; markup?: string; module?: string };
+export type StageOptions = { frameDocument?: FrameDocument; markup?: string; module?: string; folded?: boolean };
 
 /**
  * A stage as first painted, in the page's own response: the device in its frame, placed, its content drawn at the
@@ -113,7 +114,7 @@ export function deviceStage(config: StageConfig, options: StageOptions = {}): st
     // The display, the bar and the window, rounded as one: a corner is never taller than the bar under it.
     // No device alone has no bar to show.
     + `<div${attributes(deviceAttributes(device))}><div class="device-stage__display">${config.devices.some(kind => kind !== 'none') ? bar : ''}${screen}</div></div></div>`
-    + (config.still ? '' : controls(config, device))
+    + (config.still ? '' : options.folded ? `<div class="device-stage__settings" data-playground-settings inert><div>${controls(config, device)}</div></div>` : controls(config, device))
     + placeScript
     + '</figure>';
 }

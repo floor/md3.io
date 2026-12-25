@@ -1,7 +1,7 @@
 // The property block's server markup (src/client/playground/render.ts) and the dialog's
 // Overview built on it (src/server/component-properties.ts).
 import { describe, expect, test } from 'bun:test';
-import { renderPlaygrounds } from '../src/client/playground/render';
+import { renderPlayground, renderPlaygrounds } from '../src/client/playground/render';
 import { playgroundCodePayload, propertyOverview } from '../src/server/component-properties';
 
 const links = { playground: '', develop: '', codeIcon: '', playIcon: '' };
@@ -272,4 +272,13 @@ describe('the preview is what its code says (the owner, 2026-11-30)', () => {
     expect(validatePlaygroundPage(page({ set: { variant: 'standard' }, because: 'It opens over the page.' }))).toEqual([]);
     for (const bad of [{ set: { variant: 'standard' } }, { set: {}, because: 'x' }, { because: 'x' }, 'x']) expect(validatePlaygroundPage(page(bad)).length).toBe(1);
   });
+});
+
+test("a stage's settings button is under the mode's in the bottom corner; a still stage has none", () => {
+  const block = (staged: 'settings' | 'still') => renderPlayground({ id: 'p', slug: 'button', values: [] }, { key: 'k', name: 'n', figure: '<i></i>', staged });
+  const corner = (html: string) => /playground__corner--bottom-start">(.*?)<\/div>/.exec(html)?.[1] ?? '';
+  expect(corner(block('settings'))).toMatch(/playground__tool--mode.*playground__tool--settings/);
+  expect(corner(block('settings'))).toContain('aria-expanded="false"');
+  expect(corner(block('still'))).toContain('playground__tool--mode');
+  expect(block('still')).not.toContain('playground__tool--settings');
 });

@@ -253,6 +253,7 @@
       "cameras": {
         "phone": {
           "zoom": 0.7,
+          "margin": 44,
           "at": [
             0.5,
             1
@@ -264,6 +265,7 @@
         },
         "tablet": {
           "zoom": 0.55,
+          "margin": 44,
           "at": [
             0.5,
             1

@@ -12,6 +12,9 @@ export const PLAYGROUND_CLASSES = {
   MODE: 'playground__tool--mode',
   TURN: 'playground__tool--turn',
   OPTION: 'playground__tool--option',
+  /** Opens the figure's settings (withSettings), and the block while they show. */
+  SETTINGS: 'playground__tool--settings',
+  IS_SETTINGS: 'playground--settings',
   /** The place of a block's controls (controls.ts), and each control's icon button. */
   CONTROLS: 'playground__controls',
   CONTROL: 'playground__tool--control',
@@ -25,6 +28,8 @@ export const PLAYGROUND_CLASSES = {
    * keeps the events' contract (surface.ts), "attribute" for an element whose open attribute is its state.
    */
   SURFACE: 'data-playground-surface',
+  /** The figure's settings, folded until the block's settings button opens them (a device stage's controls). */
+  SETTINGS_PANEL: 'data-playground-settings',
   /** A modal figure's drawn scrim: a press on it closes the element. */
   SCRIM: 'data-playground-scrim',
   IS_CODE: 'playground--code',

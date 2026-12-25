@@ -56,7 +56,7 @@ export interface PropertySection {
   /** `name` is the legend's wording (the label, capitalised, otherwise). */
   /** `config` is the value as the component's options: the frameworks' code comes from it (codesOf);
    *  `vanilla` writes the vanilla code out where the generator has none. */
-  values: readonly { label: string; markup: string; staged?: boolean; name?: string; config?: Record<string, unknown>; vanilla?: string; html?: string; tools?: PlaygroundTools; slug?: string; after?: string; items?: { label: string; config: Record<string, unknown>; slug?: string }[]; parent?: { slug: string; config: Record<string, unknown>; childrenKey: string } }[];
+  values: readonly { label: string; markup: string; staged?: 'settings' | 'still'; name?: string; config?: Record<string, unknown>; vanilla?: string; html?: string; tools?: PlaygroundTools; slug?: string; after?: string; items?: { label: string; config: Record<string, unknown>; slug?: string }[]; parent?: { slug: string; config: Record<string, unknown>; childrenKey: string } }[];
   /** The stage lays the values out in a column (wide or tall values). */
   stack?: boolean; pairs?: boolean; quads?: boolean;
   /** Room above each value for an open menu, and between them. */
@@ -859,8 +859,10 @@ function makeValue(slug: string, value: PlaygroundValueSpec, stage = value.stage
 /** A value's figure: its content in its layout's frame, or in a device stage, which draws the device around it and
  * places it by its camera (src/server/device-stage.ts). */
 const figureIn = (slug: string, name: string, stage: PlaygroundStageSpec | undefined, layout: PlaygroundValueSpec['layout'], markup: string) => (stage
-  ? deviceStage({ content: slug, title: name, ...stage }, { markup: serverRender(markup) })
+  ? deviceStage({ content: slug, title: name, ...stage }, { markup: serverRender(markup), folded: true })
   : serverRender(renderFrame(resolveLayout(layout), markup)));
+/** A staged figure's block opens its stage's controls with its settings button; a still stage has none. */
+const stagedAs = (stage: PlaygroundStageSpec | undefined) => (stage ? stage.still ? 'still' as const : 'settings' as const : undefined);
 /** Every figure of a component with its code's element, for the check that they are the same (test/playground.test.ts). */
 export function figuresOf(slug: string): { at: string; slug: string; markup: string; html: string; preview?: PlaygroundValueSpec['preview'] }[] {
   const file = resolve(OVERVIEW, `${slug}.json`);
@@ -887,7 +889,7 @@ function playgroundSections(slug: string): PropertySection[] | undefined {
       const stage = value.stage ?? group.stage;
       const made = makeValue(slug, value, stage);
       return {
-        label: value.label, name: value.name, tools: value.tools, staged: !!stage,
+        label: value.label, name: value.name, tools: value.tools, staged: stagedAs(stage),
         markup: figureIn(slug, value.name ?? `${slug} ${value.label}`, stage, value.layout ?? group.layout, made.markup),
         config: made.config || value.config ? { ...value.config, ...made.config, ...value.config } : undefined, vanilla: value.vanilla ?? made.vanilla, html: made.html, frameworks: made.frameworks, slug: made.slug, after: made.after, items: made.items, parent: made.parent,
       };
@@ -915,7 +917,7 @@ export function playgroundOf(slug: string, value: PlaygroundValueSpec, id: strin
     id, slug, frameworks: FRAMEWORK_LOGOS(),
     values: [{ key, name: value.name ?? `${slug.replace('-', ' ')}`, tools: value.tools, background: value.background,
       // One figure, no number: its frame alone, as a single value's, or its stage.
-      figure: figureIn(slug, value.name ?? slug, value.stage, value.layout, made.markup), staged: !!value.stage,
+      figure: figureIn(slug, value.name ?? slug, value.stage, value.layout, made.markup), staged: stagedAs(value.stage),
       codeUrl: payload?.url,
       codeFrameworks: payload?.frameworks,
       developHref: `/components/${slug}/develop/`,

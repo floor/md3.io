@@ -44,7 +44,7 @@ The server draws the whole stage before the first paint: the device's frame, its
 | `height` | `number` | `600` | The stage's height in CSS pixels. |
 | `still` | `boolean` | `false` | Shown, not handled, as in a page's header: no controls, no drag or zoom; the camera places the device as the stage resizes. |
 
-The second argument holds what a configuration cannot, as JSON: `frameDocument`, the document of a real window (`window: true`), and `markup`, content the caller has drawn (a playground's figure, its elements already rendered), shown in place of a named content, in the page. With `markup`, `module` names the catalog module that brings it to life, when the page does not already.
+The second argument holds what a configuration cannot, as JSON: `frameDocument`, the document of a real window (`window: true`), and `markup`, content the caller has drawn (a playground's figure, its elements already rendered), shown in place of a named content, in the page. With `markup`, `module` names the catalog module that brings it to life, when the page does not already. `folded` starts the controls folded, for the settings button of the playground around the stage.
 
 ## Devices and models
 
@@ -94,7 +94,7 @@ The server writes the class from these widths. In the browser, the stage reads i
 
 ## Cameras
 
-A camera says where the stage looks: `zoom` is the device's scale (`1` is its real size) or `'fit'`, the whole device in the stage with a 24 px margin. `at` is a point of the device and `on` a point of the stage, both in fractions of their width and height: the camera puts the one on the other.
+A camera says where the stage looks: `zoom` is the device's scale (`1` is its real size) or `'fit'`, the whole device in the stage with a 24 px margin. `at` is a point of the device and `on` a point of the stage, both in fractions of their width and height: the camera puts the one on the other. `margin` is the least room, in CSS pixels, at each side of the device: a stage too narrow for it zooms out.
 
 ```ts fragment
 deviceStage({
