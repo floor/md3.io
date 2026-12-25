@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, readdirSync, readlinkSync, symlinkSync, utimesSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, readlinkSync, rmdirSync, symlinkSync, utimesSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, test } from 'bun:test';
 import { createDeployFixture, readStubLog, revision, runRemote, trashFixture, type DeployOptions } from './deploy-harness';
@@ -299,6 +299,107 @@ describe('pre-built deployments', () => {
       expect(rolledBack.status).toBe(0);
       expect(readlinkSync(fixture.site)).toBe(join(releases, fixture.siteLocal));
       expect(readFileSync(join(releases, 'PREVIOUS'), 'utf8').trim()).toBe(fixture.siteOrigin);
+    } finally { trashFixture(fixture); }
+  }, 30_000);
+
+  // 2026-12-25: the preview's live folder was still a plain checkout, and its commit had also been pre-built.
+  test.skipIf(process.platform !== 'linux')('the first switch keeps the running checkout for the rollback, not the pre-built copy of its commit', () => {
+    const fixture = createDeployFixture();
+    try {
+      const deploy = (args: string[], options: DeployOptions = {}) => runRemote(fixture, { args, exerciseRelease: true, ...options });
+      const releases = join(fixture.dir, 'md3.io-releases');
+      const old = join(releases, fixture.siteLocal);
+      const marker = join(releases, `.${fixture.siteLocal}.ready`);
+      // What runs differs from a clean build of its commit: other dependencies, another build, a local file.
+      for (const path of ['dist', 'node_modules']) mkdirSync(join(fixture.site, path));
+      const running = ['dist/running', 'node_modules/running', 'local-file'];
+      for (const path of running) writeFileSync(join(fixture.site, path), 'running\n');
+      const runs = (path: string) => running.every(file => existsSync(join(path, file)));
+      const untouched = () => {
+        expect(lstatSync(fixture.site).isSymbolicLink()).toBe(false);
+        expect(runs(fixture.site)).toBe(true);
+        expect(lstatSync(old).isDirectory()).toBe(true);
+        expect(runs(old)).toBe(false);
+        expect(readFileSync(marker, 'utf8')).toBe('built\n');
+        expect(existsSync(join(releases, 'PREVIOUS'))).toBe(false);
+      };
+      expect(deploy(['prebuild', fixture.siteOrigin]).status).toBe(0);
+
+      // A folder that is not a valid build is still refused, and left as it is.
+      mkdirSync(old);
+      const refused = deploy(['switch', fixture.siteOrigin]);
+      expect(refused.status).toBe(1);
+      expect(refused.stderr).toContain('not a valid build');
+      expect(readdirSync(old)).toEqual([]);
+      expect(runs(fixture.site)).toBe(true);
+      rmdirSync(old);
+
+      expect(deploy(['prebuild', fixture.siteLocal]).status).toBe(0);
+      untouched();
+      const failed = deploy(['switch', fixture.siteOrigin], { badRelease: fixture.siteOrigin });
+      expect(failed.status).toBe(1);
+      expect(failed.stderr).toContain(`Restoring ${fixture.siteLocal}`);
+      untouched();
+      expect(deploy(['switch', fixture.siteOrigin], { signalAfter: 'link' }).status).toBe(1);
+      untouched();
+
+      const switched = deploy(['switch', fixture.siteOrigin]);
+      expect(switched.stderr).toBe('');
+      expect(switched.status).toBe(0);
+      expect(readlinkSync(fixture.site)).toBe(join(releases, fixture.siteOrigin));
+      expect(readFileSync(join(releases, 'PREVIOUS'), 'utf8').trim()).toBe(fixture.siteLocal);
+      expect(runs(old)).toBe(true);
+      expect(readFileSync(marker, 'utf8')).toBe('previous\n');
+
+      const again = deploy(['switch', fixture.siteOrigin]);
+      expect(again.status).toBe(0);
+      expect(again.stdout).toContain(`Already live: ${fixture.siteOrigin}`);
+      expect(readFileSync(join(releases, 'PREVIOUS'), 'utf8').trim()).toBe(fixture.siteLocal);
+
+      const rolledBack = deploy(['rollback']);
+      expect(rolledBack.stderr).toBe('');
+      expect(rolledBack.status).toBe(0);
+      expect(readlinkSync(fixture.site)).toBe(old);
+      expect(runs(fixture.site)).toBe(true);
+    } finally { trashFixture(fixture); }
+  }, 30_000);
+
+  test.skipIf(process.platform !== 'linux')('a signal once PREVIOUS is written does not undo the switch', () => {
+    const fixture = createDeployFixture();
+    try {
+      const deploy = (args: string[], options: DeployOptions = {}) => runRemote(fixture, { args, exerciseRelease: true, ...options });
+      const releases = join(fixture.dir, 'md3.io-releases');
+      for (const path of ['dist', 'node_modules']) mkdirSync(join(fixture.site, path));
+      expect(deploy(['prebuild', fixture.siteOrigin]).status).toBe(0);
+      const switched = deploy(['switch', fixture.siteOrigin], { signalAfter: 'previous' });
+      expect(switched.stderr).toBe('');
+      expect(switched.status).toBe(0);
+      expect(readlinkSync(fixture.site)).toBe(join(releases, fixture.siteOrigin));
+      expect(readFileSync(join(releases, 'PREVIOUS'), 'utf8').trim()).toBe(fixture.siteLocal);
+    } finally { trashFixture(fixture); }
+  }, 30_000);
+
+  test.skipIf(process.platform !== 'linux')('a plain checkout already at the requested commit is already live, and nothing moves', () => {
+    const fixture = createDeployFixture();
+    try {
+      const deploy = (args: string[], options: DeployOptions = {}) => runRemote(fixture, { args, exerciseRelease: true, ...options });
+      const releases = join(fixture.dir, 'md3.io-releases');
+      for (const path of ['dist', 'node_modules']) mkdirSync(join(fixture.site, path));
+      expect(spawnSync('git', ['-C', fixture.site, 'reset', '-q', '--hard', fixture.siteOrigin]).status).toBe(0);
+      expect(deploy(['prebuild', fixture.siteOrigin]).status).toBe(0);
+      writeFileSync(join(releases, 'PREVIOUS'), `${fixture.siteLocal}\n`);
+      const before = readdirSync(releases).sort();
+      const same = deploy(['switch', fixture.siteOrigin]);
+      expect(same.stderr).toBe('');
+      expect(same.status).toBe(0);
+      expect(same.stdout).toContain(`Already live: ${fixture.siteOrigin}`);
+      const unhealthy = deploy(['switch', fixture.siteOrigin], { badRelease: fixture.siteOrigin });
+      expect(unhealthy.status).toBe(1);
+      expect(unhealthy.stderr).toContain('unhealthy');
+      expect(lstatSync(fixture.site).isSymbolicLink()).toBe(false);
+      expect(readdirSync(releases).sort()).toEqual(before);
+      expect(readFileSync(join(releases, 'PREVIOUS'), 'utf8').trim()).toBe(fixture.siteLocal);
+      expect(readStubLog(fixture)).not.toContain('pm2 reload');
     } finally { trashFixture(fixture); }
   }, 30_000);
 
