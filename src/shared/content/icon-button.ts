@@ -52,7 +52,7 @@ const iconButtonScenarios: readonly Scenario[] = [
 ];
 export const iconButtonComponent = {
   group: 'Actions', name: 'Icon buttons', factory: 'createIconButton', variable: 'iconButton',
-  description: 'A compact action with room for expression. Try its shape, width, and toggle state.',
+  description: 'A compact, expressive action. Try its shape, width, and toggle state.',
   summary: 'Compact actions, with a shape for every state.',
   styles: ['icon-button'],
   // The named scenarios place the live button on a card.
