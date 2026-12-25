@@ -8,7 +8,7 @@ const MAIL = [
   ['Ali Connors', 'Brunch this weekend?', '10:12'], ['Sandra Adams', 'Summer barbecue', '9:41'], ['Ines Moreau', 'Lisbon packing list', '9:05'], ['Trevor Hansen', 'The train tickets', 'Thu'], ['Britta Holt', 'Birthday gift', 'Thu'], ['Lily MacDonald', 'Dinner in Lisbon, Saturday at eight', 'Wed'],
   ['Lee Chen', 'Recipe to try', 'Wed'], ['Lumen', 'Your invoice for November', 'Tue'], ['Ada Vale', 'Saturday at the lake', 'Tue'], ['Alejandro Ortega', 'Train to Sintra from Lisbon', 'Mon'], ['Jordan Price', 'Weekend hike', 'Mon'], ['Mia Torres', 'Holiday photos', 'Sun'],
 ] as const;
-const RECIPES = [
+export const RECIPES = [
   ['Strawberry jam', 'Four jars', '40 min', 1080], ['Red onion soup', 'Four people', '50 min', 292], ['Lemon broth', 'Two people', '25 min', 326], ['Red cabbage salad', 'Four people', '15 min', 488], ['Raspberry tart', 'Eight slices', '1 h 10', 429], ['Garlic green beans', 'Four people', '20 min', 627],
   ['Lemon oat biscuits', 'Twelve biscuits', '30 min', 835], ['Strawberry muesli', 'One bowl', '5 min', 493], ['Honey dressing', 'One jar', '5 min', 312], ['Grape focaccia', 'Eight slices', '2 h 30', 674], ['Pineapple chutney', 'Two jars', '45 min', 824], ['Fig and almond porridge', 'One bowl', '15 min', 999],
 ] as const;

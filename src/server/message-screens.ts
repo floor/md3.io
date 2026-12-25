@@ -1,6 +1,5 @@
-// The apps behind the snackbar and the toolbar in a device stage: an inbox whose messages are archived and brought back,
-// a photo saved to an album, a message read with its actions, and a note whose toolbar formats it. What a press does is in
-// the browser's part of each (src/client/catalog/snackbar.ts, toolbar.ts).
+// The apps behind the toolbar in a device stage: a message read with its actions, and a note whose toolbar formats it.
+// What a press does is in src/client/catalog/toolbar.ts.
 import { symbols } from '../shared/icons';
 import { m } from '../shared/markup';
 import { appBar, appScreen } from './app-screen';
@@ -10,19 +9,9 @@ export const INBOX = [
   ['Jordan Price', 'Weekend hike', 'Thu'], ['Mia Torres', 'Holiday photos', 'Wed'], ['Priya Nair', 'Book club, chapter nine', 'Tue'], ['Omar Said', 'The spare keys', 'Mon'], ['Dana Kim', 'Concert on the 12th', 'Mon'],
   ['Rosa Lind', 'Plants while we’re away', 'Sun'], ['Tom Berg', 'Your bike is ready', 'Sat'], ['Ines Moreau', 'Notes from the choir', 'Fri'],
 ] as const;
-const ARCHIVED = ['Sandra Adams', 'Summer barbecue', '9:41'] as const;
 export const inboxRow = ([from, subject, time]: readonly [string, string, string]) => m('list-item', { value: from, headline: from, 'supporting-text': subject, 'trailing-text': time, 'leading-avatar': from.charAt(0) });
-/** A press archives a message, and the snackbar's Undo brings it back; one was archived just before the page opened. */
-export const inboxApp = (snackbar: string) => `<div class="property-app property-app--scaffold property-app--snack">${appScreen({ top: appBar('Inbox', ['menu', 'Open navigation'], [['search', 'Search']]),
-  main: m('list', { 'aria-label': 'Inbox, press a message to archive it', selection: 'single' }, INBOX.map(inboxRow).join('')) })}<template data-archived>${inboxRow(ARCHIVED)}</template>${snackbar}</div>`;
 
-const ALBUM = [[1080, 'Strawberries in a punnet'], [1011, 'A canoe on a mountain lake'], [1015, 'A river between hills'], [1016, 'A canyon at dusk'], [1018, 'Green mountains under clouds'], [1036, 'A snowy slope'], [1043, 'A cliff above a river and its pines'], [1059, 'A shop with framed pictures on its wall'], [1060, 'A barista at work']] as const;
 const photo = (id: number, width: number, height: number, alt: string) => `<img src="https://picsum.photos/id/${id}/${width}/${height}" alt="${alt}" width="${width}" height="${height}">`;
-/** A photo open in a gallery: its button saves it, and the snackbar's View opens the album it went to. */
-export const savedPhotoApp = (snackbar: string) => `<div class="property-app property-app--scaffold property-app--snack">${appScreen({ main: `<div class="property-photo-page">${photo(1080, 440, 900, ALBUM[0][1])}`
-  + `<div class="property-photo-page__bar">${m('icon-button', { icon: symbols.arrowBack, 'aria-label': 'Back' })}<span></span>${m('icon-button', { icon: symbols.photoLibrary, 'aria-label': 'Save to the album', 'data-save-photo': true })}</div></div>` })}${snackbar}`
-  + `<div class="property-saved property-app--scaffold" data-album hidden>${appScreen({ top: appBar('Summer', ['arrowBack', 'Back to the photo']), main: `<div class="property-saved__grid">${ALBUM.map(([id, alt]) => photo(id, 240, 240, alt)).join('')}</div>` })}</div></div>`;
-
 const MESSAGES = [
   ['Ada Vale', '9:24', 'Saturday at the lake', ['The boat is ours from ten until four. I will bring the basil and the good bread, so you only need the towels.', 'Lee is driving and has two seats left. If you would rather take the train, the 8:52 gets in with time to spare.', 'Shall we meet at the pier?'], [[1011, 'A canoe on the lake'], [1015, 'The river below the lake']]],
   ['Trevor Hansen', '9:20', 'The train tickets', ['Booked: four seats together, by the window, with a table for the cards.', 'We leave at 8:52 from platform six. The tickets are in the shared folder, one for each of you.'], [[1016, 'The canyon the line crosses'], [1018, 'Mountains from the window']]],

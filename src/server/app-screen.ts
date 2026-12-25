@@ -17,5 +17,5 @@ export const appBar = (headline: string, leading?: BarButton, actions: readonly 
 /** The markup's first element, in a slot of the scaffold's. */
 export const inSlot = (slot: string, markup: string): string => markup.replace(/^<([\w-]+)/, `<$1 slot="${slot}"`);
 
-export const appScreen = ({ top = '', main, bottom = '' }: { top?: string; main: string; bottom?: string }): string =>
-  renderScaffold({ layout: 'single-pane' }, `${top}<div slot="main">${main}</div>${bottom && inSlot('bottom', bottom)}`, scaffoldStyles);
+export const appScreen = ({ top = '', main, bottom = '', leading = '' }: { top?: string; main: string; bottom?: string; leading?: string }): string =>
+  renderScaffold({ layout: 'single-pane' }, `${top}${leading && inSlot('leading', leading)}<div slot="main">${main}</div>${bottom && inSlot('bottom', bottom)}`, scaffoldStyles);

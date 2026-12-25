@@ -309,7 +309,6 @@
 /* The search spans the list's width (the owner, 2026-12-10): material's own inset (24px at rest, 12px open) is its only margin. */
 /* The apps of the snackbar and the toolbar (src/server/message-screens.ts): a bar, what scrolls, and the component over it. */
 .property-app--snack, .property-mail, .property-note { transform: translateZ(0); }
-.property-app--snack [slot="main"] > m-list { padding-bottom: 80px; }
 .property-saved[hidden] { display: none; }
 .property-saved { position: absolute; inset: 0; z-index: 3; background: var(--mtrl-sys-color-surface); }
 .property-saved__grid[hidden] { display: none; }
@@ -326,7 +325,28 @@
 .property-app--scaffold m-toolbar[slot="bottom"] { display: block; }
 .property-note__text { min-height: 100%; box-sizing: border-box; padding: 0 8px 24px; outline: none; cursor: text; -webkit-user-select: text; user-select: text; }
 .property-note__text .property-note__title { font-size: 24px; line-height: 32px; }
-.property-app--snack > .property-surface { position: absolute; inset: auto 0 16px; display: block; }
+/* The snackbar clears what stands under it: the FAB (16 + 56 + 16dp), the docked toolbar, the navigation bar; beside a rail,
+   it is over the content only. What scrolls ends above both. */
+.property-app--snack { --snack-over: 0px; }
+.property-app--over-fab { --snack-over: 72px; }
+.property-app--over-toolbar { --snack-over: 64px; }
+.property-app--over-bar { --snack-over: 64px; }
+.property-app--snack > .property-surface { position: absolute; inset: auto 0 calc(16px + var(--snack-over)); z-index: 2; display: block; pointer-events: none; }
+.property-app--over-rail > .property-surface { inset-inline-start: 96px; }
+.property-app--over-rail > .property-surface, .property-app--over-none > .property-surface { inset-block-end: 16px; }
+.property-app--over-fab > m-scaffold [slot="main"] { padding-bottom: 152px; }
+.property-app--over-bar > m-scaffold [slot="main"], .property-app--over-rail > m-scaffold [slot="main"], .property-app--over-none > m-scaffold [slot="main"] { padding-bottom: 80px; }
+.property-app--over-fab > m-fab { position: absolute; inset-inline-end: 16px; bottom: 16px; z-index: 1; }
+.property-app__none, .md .property-app__none { margin: 0; padding: 48px 24px; text-align: center; font-size: 16px; line-height: 24px; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-app__save { display: flex; justify-content: flex-end; }
+.property-app__save--top { padding: 0 16px 8px; justify-content: flex-start; }
+.property-photo-view { position: relative; height: 100%; }
+.property-photo-view figure { height: 100%; margin: 0; }
+.property-photo-view figure[hidden] { display: none; }
+.property-photo-view img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.property-app--over-toolbar > m-scaffold [slot="main"] { height: 100%; }
+.property-saved__grid > button { display: block; padding: 0; border: 0; border-radius: 4px; background: none; cursor: pointer; }
+.property-saved__grid > button:focus-visible { outline: 3px solid var(--mtrl-sys-color-secondary); outline-offset: 2px; }
 .catalog-visual:is(.catalog-visual--timepicker, .catalog-visual--datepicker).playground .property-picker { zoom: 1; }
 .property-summary { margin: 0 -16px; }
 .property-summary m-list { display: block; }

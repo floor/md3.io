@@ -187,7 +187,8 @@ try {
 
   // A snackbar, in place: its action closes it and it stays in the page; the block's button shows it again.
   await page.goto(`${base}/components/snackbar/`, { waitUntil: 'networkidle' });
-  const snackBlock = page.locator('.property-section .playground').nth(1);
+  const snackCards = page.locator('.property-section .playground:not(:has([data-snack-app]))');
+  const snackBlock = snackCards.nth(1);
   await snackBlock.scrollIntoViewIfNeeded();
   const snack = snackBlock.locator('md3-catalog-snackbar-figure');
   const snackShown = () => snack.evaluate(node => node.shadowRoot!.querySelector('.mtrl-snackbar')!.classList.contains('mtrl-snackbar--visible'));
@@ -197,7 +198,7 @@ try {
   await snackBlock.hover();
   await snackBlock.locator('.playground__tool--open').click();
   await until(snackShown, true, 'the block\'s button shows it again');
-  assert(await page.locator('.property-section .playground').nth(0).locator('.playground__tool--open').count() === 0, 'a message alone has no button to show it again');
+  assert(await snackCards.nth(0).locator('.playground__tool--open').count() === 0, 'a message alone has no button to show it again');
 
   // On load, with the components' scripts late, a figure is never shown before its components are drawn.
   for (const slug of ['split-button', 'button', 'fab-menu', 'menu']) {

@@ -34,7 +34,8 @@ import { appBar as smallBar, appScreen } from './app-screen';
 import { MODELS, modelFor } from '../shared/device-stage';
 import { badgedApp, chatsApp, type Chat } from './chat-screens';
 import { albumApp, composeApp, filesApp, notesApp, notesMenuApp, tripApp } from './fab-screens';
-import { inboxApp, messageApp, noteApp, savedPhotoApp } from './message-screens';
+import { messageApp, noteApp } from './message-screens';
+import { PHOTO_TOOLBAR, SNACKBAR_APPS } from './snackbar-screens';
 import { SEARCH_APPS, searchApp } from './search-screens';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -685,9 +686,9 @@ ${scaffoldCode(title, downloadsBar, ['choice.element', '...Object.values(lists).
   // A picker in the app that uses it (picker-screens.ts).
   'picker-app': (slug, { template: _, app, inStage: __, ...options }) => ({ config: { ...options, open: true },
     markup: PICKER_APPS[app as keyof typeof PICKER_APPS](figureOf(slug, options, { in: 'app' }).replace(' class=', ` data-picker="${escape(String(options.value))}" class=`)) }),
-  // An inbox and a saved photo, with what their snackbars say (message-screens.ts).
-  'mail-snackbar': (slug, { template: _, inStage: __, ...config }) => ({ config, markup: inboxApp(figureOf(slug, config)) }),
-  'photo-snackbar': (slug, { template: _, inStage: __, ...config }) => ({ config, markup: savedPhotoApp(figureOf(slug, config)) }),
+  // The apps of the snackbar's page, each with its snackbar over it (snackbar-screens.ts). `shut`: it waits for a press.
+  'snackbar-app': (slug, { template: _, inStage: __, app, shut, ...config }) => ({ config,
+    markup: SNACKBAR_APPS[app as keyof typeof SNACKBAR_APPS](figureOf(slug, config, { shut: shut === true }), app === 'photos' ? elementOf('toolbar', PHOTO_TOOLBAR).markup : '') }),
   // A clock's alarm settings, the dialog over them.
   // The screen alone: the stage draws the phone.
   'alarm-screen': (_, settings) => { const made = alarmDialog(settings.option as Record<string, unknown>); return { markup: alarmApp(figureOf('dialog', made.config, { in: 'alarm' })), ...made }; },
@@ -1122,7 +1123,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>It does not interrupt: people carry on without touching it.</li>'
       + '<li>One at a time; a new one waits for the last, or replaces it.</li>'
       + '<li>One action at most, such as Undo; a close button is optional.</li></ul>',
-    caption: 'A mail app: choose a message to archive it, Undo to bring it back.', kind: 'snackbar',
+    caption: 'An inbox. Archive a message, or write one: the snackbar tells, and Undo takes it back.', kind: 'snackbar',
   },
   'side-sheet': {
     points: '<ul><li>Secondary content or controls beside the page: filters, details, settings.</li>'
