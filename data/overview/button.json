@@ -4,7 +4,6 @@
     "label": "hero",
     "name": "concert's buttons",
     "background": "none",
-    "layout": "stage",
     "content": {
       "template": "concert-card",
       "elements": [
@@ -27,7 +26,6 @@
     "label": "glance",
     "name": "order's buttons",
     "background": "none",
-    "layout": "stage",
     "content": {
       "template": "order-card",
       "elements": [
@@ -50,7 +48,6 @@
       "key": "variant",
       "title": "Variant",
       "text": "Five, from most to least emphasis: filled for the one main action, tonal, elevated, outlined, and text for the least.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -99,7 +96,6 @@
       "key": "size",
       "title": "Size",
       "text": "From xs to xl.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -158,7 +154,6 @@
       "key": "shape",
       "title": "Shape",
       "text": "Round or square.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -185,7 +180,6 @@
       "key": "icon",
       "title": "Icon",
       "text": "An icon before the label, or after it.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -221,7 +215,6 @@
       "key": "toggle",
       "title": "Toggle",
       "text": "A toggle button keeps its selected state, and changes its colours with it.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -252,7 +245,6 @@
       "key": "disabled",
       "title": "State",
       "text": "Disabled, a button stays visible but takes no press.",
-      "layout": "stage",
       "set": true,
       "values": [
         {

@@ -3,7 +3,6 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": "stage",
     "name": "recipe card",
     "content": {
       "template": "field",
@@ -34,7 +33,6 @@
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": "stage",
     "name": "trip card",
     "content": {
       "template": "field",
@@ -60,7 +58,6 @@
       "key": "variant",
       "title": "Variant",
       "text": "Elevated, with a shadow; filled, on a container colour; or outlined, with a border.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -132,7 +129,6 @@
       "key": "link",
       "title": "Link",
       "text": "With href, the card's main region is a native link, with its ripple; its buttons still act on their own.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -164,7 +160,6 @@
       "key": "media",
       "title": "Media",
       "text": "Media at the top of the card, clipped to its shape: a photo here.",
-      "layout": "stage",
       "set": true,
       "single": true,
       "values": [
@@ -200,7 +195,6 @@
       "key": "actions",
       "title": "Actions",
       "text": "A card can end with its actions, or hold content alone.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -246,7 +240,6 @@
       "key": "ripple",
       "title": "Press",
       "text": "Press each card: a ripple from the pointer, or a still pressed state.",
-      "layout": "stage",
       "set": true,
       "values": [
         {

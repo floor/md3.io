@@ -3,7 +3,6 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": "stage",
     "name": "upload's progress",
     "content": {
       "template": "in-card",
@@ -29,7 +28,6 @@
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": "stage",
     "name": "download's progress",
     "content": {
       "template": "in-card",
@@ -53,7 +51,6 @@
       "key": "variant",
       "title": "Variant",
       "text": "A line, or a circle.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -80,7 +77,6 @@
       "key": "shape",
       "title": "Shape",
       "text": "A flat or a wavy active indicator.",
-      "layout": "stage",
       "set": true,
       "pairs": true,
       "values": [
@@ -132,7 +128,6 @@
       "key": "thickness",
       "title": "Thickness",
       "text": "Thin (4px) or thick (8px).",
-      "layout": "stage",
       "set": true,
       "pairs": true,
       "quads": true,
@@ -231,7 +226,6 @@
       "key": "indeterminate",
       "title": "Type",
       "text": "A value from 0 to the maximum, or activity without a value.",
-      "layout": "stage",
       "set": true,
       "pairs": true,
       "quads": true,
@@ -322,7 +316,6 @@
       "key": "label",
       "title": "Percentage",
       "text": "The value can be shown as a percentage beside the indicator.",
-      "layout": "stage",
       "set": true,
       "pairs": true,
       "quads": true,

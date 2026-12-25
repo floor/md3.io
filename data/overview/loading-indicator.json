@@ -3,7 +3,6 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": "stage",
     "name": "booking's wait",
     "content": {
       "template": "in-card",
@@ -24,7 +23,6 @@
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": "stage",
     "name": "refreshing list",
     "content": {
       "template": "refresh",
@@ -38,7 +36,6 @@
       "key": "contained",
       "title": "Contained",
       "text": "Bare, or on a primary-container circle for contrast over content.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -66,7 +63,6 @@
       "key": "value",
       "title": "Type",
       "text": "It loops while the wait is open-ended, or shows a value from 0 to 1.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -94,7 +90,6 @@
       "key": "size",
       "title": "Size",
       "text": "Its width and height, from 24 to 240 pixels: 48 by default.",
-      "layout": "stage",
       "set": true,
       "values": [
         {

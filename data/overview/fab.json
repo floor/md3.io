@@ -3,7 +3,6 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": "stage",
     "name": "album's FAB",
     "content": {
       "template": "album-app",
@@ -40,7 +39,6 @@
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": "stage",
     "name": "notes' FAB",
     "content": {
       "template": "notes-app",
@@ -69,7 +67,6 @@
       "key": "variant",
       "title": "Variant",
       "text": "Its colour style: a container colour, or the colour itself.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -158,7 +155,6 @@
       "key": "size",
       "title": "Size",
       "text": "Default, medium and large are the Expressive sizes. Small is the baseline size.",
-      "layout": "stage",
       "set": true,
       "values": [
         {

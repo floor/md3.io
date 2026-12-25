@@ -3,7 +3,6 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": "stage",
     "name": "mail app's search",
     "content": {
       "template": "search-app",
@@ -37,7 +36,6 @@
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": "stage",
     "name": "recipes' search",
     "content": {
       "template": "search-app",
@@ -93,7 +91,6 @@
       "key": "bar",
       "title": "Bar configurations",
       "text": "A search bar starts with a leading icon and hinted search text, and takes up to two trailing icons or an avatar.",
-      "layout": "stage",
       "set": true,
       "stack": true,
       "values": [
@@ -151,7 +148,6 @@
       "key": "style",
       "title": "Style",
       "text": "Search comes in two styles: contained (recommended, M3 Expressive) and divided (baseline).",
-      "layout": "stage",
       "values": [
         {
           "label": "contained",
@@ -230,7 +226,6 @@
       "key": "layout",
       "title": "Layout",
       "text": "Open, the search fills a phone's screen, or stays docked: a list below the bar, over a scrim, which suits a tablet.",
-      "layout": "stage",
       "values": [
         {
           "label": "fullscreen-contained",
@@ -339,7 +334,6 @@
       "key": "disabled",
       "title": "Disabled",
       "text": "Disabled, the bar shows and takes no input.",
-      "layout": "stage",
       "set": true,
       "stack": true,
       "values": [

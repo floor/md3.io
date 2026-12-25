@@ -3,7 +3,6 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": "stage",
     "name": "thermostat's temperature",
     "content": {
       "template": "in-card",
@@ -60,7 +59,6 @@
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": "stage",
     "name": "glass of water",
     "content": {
       "template": "element-row",
@@ -110,7 +108,6 @@
     {
       "key": "usage",
       "title": "Usage",
-      "layout": "stage",
       "text": "Scroll fields are best for choosing from a list of numbers: a time, a distance, a weight or a temperature. Pair a value with its unit, use them beside other controls, and label each field when fields side by side set different values. To choose a time, use a time picker instead.",
       "values": [
         {
@@ -542,7 +539,6 @@
     {
       "key": "anatomy",
       "title": "Anatomy",
-      "layout": "stage",
       "row": true,
       "text": "In scroll mode, a field has a container, inactive values and the active value. Chosen for text input, it shows the selected container with a highlight, the selected active value and a cursor.",
       "values": [
@@ -699,7 +695,6 @@
     {
       "key": "behavior",
       "title": "Behavior",
-      "layout": "stage",
       "row": true,
       "text": "Swipe the field, or tap the inactive value above or below, to move to it. The value in the middle snaps into place, darker and larger. Errors show below the field.",
       "values": [
@@ -759,7 +754,6 @@
     {
       "key": "sizing",
       "title": "Sizing",
-      "layout": "stage",
       "set": true,
       "text": "Use up to four digits, in one of three sizes: small for one or two digits, medium for three, large for four. Avoid long lists of consecutive numbers with five or more digits: add intervals between the values, or use a text field.",
       "values": [
@@ -942,7 +936,6 @@
     {
       "key": "placement",
       "title": "Placement",
-      "layout": "stage",
       "single": true,
       "text": "Place scroll fields inline with the content whenever possible, so people see what surrounds them: values set together, like a camera's ISO, shutter speed and aperture. When they can't be inline, use a non-modal dialog; a modal dialog only rarely.",
       "values": [
@@ -1007,7 +1000,6 @@
     {
       "key": "adaptive",
       "title": "Adaptive design",
-      "layout": "stage",
       "single": true,
       "text": "In larger windows, a field can fill its container, or take a fixed size. Keep the inactive values cropped, so it shows there is more to scroll, and the corners at least 16dp round.",
       "values": [
@@ -1062,7 +1054,6 @@
     {
       "key": "keyboard",
       "title": "Keyboard input",
-      "layout": "stage",
       "single": true,
       "text": "Give every scroll field a way to type its value: a button near the field switches it to text input. Time pickers have it built in.",
       "values": [

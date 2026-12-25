@@ -92,10 +92,9 @@ describe('the playgrounds\' JSON (data/overview, playground/schema.ts)', () => {
 
   test('a broken spec names what is wrong and where', async () => {
     const { validatePlaygroundPage } = await import('../src/client/playground/schema');
-    const errors = validatePlaygroundPage({ component: 'x', groups: [{ key: 'k', title: 't', text: 'x', layout: 'nowhere', tools: { open: { icon: 'a', at: 'middle' } },
+    const errors = validatePlaygroundPage({ component: 'x', groups: [{ key: 'k', title: 't', text: 'x', tools: { open: { icon: 'a', at: 'middle' } },
       values: [{ label: 'a' }, { label: 'a', config: 3 }] }] });
     expect(errors).toEqual([
-      'groups[0].layout: "nowhere" is not a layout (stage, screen, phone-top, phone-bottom, phone, tablet-side)',
       'groups[0].tools.open.at: "middle" is not a corner',
       'groups[0].values[1].label: a twice in the group',
       'groups[0].values[1].config: an object',

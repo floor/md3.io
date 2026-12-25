@@ -3,7 +3,6 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": "stage",
     "name": "packing list",
     "content": {
       "template": "packing-card",
@@ -39,7 +38,6 @@
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": "stage",
     "name": "toppings",
     "content": {
       "template": "toppings",
@@ -77,7 +75,6 @@
       "key": "state",
       "title": "State",
       "text": "Unchecked, checked, or indeterminate: some of the options it stands for are chosen, not all.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -113,7 +110,6 @@
       "key": "error",
       "title": "Error",
       "text": "An error shows that a required choice is missing or wrong, in every state.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -152,7 +148,6 @@
       "key": "disabled",
       "title": "Disabled",
       "text": "Disabled, it keeps its state but takes no input.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -191,7 +186,6 @@
       "key": "label",
       "title": "Label position",
       "text": "The label after the box, or before it.",
-      "layout": "stage",
       "set": true,
       "values": [
         {

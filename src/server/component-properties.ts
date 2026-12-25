@@ -24,7 +24,6 @@ import { serverRender } from './server-render';
 import { carouselPhoto, carouselPhotoUrl, carouselPhotos, type CarouselVariant } from '../shared/carousel-photos';
 import { photoFilter } from '../shared/photo-filter';
 import { renderPlaygrounds, type PlaygroundTools } from '../client/playground/render';
-import { renderFrame, resolveLayout, type PlaygroundLayout } from '../client/playground/layouts';
 import { validatePlaygroundPage, type PlaygroundPageSpec, type PlaygroundStageSpec, type PlaygroundValueSpec } from '../client/playground/schema';
 import { deviceStage } from './device-stage';
 import { scaffoldScreen, type ScaffoldScreen } from './scaffold-screens';
@@ -144,17 +143,14 @@ const barApps = {
 } as const satisfies Record<string, { title: string; leading: readonly [keyof typeof symbols, string]; actions: readonly (readonly [keyof typeof symbols, string])[]; content: () => string }>;
 type BarApp = keyof typeof barApps;
 let screens = 0;
-// In a device stage (`inStage`), the screen alone: the stage draws the phone and its status bar.
-const phoneTop = (type: string, follow = false, scrolled = false, inStage = false, name: BarApp = 'library') => {
+const barApp = (type: string, follow = false, scrolled = false, name: BarApp = 'library') => {
   const app = barApps[name];
   const id = `property-scroll-${++screens}`;
-  const bar = m('app-bar', { ...(inStage ? { slot: 'top' } : {}), type, headline: app.title, ...(follow ? { 'scroll-target': id } : { 'no-scroll': true }) },
+  const bar = m('app-bar', { slot: 'top', type, headline: app.title, ...(follow ? { 'scroll-target': id } : { 'no-scroll': true }) },
     m('icon-button', { slot: 'leading', icon: symbols[app.leading[0]], 'aria-label': app.leading[1] }) + app.actions.map(([icon, label]) => m('icon-button', { slot: 'trailing', icon: symbols[icon], 'aria-label': label })).join(''));
   // The app's content (its list is material's, FLO-1740), in the element the bar follows as it scrolls.
-  const list = `<div class="${inStage ? 'property-app__scroller' : 'property-top__list'}" id="${id}" tabindex="0" aria-label="${app.title}"${scrolled ? ' data-start-scroll' : ''}>${app.content()}</div>`;
-  if (inStage) return `<div class="property-app property-app--scaffold property-app--barred">${appScreen({ top: bar, main: list })}</div>`;
-  // The phone's status bar (the time, signal, battery), as the overview cards' frames show it.
-  return `<div class="property-top property-top--${type}"><div class="property-top__screen">${statusBar}<div class="property-top__body">${bar}${list}</div></div></div>`;
+  const list = `<div class="property-app__scroller" id="${id}" tabindex="0" aria-label="${app.title}"${scrolled ? ' data-start-scroll' : ''}>${app.content()}</div>`;
+  return `<div class="property-app property-app--scaffold property-app--barred">${appScreen({ top: bar, main: list })}</div>`;
 };
 // The variants, as M3's figure: each bar alone, at its own height, stacked and numbered.
 const variantBar = (type: string, insetLayout?: string, subtitle?: string, titleAlign?: string) => `<div class="property-bar property-bar--${type}">` + m('app-bar', { type, headline: 'Headline', 'no-scroll': true, 'inset-layout': insetLayout, subtitle, 'headline-align': titleAlign },
@@ -322,15 +318,6 @@ const cardAnatomy: PropertySection[] = [
 // keeps clear of it (at the end or the start); a modal one lies over it.
 // data-playground-surface: the property block follows the sheet's open attribute (playground).
 // A sheet value's code: the factory's options for what the figure shows.
-// Bottom sheet content, as M3's figures: actions as a list with icons, or as a grid, a divider between kinds.
-// Bottom sheet content as M3's figures, in material's components (the owner, 2026-11-28: always use material
-// components when possible; FLO-1740): actions as a list with leading icons, or as clickable cards in a grid;
-// people as clickable cards; dividers as m-divider.
-const sheetRows = (rows: [string, string][]) => m('list', { 'aria-label': 'Actions', selection: 'none', class: 'property-sheet-list' },
-  rows.map(([label, icon]) => m('list-item', { headline: label, 'leading-icon': icon })).join(''));
-const phoneSheet = (photo: string, alt: string, content: string, handle = true) => `<div class="property-welcome property-welcome--sheet"><div class="property-bottom"><img src="${photo}" alt="${alt}" width="420" height="260">`
-  + m('bottom-sheet', { open: true, 'data-playground-surface': 'attribute', expanded: true, 'aria-label': alt, ...(handle ? {} : { 'no-drag-handle': true }) }, content)
-  + '<div class="property-phone__home" aria-hidden="true"><span></span></div></div></div>';
 // Sheets in property blocks (playground): each closes as itself (its close button, its scrim,
 // Escape), and the block's button opens it again.
 
@@ -359,7 +346,7 @@ const snack = (config: Record<string, unknown>) => `<div class="property-snackba
 
 // ─── Playgrounds from JSON (data/overview/<slug>.json, playground/schema.ts) ─────────────────
 // A page's playgrounds are data: each group a property, each value its content (a named template, below), its
-// layout (playground/layouts.ts, the frame drawn around the content) and its config, from which its
+// device stage if it is seen on one (./device-stage.ts) and its config, from which its
 // code comes. A template makes the markup, and may give the config and the vanilla code it implies.
 export type Made = { markup: string; config?: Record<string, unknown>; vanilla?: string; html?: string; /** Each framework's code written out (tree-code.ts), over the generated. */ frameworks?: Record<string, string>; slug?: string; after?: string; items?: { label: string; config: Record<string, unknown>; slug?: string }[]; parent?: { slug: string; config: Record<string, unknown>; childrenKey: string } };
 /** An icon named in the JSON (`"icon": "edit"`) is its symbol's markup. */
@@ -421,7 +408,7 @@ const sheetElement = (slug: string, options: Record<string, unknown>, content: s
   return `${open.slice(0, -1)} data-playground-surface="attribute">${content}</m-${slug}>`;
 };
 /** A template: what it shows, from its settings and the value's options, which the code is written from too. */
-const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>, options: Record<string, unknown>, layout?: PlaygroundLayout) => Made> = {
+const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>, options: Record<string, unknown>) => Made> = {
   // The component as it is, its options the settings: one, or several in a row.
   element: (slug, settings) => elementOf(slug, settings),
   // A live <m-scroll-field> element for the Scroll fields Accessibility tab figures.
@@ -720,11 +707,11 @@ ${scaffoldCode(title, downloadsBar, ['choice.element', '...Object.values(lists).
   },
   // A sign-up screen (a blog post's header, the owner 2026-12-22): a photo cut by a Material shape, a title, and the
   // connected fields of 'field-group' under it, which the code shows.
-  'account-screen': (slug, settings, options, layout) => {
+  'account-screen': (slug, settings, options) => {
     const { photo, shape, title, ...group } = settings;
-    const made = TEMPLATES['field-group']!(slug, group, options, layout);
-    return { ...made, markup: `<div class="property-account"><img class="property-account__photo" src="${escape(String(photo))}" width="480" height="480" alt="" style="clip-path:${shapeClip(String(shape) as MaterialShapeName)}">`
-      + `<p class="property-account__title">${escape(String(title))}</p>${made.markup}</div>` };
+    const made = TEMPLATES['field-group']!(slug, group, options);
+    return { ...made, markup: `<div class="property-app property-app--scaffold">${appScreen({ main: `<div class="property-account"><img class="property-account__photo" src="${escape(String(photo))}" width="480" height="480" alt="" style="clip-path:${shapeClip(String(shape) as MaterialShapeName)}">`
+      + `<p class="property-account__title">${escape(String(title))}</p>${made.markup}</div>` })}</div>` };
   },
   // What to pack: a list to tick.
   'packing-card': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-card property-card--form" data-playground-set data-count="packed">${m('card', { variant: 'elevated', headline: 'Weekend at the lake', subhead: 'What to pack' },
@@ -825,7 +812,7 @@ ${scaffoldCode(title, downloadsBar, ['choice.element', '...Object.values(lists).
     config: { leading: { icon: symbols.arrowBack, ariaLabel: 'Back' }, actions: [{ icon: symbols.search, ariaLabel: 'Search' }, { icon: symbols.heart, ariaLabel: 'Favorite' }] } }),
   'app-bar-phone': (_, settings) => {
     const name = (settings.app ?? 'library') as BarApp, { leading, actions } = barApps[name];
-    return { markup: phoneTop(String(settings.type), settings.follow === true, settings.scrolled === true, settings.inStage === true, name),
+    return { markup: barApp(String(settings.type), settings.follow === true, settings.scrolled === true, name),
       config: { leading: { icon: symbols[leading[0]], ariaLabel: leading[1] }, actions: actions.map(([icon, ariaLabel]) => ({ icon: symbols[icon], ariaLabel })) } };
   },
 };
@@ -842,19 +829,18 @@ function makeValue(slug: string, value: PlaygroundValueSpec, stage = value.stage
   if (!value.content) return { markup: '' };
   const template = TEMPLATES[value.content.template];
   if (!template) throw new Error(`data/overview/${slug}.json: no template ${value.content.template}`);
-  const layout = value.layout ? resolveLayout(value.layout) : undefined;
   // In a device stage, a template that draws a device draws its screen alone.
   const content = stage ? { ...value.content, inStage: true } : value.content;
-  const made = template(slug, content, value.config ?? {}, layout);
+  const made = template(slug, content, value.config ?? {});
   if (!value.preview) return made;
-  const shown = template(slug, { ...content, ...value.preview.set }, { ...value.config, ...value.preview.set }, layout);
+  const shown = template(slug, { ...content, ...value.preview.set }, { ...value.config, ...value.preview.set });
   return { ...made, markup: shown.markup };
 }
-/** A value's figure: its content in its layout's frame, or in a device stage, which draws the device around it and
+/** A value's figure: its content alone, or in a device stage, which draws the device around it and
  * places it by its camera (src/server/device-stage.ts). */
-const figureIn = (slug: string, name: string, stage: PlaygroundStageSpec | undefined, layout: PlaygroundValueSpec['layout'], markup: string) => (stage
+const figureIn = (slug: string, name: string, stage: PlaygroundStageSpec | undefined, markup: string) => (stage
   ? deviceStage({ content: slug, title: name, ...stage }, { markup: serverRender(markup), folded: true })
-  : serverRender(renderFrame(resolveLayout(layout), markup)));
+  : serverRender(markup));
 /** A staged figure's block opens its stage's controls with its settings button; a still stage has none. */
 const stagedAs = (stage: PlaygroundStageSpec | undefined) => (stage ? stage.still ? 'still' as const : 'settings' as const : undefined);
 /** Every figure of a component with its code's element, for the check that they are the same (test/playground.test.ts). */
@@ -884,7 +870,7 @@ function playgroundSections(slug: string): PropertySection[] | undefined {
       const made = makeValue(slug, value, stage);
       return {
         label: value.label, name: value.name, tools: value.tools, staged: stagedAs(stage),
-        markup: figureIn(slug, value.name ?? `${slug} ${value.label}`, stage, value.layout ?? group.layout, made.markup),
+        markup: figureIn(slug, value.name ?? `${slug} ${value.label}`, stage, made.markup),
         config: made.config || value.config ? { ...value.config, ...made.config, ...value.config } : undefined, vanilla: value.vanilla ?? made.vanilla, html: made.html, frameworks: made.frameworks, slug: made.slug, after: made.after, items: made.items, parent: made.parent,
       };
     }),
@@ -911,7 +897,7 @@ export function playgroundOf(slug: string, value: PlaygroundValueSpec, id: strin
     id, slug, frameworks: FRAMEWORK_LOGOS(),
     values: [{ key, name: value.name ?? `${slug.replace('-', ' ')}`, tools: value.tools, background: value.background,
       // One figure, no number: its frame alone, as a single value's, or its stage.
-      figure: figureIn(slug, value.name ?? slug, value.stage, value.layout, made.markup), staged: stagedAs(value.stage),
+      figure: figureIn(slug, value.name ?? slug, value.stage, made.markup), staged: stagedAs(value.stage),
       codeUrl: payload?.url,
       codeFrameworks: payload?.frameworks,
       developHref: `/components/${slug}/develop/`,
@@ -1052,7 +1038,7 @@ const PROPERTIES: Partial<Record<string, PropertySection[]>> = {
 // A component at a glance, as m3.material.io's component pages open: a few points in our own
 // words, from the component's document (docs/components/<slug>.md), beside the component in a
 // phone screen.
-export interface ExpressiveNote { points: string; stage?: string; caption: string; kind?: string; advice?: string; endNote?: string }
+export interface ExpressiveNote { points: string; /** An add-on's figure (addon-properties.ts); a component's is its glance playground. */ stage?: string; caption: string; kind?: string; advice?: string; endNote?: string }
 // A music app, scrollable inside the phone: one list per destination of the bar, the current one
 // shown; choosing a destination shows its list (src/client/catalog/navigation-bar.ts).
 const destinationsOfPhone = [{ value: 'home', label: 'Home', icon: symbols.home }, { value: 'music', label: 'Music', icon: symbols.libraryMusic }, { value: 'podcasts', label: 'Podcasts', icon: symbols.podcasts }];
@@ -1144,8 +1130,6 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Standard, with the page still in use; or modal, over a scrim.</li>'
       + '<li>Dragged up to expand, down to collapse or dismiss; its handle does the same from the keyboard.</li>'
       + '<li>Partly open at its peek height, or expanded.</li></ul>',
-    // As M3's figure (the owner's reference, 2026-11-26): a photo's actions in a list, at the bottom of a phone.
-    stage: phoneSheet('https://picsum.photos/id/1080/840/520', 'Strawberries in a punnet', sheetRows([['Share', symbols.share], ['Get link', symbols.link], ['Edit name', symbols.edit]]), false),
     caption: 'A photo\'s actions in a bottom sheet, as a list.', kind: 'bottom-sheet',
   },
   search: {
@@ -1302,7 +1286,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Medium flexible and large flexible add a subtitle, centred text and an optional image above the title.</li>'
       + '<li>As the page scrolls, the bar takes its scrolled colour and a level of elevation. Medium, large and flexible bars can compress to one row.</li>'
       + '<li>It follows the window\'s scrolling, or an element\'s, named by <code>scroll-target</code>.</li></ul>',
-    stage: phoneTop('large', true, false, false, 'article'), caption: 'A large app bar over an article: scroll to read, and its title compresses to one row.', kind: 'app-bar',
+    caption: 'A large app bar over an article: scroll to read, and its title compresses to one row.', kind: 'app-bar',
     // M3's app bars page, read 2026-12-13: medium flexible and large flexible replace medium and large.
     endNote: 'M3 Expressive recommends medium flexible and large flexible app bars over the baseline medium and large variants. material has shipped both since 3.17.0. <a class="text-link" href="https://m3.material.io/components/app-bars/overview#0d652c97-f778-4d07-819b-58386137aa32">M3\'s note</a>',
   },
@@ -1364,8 +1348,7 @@ const expressiveNote = (slug: string): string => {
   return (note.advice ? `<p class="property-advice" role="note">${note.advice}</p>` : '')
     + `<section class="property-note" id="property-expressive" aria-label="Overview"><div class="property-note__body">`
     + `<div class="property-note__points">${note.points}</div>`
-    // A page whose JSON declares its glance shows it as a playground; the others, their stage.
-    + `<figure class="property-note__figure">${playgroundFigure(slug, 'glance') ?? `<div class="catalog-visual catalog-visual--${note.kind ?? slug} property-note__stage">${serverRender(note.stage ?? '')}</div>`}<figcaption>${note.caption}</figcaption></figure></div></section>`;
+    + `<figure class="property-note__figure">${playgroundFigure(slug, 'glance') ?? ''}<figcaption>${note.caption}</figcaption></figure></div></section>`;
 };
 
 // Known issues, at the end of a component's Overview: what M3 recommends that material does not do yet,

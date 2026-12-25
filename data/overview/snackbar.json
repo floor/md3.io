@@ -3,7 +3,6 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": "stage",
     "name": "saved photo's snackbar",
     "tools": {
       "open": "notifications"
@@ -37,7 +36,6 @@
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": "stage",
     "name": "archived message's snackbar",
     "tools": {
       "open": "notifications"
@@ -90,7 +88,6 @@
       "key": "content",
       "title": "Content",
       "text": "A short message; one action at most, such as Undo; a close button where it stays until dismissed; and a longer message on two lines.",
-      "layout": "stage",
       "tools": {
         "open": "notifications"
       },
@@ -142,7 +139,6 @@
       "key": "close",
       "title": "Close button",
       "text": "A 48dp target, or the 40dp one of 3.16.",
-      "layout": "stage",
       "values": [
         {
           "label": "default",

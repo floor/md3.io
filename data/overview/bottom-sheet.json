@@ -7,7 +7,6 @@
     "content": {
       "template": "map-bottom-sheet"
     },
-    "layout": "stage",
     "tools": {
       "open": {
         "icon": "expandLess",
@@ -65,7 +64,6 @@
       "template": "photo-bottom-sheet",
       "modal": true
     },
-    "layout": "stage",
     "tools": {
       "open": {
         "icon": "expandLess",
@@ -139,7 +137,6 @@
       "key": "variant",
       "title": "Variant",
       "text": "Standard, with the page above it still in use; or modal, over a scrim, until it is dismissed.",
-      "layout": "stage",
       "row": true,
       "tools": {
         "open": {
@@ -240,7 +237,6 @@
       "key": "state",
       "title": "Height",
       "text": "Partly open, at its peek height; or expanded, dragged up or opened from its handle.",
-      "layout": "stage",
       "row": true,
       "tools": {
         "open": {
@@ -333,7 +329,6 @@
       "key": "content",
       "title": "Content",
       "text": "Actions as a list with icons, or as a grid; a divider sets apart kinds of content.",
-      "layout": "stage",
       "row": true,
       "tools": {
         "open": {
@@ -420,7 +415,6 @@
       "key": "drag-handle",
       "title": "Drag handle",
       "text": "The handle at its top: a button, and the way to drag it taller or shorter.",
-      "layout": "stage",
       "row": true,
       "tools": {
         "open": {

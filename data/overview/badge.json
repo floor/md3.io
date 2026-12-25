@@ -3,7 +3,6 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": "stage",
     "name": "phone's badges",
     "content": {
       "template": "badged-app",
@@ -151,7 +150,6 @@
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": "stage",
     "name": "messaging badges",
     "content": {
       "template": "badged-bar",
@@ -193,7 +191,6 @@
       "key": "size",
       "title": "Size",
       "text": "Small, a dot that says something is new; large, a short label with a count or a status.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -253,7 +250,6 @@
       "key": "label",
       "title": "Label text",
       "text": "A large badge holds at most four characters: a longer count shortens to 999+, or to its max and a plus.",
-      "layout": "stage",
       "set": true,
       "single": true,
       "values": [
@@ -300,7 +296,6 @@
       "key": "color",
       "title": "Color",
       "text": "Error by default, as M3 maps it; material adds the theme's other roles for badges that carry another meaning.",
-      "layout": "stage",
       "set": true,
       "values": [
         {

@@ -29,10 +29,10 @@ export const define = (visual?: Element): void | (() => void) => {
   // The page's app bar figures, wherever they stand (an Overview's playgrounds, its header, At a glance), not
   // only the visual the module was given.
   // Each list once, though every visual on the page calls this.
-  const lists = [...document.querySelectorAll<HTMLElement>('.catalog-visual--app-bar :is(.property-top__list, .property-app__scroller)')].filter(list => !wired.has(list));
+  const lists = [...document.querySelectorAll<HTMLElement>('.catalog-visual--app-bar .property-app__scroller')].filter(list => !wired.has(list));
   for (const list of lists) { wired.add(list); if (list.matches('[data-start-scroll]')) requestAnimationFrame(() => list.scrollTo(0, 120)); }
   // The phone's status bar takes the bar's colour once its list scrolls, as on a device, edge to edge.
-  const tint = (list: HTMLElement) => list.closest('.property-top__screen, .property-app--barred')?.classList.toggle('is-scrolled', list.scrollTop > 0);
+  const tint = (list: HTMLElement) => list.closest('.property-app--barred')?.classList.toggle('is-scrolled', list.scrollTop > 0);
   const onScroll = (event: Event) => tint(event.currentTarget as HTMLElement);
   for (const list of lists) { list.addEventListener('scroll', onScroll, { passive: true }); tint(list); }
   const cleanup = visual ? anatomy(visual) : undefined;

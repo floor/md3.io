@@ -3,7 +3,6 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": "stage",
     "name": "scroll time picker",
     "content": {
       "template": "picker",
@@ -15,7 +14,6 @@
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": "stage",
     "name": "time entry",
     "content": {
       "template": "picker",
@@ -29,7 +27,6 @@
       "key": "type",
       "title": "Variant",
       "text": "Scroll fields that snap to a value, a clock dial, or keyboard entry. People switch to keyboard entry with the toggle in the picker.",
-      "layout": "stage",
       "row": true,
       "values": [
         {
@@ -68,7 +65,6 @@
       "key": "inline",
       "title": "Inline or modal",
       "text": "In the page, each choice commits at once, with no Cancel and OK; in a dialog, OK commits the time.",
-      "layout": "stage",
       "row": true,
       "values": [
         {
@@ -97,7 +93,6 @@
       "key": "format",
       "title": "Clock format",
       "text": "How the time is shown: 12-hour or 24-hour. The value is 24-hour either way.",
-      "layout": "stage",
       "row": true,
       "values": [
         {
@@ -126,7 +121,6 @@
       "key": "orientation",
       "title": "Orientation",
       "text": "The dialog's layout: horizontal puts the dial beside the time.",
-      "layout": "stage",
       "row": true,
       "values": [
         {
@@ -153,7 +147,6 @@
       "key": "seconds",
       "title": "Seconds",
       "text": "Seconds can be added to the time and the value.",
-      "layout": "stage",
       "row": true,
       "values": [
         {
@@ -182,7 +175,6 @@
       "key": "spring",
       "title": "Dial motion",
       "text": "Choose an hour: the hand moves with the fast spatial spring, or the default one of 3.16.",
-      "layout": "stage",
       "row": true,
       "values": [
         {

@@ -3,7 +3,6 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": "stage",
     "stage": {
       "devices": [
         "phone"
@@ -242,7 +241,6 @@
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": "stage",
     "stage": {
       "devices": [
         "phone",
@@ -544,7 +542,6 @@
       "key": "item-layout",
       "title": "Item layout",
       "text": "The icon above the label, or beside it.",
-      "layout": "stage",
       "set": true,
       "stack": true,
       "values": [
@@ -612,7 +609,6 @@
       "key": "badges",
       "title": "Badges",
       "text": "A destination can carry a badge, a count or a dot.",
-      "layout": "stage",
       "set": true,
       "stack": true,
       "values": [

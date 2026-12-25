@@ -3,7 +3,6 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": "stage",
     "name": "rich tooltip",
     "content": {
       "template": "tooltip",
@@ -25,7 +24,6 @@
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": "stage",
     "name": "notifications' tooltip",
     "content": {
       "template": "tooltip-corner",
@@ -44,7 +42,6 @@
       "key": "variant",
       "title": "Variant",
       "text": "Plain, a short label for an icon button; or rich, a few lines about a feature.",
-      "layout": "stage",
       "row": true,
       "values": [
         {
@@ -88,7 +85,6 @@
       "key": "caret",
       "title": "Caret",
       "text": "Opt-in: by default a tooltip has none, and sits 4dp from its target; with one, 8dp, as 3.16 always had it.",
-      "layout": "stage",
       "row": true,
       "values": [
         {

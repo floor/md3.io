@@ -3,7 +3,6 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": "stage",
     "name": "product's split button",
     "content": {
       "template": "product-card",
@@ -35,7 +34,6 @@
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": "stage",
     "name": "reply's split button",
     "content": {
       "template": "reply-card",
@@ -65,7 +63,6 @@
       "key": "variant",
       "title": "Variant",
       "text": "Shared by both halves.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -166,7 +163,6 @@
       "key": "size",
       "title": "Size",
       "text": "From xs to xl, for both halves.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -296,7 +292,6 @@
       "key": "chevron",
       "title": "Chevron alignment",
       "text": "Where the chevron sits in its half while the menu is closed. Center is how 3.16 placed it.",
-      "layout": "stage",
       "set": true,
       "values": [
         {

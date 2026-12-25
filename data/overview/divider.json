@@ -3,7 +3,6 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": "stage",
     "name": "order's dividers",
     "content": {
       "template": "order-summary",
@@ -22,7 +21,6 @@
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": "stage",
     "name": "settings' dividers",
     "content": {
       "template": "divided-settings",
@@ -44,7 +42,6 @@
       "key": "variant",
       "title": "Variant",
       "text": "Full width, to set groups apart; inset, from where the text starts, between items of one group; or middle inset, in from both ends.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -78,7 +75,6 @@
       "key": "orientation",
       "title": "Orientation",
       "text": "Horizontal, between rows; or vertical, between items in a row.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -103,7 +99,6 @@
       "key": "thickness",
       "title": "Thickness",
       "text": "One pixel by default, the outline-variant colour; thicker for a stronger break.",
-      "layout": "stage",
       "set": true,
       "values": [
         {

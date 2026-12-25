@@ -3,7 +3,6 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": "stage",
     "name": "ticket choice",
     "content": {
       "template": "panel",
@@ -39,7 +38,6 @@
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": "stage",
     "name": "checkout's delivery",
     "content": {
       "template": "panel",
@@ -74,7 +72,6 @@
       "key": "selection",
       "title": "Selection",
       "text": "One option of a set, at most: none chosen yet, or one.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -131,7 +128,6 @@
       "key": "direction",
       "title": "Direction",
       "text": "A column, or a row for two or three short options.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -190,7 +186,6 @@
       "key": "disabled",
       "title": "Disabled",
       "text": "One option out of reach, or the whole group.",
-      "layout": "stage",
       "set": true,
       "values": [
         {

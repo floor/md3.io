@@ -3,7 +3,6 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": "stage",
     "name": "date range picker",
     "content": {
       "template": "picker",
@@ -19,7 +18,6 @@
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": "stage",
     "name": "date entry",
     "content": {
       "template": "picker",
@@ -33,7 +31,6 @@
       "key": "variant",
       "title": "Variant",
       "text": "The form: inline under the field, a dialog, or a dialog opened on date entry.",
-      "layout": "stage",
       "row": true,
       "values": [
         {
@@ -70,7 +67,6 @@
       "key": "selection",
       "title": "Selection",
       "text": "One date, or a start and an end.",
-      "layout": "stage",
       "row": true,
       "values": [
         {
@@ -101,7 +97,6 @@
       "key": "view",
       "title": "Initial view",
       "text": "The calendar opens on the days, the months or the years.",
-      "layout": "stage",
       "row": true,
       "values": [
         {

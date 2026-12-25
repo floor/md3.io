@@ -7,6 +7,7 @@ export const define = (visual?: Element): void => {
   defineButtonCard();
   defineTextField();
   defineTextFieldGroup();
-  // A figure's scene may hold one.
+  // A figure's scene may hold one, or be an app's screen.
+  if (visual?.querySelector('m-scaffold')) void import('./scaffold').then(scene => scene.define());
   if (visual?.querySelector('m-card')) void import('./card').then(scene => scene.define());
 };

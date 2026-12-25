@@ -3,7 +3,6 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": "stage",
     "name": "message's toolbar",
     "content": {
       "template": "mail-message",
@@ -59,7 +58,6 @@
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": "stage",
     "name": "note's toolbar",
     "content": {
       "template": "note",
@@ -135,7 +133,6 @@
       "key": "variant",
       "title": "Variant",
       "text": "Docked, full width at the bottom of the screen; or floating, a pill above the content.",
-      "layout": "stage",
       "values": [
         {
           "label": "docked",
@@ -234,7 +231,6 @@
       "key": "color",
       "title": "Color",
       "text": "The surface container colour, or the primary container.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -297,7 +293,6 @@
       "key": "orientation",
       "title": "Orientation",
       "text": "A floating toolbar's layout: a docked one is always horizontal.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -360,7 +355,6 @@
       "key": "arrangement",
       "title": "Arrangement",
       "text": "A docked toolbar's items spread over its width, or centred, 32dp apart.",
-      "layout": "stage",
       "set": true,
       "stack": true,
       "values": [
@@ -426,7 +420,6 @@
       "key": "fab",
       "title": "FAB",
       "text": "A FAB beside a floating toolbar, at either end.",
-      "layout": "stage",
       "set": true,
       "stack": true,
       "values": [

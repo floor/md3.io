@@ -3,7 +3,6 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": "stage",
     "name": "trip's tabs",
     "content": {
       "template": "places",
@@ -161,7 +160,6 @@
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": "stage",
     "name": "music library's tabs",
     "content": {
       "template": "places",
@@ -442,7 +440,6 @@
       "key": "variant",
       "title": "Variant",
       "text": "Primary tabs, for a page's main destinations, or secondary tabs, within a section.",
-      "layout": "stage",
       "set": true,
       "stack": true,
       "values": [
@@ -500,7 +497,6 @@
       "key": "icons",
       "title": "Icons",
       "text": "A label alone, an icon above the label, or an icon alone, with a name for screen readers.",
-      "layout": "stage",
       "set": true,
       "stack": true,
       "values": [
@@ -588,7 +584,6 @@
       "key": "badge",
       "title": "Badge",
       "text": "A tab can carry a badge: a count or a short text.",
-      "layout": "stage",
       "set": true,
       "single": true,
       "values": [

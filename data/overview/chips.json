@@ -3,7 +3,6 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": "stage",
     "name": "message's chips",
     "content": {
       "template": "message",
@@ -55,7 +54,6 @@
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": "stage",
     "name": "restaurant's filters",
     "content": {
       "template": "restaurants",
@@ -110,7 +108,6 @@
       "key": "type",
       "title": "Type",
       "text": "Assist chips start an action; filter chips narrow content; input chips hold what a person entered; suggestion chips offer what they might want.",
-      "layout": "stage",
       "set": true,
       "stack": true,
       "values": [
@@ -208,7 +205,6 @@
       "key": "icons",
       "title": "Icons",
       "text": "A leading icon names an action; a trailing icon opens more choices; an avatar stands for a person on an input chip.",
-      "layout": "stage",
       "set": true,
       "stack": true,
       "values": [
@@ -287,7 +283,6 @@
       "key": "elevated",
       "title": "Elevation",
       "text": "Flat, with an outline; or elevated, where the chip sits over an image or a busy surface.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -329,7 +324,6 @@
       "key": "selection",
       "title": "Selection",
       "text": "Filter chips: one choice at a time, or several.",
-      "layout": "stage",
       "set": true,
       "stack": true,
       "values": [
@@ -394,7 +388,6 @@
       "key": "disabled",
       "title": "Disabled",
       "text": "Disabled, a chip stays visible but takes no input.",
-      "layout": "stage",
       "set": true,
       "values": [
         {

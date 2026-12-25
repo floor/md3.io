@@ -3,7 +3,6 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": "stage",
     "name": "trip's extended FAB",
     "content": {
       "template": "trip-app",
@@ -40,7 +39,6 @@
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": "stage",
     "name": "mail's extended FAB",
     "content": {
       "template": "compose-app",
@@ -69,7 +67,6 @@
       "key": "variant",
       "title": "Variant",
       "text": "Its colour style: a container colour, or the colour itself.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -138,7 +135,6 @@
       "key": "size",
       "title": "Size",
       "text": "Expressive comes in small, medium and large. Baseline uses its own label style and spacing.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -184,7 +180,6 @@
       "key": "icon-position",
       "title": "Icon position",
       "text": "The icon before the label, or after it.",
-      "layout": "stage",
       "set": true,
       "values": [
         {

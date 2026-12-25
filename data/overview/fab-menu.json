@@ -3,7 +3,6 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": "stage",
     "name": "files' FAB menu",
     "content": {
       "template": "files-app",
@@ -58,7 +57,6 @@
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": "stage",
     "name": "notes' FAB menu",
     "content": {
       "template": "notes-menu-app",
@@ -105,7 +103,6 @@
       "key": "color",
       "title": "Color",
       "text": "Its colour set: primary, secondary or tertiary.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -198,7 +195,6 @@
       "key": "size",
       "title": "Size",
       "text": "The FAB's size: default, medium or large.",
-      "layout": "stage",
       "set": true,
       "values": [
         {

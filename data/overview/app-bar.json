@@ -4,7 +4,6 @@
     "label": "hero",
     "name": "library's app bar",
     "background": "none",
-    "layout": "stage",
     "content": {
       "template": "app-bar-phone",
       "type": "small",
@@ -40,7 +39,6 @@
     "label": "glance",
     "name": "article's large app bar",
     "background": "none",
-    "layout": "stage",
     "content": {
       "template": "app-bar-phone",
       "type": "large",
@@ -95,7 +93,6 @@
       "key": "variants",
       "title": "Variants",
       "text": "Small and centre-aligned bars use one 64dp row. Medium and large put the title on a second row. The flexible variants add an optional subtitle, centred text and an image.",
-      "layout": "stage",
       "values": [
         {
           "label": "small",
@@ -184,7 +181,6 @@
       "key": "scroll",
       "title": "Scroll states",
       "text": "Flat at the top of the page; once it scrolls, the bar takes its scrolled colour and a level of elevation.",
-      "layout": "stage",
       "row": true,
       "values": [
         {
@@ -259,7 +255,6 @@
       "key": "inset",
       "title": "Inset layout",
       "text": "Edge buttons of 48dp, 4dp from the edge; or wide, the insets and 40dp buttons of 3.16.",
-      "layout": "stage",
       "values": [
         {
           "label": "standard",

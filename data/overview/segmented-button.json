@@ -4,7 +4,6 @@
     "label": "hero",
     "name": "music app's downloads",
     "background": "none",
-    "layout": "stage",
     "content": {
       "template": "downloads",
       "title": "Your downloads",
@@ -148,7 +147,6 @@
     "label": "glance",
     "name": "data usage",
     "background": "none",
-    "layout": "stage",
     "content": {
       "template": "data-usage",
       "title": "Data usage",
@@ -266,7 +264,6 @@
       "key": "mode",
       "title": "Selection",
       "text": "Single-select keeps one segment chosen, as radio buttons do; multi-select lets people choose any number, none included, as checkboxes do.",
-      "layout": "stage",
       "row": true,
       "values": [
         {
@@ -323,7 +320,6 @@
       "key": "icons",
       "title": "Icons",
       "text": "Text, or an icon beside the text. A selected segment shows a check mark in place of its icon.",
-      "layout": "stage",
       "row": true,
       "values": [
         {
@@ -381,7 +377,6 @@
       "key": "density",
       "title": "Density",
       "text": "Each step down takes 4px from the height: 40, 36 and 32px. Only the height changes.",
-      "layout": "stage",
       "values": [
         {
           "label": "default",

@@ -3,7 +3,6 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": "stage",
     "name": "files app's drawer",
     "content": {
       "template": "places",
@@ -235,7 +234,6 @@
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": "stage",
     "name": "mail app's drawer",
     "content": {
       "template": "places",
@@ -534,7 +532,6 @@
       "key": "dense",
       "title": "Density",
       "text": "Dense items are 36dp high, with a 48dp hit target; the type and the icons stay the same.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -652,7 +649,6 @@
       "key": "icons",
       "title": "Icons",
       "text": "A destination can show an icon before its label.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -761,7 +757,6 @@
       "key": "sections",
       "title": "Sections",
       "text": "A destination with destinations of its own is a section that opens and closes.",
-      "layout": "stage",
       "set": true,
       "values": [
         {

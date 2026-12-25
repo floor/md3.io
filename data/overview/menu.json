@@ -4,7 +4,6 @@
     "label": "hero",
     "name": "photo's menu",
     "background": "none",
-    "layout": "stage",
     "content": {
       "template": "menu",
       "figure": "hero"
@@ -14,7 +13,6 @@
     "label": "glance",
     "name": "editor's menu",
     "background": "none",
-    "layout": "stage",
     "content": {
       "template": "menu",
       "figure": "glance"
@@ -25,7 +23,6 @@
       "key": "variant",
       "title": "Variant",
       "text": "Vertical menus, M3 Expressive's: rounded, with colour styles, selection and a submenu; their groups set apart by a gap or a divider.",
-      "layout": "stage",
       "row": true,
       "values": [
         {
@@ -50,7 +47,6 @@
       "key": "baseline",
       "title": "Baseline",
       "text": "The earlier menu, still available: square corners and the standard colours.",
-      "layout": "stage",
       "single": true,
       "values": [
         {
@@ -67,7 +63,6 @@
       "key": "layout",
       "title": "Layout",
       "text": "Standard, one list; or grouped, its items in groups apart, here opened from a split button.",
-      "layout": "stage",
       "row": true,
       "values": [
         {
@@ -92,7 +87,6 @@
       "key": "submenu",
       "title": "Submenus",
       "text": "An item can open a submenu beside it, without covering it; best on large screens, where there is room.",
-      "layout": "stage",
       "single": true,
       "values": [
         {
@@ -109,7 +103,6 @@
       "key": "color",
       "title": "Color",
       "text": "Standard, on a surface colour; or vibrant, in the tertiary colours, to stand out.",
-      "layout": "stage",
       "row": true,
       "values": [
         {
@@ -134,7 +127,6 @@
       "key": "density",
       "title": "Density",
       "text": "Dense items are shorter, for long menus and pointer use.",
-      "layout": "stage",
       "row": true,
       "values": [
         {
