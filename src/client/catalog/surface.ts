@@ -8,9 +8,12 @@ registerStyles({
     + ':host .catalog-tooltip{display:flex;flex-direction:column;align-items:center}'
     + '.catalog-picker dialog{position:static;display:block;margin:0;inset:auto;transform:none;max-height:none}'
     + '.catalog-picker>.mtrl-datepicker{display:contents}'
-    // Over an app in a device: the picker's own scrim, which a dialog out of the top layer does not draw.
-    + '.catalog-picker--app{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;background:color-mix(in srgb,var(--mtrl-sys-color-scrim) 32%,transparent)}'
-    + '.catalog-picker--app[hidden]{display:none}'
+    // Over an app in a device: the picker's own scrim, which a dialog out of the top layer does not draw. It comes and
+    // goes as material's dialog's does (500ms in, 150ms out).
+    + '.catalog-picker--app{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;background:color-mix(in srgb,var(--mtrl-sys-color-scrim) 32%,transparent);transition:background-color 500ms linear}'
+    + '.catalog-picker--app.is-shut{visibility:hidden;background:transparent;transition:background-color 150ms linear,visibility 0s 150ms}'
+    + '.catalog-picker--app dialog:not([open]){display:none}'
+    + '@media (prefers-reduced-motion:reduce){.catalog-picker--app.catalog-picker--app{transition:none}}'
     // An inline time picker has no dialog: its surface is the part shown.
     + '.catalog-picker>*>:not(dialog):not(:has(dialog)):not([part=inline]){display:none}',
 });
@@ -117,13 +120,13 @@ export const tellApp = (element: HTMLElement, detail: Picked): void => {
  * A picker over the app that opens it, in a device: open when the page loads, and again when the app asks, with the value
  * the app gives. Closed, it leaves the app alone, and the focus goes back to what opened it.
  */
-export function overApp(build: (value?: string) => InPlacePicker & { close: () => unknown }): ElementComponent {
+export function overApp(build: (value?: string, asked?: boolean) => InPlacePicker & { close: () => unknown }): ElementComponent {
   const element = document.createElement('div');
   element.className = 'catalog-picker catalog-picker--app';
   let picker: ReturnType<typeof build> | undefined, active = true;
   const host = () => (element.getRootNode() as ShadowRoot).host as HTMLElement | undefined;
   const closed = (shown: boolean) => {
-    element.hidden = shown;
+    element.classList.toggle('is-shut', shown);
     host()?.closest('.property-dialog-screen')?.classList.toggle('is-dialog-closed', shown);
   };
   const show = (value?: string, asked = false) => {
@@ -131,7 +134,7 @@ export function overApp(build: (value?: string) => InPlacePicker & { close: () =
     // The app's own list or button, which a picker's dialog, out of the top layer, does not remember.
     const root = host()?.getRootNode() as Document | ShadowRoot | undefined, opener = asked ? root?.activeElement as HTMLElement | null : null;
     picker?.destroy();
-    const next = picker = build(value);
+    const next = picker = build(value, asked);
     closed(false);
     // It opens with the page: that must not take the focus, nor scroll to it.
     element.inert = !asked;

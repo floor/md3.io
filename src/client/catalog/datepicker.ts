@@ -13,8 +13,8 @@ const fromToday = (days: number): Date => { const today = new Date(); return new
 /** The picker of an app in a device (src/server/picker-screens.ts), over it: it opens again on the dates last chosen. */
 const inApp = (options: Record<string, unknown>) => {
   let value = options.value;
-  return overApp(() => {
-    const picker = createDatePicker({ animate: false, ...options, value } as never);
+  return overApp((_, asked) => {
+    const picker = createDatePicker({ animate: asked, ...options, value } as never);
     picker.on('change', ((picked: { value: Date | [Date, Date] | null }) => {
       if (!picked.value) return;
       value = picked.value;
