@@ -3,11 +3,7 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": {
-      "name": "tablet-side",
-      "width": 600,
-      "height": 420
-    },
+    "layout": "stage",
     "name": "photo app's rail",
     "content": {
       "template": "places",
@@ -54,6 +50,66 @@
             "Mountain cabin",
             "63 photos",
             "Nov 15"
+          ],
+          [
+            "Botanical garden",
+            "32 photos",
+            "Nov 9"
+          ],
+          [
+            "Sunday bikes",
+            "17 photos",
+            "Nov 2"
+          ],
+          [
+            "Harbour at night",
+            "28 photos",
+            "Oct 26"
+          ],
+          [
+            "Autumn leaves",
+            "54 photos",
+            "Oct 19"
+          ],
+          [
+            "Birthday lunch",
+            "36 photos",
+            "Oct 11"
+          ],
+          [
+            "Coast road",
+            "72 photos",
+            "Sep 28"
+          ],
+          [
+            "Rooftop dinner",
+            "15 photos",
+            "Sep 20"
+          ],
+          [
+            "First day of school",
+            "11 photos",
+            "Sep 7"
+          ],
+          [
+            "Camping",
+            "88 photos",
+            "Aug 24"
+          ],
+          [
+            "Garden party",
+            "45 photos",
+            "Aug 10"
+          ],
+          [
+            "Night train",
+            "19 photos",
+            "Jul 27"
+          ],
+          [
+            "Island week",
+            "134 photos",
+            "Jul 13"
           ]
         ],
         "explore": [
@@ -68,6 +124,42 @@
           [
             "Water",
             "156 photos"
+          ],
+          [
+            "Animals",
+            "74 photos"
+          ],
+          [
+            "Architecture",
+            "121 photos"
+          ],
+          [
+            "Sunsets",
+            "67 photos"
+          ],
+          [
+            "Flowers",
+            "89 photos"
+          ],
+          [
+            "Snow",
+            "52 photos"
+          ],
+          [
+            "Cities",
+            "203 photos"
+          ],
+          [
+            "Beaches",
+            "118 photos"
+          ],
+          [
+            "Forests",
+            "95 photos"
+          ],
+          [
+            "Trains",
+            "23 photos"
           ]
         ],
         "sharing": [
@@ -80,19 +172,59 @@
             "Family",
             "18 people",
             "Nov 20"
+          ],
+          [
+            "Hiking group",
+            "7 people",
+            "Nov 12"
+          ],
+          [
+            "Mia Torres",
+            "Shared Holiday photos",
+            "Oct 28"
+          ],
+          [
+            "Neighbours",
+            "12 people",
+            "Oct 5"
+          ],
+          [
+            "Book club",
+            "9 people",
+            "Sep 18"
           ]
         ]
+      }
+    },
+    "stage": {
+      "devices": [
+        "tablet"
+      ],
+      "device": "tablet",
+      "still": true,
+      "cameras": {
+        "tablet": {
+          "zoom": 0.78,
+          "margin": 24,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.2
+          ]
+        }
+      },
+      "models": {
+        "tablet": "ipad-mini"
       }
     }
   },
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": {
-      "name": "tablet-side",
-      "width": 640,
-      "height": 440
-    },
+    "layout": "stage",
     "name": "mail app's rail",
     "content": {
       "template": "places",
@@ -153,6 +285,61 @@
             "Lee Chen",
             "Recipe to try",
             "Mon"
+          ],
+          [
+            "Mia Torres",
+            "Holiday photos",
+            "Sun"
+          ],
+          [
+            "Jordan Reyes",
+            "Choir on Thursday",
+            "Sat"
+          ],
+          [
+            "Priya Nair",
+            "Keys to the studio",
+            "Sat"
+          ],
+          [
+            "Sam Holt",
+            "The boat is booked",
+            "Fri"
+          ],
+          [
+            "Noah Berg",
+            "Chess, same time?",
+            "Dec 4"
+          ],
+          [
+            "Elena Rossi",
+            "Bread starter, day five",
+            "Dec 3"
+          ],
+          [
+            "Omar Haddad",
+            "Notes from the talk",
+            "Dec 2"
+          ],
+          [
+            "Grace Kim",
+            "A spare ticket",
+            "Dec 1"
+          ],
+          [
+            "Felix Braun",
+            "Moving day",
+            "Nov 29"
+          ],
+          [
+            "Lucia Marin",
+            "Garden plans",
+            "Nov 28"
+          ],
+          [
+            "Tom Baker",
+            "Lost umbrella",
+            "Nov 27"
           ]
         ],
         "outbox": [
@@ -164,6 +351,11 @@
           [
             "To the team",
             "Notes from Friday",
+            "Sending"
+          ],
+          [
+            "To Grace Kim",
+            "Re: A spare ticket",
             "Sending"
           ]
         ],
@@ -177,6 +369,31 @@
             "Mia Torres",
             "Holiday photos",
             "Oct 28"
+          ],
+          [
+            "Elena Rossi",
+            "Bread starter, day five",
+            "Dec 3"
+          ],
+          [
+            "Lucia Marin",
+            "Garden plans",
+            "Nov 28"
+          ],
+          [
+            "Priya Nair",
+            "Map of the studio",
+            "Nov 15"
+          ],
+          [
+            "Lee Chen",
+            "Dumplings, step by step",
+            "Nov 2"
+          ],
+          [
+            "Sam Holt",
+            "Lake cabin address",
+            "Sep 30"
           ]
         ],
         "trash": [
@@ -189,8 +406,66 @@
             "Store",
             "Your receipt",
             "Oct 27"
+          ],
+          [
+            "Cinema",
+            "This week's programme",
+            "Oct 24"
+          ],
+          [
+            "Garden club",
+            "Bulbs to plant now",
+            "Oct 20"
+          ],
+          [
+            "Library",
+            "Your loan ends soon",
+            "Oct 16"
+          ],
+          [
+            "Shoe shop",
+            "A parcel is on its way",
+            "Oct 12"
           ]
         ]
+      }
+    },
+    "stage": {
+      "devices": [
+        "tablet",
+        "desktop"
+      ],
+      "device": "tablet",
+      "height": 420,
+      "cameras": {
+        "tablet": {
+          "zoom": 0.62,
+          "margin": 44,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.08
+          ]
+        },
+        "desktop": {
+          "zoom": 0.47,
+          "margin": 44,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.08
+          ]
+        }
+      },
+      "models": {
+        "tablet": "ipad-mini",
+        "desktop": "window-1024"
       }
     }
   },
