@@ -49,7 +49,7 @@ const searchScenarios: readonly Scenario[] = [
 
 export const searchComponent = {
   group: 'Selection & input', name: 'Search', factory: 'createSearch', variable: 'search',
-  description: 'Start with a search bar, then explore suggestions in a docked or fullscreen view.',
+  description: 'Start with a search bar, then see suggestions docked or fullscreen.',
   summary: 'Search with suggestions and an expanded view.', styles: ['search'],
   previewStyles: ['card', 'list', 'divider'],
   scenarios: searchScenarios,
