@@ -166,7 +166,7 @@ keep_three() {
   done < <(find "$releases" -maxdepth 1 -type d -printf '%T@ %p\n' | sort -rn | cut -d ' ' -f2-)
 }
 activate() (
-  local rev=$1 reason=$2 tip old old_path bootstrap=0 bootstrap_marker= destination="$releases/$1"
+  local rev=$1 reason=$2 tip old old_path bootstrap=0 prebuilt=0 bootstrap_marker= destination="$releases/$1"
   if [[ "$reason" = switch ]]; then
     tip=$(remote_tip) || fail "cannot read origin/$branch."
     [[ "$rev" = "$tip" ]] || fail "requested release is not origin/$branch."
@@ -182,12 +182,23 @@ activate() (
     [[ "$(readlink "$live")" = "$old_path" ]] && ready "$old" rollback || fail 'live path is not a known release.'
     if [[ "$old" = "$rev" ]]; then
       check_site "$destination" || fail 'the active release is unhealthy.'
+      echo "Already live: $rev"
       return
     fi
   else
     [[ -d "$live/.git" && ! -L "$live/.git" && ! -L "$live/dist" && ! -L "$live/node_modules" ]] || fail 'live checkout is not a regular clone and build.'
-    [[ "$old" != "$rev" ]] || fail 'the requested commit is already in the legacy checkout.'
-    [[ ! -e "$old_path" && ! -L "$old_path" && -d "$live/dist" && -d "$live/node_modules" ]] || fail 'cannot retain the live checkout as the first rollback release.'
+    [[ -d "$live/dist" && -d "$live/node_modules" ]] || fail 'the live checkout has no build to keep.'
+    if [[ "$old" = "$rev" ]]; then
+      check_site "$live" || fail 'the live checkout is at the requested commit but unhealthy.'
+      echo "Already live: $rev, in the plain checkout."
+      return
+    fi
+    # The live commit may have been pre-built too. What runs is the checkout,
+    # whose dependencies and build can differ: it takes that release's place.
+    if [[ -e "$old_path" || -L "$old_path" ]]; then
+      ready "$old" switch || fail 'the live commit has a release directory, but it is not a valid build.'
+      prebuilt=1
+    fi
     bootstrap=1
   fi
   stage=$(mktemp -d "$releases/.switch.XXXXXX")
@@ -196,6 +207,7 @@ activate() (
   recover() {
     local status=$?
     trap - EXIT
+    trap '' INT TERM HUP
     if [[ "$status" != 0 && "$(readlink "$live" || true)" = "$destination" ]]; then
       echo "Activation failed. Restoring $old." >&2
       if { [[ "$bootstrap" = 1 ]] && exchange_paths "$live" "$old_path"; } || { [[ "$bootstrap" = 0 ]] && point_at "$old_path"; }; then
@@ -211,6 +223,10 @@ activate() (
     if [[ "$bootstrap" = 1 && -L "$old_path" && "$(readlink "$old_path")" = "$destination" ]]; then
       unlink "$old_path" || echo 'Could not remove the temporary rollback link.' >&2
     fi
+    if [[ -d "$stage/prebuilt" && ! -e "$old_path" && ! -L "$old_path" ]]; then
+      mv -T -- "$stage/prebuilt" "$old_path" || echo "Could not put the pre-built $old back." >&2
+      if [[ -f "$stage/prebuilt-ready" ]]; then mv -Tf -- "$stage/prebuilt-ready" "$releases/.$old.ready" || true; fi
+    fi
     # If recovery left a real rollback checkout, keep its marker with it.
     if [[ -d "$old_path" && ! -L "$old_path" ]]; then bootstrap_marker=; fi
     trash_release "$stage" "$bootstrap_marker" || echo 'Could not move the temporary switch state to release trash.' >&2
@@ -223,6 +239,10 @@ activate() (
     [[ "$rev" = "$tip" ]] || fail "origin/$branch moved before activation."
   fi
   if [[ "$bootstrap" = 1 ]]; then
+    if [[ "$prebuilt" = 1 ]]; then
+      mv -T -- "$old_path" "$stage/prebuilt"
+      mv -T -- "$releases/.$old.ready" "$stage/prebuilt-ready"
+    fi
     bootstrap_marker="$releases/.$old.ready"
     printf 'previous\n' > "$stage/previous-ready"
     mv -Tf -- "$stage/previous-ready" "$bootstrap_marker"
@@ -233,6 +253,9 @@ activate() (
   fi
   pm2 reload "$app" >/dev/null || fail "could not reload $app."
   check_site "$destination" || fail 'the reloaded release did not serve both health URLs.'
+  # The switch is done once PREVIOUS names the old release: no signal may stop
+  # it halfway and bring the old path back under the new record.
+  trap '' INT TERM HUP
   printf '%s\n' "$old" > "$stage/PREVIOUS"
   mv -Tf -- "$stage/PREVIOUS" "$releases/PREVIOUS"
   trap - EXIT INT TERM HUP
