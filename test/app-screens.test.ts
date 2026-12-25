@@ -3,7 +3,7 @@ import { figuresOf } from '../src/server/component-properties';
 
 // The owner, 2026-12-25: an app shown in a device is built as a reader would build it, on material's scaffold.
 describe('the apps in the device stages', () => {
-  for (const [slug, places] of [['snackbar', ['glance']], ['toolbar', ['hero', 'glance', 'variant/docked', 'variant/floating']], ['search', ['hero', 'glance', 'style/contained', 'style/divided', 'layout/fullscreen-contained', 'layout/docked-contained', 'layout/fullscreen-divided', 'layout/docked-divided']]] as const) {
+  for (const [slug, places] of [['app-bar', ['hero', 'glance', 'scroll/flat', 'scroll/scrolled']], ['bottom-sheet', ['hero', 'glance', 'variant/standard', 'variant/modal']], ['side-sheet', ['variant/standard', 'variant/modal']], ['snackbar', ['hero', 'glance']], ['toolbar', ['hero', 'glance', 'variant/docked', 'variant/floating']], ['search', ['hero', 'glance', 'style/contained', 'style/divided', 'layout/fullscreen-contained', 'layout/docked-contained', 'layout/fullscreen-divided', 'layout/docked-divided']]] as const) {
     test(`${slug}: each screen is the scaffold's`, () => {
       const figures = figuresOf(slug);
       for (const place of places) expect(figures.find(({ at }) => at === place)?.markup, `${slug} ${place}`).toContain('<m-scaffold');

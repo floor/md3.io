@@ -23,8 +23,8 @@ export const inboxApp = (snackbar: string) => `<div class="property-app property
 const ALBUM = [[1080, 'Strawberries in a punnet'], [1011, 'A canoe on a mountain lake'], [1015, 'A river between hills'], [1016, 'A canyon at dusk'], [1018, 'Green mountains under clouds'], [1036, 'A snowy slope'], [1043, 'A cliff above a river and its pines'], [1059, 'A shop with framed pictures on its wall'], [1060, 'A barista at work']] as const;
 const photo = (id: number, width: number, height: number, alt: string) => `<img src="https://picsum.photos/id/${id}/${width}/${height}" alt="${alt}" width="${width}" height="${height}">`;
 /** A photo open in a gallery: its button saves it, and the snackbar's View opens the album it went to. */
-export const savedPhotoApp = (snackbar: string) => `<div class="property-app property-app--snack"><div class="property-photo-page">${photo(1080, 440, 900, ALBUM[0][1])}`
-  + `<div class="property-photo-page__bar">${m('icon-button', { icon: symbols.arrowBack, 'aria-label': 'Back' })}<span></span>${m('icon-button', { icon: symbols.photoLibrary, 'aria-label': 'Save to the album', 'data-save-photo': true })}</div></div>${snackbar}`
+export const savedPhotoApp = (snackbar: string) => `<div class="property-app property-app--scaffold property-app--snack">${appScreen({ main: `<div class="property-photo-page">${photo(1080, 440, 900, ALBUM[0][1])}`
+  + `<div class="property-photo-page__bar">${m('icon-button', { icon: symbols.arrowBack, 'aria-label': 'Back' })}<span></span>${m('icon-button', { icon: symbols.photoLibrary, 'aria-label': 'Save to the album', 'data-save-photo': true })}</div></div>` })}${snackbar}`
   + `<div class="property-saved property-app--scaffold" data-album hidden>${appScreen({ top: bar('Summer', ['arrowBack', 'Back to the photo']), main: `<div class="property-saved__grid">${ALBUM.map(([id, alt]) => photo(id, 240, 240, alt)).join('')}</div>` })}</div></div>`;
 
 const MESSAGES = [

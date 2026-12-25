@@ -81,6 +81,9 @@ const dressAsModal = (): void => {
 };
 
 export const define = (visual?: Element): void | (() => void) => {
+  // The app under the sheet, on material's scaffold with its bar.
+  if (visual?.querySelector('m-scaffold')) void import('./scaffold').then(scene => scene.define());
+  if (visual?.querySelector('m-app-bar')) void import('./app-bar').then(scene => scene.define());
   defineButtonCard();
   defineCheckboxCard();
   // The shop's lamps (component-properties.ts); the stays' places and their filters' divider.

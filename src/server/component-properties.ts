@@ -29,6 +29,7 @@ import { validatePlaygroundPage, type PlaygroundPageSpec, type PlaygroundStageSp
 import { deviceStage } from './device-stage';
 import { scaffoldScreen, type ScaffoldScreen } from './scaffold-screens';
 import { INFO_CODE, SETTINGS_CODE, infoApp, settingsApp, mapApp, PHOTO_CODE, photoApp, PLACE_CODE, SHARE_CODE, shareApp, SONG_CODE, songApp, staysApp, staysCode } from './sheet-screens';
+import { appScreen } from './app-screen';
 import { inboxApp, messageApp, noteApp, savedPhotoApp } from './message-screens';
 import { SEARCH_APPS, searchApp } from './search-screens';
 import { existsSync, readFileSync } from 'node:fs';
@@ -143,14 +144,13 @@ let screens = 0;
 const phoneTop = (type: string, follow = false, scrolled = false, inStage = false, name: BarApp = 'library') => {
   const app = barApps[name];
   const id = `property-scroll-${++screens}`;
+  const bar = m('app-bar', { ...(inStage ? { slot: 'top' } : {}), type, headline: app.title, ...(follow ? { 'scroll-target': id } : { 'no-scroll': true }) },
+    m('icon-button', { slot: 'leading', icon: symbols[app.leading[0]], 'aria-label': app.leading[1] }) + app.actions.map(([icon, label]) => m('icon-button', { slot: 'trailing', icon: symbols[icon], 'aria-label': label })).join(''));
+  // The app's content (its list is material's, FLO-1740), in the element the bar follows as it scrolls.
+  const list = `<div class="${inStage ? 'property-app__scroller' : 'property-top__list'}" id="${id}" tabindex="0" aria-label="${app.title}"${scrolled ? ' data-start-scroll' : ''}>${app.content()}</div>`;
+  if (inStage) return `<div class="property-app property-app--scaffold property-app--barred">${appScreen({ top: bar, main: list })}</div>`;
   // The phone's status bar (the time, signal, battery), as the overview cards' frames show it.
-  return `<div class="${inStage ? 'property-app' : 'property-top'} property-top--${type}"><div class="property-top__screen">${inStage ? '' : statusBar}<div class="property-top__body">`
-    + m('app-bar', { type, headline: app.title, ...(follow ? { 'scroll-target': id } : { 'no-scroll': true }) },
-      m('icon-button', { slot: 'leading', icon: symbols[app.leading[0]], 'aria-label': app.leading[1] }) + app.actions.map(([icon, label]) => m('icon-button', { slot: 'trailing', icon: symbols[icon], 'aria-label': label })).join(''))
-    // The app's content (its list is material's, FLO-1740), in the element the bar follows as it scrolls.
-    + `<div class="property-top__list" id="${id}" tabindex="0" aria-label="${app.title}"${scrolled ? ' data-start-scroll' : ''}>`
-    + app.content()
-    + `</div></div></div></div>`;
+  return `<div class="property-top property-top--${type}"><div class="property-top__screen">${statusBar}<div class="property-top__body">${bar}${list}</div></div></div>`;
 };
 // The variants, as M3's figure: each bar alone, at its own height, stacked and numbered.
 const variantBar = (type: string, insetLayout?: string, subtitle?: string, titleAlign?: string) => `<div class="property-bar property-bar--${type}">` + m('app-bar', { type, headline: 'Headline', 'no-scroll': true, 'inset-layout': insetLayout, subtitle, 'headline-align': titleAlign },
@@ -838,7 +838,7 @@ export function figuresOf(slug: string): { at: string; slug: string; markup: str
   const file = resolve(OVERVIEW, `${slug}.json`);
   if (!existsSync(file)) return [];
   const spec = JSON.parse(readFileSync(file, 'utf8')) as PlaygroundPageSpec;
-  const values = [...(['hero', 'glance'] as const).flatMap(key => spec[key] ? [[key, spec[key]!] as const] : []), ...spec.groups.flatMap(group => group.values.map(value => [`${group.key}/${value.label}`, value] as const))];
+  const values = [...(['hero', 'glance'] as const).flatMap(key => spec[key] ? [[key, spec[key]!] as const] : []), ...spec.groups.flatMap(group => group.values.map(value => [`${group.key}/${value.label}`, { ...value, stage: value.stage ?? group.stage }] as const))];
   return values.map(([at, value]) => {
     const made = makeValue(slug, value);
     const config = made.config || value.config ? { ...value.config, ...made.config, ...value.config } : undefined;
