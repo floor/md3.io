@@ -74,19 +74,26 @@ function stableBox(before: Box | null, after: Box | null, keys: (keyof Box)[], t
 const LEAD_ROOM = 6;
 /**
  * A centred title moves by half a line when the text under it takes another line, as the font arrives or on a machine
- * that draws it a little wider. So that text keeps its lines in a tile LEAD_ROOM narrower: near the edge fails here, on
- * every machine, rather than on one of them.
+ * that draws it a little wider. So that text keeps its lines with LEAD_ROOM less than the width it may take: most near
+ * misses fail here, on every machine, rather than on one of them. Only the text narrows: its size follows the tile's
+ * width (site.css, cqi), and would shrink with it.
  */
-async function checkLeadRoom(page: Page, label: string) {
+export async function checkLeadRoom(page: Page, label: string) {
   const tight = await page.evaluate(room => {
     const tile = document.querySelector<HTMLElement>('main .page-hero__text');
     const lead = tile?.querySelector('p');
-    if (!tile || !lead || getComputedStyle(tile).justifyContent !== 'center') return null;
-    const before = lead.getBoundingClientRect().height, padding = tile.style.paddingInlineEnd;
-    tile.style.paddingInlineEnd = `${parseFloat(getComputedStyle(tile).paddingInlineEnd) + room}px`;
-    const after = lead.getBoundingClientRect().height;
-    tile.style.paddingInlineEnd = padding;
-    return after > before ? lead.textContent?.trim() : null;
+    if (!tile || !lead) return null;
+    const box = getComputedStyle(tile), text = getComputedStyle(lead);
+    if (box.justifyContent !== 'center') return null;
+    const inside = tile.clientWidth - parseFloat(box.paddingInlineStart) - parseFloat(box.paddingInlineEnd);
+    const width = Math.min(inside, parseFloat(text.maxWidth) || inside);
+    const before = lead.getBoundingClientRect().height, style = lead.getAttribute('style');
+    try {
+      lead.style.setProperty('max-width', `${width - room}px`, 'important');
+      return lead.getBoundingClientRect().height > before + 1 ? lead.textContent?.trim() : null;
+    } finally {
+      if (style === null) lead.removeAttribute('style'); else lead.setAttribute('style', style);
+    }
   }, LEAD_ROOM);
   assert.equal(tight, null, `${label}: the header's text is within ${LEAD_ROOM}px of another line; shorten it`);
 }
