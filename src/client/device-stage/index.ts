@@ -224,6 +224,15 @@ function mountStage(figure: HTMLElement): () => void {
     event.preventDefault();
   });
 
+  // A control of the app that takes the focus outside the stage makes the browser scroll the stage to it, where nothing
+  // scrolls back: the device moves by as much instead, so it can be dragged back or fitted.
+  listen(viewport, 'scroll', () => {
+    const { scrollLeft, scrollTop } = viewport;
+    if (!scrollLeft && !scrollTop) return;
+    viewport.scrollTo({ left: 0, top: 0, behavior: 'instant' });
+    move(-scrollLeft, -scrollTop);
+  });
+
   // The stage's size changes the camera's view until the reader has their own.
   const resized = new ResizeObserver(() => { if (!own) reset(); });
   resized.observe(viewport);

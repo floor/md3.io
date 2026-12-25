@@ -29,7 +29,7 @@
 /* The display: the bar and the window inside the bezel, its corners rounded as one. Rounded each on its own, a 32 px
    bar could not hold a 46 px corner, and the browser would shrink it. Its own surface: scaled, the bar and the window
    can meet between two pixels, where the bezel showed as a line. */
-.device-stage__display { display: flex; flex-direction: column; flex: none; overflow: hidden; border-radius: var(--screen-radius); background: var(--mtrl-sys-color-surface); }
+.device-stage__display { position: relative; display: flex; flex-direction: column; flex: none; overflow: hidden; border-radius: var(--screen-radius); background: var(--mtrl-sys-color-surface); }
 .device-stage__bar {
   position: relative; flex: none; height: var(--bar); overflow: hidden;
   background: var(--mtrl-sys-color-surface); color: var(--mtrl-sys-color-on-surface);
@@ -60,6 +60,7 @@
    background; a value's number stays beside it in a row, under it otherwise. */
 .catalog-visual.property-stage.playground.playground--staged { display: flex; align-items: stretch; padding: 0; }
 .playground--staged > .property-value { flex: 1; min-width: 0; grid-template-columns: 2.5em minmax(0, 1fr); justify-items: stretch; align-content: center; gap: 0; padding-inline-start: 12px; }
+@media (max-width: 839px) { .playground--staged > .property-value { grid-template-columns: minmax(0, 1fr); gap: 0 0; padding: 0 0 16px; } }
 .playground--staged > .device-stage, .playground--staged > .property-value > .device-stage { flex: 1; min-width: 0; margin: 0; gap: 0; }
 .playground--staged .device-stage__viewport { height: 100%; background: transparent; border-radius: 0; }
 .playground--staged .device-stage__controls { padding: 4px 12px 8px; }
@@ -71,10 +72,11 @@
 .device-stage__settings { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; transition: grid-template-rows var(--settings-motion), opacity var(--settings-motion), visibility 0s 300ms; }
 .device-stage__settings > div { min-height: 0; overflow: hidden; }
 .playground--settings .device-stage__settings { grid-template-rows: 1fr; visibility: visible; opacity: 1; transition: grid-template-rows var(--settings-motion), opacity var(--settings-motion), visibility 0s; }
-.playground--staged > .playground__corner--bottom-start { flex-direction: column; transition: translate var(--settings-motion); }
-.playground--settings > .playground__corner--bottom-start { translate: 0 calc(-1 * var(--playground-settings-height, 0px)); }
+.playground--staged > .playground__corner--bottom-start { flex-direction: column; }
+.playground--staged > :is(.playground__corner--bottom-start, .playground__corner--bottom-end) { transition: translate var(--settings-motion); }
+.playground--settings > :is(.playground__corner--bottom-start, .playground__corner--bottom-end) { translate: 0 calc(-1 * var(--playground-settings-height, 0px)); }
 .playground--settings .playground__tool--settings.mtrl-icon-button { background: var(--mtrl-sys-color-secondary-container); color: var(--mtrl-sys-color-on-secondary-container); }
-@media (prefers-reduced-motion: reduce) { .device-stage__settings, .playground--settings .device-stage__settings, .playground--staged > .playground__corner--bottom-start { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .device-stage__settings, .playground--settings .device-stage__settings, .playground--staged > :is(.playground__corner--bottom-start, .playground__corner--bottom-end) { transition: none; } }
 /* A phone's and a tablet's status bar (catalog.ts, statusBar). */
 .device-stage__bar .catalog-frame__status { display: flex; justify-content: space-between; align-items: center; height: 100%; box-sizing: border-box; padding: 4px 28px 0; font: 500 14px/20px Roboto, system-ui, sans-serif; }
 .device-stage__bar .status-icons { height: 12px; width: auto; }
