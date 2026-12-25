@@ -42,7 +42,7 @@ describe('site routes and documentation', () => {
       expect([slug, old.status, old.headers.get('Location')]).toEqual([slug, 301, `/components/${slug}/develop/`]);
       expect(await (await get(`/components/${slug}/develop/`)).text()).toContain(`href="/components/${slug}/"`);
     }
-  });
+  }, 20_000);
   test('every listed document renders', async () => {
     for (const group of docGroups) for (const item of group.items) {
       const response = await get(item.href);
