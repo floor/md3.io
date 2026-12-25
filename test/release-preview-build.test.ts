@@ -43,6 +43,8 @@ describe('the Preview label names the build next.md3.io runs', () => {
     expect(previewNumber('3.22.0-next.2', '3.21.1')).toBe('3.22.0-next.2');
     expect(previewNumber('3.21.0-next.2', '3.21.1')).toBeUndefined();
     expect(previewNumber('3.21.1', '3.21.1')).toBeUndefined();
+    // A patch next.md3.io runs before production does is ahead of Stable: it keeps its number.
+    expect(previewNumber('3.21.2', '3.21.1')).toBe('3.21.2');
     expect(previewNumber('3.21.1-next.4', '3.21.1')).toBeUndefined();
   });
 

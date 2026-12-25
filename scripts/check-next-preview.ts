@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 import { chromium, type Browser } from 'playwright';
 import { handleRequest } from '../server';
 import { installedPreviewAddons } from '../src/server/next-preview';
-import { previewNumber, refreshReleases, releaseVersion, switchVersion } from '../src/server/releases';
+import { previewNumber, releaseVersion, switchVersion } from '../src/server/releases';
 
 const root = resolve(import.meta.dir, '..');
 const artifacts = resolve(root, 'analysis/preview-site-switch/captures');
@@ -65,10 +65,15 @@ if (baseline) {
   } finally { execFileSync('git', ['worktree', 'remove', '--force', baselineRoot], { cwd: root, stdio: 'pipe' }); }
 }
 
-await refreshReleases();
+// Nothing live decides this check: npm does not answer the sites (without-registry.ts; the stable one, in this process,
+// asks nothing), and production is the stable site below.
 const stable = Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: handleRequest });
-const env = { ...process.env, HOST: '127.0.0.1', PORT: '0', MD3_PREVIEW: 'next' };
-const child = Bun.spawn([process.execPath, 'server.ts'], { cwd: root, env, stdout: 'pipe', stderr: 'pipe' });
+// The preview site reads Stable from production's pages (releases.ts, refreshProductionBuild): here, from this check's
+// own stable site. Read from the live md3.io, the label followed what production ran that day, and a material bump
+// failed until production had deployed it.
+const env = { ...process.env, HOST: '127.0.0.1', PORT: '0', MD3_PREVIEW: 'next', MD3_PRODUCTION_ORIGIN: stable.url.origin };
+const preview = [process.execPath, '--preload', './scripts/without-registry.ts', 'server.ts'];
+const child = Bun.spawn(preview, { cwd: root, env, stdout: 'pipe', stderr: 'pipe' });
 let startup = '';
 let readyResolve!: (origin: string) => void, readyReject!: (error: Error) => void;
 const ready = new Promise<string>((resolve, reject) => { readyResolve = resolve; readyReject = reject; });
@@ -94,6 +99,39 @@ try {
   const installed = JSON.parse(readFileSync(resolve(root, 'node_modules/material/package.json'), 'utf8')) as {
     version: string; md3PreviewCommit?: string;
   };
+  // The label's two cases, as the pages write them: production on the release the preview is built with, and one behind
+  // it, as while a bump waits for its deploy.
+  const [major, minor, patch] = installed.version.split('+')[0]!.split('-')[0]!.split('.').map(Number) as [number, number, number];
+  const same = `${major}.${minor}.${patch}`;
+  const behind = patch ? `${major}.${minor}.${patch - 1}` : minor ? `${major}.${minor - 1}.0` : `${major - 1}.0.0`;
+  const labels = async (origin: string) => {
+    const html = await (await fetch(`${origin}/`)).text();
+    const at = html.indexOf('class="hero__release"');
+    assert(at > 0, 'the home has its release switch');
+    return ['latest', 'next'].map(id => {
+      const button = [...html.slice(at).matchAll(/<m-button [^>]*>/g)].map(([tag]) => tag).find(tag => tag.includes(`data-release="${id}"`));
+      return /aria-label="([^"]*)"/.exec(button ?? '')?.[1];
+    });
+  };
+  // A build from source is the next minor's until its package says so (releases.ts, previewNumber); a release is its own.
+  const source = installed.md3PreviewCommit !== undefined;
+  assert.deepEqual(await labels(previewOrigin), [`Stable ${same}`, source ? `Preview ${major}.${minor + 1}` : 'Preview'], 'production on the preview\'s own release');
+  const older = Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: () => new Response(`<meta name="md3-release" content="material ${behind}">`, { headers: { 'content-type': 'text/html' } }) });
+  const ahead = Bun.spawn(preview, { cwd: root, env: { ...env, MD3_PRODUCTION_ORIGIN: older.url.origin }, stdout: 'pipe', stderr: 'ignore' });
+  const late = setTimeout(() => ahead.kill(), 30000);
+  try {
+    let output = '', origin: string | undefined;
+    const reader = ahead.stdout.getReader();
+    while (!origin) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      output += new TextDecoder().decode(value);
+      origin = /md3\.io ready at (http:\/\/[^\s]+)/.exec(output)?.[1];
+    }
+    reader.releaseLock();
+    assert(origin, `the preview ahead of production starts: ${output}`);
+    assert.deepEqual(await labels(new URL(origin).origin), [`Stable ${behind}`, source && patch ? `Preview ${major}.${minor + 1}` : `Preview ${major}.${minor}`], 'production one release behind the preview');
+  } finally { clearTimeout(late); ahead.kill('SIGTERM'); await ahead.exited; older.stop(true); }
   const runningVersion = installed.md3PreviewCommit
     ? `${installed.version}${installed.version.includes('+') ? '.' : '+'}${installed.md3PreviewCommit.slice(0, 8)}`
     : installed.version;
