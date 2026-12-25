@@ -5,7 +5,7 @@ import { renderPlaygrounds } from '../src/client/playground/render';
 import { playgroundCodePayload, propertyOverview } from '../src/server/component-properties';
 
 const links = { playground: '', develop: '', codeIcon: '', playIcon: '' };
-const blocksOf = (html: string) => html.split('class="catalog-visual catalog-visual--').slice(1).filter(part => /^[a-z-]+ property-stage playground"/.test(part));
+const blocksOf = (html: string) => html.split('class="catalog-visual catalog-visual--').slice(1).filter(part => /^[a-z-]+ property-stage playground( playground--staged)?"/.test(part));
 
 describe('renderPlaygrounds', () => {
   const html = renderPlaygrounds({

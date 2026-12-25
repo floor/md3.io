@@ -4,6 +4,26 @@
     "label": "hero",
     "background": "none",
     "layout": "stage",
+    "stage": {
+      "devices": [
+        "phone"
+      ],
+      "device": "phone",
+      "still": true,
+      "cameras": {
+        "phone": {
+          "zoom": 0.5,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.08
+          ]
+        }
+      }
+    },
     "name": "alarm's dialog",
     "content": {
       "template": "alarm-screen",
@@ -36,6 +56,13 @@
       "title": "Variants",
       "text": "Two variants, as M3 has them. A basic dialog asks for a decision over the screen, which it dims. A full-screen dialog fills the screen for a task with fields to fill in: its close icon leaves it, and Save keeps it. It is for compact windows only, under 600dp wide; a wider window takes a basic dialog.",
       "layout": "stage",
+      "stage": {
+        "devices": [
+          "phone"
+        ],
+        "device": "phone",
+        "height": 560
+      },
       "row": true,
       "tools": {
         "open": "alarm"

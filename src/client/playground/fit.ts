@@ -13,6 +13,8 @@ export function fitFigure(block: HTMLElement): HTMLElement | null {
   // The figure's content, not its number: the number stays its size beside it.
   const content = value ? value.querySelector<HTMLElement>(':scope > :not(figcaption)') : block.querySelector<HTMLElement>(':scope > :not(.playground__corner):not(.playground__code)');
   if (!content) return null;
+  // A device stage places its device itself, by its camera (src/shared/device-stage.ts): nothing to fit.
+  if (content.classList.contains('device-stage')) return content;
   content.style.zoom = '';
   const style = getComputedStyle(block);
   const box = content.getBoundingClientRect();

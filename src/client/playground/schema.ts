@@ -3,6 +3,22 @@
 // markup or a named template) and its code, then renders. validatePlaygroundGroup reads untrusted JSON.
 import { LAYOUTS, type PlaygroundLayoutRef } from './layouts';
 import type { PlaygroundCorner, PlaygroundTools } from './render';
+import { isKind, isModel, type Camera, type DeviceKind, type ModelId } from '../../shared/device-stage';
+
+/**
+ * The device stage a value is seen in, in place of its layout's frame (src/shared/device-stage.ts): the devices
+ * offered and the one shown first, their models, turn and cameras, the stage's height, and `still` for a stage that is
+ * shown, not handled (a page's header). The stage draws the device; the value's content is its screen.
+ */
+export interface PlaygroundStageSpec {
+  devices: DeviceKind[];
+  device: DeviceKind;
+  models?: Partial<Record<DeviceKind, ModelId>>;
+  landscape?: boolean;
+  cameras?: Partial<Record<DeviceKind, Camera>>;
+  height?: number;
+  still?: boolean;
+}
 
 export interface PlaygroundValueSpec {
   /** The value's id within its group (`small`), and its name when it has no other. */
@@ -24,6 +40,8 @@ export interface PlaygroundValueSpec {
   /** This value's buttons and layout, over the group's. */
   tools?: PlaygroundTools;
   layout?: PlaygroundLayoutRef;
+  /** The device stage it is seen in, over the group's. */
+  stage?: PlaygroundStageSpec;
   /** Its background: the dotted stage (default), or none, keeping its place's own. */
   background?: 'dots' | 'none';
 }
@@ -35,6 +53,8 @@ export interface PlaygroundGroupSpec {
   text: string;
   values: PlaygroundValueSpec[];
   layout?: PlaygroundLayoutRef;
+  /** The device stage each value is seen in. */
+  stage?: PlaygroundStageSpec;
   tools?: PlaygroundTools;
   /** Side by side rather than one under the other. */
   row?: boolean;
@@ -73,6 +93,17 @@ function checkLayout(ref: unknown, at: string, errors: string[]) {
   if (ref === undefined) return;
   const name = typeof ref === 'string' ? ref : isRecord(ref) ? ref.name : undefined;
   if (typeof name !== 'string' || !(name in LAYOUTS)) errors.push(`${at}.layout: ${JSON.stringify(name)} is not a layout (${Object.keys(LAYOUTS).join(', ')})`);
+}
+
+function checkStage(stage: unknown, at: string, errors: string[]) {
+  if (stage === undefined) return;
+  if (!isRecord(stage)) { errors.push(`${at}.stage: an object`); return; }
+  const devices = stage.devices;
+  if (!Array.isArray(devices) || !devices.length || !devices.every(isKind)) errors.push(`${at}.stage.devices: a list of kinds (phone, tablet, desktop, none)`);
+  else if (!(devices as unknown[]).includes(stage.device)) errors.push(`${at}.stage.device: one of its devices`);
+  if (stage.models !== undefined && !(isRecord(stage.models) && Object.entries(stage.models).every(([kind, model]) => isKind(kind) && isModel(model)))) errors.push(`${at}.stage.models: a model by kind`);
+  if (stage.height !== undefined && typeof stage.height !== 'number') errors.push(`${at}.stage.height: a number`);
+  for (const flag of ['landscape', 'still'] as const) if (stage[flag] !== undefined && typeof stage[flag] !== 'boolean') errors.push(`${at}.stage.${flag}: true or false`);
 }
 
 function checkTools(tools: unknown, at: string, errors: string[]) {
@@ -116,6 +147,7 @@ export function validatePlaygroundPage(spec: unknown): string[] {
     if (!isRecord(group)) { errors.push(`${at}: an object`); return; }
     for (const key of ['key', 'title', 'text'] as const) if (typeof group[key] !== 'string') errors.push(`${at}.${key}: a string`);
     checkLayout(group.layout, at, errors);
+    checkStage(group.stage, at, errors);
     checkTools(group.tools, at, errors);
     if (!Array.isArray(group.values) || !group.values.length) { errors.push(`${at}.values: a list of at least one value`); return; }
     const labels = new Set<string>();
@@ -143,6 +175,7 @@ function checkValue(value: unknown, at: string, errors: string[], onLabel?: (lab
   if (value.content !== undefined && !(isRecord(value.content) && typeof value.content.template === 'string')) errors.push(`${at}.content: { template, … }`);
   if (value.preview !== undefined && !(isRecord(value.preview) && isRecord(value.preview.set) && Object.keys(value.preview.set).length && typeof value.preview.because === 'string' && value.preview.because)) errors.push(`${at}.preview: { set: { option: value }, because: why }`);
   checkLayout(value.layout, at, errors);
+  checkStage(value.stage, at, errors);
   checkTools(value.tools, at, errors);
   if (value.background !== undefined && value.background !== 'dots' && value.background !== 'none') errors.push(`${at}.background: dots or none`);
 }

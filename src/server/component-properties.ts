@@ -27,7 +27,8 @@ import { carouselPhoto, carouselPhotoUrl, carouselPhotos, type CarouselVariant }
 import { photoFilter } from '../shared/photo-filter';
 import { renderPlaygrounds, type PlaygroundTools } from '../client/playground/render';
 import { renderFrame, resolveLayout, type PlaygroundLayout } from '../client/playground/layouts';
-import { validatePlaygroundPage, type PlaygroundPageSpec, type PlaygroundValueSpec } from '../client/playground/schema';
+import { validatePlaygroundPage, type PlaygroundPageSpec, type PlaygroundStageSpec, type PlaygroundValueSpec } from '../client/playground/schema';
+import { deviceStage } from './device-stage';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { ADDON_NOTES, ADDON_PROPERTIES } from './addon-properties';
@@ -56,7 +57,7 @@ export interface PropertySection {
   /** `name` is the legend's wording (the label, capitalised, otherwise). */
   /** `config` is the value as the component's options: the frameworks' code comes from it (codesOf);
    *  `vanilla` writes the vanilla code out where the generator has none. */
-  values: readonly { label: string; markup: string; name?: string; config?: Record<string, unknown>; vanilla?: string; html?: string; tools?: PlaygroundTools; slug?: string; after?: string; items?: { label: string; config: Record<string, unknown>; slug?: string }[]; parent?: { slug: string; config: Record<string, unknown>; childrenKey: string } }[];
+  values: readonly { label: string; markup: string; staged?: boolean; name?: string; config?: Record<string, unknown>; vanilla?: string; html?: string; tools?: PlaygroundTools; slug?: string; after?: string; items?: { label: string; config: Record<string, unknown>; slug?: string }[]; parent?: { slug: string; config: Record<string, unknown>; childrenKey: string } }[];
   /** The stage lays the values out in a column (wide or tall values). */
   stack?: boolean; pairs?: boolean; quads?: boolean;
   /** Room above each value for an open menu, and between them. */
@@ -389,8 +390,12 @@ const elementsOf = (slug: string, settings: Record<string, unknown>) => (setting
 // start and 24dp at the end, no dividers (https://m3.material.io/components/lists/specs), and a switch for a
 // setting that applies at once (https://m3.material.io/components/switch/guidelines). Heights are Compose's:
 // a 64dp small app bar, a 72dp two-line item.
-const alarmScreen = (config: Record<string, unknown>) => `<div class="property-device property-device--dialog"><div class="property-device__screen property-dialog-screen">${statusBar}`
-      + `<div class="alarm-bar"><span class="alarm-bar__back" aria-hidden="true">${symbols.arrowBack}</span><h3>Alarm</h3></div>`
+// Framed, in the site's drawn phone with its status bar; bare, the screen of a device stage, which draws both.
+const dialogScreen = (framed: boolean, modifier: string, body: string) => (framed
+  ? `<div class="property-device property-device--dialog"><div class="property-device__screen property-dialog-screen${modifier}">${statusBar}${body}</div></div>`
+  : `<div class="property-dialog-screen${modifier}">${body}</div>`);
+const alarmScreen = (config: Record<string, unknown>, framed = true) => dialogScreen(framed, '',
+      `<div class="alarm-bar"><span class="alarm-bar__back" aria-hidden="true">${symbols.arrowBack}</span><h3>Alarm</h3></div>`
       + '<ul class="alarm-list">'
       + `<li><span class="alarm-list__icon" aria-hidden="true">${symbols.schedule}</span><span class="alarm-list__text"><strong>Time</strong><span>7:00 AM</span></span></li>`
       + `<li><span class="alarm-list__icon" aria-hidden="true">${symbols.calendarToday}</span><span class="alarm-list__text"><strong>Repeat</strong><span>Weekdays</span></span></li>`
@@ -398,15 +403,15 @@ const alarmScreen = (config: Record<string, unknown>) => `<div class="property-d
       + `<li><button type="button" class="alarm-list__row property-dialog-screen__open" aria-haspopup="dialog"><span class="alarm-list__icon" aria-hidden="true">${symbols.musicNote}</span><span class="alarm-list__text"><strong>Alarm sound</strong><span data-alarm-sound>None</span></span></button></li>`
       + `<li><span class="alarm-list__icon" aria-hidden="true">${symbols.snooze}</span><span class="alarm-list__text"><strong>Snooze</strong><span>10 minutes</span></span>${m('switch', { checked: true, 'aria-label': 'Snooze' })}</li>`
       // The dialog's own overlay is the scrim, so it fades in and out with material's transitions.
-      + `</ul>${figureOf('dialog', config, { in: 'alarm' })}</div></div>`;
+      + `</ul>${figureOf('dialog', config, { in: 'alarm' })}`);
 // The full-screen dialog's screen: the clock's alarms, and the FAB that opens a new one.
-const alarmsScreen = (config: Record<string, unknown>) => `<div class="property-device property-device--dialog"><div class="property-device__screen property-dialog-screen property-dialog-screen--full">${statusBar}`
-      + '<div class="alarm-bar alarm-bar--top"><h3>Alarms</h3></div>'
+const alarmsScreen = (config: Record<string, unknown>, framed = true) => dialogScreen(framed, ' property-dialog-screen--full',
+      '<div class="alarm-bar alarm-bar--top"><h3>Alarms</h3></div>'
       + '<ul class="alarm-list">'
       + `<li><span class="alarm-list__icon" aria-hidden="true">${symbols.alarm}</span><span class="alarm-list__text"><strong>7:00 AM</strong><span>Weekdays</span></span>${m('switch', { checked: true, 'aria-label': '7:00 AM' })}</li>`
       + `<li><span class="alarm-list__icon" aria-hidden="true">${symbols.alarm}</span><span class="alarm-list__text"><strong>9:30 AM</strong><span>Weekends</span></span>${m('switch', { 'aria-label': '9:30 AM' })}</li>`
       + `</ul>${m('fab', { icon: symbols.add, 'aria-label': 'New alarm', 'aria-haspopup': 'dialog', class: 'alarm-fab property-dialog-screen__open' })}`
-      + `${figureOf('dialog', config, { in: 'alarm' })}</div></div>`;
+      + `${figureOf('dialog', config, { in: 'alarm' })}`);
 /** A sheet as its code writes it, around the figure's own content. The block follows its open attribute (playground). */
 const sheetElement = (slug: string, options: Record<string, unknown>, content: string) => {
   const open = /^<m-[^>]*>/.exec(elementOf(slug, { ...options, content: '<p></p>' }).markup)![0];
@@ -773,8 +778,9 @@ document.body.append(screen);
   // half of that. A larger slot makes the 2x candidate an upscale, and that file is the LCP image.
   'photo-snackbar': (slug, settings) => { const { template: _, ...config } = settings; return { config, markup: `<div class="property-app property-app--snack"><img src="https://picsum.photos/id/1080/420/320" alt="Strawberries in a punnet" width="420" height="320">${figureOf(slug, config)}</div>` }; },
   // A clock's alarm settings, the dialog over them.
-  'alarm-screen': (_, settings) => { const made = alarmDialog(settings.option as Record<string, unknown>); return { markup: alarmScreen(made.config), ...made }; },
-  'new-alarm-screen': () => { const made = newAlarmDialog(); return { markup: alarmsScreen(made.config), ...made }; },
+  // In a device stage (`inStage`, makeValue), the screen alone: the stage draws the phone.
+  'alarm-screen': (_, settings) => { const made = alarmDialog(settings.option as Record<string, unknown>); return { markup: alarmScreen(made.config, !settings.inStage), ...made }; },
+  'new-alarm-screen': (_, settings) => { const made = newAlarmDialog(); return { markup: alarmsScreen(made.config, !settings.inStage), ...made }; },
   'scaffold-screen': (_, settings) => scaffoldScreen(settings as ScaffoldScreen),
   // A control at its width.
   field: (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-${slug}${settings.direction === 'horizontal' ? ` property-${slug}--row` : settings.orientation === 'vertical' ? ` property-${slug}--vertical` : ''}">${markup}</div>` }; },
@@ -925,16 +931,23 @@ const withDays = (html: string): string => html.replace(/\{day\+(\d+)\}/g, (_, d
   return `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, '0')}-${String(day.getDate()).padStart(2, '0')}`;
 });
 /** A value's figure and what its code is written from: the same options, save those its `preview` sets apart (schema.ts). */
-function makeValue(slug: string, value: PlaygroundValueSpec): Made {
+function makeValue(slug: string, value: PlaygroundValueSpec, stage = value.stage): Made {
   if (!value.content) return { markup: '' };
   const template = TEMPLATES[value.content.template];
   if (!template) throw new Error(`data/overview/${slug}.json: no template ${value.content.template}`);
   const layout = value.layout ? resolveLayout(value.layout) : undefined;
-  const made = template(slug, value.content, value.config ?? {}, layout);
+  // In a device stage, a template that draws a device draws its screen alone.
+  const content = stage ? { ...value.content, inStage: true } : value.content;
+  const made = template(slug, content, value.config ?? {}, layout);
   if (!value.preview) return made;
-  const shown = template(slug, { ...value.content, ...value.preview.set }, { ...value.config, ...value.preview.set }, layout);
+  const shown = template(slug, { ...content, ...value.preview.set }, { ...value.config, ...value.preview.set }, layout);
   return { ...made, markup: shown.markup };
 }
+/** A value's figure: its content in its layout's frame, or in a device stage, which draws the device around it and
+ * places it by its camera (src/server/device-stage.ts). */
+const figureIn = (slug: string, name: string, stage: PlaygroundStageSpec | undefined, layout: PlaygroundValueSpec['layout'], markup: string) => (stage
+  ? deviceStage({ content: slug, title: name, ...stage }, { markup: serverRender(markup) })
+  : serverRender(renderFrame(resolveLayout(layout), markup)));
 /** Every figure of a component with its code's element, for the check that they are the same (test/playground.test.ts). */
 export function figuresOf(slug: string): { at: string; slug: string; markup: string; html: string; preview?: PlaygroundValueSpec['preview'] }[] {
   const file = resolve(OVERVIEW, `${slug}.json`);
@@ -958,10 +971,11 @@ function playgroundSections(slug: string): PropertySection[] | undefined {
   return spec.groups.map(group => ({
     key: group.key, title: group.title, text: group.text, hidden: group.hidden, apart: true, row: group.row, single: group.single, plain: group.plain, set: group.set, stack: group.stack, pairs: group.pairs, quads: group.quads, tools: group.tools,
     values: group.values.map(value => {
-      const made = makeValue(slug, value);
+      const stage = value.stage ?? group.stage;
+      const made = makeValue(slug, value, stage);
       return {
-        label: value.label, name: value.name, tools: value.tools,
-        markup: serverRender(renderFrame(resolveLayout(value.layout ?? group.layout), made.markup)),
+        label: value.label, name: value.name, tools: value.tools, staged: !!stage,
+        markup: figureIn(slug, value.name ?? `${slug} ${value.label}`, stage, value.layout ?? group.layout, made.markup),
         config: made.config || value.config ? { ...value.config, ...made.config, ...value.config } : undefined, vanilla: value.vanilla ?? made.vanilla, html: made.html, frameworks: made.frameworks, slug: made.slug, after: made.after, items: made.items, parent: made.parent,
       };
     }),
@@ -987,8 +1001,8 @@ export function playgroundOf(slug: string, value: PlaygroundValueSpec, id: strin
   return withDays(renderPlaygrounds({
     id, slug, frameworks: FRAMEWORK_LOGOS(),
     values: [{ key, name: value.name ?? `${slug.replace('-', ' ')}`, tools: value.tools, background: value.background,
-      // One figure, no number: its frame alone, as a single value's.
-      figure: serverRender(renderFrame(resolveLayout(value.layout), made.markup)),
+      // One figure, no number: its frame alone, as a single value's, or its stage.
+      figure: figureIn(slug, value.name ?? slug, value.stage, value.layout, made.markup), staged: !!value.stage,
       codeUrl: payload?.url,
       codeFrameworks: payload?.frameworks,
       developHref: `/components/${slug}/develop/`,
@@ -1618,7 +1632,7 @@ export function propertyOverview(slug: string, links: { playground: string; deve
           const codes = optionCodes({ ...section.tools, ...value.tools }, on => codesOf(slug, Object.keys(on).length ? { ...value, config: withOptionsOn(value.config, on) } : value));
           const payload = codes.length ? registerPlaygroundCode(slug, `${id}-${value.label}-code`, codes) : null;
           return {
-            key: value.label, name: `${name(value).toLowerCase()} ${slug}`, figure: section.single ? value.markup : figure(value, index), tools: value.tools,
+            key: value.label, name: `${name(value).toLowerCase()} ${slug}`, figure: section.single ? value.markup : figure(value, index), tools: value.tools, staged: value.staged,
             codeUrl: payload?.url,
             codeFrameworks: payload?.frameworks,
             developHref: links.develop,

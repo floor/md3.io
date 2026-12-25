@@ -14,7 +14,7 @@
 .device-stage__viewport:focus-visible { outline: 2px solid var(--mtrl-sys-color-primary); outline-offset: 2px; }
 /* A still stage (a page's header): its place's size and background, nothing to grab. */
 .device-stage--still { margin: 0; height: 100%; }
-.device-stage--still .device-stage__viewport { height: 100%; border-radius: 0; background: transparent; cursor: auto; touch-action: auto; }
+.device-stage--still .device-stage__viewport { height: var(--stage-height, 100%); border-radius: 0; background: transparent; cursor: auto; touch-action: auto; }
 /* In a component's header, over its art, as a component's live scene (component-pages.css, .component-hero__scene). */
 .component-hero__scene.component-hero__scene--stage { position: absolute; inset: 0; width: auto; height: auto; scale: 1; }
 .device-stage__device {
@@ -51,6 +51,16 @@
 .device-stage__device--none .device-stage__display { height: 100%; border-radius: 0; overflow: visible; }
 .device-stage__device--none .device-stage__bar { display: none; }
 .device-stage .device-stage__device--none .device-stage__window { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; width: 100%; height: 100%; overflow: visible; background: none; }
+/* A catalog figure's screen at its real size, its status bar the stage's, above it (src/client/catalog/dialog.ts). */
+.device-stage__screen { --catalog-dialog-zoom: 1; --catalog-status-bar: 0px; }
+.device-stage__screen > .property-dialog-screen { height: 100%; }
+/* A playground's figure (src/client/playground/render.ts, staged): the stage fills its block, on the block's own
+   background, its controls the block's bottom row; a value's number stays beside it in a row, under it otherwise. */
+.catalog-visual.property-stage.playground.playground--staged { display: flex; align-items: stretch; padding: 0; }
+.playground--staged > .property-value { flex: 1; min-width: 0; grid-template-columns: 2.5em minmax(0, 1fr); justify-items: stretch; align-content: center; gap: 0; padding-inline-start: 12px; }
+.playground--staged > .device-stage, .playground--staged > .property-value > .device-stage { flex: 1; min-width: 0; margin: 0; gap: 0; }
+.playground--staged .device-stage__viewport { background: transparent; border-radius: 0; }
+.playground--staged .device-stage__controls { padding: 4px 12px 8px; }
 /* A phone's and a tablet's status bar (catalog.ts, statusBar). */
 .device-stage__bar .catalog-frame__status { display: flex; justify-content: space-between; align-items: center; height: 100%; box-sizing: border-box; padding: 4px 28px 0; font: 500 14px/20px Roboto, system-ui, sans-serif; }
 .device-stage__bar .status-icons { height: 12px; width: auto; }
@@ -83,6 +93,9 @@
 .device-stage__choice > [hidden] { display: none; }
 /* The model's menu (material's, dense) keeps its own spacing under the site's reset, as the playground's menus do. */
 .device-stage__menu, .device-stage__menu * { padding: revert-layer; margin: revert-layer; }
+/* A narrow stage (a row of two in a playground) keeps the model and leaves its size, which its menu gives. */
+.device-stage { container-type: inline-size; }
+@container (width < 480px) { .device-stage__summary { display: none; } }
 .device-stage__summary {
   color: var(--mtrl-sys-color-on-surface-variant); font: 400 12px/16px Roboto, system-ui, sans-serif;
   font-variant-numeric: tabular-nums; white-space: nowrap;

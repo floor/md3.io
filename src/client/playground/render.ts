@@ -84,6 +84,9 @@ export interface PlaygroundValue {
   /** Its figure is whole in the markup and fills the block (a pattern the server drew): shown at first paint, with
    *  nothing to fit or wait for (the owner, 2026-12-19: "the header takes no time to be displayed, not the playground"). */
   drawn?: boolean;
+  /** Its figure is a device stage (src/server/device-stage.ts): it fills the block and places its device itself; its
+   *  controls are the block's bottom row, so the block's buttons are at its top. */
+  staged?: boolean;
 }
 
 export interface PlaygroundsOptions {
@@ -130,9 +133,10 @@ export function renderPlayground(options: PlaygroundsOptions, value: PlaygroundV
     ...(tools.options ?? []).map(option => [option.at ?? 'top-start', tool('option', option.icon, option.label,
       ` aria-pressed="false" data-playground-option="${escape(option.attribute)}" data-playground-target="m-${escape(options.slug)}"`)] as [PlaygroundCorner, string]),
   ];
-  // Each corner that holds a button, its buttons in order.
+  // Each corner that holds a button, its buttons in order; over a stage, the bottom's at the top.
+  const corner = (at: PlaygroundCorner): PlaygroundCorner => (value.staged ? at.replace('bottom', 'top') as PlaygroundCorner : at);
   const buttons = (['top-start', 'top-end', 'bottom-start', 'bottom-end'] as const)
-    .map(corner => [corner, placed.filter(([at]) => at === corner).map(([, html]) => html).join('')] as const)
+    .map(at => [at, placed.filter(([placedAt]) => corner(placedAt) === at).map(([, html]) => html).join('')] as const)
     .filter(([, html]) => html)
     .map(([corner, html]) => `<div class="playground__corner playground__corner--${corner}">${html}</div>`).join('');
   const frameworks = (options.frameworks ?? []).filter(framework =>
@@ -146,7 +150,7 @@ export function renderPlayground(options: PlaygroundsOptions, value: PlaygroundV
     : value.codeUrl
       ? `<div class="playground__code" id="${codeId}" data-code-url="${escape(value.codeUrl)}"${value.developHref ? ` data-develop-href="${escape(value.developHref)}"` : ''} hidden>${menu}</div>`
       : '';
-  return `<div class="catalog-visual catalog-visual--${options.slug} property-stage playground${value.background === 'none' ? ' playground--no-background' : ''}"${value.drawn ? ' data-playground-fitted' : ''}>${buttons}${value.figure}${view}${value.drawn ? '' : FIRST_FIT_CALL}</div>`;
+  return `<div class="catalog-visual catalog-visual--${options.slug} property-stage playground${value.background === 'none' ? ' playground--no-background' : ''}${value.staged ? ' playground--staged' : ''}"${value.drawn ? ' data-playground-fitted' : ''}>${buttons}${value.figure}${view}${value.drawn ? '' : FIRST_FIT_CALL}</div>`;
 }
 
 export function renderPlaygrounds(options: PlaygroundsOptions): string {
