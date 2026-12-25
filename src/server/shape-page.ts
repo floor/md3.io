@@ -299,11 +299,11 @@ function morph(): Section[] {
 export const SHAPE_PAGES = [
   { slug: 'principles', title: 'Principles', summary: 'Seven ideas from M3 on using shape well, each drawn with material\'s shapes.', build: principles,
     media: () => svg(place('cookie12Sided', 10, 8, 150, 'd') + place('clover8Leaf', 110, 30, 96, 'a', 10) + place('gem', 64, 74, 60, 'b') + place('circle', 196, 108, 26, 'c')), palette: 'tertiary' as Palette },
-  { slug: 'corner-radius-scale', title: 'Corner radius scale', summary: 'Ten steps from none to full, the components that read them, symmetry, inner corners and optical roundness.', build: scale,
+  { slug: 'corner-radius-scale', title: 'Corner radius scale', summary: 'Ten steps from none to full, who reads them, symmetry, inner corners and optical roundness.', build: scale,
     media: () => `<div class="shape-steps">${['none', 'extra-small', 'small', 'medium', 'large', 'extra-large', 'extra-extra-large', 'full'].map(step => `<span style="border-radius:${token(step)}"></span>`).join('')}</div>`, palette: 'primary' as Palette },
   { slug: 'library', title: 'Shape library', summary: 'All 35 shapes of M3\'s library, each one its own export in material/core/shapes.', build: library,
     media: () => svg((['flower', 'cookie4Sided', 'heart', 'sunny', 'pixelCircle', 'arch'] as MaterialShapeName[]).map((name, i) => place(name, 20 + (i % 3) * 72, 6 + Math.floor(i / 3) * 72, 62, ['a', 'c', 'd'][(i + Math.floor(i / 3)) % 3]!)).join('')), palette: 'secondary' as Palette },
-  { slug: 'morph', title: 'Shape morph', summary: 'Any shape morphs into any other, with the expressive or the standard motion scheme.', build: morph,
+  { slug: 'morph', title: 'Shape morph', summary: 'Any shape morphs into any other, with expressive or standard motion.', build: morph,
     media: () => svg(looping('circle', 'cookie9Sided', 56, 0, 150)), palette: 'bold' as Palette },
 ] as const;
 

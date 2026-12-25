@@ -98,7 +98,7 @@ const cardScenarios: readonly Scenario[] = [
 
 export const cardComponent = {
   group: 'Containment', name: 'Cards', factory: 'createCard', variable: 'card',
-  description: 'Bring content and actions together. Explore surfaces, media, and interactive cards.',
+  description: 'Bring content and actions together. Try surfaces, media, and interactive cards.',
   summary: 'Content and actions on one surface.', styles: ['progress', 'button', 'card'],
   scenarios: cardScenarios,
   controls: [

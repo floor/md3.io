@@ -347,7 +347,7 @@ const stylesGroups = [...stylesGuideGroups, ...(stylesPublic ? [{ label: 'To rev
 const startHref = GET_STARTED_HREF;
 const startItems = guideGroups[0]!.items;
 const startLines: Record<string, string> = {
-  'why-material': 'M3 coverage, bundle sizes, browser support, frameworks and server rendering.',
+  'why-material': 'M3 coverage, bundle sizes, browsers, frameworks and server rendering.',
   installation: 'Install the package, import the styles, render a component.',
 };
 const escapeHtml = (text: string) => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -821,7 +821,7 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
   else if (path === '/styles/color-lab/') response = page(path, 'Colour Lab — material', styleDescription('/styles/color-lab/'), 'styles-color-lab', { seeds: LAB_SEEDS, variants: LAB_VARIANTS, samples: LAB_SAMPLES, roleGroups: LAB_ROLE_GROUPS });
   else if (path === '/styles/typography/') response = page(path, 'Typography — material', styleDescription('/styles/typography/'), 'document', { title: 'Typography', heading: '<h1>Typography</h1>', lead: 'The Material 3 type scale: five roles in three sizes, as material ships them.', ...typographyPage(), playground: null });
   // Shape: an overview and a page per part, laid out as the patterns are (src/server/shape-page.ts).
-  else if (path === '/styles/shape/') response = page(path, 'Shape — material', styleDescription('/styles/shape/'), 'document', { title: 'Shape', heading: '<h1>Shape</h1>', lead: 'Shape draws the eye, shows what changed and gives a product its character. Material 3 builds it from a corner radius scale, a library of 35 shapes, and shape morphing.', html: shapeOverview().html, playground: null });
+  else if (path === '/styles/shape/') response = page(path, 'Shape — material', styleDescription('/styles/shape/'), 'document', { title: 'Shape', heading: '<h1>Shape</h1>', lead: 'Shape draws the eye, shows what changed and gives a product its character. Material 3 builds it from corner radii, 35 shapes, and shape morphing.', html: shapeOverview().html, playground: null });
   else if (/^\/styles\/shape\/[a-z-]+\/$/.test(path) && shapeSection(path.split('/')[3]!)) {
     const part = shapeSection(path.split('/')[3]!)!;
     response = page(path, `${part.title} — Shape — material`, part.summary, 'document', { title: part.title, heading: `<h1>${part.title}</h1>`, lead: part.summary, html: part.html, toc: part.toc, playground: null });

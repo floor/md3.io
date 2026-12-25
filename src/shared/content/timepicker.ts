@@ -58,7 +58,7 @@ const timepickerScenarios: readonly Scenario[] = [
 
 export const timePickerComponent = {
   group: 'Selection & input', name: 'Time pickers', factory: 'createTimePicker', variable: 'timePicker',
-  description: 'Choose a time on scroll fields, a dial or the keyboard, in the page or in a dialog. Explore clock formats, orientation, and precision.',
+  description: 'Choose a time on scroll fields, a dial or the keyboard, in the page or in a dialog. Try clock formats, orientation, and precision.',
   summary: 'Time entry on scroll fields, a dial or the keyboard.', styles: ['progress', 'button', 'timepicker'],
   scenarios: timepickerScenarios,
   controls: [

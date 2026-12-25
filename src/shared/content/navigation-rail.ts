@@ -129,7 +129,7 @@ const navigationRailScenarios: readonly Scenario[] = [
 
 export const navigationRailComponent = {
   group: 'Navigation', name: 'Navigation rail', factory: 'createNavigationRail', variable: 'rail',
-  description: 'Move between destinations. Explore collapsed, expanded, and modal navigation.',
+  description: 'Move between destinations. Explore collapsed, expanded, and modal rails.',
   summary: 'Primary destinations in an expressive rail.', styles: ['navigation-rail', 'button', 'progress'],
   // The header FAB's styles: the preview only. Vanilla imports them when a set has a header.
   previewStyles: ['fab', 'extended-fab'],

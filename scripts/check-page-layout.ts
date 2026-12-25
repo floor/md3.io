@@ -70,6 +70,33 @@ function stableBox(before: Box | null, after: Box | null, keys: (keyof Box)[], t
   assert.deepEqual(movement, [], `${label} moved: ${JSON.stringify({ before, after })}`);
 }
 
+// How much narrower a centred header's text must fit on the same lines, in pixels.
+const LEAD_ROOM = 6;
+/**
+ * A centred title moves by half a line when the text under it takes another line, as the font arrives or on a machine
+ * that draws it a little wider. So that text keeps its lines with LEAD_ROOM less than the width it may take: most near
+ * misses fail here, on every machine, rather than on one of them. Only the text narrows: its size follows the tile's
+ * width (site.css, cqi), and would shrink with it.
+ */
+async function tightLead(page: Page) {
+  return page.evaluate(room => {
+    const tile = document.querySelector<HTMLElement>('main .page-hero__text');
+    const lead = tile?.querySelector('p');
+    if (!tile || !lead) return null;
+    const box = getComputedStyle(tile), text = getComputedStyle(lead);
+    if (box.justifyContent !== 'center') return null;
+    const inside = tile.clientWidth - parseFloat(box.paddingInlineStart) - parseFloat(box.paddingInlineEnd);
+    const width = Math.min(inside, parseFloat(text.maxWidth) || inside);
+    const before = lead.getBoundingClientRect().height, style = lead.getAttribute('style');
+    try {
+      lead.style.setProperty('max-width', `${width - room}px`, 'important');
+      return lead.getBoundingClientRect().height > before + 1 ? lead.textContent?.trim() : null;
+    } finally {
+      if (style === null) lead.removeAttribute('style'); else lead.setAttribute('style', style);
+    }
+  }, LEAD_ROOM);
+}
+
 async function checkChrome(page: Page, destinations: string[], width: number, label: string) {
   // The media-query handler updates the inactive landmark on its next frame.
   await page.locator(width < 600 ? '#site-primary-bar' : '#site-primary-rail').waitFor();
@@ -182,6 +209,8 @@ export async function checkPageLayout(browser: Browser, base: string, output: st
   // Hidden sections (src/shared/visibility.ts) have no navigation entry.
   const destinations = ['/get-started/', '/core/', '/styles/', '/components/', ...(addonsPublic ? ['/addons/'] : []), ...(blogPublic ? ['/blog/'] : [])];
   const measurements: { viewport: typeof viewports[number]; path: string; cold: Geometry; settled: Geometry; delayed: { fonts: number; scripts: number } }[] = [];
+  // Every header near another line, reported together at the end.
+  const tight: string[] = [];
   const context = await browser.newContext({ hasTouch: true, reducedMotion: 'reduce', deviceScaleFactor: 1 });
   try {
     for (const [index, viewport] of viewports.entries()) {
@@ -231,6 +260,8 @@ export async function checkPageLayout(browser: Browser, base: string, output: st
           const headingPosition = (heading: Box | null) => (entry.name === 'privacy' || entry.name === 'credits') && heading
             ? { ...heading, x: heading.x + heading.width / 2 }
             : heading;
+          const lead = await tightLead(page);
+          if (lead) tight.push(`${label}: ${lead}`);
           stableBox(headingPosition(cold.heading), headingPosition(settled.heading), ['x', 'y'], 8, `${label} heading`);
           assert.deepEqual(cold.frames.map(frame => frame.key), settled.frames.map(frame => frame.key), `${label}: frame identity`);
           for (const [index, frame] of cold.frames.entries()) {
@@ -277,6 +308,7 @@ export async function checkPageLayout(browser: Browser, base: string, output: st
       }
     }
     await writeFile(`${captures}/geometry.json`, JSON.stringify(measurements, null, 2) + '\n');
+    assert.deepEqual(tight, [], `These headers' texts are within ${LEAD_ROOM}px of another line; shorten them`);
   } finally {
     await context.close();
   }
