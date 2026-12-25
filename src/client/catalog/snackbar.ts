@@ -15,7 +15,7 @@ const config: SnackbarConfig = { message: 'Couldn’t send photo. Retrying in 5 
 // the card, at the foot of the phone's screen.
 registerStyles({
   'catalog-snackbar': '.catalog-snackbar{display:flex;align-items:flex-end;justify-content:center;width:100%;padding:0 12px}'
-    + '.catalog-snackbar .mtrl-snackbar{position:relative!important;inset:auto!important;transform:none!important;translate:none!important;margin:0!important;width:100%;max-width:100%;min-width:0}',
+    + '.catalog-snackbar .mtrl-snackbar{position:relative!important;inset:auto!important;transform:none!important;translate:none!important;margin:0!important;width:100%;max-width:min(100%,600px);min-width:0}',
 });
 
 // A property section's snackbar (playground) is live in place: its action or its close button
