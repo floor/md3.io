@@ -195,3 +195,10 @@ describe('device stage pages', () => {
     }
   });
 });
+
+test('the stage loads on its own, before the playgrounds that draw stages as they load', () => {
+  // A process of its own: in this one, another test may have loaded the playgrounds already.
+  const alone = Bun.spawnSync([process.execPath, '-e', "await import('./src/server/device-stage')"], { cwd: `${import.meta.dir}/..` });
+  expect(alone.stderr.toString()).not.toContain('before initialization');
+  expect(alone.exitCode).toBe(0);
+});

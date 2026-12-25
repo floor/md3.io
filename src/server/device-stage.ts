@@ -4,7 +4,7 @@
 import { KINDS, cameraView, deviceAttributes, deviceLabel, deviceOf, deviceSummary, modelFor, placeStage, turns, type Device, type StageConfig } from '../shared/device-stage';
 import { symbols } from '../shared/icons';
 import { statusBar } from './catalog';
-import { scaffoldApp } from './component-properties';
+import { scaffoldApp } from './scaffold-screens';
 import { serverRender } from './server-render';
 
 const escape = (text: string) => text.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
