@@ -383,9 +383,14 @@
 .property-app--bar > m-list { flex: 1; min-height: 0; overflow: hidden; }
 .property-app--bar > m-navigation-bar { flex: none; }
 .property-app { position: relative; height: 100%; overflow: hidden; background: var(--mtrl-sys-color-surface); }
-.property-app > :is(m-fab, m-extended-fab, m-fab-menu) { position: absolute; inset-inline-end: 20px; bottom: 36px; }
-.property-album { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
-.property-album img { display: block; width: 100%; height: 190px; object-fit: cover; }
+/* The apps under a FAB (src/server/fab-screens.ts): the button over the app, 16dp from its edges, and room for it under
+   what scrolls. */
+.property-app--fab > :is(m-fab, m-extended-fab, m-fab-menu) { position: absolute; inset-inline-end: 16px; bottom: 16px; z-index: 2; }
+.property-app--fab [slot="main"] { padding-bottom: 96px; }
+.property-app--fab [data-fab-editor] [slot="main"] { padding-bottom: 0; }
+.property-app__count, .md .property-app__count { margin: 0; padding: 4px 16px 8px; font-size: 14px; line-height: 20px; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-app__fields { display: grid; gap: 16px; max-width: 640px; padding: 8px 16px 24px; }
+.property-app__fields m-text-field { display: block; width: 100%; }
 /* FAB menus open upwards: room above them. */
 .catalog-visual--fab-menu .playground__set { padding-top: 232px; gap: 256px 120px; }
 /* Closed ones (Size) keep no room on a wide page: opened, they show over what is above; a narrow stage clips. */

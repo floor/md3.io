@@ -5,13 +5,13 @@ import { symbols } from '../shared/icons';
 import { m } from '../shared/markup';
 import { appBar, appScreen } from './app-screen';
 
-const INBOX = [
+export const INBOX = [
   ['Ali Connors', 'Brunch this weekend?', '10:12'], ['Trevor Hansen', 'The train tickets', '9:20'], ['Britta Holt', 'Birthday gift', '8:47'], ['Lee Chen', 'Recipe to try', 'Thu'],
   ['Jordan Price', 'Weekend hike', 'Thu'], ['Mia Torres', 'Holiday photos', 'Wed'], ['Priya Nair', 'Book club, chapter nine', 'Tue'], ['Omar Said', 'The spare keys', 'Mon'], ['Dana Kim', 'Concert on the 12th', 'Mon'],
   ['Rosa Lind', 'Plants while we’re away', 'Sun'], ['Tom Berg', 'Your bike is ready', 'Sat'], ['Ines Moreau', 'Notes from the choir', 'Fri'],
 ] as const;
 const ARCHIVED = ['Sandra Adams', 'Summer barbecue', '9:41'] as const;
-const inboxRow = ([from, subject, time]: readonly [string, string, string]) => m('list-item', { value: from, headline: from, 'supporting-text': subject, 'trailing-text': time, 'leading-avatar': from.charAt(0) });
+export const inboxRow = ([from, subject, time]: readonly [string, string, string]) => m('list-item', { value: from, headline: from, 'supporting-text': subject, 'trailing-text': time, 'leading-avatar': from.charAt(0) });
 /** A press archives a message, and the snackbar's Undo brings it back; one was archived just before the page opened. */
 export const inboxApp = (snackbar: string) => `<div class="property-app property-app--scaffold property-app--snack">${appScreen({ top: appBar('Inbox', ['menu', 'Open navigation'], [['search', 'Search']]),
   main: m('list', { 'aria-label': 'Inbox, press a message to archive it', selection: 'single' }, INBOX.map(inboxRow).join('')) })}<template data-archived>${inboxRow(ARCHIVED)}</template>${snackbar}</div>`;

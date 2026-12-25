@@ -1,6 +1,9 @@
 // The clock behind the dialog page's examples in a device: an alarm's settings, where the dialog picks its sound, and the
 // alarms, where the FAB opens a full-screen dialog. What opens a dialog has `data-opens-dialog`; the dialog stands over the
-// scaffold, its own overlay the scrim. What a press does is in src/client/catalog/dialog.ts.
+// scaffold, its own overlay the scrim. What a press does is in src/client/catalog/dialog.ts. The settings follow M3's layout,
+// read on 2026-11-28: a small app bar with a back button and its headline (https://m3.material.io/components/app-bars/specs),
+// two-line items with a leading icon and no dividers (https://m3.material.io/components/lists/specs), and a switch for a
+// setting that applies at once (https://m3.material.io/components/switch/guidelines).
 import { symbols } from '../shared/icons';
 import { m } from '../shared/markup';
 import { appBar, appScreen } from './app-screen';

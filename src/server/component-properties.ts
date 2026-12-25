@@ -31,6 +31,7 @@ import { scaffoldScreen, type ScaffoldScreen } from './scaffold-screens';
 import { INFO_CODE, SETTINGS_CODE, infoApp, settingsApp, mapApp, PHOTO_CODE, photoApp, PLACE_CODE, SHARE_CODE, shareApp, SONG_CODE, songApp, staysApp, staysCode } from './sheet-screens';
 import { alarmApp, alarmsApp } from './alarm-screens';
 import { appScreen } from './app-screen';
+import { albumApp, composeApp, filesApp, notesApp, notesMenuApp, tripApp } from './fab-screens';
 import { inboxApp, messageApp, noteApp, savedPhotoApp } from './message-screens';
 import { SEARCH_APPS, searchApp } from './search-screens';
 import { existsSync, readFileSync } from 'node:fs';
@@ -391,13 +392,7 @@ const searchElement = (slug: string, settings: Record<string, unknown>) => eleme
   ...settings, ...(settings.avatar ? { avatar: avatarImg, avatarLabel: 'Ada Vale\'s account' } : {}) });
 type ElementItem = Record<string, unknown> & { id: string };
 const elementsOf = (slug: string, settings: Record<string, unknown>) => (settings.elements as ElementItem[]).map(item => ({ label: item.id, slug, ...elementOf(slug, item) }));
-// A clock's alarm settings, dimmed behind the dialog that changes the alarm's sound. The screen follows M3's
-// layout, read on 2026-11-28: a small top app bar with a back button and its headline
-// (https://m3.material.io/components/app-bars/specs), two-line list items with a leading icon, 16dp at the
-// start and 24dp at the end, no dividers (https://m3.material.io/components/lists/specs), and a switch for a
-// setting that applies at once (https://m3.material.io/components/switch/guidelines). Heights are Compose's:
-// a 64dp small app bar, a 72dp two-line item.
-// Framed, in the site's drawn phone with its status bar; bare, the screen of a device stage, which draws both.
+const fabScreen = (app: (button: string) => string, slug: string, settings: Record<string, unknown>) => { const items = elementsOf(slug, settings); return { items, markup: app(items.map(item => item.markup).join('')) }; };
 /** A sheet as its code writes it, around the figure's own content. The block follows its open attribute (playground). */
 const sheetElement = (slug: string, options: Record<string, unknown>, content: string) => {
   const open = /^<m-[^>]*>/.exec(elementOf(slug, { ...options, content: '<p></p>' }).markup)![0];
@@ -707,11 +702,13 @@ document.body.append(screen);
   'element-column': (slug, settings) => { const items = elementsOf(slug, settings); return { markup: `<div class="property-column">${items.map(item => item.markup).join('')}</div>`, items }; },
   // A call's controls in a window as wide as their size asks.
   'call-controls': (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-call property-call--${String(settings.size)}">${markup}</div>` }; },
-  // An app's list, its action at the end, above it.
-  'list-app': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-app" data-playground-set>${m('list', { 'aria-label': String(settings.scene) },
-    (settings.rows as string[][]).map(([headline, supporting, icon]) => m('list-item', { headline, 'supporting-text': supporting, ...(icon ? { 'leading-icon': symbols[icon as keyof typeof symbols] } : {}) })).join(''))}${items.map(item => item.markup).join('')}</div>` }; },
-  // A trip's photos.
-  'album-app': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-app" data-playground-set><div class="property-album">${[['1036', 'Tents in the snow'], ['29', 'Peaks under a blue sky'], ['1018', 'A mountain valley'], ['1015', 'A river between cliffs']].map(([id, alt]) => `<img src="https://picsum.photos/id/${id}/420/300" width="420" height="300" alt="${alt}">`).join('')}</div>${items.map(item => item.markup).join('')}</div>` }; },
+  // The apps a FAB acts on (fab-screens.ts).
+  'album-app': (slug, settings) => fabScreen(albumApp, slug, settings),
+  'notes-app': (slug, settings) => fabScreen(notesApp, slug, settings),
+  'trip-app': (slug, settings) => fabScreen(tripApp, slug, settings),
+  'compose-app': (slug, settings) => fabScreen(composeApp, slug, settings),
+  'files-app': (slug, settings) => fabScreen(filesApp, slug, settings),
+  'notes-menu-app': (slug, settings) => fabScreen(notesMenuApp, slug, settings),
   // A photo someone shared, and what to do with it; the last action at the end.
   'photo-post': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-card property-card--post" data-playground-set>${m('card', { variant: 'elevated', headline: 'Base camp', subhead: 'Ada Vale · 2 hours ago' },
     '<img slot="media" src="https://picsum.photos/id/1036/720/360" width="720" height="360" alt="Tents beside a stone wall in a snowy valley">'

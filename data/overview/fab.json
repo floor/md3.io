@@ -3,10 +3,7 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": {
-      "name": "phone-bottom",
-      "height": 380
-    },
+    "layout": "stage",
     "name": "album's FAB",
     "content": {
       "template": "album-app",
@@ -18,33 +15,35 @@
           "size": "medium"
         }
       ]
+    },
+    "stage": {
+      "devices": [
+        "phone"
+      ],
+      "device": "phone",
+      "still": true,
+      "cameras": {
+        "phone": {
+          "zoom": 0.55,
+          "at": [
+            0.5,
+            1
+          ],
+          "on": [
+            0.5,
+            0.97
+          ]
+        }
+      }
     }
   },
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": {
-      "name": "phone-bottom",
-      "height": 260
-    },
+    "layout": "stage",
     "name": "notes' FAB",
     "content": {
-      "template": "list-app",
-      "scene": "Notes",
-      "rows": [
-        [
-          "Shopping list",
-          "Milk, eggs, bread"
-        ],
-        [
-          "Trip",
-          "Book the train"
-        ],
-        [
-          "Ideas",
-          "A garden bench"
-        ]
-      ],
+      "template": "notes-app",
       "elements": [
         {
           "id": "new",
@@ -52,6 +51,17 @@
           "ariaLabel": "New note"
         }
       ]
+    },
+    "stage": {
+      "devices": [
+        "phone",
+        "tablet"
+      ],
+      "device": "phone",
+      "height": 600,
+      "models": {
+        "tablet": "ipad-mini"
+      }
     }
   },
   "groups": [
