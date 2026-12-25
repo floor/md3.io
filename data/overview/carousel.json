@@ -3,11 +3,7 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": {
-      "name": "phone-top",
-      "width": 400,
-      "height": 420
-    },
+    "layout": "stage",
     "name": "saved places",
     "content": {
       "template": "carousel-lists",
@@ -35,11 +31,27 @@
           "bookmark"
         ],
         [
-          "Favourites",
+          "Favorites",
           "Private · 9 places",
           "heart"
+        ],
+        [
+          "Travel plans",
+          "Shared · 4 trips",
+          "flight"
+        ],
+        [
+          "Restaurants to try",
+          "Private · 23 places",
+          "restaurant"
+        ],
+        [
+          "Weekend walks",
+          "Shared · 11 places",
+          "landscape"
         ]
-      ]
+      ],
+      "bar": "Explore"
     },
     "tools": {
       "options": [
@@ -49,16 +61,32 @@
           "label": "Loop the carousel"
         }
       ]
+    },
+    "stage": {
+      "devices": [
+        "phone"
+      ],
+      "device": "phone",
+      "still": true,
+      "cameras": {
+        "phone": {
+          "zoom": 0.6,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.07
+          ]
+        }
+      }
     }
   },
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": {
-      "name": "phone-top",
-      "width": 430,
-      "height": 320
-    },
+    "layout": "stage",
     "name": "places at a glance",
     "content": {
       "template": "carousel-show-all",
@@ -66,16 +94,18 @@
       "gap": 8,
       "itemWidth": 300,
       "photos": [
-        703,
+        670,
         984,
         247,
-        670,
+        703,
         129,
         65
       ],
-      "count": 7,
-      "height": 210,
-      "action": "Show all"
+      "count": 8,
+      "height": 460,
+      "action": "Show all",
+      "bar": "Places",
+      "less": "Show fewer"
     },
     "tools": {
       "options": [
@@ -85,6 +115,13 @@
           "label": "Loop the carousel"
         }
       ]
+    },
+    "stage": {
+      "devices": [
+        "phone"
+      ],
+      "device": "phone",
+      "height": 600
     }
   },
   "groups": [

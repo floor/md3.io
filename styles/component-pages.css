@@ -310,6 +310,7 @@
 .property-app--snack [slot="main"] > m-list { padding-bottom: 80px; }
 .property-saved[hidden] { display: none; }
 .property-saved { position: absolute; inset: 0; z-index: 3; background: var(--mtrl-sys-color-surface); }
+.property-saved__grid[hidden] { display: none; }
 .property-saved__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); align-content: start; gap: 4px; padding: 4px; }
 .property-saved__grid img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 4px; }
 .property-mail__message { max-width: 640px; padding-bottom: 8px; }
@@ -338,23 +339,15 @@
 .property-app__lists > m-list { display: block; }
 .property-app--side, .property-app--tabs { display: flex; }
 .property-app--tabs { flex-direction: column; }
-.property-app.property-app--downloads { display: flex; flex-direction: column; align-items: stretch; gap: 16px; }
-.property-app.property-app--downloads > h3 { margin: 16px 16px 0; font: 400 28px/36px var(--font-sans); letter-spacing: 0; color: var(--mtrl-sys-color-on-surface); }
-.property-app.property-app--downloads > m-segmented-button { display: grid; margin: 0 16px; }
-.property-app.property-app--downloads > m-list { margin: 0 16px; }
-.property-app.property-app--carousel { display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding-top: 16px; }
-/* As wide as the screen: its own 16dp padding puts its photos under the title's edge (the owner, 2026-12-21).
-   Its height is the screen's setting, on the element (carouselScreen). */
-.property-app.property-app--carousel > m-carousel { flex: none; }
-/* On a phone the whole screen is zoomed to its block (fit.ts): squeezed, it cut its carousel off. */
-.playground > .playground__frame:has(> .playground__screen > .property-app--carousel) { flex: none; }
-.property-app.property-app--carousel > .property-app__actions { display: flex; justify-content: flex-end; margin: 0 16px; }
-.property-app.property-app--carousel > h3 { margin: 16px 16px 0; font: 400 22px/28px var(--font-sans); letter-spacing: 0; color: var(--mtrl-sys-color-on-surface); }
-.property-app.property-app--usage { display: flex; flex-direction: column; align-items: stretch; gap: 12px; padding: 8px 16px 0; }
-.property-app.property-app--usage > m-icon-button { align-self: flex-start; margin-inline-start: -8px; }
-.property-usage__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
-.property-usage__head > m-segmented-button { flex: none; }
-.property-usage__head > h3 { margin: 0; font: 400 22px/28px var(--font-sans); letter-spacing: 0; color: var(--mtrl-sys-color-on-surface); }
+/* A carousel under its app's bar (carouselScreen): as wide as the pane, its height the screen's setting, on the element. */
+.property-app--carousel m-carousel { display: block; max-width: 100%; }
+.property-app--carousel m-carousel[hidden] { display: none; }
+.property-app--carousel .property-app__actions { display: flex; justify-content: flex-end; padding: 8px 16px; }
+.property-app__heading, .md .property-app__heading { margin: 0; padding: 24px 16px 8px; font: 400 22px/28px var(--font-sans); color: var(--mtrl-sys-color-on-surface); }
+/* A choice over what it shows: the downloads, the data used. */
+.property-choice { display: grid; gap: 16px; max-width: 640px; padding: 8px 16px 24px; }
+.property-choice > m-segmented-button { display: grid; }
+.property-choice > [hidden] { display: none; }
 .property-usage { display: flex; flex-direction: column; gap: 12px; padding-top: 8px; }
 .property-usage[hidden] { display: none; }
 .property-usage__amount { display: flex; align-items: baseline; gap: 4px; margin: 0; font: 400 16px/24px var(--font-sans); color: var(--mtrl-sys-color-on-surface); }

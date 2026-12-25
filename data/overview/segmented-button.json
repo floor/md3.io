@@ -4,11 +4,7 @@
     "label": "hero",
     "name": "music app's downloads",
     "background": "none",
-    "layout": {
-      "name": "phone-top",
-      "width": 400,
-      "height": 400
-    },
+    "layout": "stage",
     "content": {
       "template": "downloads",
       "title": "Your downloads",
@@ -31,7 +27,7 @@
       "lists": {
         "songs": [
           [
-            "Harbour Lights",
+            "Harbor Lights",
             "Mara Quinn · 3:42",
             "https://picsum.photos/id/1025/112/112"
           ],
@@ -49,6 +45,26 @@
             "Paper Planes",
             "June Avery · 3:21",
             "https://picsum.photos/id/1074/112/112"
+          ],
+          [
+            "Green Valley",
+            "Marlow · 4:02",
+            "https://picsum.photos/id/1039/112/112"
+          ],
+          [
+            "Fjord",
+            "Ada Vale · 5:01",
+            "https://picsum.photos/id/1015/112/112"
+          ],
+          [
+            "Red Rock Road",
+            "The Lindens · 3:37",
+            "https://picsum.photos/id/1016/112/112"
+          ],
+          [
+            "Early Pier",
+            "Waterhouse · 3:25",
+            "https://picsum.photos/id/1051/112/112"
           ]
         ],
         "albums": [
@@ -66,6 +82,16 @@
             "Slow Weather",
             "Elio Park · 11 songs, 42 min",
             "https://picsum.photos/id/1036/112/112"
+          ],
+          [
+            "North by Boat",
+            "Waterhouse · 10 songs, 41 min",
+            "https://picsum.photos/id/1050/112/112"
+          ],
+          [
+            "Small Hours",
+            "June Avery · 8 songs, 33 min",
+            "https://picsum.photos/id/1021/112/112"
           ]
         ],
         "podcasts": [
@@ -83,8 +109,38 @@
             "Small Kitchen",
             "Ep. 102 · 24 min",
             "https://picsum.photos/id/1080/112/112"
+          ],
+          [
+            "Slow Travel",
+            "Ep. 58 · 36 min",
+            "https://picsum.photos/id/191/112/112"
+          ],
+          [
+            "The Reading Room",
+            "Ep. 19 · 52 min",
+            "https://picsum.photos/id/1033/112/112"
           ]
         ]
+      }
+    },
+    "stage": {
+      "devices": [
+        "phone"
+      ],
+      "device": "phone",
+      "still": true,
+      "cameras": {
+        "phone": {
+          "zoom": 0.6,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.07
+          ]
+        }
       }
     }
   },
@@ -92,11 +148,7 @@
     "label": "glance",
     "name": "data usage",
     "background": "none",
-    "layout": {
-      "name": "phone-top",
-      "width": 380,
-      "height": 380
-    },
+    "layout": "stage",
     "content": {
       "template": "data-usage",
       "title": "Data usage",
@@ -126,18 +178,33 @@
             ],
             [
               "Maps",
-              "2.18 GB",
+              "1.52 GB",
               "explore"
             ],
             [
               "Music",
-              "1.96 GB",
+              "1.24 GB",
               "libraryMusic"
             ],
             [
               "Browser",
-              "1.38 GB",
+              "1.05 GB",
               "language"
+            ],
+            [
+              "Photos",
+              "0.83 GB",
+              "photoLibrary"
+            ],
+            [
+              "Podcasts",
+              "0.56 GB",
+              "podcasts"
+            ],
+            [
+              "Mail",
+              "0.32 GB",
+              "mail"
             ]
           ]
         },
@@ -149,27 +216,49 @@
           "apps": [
             [
               "Video",
-              "168 MB",
+              "148 MB",
               "videocam"
             ],
             [
               "Maps",
-              "104 MB",
+              "82 MB",
               "explore"
             ],
             [
               "Music",
-              "86 MB",
+              "64 MB",
               "libraryMusic"
             ],
             [
               "Browser",
-              "54 MB",
+              "46 MB",
               "language"
+            ],
+            [
+              "Photos",
+              "38 MB",
+              "photoLibrary"
+            ],
+            [
+              "Podcasts",
+              "22 MB",
+              "podcasts"
+            ],
+            [
+              "Mail",
+              "12 MB",
+              "mail"
             ]
           ]
         }
       }
+    },
+    "stage": {
+      "devices": [
+        "phone"
+      ],
+      "device": "phone",
+      "height": 600
     }
   },
   "groups": [

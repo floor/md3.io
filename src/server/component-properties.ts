@@ -30,7 +30,8 @@ import { deviceStage } from './device-stage';
 import { scaffoldScreen, type ScaffoldScreen } from './scaffold-screens';
 import { INFO_CODE, SETTINGS_CODE, infoApp, settingsApp, mapApp, PHOTO_CODE, photoApp, PLACE_CODE, SHARE_CODE, shareApp, SONG_CODE, songApp, staysApp, staysCode } from './sheet-screens';
 import { alarmApp, alarmsApp } from './alarm-screens';
-import { appScreen } from './app-screen';
+import { appBar as smallBar, appScreen } from './app-screen';
+import { MODELS, modelFor } from '../shared/device-stage';
 import { badgedApp, chatsApp, type Chat } from './chat-screens';
 import { albumApp, composeApp, filesApp, notesApp, notesMenuApp, tripApp } from './fab-screens';
 import { inboxApp, messageApp, noteApp, savedPhotoApp } from './message-screens';
@@ -261,22 +262,42 @@ const quoted = (text: string) => `'${text.replace(/\\/g, '\\\\').replace(/'/g, "
  */
 /** A contained carousel strip's widest, `.property-carousel`'s in styles/catalog.css. */
 const STRIP_WIDTH = 880;
-function carouselScreen(slug: string, settings: Record<string, unknown>, below: { markup: string; code: string; imports: string[]; parts: string[] }, frame?: PlaygroundLayout) {
-  const { layout, photos, count, height = 200, ...options } = settings as { layout: CarouselVariant; photos?: number[]; count?: number; height?: number };
+function carouselScreen(slug: string, settings: Record<string, unknown>, below: { markup: string; code: string; imports: string[]; parts: string[] }) {
+  const { layout, photos, count, height = 200, bar, inStage: _, ...options } = settings as { layout: CarouselVariant; photos?: number[]; count?: number; height?: number; bar: string; inStage?: boolean };
   const { markup, config } = elementOf(slug, { ...options, ...(layout === 'multi-browse' ? {} : { variant: layout }), ariaLabel: 'Places to explore',
     slides: overviewPhotos(layout, photos).slice(0, count).map(photo => ({ image: carouselPhotoUrl(layout, photo.id), alt: `${photo.title}, ${photo.location}` })) });
   const carousel = exampleCode({ slug, config, handlers: [], actions: [] }).code.vanilla ?? '';
   const vanilla = nameIcons(carousel
-    .replace("import { createCarousel } from 'material';", `import { ${['createCarousel', ...below.imports].join(', ')} } from 'material';`)
+    .replace("import { createCarousel } from 'material';", `import { ${['createAppBar', 'createCarousel', 'createIconButton', ...below.imports].join(', ')} } from 'material';\nimport createScaffold from 'material/components/scaffold';`)
     .replace(/carousel\.element\.style\.height = [^\n]*\n/, `carousel.element.style.height = '${height}px';\n`)
     .replace(/document\.body\.append\(carousel\.element\);\n?$/, '')
-    + below.code + `\ndocument.body.append(${['carousel.element', ...below.parts].join(', ')});\n`);
+    // The slides of their own, where what is below shows them too.
+    .replace(/^(const carousel = [\s\S]*?\n)  slides: (\[\n[\s\S]*?\n  \]),/m, (all, before: string, slides: string) => below.code.includes('slides.') ? `const slides = ${slides.replace(/^  /gm, '')};\n\n${before}  slides,` : all)
+    + below.code + scaffoldCode(bar, exploreBar, ['carousel.element', ...below.parts]));
   // Its width on the element: the server lays its items out at the width it is written (material/ssr, the carousel's
   // authored-width preview), so the first paint is the upgraded one (the owner, 2026-12-17: the header's photos moved
-  // on load). The phone's screen, less its 8px frame each side.
-  const width = frame?.frame === 'phone' && frame.width ? frame.width - 2 * 8 : 0;
-  return { config, vanilla, markup: `<div class="property-app property-app--carousel">${markup.replace(/ style="[^"]*"/, ` style="${width ? `width: ${width}px; ` : ''}height: ${height}px"`)}${below.markup}</div>` };
+  // on load). The stage's phone; the browser then gives it its pane's (src/client/catalog/carousel.ts).
+  const width = MODELS[modelFor('phone')].width;
+  return { config, vanilla, markup: `<div class="property-app property-app--scaffold property-app--carousel">${appScreen({ top: smallBar(bar, ...exploreBar), main: `${markup.replace(/ style="[^"]*"/, ` style="width: ${width}px; height: ${height}px"`)}${below.markup}` })}</div>` };
 }
+/** A screen's bar: its leading button, then its actions. */
+type ScreenBar = readonly [readonly [keyof typeof symbols, string], (readonly (readonly [keyof typeof symbols, string])[])?];
+const exploreBar: ScreenBar = [['menu', 'Open navigation'], [['search', 'Search']]], usageBar: ScreenBar = [['arrowBack', 'Back']], downloadsBar: ScreenBar = [['arrowBack', 'Library'], [['search', 'Search']]];
+/** The end of a screen's code: what it made, in the page of a scaffold under its app bar. */
+const scaffoldCode = (title: string, [leading, actions = []]: ScreenBar, parts: string[]) => `
+const bar = createAppBar({ title: ${quoted(title)}, scrollable: false });
+${[leading, ...actions].map(([icon, label], at) => `bar.${at ? 'addTrailingElement' : 'addLeadingElement'}(createIconButton({ icon: '${symbols[icon]}', ariaLabel: ${quoted(label)} }).element);`).join('\n')}
+
+const page = document.createElement('div');
+page.append(${parts.join(', ')});
+
+const scaffold = createScaffold({
+  layout: 'single-pane',
+  top: bar.element,
+  panes: { main: page },
+});
+document.body.append(scaffold.element);
+`;
 /** A figure drawn by a catalog script (src/client/catalog), from its code's options; its scene is what is no option. */
 const figureOf = (slug: string, config: Record<string, unknown>, scene?: Record<string, unknown>) =>
   `<md3-catalog-${slug}-figure class="property-surface" data-playground-surface="events" config="${escape(JSON.stringify(config))}"${scene ? ` scene="${escape(JSON.stringify(scene))}"` : ''}></md3-catalog-${slug}-figure>`;
@@ -443,7 +464,7 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
   },
   // A maps app's saved places (as M3's carousel figure): a carousel of photos over the visitor's lists, each a material
   // list row with its icon and a menu.
-  'carousel-lists': (slug, settings, _options, layout) => {
+  'carousel-lists': (slug, settings) => {
     const { title, rows, ...options } = settings as { title: string; rows: string[][] };
     const icon = (name: string) => symbols[name as keyof typeof symbols];
     const items = rows.flatMap(([headline, supporting, symbol], at) => [
@@ -451,7 +472,7 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
       m('list-item', { headline: headline!, 'supporting-text': supporting!, 'leading-icon': icon(symbol!), 'trailing-icon': symbols.moreVert }),
     ]).join('');
     return carouselScreen(slug, options, {
-      markup: `<h3>${escape(title)}</h3>${m('list', { 'aria-label': title, selection: 'none' }, items)}`,
+      markup: `<p class="property-app__heading">${escape(title)}</p>${m('list', { 'aria-label': title, selection: 'none' }, items)}`,
       imports: ['createList'], parts: ['heading', 'lists.element'],
       code: `
 const heading = document.createElement('h2');
@@ -465,18 +486,35 @@ ${rows.map(([headline, supporting, symbol], at) => `${at ? "    { kind: 'divider
   ],
 });
 `,
-    }, layout);
+    });
   },
   // Places at a glance (as M3's hero carousel figure): the carousel, and a text button under it to show them all.
-  'carousel-show-all': (slug, settings, _options, layout) => {
-    const { action, ...options } = settings as { action: string };
+  'carousel-show-all': (slug, settings) => {
+    const { action, less, ...options } = settings as { action: string; less: string; layout: CarouselVariant; photos: number[]; count: number };
+    const all = overviewPhotos(options.layout, options.photos).slice(0, options.count).map(photo => `<img loading="lazy" src="${carouselPhotoUrl(options.layout, photo.id)}" alt="${escape(`${photo.title}, ${photo.location}`)}" width="240" height="240">`).join('');
     return carouselScreen(slug, options, {
-      markup: `<div class="property-app__actions">${m('button', { variant: 'text' }, escape(action))}</div>`,
-      imports: ['createButton'], parts: ['showAll.element'],
+      markup: `<div class="property-app__actions">${m('button', { variant: 'text', 'data-show-all': less, 'aria-expanded': 'false' }, escape(action))}</div><div class="property-saved__grid" data-all-photos hidden>${all}</div>`,
+      imports: ['createButton'], parts: ['showAll.element', 'grid'],
       code: `
 const showAll = createButton({ text: ${quoted(action)}, variant: 'text' });
+
+// Every photo in a grid, in the carousel's place until the button is pressed again.
+const grid = document.createElement('div');
+grid.style.cssText = 'display: none; grid-template-columns: 1fr 1fr; gap: 4px';
+grid.append(...slides.map(({ image, alt }) => {
+  const photo = Object.assign(document.createElement('img'), { src: image, alt, loading: 'lazy' });
+  photo.style.cssText = 'width: 100%; aspect-ratio: 1; object-fit: cover';
+  return photo;
+}));
+let open = false;
+showAll.on('click', () => {
+  open = !open;
+  grid.style.display = open ? 'grid' : 'none';
+  carousel.element.style.display = open ? 'none' : '';
+  showAll.setText(!open ? ${quoted(action)} : ${quoted(less)});
+});
 `,
-    }, layout);
+    });
   },
   // An app's list, filling its screen.
   'chats-app': (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: chatsApp(markup) }; },
@@ -523,12 +561,8 @@ const showAll = createButton({ text: ${quoted(action)}, variant: 'text' });
       + '</div>').join('');
     const q = (text: string) => `'${text.replace(/'/g, "\\'")}'`;
     const vanilla = nameIcons(`import { createSegmentedButton } from 'material/components/segmented-button';
-import { createIconButton, createList, createProgress } from 'material';
-
-const screen = document.createElement('section');
-const back = createIconButton({ icon: '${symbols.arrowBack}', ariaLabel: 'Back' });
-const title = document.createElement('h1');
-title.textContent = ${q(title)};
+import { createAppBar, createIconButton, createList, createProgress } from 'material';
+import createScaffold from 'material/components/scaffold';
 
 const period = createSegmentedButton({
   ariaLabel: ${q(String(options.ariaLabel ?? title))},
@@ -560,11 +594,8 @@ const panels = Object.fromEntries(Object.entries(usage).map(([key, { used, of, v
 const show = key => { for (const [name, panel] of Object.entries(panels)) panel.hidden = name !== key; };
 period.on('change', ({ value }) => show(value[0]));
 show(${q(selected ?? Object.keys(periods)[0]!)});
-
-screen.append(back.element, title, period.element, ...Object.values(panels));
-document.body.append(screen);
-`);
-    return { config, vanilla, markup: `<div class="property-app property-app--usage" data-places>${m('icon-button', { icon: symbols.arrowBack, 'aria-label': 'Back' })}<div class="property-usage__head"><h3>${escape(title)}</h3>${markup}</div>${shown}</div>` };
+${scaffoldCode(title, usageBar, ['period.element', '...Object.values(panels)'])}`);
+    return { config, vanilla, markup: `<div class="property-app property-app--scaffold" data-places>${appScreen({ top: smallBar(title, ...usageBar), main: `<div class="property-choice">${markup}${shown}</div>` })}</div>` };
   },
   downloads: (slug, settings) => {
     // One material list per segment, the selected one shown; choosing another shows its own (src/client/catalog/glance.ts).
@@ -572,15 +603,12 @@ document.body.append(screen);
     const { markup, config } = elementOf(slug, options);
     const selected = options.segments.find(segment => segment.selected)?.value;
     const shown = Object.entries(lists).map(([kind, rows]) => m('list', { variant: 'segmented', tone: 'surface-container', selection: 'none', 'aria-label': kind, 'data-for': kind, ...(kind === selected ? {} : { hidden: true }) },
-      rows.map(([headline, supporting, image]) => m('list-item', { headline: headline!, 'supporting-text': supporting!, 'leading-image': image!, 'trailing-icon': symbols.playCircle })).join(''))).join('');
+      rows.map(([headline, supporting, image]) => m('list-item', { headline: headline!, 'supporting-text': supporting!, 'leading-image': image! }, m('icon-button', { slot: 'trailing', icon: symbols.playArrow, 'aria-label': `Play ${headline}`, 'data-play': headline }))).join(''))).join('');
     // Its code is the whole screen: the title, the segmented button, a list per choice and the switch between them.
     const q = (text: string) => `'${text.replace(/'/g, "\\'")}'`;
     const vanilla = nameIcons(`import { createSegmentedButton } from 'material/components/segmented-button';
-import { createList } from 'material';
-
-const screen = document.createElement('section');
-const title = document.createElement('h1');
-title.textContent = ${q(title)};
+import { createAppBar, createIconButton, createList } from 'material';
+import createScaffold from 'material/components/scaffold';
 
 const choice = createSegmentedButton({
   ariaLabel: ${q(String(options.ariaLabel ?? title))},
@@ -593,8 +621,24 @@ const downloads = {
 ${Object.entries(lists).map(([kind, rows]) => `  ${kind}: [\n${rows.map(([headline, supporting, image]) => `    { headline: ${q(headline!)}, supportingText: ${q(supporting!)}, cover: ${q(image!)} },`).join('\n')}\n  ],`).join('\n')}
 };
 
-// One segmented list per choice, its covers leading and a play icon trailing.
+// One segmented list per choice, its covers leading and a play button trailing; one plays at a time.
 const cover = src => Object.assign(document.createElement('img'), { src, alt: '' });
+const play = { icon: '${symbols.playArrow}', verb: 'Play' }, pause = { icon: '${symbols.pause}', verb: 'Pause' };
+let playing;
+const playButton = name => {
+  const button = createIconButton({ icon: play.icon, ariaLabel: \`Play \${name}\` });
+  const set = on => {
+    const { icon, verb } = on ? pause : play;
+    button.setIcon(icon).setAriaLabel(\`\${verb} \${name}\`);
+  };
+  button.on('click', () => {
+    const same = playing === set;
+    playing?.(false);
+    playing = same ? undefined : set;
+    playing?.(true);
+  });
+  return button.element;
+};
 const lists = Object.fromEntries(Object.entries(downloads).map(([kind, rows]) => [kind, createList({
   variant: 'segmented',
   tone: 'surface-container',
@@ -602,7 +646,7 @@ const lists = Object.fromEntries(Object.entries(downloads).map(([kind, rows]) =>
   items: rows.map(({ cover: src, ...row }) => ({
     ...row,
     leading: { type: 'image', content: cover(src) },
-    trailing: { type: 'icon', content: '${symbols.playCircle}' },
+    trailing: { type: 'control', content: playButton(row.headline) },
   })),
 })]));
 
@@ -610,11 +654,8 @@ const lists = Object.fromEntries(Object.entries(downloads).map(([kind, rows]) =>
 const show = kind => { for (const [key, list] of Object.entries(lists)) list.element.hidden = key !== kind; };
 choice.on('change', ({ value }) => show(value[0]));
 show(${q(selected ?? Object.keys(lists)[0]!)});
-
-screen.append(title, choice.element, ...Object.values(lists).map(list => list.element));
-document.body.append(screen);
-`);
-    return { config, vanilla, markup: `<div class="property-app property-app--downloads" data-places><h3>${escape(title)}</h3>${markup}${shown}</div>` };
+${scaffoldCode(title, downloadsBar, ['choice.element', '...Object.values(lists).map(list => list.element)'])}`);
+    return { config, vanilla, markup: `<div class="property-app property-app--scaffold" data-places>${appScreen({ top: smallBar(title, ...downloadsBar), main: `<div class="property-choice">${markup}${shown}</div>` })}</div>` };
   },
   // The component in a plain window of a size of its own (`screen`).
   'in-screen': (slug, settings) => { const { markup, config } = elementOf(slug, { ...settings, screen: undefined }); return { config, markup: screen(markup, String(settings.screen)) }; },
