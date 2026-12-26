@@ -55,6 +55,8 @@ const names = [
   'stars',
   'wifi',
   'close',
+  // The apps that load again (src/server/wait-screens.ts).
+  'refresh',
   'download',
   'edit',
   'favorite',

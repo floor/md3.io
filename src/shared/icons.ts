@@ -15,6 +15,7 @@ import brush from '../../icons/brush.svg' with { type: 'text' };
 import callEnd from '../../icons/call_end.svg' with { type: 'text' };
 import check from '../../icons/check.svg' with { type: 'text' };
 import checkBox from '../../icons/check_box.svg' with { type: 'text' };
+import refresh from '../../icons/refresh.svg' with { type: 'text' };
 import remove from '../../icons/remove.svg' with { type: 'text' };
 import expandMore from '../../icons/expand_more.svg' with { type: 'text' };
 import unfoldMore from '../../icons/unfold_more.svg' with { type: 'text' };
@@ -329,6 +330,7 @@ export const symbols = {
   pets: trim(pets),
   playCircle: trim(playCircle),
   loop: trim(loop),
+  refresh: trim(refresh),
   radio: trim(radio),
   shoppingCart: trim(shoppingCart),
   payments: trim(payments),
@@ -503,6 +505,7 @@ const files: Record<keyof typeof symbols, string> = {
   pets: 'pets',
   playCircle: 'play_circle',
   loop: 'loop',
+  refresh: 'refresh',
   radio: 'radio',
   shoppingCart: 'shopping_cart',
   payments: 'payments',

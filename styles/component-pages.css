@@ -44,7 +44,7 @@
   .property-note__figure > .playground-group > .playground--staged { padding-bottom: 0; }
   .property-note__figure > .playground-group > .playground--staged > .device-stage.device-stage { height: 100%; }
   /* The snackbar's, the bottom of its phone, and the carousel's, the top: its photos and their button (the owner, 2026-12-26). */
-  .property-note__body:has(> .property-note__figure > .playground-group > .playground--staged :is(.property-app--snack, .property-app--carousel)) { grid-auto-rows: minmax(360px, auto); }
+  .property-note__body:has(> .property-note__figure > .playground-group > .playground--staged :is(.property-app--snack, .property-app--carousel, .property-app--wait)) { grid-auto-rows: minmax(360px, auto); }
   /* The segmented button's data usage: its amount and the apps below the period's choice. */
   .property-note__body:has(> .property-note__figure .property-app--usage) { grid-auto-rows: minmax(420px, auto); }
   .property-note__figure:has(> .playground-group) > figcaption { position: absolute; top: 100%; inset-inline-start: 0; inset-inline-end: 0; }
@@ -303,9 +303,37 @@
 .playground .property-text-field-group > m-text-field-group { display: block; width: 100%; }
 /* Side by side, the fields share the row: not the 280px of a lone field (catalog.css). */
 .property-text-field-group--row m-text-field-group > m-text-field { width: auto; }
-.property-app--refresh { display: grid; justify-items: center; align-content: start; gap: 8px; padding-top: 24px; box-sizing: border-box; }
-.property-app--refresh > m-list { width: 100%; }
-.playground > .property-app--refresh { height: 216px; }
+/* The apps that wait (src/server/wait-screens.ts): what stands in the middle of the screen, over a list, at its end, or at
+   its top edge; and a task's own lines. */
+.property-app--wait { transform: translateZ(0); }
+.property-app--wait [hidden] { display: none; }
+.property-wait { min-height: 100%; box-sizing: border-box; display: grid; place-items: center; padding: 24px 16px; text-align: center; }
+.property-app--wait [slot="main"]:has(> .property-wait) { height: 100%; }
+.property-wait > [data-state] { display: grid; justify-items: center; }
+.property-wait m-loading-indicator { margin-bottom: 24px; }
+.property-wait--page m-loading-indicator { margin: 0; }
+.property-app--wait [slot="main"]:has(> .property-saved__grid:not([hidden])) > .property-wait { display: none; }
+.property-app--wait .property-saved__grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.property-wait__title, .md .property-wait__title { margin: 0; font-size: 24px; line-height: 32px; color: var(--mtrl-sys-color-on-surface); }
+.property-wait__text, .md .property-wait__text { margin: 0; min-height: 24px; font-size: 16px; line-height: 24px; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-wait__title + .property-wait__text { margin-top: 4px; }
+.property-wait__text + m-button { margin-top: 16px; }
+.property-wait__choice { display: flex; gap: 8px; margin: 24px 0 8px; }
+.property-wait__over { position: absolute; inset: 104px 0 auto; z-index: 2; display: grid; justify-items: center; pointer-events: none; }
+.property-wait__more { display: grid; justify-items: center; align-content: center; min-height: 112px; box-sizing: border-box; padding: 16px; }
+.property-wait__more .property-wait__text + m-button { margin-top: 4px; }
+.property-wait__edge { position: sticky; top: 0; z-index: 1; }
+.property-wait__edge m-progress { display: block; width: 100%; }
+.property-article-page { max-width: 720px; margin: 0 auto; padding: 24px; box-sizing: border-box; }
+.property-article-page img { display: block; width: 100%; height: auto; margin: 16px 0; border-radius: 16px; }
+.property-article-page p:not(.property-wait__title) { margin: 0 0 16px; font-size: 16px; line-height: 24px; color: var(--mtrl-sys-color-on-surface); }
+.property-task { padding: 8px 16px 16px; }
+.property-task:has(+ m-list) { padding-bottom: 0; }
+.property-task m-progress { display: block; width: 100%; margin-top: 16px; }
+.property-task__actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.property-task__photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 16px; }
+.property-task__photos img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 8px; opacity: .38; transition: opacity 400ms; }
+.property-task__photos img.is-sent { opacity: 1; }
 /* The search spans the list's width (the owner, 2026-12-10): material's own inset (24px at rest, 12px open) is its only margin. */
 /* The apps of the snackbar and the toolbar (src/server/message-screens.ts): a bar, what scrolls, and the component over it. */
 .property-app--snack, .property-mail, .property-note { transform: translateZ(0); }

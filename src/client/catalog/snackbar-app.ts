@@ -1,6 +1,7 @@
 // What a press does in the snackbar page's apps (src/server/snackbar-screens.ts). An app does the thing, then tells its
 // snackbar (snackbar.ts) what to say and how to take it back.
 import { symbols } from '../../shared/icons';
+import { $, buttonOf, paneOf, pressed, rowNamed, rowOf } from './app-rows';
 
 /** What the snackbar says next. `queued`: after the one shown; else in its place, as newer news. */
 export interface Say { message: string; action?: string; onAction?: () => void; queued?: boolean }
@@ -10,14 +11,6 @@ type Tabs = HTMLElement & { value: string };
 type Button = HTMLElement & { selected: boolean };
 
 interface App { scene: HTMLElement; signal: AbortSignal; say: (what: Say) => void; onFirst: (undo: () => void) => void }
-const $ = <T extends HTMLElement = HTMLElement>(root: ParentNode, selector: string) => root.querySelector<T>(selector)!;
-/** What was pressed, on the event's path: a list takes its rows' buttons into its own root. */
-const pressed = (event: Event, selector: string) => event.composedPath().find((node): node is HTMLElement => node instanceof HTMLElement && node.matches(selector)) ?? null;
-/** The row a button belongs to, by the name it carries (`data-row`), and a row's button. */
-const rowNamed = (list: Element, value: string) => [...list.children].find(child => child.getAttribute('value') === value);
-const rowOf = (button: HTMLElement) => rowNamed(button.closest('m-list') ?? (button.getRootNode() as ShadowRoot).host, button.dataset.row!)!;
-const buttonOf = (row: Element) => row.querySelector<Button>('m-icon-button')
-  ?? row.parentElement?.shadowRoot?.querySelector<Button>(`m-icon-button[data-row="${CSS.escape(row.getAttribute('value')!)}"]`) ?? null;
 
 /** Puts an element back before what followed it, or at the end. */
 const putBack = (parent: Element, item: Element, before: Element | null) => parent.insertBefore(item, before?.parentElement === parent ? before : null);
@@ -33,11 +26,7 @@ const takeOut = (row: Element, button: HTMLElement) => {
 };
 
 /** Shows the end of a list in the scaffold's pane. */
-const toEnd = (list: Element) => requestAnimationFrame(() => {
-  let pane: HTMLElement | null = list.closest<HTMLElement>('[slot="main"]')!.assignedSlot;
-  while (pane && pane.scrollHeight <= pane.clientHeight) pane = pane.parentElement;
-  pane?.scrollTo({ top: pane.scrollHeight });
-});
+const toEnd = (list: Element) => requestAnimationFrame(() => { const pane = paneOf(list); pane?.scrollTo({ top: pane.scrollHeight }); });
 
 /** Destinations and the part of the app each shows. */
 const tabbed = ({ scene, signal }: App) => {

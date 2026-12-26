@@ -5,24 +5,32 @@
     "background": "none",
     "name": "upload's progress",
     "content": {
-      "template": "in-card",
-      "card": {
-        "headline": "Uploading 3 photos",
-        "subhead": "Saturday at the lake",
-        "actions": [
-          [
-            "text",
-            "Cancel"
-          ],
-          [
-            "tonal",
-            "Hide"
-          ]
-        ]
-      },
-      "value": 60,
+      "template": "wait-app",
+      "app": "photos",
+      "value": 34,
       "shape": "wavy",
-      "ariaLabel": "Uploading 3 photos"
+      "ariaLabel": "Uploading 6 photos"
+    },
+    "stage": {
+      "devices": [
+        "phone"
+      ],
+      "device": "phone",
+      "still": true,
+      "cameras": {
+        "phone": {
+          "zoom": 1,
+          "margin": 40,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.1
+          ]
+        }
+      }
     }
   },
   "glance": {
@@ -30,23 +38,154 @@
     "background": "none",
     "name": "download's progress",
     "content": {
-      "template": "in-card",
-      "card": {
-        "headline": "Lisbon, offline map",
-        "subhead": "86 of 120 MB",
-        "actions": [
-          [
-            "tonal",
-            "Stop"
-          ]
-        ]
-      },
+      "template": "wait-app",
+      "app": "maps",
       "value": 72,
       "showLabel": true,
       "ariaLabel": "Downloading the map"
+    },
+    "stage": {
+      "devices": [
+        "phone",
+        "tablet"
+      ],
+      "device": "phone",
+      "height": 360,
+      "cameras": {
+        "phone": {
+          "zoom": 1,
+          "margin": 20,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.07
+          ]
+        },
+        "tablet": {
+          "zoom": 1,
+          "margin": 20,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.07
+          ]
+        }
+      },
+      "models": {
+        "tablet": "ipad-mini"
+      }
     }
   },
   "groups": [
+    {
+      "key": "placement",
+      "title": "Placement",
+      "text": "A line at the edge of what loads, across its whole width; a circle in the middle of it. One for a group that loads together; one each only where each is started on its own.",
+      "values": [
+        {
+          "label": "edge",
+          "name": "At the top of a page: first that it loads, then how far it is.",
+          "content": {
+            "template": "wait-app",
+            "app": "article",
+            "indeterminate": true,
+            "ariaLabel": "Loading the page"
+          },
+          "stage": {
+            "devices": [
+              "phone",
+              "tablet"
+            ],
+            "device": "phone",
+            "height": 360,
+            "cameras": {
+              "phone": {
+                "zoom": 1,
+                "margin": 20,
+                "at": [
+                  0.5,
+                  0
+                ],
+                "on": [
+                  0.5,
+                  0.07
+                ]
+              },
+              "tablet": {
+                "zoom": 1,
+                "margin": 20,
+                "at": [
+                  0.5,
+                  0
+                ],
+                "on": [
+                  0.5,
+                  0.07
+                ]
+              }
+            },
+            "models": {
+              "tablet": "ipad-mini"
+            }
+          }
+        },
+        {
+          "label": "item",
+          "name": "Around the button that stops it. Download an episode, or stop one.",
+          "content": {
+            "template": "wait-app",
+            "app": "episodes",
+            "variant": "circular",
+            "size": 40,
+            "value": 60,
+            "ariaLabel": "Downloading The quiet harbour"
+          },
+          "stage": {
+            "devices": [
+              "phone",
+              "tablet"
+            ],
+            "device": "phone",
+            "height": 360,
+            "cameras": {
+              "phone": {
+                "zoom": 1,
+                "margin": 20,
+                "at": [
+                  0.5,
+                  0
+                ],
+                "on": [
+                  0.5,
+                  0.07
+                ]
+              },
+              "tablet": {
+                "zoom": 1,
+                "margin": 20,
+                "at": [
+                  0.5,
+                  0
+                ],
+                "on": [
+                  0.5,
+                  0.07
+                ]
+              }
+            },
+            "models": {
+              "tablet": "ipad-mini"
+            }
+          }
+        }
+      ]
+    },
     {
       "key": "variant",
       "title": "Variant",

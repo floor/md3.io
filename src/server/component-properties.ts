@@ -36,6 +36,7 @@ import { badgedApp, chatsApp, type Chat } from './chat-screens';
 import { albumApp, composeApp, filesApp, notesApp, notesMenuApp, tripApp } from './fab-screens';
 import { messageApp, noteApp } from './message-screens';
 import { PHOTO_TOOLBAR, SNACKBAR_APPS } from './snackbar-screens';
+import { WAIT_APPS } from './wait-screens';
 import { SEARCH_APPS, searchApp } from './search-screens';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -668,8 +669,8 @@ ${scaffoldCode(title, downloadsBar, ['choice.element', '...Object.values(lists).
     return { ...(items ? { items } : { config: one!.config }), markup: `<div class="property-card property-card--form"${items ? ' data-playground-set' : ''}>${m('card', { variant: 'elevated', headline: card.headline, subhead: card.subhead },
       `<div class="property-form property-form--${slug}"${units}>${items ? items.map(item => item.markup).join('') : one!.markup}</div>` + card.actions.map(([variant, text]) => m('button', { slot: 'actions', variant }, text)).join(''))}</div>` };
   },
-  // A list refreshing under its indicator.
-  refresh: (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-app property-app--refresh">${markup}${m('list', { 'aria-label': 'Tables tonight', selection: 'none' }, [['Ristorante Lumen', 'Italian, 400 m', '19:30'], ['The Old Mill', 'Grill, 1.2 km', '20:00']].map(([headline, supporting, time]) => m('list-item', { headline: headline!, 'supporting-text': supporting!, 'trailing-text': time! })).join(''))}</div>` }; },
+  // An app that waits, then has its result (wait-screens.ts): the indicator is in it, its code alone in the block's.
+  'wait-app': (slug, { app, ...settings }) => { const { markup, config } = elementOf(slug, settings); return { config, markup: WAIT_APPS[app as keyof typeof WAIT_APPS](markup) }; },
   // A search bar.
   'search-bar': (slug, settings) => { const { markup, config } = searchElement(slug, settings); return { config, markup: `<div class="property-search">${markup}</div>` }; },
   // An app with its search over its list (search-screens.ts).
@@ -1085,14 +1086,14 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>A line or a circle, flat or wavy, thin or thick.</li>'
       + '<li>With a value, from 0 to its maximum; indeterminate, when the end is not known.</li>'
       + '<li>The value can show as a percentage; its label for screen readers is <code>aria-label</code>.</li></ul>',
-    caption: 'A map downloading: 72 percent, with the choice to stop.', kind: 'progress',
+    caption: 'Maps coming down one after the other. Pause one, or skip it.', kind: 'progress',
   },
   'loading-indicator': {
     points: '<ul><li>A short wait, shown as a shape that changes: a screen loading, a list refreshing.</li>'
       + '<li>Bare, or on a primary-container circle for contrast over content.</li>'
       + '<li>It loops while the wait is open-ended, or shows a value from 0 to 1.</li>'
       + '<li>From 24 to 240 pixels: 48 by default.</li></ul>',
-    caption: 'A list of tables refreshing, the indicator contained over it.', kind: 'loading-indicator',
+    caption: 'Tables tonight, read again: press refresh for the latest times.', kind: 'loading-indicator',
   },
   timepicker: {
     // https://m3.material.io/components/time-pickers/overview (read 2026-12-03): scroll pickers inline, dial pickers in a
