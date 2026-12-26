@@ -54,11 +54,14 @@
 /* A catalog figure's screen at its real size, its status bar the stage's, above it (src/client/catalog/dialog.ts). */
 .device-stage__screen { --catalog-dialog-zoom: 1; --catalog-status-bar: 0px; }
 /* A playground's figure (src/client/playground/render.ts, staged): the stage fills its block, on the block's own
-   background; a value's number stays beside it in a row, under it otherwise. */
+   background; a value's number floats over it, in the middle of its start edge, in line with the corners' buttons. */
 .catalog-visual.property-stage.playground.playground--staged { display: flex; align-items: stretch; padding: 0; }
-.playground--staged > .property-value { flex: 1; min-width: 0; grid-template-columns: 2.5em minmax(0, 1fr); justify-items: stretch; align-content: center; gap: 0; padding-inline-start: 12px; }
-@media (max-width: 839px) { .playground--staged > .property-value { grid-template-columns: minmax(0, 1fr); gap: 0 0; padding: 0 0 16px; } }
-.playground--staged > .device-stage, .playground--staged > .property-value > .device-stage { flex: 1; min-width: 0; margin: 0; gap: 0; }
+.playground.playground--staged > .property-value { position: relative; flex: 1; min-width: 0; grid-template-columns: minmax(0, 1fr); justify-items: stretch; align-content: center; gap: 0; margin: 0; }
+.playground.playground--staged > .property-value > figcaption { position: absolute; z-index: 2; inset-block-start: 50%; inset-inline-start: 12px; translate: 0 -50%; pointer-events: none; }
+/* The device can reach the block's edges: the stage is cut at the block's corners, its focus ring inside. */
+.playground--staged > .property-value { border-radius: inherit; }
+.playground--staged > .device-stage, .playground--staged > .property-value > .device-stage { flex: 1; min-width: 0; margin: 0; gap: 0; border-radius: inherit; overflow: clip; }
+.playground--staged .device-stage__viewport:focus-visible { outline-offset: -2px; }
 .playground--staged .device-stage__viewport { height: 100%; background: transparent; border-radius: 0; }
 .playground--staged .device-stage__controls { padding: 4px 12px 8px; }
 /* The controls unfold from the block's bottom edge (its settings button, playground's withSettings) inside the stage's
@@ -70,10 +73,19 @@
 .device-stage__settings > div { min-height: 0; overflow: hidden; }
 .playground--settings .device-stage__settings { grid-template-rows: 1fr; visibility: visible; opacity: 1; transition: grid-template-rows var(--settings-motion), opacity var(--settings-motion), visibility 0s; }
 .playground--staged > .playground__corner--bottom-start { flex-direction: column; }
-.playground--staged > :is(.playground__corner--bottom-start, .playground__corner--bottom-end) { transition: translate var(--settings-motion); }
+/* Its buttons float over the device: each corner's on a surface of their own, a small floating toolbar, which shows
+   and goes with them. Not in a page's header (still), nor over the code, which has its own surface. */
+.playground--staged:not(.playground--code):has(.device-stage:not(.device-stage--still)) > .playground__corner {
+  padding: 4px; border-radius: 9999px; pointer-events: auto; background: var(--mtrl-sys-color-surface-container-high); box-shadow: var(--mtrl-sys-elevation-level2, 0 1px 2px rgb(0 0 0 / 30%), 0 2px 6px 2px rgb(0 0 0 / 15%));
+}
+@media (hover: hover) {
+  .playground--staged > .playground__corner { opacity: 0; transition: opacity 150ms linear, translate var(--settings-motion); }
+  .playground--staged:is(:hover, :has(:focus-visible), [data-playground-menu]) > .playground__corner { opacity: 1; }
+}
+@media (hover: none) { .playground--staged > .playground__corner { transition: translate var(--settings-motion); } }
 .playground--settings > :is(.playground__corner--bottom-start, .playground__corner--bottom-end) { translate: 0 calc(-1 * var(--playground-settings-height, 0px)); }
 .playground--settings .playground__tool--settings.mtrl-icon-button { background: var(--mtrl-sys-color-secondary-container); color: var(--mtrl-sys-color-on-secondary-container); }
-@media (prefers-reduced-motion: reduce) { .device-stage__settings, .playground--settings .device-stage__settings, .playground--staged > :is(.playground__corner--bottom-start, .playground__corner--bottom-end) { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .device-stage__settings, .playground--settings .device-stage__settings, .playground--staged > .playground__corner { transition: none; } }
 /* A phone's and a tablet's status bar (catalog.ts, statusBar). */
 .device-stage__bar .catalog-frame__status { display: flex; justify-content: space-between; align-items: center; height: 100%; box-sizing: border-box; padding: 4px 28px 0; font: 500 14px/20px Roboto, system-ui, sans-serif; }
 .device-stage__bar .status-icons { height: 12px; width: auto; }

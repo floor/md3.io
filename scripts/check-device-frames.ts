@@ -3,7 +3,7 @@
 // frame. Content a pane or list inside the screen clips or scrolls is its own (a feed's next cards), not the frame's.
 // A device stage's phone (styles/device-stage.css) is held to the same, at its own model's width.
 // Checked on the pages that show such phones, wide and narrow, light and dark.
-// A stage also keeps the device in sight when its size changes under a view the reader chose, and an app in it keeps the
+// A stage also fills its block, keeps the device in sight when its size changes under a view the reader chose, and an app in it keeps the
 // keyboard's place when the row, or the button, that had it goes.
 import { chromium, type Page } from 'playwright';
 import { handleRequest } from '../server';
@@ -187,9 +187,31 @@ async function checkFocus(page: Page) {
   await focusIs(page, 'Upload again', 'Cancel the upload');
 }
 
+/** A stage fills its playground's block, its number and its buttons floating over it, and its open settings are clear of both. */
+async function checkFill(page: Page) {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.goto(new URL('/components/side-sheet/', base).href, { waitUntil: 'networkidle' });
+    const block = page.locator('section[aria-labelledby="property-variant"] .playground--staged').first();
+    await block.locator('.playground__tool--settings').evaluate(node => (node as HTMLElement).click());
+    await page.waitForTimeout(400);
+    const said = await block.evaluate(node => {
+      const own = node.getBoundingClientRect(), stage = node.querySelector('.device-stage')!.getBoundingClientRect(), settings = node.querySelector('.device-stage__settings')!.getBoundingClientRect();
+      const floating = [...node.querySelectorAll('.property-number, :scope > .playground__corner')].map(part => ({ name: part.className, box: part.getBoundingClientRect() }));
+      return [
+        ...(Math.abs(own.width - stage.width) > 1 || Math.abs(own.height - stage.height) > 1 ? [`the stage is ${Math.round(stage.width)} by ${Math.round(stage.height)} in a block of ${Math.round(own.width)} by ${Math.round(own.height)}`] : []),
+        ...(settings.height < 32 ? ['its settings do not open'] : []),
+        ...(floating.length < 3 ? [`${floating.length} floating parts, not its number and its corners`] : []),
+        ...floating.filter(({ box }) => box.left < own.left || box.right > own.right || box.top < own.top || box.bottom > settings.top + 1).map(({ name }) => `${name} is outside the block or over its settings`),
+      ];
+    });
+    problems.push(...said.map(what => `A side sheet's stage at ${width}px: ${what}`));
+  }
+}
+
 const browser = await chromium.launch({ headless: true });
 try {
-  await Promise.all([checkResize, checkMenus, checkScale, checkLines, checkFocus].map(async check => {
+  await Promise.all([checkResize, checkMenus, checkScale, checkLines, checkFocus, checkFill].map(async check => {
     const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
     const page = await context.newPage();
     page.setDefaultTimeout(10000);
@@ -224,4 +246,4 @@ if (problems.length) {
   console.error(`Device frames: ${problems.length} problems\n${problems.join('\n')}`);
   process.exit(1);
 }
-console.log(`Device frames checked: ${PAGES.length} pages, ${SETTINGS.length} settings; each phone a whole window at its own width, nothing cut; a stage keeps its device and shows its menus whole, and its app keeps the focus.`);
+console.log(`Device frames checked: ${PAGES.length} pages, ${SETTINGS.length} settings; each phone a whole window at its own width, nothing cut; a stage fills its block, keeps its device and shows its menus whole, and its app keeps the focus.`);
