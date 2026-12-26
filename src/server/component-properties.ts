@@ -261,12 +261,12 @@ const quoted = (text: string) => `'${text.replace(/\\/g, '\\\\').replace(/'/g, "
 /** A contained carousel strip's widest, `.property-carousel`'s in styles/catalog.css. */
 const STRIP_WIDTH = 880;
 function carouselScreen(slug: string, settings: Record<string, unknown>, below: { markup: string; code: string; imports: string[]; parts: string[] }) {
-  const { layout, photos, count, height = 200, bar, inStage: _, ...options } = settings as { layout: CarouselVariant; photos?: number[]; count?: number; height?: number; bar: string; inStage?: boolean };
+  const { layout, photos, count, height = 200, bar, inStage: _, ...options } = settings as { layout: CarouselVariant; photos?: number[]; count?: number; height?: number; bar?: string; inStage?: boolean };
   const { markup, config } = elementOf(slug, { ...options, ...(layout === 'multi-browse' ? {} : { variant: layout }), ariaLabel: 'Places to explore',
     slides: overviewPhotos(layout, photos).slice(0, count).map(photo => ({ image: carouselPhotoUrl(layout, photo.id), alt: `${photo.title}, ${photo.location}` })) });
   const carousel = exampleCode({ slug, config, handlers: [], actions: [] }).code.vanilla ?? '';
   const vanilla = nameIcons(carousel
-    .replace("import { createCarousel } from 'material';", `import { ${['createAppBar', 'createCarousel', 'createIconButton', ...below.imports].join(', ')} } from 'material';\nimport createScaffold from 'material/components/scaffold';`)
+    .replace("import { createCarousel } from 'material';", `import { ${[...(bar ? ['createAppBar', 'createIconButton'] : []), 'createCarousel', ...below.imports].sort().join(', ')} } from 'material';\nimport createScaffold from 'material/components/scaffold';`)
     .replace(/carousel\.element\.style\.height = [^\n]*\n/, `carousel.element.style.height = '${height}px';\n`)
     .replace(/document\.body\.append\(carousel\.element\);\n?$/, '')
     // The slides of their own, where what is below shows them too.
@@ -276,23 +276,22 @@ function carouselScreen(slug: string, settings: Record<string, unknown>, below: 
   // authored-width preview), so the first paint is the upgraded one (the owner, 2026-12-17: the header's photos moved
   // on load). The stage's phone; the browser then gives it its pane's (src/client/catalog/carousel.ts).
   const width = MODELS[modelFor('phone')].width;
-  return { config, vanilla, markup: `<div class="property-app property-app--scaffold property-app--carousel">${appScreen({ top: smallBar(bar, ...exploreBar), main: `${markup.replace(/ style="[^"]*"/, ` style="width: ${width}px; height: ${height}px"`)}${below.markup}` })}</div>` };
+  return { config, vanilla, markup: `<div class="property-app property-app--scaffold property-app--carousel${bar ? '' : ' property-app--no-bar'}">${appScreen({ top: bar ? smallBar(bar, ...exploreBar) : '', main: `${markup.replace(/ style="[^"]*"/, ` style="width: ${width}px; height: ${height}px"`)}${below.markup}` })}</div>` };
 }
 /** A screen's bar: its leading button, then its actions. */
 type ScreenBar = readonly [readonly [keyof typeof symbols, string], (readonly (readonly [keyof typeof symbols, string])[])?];
 const exploreBar: ScreenBar = [['menu', 'Open navigation'], [['search', 'Search']]], usageBar: ScreenBar = [['arrowBack', 'Back']], downloadsBar: ScreenBar = [['arrowBack', 'Library'], [['search', 'Search']]];
-/** The end of a screen's code: what it made, in the page of a scaffold under its app bar. */
-const scaffoldCode = (title: string, [leading, actions = []]: ScreenBar, parts: string[]) => `
+/** The end of a screen's code: what it made, in the page of a scaffold, under its app bar if it has one. */
+const scaffoldCode = (title: string | undefined, [leading, actions = []]: ScreenBar, parts: string[]) => `${title ? `
 const bar = createAppBar({ title: ${quoted(title)}, scrollable: false });
 ${[leading, ...actions].map(([icon, label], at) => `bar.${at ? 'addTrailingElement' : 'addLeadingElement'}(createIconButton({ icon: '${symbols[icon]}', ariaLabel: ${quoted(label)} }).element);`).join('\n')}
-
+` : ''}
 const page = document.createElement('div');
-page.append(${parts.join(', ')});
+${title ? '' : "page.style.paddingTop = '16px';\n"}page.append(${parts.join(', ')});
 
 const scaffold = createScaffold({
   layout: 'single-pane',
-  top: bar.element,
-  panes: { main: page },
+${title ? '  top: bar.element,\n' : ''}  panes: { main: page },
 });
 document.body.append(scaffold.element);
 `;

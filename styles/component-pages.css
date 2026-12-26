@@ -43,12 +43,10 @@
   .property-note__body:has(> .property-note__figure > .playground-group > .playground--staged) { grid-auto-rows: minmax(480px, auto); }
   .property-note__figure > .playground-group > .playground--staged { padding-bottom: 0; }
   .property-note__figure > .playground-group > .playground--staged > .device-stage.device-stage { height: 100%; }
-  /* The snackbar's: the bottom of its phone (the owner, 2026-12-26). */
-  .property-note__body:has(> .property-note__figure > .playground-group > .playground--staged .property-app--snack) { grid-auto-rows: minmax(360px, auto); }
+  /* The snackbar's, the bottom of its phone, and the carousel's, the top: its photos and their button (the owner, 2026-12-26). */
+  .property-note__body:has(> .property-note__figure > .playground-group > .playground--staged :is(.property-app--snack, .property-app--carousel)) { grid-auto-rows: minmax(360px, auto); }
   /* The segmented button's data usage: its amount and the apps below the period's choice. */
   .property-note__body:has(> .property-note__figure .property-app--usage) { grid-auto-rows: minmax(420px, auto); }
-  /* The carousel's: its photos and the button under them. */
-  .property-note__body:has(> .property-note__figure .property-app--carousel) { grid-auto-rows: minmax(360px, auto); }
   .property-note__figure:has(> .playground-group) > figcaption { position: absolute; top: 100%; inset-inline-start: 0; inset-inline-end: 0; }
 }
 /* At a glance's tile, drawn on the block from the theme's tokens, so it follows the block's own mode. */
@@ -366,6 +364,7 @@
 .property-app--tabs { flex-direction: column; }
 /* A carousel under its app's bar (carouselScreen): as wide as the pane, its height the screen's setting, on the element. */
 .property-app--carousel m-carousel { display: block; max-width: 100%; }
+.property-app--no-bar > m-scaffold [slot="main"] { padding-top: 16px; }
 .property-app--carousel m-carousel[hidden] { display: none; }
 .property-app--carousel .property-app__actions { display: flex; justify-content: flex-end; padding: 8px 16px; }
 .property-app__heading, .md .property-app__heading { margin: 0; padding: 24px 16px 8px; font: 400 22px/28px var(--font-sans); color: var(--mtrl-sys-color-on-surface); }
