@@ -1,9 +1,11 @@
 /* The scaffold screens' own content: the mail, the trip plans and the feed that material's scaffold holds, on a
    component page's figures (component-pages.css) and in a device stage's real window (device-frame.css). */
 .scaffold-pane { box-sizing: border-box; height: 100%; overflow: hidden; border-radius: 24px; background: var(--mtrl-sys-color-surface); }
-.property-device--phone .scaffold-pane { border-radius: 24px 24px 0 0; }
-.scaffold-inbox { padding: 8px 0; }
+.property-device--phone .scaffold-pane { border-radius: 0; }
+.scaffold-inbox { padding: 8px 0; overflow-y: auto; scrollbar-width: none; }
+.property-device--phone .scaffold-inbox { padding-top: 0; }
 .scaffold-detail { padding: 8px 24px 24px; }
+.property-device--phone .scaffold-detail { padding-inline: 16px; }
 .scaffold-mail__bar { display: flex; align-items: center; gap: 4px; margin: 0 -12px 8px; }
 .scaffold-mail__bar > span { flex: 1; }
 .scaffold-mail__bar > [data-scaffold-back][hidden] { display: none; }
@@ -30,3 +32,12 @@
 .property-device--phone .scaffold-feed > :first-child img { aspect-ratio: 16 / 10; }
 .scaffold-feed__name { margin: 12px 4px 0; font-size: 16px; line-height: 24px; font-weight: 500; }
 .scaffold-feed__line { margin: 0 4px 8px; font-size: 14px; line-height: 20px; color: var(--mtrl-sys-color-on-surface-variant); }
+/* A device stage's app, in its page or in a window of its own: in a compact window the one pane is the screen itself,
+   from edge to edge (the owner, 2026-12-26). */
+.device-stage__window:has(> m-scaffold), .device-frame { container: stage-window / inline-size; }
+@container stage-window (max-width: 599.98px) {
+  .device-stage__window > m-scaffold, .device-frame > m-scaffold { --mtrl-scaffold-margin-leading: 0px; --mtrl-scaffold-margin-trailing: 0px; }
+  :is(.device-stage__window, .device-frame) .scaffold-pane { border-radius: 0; }
+  :is(.device-stage__window, .device-frame) .scaffold-inbox { padding-top: 0; }
+  :is(.device-stage__window, .device-frame) .scaffold-detail { padding-inline: 16px; }
+}

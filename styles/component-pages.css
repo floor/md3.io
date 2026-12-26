@@ -938,7 +938,10 @@
 .property-device__screen.scaffold-screen { display: flex; flex-direction: column; background: var(--mtrl-sys-color-surface-container); color: var(--mtrl-sys-color-on-surface); }
 .property-device__screen.scaffold-screen > .catalog-frame__status { flex: none; height: auto; padding: 12px 24px 6px; }
 .property-device__screen.scaffold-screen > m-scaffold { flex: 1; min-height: 0; height: auto; padding-block-end: 16px; box-sizing: border-box; }
-.scaffold-screen :is(m-navigation-rail, m-app-bar) { --mtrl-sys-color-surface: var(--mtrl-sys-color-surface-container); }
+/* A phone's one pane is the screen itself, from edge to edge, and its bar the frame's end (the owner, 2026-12-26). */
+.property-device--phone > .scaffold-screen { background: var(--mtrl-sys-color-surface); }
+.property-device--phone > .scaffold-screen > m-scaffold { padding-block-end: 0; --mtrl-scaffold-margin-leading: 0px; --mtrl-scaffold-margin-trailing: 0px; }
+.property-device:not(.property-device--phone) .scaffold-screen :is(m-navigation-rail, m-app-bar) { --mtrl-sys-color-surface: var(--mtrl-sys-color-surface-container); }
 /* Layouts' tablets are seen closer, where the page is wide enough to hold them (the owner, 2026-12-22). */
 @media (min-width: 1200px) { .property-device--scaffold.property-device--wide { zoom: 0.72; } }
 @media (min-width: 1400px) { .property-device--scaffold.property-device--wide { zoom: 0.86; } }
