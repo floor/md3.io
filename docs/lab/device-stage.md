@@ -42,6 +42,7 @@ The server draws the whole stage before the first paint: the device's frame, its
 | `window` | `boolean \| 'near'` | `false` | Draws the content in a real window (see [In the page or in a window](#in-the-page-or-in-a-window)). |
 | `params` | `Record<string, string>` | `{}` | Passed to the content. |
 | `height` | `number` | `600` | The stage's height in CSS pixels. |
+| `overlays` | `boolean` | `false` | The content opens Material's tooltips or menus. They open in the browser's top layer, which a scaled device does not contain: with this option they are drawn at the device's scale too. Thin lines can then look uneven below 100%. |
 | `still` | `boolean` | `false` | Shown, not handled, as in a page's header: no controls, no drag or zoom; the camera places the device as the stage resizes. |
 
 The second argument holds what a configuration cannot, as JSON: `frameDocument`, the document of a real window (`window: true`), and `markup`, content the caller has drawn (a playground's figure, its elements already rendered), shown in place of a named content, in the page. With `markup`, `module` names the catalog module that brings it to life, when the page does not already. `folded` starts the controls folded, for the settings button of the playground around the stage.

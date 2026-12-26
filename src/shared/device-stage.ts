@@ -174,6 +174,9 @@ export type StageConfig = {
   cameras?: Partial<Record<DeviceKind, Camera>>;
   /** The stage's height in CSS pixels. */
   height?: number;
+  /** The content opens material's tooltips or menus, which the browser's top layer holds: the device is scaled with
+   * `zoom`, which they read, not with a transform (cameraStyle). */
+  overlays?: boolean;
   /** A stage shown, not handled, as in a page's header: no controls, no drag or zoom; its camera places the device,
    * again as the stage resizes. The content stays live. */
   still?: boolean;
@@ -232,9 +235,9 @@ export function zoomAround(view: View, factor: number, px: number, py: number): 
 }
 
 /** A view as the device's own style, once the client places it (cameraStyle says which way scales what). */
-export const viewStyle = ({ zoom, x, y }: View, framed: boolean): Record<'zoom' | 'left' | 'top' | 'transform', string> => framed
-  ? { zoom: '', left: '', top: '', transform: `translate(${x}px, ${y}px) scale(${zoom})` }
-  : { zoom: String(zoom), left: '0', top: '0', transform: `translate(${x / zoom}px, ${y / zoom}px)` };
+export const viewStyle = ({ zoom, x, y }: View, zoomed: boolean): Record<'zoom' | 'left' | 'top' | 'transform', string> => zoomed
+  ? { zoom: String(zoom), left: '0', top: '0', transform: `translate(${x / zoom}px, ${y / zoom}px)` }
+  : { zoom: '', left: '', top: '', transform: `translate(${x}px, ${y}px) scale(${zoom})` };
 
 /** How much of the device stays on the stage, on each axis, however the reader moves or zooms it: never lost. */
 export const KEEP_IN_VIEW = 64;
@@ -251,12 +254,13 @@ export function keepInView(view: View, size: { width: number; height: number }, 
  * on the device, so it is placed in the first paint and follows the stage's width with no script and no measuring (the
  * owner, 2026-12-26: the phone came after its page). `tan(atan2(a, b))` is a / b for two lengths, as a number.
  *
- * A screen in the page is scaled with `zoom`: material's menus and tooltips open in the top layer, which a transform
- * does not scale, and they read `zoom` (https://github.com/floor/material/issues/2282). Its place is in percentages:
- * its own pixels are zoomed, and browsers do not agree on container units there. A real window (`framed`) has a top
- * layer of its own, and keeps a transform.
+ * The device is scaled with a transform, which draws thin lines and small dots evenly at any scale. `zoomed`, for a
+ * screen in the page whose tooltips and menus open in the top layer (`overlays`): a transform does not scale those, and
+ * they read `zoom` (https://github.com/floor/material/issues/2282). But `zoom` lays the content out again in whole
+ * pixels: under 1, a list's dividers are drawn or lost by where they fall. Its place is in percentages: its own pixels
+ * are zoomed, and browsers do not agree on container units there.
  */
-export function cameraStyle(device: Device, camera: Camera | undefined, framed = false): string {
+export function cameraStyle(device: Device, camera: Camera | undefined, zoomed = false): string {
   const none = device.kind === 'none', size = deviceSize(device);
   const width = none ? '100cqw' : `${size.width}px`, height = none ? '100cqh' : `${size.height}px`;
   const ratio = (length: string, room: number, of: string) => `tan(atan2(${length} - ${2 * room}px, ${of}))`;
@@ -265,7 +269,7 @@ export function cameraStyle(device: Device, camera: Camera | undefined, framed =
   const bounds = camera?.margin === undefined ? wanted : `${wanted}, ${ratio('100cqw', camera.margin, width)}`;
   const zoom = bounds.includes(',') ? `clamp(${ZOOM_MIN}, min(${bounds}), ${ZOOM_MAX})` : bounds;
   const [ax, ay] = camera?.at ?? [0.5, 0.5], [ox, oy] = camera?.on ?? [0.5, 0.5];
-  if (!framed) {
+  if (zoomed) {
     const place = (on: number, at: number, length: number) => `calc(${on * 100}% - ${none ? `${at * 100}% * var(--camera-zoom)` : `${at * length}px`})`;
     return `--camera-zoom:${zoom};zoom:var(--camera-zoom);left:${place(ox, ax, size.width)};top:${place(oy, ay, size.height)}`;
   }

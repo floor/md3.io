@@ -138,6 +138,26 @@ async function checkScale(page: Page) {
   if (Math.abs(height - 24 * scale / 100) > 1) problems.push(`A tooltip in a device at ${scale}% is ${height.toFixed(1)}px high, not ${(24 * scale / 100).toFixed(1)}px`);
 }
 
+/** A list's dividers in a scaled device are all drawn, as strongly as each other: `zoom` lost three of these four. */
+async function checkLines(page: Page) {
+  await page.goto(new URL('/components/carousel/', base).href, { waitUntil: 'networkidle' });
+  const clip = await page.locator('.component-hero__scene .device-stage').evaluate(stage => {
+    const deep = (root: ParentNode): Element[] => [...root.querySelectorAll('*')].flatMap(node => [node, ...(node.shadowRoot ? deep(node.shadowRoot) : [])]);
+    const bottom = stage.getBoundingClientRect().bottom, lines = deep(stage).filter(node => node.classList.contains('mtrl-list__divider')).map(node => node.getBoundingClientRect()).filter(line => line.bottom < bottom - 4);
+    return lines.map(line => ({ x: Math.round(line.x + 24), y: Math.round(line.y) - 4, width: 4, height: 9 }));
+  });
+  if (clip.length < 2) problems.push(`The carousel's header shows ${clip.length} dividers, too few to compare`);
+  const inks: number[] = [];
+  for (const area of clip) inks.push(await page.evaluate(async source => {
+    const image = new Image(); image.src = source; await image.decode();
+    const canvas = document.createElement('canvas'); canvas.width = image.width; canvas.height = image.height;
+    const context = canvas.getContext('2d')!; context.drawImage(image, 0, 0);
+    const pixels = context.getImageData(1, 0, 1, image.height).data, light = (y: number) => pixels[y * 4]! + pixels[y * 4 + 1]! + pixels[y * 4 + 2]!;
+    return Array.from({ length: image.height }, (_, y) => Math.abs(light(0) - light(y))).reduce((sum, one) => sum + one, 0);
+  }, `data:image/png;base64,${(await page.screenshot({ clip: area })).toString('base64')}`));
+  if (Math.min(...inks) < Math.max(...inks) / 2) problems.push(`The dividers in the carousel's header are uneven: ${inks.join(', ')}`);
+}
+
 async function checkFocus(page: Page) {
   const open = async (path: string, app: string) => { await page.goto(new URL(path, base).href, { waitUntil: 'networkidle' }); await toStage(page, app); return page.locator(app); };
   const press = async (button: ReturnType<Page['locator']>) => { await button.focus(); await page.keyboard.press('Enter'); };
@@ -169,7 +189,7 @@ async function checkFocus(page: Page) {
 
 const browser = await chromium.launch({ headless: true });
 try {
-  await Promise.all([checkResize, checkMenus, checkScale, checkFocus].map(async check => {
+  await Promise.all([checkResize, checkMenus, checkScale, checkLines, checkFocus].map(async check => {
     const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
     const page = await context.newPage();
     page.setDefaultTimeout(10000);

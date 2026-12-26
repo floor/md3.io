@@ -106,7 +106,7 @@ export function deviceStage(config: StageConfig, options: StageOptions = {}): st
       : `<div class="device-stage__viewport" tabindex="0" role="group" aria-roledescription="device stage" aria-label="${escape(label)}: drag the frame to move it, Ctrl and the wheel or a pinch to zoom">`)
     // The display, the bar and the window, rounded as one: a corner is never taller than the bar under it.
     // No device alone has no bar to show.
-    + `<div${attributes({ ...deviceAttributes(device), style: [deviceStyle(device), cameraStyle(device, cameraFor(config, device), screen.startsWith('<iframe'))].filter(Boolean).join(';') })}><div class="device-stage__display">${config.devices.some(kind => kind !== 'none') ? bar : ''}${screen}</div></div></div>`
+    + `<div${attributes({ ...deviceAttributes(device), style: [deviceStyle(device), cameraStyle(device, cameraFor(config, device), !!config.overlays && !screen.startsWith('<iframe'))].filter(Boolean).join(';') })}><div class="device-stage__display">${config.devices.some(kind => kind !== 'none') ? bar : ''}${screen}</div></div></div>`
     + (config.still ? '' : options.folded ? `<div class="device-stage__settings" data-playground-settings inert><div>${controls(config, device)}</div></div>` : controls(config, device))
     + '</figure>';
 }

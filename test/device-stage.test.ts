@@ -64,17 +64,17 @@ describe('device stage camera', () => {
       zoom, Math.tan, Math.atan2, Math.min, (low: number, value: number, high: number) => Math.max(low, Math.min(high, value)), (value: number) => value);
     const cameras = [undefined, { zoom: 0.8, at: [0.5, 1], on: [0.5, 0.96] }, { zoom: 'fit' }, { margin: 44 }, { zoom: 1, margin: 44, at: [0.1, 0], on: [0, 0.2] }, { zoom: 99 }] as const;
     for (const stage of [{ width: 288, height: 360 }, { width: 960, height: 480 }, { width: 1800, height: 700 }]) for (const camera of cameras) for (const device of [phone, desktop, deviceOf('none')]) {
-      const style = cameraStyle(device, camera as never), size = device.kind === 'none' ? stage : deviceSize(device), view = cameraView(size, camera as never, stage);
-      // Zoomed, a screen in the page: percentages are the stage's, its pixels are the device's.
+      const style = cameraStyle(device, camera as never, true), size = device.kind === 'none' ? stage : deviceSize(device), view = cameraView(size, camera as never, stage);
+      // Zoomed, for what opens in the top layer: percentages are the stage's, its pixels are the device's.
       const [, zoomCss, left, top] = style.match(/^--camera-zoom:(.*);zoom:var\(--camera-zoom\);left:(calc\(.*\));top:(calc\(.*\))$/)!;
       const zoom = evaluate(zoomCss!, stage);
       expect(zoom).toBeCloseTo(view.zoom);
       const onStage = (css: string, length: number) => evaluate(css.replace(/([\d.]+)%/g, (_, part) => `(${part} * ${length / 100})`).replace(/([\d.]+)px/g, '($1 * zoom)'), stage, zoom);
       expect(onStage(left!, stage.width)).toBeCloseTo(view.x);
       expect(onStage(top!, stage.height)).toBeCloseTo(view.y);
-      // Scaled, a real window.
-      const [, framedZoom, x, y] = cameraStyle(device, camera as never, true).match(/^--camera-zoom:(.*);transform:translate\((calc\(.*\)), (calc\(.*\))\) scale\(var\(--camera-zoom\)\)$/)!;
-      expect(framedZoom).toBe(zoomCss!);
+      // Scaled, any other.
+      const [, scale, x, y] = cameraStyle(device, camera as never).match(/^--camera-zoom:(.*);transform:translate\((calc\(.*\)), (calc\(.*\))\) scale\(var\(--camera-zoom\)\)$/)!;
+      expect(scale).toBe(zoomCss!);
       expect(evaluate(x!, stage, zoom)).toBeCloseTo(view.x);
       expect(evaluate(y!, stage, zoom)).toBeCloseTo(view.y);
     }
@@ -135,7 +135,9 @@ describe('device stage markup', () => {
     expect(html).toContain('data-cutout="punch"');
     expect(html).toContain('--stage-height:500px');
     // The device is placed by the camera written on it, in CSS: at its first paint, with no script in the page.
-    expect(html).toMatch(/class="device-stage__device [^>]*--device-width:447px[^>]*;--camera-zoom:[^>]*;zoom:var\(--camera-zoom\);left:/);
+    expect(html).toMatch(/class="device-stage__device [^>]*--device-width:447px[^>]*;--camera-zoom:[^>]*;transform:translate\(/);
+    // Zoomed only for a content whose tooltips or menus open in the top layer: `zoom` loses thin lines (cameraStyle).
+    expect(deviceStage({ content: 'inbox', title: 'Inbox', devices: ['phone'], device: 'phone', overlays: true })).toMatch(/;zoom:var\(--camera-zoom\);left:/);
     expect(html).not.toMatch(/<script>(?!window\.setClock)/);
     // The bar's clock has the visitor's time as the bar is parsed.
     expect(html).toContain('<span data-clock>9:30</span><script>window.setClock?.(document.currentScript.previousElementSibling)</script>');

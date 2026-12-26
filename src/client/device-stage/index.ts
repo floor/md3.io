@@ -121,7 +121,7 @@ function mountStage(figure: HTMLElement): () => void {
   }
 
   const apply = () => {
-    Object.assign(device.style, viewStyle(view, !!frame));
+    Object.assign(device.style, viewStyle(view, !!config.overlays && !frame));
     scale.textContent = `${Math.round(view.zoom * 100)}%`;
     scale.setAttribute('aria-label', `Zoom ${Math.round(view.zoom * 100)}%: real size`);
   };
