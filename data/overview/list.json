@@ -660,29 +660,32 @@
     {
       "key": "spacing",
       "title": "Row spacing",
-      "text": "Segmented lists: 10dp above and below every row, or by its lines as in 3.16. It shows where the content is tall.",
+      "text": "Segmented lists: the same space above and below every row, or a space that follows its lines of text, as in 3.16.",
       "set": true,
       "values": [
         {
           "label": "uniform",
-          "name": "Uniform",
+          "name": "Uniform: 10dp on every row",
           "content": {
             "template": "field",
             "variant": "segmented",
             "selection": "single",
-            "ariaLabel": "Photos",
+            "ariaLabel": "Walks",
             "items": [
               {
-                "id": "river",
-                "headline": "River",
+                "id": "fjord",
+                "headline": "Fjord viewpoint",
+                "supportingText": "8 km · 3 h",
                 "leading": {
                   "type": "image",
                   "content": "https://picsum.photos/id/1015/112/112"
                 }
               },
               {
-                "id": "mountains",
-                "headline": "Mountains",
+                "id": "ridge",
+                "overline": "Guided walk",
+                "headline": "Green ridge loop",
+                "supportingText": "Saturday, 8:00",
                 "leading": {
                   "type": "image",
                   "content": "https://picsum.photos/id/1018/112/112"
@@ -690,7 +693,8 @@
               },
               {
                 "id": "canyon",
-                "headline": "Canyon",
+                "headline": "Red canyon trail",
+                "supportingText": "12 km · 4 h 30 min",
                 "leading": {
                   "type": "image",
                   "content": "https://picsum.photos/id/1016/112/112"
@@ -699,7 +703,9 @@
               },
               {
                 "id": "waterfall",
-                "headline": "Waterfall",
+                "overline": "Guided walk",
+                "headline": "Waterfall path",
+                "supportingText": "Sunday, 10:00",
                 "leading": {
                   "type": "image",
                   "content": "https://picsum.photos/id/1039/112/112"
@@ -711,24 +717,27 @@
         },
         {
           "label": "lines",
-          "name": "By lines",
+          "name": "By lines: 8dp on one or two lines, 12dp on three",
           "content": {
             "template": "field",
             "variant": "segmented",
             "selection": "single",
-            "ariaLabel": "Photos",
+            "ariaLabel": "Walks",
             "items": [
               {
-                "id": "river",
-                "headline": "River",
+                "id": "fjord",
+                "headline": "Fjord viewpoint",
+                "supportingText": "8 km · 3 h",
                 "leading": {
                   "type": "image",
                   "content": "https://picsum.photos/id/1015/112/112"
                 }
               },
               {
-                "id": "mountains",
-                "headline": "Mountains",
+                "id": "ridge",
+                "overline": "Guided walk",
+                "headline": "Green ridge loop",
+                "supportingText": "Saturday, 8:00",
                 "leading": {
                   "type": "image",
                   "content": "https://picsum.photos/id/1018/112/112"
@@ -736,7 +745,8 @@
               },
               {
                 "id": "canyon",
-                "headline": "Canyon",
+                "headline": "Red canyon trail",
+                "supportingText": "12 km · 4 h 30 min",
                 "leading": {
                   "type": "image",
                   "content": "https://picsum.photos/id/1016/112/112"
@@ -745,7 +755,9 @@
               },
               {
                 "id": "waterfall",
-                "headline": "Waterfall",
+                "overline": "Guided walk",
+                "headline": "Waterfall path",
+                "supportingText": "Sunday, 10:00",
                 "leading": {
                   "type": "image",
                   "content": "https://picsum.photos/id/1039/112/112"
