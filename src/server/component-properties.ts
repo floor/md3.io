@@ -6,7 +6,6 @@
 // table (docs/components/<slug>.md).
 import { createHash } from 'node:crypto';
 import { renderScaffold } from 'material/components/scaffold/server';
-import { checkboxMark } from '../shared/list-checkbox';
 import { symbolFile, symbols } from '../shared/icons';
 import { statusBar } from './catalog';
 import { shapeClip, type MaterialShapeName } from 'material/core/shapes';
@@ -34,6 +33,8 @@ import { appBar as smallBar, appScreen } from './app-screen';
 import { MODELS, modelFor } from '../shared/device-stage';
 import { newsApp } from './badge-screens';
 import { badgedApp, chatsApp, type Chat } from './chat-screens';
+import { taskList, type Task } from './task-screens';
+import { authoredHtml } from './authored-html';
 import { albumApp, composeApp, filesApp, notesApp, notesMenuApp, tripApp } from './fab-screens';
 import { messageApp, noteApp } from './message-screens';
 import { PHOTO_TOOLBAR, SNACKBAR_APPS } from './snackbar-screens';
@@ -512,7 +513,8 @@ showAll.on('click', () => {
   // An app's list, filling its screen.
   'chats-app': (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: chatsApp(markup) }; },
   // Tasks to tick (src/client/catalog/list.ts).
-  tasks: (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-tasks"><h3>${escape(String(settings.scene))}</h3>${markup}</div>` }; },
+  // Its codes are its own tree's: a control in a row is an element, which no option holds.
+  tasks: (_, settings) => { const { list, vanilla, frameworks, markup } = taskList(String(settings.title), settings.items as Task[]); return { markup, vanilla, html: authoredHtml(list), frameworks: { ...frameworks, vanilla } }; },
   // A divider between two rows; or, vertical, between a row's actions.
   between: (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: settings.orientation === 'vertical'
     ? `<div class="property-divider property-divider--row">${([['bold', 'Bold'], ['italic', 'Italic']] as const).map(([icon, label]) => m('icon-button', { icon: symbols[icon], 'aria-label': label })).join('')}${markup}${([['link', 'Link'], ['image', 'Image']] as const).map(([icon, label]) => m('icon-button', { icon: symbols[icon], 'aria-label': label })).join('')}</div>`
@@ -1283,7 +1285,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Each item a headline, with supporting text or an overline, and content before and after it.</li>'
       + '<li>Standard or segmented: the same list, on the surface or as separate tiles.</li>'
       + '<li>Items can act, or be chosen one at a time or several at once; the selected ones are highlighted.</li></ul>',
-    caption: 'A task list: choose the tasks that are done.', kind: 'list',
+    caption: 'A task list: check the tasks that are done.', kind: 'list',
   },
   badge: {
     points: '<ul><li>A small mark on an icon that says something changed there: new messages, a count, a status.</li>'

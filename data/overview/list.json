@@ -138,8 +138,36 @@
             "type": "text",
             "content": "Sat"
           }
+        },
+        {
+          "id": "priya",
+          "headline": "Priya Nair",
+          "supportingText": "The tickets are in the shared folder",
+          "leading": {
+            "type": "avatar",
+            "content": "P"
+          },
+          "trailing": {
+            "type": "text",
+            "content": "Fri"
+          }
+        },
+        {
+          "id": "dana",
+          "headline": "Dana Kim",
+          "supportingText": "Same time next week?",
+          "leading": {
+            "type": "avatar",
+            "content": "D"
+          },
+          "trailing": {
+            "type": "text",
+            "content": "Thu"
+          }
         }
-      ]
+      ],
+      "variant": "segmented",
+      "tone": "surface-container"
     },
     "stage": {
       "devices": [
@@ -149,14 +177,14 @@
       "still": true,
       "cameras": {
         "phone": {
-          "zoom": 0.55,
+          "zoom": 0.7,
           "at": [
             0.5,
-            1
+            0
           ],
           "on": [
             0.5,
-            0.97
+            0.12
           ]
         }
       }
@@ -168,51 +196,33 @@
     "name": "task list",
     "content": {
       "template": "tasks",
-      "scene": "Party planning",
-      "variant": "segmented",
-      "selection": "multiple",
-      "ariaLabel": "Party planning",
+      "title": "Party planning",
       "items": [
         {
           "id": "invites",
-          "headline": "Mail out invitations",
+          "headline": "Mail invitations",
           "supportingText": "Due Mon 1 Dec",
-          "leading": {
-            "type": "icon",
-            "content": "mail"
-          },
-          "trailing": {
-            "type": "icon",
-            "content": "checkBox"
-          },
-          "selected": true
+          "icon": "mail",
+          "done": true
         },
         {
           "id": "dessert",
-          "headline": "Order a gluten-free dessert",
+          "headline": "Order the dessert",
           "supportingText": "Due Wed 3 Dec",
-          "leading": {
-            "type": "icon",
-            "content": "restaurant"
-          },
-          "trailing": {
-            "type": "icon",
-            "content": "checkBoxOutlineBlank"
-          }
+          "icon": "restaurant"
         },
         {
           "id": "karaoke",
-          "headline": "Book the karaoke venue",
+          "headline": "Book the karaoke",
           "supportingText": "Due Thu 4 Dec",
-          "leading": {
-            "type": "icon",
-            "content": "mic"
-          },
-          "trailing": {
-            "type": "icon",
-            "content": "checkBox"
-          },
-          "selected": true
+          "icon": "mic",
+          "done": true
+        },
+        {
+          "id": "drinks",
+          "headline": "Buy the drinks",
+          "supportingText": "Due Fri 5 Dec",
+          "icon": "shoppingCart"
         }
       ]
     }

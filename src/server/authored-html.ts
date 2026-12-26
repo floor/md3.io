@@ -68,16 +68,17 @@ export function authoredHtml(markup: string): string {
   };
   const nodes = parse(markup);
   const html = nodes.flatMap(node => print(node, 0)).join('\n');
-  // The script finds its own scaffold: by its layout, so screens shown together each set theirs.
+  // The script finds its own root (a scaffold, a list) and names it so: a scaffold by its layout, so screens shown together each set theirs.
   const root = nodes.find((node): node is Element => typeof node !== 'string');
   const layout = root?.attrs.find(([name]) => name === 'layout')?.[1];
   const rootSelector = root ? `${root.tag}${layout ? `[layout="${quoted(unescape(layout))}"]` : ''}` : 'm-scaffold';
   if (!sets.size) return `${html}\n`;
-  const lines = [...sets].map(([key, { name, icon, count }]) => {
+  const name = (root?.tag ?? 'm-scaffold').replace(/^m-/, '').replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase());
+  const lines = [...sets].map(([key, { name: attribute, icon, count }]) => {
     const selector = key.split('\n')[0]!.replace(/'/g, "\\'");
     return count > 1
-      ? `  for (const element of scaffold.querySelectorAll('${selector}')) element.setAttribute('${name}', ${icon});`
-      : `  scaffold.querySelector('${selector}').setAttribute('${name}', ${icon});`;
+      ? `  for (const element of ${name}.querySelectorAll('${selector}')) element.setAttribute('${attribute}', ${icon});`
+      : `  ${name}.querySelector('${selector}').setAttribute('${attribute}', ${icon});`;
   });
-  return `${html}\n\n<script type="module">\n${namer.imports('  ')}${namer.declarations('  ')}\n  const scaffold = document.querySelector('${rootSelector.replace(/'/g, "\\'")}');\n${lines.join('\n')}\n</script>\n`;
+  return `${html}\n\n<script type="module">\n${namer.imports('  ')}${namer.declarations('  ')}\n  const ${name} = document.querySelector('${rootSelector.replace(/'/g, "\\'")}');\n${lines.join('\n')}\n</script>\n`;
 }
