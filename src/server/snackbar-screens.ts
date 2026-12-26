@@ -34,8 +34,8 @@ const inboxApp = (snackbar: string) => app('inbox', 'fab', appScreen({ top: appB
   + `<div class="property-app__write" data-editor role="group" aria-label="New message" hidden>${m('text-field', { label: 'To', type: 'email' }) + m('text-field', { label: 'Message' })}`
   + `<div class="property-app__save">${m('button', { variant: 'text', 'data-editor-close': true }, 'Discard') + m('button', { variant: 'filled', 'data-editor-send': true }, 'Send')}</div></div>`);
 
-const tabs = (items: readonly (readonly [string, string, Icon])[], tag: 'navigation-bar' | 'navigation-rail', label: string) =>
-  m(tag, { value: items[0]![0], 'aria-label': label, 'data-tabs': true, ...(tag === 'navigation-rail' ? { 'no-toggle': true } : {}) }, items.map(([value, text, icon]) => m(`${tag}-item`, { value, icon: symbols[icon] }, text)).join(''));
+const tabs = (items: readonly (readonly [string, string, Icon, ...unknown[]])[], tag: 'navigation-bar' | 'navigation-rail', label: string, value = items[0]![0]) =>
+  m(tag, { value, 'aria-label': label, 'data-tabs': true, ...(tag === 'navigation-rail' ? { 'no-toggle': true } : {}) }, items.map(([value, text, icon]) => m(`${tag}-item`, { value, icon: symbols[icon] }, text)).join(''));
 const recipe = ([headline, text, time, id]: (typeof RECIPES)[number], kept: boolean) => m('list-item', { value: headline, headline, 'supporting-text': `${text} · ${time}`, 'leading-image': `https://picsum.photos/id/${id}/112/112` },
   rowButton(headline, 'heart', `Favorite: ${headline}`, 'keep', { toggle: true, 'selected-icon': symbols.heartFill, ...(kept ? { selected: true } : {}) }));
 /** Recipes given a heart, and those under their own destination, which the snackbar's View opens. */
@@ -48,11 +48,21 @@ const recipesApp = (snackbar: string) => {
 };
 
 const FILES = [['Plan for the garden', 'Edited yesterday', 'article'], ['Rental contract', 'Edited in May', 'article'], ['Lake photos', '31 photos', 'photoLibrary'], ['Receipts', '48 files', 'folder'], ['Travel', '12 files', 'folder'], ['Packing list', 'Edited last week', 'article'], ['Birthday photos', '64 photos', 'photoLibrary'], ['Recipes', '9 files', 'folder'], ['House', '23 files', 'folder'], ['Lease for the boat', 'Edited in April', 'article'], ['Choir notes', '7 files', 'folder']] as const;
-const file = ([headline, text, icon]: readonly [string, string, Icon], bin: boolean) => m('list-item', { value: headline, headline, 'supporting-text': text, 'leading-icon': symbols[icon] },
+const file = ([headline, text, icon]: FileRow, bin: boolean) => m('list-item', { value: headline, headline, 'supporting-text': text, 'leading-icon': symbols[icon] },
   rowButton(headline, bin ? 'undo' : 'delete', `${bin ? 'Restore' : 'Delete'} ${headline}`, 'bin'));
+type FileRow = readonly [string, string, Icon];
+const PLACES: readonly (readonly [string, string, Icon, readonly FileRow[]])[] = [
+  ['photos', 'Photos', 'photoLibrary', [['Snow camp', '18 photos', 'photoLibrary'], ['Canyon at dusk', '7 photos', 'photoLibrary'], ['Garden in June', '42 photos', 'photoLibrary'], ['Grandma at ninety', '56 photos', 'photoLibrary'], ['First swim', '9 photos', 'photoLibrary'], ['The old house', '27 photos', 'photoLibrary']]],
+  ['starred', 'Starred', 'star', [['Budget', 'Edited today', 'article'], ['Spare key list', 'Edited in June', 'article'], ['Passport copies', '4 files', 'folder'], ['Reading list', 'Edited on Monday', 'article'], ['Insurance', '6 files', 'folder'], ['Bike manual', 'Added in March', 'article']]],
+  ['shared', 'Shared', 'folderShared', [['Barbecue plan', 'From Sandra Adams', 'article'], ['Weekend hike', 'From Jordan Price', 'article'], ['Holiday photos', 'From Mia Torres', 'photoLibrary'], ['Book club', 'From Priya Nair', 'folder'], ['Concert tickets', 'From Dana Kim', 'article'], ['Choir recordings', 'From Ines Moreau', 'folder']]],
+  ['downloads', 'Downloads', 'download', [['Train tickets', 'Yesterday', 'article'], ['Lake map', 'On Monday', 'image'], ['Boat manual', 'Last week', 'article'], ['Recipe cards', 'Last week', 'folder'], ['Museum guide', 'In June', 'article'], ['Song sheets', 'In May', 'folder']]],
+  ['all', 'Files', 'folder', FILES],
+  // The newest is last.
+  ['bin', 'Bin', 'delete', [['Draft letter', 'Edited in January', 'article'], ['Broken scans', '3 files', 'folder'], ['Blurry photos', '12 photos', 'photoLibrary'], ['Old timetable', 'Edited last year', 'article'], ['Packing list, copy', 'Edited last week', 'article'], ['Old lease', 'Edited in March', 'article']]],
+];
 /** Files deleted to the bin and restored; on a wide screen the snackbar is at the start, beside the rail. */
-const filesApp = (snackbar: string) => app('files', 'rail', appScreen({ top: appBar('Files'), leading: tabs([['all', 'Files', 'folder'], ['bin', 'Bin', 'delete']], 'navigation-rail', 'Files'),
-  main: `<div data-tab="all" data-title="Files">${rows('Files', FILES.map(row => file(row, false)).join(''))}${none('No files')}</div><div data-tab="bin" data-title="Bin" hidden>${rows('Bin', file(['Old lease', 'Edited in March', 'article'], true))}${none('The bin is empty')}</div>` }), snackbar);
+const filesApp = (snackbar: string) => app('files', 'rail', appScreen({ top: appBar('Files'), leading: tabs(PLACES, 'navigation-rail', 'Files', 'all'),
+  main: PLACES.map(([place, title, , files]) => `<div data-tab="${place}" data-title="${title}"${place === 'all' ? '' : ' hidden'}>${rows(title, files.map(row => file(row, place === 'bin')).join(''))}${none(place === 'bin' ? 'The bin is empty' : 'No files')}</div>`).join('') }), snackbar);
 
 /** A form: Save says it too, as a snackbar that goes by itself is easily missed. */
 const profileApp = (snackbar: string) => app('profile', 'none', appScreen({ top: appBar('Profile'), main: '<div class="property-app__fields">'

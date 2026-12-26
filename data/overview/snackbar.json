@@ -156,7 +156,7 @@
             ],
             "device": "tablet",
             "landscape": true,
-            "height": 600,
+            "height": 360,
             "models": {
               "tablet": "ipad-mini",
               "desktop": "window-1024"
@@ -170,7 +170,18 @@
                 ],
                 "on": [
                   0.1215,
-                  0.96
+                  0.93
+                ]
+              },
+              "desktop": {
+                "zoom": 0.64,
+                "at": [
+                  0.118,
+                  1
+                ],
+                "on": [
+                  0.241,
+                  0.93
                 ]
               }
             }

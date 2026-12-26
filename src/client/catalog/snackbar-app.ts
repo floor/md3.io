@@ -32,6 +32,13 @@ const takeOut = (row: Element, button: HTMLElement) => {
   return () => { putBack(list, row, before); empty(list); };
 };
 
+/** Shows the end of a list in the scaffold's pane. */
+const toEnd = (list: Element) => requestAnimationFrame(() => {
+  let pane: HTMLElement | null = list.closest<HTMLElement>('[slot="main"]')!.assignedSlot;
+  while (pane && pane.scrollHeight <= pane.clientHeight) pane = pane.parentElement;
+  pane?.scrollTo({ top: pane.scrollHeight });
+});
+
 /** Destinations and the part of the app each shows. */
 const tabbed = ({ scene, signal }: App) => {
   const tabs = $<Tabs>(scene, '[data-tabs]');
@@ -125,7 +132,7 @@ const recipes = (app: App) => {
   // The newest is last: the page is at its end.
   const view = () => {
     go('kept');
-    requestAnimationFrame(() => { let pane: HTMLElement | null = kept.closest<HTMLElement>('[slot="main"]')!.assignedSlot; while (pane && pane.scrollHeight <= pane.clientHeight) pane = pane.parentElement; pane?.scrollTo({ top: pane.scrollHeight }); });
+    toEnd(kept);
   };
   onFirst(view);
   scene.addEventListener('click', event => {
@@ -141,16 +148,21 @@ const files = (app: App) => {
   const { scene, signal, say, onFirst } = app;
   tabbed(app);
   const all = $(scene, '[data-tab="all"] m-list'), bin = $(scene, '[data-tab="bin"] m-list');
-  /** Moves a row to the other list, its button now the way back; returns the way back. */
+  /** Where each binned file came from. */
+  const homes = new WeakMap<Element, Element>();
+  $(scene, '[data-tabs]').addEventListener('change', event => { if ((event as CustomEvent<{ value: string }>).detail.value === 'bin') toEnd(bin); }, { signal });
+  /** Moves a row to the bin or back to its list, its button now the way back; returns the way back. */
   const move = (row: Element, button: HTMLElement) => {
-    const back = takeOut(row, button), toBin = !button.getAttribute('aria-label')!.startsWith('Restore'), name = row.getAttribute('headline')!;
+    const from = row.parentElement!, back = takeOut(row, button), toBin = !button.getAttribute('aria-label')!.startsWith('Restore'), name = row.getAttribute('headline')!;
     const wear = (binned: boolean) => { button.setAttribute('icon', binned ? symbols.undo : symbols.delete); button.setAttribute('aria-label', `${binned ? 'Restore' : 'Delete'} ${name}`); };
     wear(toBin);
-    (toBin ? bin : all).prepend(row);
-    empty(toBin ? bin : all);
-    return () => { const from = row.parentElement; wear(!toBin); back(); if (from) empty(from); };
+    const to = toBin ? bin : homes.get(row) ?? all;
+    if (toBin) homes.set(row, from);
+    to.append(row);
+    empty(to);
+    return () => { wear(!toBin); back(); empty(to); };
   };
-  onFirst(() => { const row = bin.firstElementChild; if (row) { move(row, buttonOf(row)!); } });
+  onFirst(() => { const row = bin.lastElementChild; if (row) { move(row, buttonOf(row)!); } });
   scene.addEventListener('click', event => {
     const button = pressed(event, '[data-bin]');
     if (!button) return;
