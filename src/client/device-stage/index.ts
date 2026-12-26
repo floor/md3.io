@@ -14,7 +14,7 @@ import createTooltip from 'material/components/tooltip';
 import { observeSize } from 'material/core/breakpoints';
 import {
   KINDS, MODELS, SIZE_CLASSES, cameraFor, cameraView, deviceAttributes, deviceLabel, deviceOf, deviceSize, deviceSummary, isKind, isModel, keepInView, modelFor, modelsOf,
-  sizeClass, turns, zoomAround, type Device, type DeviceKind, type ModelId, type StageConfig, type View,
+  sizeClass, turns, viewStyle, zoomAround, type Device, type DeviceKind, type ModelId, type StageConfig, type View,
 } from '../../shared/device-stage';
 import { applyTheme } from '../theme/theme-sheets';
 
@@ -121,7 +121,7 @@ function mountStage(figure: HTMLElement): () => void {
   }
 
   const apply = () => {
-    device.style.transform = `translate(${view.x}px, ${view.y}px) scale(${view.zoom})`;
+    Object.assign(device.style, viewStyle(view, !!frame));
     scale.textContent = `${Math.round(view.zoom * 100)}%`;
     scale.setAttribute('aria-label', `Zoom ${Math.round(view.zoom * 100)}%: real size`);
   };

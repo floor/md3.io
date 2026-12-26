@@ -231,6 +231,11 @@ export function zoomAround(view: View, factor: number, px: number, py: number): 
   return { zoom, x: px - (px - view.x) * k, y: py - (py - view.y) * k };
 }
 
+/** A view as the device's own style, once the client places it (cameraStyle says which way scales what). */
+export const viewStyle = ({ zoom, x, y }: View, framed: boolean): Record<'zoom' | 'left' | 'top' | 'transform', string> => framed
+  ? { zoom: '', left: '', top: '', transform: `translate(${x}px, ${y}px) scale(${zoom})` }
+  : { zoom: String(zoom), left: '0', top: '0', transform: `translate(${x / zoom}px, ${y / zoom}px)` };
+
 /** How much of the device stays on the stage, on each axis, however the reader moves or zooms it: never lost. */
 export const KEEP_IN_VIEW = 64;
 
@@ -245,8 +250,13 @@ export function keepInView(view: View, size: { width: number; height: number }, 
  * The same view as cameraView's, as CSS on the stage's own size (its viewport is a size container): the server writes it
  * on the device, so it is placed in the first paint and follows the stage's width with no script and no measuring (the
  * owner, 2026-12-26: the phone came after its page). `tan(atan2(a, b))` is a / b for two lengths, as a number.
+ *
+ * A screen in the page is scaled with `zoom`: material's menus and tooltips open in the top layer, which a transform
+ * does not scale, and they read `zoom` (https://github.com/floor/material/issues/2282). Its place is in percentages:
+ * its own pixels are zoomed, and browsers do not agree on container units there. A real window (`framed`) has a top
+ * layer of its own, and keeps a transform.
  */
-export function cameraStyle(device: Device, camera: Camera | undefined): string {
+export function cameraStyle(device: Device, camera: Camera | undefined, framed = false): string {
   const none = device.kind === 'none', size = deviceSize(device);
   const width = none ? '100cqw' : `${size.width}px`, height = none ? '100cqh' : `${size.height}px`;
   const ratio = (length: string, room: number, of: string) => `tan(atan2(${length} - ${2 * room}px, ${of}))`;
@@ -255,5 +265,9 @@ export function cameraStyle(device: Device, camera: Camera | undefined): string 
   const bounds = camera?.margin === undefined ? wanted : `${wanted}, ${ratio('100cqw', camera.margin, width)}`;
   const zoom = bounds.includes(',') ? `clamp(${ZOOM_MIN}, min(${bounds}), ${ZOOM_MAX})` : bounds;
   const [ax, ay] = camera?.at ?? [0.5, 0.5], [ox, oy] = camera?.on ?? [0.5, 0.5];
+  if (!framed) {
+    const place = (on: number, at: number, length: number) => `calc(${on * 100}% - ${none ? `${at * 100}% * var(--camera-zoom)` : `${at * length}px`})`;
+    return `--camera-zoom:${zoom};zoom:var(--camera-zoom);left:${place(ox, ax, size.width)};top:${place(oy, ay, size.height)}`;
+  }
   return `--camera-zoom:${zoom};transform:translate(calc(${ox} * 100cqw - ${ax} * ${width} * var(--camera-zoom)), calc(${oy} * 100cqh - ${ay} * ${height} * var(--camera-zoom))) scale(var(--camera-zoom))`;
 }

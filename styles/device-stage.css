@@ -1,5 +1,5 @@
 /* The device stage (src/client/device-stage, src/shared/device-stage.ts): a stage that cuts what leaves it, a device
-   on it placed by the camera (a transform from its top-left corner), and the controls under it. The device's sizes
+   on it placed and scaled by the camera (cameraStyle), and the controls under it. The device's sizes
    come from its custom properties (deviceStyle): its window at its real size, the status or title bar over it, the
    bezel on each axis and the screen's corners; its attributes (deviceAttributes) give its turn, its camera cutout and
    its home button, drawn simply: no maker's hardware. The frame's colour is the site's device frame's

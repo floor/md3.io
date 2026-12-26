@@ -123,6 +123,21 @@ async function checkMenus(page: Page) {
   }
 }
 
+/** What opens in the top layer is drawn at its device's scale: a tooltip of 24px, on a device zoomed out. */
+async function checkScale(page: Page) {
+  await page.goto(new URL('/components/tooltip/', base).href, { waitUntil: 'networkidle' });
+  const app = '[data-tip-app="player"]', player = page.locator(app), stage = page.locator('.device-stage').filter({ has: player });
+  await toStage(page, app);
+  await stage.locator('[data-zoom="out"]').evaluate(node => { for (let step = 0; step < 2; step++) (node as HTMLElement).click(); });
+  await player.getByRole('button', { name: 'Next', exact: true }).focus();
+  await player.locator('m-tooltip[text="Next"] [role="tooltip"]').waitFor();
+  await page.waitForTimeout(300);
+  const { scale } = await seen(page, app);
+  const height = await player.locator('m-tooltip[text="Next"] .mtrl-tooltip').evaluate(node => node.getBoundingClientRect().height);
+  if (scale > 90) problems.push(`The player's device is at ${scale}%, not zoomed out`);
+  if (Math.abs(height - 24 * scale / 100) > 1) problems.push(`A tooltip in a device at ${scale}% is ${height.toFixed(1)}px high, not ${(24 * scale / 100).toFixed(1)}px`);
+}
+
 async function checkFocus(page: Page) {
   const open = async (path: string, app: string) => { await page.goto(new URL(path, base).href, { waitUntil: 'networkidle' }); await toStage(page, app); return page.locator(app); };
   const press = async (button: ReturnType<Page['locator']>) => { await button.focus(); await page.keyboard.press('Enter'); };
@@ -154,7 +169,7 @@ async function checkFocus(page: Page) {
 
 const browser = await chromium.launch({ headless: true });
 try {
-  await Promise.all([checkResize, checkMenus, checkFocus].map(async check => {
+  await Promise.all([checkResize, checkMenus, checkScale, checkFocus].map(async check => {
     const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
     const page = await context.newPage();
     page.setDefaultTimeout(10000);
