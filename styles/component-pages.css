@@ -324,7 +324,7 @@
 .property-wait__over { position: absolute; inset: 104px 0 auto; z-index: 2; display: grid; justify-items: center; pointer-events: none; }
 .property-wait__more { display: grid; justify-items: center; align-content: center; min-height: 112px; box-sizing: border-box; padding: 16px; }
 .property-wait__more .property-wait__text + m-button { margin-top: 4px; }
-.property-wait__edge { position: sticky; top: 0; z-index: 1; }
+.property-wait__edge { position: sticky; top: 0; z-index: 1; height: 0; }
 .property-wait__edge m-progress { display: block; width: 100%; }
 .property-article-page { max-width: 720px; margin: 0 auto; padding: 24px; box-sizing: border-box; }
 .property-article-page img { display: block; width: 100%; height: auto; margin: 16px 0; border-radius: 16px; }
@@ -344,16 +344,19 @@
    what takes another's place, fades in; a page opened over another slides in from the end as it fades, and back out,
    faster. The curves and times: https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration. */
 @media (prefers-reduced-motion: no-preference) {
-  .is-live :is([data-state], [data-page] > *, [data-album] > *, [data-for], [data-tab], [data-photo], [data-message], [data-reply], [data-stay], [data-none], [data-search-none], [data-title], [data-heading], [data-settings-panel], [data-all-photos] > *, m-carousel) { transition: opacity 300ms cubic-bezier(.05, .7, .1, 1); }
-  /* Photos come one after the other, along each row. */
-  .is-live :is([data-album], [data-all-photos]) > :nth-child(4n + 2), .is-live [data-page] > :nth-child(2) { transition-delay: 50ms; }
-  .is-live :is([data-album], [data-all-photos]) > :nth-child(4n + 3), .is-live [data-page] > :nth-child(n + 3) { transition-delay: 100ms; }
-  .is-live :is([data-album], [data-all-photos]) > :nth-child(4n) { transition-delay: 150ms; }
+  /* A fade keeps an even pace, to be seen: the curves are for what moves. */
+  .is-live :is([data-state], [data-for], [data-tab], [data-photo], [data-message], [data-reply], [data-stay], [data-none], [data-search-none], [data-title], [data-heading], [data-settings-panel], m-carousel) { transition: opacity 350ms linear; }
+  /* What was loaded also rises into its place, one part after the other: photos along each row. */
+  .is-live :is([data-page], [data-album], [data-all-photos]) > * { transition: opacity 500ms linear, translate 600ms cubic-bezier(.2, 0, 0, 1); }
+  .is-live :is([data-album], [data-all-photos]) > :nth-child(4n + 2), .is-live [data-page] > :nth-child(2) { transition-delay: 120ms; }
+  .is-live :is([data-album], [data-all-photos]) > :nth-child(4n + 3), .is-live [data-page] > :nth-child(n + 3) { transition-delay: 240ms; }
+  .is-live :is([data-album], [data-all-photos]) > :nth-child(4n) { transition-delay: 360ms; }
+  .is-live [data-page][hidden] { opacity: 0; transition: opacity 200ms linear, display 200ms allow-discrete; }
   .is-live .property-app:has(> .property-saved) { --from: 96px; }
-  .is-live .property-saved { transition: opacity 300ms cubic-bezier(.05, .7, .1, 1) 60ms, translate 400ms cubic-bezier(.05, .7, .1, 1), display 400ms allow-discrete; }
+  .is-live .property-saved { transition: opacity 200ms linear 60ms, translate 400ms cubic-bezier(.05, .7, .1, 1), display 400ms allow-discrete; }
   .is-live [dir="rtl"] .property-app:has(> .property-saved), [dir="rtl"] .is-live .property-app:has(> .property-saved) { --from: -96px; }
   /* The page under it goes the same way, and is gone before the other is there: the two are not read through each other. */
-  .is-live .property-app:has(> .property-saved) > m-scaffold { transition: opacity 300ms cubic-bezier(.05, .7, .1, 1) 60ms, translate 400ms cubic-bezier(.05, .7, .1, 1); }
+  .is-live .property-app:has(> .property-saved) > m-scaffold { transition: opacity 200ms linear 60ms, translate 400ms cubic-bezier(.05, .7, .1, 1); }
   .is-live .property-app:has(> .property-saved:not([hidden])) > m-scaffold { opacity: 0; translate: calc(var(--from) * -1) 0; transition: opacity 80ms linear, translate 400ms cubic-bezier(.05, .7, .1, 1); }
   .is-live .property-saved[hidden] { opacity: 0; translate: var(--from) 0; pointer-events: none; transition: opacity 80ms linear, translate 200ms cubic-bezier(.3, 0, .8, .15), display 200ms allow-discrete; }
   /* A sheet comes up from the bottom of the screen. */
@@ -361,7 +364,8 @@
   .is-live .property-app__write[hidden] { translate: 0 100%; pointer-events: none; transition-duration: 200ms; transition-timing-function: cubic-bezier(.3, 0, .8, .15); }
   @starting-style {
     .is-live .property-app__write:not([hidden]) { translate: 0 100%; }
-    .is-live :is([data-state], [data-page] > *, [data-album] > *, [data-for], [data-tab], [data-photo], [data-message], [data-reply], [data-stay], [data-none], [data-search-none], [data-title], [data-heading], [data-settings-panel], [data-all-photos] > *, m-carousel) { opacity: 0; }
+    .is-live :is([data-state], [data-for], [data-tab], [data-photo], [data-message], [data-reply], [data-stay], [data-none], [data-search-none], [data-title], [data-heading], [data-settings-panel], m-carousel), .is-live :is([data-page], [data-album], [data-all-photos]) > * { opacity: 0; }
+    .is-live :is([data-page], [data-album], [data-all-photos]) > * { translate: 0 32px; }
     .is-live .property-saved:not([hidden]) { opacity: 0; translate: var(--from) 0; }
   }
 }
