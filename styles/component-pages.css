@@ -339,6 +339,32 @@
 /* The search spans the list's width (the owner, 2026-12-10): material's own inset (24px at rest, 12px open) is its only margin. */
 /* The apps of the snackbar and the toolbar (src/server/message-screens.ts): a bar, what scrolls, and the component over it. */
 .property-app--snack, .property-app--menu, .property-app--tips, .property-mail, .property-note { transform: translateZ(0); }
+/* What an example brings on screen (`is-live`: once its script runs, so what the page came with is there at once), as
+   https://m3.material.io/styles/motion/transitions/transition-patterns has it (read 2026-12-26): what was loaded, and
+   what takes another's place, fades in; a page opened over another slides in from the end as it fades, and back out,
+   faster. The curves and times: https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration. */
+@media (prefers-reduced-motion: no-preference) {
+  .is-live :is([data-state], [data-page] > *, [data-album] > *, [data-for], [data-tab], [data-photo], [data-message], [data-reply], [data-stay], [data-none], [data-search-none], [data-title], [data-heading], [data-settings-panel], [data-all-photos] > *, m-carousel) { transition: opacity 300ms cubic-bezier(.05, .7, .1, 1); }
+  /* Photos come one after the other, along each row. */
+  .is-live :is([data-album], [data-all-photos]) > :nth-child(4n + 2), .is-live [data-page] > :nth-child(2) { transition-delay: 50ms; }
+  .is-live :is([data-album], [data-all-photos]) > :nth-child(4n + 3), .is-live [data-page] > :nth-child(n + 3) { transition-delay: 100ms; }
+  .is-live :is([data-album], [data-all-photos]) > :nth-child(4n) { transition-delay: 150ms; }
+  .is-live .property-app:has(> .property-saved) { --from: 96px; }
+  .is-live .property-saved { transition: opacity 300ms cubic-bezier(.05, .7, .1, 1) 60ms, translate 400ms cubic-bezier(.05, .7, .1, 1), display 400ms allow-discrete; }
+  .is-live [dir="rtl"] .property-app:has(> .property-saved), [dir="rtl"] .is-live .property-app:has(> .property-saved) { --from: -96px; }
+  /* The page under it goes the same way, and is gone before the other is there: the two are not read through each other. */
+  .is-live .property-app:has(> .property-saved) > m-scaffold { transition: opacity 300ms cubic-bezier(.05, .7, .1, 1) 60ms, translate 400ms cubic-bezier(.05, .7, .1, 1); }
+  .is-live .property-app:has(> .property-saved:not([hidden])) > m-scaffold { opacity: 0; translate: calc(var(--from) * -1) 0; transition: opacity 80ms linear, translate 400ms cubic-bezier(.05, .7, .1, 1); }
+  .is-live .property-saved[hidden] { opacity: 0; translate: var(--from) 0; pointer-events: none; transition: opacity 80ms linear, translate 200ms cubic-bezier(.3, 0, .8, .15), display 200ms allow-discrete; }
+  /* A sheet comes up from the bottom of the screen. */
+  .is-live .property-app__write { transition: translate 400ms cubic-bezier(.05, .7, .1, 1), display 400ms allow-discrete; }
+  .is-live .property-app__write[hidden] { translate: 0 100%; pointer-events: none; transition-duration: 200ms; transition-timing-function: cubic-bezier(.3, 0, .8, .15); }
+  @starting-style {
+    .is-live .property-app__write:not([hidden]) { translate: 0 100%; }
+    .is-live :is([data-state], [data-page] > *, [data-album] > *, [data-for], [data-tab], [data-photo], [data-message], [data-reply], [data-stay], [data-none], [data-search-none], [data-title], [data-heading], [data-settings-panel], [data-all-photos] > *, m-carousel) { opacity: 0; }
+    .is-live .property-saved:not([hidden]) { opacity: 0; translate: var(--from) 0; }
+  }
+}
 .property-saved[hidden] { display: none; }
 .property-saved { position: absolute; inset: 0; z-index: 3; background: var(--mtrl-sys-color-surface); }
 .property-saved__grid[hidden] { display: none; }
