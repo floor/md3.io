@@ -217,7 +217,8 @@ describe('a picker figure and its code', () => {
 
 describe('the preview is what its code says (the owner, 2026-11-30)', () => {
   type Attributes = Record<string, string>;
-  const tagsOf = (markup: string, name: string): Attributes[] => [...markup.replace(/<script[\s\S]*?<\/script>/g, '').matchAll(new RegExp(`<${name}((?:\\s[^>]*)?)>`, 'g'))]
+  // What a template holds is not shown: a script takes it from there (the lists' settings pages).
+  const tagsOf = (markup: string, name: string): Attributes[] => [...markup.replace(/<(script|template)\b[\s\S]*?<\/\1>/g, '').matchAll(new RegExp(`<${name}((?:\\s[^>]*)?)>`, 'g'))]
     .map(([, source]) => Object.fromEntries([...`${source} `.matchAll(/([a-z][\w-]*)(?:="([^"]*)")?(?=[\s>])/g)].map(([, key, value]) => [key!, value ?? ''])));
   // Page-only: hooks and classes; the app bar's scroll target, an id the page makes unique.
   const pageOnly = (name: string) => /^(class|style|id|slot|scroll-target|data-.*)$/.test(name);
