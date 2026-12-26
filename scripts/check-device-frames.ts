@@ -96,6 +96,33 @@ const focusIs = async (page: Page, wanted: string, after: string) => {
   if (now !== wanted) problems.push(`${after}: the focus is on ${now}, not on ${wanted}`);
 };
 
+/** Each file's menu opens whole in the part of the device its stage shows, above its button where there is no room below. */
+async function checkMenus(page: Page) {
+  await page.goto(new URL('/components/menu/', base).href, { waitUntil: 'networkidle' });
+  const app = '[data-menu-app="files"]', files = page.locator(app);
+  await toStage(page, app);
+  // The first row's menu opens with the page, over the next rows' buttons.
+  await files.getByRole('button', { name: /^Options for / }).first().focus();
+  await page.keyboard.press('Escape');
+  const seenRows = await files.getByRole('button', { name: /^Options for / }).evaluateAll((buttons, app) => {
+    const stage = document.querySelector(app)!.closest('.device-stage__viewport')!.getBoundingClientRect();
+    return buttons.filter(button => { const box = button.getBoundingClientRect(); return box.top >= stage.top && box.bottom <= stage.bottom; }).map(button => button.getAttribute('aria-label')!);
+  }, app);
+  if (seenRows.length < 3) problems.push(`The files app shows ${seenRows.length} rows, not 3 or more`);
+  for (const name of seenRows) {
+    await files.getByRole('button', { name, exact: true }).click();
+    await page.waitForTimeout(150);
+    const cut = await files.evaluate(node => {
+      const menu = node.querySelector('md3-catalog-menu-figure')!.shadowRoot!.querySelector('.mtrl-menu--visible')?.getBoundingClientRect();
+      const stage = node.closest('.device-stage__viewport')!.getBoundingClientRect();
+      return menu ? Math.round(Math.max(stage.top - menu.top, menu.bottom - stage.bottom)) : null;
+    });
+    if (cut === null) problems.push(`${name}: its menu does not open`);
+    else if (cut > 0) problems.push(`${name}: its stage cuts ${cut}px of its menu`);
+    await page.keyboard.press('Escape');
+  }
+}
+
 async function checkFocus(page: Page) {
   const open = async (path: string, app: string) => { await page.goto(new URL(path, base).href, { waitUntil: 'networkidle' }); await toStage(page, app); return page.locator(app); };
   const press = async (button: ReturnType<Page['locator']>) => { await button.focus(); await page.keyboard.press('Enter'); };
@@ -127,7 +154,7 @@ async function checkFocus(page: Page) {
 
 const browser = await chromium.launch({ headless: true });
 try {
-  await Promise.all([checkResize, checkFocus].map(async check => {
+  await Promise.all([checkResize, checkMenus, checkFocus].map(async check => {
     const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
     const page = await context.newPage();
     page.setDefaultTimeout(10000);
@@ -162,4 +189,4 @@ if (problems.length) {
   console.error(`Device frames: ${problems.length} problems\n${problems.join('\n')}`);
   process.exit(1);
 }
-console.log(`Device frames checked: ${PAGES.length} pages, ${SETTINGS.length} settings; each phone a whole window at its own width, nothing cut; a stage keeps its device, and its app the focus.`);
+console.log(`Device frames checked: ${PAGES.length} pages, ${SETTINGS.length} settings; each phone a whole window at its own width, nothing cut; a stage keeps its device and shows its menus whole, and its app keeps the focus.`);

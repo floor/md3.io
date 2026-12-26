@@ -52,18 +52,21 @@ export const menuOver = (options: Record<string, unknown>, { selected }: MenuSce
     return menu;
   };
   const outer = () => { const root = host.getRootNode(); return root instanceof ShadowRoot ? root.host as HTMLElement : undefined; };
-  // Below its button or above it, from its start or its end; on the other side where there is no room. The device is
-  // drawn at a scale, which rects have and styles do not.
+  // Below its button or above it, from its start or its end; on the other side where there is no room, and moved to
+  // fit where neither has any: in the app's screen, and in the part of it the stage shows. The device is drawn at a
+  // scale, which rects have and styles do not.
   const place = () => {
     if (!opener?.isConnected || !host.offsetWidth) return;
     const element = menu.element, box = host.getBoundingClientRect(), at = opener.getBoundingClientRect(), scale = box.width / host.offsetWidth;
     const top = (at.top - box.top) / scale, bottom = (at.bottom - box.top) / scale, height = element.offsetHeight, width = element.offsetWidth;
-    const below = bottom + GAP + height <= host.offsetHeight - EDGE, above = top - GAP - height >= EDGE;
+    const stage = outer()?.closest('.device-stage__viewport')?.getBoundingClientRect() ?? box;
+    const from = Math.max(0, (stage.top - box.top) / scale) + EDGE, to = Math.min(host.offsetHeight, (stage.bottom - box.top) / scale) - EDGE;
+    const below = bottom + GAP + height <= to, above = top - GAP - height >= from;
     const up = position.startsWith('top') ? above || !below : above && !below;
     const atRight = position.endsWith('end') !== (getComputedStyle(host).direction === 'rtl');
     const left = atRight ? (at.right - box.left) / scale - width : (at.left - box.left) / scale;
     element.classList.toggle('mtrl-menu--position-top', up);
-    Object.assign(element.style, { position: 'absolute', right: 'auto', bottom: 'auto', top: `${up ? top - GAP - height : bottom + GAP}px`, left: `${Math.max(EDGE, Math.min(left, host.offsetWidth - width - EDGE))}px` });
+    Object.assign(element.style, { position: 'absolute', right: 'auto', bottom: 'auto', top: `${Math.max(from, Math.min(up ? top - GAP - height : bottom + GAP, to - height))}px`, left: `${Math.max(EDGE, Math.min(left, host.offsetWidth - width - EDGE))}px` });
   };
   const show = (open: boolean) => {
     if (open === shown) return;
