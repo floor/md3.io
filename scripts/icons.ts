@@ -100,6 +100,7 @@ const names = [
   'archive',
   'arrow_back',
   'arrow_forward',
+  'call',
   'call_end',
   'delete',
   'format_color_fill',

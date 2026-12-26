@@ -12,6 +12,7 @@ import arrowBack from '../../icons/arrow_back.svg' with { type: 'text' };
 import arrowForward from '../../icons/arrow_forward.svg' with { type: 'text' };
 import bookmark from '../../icons/bookmark.svg' with { type: 'text' };
 import brush from '../../icons/brush.svg' with { type: 'text' };
+import call from '../../icons/call.svg' with { type: 'text' };
 import callEnd from '../../icons/call_end.svg' with { type: 'text' };
 import check from '../../icons/check.svg' with { type: 'text' };
 import checkBox from '../../icons/check_box.svg' with { type: 'text' };
@@ -244,6 +245,7 @@ export const symbols = {
   archive: trim(archive),
   arrowBack: trim(arrowBack),
   arrowForward: trim(arrowForward),
+  call: trim(call),
   callEnd: trim(callEnd),
   delete: trim(deleteIcon),
   formatColorFill: trim(formatColorFill),
@@ -421,6 +423,7 @@ const files: Record<keyof typeof symbols, string> = {
   archive: 'archive',
   arrowBack: 'arrow_back',
   arrowForward: 'arrow_forward',
+  call: 'call',
   callEnd: 'call_end',
   delete: 'delete',
   formatColorFill: 'format_color_fill',

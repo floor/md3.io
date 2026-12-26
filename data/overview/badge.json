@@ -17,7 +17,7 @@
         {
           "id": "calls",
           "label": "Calls",
-          "icon": "callEnd",
+          "icon": "call",
           "badge": "2",
           "badgeLabel": "2 missed"
         },
@@ -76,12 +76,24 @@
           [
             "Priya Nair",
             "The tickets are in the shared folder",
-            "Fri"
+            "Fri",
+            3
           ],
           [
             "Dana Kim",
             "Same time next week?",
             "Thu"
+          ],
+          [
+            "Ines Moreau",
+            "The recipe is in the usual place",
+            "Thu",
+            1
+          ],
+          [
+            "Noor Haddad",
+            "The meeting moved to ten",
+            "Wed"
           ]
         ],
         "calls": [
@@ -149,14 +161,15 @@
       "still": true,
       "cameras": {
         "phone": {
-          "zoom": 0.55,
+          "zoom": 0.9,
+          "margin": 56,
           "at": [
             0.5,
             1
           ],
           "on": [
             0.5,
-            0.97
+            0.93
           ]
         }
       }
