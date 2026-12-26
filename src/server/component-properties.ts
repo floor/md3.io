@@ -32,6 +32,7 @@ import { alarmApp, alarmsApp } from './alarm-screens';
 import { PICKER_APPS } from './picker-screens';
 import { appBar as smallBar, appScreen } from './app-screen';
 import { MODELS, modelFor } from '../shared/device-stage';
+import { newsApp } from './badge-screens';
 import { badgedApp, chatsApp, type Chat } from './chat-screens';
 import { albumApp, composeApp, filesApp, notesApp, notesMenuApp, tripApp } from './fab-screens';
 import { messageApp, noteApp } from './message-screens';
@@ -657,11 +658,16 @@ ${scaffoldCode(title, downloadsBar, ['choice.element', '...Object.values(lists).
   // A bar whose destinations carry badges; in a phone, under its messages.
   'badged-bar': (_, settings) => { const { markup, config } = elementOf('navigation-bar', settings); return { config, slug: 'navigation-bar', markup: screen(markup, 'wide') }; },
   'badged-item': (_, settings) => { const { markup, config } = elementOf('navigation-bar', settings); return { config, slug: 'navigation-bar', markup: `<div class="property-badge-item">${screen(markup, 'wide')}</div>` }; },
-  // The bar and each unread chat's badge, all in its code.
-  'badged-app': (_, { lists, ...settings }) => {
-    const bar = elementOf('navigation-bar', settings), badges: { label: string; slug: string; markup: string; config: Record<string, unknown> }[] = [];
-    const markup = badgedApp(lists as Record<string, Chat[]>, bar.markup, ([from, , , unread]) => { const badge = elementOf('badge', { label: String(unread), ariaLabel: `${unread} unread` }); badges.push({ label: from, slug: 'badge', ...badge }); return badge.markup; });
-    return { markup, items: [{ label: 'bar', slug: 'navigation-bar', ...bar }, ...badges] };
+  // A dot on the button that opens what is new, both in its code.
+  'news-app': (_, { inStage: __ }) => {
+    const button = elementOf('icon-button', { icon: 'notifications', ariaLabel: 'Notifications' }), badge = elementOf('badge', { variant: 'small', label: 'New' });
+    return { items: [{ label: 'button', slug: 'icon-button', ...button }, { label: 'badge', slug: 'badge', ...badge }], markup: newsApp(button.markup.replace('<m-icon-button', '<m-icon-button data-opens-updates'), badge.markup) };
+  },
+  // The bar or the rail, and each unread chat's badge, all in its code.
+  'badged-app': (_, { lists, title = 'Messages', rail, inStage: __, ...settings }) => {
+    const nav = rail ? 'navigation-rail' : 'navigation-bar', bar = elementOf(nav, settings), badges: { label: string; slug: string; markup: string; config: Record<string, unknown> }[] = [];
+    const markup = badgedApp(String(title), lists as Record<string, Chat[]>, bar.markup, ([from, , , unread]) => { const badge = elementOf('badge', { label: String(unread), ariaLabel: `${unread} unread` }); badges.push({ label: from, slug: 'badge', ...badge }); return badge.markup; });
+    return { markup, items: [{ label: rail ? 'rail' : 'bar', slug: nav, ...bar }, ...badges] };
   },
   // The component in a card, its task: a form to fill, a wait to follow.
   'in-card': (slug, settings) => {
@@ -1284,7 +1290,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Small, a dot; large, a label of up to four characters.</li>'
       + '<li>On navigation destinations through their <code>badge</code> attribute, an empty value for the dot; anywhere else with <code>&lt;m-badge&gt;</code>.</li>'
       + '<li>Give it a label for screen readers, such as <code>badge-label="3 new messages"</code>.</li></ul>',
-    caption: 'A messaging app\'s destinations: counts on Mail, Chat and Meet, a dot on Rooms.', kind: 'badge',
+    caption: 'A mail app\'s destinations: counts on Chat and Meet, a dot on Rooms. Choose one, and its badge goes.', kind: 'badge',
   },
   'app-bar': {
     points: '<ul><li>The current screen\'s title, a navigation button and its most important actions, at the top.</li>'

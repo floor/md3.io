@@ -12,14 +12,14 @@
           "id": "chat",
           "label": "Chats",
           "icon": "chat",
-          "badge": "3",
-          "badgeLabel": "3 new",
           "active": true
         },
         {
           "id": "calls",
           "label": "Calls",
-          "icon": "callEnd"
+          "icon": "callEnd",
+          "badge": "2",
+          "badgeLabel": "2 missed"
         },
         {
           "id": "groups",
@@ -72,6 +72,16 @@
             "Rosa Lind",
             "Can you water the plants this week?",
             "Fri"
+          ],
+          [
+            "Priya Nair",
+            "The tickets are in the shared folder",
+            "Fri"
+          ],
+          [
+            "Dana Kim",
+            "Same time next week?",
+            "Thu"
           ]
         ],
         "calls": [
@@ -79,6 +89,11 @@
             "Ada Vale",
             "Missed, 9:02",
             "9:02"
+          ],
+          [
+            "Omar Said",
+            "Missed, 8:47",
+            "8:47"
           ],
           [
             "Tom Berg",
@@ -150,17 +165,17 @@
   "glance": {
     "label": "glance",
     "background": "none",
-    "name": "messaging badges",
+    "name": "mail app's badges",
     "content": {
-      "template": "badged-bar",
-      "ariaLabel": "Messaging",
+      "template": "badged-app",
+      "title": "Inbox",
+      "ariaLabel": "Mail",
       "items": [
         {
           "id": "mail",
           "label": "Mail",
           "icon": "mail",
-          "badge": "999+",
-          "badgeLabel": "999+ new"
+          "active": true
         },
         {
           "id": "chat",
@@ -181,12 +196,402 @@
           "label": "Meet",
           "icon": "videocam",
           "badge": "3",
-          "badgeLabel": "3 new"
+          "badgeLabel": "3 today"
         }
-      ]
+      ],
+      "lists": {
+        "mail": [
+          [
+            "Ali Connors",
+            "Brunch this weekend?",
+            "10:12"
+          ],
+          [
+            "Sandra Adams",
+            "Summer BBQ, who brings what",
+            "9:41"
+          ],
+          [
+            "Trevor Hansen",
+            "The train tickets",
+            "9:20"
+          ],
+          [
+            "Britta Holt",
+            "Birthday gift",
+            "8:47"
+          ],
+          [
+            "Lee Chen",
+            "Recipe to try",
+            "Mon"
+          ],
+          [
+            "Jordan Price",
+            "Weekend hike",
+            "Sun"
+          ],
+          [
+            "Mia Torres",
+            "The keys are with Dana",
+            "Sun"
+          ],
+          [
+            "Priya Nair",
+            "Notes from Thursday",
+            "Sat"
+          ],
+          [
+            "Library",
+            "Two books are due on Friday",
+            "Sat"
+          ],
+          [
+            "Dana Kim",
+            "Concert tickets",
+            "Fri"
+          ],
+          [
+            "Omar Said",
+            "Photos from the lake",
+            "Fri"
+          ],
+          [
+            "Rosa Lind",
+            "Garden plan",
+            "Thu"
+          ]
+        ],
+        "chat": [
+          [
+            "Ada Vale",
+            "Saturday works, I will bring the basil",
+            "9:24"
+          ],
+          [
+            "Sam Holt",
+            "The photos are in the album",
+            "8:10"
+          ],
+          [
+            "Lee Chen",
+            "See you at the station at 8:40",
+            "Tue"
+          ],
+          [
+            "Tom Berg",
+            "Your bike is ready",
+            "Mon"
+          ],
+          [
+            "Mia Torres",
+            "What was the name of that bakery?",
+            "Sun"
+          ]
+        ],
+        "rooms": [
+          [
+            "Garden club",
+            "We swap seeds on Sunday",
+            "Mon"
+          ],
+          [
+            "Lake weekend",
+            "The 8:52 train, platform six",
+            "Mon"
+          ],
+          [
+            "Book club",
+            "Chapter nine for next time",
+            "Sun"
+          ]
+        ],
+        "meet": [
+          [
+            "Design review",
+            "Room 4, and online",
+            "11:00"
+          ],
+          [
+            "Lunch with Ada",
+            "The Pantry",
+            "12:30"
+          ],
+          [
+            "Choir",
+            "Bring the new song sheet",
+            "19:00"
+          ]
+        ]
+      }
+    },
+    "stage": {
+      "devices": [
+        "phone",
+        "tablet"
+      ],
+      "device": "phone",
+      "height": 360,
+      "cameras": {
+        "phone": {
+          "zoom": 1,
+          "margin": 20,
+          "at": [
+            0.5,
+            1
+          ],
+          "on": [
+            0.5,
+            0.93
+          ]
+        },
+        "tablet": {
+          "zoom": 1,
+          "margin": 20,
+          "at": [
+            0.5,
+            1
+          ],
+          "on": [
+            0.5,
+            0.93
+          ]
+        }
+      },
+      "models": {
+        "tablet": "ipad-mini"
+      }
     }
   },
   "groups": [
+    {
+      "key": "placement",
+      "title": "Placement",
+      "text": "On an icon's top corner. An app bar has room for a dot; a navigation rail has room for a count or a short status. A destination loses its badge once it is chosen.",
+      "values": [
+        {
+          "label": "bar",
+          "name": "A dot, in an app bar",
+          "content": {
+            "template": "news-app"
+          },
+          "stage": {
+            "devices": [
+              "phone",
+              "tablet"
+            ],
+            "device": "phone",
+            "height": 360,
+            "cameras": {
+              "phone": {
+                "zoom": 1,
+                "margin": 20,
+                "at": [
+                  0.5,
+                  0
+                ],
+                "on": [
+                  0.5,
+                  0.07
+                ]
+              },
+              "tablet": {
+                "zoom": 1,
+                "margin": 20,
+                "at": [
+                  0.5,
+                  0
+                ],
+                "on": [
+                  0.5,
+                  0.07
+                ]
+              }
+            },
+            "models": {
+              "tablet": "ipad-mini"
+            }
+          }
+        },
+        {
+          "label": "rail",
+          "name": "Counts and a status, in a rail",
+          "content": {
+            "template": "badged-app",
+            "rail": true,
+            "title": "Home",
+            "ariaLabel": "Workspace",
+            "items": [
+              {
+                "id": "home",
+                "label": "Home",
+                "icon": "home",
+                "active": true
+              },
+              {
+                "id": "messages",
+                "label": "Messages",
+                "icon": "chat",
+                "badge": "24",
+                "badgeLabel": "24 new"
+              },
+              {
+                "id": "tasks",
+                "label": "Tasks",
+                "icon": "checkBox",
+                "badge": "3",
+                "badgeLabel": "3 due"
+              },
+              {
+                "id": "files",
+                "label": "Files",
+                "icon": "folder",
+                "badge": "New",
+                "badgeLabel": "New files"
+              }
+            ],
+            "lists": {
+              "home": [
+                [
+                  "Design review at 11:00",
+                  "Room 4, and online",
+                  "Today"
+                ],
+                [
+                  "The lift is working again",
+                  "Building",
+                  "Today"
+                ],
+                [
+                  "Mia is back on Monday",
+                  "Team",
+                  "Tue"
+                ],
+                [
+                  "New bikes in the shed",
+                  "Building",
+                  "Mon"
+                ],
+                [
+                  "Lunch on the roof",
+                  "Team",
+                  "Mon"
+                ],
+                [
+                  "Choir practice moves to seven",
+                  "Clubs",
+                  "Sun"
+                ]
+              ],
+              "messages": [
+                [
+                  "Ada Vale",
+                  "Can you look at the third page?",
+                  "9:24"
+                ],
+                [
+                  "Sam Holt",
+                  "The photos are in the folder",
+                  "8:10"
+                ],
+                [
+                  "Lee Chen",
+                  "Running ten minutes late",
+                  "Tue"
+                ],
+                [
+                  "Tom Berg",
+                  "The printer is fixed",
+                  "Mon"
+                ],
+                [
+                  "Rosa Lind",
+                  "Thank you for yesterday",
+                  "Mon"
+                ]
+              ],
+              "tasks": [
+                [
+                  "Send the plan to Ada",
+                  "Due today",
+                  "12:00"
+                ],
+                [
+                  "Book the room",
+                  "Due today",
+                  "17:00"
+                ],
+                [
+                  "Answer the survey",
+                  "Due tomorrow",
+                  "Thu"
+                ]
+              ],
+              "files": [
+                [
+                  "Garden plan",
+                  "Added by Omar Said",
+                  "Today"
+                ],
+                [
+                  "Song sheets",
+                  "Added by Dana Kim",
+                  "Today"
+                ],
+                [
+                  "Lake photos",
+                  "31 photos",
+                  "Mon"
+                ],
+                [
+                  "Rental contract",
+                  "Edited in May",
+                  "May"
+                ]
+              ]
+            }
+          },
+          "stage": {
+            "devices": [
+              "tablet",
+              "desktop"
+            ],
+            "device": "tablet",
+            "height": 440,
+            "cameras": {
+              "tablet": {
+                "zoom": 0.9,
+                "margin": 20,
+                "at": [
+                  0,
+                  0
+                ],
+                "on": [
+                  0.05,
+                  0.07
+                ]
+              },
+              "desktop": {
+                "zoom": 0.7,
+                "margin": 20,
+                "at": [
+                  0,
+                  0
+                ],
+                "on": [
+                  0.05,
+                  0.07
+                ]
+              }
+            },
+            "models": {
+              "tablet": "ipad-mini",
+              "desktop": "window-1024"
+            }
+          }
+        }
+      ]
+    },
     {
       "key": "size",
       "title": "Size",

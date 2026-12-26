@@ -57,6 +57,12 @@ export const runChatApp = (visual?: Element): void | (() => void) => {
     read(row);
     show(true);
   }, { signal });
+  // A destination chosen has nothing left to tell: its badge goes.
+  app.addEventListener('change', event => {
+    const { value } = (event as CustomEvent<{ value?: string }>).detail ?? {};
+    const chosen = value && (event.target as Element).matches('m-navigation-bar, m-navigation-rail') ? app.querySelector(`:is(m-navigation-bar-item, m-navigation-rail-item)[value="${CSS.escape(value)}"]`) : null;
+    for (const name of ['badge', 'badge-label']) chosen?.removeAttribute(name);
+  }, { signal });
   const send = () => {
     const text = answer.value.trim();
     if (!text || !row) return;
