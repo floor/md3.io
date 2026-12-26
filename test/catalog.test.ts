@@ -38,9 +38,9 @@ describe('the components overview', () => {
     expect(html).toContain(catalogTokens);
     expect(html).not.toContain('material/styles/base.css');
     const cards = html.split('class="component-card"').slice(1);
-    // The scaffold's card too, which links to its Core page (the owner, 2026-12-22).
-    expect(cards.length).toBe(componentSlugs.filter(slug => !isHiddenComponent(slug)).length + 1);
-    expect(cards.find(card => card.includes('>Scaffold</a>'))).toContain('href="/core/layout/scaffold/"');
+    // Not the scaffold's, a Core page (the owner, 2026-12-26).
+    expect(cards.length).toBe(componentSlugs.filter(slug => !isHiddenComponent(slug)).length);
+    expect(html).not.toContain('>Scaffold</a>');
     for (const card of cards) expect(card.split('</a>')[0]).not.toContain('↗');
   });
   test("the Components drawer leaves the scaffold to Core's", async () => {

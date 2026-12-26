@@ -240,12 +240,10 @@ const hinted = (body: string, status: number, headers: Record<string, string>) =
 const html = (body: string, status = 200) => hinted(versionAssets(withLiveReload(rewriteLocalPhotos(externalLinksInNewTab(shareFrameworkLogos(drawPatterns(body)))))), status, { ...commonHeaders, 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': status >= 400 ? 'no-store' : SHORT_CACHE });
 // Previews are pages inside pages: never a search result of their own.
 const internalHtml = (body: string) => hinted(versionAssets(rewriteLocalPhotos(externalLinksInNewTab(shareFrameworkLogos(body)))), 200, { ...commonHeaders, 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex', 'Cache-Control': SHORT_CACHE });
-// The scaffold is a Core guide (the owner, 2026-12-22); the Components overview still has its card, at that address.
-const playgroundDirectory = componentDirectory([...componentSlugs.filter(slug => !isHiddenComponent(slug)).map(slug => ({
+// The scaffold is a Core guide (the owner, 2026-12-22): Core lists it, not Components (the owner, 2026-12-26).
+const playgroundDirectory = componentDirectory(componentSlugs.filter(slug => !isHiddenComponent(slug)).map(slug => ({
   slug, name: components[slug].name, href: `/components/${slug}/`,
-})), { slug: 'scaffold' as const, name: components.scaffold.name, href: docHref('scaffold') }]);
-// The drawer lists the section's own pages: the scaffold is in Core's (the owner, 2026-12-26).
-const componentList = componentDrawerEntries(playgroundDirectory.entries.filter(entry => !('slug' in entry) || entry.slug !== 'scaffold'));
+})));
 // Only the listed add-ons: the overview, its drawer and its pager (src/shared/visibility.ts).
 const addonEntries = addonSlugs.filter(isListedAddon).map(slug => ({ slug, name: addons[slug].name, href: playgroundHref(slug) }))
   .sort((a, b) => a.name.localeCompare(b.name, 'en'));
@@ -288,7 +286,7 @@ function page(path: string, title: string, description: string, template: string
     ? isAddons
       ? renderSectionDrawer(path.replace(/(?:develop|accessibility|playground)\/$/, ''), 'Add-ons list', [{ name: 'Add-ons overview', href: '/addons/' }, ...addonDrawerEntries])
       // A component's Develop or Accessibility tab marks the component itself.
-      : renderSectionDrawer(path.replace(/(?:develop|accessibility|specs)\/$/, ''), 'Component list', componentList)
+      : renderSectionDrawer(path.replace(/(?:develop|accessibility|specs)\/$/, ''), 'Component list', componentDrawerEntries(playgroundDirectory.entries))
     : '';
   const onThisPage = renderOnThisPage({ path, title: typeof data.title === 'string' ? data.title : title.replace(/ — material$/, ''), toc: data.toc as ContentsItem[] | undefined, tocs: data.tocs as { framework: string; items: ContentsItem[] }[] | undefined, component: isComponentDetail || path === designTokensPath });
   // Its header's place on the site, for the header set (header-sets.ts).
@@ -578,7 +576,7 @@ let railSectionsJson = '';
 function railSections(): string {
   if (railSectionsJson) return railSectionsJson;
   const sections: Record<string, { label: string; rows: string }> = {
-    '/components/': { label: 'Component list', rows: drawerItems(componentList) },
+    '/components/': { label: 'Component list', rows: drawerItems(componentDrawerEntries(playgroundDirectory.entries)) },
     '/styles/': { label: 'Styles links', rows: drawerItems(stylesDrawer) },
     '/get-started/': { label: 'Get started links', rows: drawerItems(startDrawer) },
     '/core/': { label: 'Core links', rows: drawerItems(coreDrawer) },

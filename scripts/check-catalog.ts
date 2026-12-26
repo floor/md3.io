@@ -13,8 +13,8 @@ import { componentSlugs, components } from '../src/shared/components';
 import { isHiddenComponent } from '../src/shared/visibility';
 // The checks see the published site: a component not published yet (scaffold) has no card there.
 // The scaffold's card too: its page is in Core (the owner, 2026-12-22), and its card links there.
-const publishedSlugs = [...componentSlugs.filter(slug => !isHiddenComponent(slug)), 'scaffold' as const];
-const cardHref = (slug: string) => slug === 'scaffold' ? '/core/layout/scaffold/' : `/components/${slug}/`;
+const publishedSlugs = componentSlugs.filter(slug => !isHiddenComponent(slug));
+const cardHref = (slug: string) => `/components/${slug}/`;
 import { addonSlugs, addons, isListedAddon, playgroundHref, upcomingAddons } from '../src/shared/addons';
 import { baseline, themeTokens } from '../src/server/tokens';
 import { playgroundPublic } from '../src/shared/visibility';
@@ -33,7 +33,7 @@ const sections = [
   { name: 'Loading & progress', slugs: ['loading-indicator', 'progress'] },
   { name: 'Navigation', slugs: ['navigation-bar', 'navigation-drawer', 'navigation-rail'] },
   { name: 'Sheets', slugs: ['bottom-sheet', 'side-sheet'] },
-  { name: 'All other components', slugs: ['app-bar', 'badge', 'card', 'carousel', 'checkbox', 'chips', 'dialog', 'divider', 'list', 'menu', 'radios', 'scaffold', 'scroll-fields', 'search', 'select', 'slider', 'snackbar', 'switch', 'tabs', 'text-field', 'toolbar', 'tooltip'] },
+  { name: 'All other components', slugs: ['app-bar', 'badge', 'card', 'carousel', 'checkbox', 'chips', 'dialog', 'divider', 'list', 'menu', 'radios', 'scroll-fields', 'search', 'select', 'slider', 'snackbar', 'switch', 'tabs', 'text-field', 'toolbar', 'tooltip'] },
 ] as const;
 const catalogOrder = sections.flatMap(section => [...section.slugs]);
 const families = sections.slice(0, -1);
