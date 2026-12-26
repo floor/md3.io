@@ -91,6 +91,8 @@ const photos = (app: App) => {
   const { scene, halt, again, on } = app, progress = $<Progress>(scene, 'm-progress'), pictures = [...scene.querySelectorAll('.property-task__photos img')];
   const task = $(scene, '[data-task]'), left = $(scene, '[data-left]'), main = $(scene, '[data-does="pause"]'), cancel = $(scene, '[data-does="cancel"]');
   const label = (name: string, value: string) => { text(task, name); text(main, value); };
+  // Cancel goes with the upload; the button next to it takes its focus.
+  const ended = (name: string) => { label(name, 'Upload again'); if (cancel.matches(':focus-within, :focus')) main.focus({ preventScroll: true }); cancel.hidden = true; };
   const upload = transfer(app, progress, {
     step: () => 1 + Math.random() * 5,
     moved: value => {
@@ -98,7 +100,7 @@ const photos = (app: App) => {
       pictures.forEach((picture, index) => picture.classList.toggle('is-sent', index < sent));
       text(left, `${sent} of ${pictures.length} sent`);
     },
-    done: () => { label(`${pictures.length} photos uploaded`, 'Upload again'); cancel.hidden = true; again(2600, start); },
+    done: () => { ended(`${pictures.length} photos uploaded`); again(2600, start); },
   });
   const start = () => { label(`Uploading ${pictures.length} photos`, 'Pause'); cancel.hidden = false; upload.from(0); };
   on({
@@ -107,7 +109,7 @@ const photos = (app: App) => {
       else if (main.textContent === 'Resume') { label(`Uploading ${pictures.length} photos`, 'Pause'); upload.go(); }
       else start();
     },
-    cancel: () => { halt(); upload.set(0); label('Upload cancelled', 'Upload again'); cancel.hidden = true; },
+    cancel: () => { halt(); upload.set(0); ended('Upload cancelled'); },
   });
   // The page has it on its way (its value in the code).
   return () => upload.from(Number(progress.getAttribute('value')) || 0);
@@ -120,6 +122,7 @@ const maps = (app: App) => {
   let at = 0;
   const next = (from = 0) => {
     const row = rows[at];
+    if (!row && skip.matches(':focus-within, :focus')) main.focus({ preventScroll: true });
     skip.hidden = !row;
     if (!row) { text(task, 'All maps are here'); text(left, 'They open without a connection'); text(main, 'Update them'); return again(3600, restart); }
     says(row, 'Downloading');

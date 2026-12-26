@@ -1,7 +1,7 @@
 // What a press does in the snackbar page's apps (src/server/snackbar-screens.ts). An app does the thing, then tells its
 // snackbar (snackbar.ts) what to say and how to take it back.
 import { symbols } from '../../shared/icons';
-import { $, buttonOf, paneOf, pressed, rowNamed, rowOf } from './app-rows';
+import { $, buttonOf, empty, paneOf, pressed, putBack, rowNamed, rowOf, takeOut } from './app-rows';
 
 /** What the snackbar says next. `queued`: after the one shown; else in its place, as newer news. */
 export interface Say { message: string; action?: string; onAction?: () => void; queued?: boolean }
@@ -11,19 +11,6 @@ type Tabs = HTMLElement & { value: string };
 type Button = HTMLElement & { selected: boolean };
 
 interface App { scene: HTMLElement; signal: AbortSignal; say: (what: Say) => void; onFirst: (undo: () => void) => void }
-
-/** Puts an element back before what followed it, or at the end. */
-const putBack = (parent: Element, item: Element, before: Element | null) => parent.insertBefore(item, before?.parentElement === parent ? before : null);
-/** The line that stands in for an empty list. */
-const empty = (list: Element) => { const none = list.parentElement?.querySelector<HTMLElement>('[data-none]'); if (none) none.hidden = list.childElementCount > 0; };
-/** A row leaves its list; the row after it, or the one before, takes the focus its button had. */
-const takeOut = (row: Element, button: HTMLElement) => {
-  const list = row.parentElement!, before = row.nextElementSibling, near = before ?? row.previousElementSibling, focused = button.matches(':focus-within, :focus');
-  row.remove();
-  empty(list);
-  if (focused && near) buttonOf(near)?.focus({ preventScroll: true });
-  return () => { putBack(list, row, before); empty(list); };
-};
 
 /** Shows the end of a list in the scaffold's pane. */
 const toEnd = (list: Element) => requestAnimationFrame(() => { const pane = paneOf(list); pane?.scrollTo({ top: pane.scrollHeight }); });
@@ -108,7 +95,7 @@ const recipes = (app: App) => {
   const keep = (value: string, on: boolean) => {
     const source = rowNamed(all, value)!, own = rowNamed(kept, value), heart = buttonOf(source)!;
     heart.selected = on;
-    if (!on) own?.remove();
+    if (!on) { if (own) takeOut(own, buttonOf(own)!); }
     else if (!own) {
       const copy = source.cloneNode(true) as Element;
       const own = heart.cloneNode(true) as Element;

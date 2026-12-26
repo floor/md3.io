@@ -3,7 +3,8 @@
 // frame. Content a pane or list inside the screen clips or scrolls is its own (a feed's next cards), not the frame's.
 // A device stage's phone (styles/device-stage.css) is held to the same, at its own model's width.
 // Checked on the pages that show such phones, wide and narrow, light and dark.
-// A stage also keeps the device in sight when its size changes under a view the reader chose.
+// A stage also keeps the device in sight when its size changes under a view the reader chose, and an app in it keeps the
+// keyboard's place when the row, or the button, that had it goes.
 import { chromium, type Page } from 'playwright';
 import { handleRequest } from '../server';
 
@@ -80,9 +81,53 @@ async function checkResize(page: Page) {
   }
 }
 
+/** The control that has the focus, through the shadow roots, by its name or its text. */
+const focused = (page: Page) => page.evaluate(() => {
+  let node = document.activeElement;
+  while (node?.shadowRoot?.activeElement) node = node.shadowRoot.activeElement;
+  if (!node || node === document.body) return 'nothing';
+  // A button's own text is its host's, shown through a slot.
+  return node.getAttribute('aria-label') ?? (node.textContent!.trim() || (node.getRootNode() as ShadowRoot).host?.textContent!.trim());
+});
+const focusIs = async (page: Page, wanted: string, after: string) => {
+  // Long enough for a list to have drawn its rows again.
+  await page.waitForTimeout(400);
+  const now = await focused(page);
+  if (now !== wanted) problems.push(`${after}: the focus is on ${now}, not on ${wanted}`);
+};
+
+async function checkFocus(page: Page) {
+  const open = async (path: string, app: string) => { await page.goto(new URL(path, base).href, { waitUntil: 'networkidle' }); await toStage(page, app); return page.locator(app); };
+  const press = async (button: ReturnType<Page['locator']>) => { await button.focus(); await page.keyboard.press('Enter'); };
+  // The menu's files: each deleted from its own menu, down to none.
+  const files = await open('/components/menu/', '[data-menu-app="files"]');
+  const options = files.getByRole('button', { name: /^Options for / });
+  await options.first().focus();
+  await page.keyboard.press('Escape');
+  const names = await options.evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label')!));
+  const remove = async (name: string, wanted: string) => {
+    await press(files.getByRole('button', { name, exact: true }));
+    await press(files.getByRole('menuitem', { name: 'Delete' }));
+    await focusIs(page, wanted, `${name}, Delete`);
+  };
+  await remove(names[0]!, names[1]!);
+  await remove(names.at(-1)!, names.at(-2)!);
+  for (let at = 1; at < names.length - 1; at++) await remove(names[at]!, names[at + 1] === names.at(-1) ? 'No files left' : names[at + 1]!);
+  // The inbox's messages, archived.
+  const inbox = await open('/components/snackbar/', '[data-snack-app="inbox"]');
+  const archive = inbox.getByRole('button', { name: /^Archive / });
+  const [first, second] = await archive.evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label')!));
+  await press(inbox.getByRole('button', { name: first!, exact: true }));
+  await focusIs(page, second!, first!);
+  // The upload's Cancel goes once pressed: the button that starts it again is next to it.
+  const upload = await open('/components/progress/', '[data-wait-app="photos"]');
+  await press(upload.getByRole('button', { name: 'Cancel', exact: true }));
+  await focusIs(page, 'Upload again', 'Cancel the upload');
+}
+
 const browser = await chromium.launch({ headless: true });
 try {
-  await Promise.all([checkResize].map(async check => {
+  await Promise.all([checkResize, checkFocus].map(async check => {
     const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
     const page = await context.newPage();
     page.setDefaultTimeout(10000);
@@ -117,4 +162,4 @@ if (problems.length) {
   console.error(`Device frames: ${problems.length} problems\n${problems.join('\n')}`);
   process.exit(1);
 }
-console.log(`Device frames checked: ${PAGES.length} pages, ${SETTINGS.length} settings; each phone a whole window at its own width, nothing cut; a stage keeps its device.`);
+console.log(`Device frames checked: ${PAGES.length} pages, ${SETTINGS.length} settings; each phone a whole window at its own width, nothing cut; a stage keeps its device, and its app the focus.`);

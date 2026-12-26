@@ -1,6 +1,6 @@
 // What a choice does in the menu page's apps (src/server/menu-screens.ts). Each opens with its menu open.
 import { symbols } from '../../shared/icons';
-import { $, buttonOf, pressed, rowNamed } from './app-rows';
+import { $, buttonOf, pressed, rowNamed, takeOut } from './app-rows';
 import { MENU_CHOICE, MENU_OPEN, type MenuOpen } from './menu-over';
 
 interface App { scene: HTMLElement; signal: AbortSignal }
@@ -66,7 +66,7 @@ const files = ({ scene }: App): Choices => {
     if (value === 'star') row.setAttribute('leading-icon', row.getAttribute('leading-icon') === symbols.starsFill ? icons.get(name)! : symbols.starsFill);
     else if (value === 'duplicate') row.after(copyOf(row));
     else if (value === 'top') list.prepend(row);
-    else { row.remove(); $(scene, '[data-none]').hidden = list.childElementCount > 0; }
+    else takeOut(row, opener);
   };
 };
 

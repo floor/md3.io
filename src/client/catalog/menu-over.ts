@@ -44,10 +44,10 @@ export const menuOver = (options: Record<string, unknown>, { selected }: MenuSce
       const id = event?.itemId ?? event?.item?.id;
       if (!id) return;
       if (chosen) { chosen = id; menu.setSelected(id); }
-      const from = opener;
       show(false);
+      // First the focus back, then the choice: it may take away the button that opened the menu, and say what has it next.
+      opener?.focus({ preventScroll: true });
       outer()?.dispatchEvent(new CustomEvent(MENU_CHOICE, { detail: id, bubbles: true, composed: true }));
-      from?.focus({ preventScroll: true });
     });
     return menu;
   };
