@@ -209,9 +209,31 @@ async function checkFill(page: Page) {
   }
 }
 
+/** A search in a device opens where its bar is, and dims its device's screen, not the window. */
+async function checkSearch(page: Page) {
+  await page.goto(new URL('/components/search/', base).href, { waitUntil: 'networkidle' });
+  const read = (app: Element) => {
+    const root = app.querySelector('m-search')!.shadowRoot!, field = root.querySelector('input')!.getBoundingClientRect(), box = app.getBoundingClientRect();
+    const scrim = root.querySelector('[data-search-scrim]:popover-open');
+    return { open: app.querySelector('m-search')!.hasAttribute('open'), at: (field.top + field.height / 2 - box.top) / (box.width / (app as HTMLElement).offsetWidth), window: scrim ? getComputedStyle(scrim, '::backdrop').backgroundColor : 'none' };
+  };
+  for (const [name, app] of [['header', page.locator('.component-hero .property-search-frame')], ['At a glance', page.locator('.property-note__figure .property-search-frame')]] as const) {
+    await app.evaluate(node => node.closest('.playground')!.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await page.waitForTimeout(300);
+    const closed = await app.evaluate(read);
+    await app.locator('m-search input').click();
+    await page.waitForTimeout(400);
+    const open = await app.evaluate(read);
+    if (!open.open) problems.push(`The search in the ${name} does not open`);
+    if (Math.abs(open.at - closed.at) > 1) problems.push(`The search in the ${name} moves ${(open.at - closed.at).toFixed(1)}px down as it opens`);
+    if (!/^none$|, 0\)$|\/ 0\)$/.test(open.window)) problems.push(`The search in the ${name} dims the whole window: ${open.window}`);
+    await page.keyboard.press('Escape');
+  }
+}
+
 const browser = await chromium.launch({ headless: true });
 try {
-  await Promise.all([checkResize, checkMenus, checkScale, checkLines, checkFocus, checkFill].map(async check => {
+  await Promise.all([checkResize, checkMenus, checkScale, checkLines, checkFocus, checkFill, checkSearch].map(async check => {
     const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
     const page = await context.newPage();
     page.setDefaultTimeout(10000);

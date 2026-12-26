@@ -697,9 +697,12 @@
 /* An app with its search (src/server/search-screens.ts). The open view stays in the device (src/client/catalog/search.ts):
    the app is its containing block, and clips it. */
 .property-search-frame { position: relative; contain: layout paint; }
-.property-search-frame__bar { position: relative; z-index: 2; flex: none; padding: 8px 0; }
+/* The scrim of a docked view is the device's own (.property-search-frame__scrim), not material's over the whole window. */
+.property-search-frame m-search { --mtrl-search-scrim-color: transparent; }
+/* The bar is where material's full-screen view has it, 12px from the top (8px divided): opening it does not move it. */
+.property-search-frame__bar { position: relative; z-index: 2; flex: none; padding: 12px 0 8px; }
 .property-search-frame__bar > m-search { display: block; width: 100%; }
-.property-search-frame--divided .property-search-frame__bar { padding-inline: 12px; }
+.property-search-frame--divided .property-search-frame__bar { padding: 8px 12px; }
 .property-search-frame__bar > m-divider { display: block; margin: 8px -12px -8px; }
 .property-search-frame__scrim { position: absolute; inset: 0; z-index: 1; opacity: 0; pointer-events: none; background: color-mix(in srgb, var(--mtrl-sys-color-scrim, #000) 32%, transparent); transition: opacity 200ms; }
 .property-search-frame:has(m-search[open][view-mode="docked"]) .property-search-frame__scrim { opacity: 1; }
