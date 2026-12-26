@@ -2,7 +2,7 @@
 // stays search with its filters in a side sheet. Each sheet's content is here twice, as the figure draws it and as its
 // code writes it, so the code stays what the figure shows (the owner, 2026-11-28).
 import { symbols } from '../shared/icons';
-import { m } from '../shared/markup';
+import { escape, m } from '../shared/markup';
 import { appBar, appScreen } from './app-screen';
 import { detailsOf, hoursOf, PLACE_ACTIONS, PLACES, placeSheet, ratingOf, type Place } from '../shared/town-places';
 import { TOWN, townCredit, townMap } from './town-map';
