@@ -196,15 +196,13 @@ export function fitZoom(device: Device, stage: { width: number; height: number }
 }
 
 /**
- * The view a camera gives a device of this size in a stage of this size. Self-contained: the server writes it into the
- * page as is (src/server/device-stage.ts), so the device is placed before the stage's first paint; its bounds are
- * FIT_MARGIN, ZOOM_MIN and ZOOM_MAX (test/device-stage.test.ts holds them equal).
+ * The view a camera gives a device of this size in a stage of this size. The server writes the
+ * same view as CSS (cameraStyle).
  */
 export function cameraView(size: { width: number; height: number }, camera: Camera | undefined, stage: { width: number; height: number }): View {
-  const clamp = (zoom: number) => Math.min(2, Math.max(0.1, zoom));
   const wanted = camera?.zoom === undefined || camera.zoom === 'fit'
-    ? Math.min((stage.width - 48) / size.width, (stage.height - 48) / size.height) : camera.zoom;
-  const zoom = clamp(camera?.margin === undefined ? wanted : Math.min(wanted, (stage.width - 2 * camera.margin) / size.width));
+    ? Math.min((stage.width - 2 * FIT_MARGIN) / size.width, (stage.height - 2 * FIT_MARGIN) / size.height) : camera.zoom;
+  const zoom = clampZoom(camera?.margin === undefined ? wanted : Math.min(wanted, (stage.width - 2 * camera.margin) / size.width));
   const [ax, ay] = camera?.at ?? [0.5, 0.5];
   const [ox, oy] = camera?.on ?? [0.5, 0.5];
   return { zoom, x: ox * stage.width - ax * size.width * zoom, y: oy * stage.height - ay * size.height * zoom };
@@ -244,21 +242,18 @@ export function keepInView(view: View, size: { width: number; height: number }, 
 }
 
 /**
- * Places a stage's device by its camera, and writes the zoom's label. Self-contained, with the camera given: the
- * server writes it into the page as is, with cameraView, so the device is placed before the first paint; the site's
- * script calls it for a stage that arrives with its navigation, whose inline scripts do not run.
+ * The same view as cameraView's, as CSS on the stage's own size (its viewport is a size container): the server writes it
+ * on the device, so it is placed in the first paint and follows the stage's width with no script and no measuring (the
+ * owner, 2026-12-26: the phone came after its page). `tan(atan2(a, b))` is a / b for two lengths, as a number.
  */
-export function placeStage(figure: HTMLElement, view: typeof cameraView): void {
-  const config = JSON.parse(figure.dataset.deviceStage || '{}');
-  const device = figure.querySelector<HTMLElement>('.device-stage__device'), viewport = figure.querySelector<HTMLElement>('.device-stage__viewport');
-  if (!device || !viewport) return;
-  const stage = { width: viewport.clientWidth, height: viewport.clientHeight };
-  const own = { width: parseFloat(device.style.getPropertyValue('--device-width')), height: parseFloat(device.style.getPropertyValue('--device-height')) };
-  // No device (no size of its own) is the stage's size, at its real size unless its camera says otherwise.
-  const size = own.width ? own : stage;
-  const placed = view(size, (config.cameras || {})[config.device] || (own.width ? undefined : { zoom: 1 }), stage);
-  device.style.transform = `translate(${placed.x}px, ${placed.y}px) scale(${placed.zoom})`;
-  const scale = figure.querySelector('.device-stage__scale');
-  if (scale) scale.textContent = `${Math.round(placed.zoom * 100)}%`;
-  figure.dataset.placed = '';
+export function cameraStyle(device: Device, camera: Camera | undefined): string {
+  const none = device.kind === 'none', size = deviceSize(device);
+  const width = none ? '100cqw' : `${size.width}px`, height = none ? '100cqh' : `${size.height}px`;
+  const ratio = (length: string, room: number, of: string) => `tan(atan2(${length} - ${2 * room}px, ${of}))`;
+  const fits = camera?.zoom === undefined || camera.zoom === 'fit';
+  const wanted = fits ? `${ratio('100cqw', FIT_MARGIN, width)}, ${ratio('100cqh', FIT_MARGIN, height)}` : String(clampZoom(camera.zoom as number));
+  const bounds = camera?.margin === undefined ? wanted : `${wanted}, ${ratio('100cqw', camera.margin, width)}`;
+  const zoom = bounds.includes(',') ? `clamp(${ZOOM_MIN}, min(${bounds}), ${ZOOM_MAX})` : bounds;
+  const [ax, ay] = camera?.at ?? [0.5, 0.5], [ox, oy] = camera?.on ?? [0.5, 0.5];
+  return `--camera-zoom:${zoom};transform:translate(calc(${ox} * 100cqw - ${ax} * ${width} * var(--camera-zoom)), calc(${oy} * 100cqh - ${ay} * ${height} * var(--camera-zoom))) scale(var(--camera-zoom))`;
 }

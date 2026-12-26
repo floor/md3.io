@@ -6,7 +6,8 @@
    (component-pages.css, .property-device). */
 .device-stage { margin: 24px 0 32px; display: grid; gap: 8px; }
 .device-stage__viewport {
-  position: relative; height: var(--stage-height, 600px); overflow: hidden; border-radius: 24px;
+  /* A size container: the server writes the camera in its units (cameraStyle). */
+  position: relative; container-type: size; height: var(--stage-height, 600px); overflow: hidden; border-radius: 24px;
   /* One finger scrolls the page, as anywhere; two are the stage's (src/client/device-stage): no pinch for the page here. */
   background: var(--mtrl-sys-color-surface-container); cursor: grab; touch-action: pan-x pan-y;
 }
@@ -22,10 +23,7 @@
   width: var(--device-width); height: var(--device-height); padding: var(--bezel-y) var(--bezel-x); border-radius: var(--radius);
   /* Opaque: the same over a header's art as on a plain stage. */
   background: color-mix(in srgb, var(--mtrl-sys-color-outline) 70%, var(--mtrl-sys-color-surface)); transform-origin: 0 0;
-  /* Hidden until the camera has placed it (data-placed), so it never shows at another place first. */
-  visibility: hidden;
 }
-.device-stage[data-placed] .device-stage__device { visibility: visible; }
 /* The display: the bar and the window inside the bezel, its corners rounded as one. Rounded each on its own, a 32 px
    bar could not hold a 46 px corner, and the browser would shrink it. Its own surface: scaled, the bar and the window
    can meet between two pixels, where the bezel showed as a line. */

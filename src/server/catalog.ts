@@ -147,7 +147,7 @@ const frames: Partial<Record<ComponentSlug, FrameKind>> = {
   switch: 'right',
   'navigation-drawer': 'drawer', 'side-sheet': 'side',
 };
-export const statusBar = `<div class="catalog-frame__status" aria-hidden="true"><span data-clock>9:30</span>${STATUS_ICONS}</div>`;
+export const statusBar = `<div class="catalog-frame__status" aria-hidden="true"><span data-clock>9:30</span><script>window.setClock?.(document.currentScript.previousElementSibling)</script>${STATUS_ICONS}</div>`;
 const frame = (kind: FrameKind, content: string) =>
   `<div class="catalog-frame catalog-frame--${kind}">${kind === 'top' ? statusBar : ''}<div class="catalog-frame__screen">${content}</div></div>`;
 

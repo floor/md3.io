@@ -1,7 +1,7 @@
 // The device stage's server side (src/shared/device-stage.ts): the stage as first painted, and the documents its
 // windows load. A window is a document of its own at the device's size (/frame/<content>/), so its content meets a
 // real window: material's components follow its size class, as on a phone, a tablet or a desktop.
-import { KINDS, cameraView, deviceAttributes, deviceLabel, deviceOf, deviceSummary, modelFor, placeStage, turns, type Device, type StageConfig } from '../shared/device-stage';
+import { KINDS, cameraFor, cameraStyle, deviceAttributes, deviceLabel, deviceOf, deviceStyle, deviceSummary, modelFor, turns, type Camera, type Device, type StageConfig } from '../shared/device-stage';
 import { symbols } from '../shared/icons';
 import { statusBar } from './catalog';
 import { scaffoldApp } from './scaffold-screens';
@@ -32,16 +32,6 @@ export function frameBody(name: string, params: URLSearchParams): string | null 
 /** A window's whole document, for a stage with `window: true` (server.ts renders it, with the site's theme sheets). */
 export type FrameDocument = (name: string, params: URLSearchParams) => string | null;
 
-/**
- * For the head of a page with stages (server.ts, firstPlace): the placing, defined once. Each stage calls it as its
- * last child, after the controls, so its device is placed by its camera before its first paint: the camera's view
- * (cameraView, as is) from the stage's size, then the transform and the scale's label. The client keeps it from there
- * (src/client/device-stage); a stage that comes with a page swapped in by the site's navigation, whose scripts do
- * not run, is placed by the client.
- */
-export const STAGE_PLACE = `<script>window.placeDeviceStage = figure => (${placeStage.toString()})(figure, ${cameraView.toString()})</script>`;
-const placeScript = '<script>window.placeDeviceStage?.(document.currentScript.parentElement)</script>';
-
 /** One of material's icon buttons, as the server draws it (serverRender). */
 const iconButton = (named: Record<string, string | true>) => `<m-icon-button${attributes(named)}></m-icon-button>`;
 
@@ -49,11 +39,14 @@ const iconButton = (named: Record<string, string | true>) => `<m-icon-button${at
 const attributes = (named: Record<string, string | true | null>) => Object.entries(named)
   .map(([name, value]) => (value === null ? '' : value === true ? ` ${name}` : ` ${name}="${escape(value)}"`)).join('');
 
+/** The camera's scale as the controls write it, where it is the same on a stage of any size; else the client's. */
+const scaleOf = (camera: Camera | undefined) => typeof camera?.zoom === 'number' && camera.margin === undefined ? `${Math.round(camera.zoom * 100)}%` : '';
+
 /** The controls, drawn on the server, extra small for a mouse (the owner, 2026-12-24); the client makes them small on a
  * touch screen, where 32 px is under a finger's 48. The kinds, material's connected button group with the chosen one
  * selected (M3's control for one choice among a few); the model, a button that opens material's dense menu of the
  * kind's models (the client's); its size and window size class; the turn; then the camera's zoom, its scale
- * (placeStage writes it) and Fit. Only what its devices can use: no model nor size with no device alone, no turn
+ * (the client writes it) and Fit. Only what its devices can use: no model nor size with no device alone, no turn
  * without a phone or a tablet. */
 const controls = (config: StageConfig, device: Device) => {
   const models = config.devices.some(kind => kind !== 'none'), turnable = config.devices.some(turns);
@@ -69,7 +62,7 @@ const controls = (config: StageConfig, device: Device) => {
   + (config.devices.length > 1 || models || turnable ? '</div>' : '')
   + '<div class="device-stage__camera" role="group" aria-label="Zoom">'
   + iconButton({ icon: symbols.zoomOut, 'aria-label': 'Zoom out', variant: 'standard', size: 'xs', 'data-zoom': 'out' })
-  + '<button type="button" class="device-stage__scale" aria-label="Real size"></button>'
+  + `<button type="button" class="device-stage__scale" aria-label="Real size">${scaleOf(cameraFor(config, device))}</button>`
   + iconButton({ icon: symbols.zoomIn, 'aria-label': 'Zoom in', variant: 'standard', size: 'xs', 'data-zoom': 'in' })
   + iconButton({ icon: symbols.fitScreen, 'aria-label': 'Fit the device', variant: 'standard', size: 'xs', 'data-zoom': 'fit' })
   + '</div></div>');
@@ -113,9 +106,8 @@ export function deviceStage(config: StageConfig, options: StageOptions = {}): st
       : `<div class="device-stage__viewport" tabindex="0" role="group" aria-roledescription="device stage" aria-label="${escape(label)}: drag the frame to move it, Ctrl and the wheel or a pinch to zoom">`)
     // The display, the bar and the window, rounded as one: a corner is never taller than the bar under it.
     // No device alone has no bar to show.
-    + `<div${attributes(deviceAttributes(device))}><div class="device-stage__display">${config.devices.some(kind => kind !== 'none') ? bar : ''}${screen}</div></div></div>`
+    + `<div${attributes({ ...deviceAttributes(device), style: [deviceStyle(device), cameraStyle(device, cameraFor(config, device))].filter(Boolean).join(';') })}><div class="device-stage__display">${config.devices.some(kind => kind !== 'none') ? bar : ''}${screen}</div></div></div>`
     + (config.still ? '' : options.folded ? `<div class="device-stage__settings" data-playground-settings inert><div>${controls(config, device)}</div></div>` : controls(config, device))
-    + placeScript
     + '</figure>';
 }
 

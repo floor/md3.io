@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
-import { FIT_MARGIN, KEEP_IN_VIEW, KINDS, MODELS, ZOOM_MAX, ZOOM_MIN, cameraFor, cameraView, deviceOf, deviceSize, deviceStyle, deviceSummary, fitZoom, keepInView, modelFor, modelsOf, sizeClass, viewOf, zoomAround } from '../src/shared/device-stage';
-import { STAGE_PLACE, deviceStage, frameBody, frameContent } from '../src/server/device-stage';
+import { FIT_MARGIN, KEEP_IN_VIEW, KINDS, MODELS, ZOOM_MAX, ZOOM_MIN, cameraFor, cameraStyle, cameraView, deviceOf, deviceSize, deviceStyle, deviceSummary, fitZoom, keepInView, modelFor, modelsOf, sizeClass, viewOf, zoomAround } from '../src/shared/device-stage';
+import { deviceStage, frameBody, frameContent } from '../src/server/device-stage';
 import { showsDeviceStage } from '../src/shared/visibility';
 
 const phone = deviceOf('pixel-10-pro'), desktop = deviceOf('window-1440');
@@ -57,7 +57,22 @@ describe('device stage camera', () => {
     expect(view.x + 0.5 * size.width * 0.8).toBeCloseTo(500);
     expect(view.y + size.height * 0.8).toBeCloseTo(576);
   });
-  test('the self-contained camera keeps the shared bounds', () => {
+  test('the camera as CSS, which the server writes, is the client\'s view on a stage of any size', () => {
+    // The CSS's own arithmetic, its container units and lengths as numbers.
+    const evaluate = (css: string, stage: { width: number; height: number }, zoom = 0): number => new Function('zoom', 'tan', 'atan2', 'min', 'clamp', 'calc',
+      `return ${css.replaceAll('100cqw', `${stage.width}`).replaceAll('100cqh', `${stage.height}`).replaceAll('px', '').replaceAll('var(--camera-zoom)', 'zoom')}`)(
+      zoom, Math.tan, Math.atan2, Math.min, (low: number, value: number, high: number) => Math.max(low, Math.min(high, value)), (value: number) => value);
+    const cameras = [undefined, { zoom: 0.8, at: [0.5, 1], on: [0.5, 0.96] }, { zoom: 'fit' }, { margin: 44 }, { zoom: 1, margin: 44, at: [0.1, 0], on: [0, 0.2] }, { zoom: 99 }] as const;
+    for (const stage of [{ width: 288, height: 360 }, { width: 960, height: 480 }, { width: 1800, height: 700 }]) for (const camera of cameras) for (const device of [phone, desktop, deviceOf('none')]) {
+      const style = cameraStyle(device, camera as never), size = device.kind === 'none' ? stage : deviceSize(device), view = cameraView(size, camera as never, stage);
+      const [, zoomCss, x, y] = style.match(/^--camera-zoom:(.*);transform:translate\((calc\(.*\)), (calc\(.*\))\) scale\(var\(--camera-zoom\)\)$/)!;
+      const zoom = evaluate(zoomCss!, stage);
+      expect(zoom).toBeCloseTo(view.zoom);
+      expect(evaluate(x!, stage, zoom)).toBeCloseTo(view.x);
+      expect(evaluate(y!, stage, zoom)).toBeCloseTo(view.y);
+    }
+  });
+  test('the camera keeps the shared bounds', () => {
     const size = { width: 100, height: 100 };
     expect(cameraView(size, { zoom: 99 }, { width: 10, height: 10 }).zoom).toBe(ZOOM_MAX);
     expect(cameraView(size, { zoom: 0 }, { width: 10, height: 10 }).zoom).toBe(ZOOM_MIN);
@@ -112,11 +127,11 @@ describe('device stage markup', () => {
     expect(html).toContain('--window-width:427px;--window-height:920px');
     expect(html).toContain('data-cutout="punch"');
     expect(html).toContain('--stage-height:500px');
-    // The placing and the camera's maths, written as is once in the page's head; each stage calls it as its last
-    // child, so the device is placed at its first paint, its zoom's label written.
-    expect(STAGE_PLACE).toMatch(/^<script>window\.placeDeviceStage = figure => \(function placeStage\(figure, view\) \{[\s\S]*\}\)\(figure, function cameraView\(/);
-    expect(html).toMatch(/<script>window\.placeDeviceStage\?\.\(document\.currentScript\.parentElement\)<\/script><\/figure>$/);
-    expect(html).not.toContain('function placeStage');
+    // The device is placed by the camera written on it, in CSS: at its first paint, with no script in the page.
+    expect(html).toMatch(/class="device-stage__device [^>]*--device-width:447px[^>]*;--camera-zoom:[^>]*;transform:translate\(/);
+    expect(html).not.toMatch(/<script>(?!window\.setClock)/);
+    // The bar's clock has the visitor's time as the bar is parsed.
+    expect(html).toContain('<span data-clock>9:30</span><script>window.setClock?.(document.currentScript.previousElementSibling)</script>');
     // The devices: material's connected group, the chosen one its value; the camera's controls.
     const group = html.match(/<m-button-group [^>]*>/)?.[0] ?? '';
     for (const attribute of ['class="device-stage__devices"', 'kind="connected"', 'selection="single"', 'required', 'value="phone"', 'aria-label="Device"']) expect(group).toContain(attribute);
@@ -162,7 +177,7 @@ describe('device stage markup', () => {
     expect(deviceStyle(none)).toBe('');
     expect(deviceSummary(none)).toBe('');
     const html = deviceStage({ content: 'dialog', title: 'Alarm sound dialog', devices: ['none', 'phone'], device: 'none' }, { markup: '<p class="drawn">A dialog</p>' });
-    expect(html).toContain('<div class="device-stage__device device-stage__device--none" data-orientation="portrait">');
+    expect(html).toContain('<div class="device-stage__device device-stage__device--none" data-orientation="portrait" style="--camera-zoom:1;');
     // The caller's markup, in a screen named for the content, with no catalog module of its own (its page has one).
     expect(html).toContain('<div class="device-stage__window device-stage__screen" role="region" aria-label="Alarm sound dialog"><p class="drawn">A dialog</p></div>');
     expect(html).toContain('<m-button-group-item value="none"');

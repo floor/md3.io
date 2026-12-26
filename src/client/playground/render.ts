@@ -108,7 +108,8 @@ const escape = (value: string) => value.replace(/[&<>"]/g, char => ({ '&': '&amp
 const tool = (kind: string, icon: string, label: string, extra = '') =>
   `<button type="button" class="playground__tool playground__tool--${kind} playground__reveal" data-icon="${icon}" aria-label="${escape(label)}"${extra}></button>`;
 
-// The block's last child: a block stays its group's first and last child (its corners).
+// The block's last child: a block stays its group's first and last child (its corners). A stage's comes right after its
+// figure: it shows before its code is parsed.
 const FIRST_FIT_CALL = '<script>window.playgroundFirstFit?.(document.currentScript.parentElement)</script>';
 /**
  * For the head of a page with playgrounds, before its body: figures the server has drawn are fitted and shown as the
@@ -152,7 +153,7 @@ export function renderPlayground(options: PlaygroundsOptions, value: PlaygroundV
     : value.codeUrl
       ? `<div class="playground__code" id="${codeId}" data-code-url="${escape(value.codeUrl)}"${value.developHref ? ` data-develop-href="${escape(value.developHref)}"` : ''} hidden>${menu}</div>`
       : '';
-  return `<div class="catalog-visual catalog-visual--${options.slug} property-stage playground${value.background === 'none' ? ' playground--no-background' : ''}${value.staged ? ' playground--staged' : ''}"${value.drawn ? ' data-playground-fitted' : ''}>${buttons}${value.figure}${view}${value.drawn ? '' : FIRST_FIT_CALL}</div>`;
+  return `<div class="catalog-visual catalog-visual--${options.slug} property-stage playground${value.background === 'none' ? ' playground--no-background' : ''}${value.staged ? ' playground--staged' : ''}"${value.drawn ? ' data-playground-fitted' : ''}>${buttons}${value.figure}${value.drawn || !value.staged ? '' : FIRST_FIT_CALL}${view}${value.drawn || value.staged ? '' : FIRST_FIT_CALL}</div>`;
 }
 
 export function renderPlaygrounds(options: PlaygroundsOptions): string {
