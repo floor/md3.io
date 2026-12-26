@@ -66,7 +66,7 @@ describe("the dialog's Overview", () => {
   });
 
   test("writes out the size it shows in each framework's code", () => {
-    const small = blocks[0]!;
+    const small = blocks.find(block => block.includes('/playground-code/dialog/property-size-small-code.'))!;
     const match = small.match(/data-code-url="\/api\/playground-code\/dialog\/([a-z0-9-]+)\.([a-f0-9]{10})\.json"/)!;
     const payload = playgroundCodePayload('dialog', match[1]!)!;
     const combined = payload.codes.map(code => code.html).join('\n');
@@ -238,7 +238,12 @@ describe('the preview is what its code says (the owner, 2026-11-30)', () => {
         if (given) {
           const options = JSON.parse(given.replaceAll('&quot;', '"').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&')) as Record<string, unknown>;
           const written = [options, { ...options, open: true }].map(config => { try { return exampleCode({ slug: own, config, handlers: [], actions: [] }).code.html; } catch { return null; } });
-          if (!written.includes(html)) wrong.push(`${slug} ${at}: its code is not what its figure is given`);
+          // In an app, whose whole code it is part of (scene-code.ts), the element has them.
+          const same = (code: string | null | undefined) => {
+            const [mine, theirs] = [html, code ?? ''].map(source => Object.entries(tagsOf(source, names[0]!)[0] ?? { none: '' }).filter(([key]) => !pageOnly(key) && !['anchor', 'for', 'open'].includes(key)).sort().join('|'));
+            return mine === theirs;
+          };
+          if (!written.includes(html) && !(html.includes('<m-scaffold') && written.some(same))) wrong.push(`${slug} ${at}: its code is not what its figure is given`);
           drawn++;
           continue;
         }

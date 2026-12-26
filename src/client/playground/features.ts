@@ -8,7 +8,7 @@ import { PLAYGROUND_CLASSES as C, SURFACE_EVENTS, type SurfaceEdit, type Surface
 import type { PlaygroundConfig, ResolvedPlaygroundConfig } from './config';
 import type { BlockMode } from './types';
 import type { PlaygroundStep } from './render';
-import { applyEdit, applySetEdit, componentMarkup} from './edit';
+import { applyEdit, applySetEdit, componentMarkup, isSceneCode } from './edit';
 import { factoryMarkup, type FactoryCode } from './factory-edit';
 import type { ElementMeta } from '../../shared/frameworks';
 import { fitFigure } from './fit';
@@ -563,7 +563,8 @@ export const withCodeView = (config: ResolvedPlaygroundConfig) => <T extends Par
     } else {
       refused = null;
     }
-    if (!shown && pre && !offer(pre) && before != null) {
+    // A surface takes its own component's edit; the scene around it, the rest.
+    if (!shown && pre && (!offer(pre) || (before != null && isSceneCode(before))) && before != null) {
       const edited = markupOf(pre, pre.textContent ?? '');
       const figure = [...block.children].find(child => child !== view && !child.classList.contains(C.CORNER));
       // Applied, the edit becomes this framework's baseline: a further edit applies only what changes then.

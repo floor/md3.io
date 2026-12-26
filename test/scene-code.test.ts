@@ -1,0 +1,63 @@
+// Every example's code is its whole scene's (the owner, 2026-12-26: "can we see the real code of the whole scene"): each
+// component its figure shows, the rules that place it, and what it does (src/server/scene-code.ts, data/scenes).
+import { describe, expect, test } from 'bun:test';
+import { readdirSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { figuresOf, playgroundCodePayload, PLAYGROUND_PAGES } from '../src/server/component-properties';
+import { isScene } from '../src/server/scene-code';
+
+const ROOT = resolve(import.meta.dir, '..'), SCENES = resolve(ROOT, 'data/scenes');
+const figures = PLAYGROUND_PAGES.flatMap(slug => figuresOf(slug).map(figure => ({ ...figure, name: `${slug} ${figure.at}` })));
+const scenes = figures.filter(({ html }) => /^<div class="/.test(html));
+const scriptOf = (html: string) => html.split('<script type="module">')[1] ?? '';
+
+describe("an example's code is its whole scene", () => {
+  test('it has every component its figure shows', () => {
+    // One a script draws is counted by the element its code writes: its figure has the scene around it.
+    const short = figures.filter(({ markup, html }) => (markup.includes('<md3-catalog-') ? isScene(markup, html) && !/^<div class="/.test(html) : isScene(markup, html, true)));
+    expect(short.map(({ name }) => name)).toEqual([]);
+    expect(scenes.length).toBeGreaterThan(120);
+  });
+
+  test('a group shown together has every one of its values', () => {
+    const empty: string[] = [];
+    for (const slug of PLAYGROUND_PAGES) {
+      const { groups } = JSON.parse(readFileSync(resolve(ROOT, `data/overview/${slug}.json`), 'utf8')) as { groups: { key: string; set?: boolean }[] };
+      for (const { key } of groups.filter(group => group.set)) {
+        const html = playgroundCodePayload(slug, `property-${key}-set-code`)?.codes.find(code => code.framework === 'html')?.html.replace(/<[^>]*>/g, '') ?? '';
+        if (/&lt;m-list&gt;\s*&lt;\/m-list&gt;/.test(html)) empty.push(`${slug} ${key}`);
+      }
+    }
+    expect(empty).toEqual([]);
+  });
+
+  test('no word of the site is in it', () => {
+    const ours = scenes.filter(({ codes }) => Object.values(codes).some(code => /property-|md3-catalog|data-playground|is-live|shadowrootmode/.test(code)));
+    expect(ours.map(({ name }) => name)).toEqual([]);
+  });
+
+  test('an app that does something has its script, and the script finds its parts', () => {
+    const wrong: string[] = [];
+    for (const { name, markup, html } of scenes) {
+      const app = /data-(?:wait|snack|tip|menu|fields)-app="[^"]*"/.exec(markup)?.[0];
+      if (app && !/^ {2}function /m.test(scriptOf(html))) wrong.push(`${name}: ${app} has no script`);
+      const page = html.split('<style>')[0]!;
+      for (const [, hook] of scriptOf(html).matchAll(/querySelector(?:All)?\('\[(data-[\w-]+)[\]="]/g)) if (!page.includes(hook!)) wrong.push(`${name}: its script looks for ${hook}`);
+      for (const [, key] of scriptOf(html).matchAll(/\bdataset\?\.(\w+)/g)) {
+        const hook = `data-${key!.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`)}`;
+        if (!page.includes(` ${hook}`)) wrong.push(`${name}: its script looks for ${hook}`);
+      }
+    }
+    // Parts only some of the scenes that share a script have, which it allows for.
+    expect(wrong.filter(text => !/data-(stays-(show|left)|fab-field)$/.test(text))).toEqual([]);
+  });
+
+  test('every script is of a scene, and starts with a function on its element', () => {
+    const all = scenes.map(({ html }) => scriptOf(html)).join('\n');
+    for (const file of readdirSync(SCENES)) {
+      const start = /^function (\w+)\(app\) \{$/m.exec(readFileSync(resolve(SCENES, file), 'utf8'))?.[1];
+      expect(start, file).toBeDefined();
+      expect(all.includes(`  ${start}(`), `${file} is of no scene`).toBe(true);
+    }
+  });
+});

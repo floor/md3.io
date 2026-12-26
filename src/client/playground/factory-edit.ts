@@ -187,7 +187,8 @@ function scanCalls(text: string): { factory: string; argument: number }[] {
     if (/[A-Za-z_$]/.test(c)) {
       const word = /^[A-Za-z_$][\w$]*/.exec(text.slice(pos))![0]!;
       const call = /^\s*\(/.exec(text.slice(pos + word.length));
-      if (call && /^create[A-Z]/.test(word)) calls.push({ factory: word, argument: pos + word.length + call[0].length });
+      // A method of the page's (document.createElement) is no factory.
+      if (call && /^create[A-Z]/.test(word) && text[pos - 1] !== '.') calls.push({ factory: word, argument: pos + word.length + call[0].length });
       pos += word.length;
       continue;
     }
@@ -261,7 +262,9 @@ export function factoryMarkup(code: string, metas: Readonly<Record<string, Eleme
     const icons = readIcons(code);
     const locals = new Set([...code.matchAll(/^const\s+([\w$]+)\s*=\s*create[A-Z]\w*\s*\(/gm)].map(match => match[1]!));
     const calls = scanCalls(code);
-    if (!calls.length) return { reason: 'no createX({ … }) call to apply' };
+    // A whole scene's code (scene-code.ts) has its markup in a template, where its factories have their places.
+    const scene = /^const [\w$]+ = html\(`((?:[^`\\]|\\.)*)`\);/m.exec(code)?.[1]?.replace(/\\([`$\\])/g, '$1');
+    if (!calls.length && scene === undefined) return { reason: 'no createX({ … }) call to apply' };
     // The markup of each call, and by the name the code gives it: a group takes its fields' into its own.
     const made: { name?: string; markup: string }[] = [];
     for (const { factory, argument } of calls) {
@@ -292,7 +295,9 @@ export function factoryMarkup(code: string, metas: Readonly<Record<string, Eleme
       if (inside.length) markup = markup.replace(/(?=<\/[\w-]+>$)/, () => inside.join('\n'));
       made.push({ name: /const\s+([\w$]+)\s*=\s*\w+\s*\($/.exec(code.slice(0, argument))?.[1], markup });
     }
-    return { calls: calls.length, markup: made.map(one => one.markup).join('\n') };
+    const markup = scene === undefined ? made.map(one => one.markup).join('\n')
+      : scene.replace(/<slot name="([^"]*)"([^>]*)><\/slot>/g, (whole, name: string) => made.find(one => one.name === name)?.markup ?? whole);
+    return { calls: calls.length, markup };
   } catch (error) {
     return { reason: error instanceof Refused ? error.message : 'a syntax error' };
   }
