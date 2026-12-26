@@ -231,9 +231,33 @@ async function checkSearch(page: Page) {
   }
 }
 
+/** A change of mode moves every colour of a device together: none of its parts fades at a pace of its own. */
+async function checkMode(page: Page) {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto(new URL('/components/app-bar/', base).href, { waitUntil: 'networkidle' });
+  for (const [name, button] of [['example', page.locator('.component-hero .playground__tool--mode')], ['site', page.locator('#theme-toggle')]] as const) {
+    const alone = await button.evaluate(async (node: HTMLElement) => {
+      const root = document.documentElement, found = new Set<string>();
+      node.click();
+      for (const start = performance.now(); performance.now() - start < 600;) {
+        await new Promise(requestAnimationFrame);
+        const roots: (Document | ShadowRoot)[] = [document];
+        for (let i = 0; i < roots.length; i++) for (const element of roots[i]!.querySelectorAll('*')) if (element.shadowRoot) roots.push(element.shadowRoot);
+        for (const animation of roots.flatMap(each => each.getAnimations())) {
+          const property = (animation as CSSTransition).transitionProperty, target = (animation.effect as KeyframeEffect).target;
+          if (/color|background|fill/.test(property ?? '') && root.contains(target?.getRootNode() instanceof ShadowRoot ? (target.getRootNode() as ShadowRoot).host : target)) found.add(`${target?.getAttribute('class')} ${property}`);
+        }
+      }
+      return [...found];
+    });
+    if (alone.length) problems.push(`The ${name}'s mode button leaves colours that change on their own: ${alone.slice(0, 5).join(', ')}`);
+  }
+  if (await page.locator('html').getAttribute('data-theme-mode') !== 'dark') problems.push('The site\'s mode button does not change its mode');
+}
+
 const browser = await chromium.launch({ headless: true });
 try {
-  await Promise.all([checkResize, checkMenus, checkScale, checkLines, checkFocus, checkFill, checkSearch].map(async check => {
+  await Promise.all([checkResize, checkMenus, checkScale, checkLines, checkFocus, checkFill, checkSearch, checkMode].map(async check => {
     const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
     const page = await context.newPage();
     page.setDefaultTimeout(10000);

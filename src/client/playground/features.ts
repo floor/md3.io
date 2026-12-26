@@ -339,7 +339,8 @@ export const withMode = (config: ResolvedPlaygroundConfig) => <T extends Parts>(
     show();
     component.emit?.('mode', { mode: block.dataset.themeMode ? mode : null });
   };
-  const onClick = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
+  const toggle = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
+  const onClick = () => { if (appearance.switch) appearance.switch(toggle); else toggle(); };
   button?.element.addEventListener('click', onClick);
   component.cleanups.push(appearance.subscribe(show), () => button?.element.removeEventListener('click', onClick));
   show();

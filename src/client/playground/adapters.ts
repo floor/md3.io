@@ -2,6 +2,8 @@
 // its appearance (theme and mode). The defaults read and write the page root's attributes (data-framework,
 // data-theme, data-theme-mode), as material's theme sheets match them; one observer serves every playground.
 
+import { inStep } from '../theme/in-step';
+
 /** The framework the code view shows, chosen once for the whole page. */
 export interface FrameworkAdapter {
   get(): string;
@@ -15,6 +17,8 @@ export interface AppearanceAdapter {
   mode(): 'light' | 'dark';
   theme(): string;
   contrast?(): string;
+  /** Runs a change of a block's mode, to animate it; by default it is immediate. */
+  switch?(change: () => void): void;
   subscribe(listener: () => void): () => void;
 }
 
@@ -54,6 +58,7 @@ export function rootAppearance(): AppearanceAdapter {
     mode: () => (root().dataset.themeMode === 'dark' ? 'dark' : 'light'),
     theme: () => root().dataset.theme ?? '',
     contrast: () => root().dataset.themeContrast ?? 'standard',
+    switch: inStep,
     subscribe: watchRoot,
   };
 }

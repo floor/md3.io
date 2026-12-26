@@ -556,7 +556,8 @@
 .property-article > .property-article__heading { padding-top: 28px; font: 500 20px/28px Roboto, system-ui, sans-serif; letter-spacing: 0; }
 /* Zoomed, the bar's top edge falls between two pixels: what scrolls under it stops short of that edge, or shows in it. */
 /* In a device stage, the stage's own status bar does. */
-.device-stage__display, .device-stage__bar { transition: background-color 200ms; }
+/* At the pace of material's app bar, whose colour it takes as the list scrolls. */
+.device-stage__display, .device-stage__bar { transition: background-color 300ms ease-in-out; }
 /* The dialog sections: drawn at 70%, so the three sizes read side by side with the page. */
 .catalog-visual--dialog.property-stage .property-surface { zoom: 0.7; }
 /* The dialog over its app (src/server/alarm-screens.ts): it fills the screen, above the app's switches and FAB, and lets

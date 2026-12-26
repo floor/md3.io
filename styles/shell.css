@@ -222,6 +222,12 @@ html[data-theme-mode] .md table {
         border-color 0.25s ease;
 }
 
+/* A change of mode fades the whole page (src/client/theme/in-step.ts), which stays in use meanwhile. */
+:root[data-mode-fading]::view-transition { pointer-events: none; }
+:root[data-mode-fading]::view-transition-group(root),
+:root[data-mode-fading]::view-transition-old(root),
+:root[data-mode-fading]::view-transition-new(root) { animation-duration: 250ms; }
+
 /* ─── Responsive: tablet ─────────────────────────────────────────── */
 
 @media (width < 1200px) {

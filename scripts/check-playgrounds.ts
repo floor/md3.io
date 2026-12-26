@@ -3,6 +3,7 @@
 // icon buttons, which show only while the pointer or keyboard focus is in the block. BASE_URL checks a running
 // server; without it the check serves the site itself.
 import { chromium, type Locator } from 'playwright';
+import { switchMode } from './panel-driver';
 
 const server = process.env.BASE_URL ? null : Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: (await import('../server')).handleRequest });
 const base = (process.env.BASE_URL ?? server!.url.href).replace(/\/$/, '');
@@ -100,10 +101,10 @@ try {
   const background = (locator: Locator) => locator.evaluate(node => getComputedStyle(node).backgroundColor);
   const before = await background(first);
   await medium.hover();
-  await medium.locator('.playground__tool--mode').click();
+  await switchMode(page, medium.locator('.playground__tool--mode'), medium);
   assert(await medium.getAttribute('data-theme-mode') === 'dark', 'the block switches to dark');
   assert(await background(medium) !== before && await background(first) === before, 'only that block changes');
-  await medium.locator('.playground__tool--mode').click();
+  await switchMode(page, medium.locator('.playground__tool--mode'), medium);
   assert(await medium.getAttribute('data-theme-mode') === null, 'and back to the page\'s mode');
 
   // The menu's: its own button opens and closes it; a choice or Escape closes it, the block keeps its height.

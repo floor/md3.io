@@ -18,6 +18,7 @@ const cardHref = (slug: string) => `/components/${slug}/`;
 import { addonSlugs, addons, isListedAddon, playgroundHref, upcomingAddons } from '../src/shared/addons';
 import { baseline, themeTokens } from '../src/server/tokens';
 import { playgroundPublic } from '../src/shared/visibility';
+import { switchMode } from './panel-driver';
 
 const server = process.env.BASE_URL ? null : Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: (await import('../server')).handleRequest });
 const base = (process.env.BASE_URL ?? server!.url.href).replace(/\/$/, '');
@@ -433,7 +434,7 @@ try {
   const filled = () => page.locator('.catalog-visual--button m-button:not([variant])').first().evaluate(element => getComputedStyle(element.shadowRoot!.querySelector('button')!).backgroundColor);
   const rgb = (hex: string) => `rgb(${hex.slice(1).match(/../g)!.map(part => parseInt(part, 16)).join(', ')})`;
   const setMode = async (mode: 'light' | 'dark') => {
-    if (await page.locator('html').getAttribute('data-theme-mode') !== mode) await page.locator('#theme-toggle').click();
+    if (await page.locator('html').getAttribute('data-theme-mode') !== mode) await switchMode(page, page.locator('#theme-toggle'));
     // The button's colour transitions to the new mode.
     await page.locator('.catalog-visual--button m-button').first().evaluate(element => Promise.all(element.shadowRoot!.getAnimations().map(animation => animation.finished.catch(() => undefined))));
   };
