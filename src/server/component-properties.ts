@@ -38,6 +38,7 @@ import { messageApp, noteApp } from './message-screens';
 import { PHOTO_TOOLBAR, SNACKBAR_APPS } from './snackbar-screens';
 import { MENU_APPS } from './menu-screens';
 import { FORMATTING, TOOLTIP_APPS, TRACKS } from './tooltip-screens';
+import { FIELDS_APPS } from './scroll-screens';
 import { WAIT_APPS } from './wait-screens';
 import { SEARCH_APPS, searchApp } from './search-screens';
 import { existsSync, readFileSync } from 'node:fs';
@@ -665,14 +666,14 @@ ${scaffoldCode(title, downloadsBar, ['choice.element', '...Object.values(lists).
   // The component in a card, its task: a form to fill, a wait to follow.
   'in-card': (slug, settings) => {
     const card = settings.card as { headline: string; subhead: string; actions: [string, string][] };
-    // `units: 'temperature'`: a temperature then its unit (°C, °F), converted when the unit changes (catalog/scroll-fields.ts).
-    const units = settings.units === 'temperature' ? ' data-scroll-temperature' : '';
-    const items = settings.elements ? elementsOf(slug, settings) : null, one = items ? null : elementOf(slug, { ...settings, card: undefined, units: undefined });
+    const items = settings.elements ? elementsOf(slug, settings) : null, one = items ? null : elementOf(slug, { ...settings, card: undefined });
     return { ...(items ? { items } : { config: one!.config }), markup: `<div class="property-card property-card--form"${items ? ' data-playground-set' : ''}>${m('card', { variant: 'elevated', headline: card.headline, subhead: card.subhead },
-      `<div class="property-form property-form--${slug}"${units}>${items ? items.map(item => item.markup).join('') : one!.markup}</div>` + card.actions.map(([variant, text]) => m('button', { slot: 'actions', variant }, text)).join(''))}</div>` };
+      `<div class="property-form property-form--${slug}">${items ? items.map(item => item.markup).join('') : one!.markup}</div>` + card.actions.map(([variant, text]) => m('button', { slot: 'actions', variant }, text)).join(''))}</div>` };
   },
   // An app that waits, then has its result (wait-screens.ts): the indicator is in it, its code alone in the block's.
   'wait-app': (slug, { app, ...settings }) => { const { markup, config } = elementOf(slug, settings); return { config, markup: WAIT_APPS[app as keyof typeof WAIT_APPS](markup) }; },
+  // Scroll fields in the app they set (scroll-screens.ts).
+  'fields-app': (slug, { app, inStage: _, ...settings }) => { const items = elementsOf(slug, settings); return { items, markup: FIELDS_APPS[app as keyof typeof FIELDS_APPS](items.map(item => item.markup)) }; },
   // A search bar.
   'search-bar': (slug, settings) => { const { markup, config } = searchElement(slug, settings); return { config, markup: `<div class="property-search">${markup}</div>` }; },
   // An app with its search over its list (search-screens.ts).

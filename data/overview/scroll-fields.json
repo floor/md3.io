@@ -3,24 +3,10 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "name": "thermostat's temperature",
+    "name": "heating's temperature",
     "content": {
-      "template": "in-card",
-      "units": "temperature",
-      "card": {
-        "headline": "Living room",
-        "subhead": "Heating until 22:00",
-        "actions": [
-          [
-            "text",
-            "Cancel"
-          ],
-          [
-            "filled",
-            "Set"
-          ]
-        ]
-      },
+      "template": "fields-app",
+      "app": "home",
       "elements": [
         {
           "id": "temperature",
@@ -41,7 +27,7 @@
             28
           ],
           "value": 21,
-          "size": "small"
+          "sizing": "fill"
         },
         {
           "id": "unit",
@@ -51,17 +37,39 @@
             "°F"
           ],
           "value": "°C",
-          "size": "small"
+          "sizing": "fill"
         }
       ]
+    },
+    "stage": {
+      "devices": [
+        "phone"
+      ],
+      "device": "phone",
+      "still": true,
+      "cameras": {
+        "phone": {
+          "zoom": 1,
+          "margin": 40,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.1
+          ]
+        }
+      }
     }
   },
   "glance": {
     "label": "glance",
     "background": "none",
-    "name": "glass of water",
+    "name": "water's amount",
     "content": {
-      "template": "element-row",
+      "template": "fields-app",
+      "app": "water",
       "elements": [
         {
           "id": "amount",
@@ -89,6 +97,7 @@
             1000
           ],
           "value": 250,
+          "sizing": "fill",
           "size": "medium"
         },
         {
@@ -99,9 +108,46 @@
             "oz"
           ],
           "value": "ml",
-          "size": "small"
+          "sizing": "fill"
         }
       ]
+    },
+    "stage": {
+      "devices": [
+        "phone",
+        "tablet"
+      ],
+      "device": "phone",
+      "height": 360,
+      "cameras": {
+        "phone": {
+          "zoom": 1,
+          "margin": 20,
+          "at": [
+            0.5,
+            1
+          ],
+          "on": [
+            0.5,
+            0.93
+          ]
+        },
+        "tablet": {
+          "zoom": 1,
+          "margin": 20,
+          "at": [
+            0.5,
+            1
+          ],
+          "on": [
+            0.5,
+            0.93
+          ]
+        }
+      },
+      "models": {
+        "tablet": "ipad-mini"
+      }
     }
   },
   "groups": [
@@ -943,56 +989,92 @@
           "label": "inline",
           "name": "Inline",
           "content": {
-            "template": "in-card",
-            "card": {
-              "headline": "Manual exposure",
-              "subhead": "Camera",
-              "actions": [
-                [
-                  "text",
-                  "Reset"
-                ]
-              ]
-            },
+            "template": "fields-app",
+            "app": "camera",
             "elements": [
               {
                 "id": "iso",
                 "values": [
+                  50,
                   100,
                   200,
                   400,
                   800
                 ],
                 "value": 400,
-                "size": "medium",
-                "ariaLabel": "ISO"
+                "label": "ISO",
+                "labelPosition": "bottom",
+                "labelAlign": "center",
+                "sizing": "fill"
               },
               {
                 "id": "shutter",
                 "values": [
-                  "1/60",
-                  "1/125",
-                  "1/250",
-                  "1/500"
+                  30,
+                  60,
+                  125,
+                  250,
+                  500
                 ],
-                "value": "1/250",
-                "size": "medium",
-                "ariaLabel": "Shutter"
+                "value": 250,
+                "label": "Shutter, 1/s",
+                "labelPosition": "bottom",
+                "labelAlign": "center",
+                "sizing": "fill"
               },
               {
                 "id": "aperture",
                 "values": [
-                  "f/2",
-                  "f/2.8",
-                  "f/4",
-                  "f/5.6",
-                  "f/8"
+                  2,
+                  2.8,
+                  4,
+                  5.6,
+                  8
                 ],
-                "value": "f/4",
-                "size": "small",
-                "ariaLabel": "Aperture"
+                "value": 4,
+                "label": "Aperture, f/",
+                "labelPosition": "bottom",
+                "labelAlign": "center",
+                "sizing": "fill"
               }
             ]
+          },
+          "stage": {
+            "devices": [
+              "phone",
+              "tablet"
+            ],
+            "device": "phone",
+            "height": 560,
+            "cameras": {
+              "phone": {
+                "zoom": 0.8,
+                "margin": 20,
+                "at": [
+                  0.5,
+                  1
+                ],
+                "on": [
+                  0.5,
+                  0.93
+                ]
+              },
+              "tablet": {
+                "zoom": 0.6,
+                "margin": 20,
+                "at": [
+                  0.5,
+                  1
+                ],
+                "on": [
+                  0.5,
+                  0.93
+                ]
+              }
+            },
+            "models": {
+              "tablet": "ipad-mini"
+            }
           }
         }
       ]
