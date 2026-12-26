@@ -28,10 +28,19 @@
   --playground-code-size: 13px;
   /* How far the buttons sit from the block's edges (the owner, 2026-11-28: on the edge). */
   --playground-edge: 6px;
-  /* The buttons' size (the owner, 2026-11-28: slightly smaller than material's smallest, 32px). */
-  --playground-button-size: 28px; }
-.playground :is(.playground__tool, .playground__copy).mtrl-icon-button { width: var(--playground-button-size); height: var(--playground-button-size); min-width: 0; min-height: 0; padding: 0; }
-.playground :is(.playground__tool, .playground__copy).mtrl-icon-button :is(.mtrl-icon, svg) { width: calc(var(--playground-button-size) * 0.64); height: calc(var(--playground-button-size) * 0.64); }
+  /* The buttons and their toolbar are material's own, zoomed whole (the owner, 2026-12-26): its 40px button is 28px
+     (the owner, 2026-11-28: slightly smaller than material's smallest, 32px). */
+  --playground-zoom: 0.7;
+  --playground-button-size: calc(40px * var(--playground-zoom)); }
+/* Under a finger, nearer their own size. */
+@media (hover: none) { .playground { --playground-zoom: 0.85; } }
+/* Not a button that opens a menu: material places a menu by its button's zoom, though the menu itself is on the page and
+   not zoomed (floor/material#2298). It is material's smallest, 32px, until that is fixed there. */
+.playground__corner > :is(.playground__tool:not(.playground__tool--control), .mtrl-toolbar), .playground__code > .playground__copy { zoom: var(--playground-zoom); }
+/* The toolbar's buttons alone show, with no shadow (features.ts) and no container (the owner, 2026-12-26). */
+.playground .mtrl-toolbar { --mtrl-toolbar-container: transparent; }
+/* The site's reset strips paddings: material's own again. */
+.playground .mtrl-toolbar__bar { padding: revert-layer; }
 .playground > [hidden] { display: none !important; }
 /* The number beside the value. */
 .playground .property-value { grid-template-columns: 6em auto; align-items: center; justify-items: start; gap: 16px; }
@@ -73,25 +82,20 @@
    buttons' 48px targets, past its edge, made it scroll by 4px (the owner, 2026-11-30). */
 .catalog-visual.property-stage.playground { overflow: visible; justify-content: safe center; }
 .catalog-visual.property-stage.playground[data-playground-wide] { overflow: auto hidden; }
-/* An option's button is a filled toggle: material colours its icon, on and off. */
-.playground .playground__tool:not(.playground__tool--option) { color: var(--mtrl-sys-color-on-surface-variant); }
 /* It stays round when on, as the block's other buttons (the owner, 2026-12-04): material's selected shape token. */
 .playground .playground__tool--option { --mtrl-icon-button-shape-selected: var(--mtrl-sys-shape-corner-full, 9999px); }
 .playground .playground__tool .mtrl-icon { position: relative; z-index: 1; }
-/* Disabled (the open button while its component is open): material's 38%. */
-.playground .playground__tool:disabled { opacity: 0.38; }
 /* They show when the pointer enters the block or keyboard focus reaches it; a click leaves focus on a button,
    which is not keyboard focus, so they still go when the pointer leaves. A touch screen keeps them shown. */
 @media (hover: hover) {
   .playground .playground__reveal, .playground .playground__reveal:disabled { opacity: 0; transition: opacity 150ms linear; }
   .playground:is(:hover, :has(:focus-visible), [data-playground-menu]) .playground__reveal { opacity: 1; }
-  .playground:is(:hover, :has(:focus-visible), [data-playground-menu]) .playground__reveal:disabled { opacity: 0.38; }
 }
 @media (hover: hover) and (prefers-reduced-motion: reduce) { .playground .playground__reveal { transition: none; } }
 
 /* ─── Code view: the code in the value's place, filling the block, in the site's mode ───── */
 .playground.playground--code { overflow: hidden; }
-.playground.playground--code > :not(.playground__corner, .playground__code), .playground.playground--code .playground__corner > :is(.playground__tool--open, .playground__tool--mode, .playground__tool--option, .playground__tool--settings) { display: none; }
+.playground.playground--code > :not(.playground__corner, .playground__code), .playground.playground--code .playground__corner > :is(.playground__tool--open, .playground__tool--mode, .playground__tool--option, .mtrl-toolbar) { display: none; }
 .playground > .playground__code { position: absolute; inset: 0; display: flex; border-radius: inherit; }
 /* One pre per framework; the block shows the site's (features.ts). Long lines wrap: nothing runs off. */
 .playground__code > .playground__source { flex: 1; min-width: 0; height: 100%; box-sizing: border-box; margin: 0; overflow-y: auto; overflow-x: hidden;
@@ -100,14 +104,13 @@
 .playground__code > .playground__source code { white-space: inherit; font-size: inherit !important; }
 .playground__code > .playground__status-message { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; padding: 44px 16px 16px; border-radius: inherit; background: var(--bg-code); color: var(--mtrl-sys-color-on-surface-variant); font-size: 13px; line-height: 1.5; }
 .playground__code > .playground__status-message--error { color: var(--mtrl-sys-color-error, #b3261e); }
-.playground__code > .playground__copy.mtrl-icon-button { position: absolute; top: var(--playground-edge); right: calc(var(--playground-edge) + var(--playground-button-size) + 4px); z-index: 2; }
+.playground__code > .playground__copy.mtrl-icon-button { position: absolute; top: calc(var(--playground-edge) / var(--playground-zoom)); inset-inline-end: calc((var(--playground-edge) + var(--playground-button-size) + 4px) / var(--playground-zoom)); z-index: 2; }
 /* The copy's acknowledgement: a check in the success colour (a page sets --playground-success), a cross in the error colour. */
 .playground__copy[data-state="copied"], .playground__copy[data-state="copied"] .mtrl-icon { color: var(--playground-success, #1b873f); }
 .playground__copy[data-state="failed"], .playground__copy[data-state="failed"] .mtrl-icon { color: var(--mtrl-sys-color-error, #b3261e); }
 .playground__copy[data-state] svg { fill: currentColor; }
 /* At the code's start, away from copy and close (the owner, 2026-11-29). */
-.playground__code > .playground__tool--framework { position: absolute; top: var(--playground-edge); inset-inline-start: var(--playground-edge); z-index: 2; }
-.playground__code > .playground__tool--framework svg { width: 20px; height: 20px; }
+.playground__code > .playground__tool--framework { position: absolute; top: calc(var(--playground-edge) - 2px); inset-inline-start: calc(var(--playground-edge) - 2px); z-index: 2; }
 
 /* ─── The framework menu (features.ts): material's dense menu, logo and name ──────────── */
 /* A page's reset (* { padding: 0; margin: 0 }) would win over material's layered styles: its own values again. */

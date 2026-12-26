@@ -2,6 +2,7 @@ import type { BaseComponent, ElementComponent } from 'material/core/compose';
 import createButton from 'material/components/button';
 import createIconButton from 'material/components/icon-button';
 import createMenu from 'material/components/menu';
+import createToolbar from 'material/components/toolbar';
 import createTooltip from 'material/components/tooltip';
 import { PLAYGROUND_CLASSES as C, SURFACE_EVENTS, type SurfaceEdit, type SurfaceState } from './constants';
 import type { PlaygroundConfig, ResolvedPlaygroundConfig } from './config';
@@ -35,8 +36,11 @@ export const withAdoptedElement = (config: PlaygroundConfig) => <T extends BaseC
  * The block's icon buttons, made material's standard icon buttons from the server's placeholders
  * (<button class="playground__tool …" data-icon>): the open button at the top left, the code at the top right,
  * the mode at the bottom left. The open button starts off when the server says so (its value shows open).
+ * Over a figure that fills the block (a device stage, with settings), they float: the code's button is tonal, as the
+ * open button, and the mode's and the settings' are in material's floating toolbar.
  */
 export const withTools = (config: ResolvedPlaygroundConfig) => <T extends Parts>(component: T): T => {
+  const floats = component.element.querySelector(`:scope > .${C.CORNER} > .${C.SETTINGS}`) !== null;
   for (const placeholder of component.element.querySelectorAll<HTMLButtonElement>(`:scope > .${C.CORNER} > button.${C.TOOL}`)) {
     const kind = placeholder.classList.contains(C.OPEN) ? 'open' : placeholder.classList.contains(C.CODE) ? 'code' : placeholder.classList.contains(C.TURN) ? 'turn'
       : placeholder.classList.contains(C.OPTION) ? 'option' : placeholder.classList.contains(C.SETTINGS) ? 'settings' : 'mode';
@@ -44,7 +48,9 @@ export const withTools = (config: ResolvedPlaygroundConfig) => <T extends Parts>
       icon: config.icons[placeholder.dataset.icon ?? ''] ?? '', ariaLabel: placeholder.getAttribute('aria-label') ?? '',
       // The open button is the block's main action: tonal (the owner, 2026-11-28); an option's, filled, so on and
       // off read apart on any stage (M3's filled toggle: primary when on); the others standard.
-      variant: kind === 'open' ? 'tonal' : kind === 'option' ? 'filled' : 'standard', size: config.buttonSize, toggle: kind === 'code' || kind === 'turn' || kind === 'option', class: placeholder.className, disabled: placeholder.disabled,
+      variant: kind === 'open' || (kind === 'code' && floats) ? 'tonal' : kind === 'option' ? 'filled' : 'standard', size: config.buttonSize,
+      // The settings' button is on while they are open: withSettings says when, not a press.
+      toggle: kind === 'turn' || kind === 'option' || kind === 'settings', toggleOnClick: kind !== 'settings', class: placeholder.className, disabled: placeholder.disabled,
     });
     for (const name of ['aria-controls', 'aria-expanded', 'aria-pressed', 'data-playground-steps', 'data-playground-option', 'data-playground-target']) {
       const value = placeholder.getAttribute(name);
@@ -54,6 +60,12 @@ export const withTools = (config: ResolvedPlaygroundConfig) => <T extends Parts>
     // A block has several option buttons: withOptions finds them by their class.
     if (kind !== 'option') component.tools[kind] = button;
     component.cleanups.push(() => button.destroy());
+  }
+  const corner = component.tools.settings?.element.parentElement;
+  if (corner) {
+    const toolbar = createToolbar({ variant: 'floating', orientation: 'vertical', elevated: false, ariaLabel: 'Playground', class: C.REVEAL, items: [...corner.children] as HTMLElement[] });
+    corner.append(toolbar.element);
+    component.cleanups.push(() => toolbar.destroy());
   }
   return component;
 };
@@ -108,17 +120,18 @@ export const withOptions = <T extends Parts>(component: T): T => {
  */
 export const withSettings = <T extends Parts>(component: T): T => {
   const block = component.element;
-  const button = component.tools.settings?.element;
+  const tool = component.tools.settings;
+  const button = tool?.element;
   const panel = block.querySelector<HTMLElement>(`[${C.SETTINGS_PANEL}]`);
   const content = panel?.firstElementChild as HTMLElement | null | undefined;
-  if (!button || !panel || !content) return component;
+  if (!tool || !button || !panel || !content) return component;
   panel.id ||= `playground-settings-${++settingsPanels}`;
   button.setAttribute('aria-controls', panel.id);
   const show = (open: boolean) => {
     block.classList.toggle(C.IS_SETTINGS, open);
     panel.inert = !open;
     button.setAttribute('aria-expanded', String(open));
-    button.setAttribute('aria-label', open ? 'Hide the settings' : 'Show the settings');
+    if (open) tool.select(); else tool.deselect();
   };
   const onClick = () => show(!block.classList.contains(C.IS_SETTINGS));
   // Escape in the settings folds them, focus back on their button; a menu open over them takes its own Escape first.
@@ -636,7 +649,7 @@ export const withFrameworkMenu = (config: ResolvedPlaygroundConfig) => <T extend
     .map(logo => [logo.dataset.framework!, { label: logo.dataset.label!, svg: logo.innerHTML
       || document.querySelector(`.${C.FRAMEWORKS} > [data-framework="${logo.dataset.framework}"]:not(:empty)`)?.innerHTML || '' }]));
   const current = () => (logos.has(framework.get()) ? framework.get() : [...logos.keys()][0] ?? '');
-  const button = createIconButton({ icon: logos.get(current())?.svg ?? '', ariaLabel: 'Framework', variant: 'standard', size: config.buttonSize, class: placeholder.className });
+  const button = createIconButton({ icon: logos.get(current())?.svg ?? '', ariaLabel: 'Framework', variant: 'standard', size: config.menuButtonSize, class: placeholder.className });
   button.element.setAttribute('aria-haspopup', 'menu');
   placeholder.replaceWith(button.element);
   const menu = createMenu({ opener: button.element, class: 'playground__framework-menu', items: [...logos].map(([id, { label, svg }]) => ({ id, text: label, icon: svg })), position: 'bottom-start', dense: true } as never);
