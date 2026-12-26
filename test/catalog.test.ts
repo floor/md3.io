@@ -43,6 +43,14 @@ describe('the components overview', () => {
     expect(cards.find(card => card.includes('>Scaffold</a>'))).toContain('href="/core/layout/scaffold/"');
     for (const card of cards) expect(card.split('</a>')[0]).not.toContain('↗');
   });
+  test("the Components drawer leaves the scaffold to Core's", async () => {
+    const drawn = (html: string) => [...html.matchAll(/class="mtrl-drawer__item[^"]*"/g)].length;
+    const listed = (html: string) => /data-id="\/core\/layout\/scaffold\/"/.test(html);
+    const components = await get('/components/menu/'), core = await get('/core/layout/scaffold/');
+    expect(drawn(components)).toBeGreaterThan(20);
+    expect(listed(components)).toBe(false);
+    expect(listed(core)).toBe(true);
+  });
   test("the overlay cards' configs are the playground's initial ones", () => {
     const written = { dialog: dialogDefaults, menu: menuDefaults, snackbar: snackbarDefaults, tooltip: tooltipDefaults, timepicker: timepickerDefaults };
     for (const [slug, config] of Object.entries(written)) {
