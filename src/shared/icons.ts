@@ -12,6 +12,8 @@ import arrowBack from '../../icons/arrow_back.svg' with { type: 'text' };
 import arrowForward from '../../icons/arrow_forward.svg' with { type: 'text' };
 import bookmark from '../../icons/bookmark.svg' with { type: 'text' };
 import brush from '../../icons/brush.svg' with { type: 'text' };
+import batteryFull from '../../icons/battery_full.svg' with { type: 'text' };
+import storage from '../../icons/storage.svg' with { type: 'text' };
 import call from '../../icons/call.svg' with { type: 'text' };
 import callEnd from '../../icons/call_end.svg' with { type: 'text' };
 import check from '../../icons/check.svg' with { type: 'text' };
@@ -245,6 +247,8 @@ export const symbols = {
   archive: trim(archive),
   arrowBack: trim(arrowBack),
   arrowForward: trim(arrowForward),
+  batteryFull: trim(batteryFull),
+  storage: trim(storage),
   call: trim(call),
   callEnd: trim(callEnd),
   delete: trim(deleteIcon),
@@ -423,6 +427,8 @@ const files: Record<keyof typeof symbols, string> = {
   archive: 'archive',
   arrowBack: 'arrow_back',
   arrowForward: 'arrow_forward',
+  batteryFull: 'battery_full',
+  storage: 'storage',
   call: 'call',
   callEnd: 'call_end',
   delete: 'delete',

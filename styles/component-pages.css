@@ -46,7 +46,7 @@
   /* The snackbar's, the bottom of its phone, and the carousel's, the top: its photos and their button (the owner, 2026-12-26). */
   .property-note__body:has(> .property-note__figure > .playground-group > .playground--staged :is(.property-app--snack, .property-app--carousel, .property-app--wait, .property-app--menu, .property-app--tips, .property-app--fields, .property-app--places)) { grid-auto-rows: minmax(360px, auto); }
   /* The list's tasks, large enough to check. */
-  .property-note__body:has(> .property-note__figure > .playground-group .property-tasks) { grid-auto-rows: minmax(440px, auto); }
+  .property-note__body:has(> .property-note__figure > .playground-group [data-tasks]) { grid-auto-rows: minmax(440px, auto); }
   /* The segmented button's data usage: its amount and the apps below the period's choice. */
   .property-note__body:has(> .property-note__figure .property-app--usage) { grid-auto-rows: minmax(420px, auto); }
   .property-note__figure:has(> .playground-group) > figcaption { position: absolute; top: 100%; inset-inline-start: 0; inset-inline-end: 0; }
@@ -423,8 +423,6 @@
 .property-app--barred [slot="main"], .property-app__scroller { height: 100%; }
 .property-app__scroller { overflow-y: auto; }
 .property-app__scroller > m-list { box-sizing: border-box; padding: 8px 16px 24px; }
-/* A list of tiles keeps the screen's margins. */
-.property-app[data-chat-app] m-list[variant="segmented"] { box-sizing: border-box; padding: 0 16px 16px; }
 .device-stage__display:has(.property-app--barred.is-scrolled), .device-stage__display:has(.property-app--barred.is-scrolled) > .device-stage__bar { background: var(--mtrl-sys-color-surface-container); }
 .property-app--bar { display: flex; flex-direction: column; }
 .property-app--bar > m-list { flex: 1; min-height: 0; overflow: hidden; }
@@ -503,14 +501,9 @@
 /* Badges: a single destination per value; the glance bar alone, centred. */
 .property-badge-item .property-screen--wide { width: 112px; }
 .property-badge-glance { display: grid; place-items: center; padding: 48px 16px; }
-/* Lists: each list at a phone's width; the glance, a task list on its own surface. */
+/* Lists: each list at a phone's width. */
 .property-list { width: 360px; max-width: 100%; }
-.property-tasks { width: 380px; max-width: 100%; box-sizing: border-box; padding: 24px 16px; border-radius: 28px; background: var(--mtrl-sys-color-surface); }
-.property-tasks h3, .md .property-tasks h3 { margin-block: 0 4px; margin-inline: 16px 0; font-size: 28px; font-weight: 400; }
-.property-tasks p[role="status"], .md .property-tasks p[role="status"] { margin-block: 0 16px; margin-inline: 16px 0; font-size: 14px; line-height: 20px; color: var(--mtrl-sys-color-on-surface-variant); }
 .catalog-visual--list.property-note__stage { height: auto; min-height: 0; padding: 32px 16px; display: grid; place-items: center; }
-.property-tasks { width: 420px; }
-.property-tasks m-list { width: 100%; }
 /* What scrolls under an app bar: a library's rounded rows; an article, its photos edge to edge and its text in a
    readable column on a wide screen. */
 .property-article { padding-bottom: 48px; font: 400 16px/26px Roboto, system-ui, sans-serif; letter-spacing: .2px; color: var(--mtrl-sys-color-on-surface); }

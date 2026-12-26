@@ -1,4 +1,4 @@
-// The list page's task list: material's list, each row with a checkbox of its own at its end, named after its task. The
+// The list page's task list, in a card: material's list, each row with a checkbox of its own at its end, named after its task. The
 // rows are for reading: the list does not see an <m-checkbox> of its rows, to check it with a press on the row. How many
 // are done is counted under the title (src/client/catalog/list.ts).
 import { m } from '../shared/markup';
@@ -27,5 +27,5 @@ ${tasks.map(({ id, headline, supportingText, icon, done }) => `    { id: '${id}'
 document.body.append(tasks.element);
 `;
   return { list, vanilla, frameworks: treeCodes(list),
-    markup: `<div class="property-tasks"><h3>${title}</h3><p role="status" data-tasks-done>${tasks.filter(task => task.done).length} of ${tasks.length} done</p>${list}</div>` };
+    markup: `<div class="property-card property-card--form" data-tasks>${m('card', { variant: 'elevated', headline: title }, `<span slot="subhead" role="status" data-tasks-done>${tasks.filter(task => task.done).length} of ${tasks.length} done</span>${list}`)}</div>` };
 }

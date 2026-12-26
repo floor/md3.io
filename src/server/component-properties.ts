@@ -32,8 +32,9 @@ import { PICKER_APPS } from './picker-screens';
 import { appBar as smallBar, appScreen } from './app-screen';
 import { MODELS, modelFor } from '../shared/device-stage';
 import { newsApp } from './badge-screens';
-import { badgedApp, chatsApp, type Chat } from './chat-screens';
+import { badgedApp, type Chat } from './chat-screens';
 import { taskList, type Task } from './task-screens';
+import { phoneSettings } from './settings-screens';
 import { authoredHtml } from './authored-html';
 import { albumApp, composeApp, filesApp, notesApp, notesMenuApp, tripApp } from './fab-screens';
 import { messageApp, noteApp } from './message-screens';
@@ -511,7 +512,7 @@ showAll.on('click', () => {
     });
   },
   // An app's list, filling its screen.
-  'chats-app': (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: chatsApp(markup) }; },
+  'phone-settings': () => phoneSettings(),
   // Tasks to tick (src/client/catalog/list.ts).
   // Its codes are its own tree's: a control in a row is an element, which no option holds.
   tasks: (_, settings) => { const { list, vanilla, frameworks, markup } = taskList(String(settings.title), settings.items as Task[]); return { markup, vanilla, html: authoredHtml(list), frameworks: { ...frameworks, vanilla } }; },

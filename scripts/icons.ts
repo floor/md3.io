@@ -100,6 +100,9 @@ const names = [
   'archive',
   'arrow_back',
   'arrow_forward',
+  // A phone's settings, in the lists' header.
+  'battery_full',
+  'storage',
   'call',
   'call_end',
   'delete',
