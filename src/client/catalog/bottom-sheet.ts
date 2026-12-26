@@ -69,7 +69,8 @@ const pickPlaces = (visual: Element): (() => void) | void => {
       for (const one of markers) one.setAttribute('aria-pressed', String(one === marker));
       sheet.innerHTML = placeSheet(place, localCatalogPhotoUrl);
       sheet.setAttribute('headline', place.name);
-      appear(...sheet.children);
+      // Closed, it comes with the sheet.
+      if (sheet.hasAttribute('open')) appear(...sheet.children);
       center(marker);
     }
     if (!sheet.hasAttribute('open')) sheet.show?.();
