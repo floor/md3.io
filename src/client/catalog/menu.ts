@@ -9,11 +9,10 @@ import createButton from 'material/components/button';
 import createIconButton from 'material/components/icon-button';
 import createMenu, { type MenuConfig } from 'material/components/menu';
 import createSplitButton from 'material/components/split-button';
-import createFab from 'material/components/fab';
-import 'material/elements/css/fab';
 import 'material/elements/css/split-button';
 import { menuDefaults } from './defaults';
-import { localCatalogPicture } from './photo';
+import { runMenuApp } from './menu-app';
+import { declared, menuOver } from './menu-over';
 import { figure, surface } from './surface';
 import { SETTLE_STYLES, surfaceKit } from '../playground/surface';
 import { registerStyles } from 'material/elements';
@@ -22,30 +21,13 @@ import { registerStyles } from 'material/elements';
 // for the menu's fixed position), the surface as tall as the menu.
 registerStyles({
   'catalog-menu': '.catalog-menu{position:relative;transform:translateZ(0);min-height:248px;min-width:240px;display:flex;flex-direction:column;align-items:flex-start}'
-    + '.catalog-menu--fab{width:600px;max-width:100%;height:312px;padding:24px 24px 0;box-sizing:border-box;background:var(--mtrl-sys-color-surface);border:8px solid color-mix(in srgb,var(--mtrl-sys-color-outline) 70%,transparent);border-top:0;border-left:0;border-radius:0 0 40px 0;overflow:hidden}'
-    + '.catalog-menu__page p{margin:0;font:16px/24px Roboto,sans-serif;color:var(--mtrl-sys-color-on-surface)}.catalog-menu__page mark{background:var(--mtrl-sys-color-secondary-container);color:inherit;border-radius:4px}'
-    + '.catalog-menu--fab>.mtrl-fab{position:absolute;right:24px;bottom:32px}'
     + '.catalog-menu--format{min-height:560px;min-width:620px}.catalog-menu--split{min-height:300px}'
-    + '.catalog-menu--photo{min-height:464px;width:360px}.catalog-menu--icon,.catalog-menu--split{align-items:flex-end;min-width:260px}'
-    + '.catalog-menu__photo{width:360px;border-radius:28px;overflow:hidden;background:var(--mtrl-sys-color-surface)}'
-    + '.catalog-menu__photo img{display:block;width:100%;height:180px;object-fit:cover}'
-    + '.catalog-menu__bar{display:flex;align-items:center;justify-content:space-between;padding:12px 8px 12px 20px;font:14px/20px Roboto,sans-serif;color:var(--mtrl-sys-color-on-surface)}'
-    + '.catalog-menu__bar>span{display:grid}.catalog-menu__bar span span{font-size:13px;color:var(--mtrl-sys-color-on-surface-variant)}',
+    + '.catalog-menu--icon,.catalog-menu--split{align-items:flex-end;min-width:260px}'
+    // Over an app (menu-over.ts): the whole screen, where only the menu takes presses.
+    + '.catalog-menu-over{position:absolute;inset:0;pointer-events:none}.catalog-menu-over>.mtrl-menu--visible{pointer-events:auto}',
 });
 
 import type { Entries, Item, MenuScene } from '../../shared/content/menu-properties';
-
-// The items declared in edited code, as <m-menu> reads them; an icon comes from the item it was (by its value).
-const declared = (parent: Element, was: Entries): Entries => [...parent.children].filter(child => child.localName === 'm-menu-item').map(child => {
-  if (child.hasAttribute('divider')) return { type: 'divider' };
-  if (child.hasAttribute('gap')) return { type: 'gap' };
-  const text = [...child.childNodes].filter(node => !(node instanceof Element)).map(node => node.textContent).join('').trim();
-  const id = child.getAttribute('value') ?? text;
-  const before = was.find(entry => 'id' in entry && entry.id === id) as Item | undefined;
-  const submenu = declared(child, (before?.submenu ?? []) as Entries);
-  return { id, text, icon: before?.icon, shortcut: child.getAttribute('shortcut') ?? undefined, supportingText: child.getAttribute('supporting-text') ?? undefined,
-    disabled: child.hasAttribute('disabled'), ...(submenu.length ? { hasSubmenu: true, submenu } : {}) };
-}) as Entries;
 
 // A figure, from its code's options (the menu's, and its trigger's; or the split button's, whose menu it is) and its scene.
 const openMenu = (options: Record<string, unknown>, { kind = 'button', selected, submenu }: MenuScene) => {
@@ -57,28 +39,14 @@ const openMenu = (options: Record<string, unknown>, { kind = 'button', selected,
   const { component, ...control } = triggerOptions ?? {};
   let opener: HTMLElement;
   let destroyTrigger: () => void;
-  if (kind === 'fab') {
-    const fab = createFab(control as never);
-    const page = document.createElement('div');
-    page.className = 'catalog-menu__page';
-    page.innerHTML = '<p>The harbour was quiet that morning. Boats knocked gently against the pier, and the gulls waited on the posts for the first nets to come in. <mark>Mara had walked down before sunrise to see the light change over the water</mark>, a habit she had kept since the summer her grandfather taught her to row. She sat on the stone steps, coat buttoned to the chin, and watched the town wake behind her one window at a time.</p>';
-    host.append(page, fab.element);
-    opener = fab.element;
-    destroyTrigger = () => fab.destroy();
-  } else if (kind === 'split') {
+  if (kind === 'split') {
     const split = createSplitButton(rest as never);
     host.append(split.element);
     opener = split.trailingElement;
     destroyTrigger = () => split.destroy();
   } else {
     const trigger = component === 'icon-button' ? createIconButton(control as never) : createButton(control as never);
-    if (kind === 'photo') {
-      const card = document.createElement('div');
-      card.className = 'catalog-menu__photo';
-      card.innerHTML = `${localCatalogPicture('https://picsum.photos/id/1036/720/480', { width: 360, height: 240, alt: 'Tents beside a stone wall in a snowy valley' })}<div class="catalog-menu__bar"><span><strong>Base camp</strong><span>12 Nov 2026</span></span></div>`;
-      card.querySelector('.catalog-menu__bar')!.append(trigger.element);
-      host.append(card);
-    } else host.append(trigger.element);
+    host.append(trigger.element);
     opener = trigger.element;
     destroyTrigger = () => trigger.destroy();
   }
@@ -199,8 +167,6 @@ const openMenu = (options: Record<string, unknown>, { kind = 'button', selected,
   }
   // The menu's own listeners, again on one rebuilt from edited code.
   const wire = () => {
-    // As material marks a left-end menu when it opens it (menu/features/position.js): it grows from its opener's side, up.
-    if (kind === 'fab') menu.element.classList.add('mtrl-menu--position-top');
     if (selected && entries.some(entry => 'id' in entry && entry.id === selected)) menu.setSelected(selected);
     if (selected) menu.on?.('select', onSelect);
     if (section) menu.on?.('select', onChoose);
@@ -243,10 +209,7 @@ const openMenu = (options: Record<string, unknown>, { kind = 'button', selected,
     // as wide as the menu, so its block centres what it shows (the 3.20.0 post, 2026-12-19).
     if (kind === 'icon' || kind === 'split') Object.assign(host.style, { alignItems: 'flex-end', minWidth: `${element.offsetWidth}px` });
     const button = rect(opener), box = rect(host);
-    // An absolute offset starts inside the frame's border, a rect outside it.
-    const frameBorder = parseFloat(getComputedStyle(host).borderBottomWidth) || 0;
-    if (kind === 'fab') Object.assign(element.style, { position: 'absolute', top: 'auto', left: 'auto', bottom: `${box.bottom - frameBorder - button.bottom}px`, right: `${box.right - frameBorder - button.left + 8}px` });
-    else Object.assign(element.style, { position: 'absolute', top: `${button.bottom - box.top + 4}px`, bottom: 'auto',
+    Object.assign(element.style, { position: 'absolute', top: `${button.bottom - box.top + 4}px`, bottom: 'auto',
       ...(kind !== 'button' && kind !== 'format' ? { left: 'auto', right: `${box.right - button.right}px` } : { left: `${button.left - box.left}px`, right: 'auto' }) });
     if (inner && openFor) {
       const row = element.querySelector<HTMLElement>(`[data-id="${CSS.escape(openFor)}"]`);
@@ -266,8 +229,8 @@ const openMenu = (options: Record<string, unknown>, { kind = 'button', selected,
   return { element: host, destroy: () => { active = false; clearTimeout(leaveTimer); observer.disconnect(); cancelAnimationFrame(frame); opener.removeEventListener('click', toMenu); for (const [old, timer] of leaving) { clearTimeout(timer); old.destroy(); } inner?.destroy(); menu.destroy(); destroyTrigger(); } };
 };
 
-export const define = (): void => {
-  const styles = ['progress', 'button', 'icon-button', 'split-button', 'fab', 'menu', 'catalog-menu', SETTLE_STYLES];
+export const define = (visual?: Element): void | (() => void) => {
+  const styles = ['progress', 'button', 'icon-button', 'split-button', 'menu', 'catalog-menu', SETTLE_STYLES];
   surface('md3-catalog-menu', ['progress', 'button', 'menu'], () => {
     const host = document.createElement('div');
     const trigger = createButton({ text: 'Show menu', variant: 'tonal' });
@@ -275,5 +238,13 @@ export const define = (): void => {
     host.append(trigger.element, menu.element);
     return { element: host, destroy: () => { menu.destroy(); trigger.destroy(); } };
   });
-  figure('md3-catalog-menu-figure', styles, (options, scene) => openMenu(options, scene as MenuScene));
+  figure('md3-catalog-menu-figure', styles, (options, scene) => (scene.kind === 'app' ? menuOver : openMenu)(options, scene as MenuScene));
+  const scene = visual?.querySelector<HTMLElement>('[data-menu-app]');
+  if (!scene) return;
+  void import('./scaffold').then(screen => screen.define(scene));
+  void import('./app-bar').then(bar => bar.define());
+  void import('./icon-button').then(button => button.define(visual));
+  if (scene.querySelector('m-list')) void import('./list').then(list => list.define());
+  if (scene.querySelector('m-text-field')) void import('./text-field').then(field => field.define());
+  return runMenuApp(scene);
 };

@@ -55,6 +55,8 @@ const names = [
   'stars',
   'wifi',
   'close',
+  // The apps that load again (src/server/wait-screens.ts).
+  'refresh',
   'download',
   'edit',
   'favorite',
@@ -193,6 +195,9 @@ const names = [
   // A pattern playground's controls (src/server/patterns.ts): kind, scale, a new seed and the layers' settings.
   'category',
   'zoom_in',
+  // The device stage's camera (src/client/device-stage): zoom out and fit the device.
+  'zoom_out',
+  'fit_screen',
   'casino',
   'waves',
   'scatter_plot',

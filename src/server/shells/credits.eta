@@ -16,9 +16,11 @@
   <h2>Photos</h2>
   <%/* Sources read 8 December 2026: https://picsum.photos ("Images from Unsplash") and https://unsplash.com/license (free commercial and non-commercial use without permission or attribution; no compiling to replicate a competing photo service). */%>
   <p>The photos in the examples come from <strong>Lorem Picsum</strong> (<a href="https://picsum.photos">picsum.photos</a>), created by David Marby and Nijiko Yonskai (<a href="https://github.com/DMarby/picsum-photos">DMarby/picsum-photos</a>, MIT License). Its images are from <a href="https://unsplash.com">Unsplash</a> under the <a href="https://unsplash.com/license">Unsplash License</a>, each credited to its photographer there. The site serves its own copies of these photos in rendered previews; your browser doesn't fetch them from Lorem Picsum or Unsplash.</p>
+  <h2>Maps</h2>
+  <p>The map of Rome in the bottom sheet's examples is drawn from <strong>OpenStreetMap</strong> data, © OpenStreetMap contributors, available under the Open Database License (<a href="https://www.openstreetmap.org/copyright">openstreetmap.org/copyright</a>). The restaurants on it are invented. The site serves its own drawing; your browser doesn't fetch it from OpenStreetMap.</p>
   <h2>Tools</h2>
   <p>md3.io is built, tested and served with <strong>Bun</strong> (<a href="https://bun.sh">bun.sh</a>, <a href="https://github.com/oven-sh/bun">oven-sh/bun</a>).</p>
   <h2>The library</h2>
   <p><a href="https://github.com/floor/material">material</a> is open source under the MIT License.</p>
-  <p>Last updated 8 December 2026.</p>
+  <p>Last updated 25 December 2026.</p>
 </article></div></div>

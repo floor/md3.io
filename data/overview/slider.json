@@ -3,7 +3,6 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": "stage",
     "name": "photo's adjustments",
     "content": {
       "template": "photo-editor",
@@ -37,7 +36,6 @@
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": "stage",
     "name": "phone's sound and display",
     "content": {
       "template": "panel",
@@ -70,7 +68,6 @@
       "key": "variant",
       "title": "Variant",
       "text": "Expressive offers several track sizes. Baseline uses a thin track and a circular handle at a fixed size.",
-      "layout": "stage",
       "set": true,
       "stack": true,
       "values": [
@@ -110,7 +107,6 @@
       "key": "configuration",
       "title": "Configuration",
       "text": "Standard, from the start; centred, from the middle, for a value either side of zero; or a range, between two handles.",
-      "layout": "stage",
       "set": true,
       "stack": true,
       "values": [
@@ -156,7 +152,6 @@
       "key": "size",
       "title": "Size",
       "text": "From XS to XL: the track's thickness, for more presence on screen.",
-      "layout": "stage",
       "set": true,
       "stack": true,
       "values": [
@@ -226,7 +221,6 @@
       "key": "icon",
       "title": "Inset icon",
       "text": "From size M, an icon inside the track says what it sets, and can change at the minimum.",
-      "layout": "stage",
       "set": true,
       "stack": true,
       "values": [
@@ -263,7 +257,6 @@
       "key": "stops",
       "title": "Stops",
       "text": "With a step, the handle snaps to set values; ticks mark them.",
-      "layout": "stage",
       "set": true,
       "stack": true,
       "values": [
@@ -297,7 +290,6 @@
       "key": "value",
       "title": "Value",
       "text": "The value shows above the handle while it is pressed or dragged; on a range, on one handle at a time. It is optional: leave it out when the value shows elsewhere. Drag a handle.",
-      "layout": "stage",
       "set": true,
       "stack": true,
       "values": [
@@ -347,7 +339,6 @@
       "key": "orientation",
       "title": "Orientation",
       "text": "Horizontal, or vertical, from bottom to top.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -381,7 +372,6 @@
       "key": "disabled",
       "title": "Disabled",
       "text": "Disabled, it shows its value and takes no input.",
-      "layout": "stage",
       "set": true,
       "stack": true,
       "values": [

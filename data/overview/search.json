@@ -3,83 +3,87 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": {
-      "name": "phone-top",
-      "width": 400,
-      "height": 400
-    },
     "name": "mail app's search",
     "content": {
       "template": "search-app",
+      "app": "mail",
       "leadingIcon": "search",
       "avatar": true,
       "fullWidth": true,
-      "rows": [
-        [
-          "Ali Connors",
-          "Brunch this weekend?",
-          "10:12"
-        ],
-        [
-          "Sandra Adams",
-          "Summer barbecue",
-          "9:41"
-        ],
-        [
-          "Trevor Hansen",
-          "The train tickets",
-          "Thu"
-        ],
-        [
-          "Britta Holt",
-          "Birthday gift",
-          "Wed"
-        ]
-      ]
+      "viewMode": "fullscreen"
+    },
+    "stage": {
+      "devices": [
+        "phone"
+      ],
+      "device": "phone",
+      "still": true,
+      "cameras": {
+        "phone": {
+          "zoom": 0.8,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.1
+          ]
+        }
+      }
     }
   },
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": "stage",
     "name": "recipes' search",
     "content": {
       "template": "search-app",
+      "app": "recipes",
       "leadingIcon": "search",
       "placeholder": "Search recipes",
       "ariaLabel": "Search recipes",
       "trailingIcon": "mic",
       "trailingLabel": "Search by voice",
       "fullWidth": true,
-      "suggestions": [
-        {
-          "text": "Raspberry jam",
-          "icon": "schedule",
-          "group": "Recent"
-        },
-        {
-          "text": "Lemon pasta",
-          "icon": "schedule",
-          "group": "Recent"
-        },
-        {
-          "text": "Flat bread",
-          "icon": "schedule",
-          "group": "Recent"
-        }
+      "viewMode": "docked"
+    },
+    "stage": {
+      "devices": [
+        "phone",
+        "tablet"
       ],
-      "rows": [
-        [
-          "Raspberry jam",
-          "Four jars",
-          "40 min"
-        ],
-        [
-          "Lemon pasta",
-          "Two people",
-          "20 min"
-        ]
-      ]
+      "device": "phone",
+      "height": 440,
+      "cameras": {
+        "phone": {
+          "zoom": 0.7,
+          "margin": 44,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.08
+          ]
+        },
+        "tablet": {
+          "zoom": 0.6,
+          "margin": 44,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.08
+          ]
+        }
+      },
+      "models": {
+        "tablet": "ipad-mini"
+      }
     }
   },
   "groups": [
@@ -87,7 +91,6 @@
       "key": "bar",
       "title": "Bar configurations",
       "text": "A search bar starts with a leading icon and hinted search text, and takes up to two trailing icons or an avatar.",
-      "layout": "stage",
       "set": true,
       "stack": true,
       "values": [
@@ -145,251 +148,192 @@
       "key": "style",
       "title": "Style",
       "text": "Search comes in two styles: contained (recommended, M3 Expressive) and divided (baseline).",
-      "layout": {
-        "name": "phone-top",
-        "width": 340,
-        "height": 464
-      },
-      "set": true,
-      "pairs": true,
       "values": [
         {
           "label": "contained",
           "name": "Contained — persistent, filled container, expressive motion, and rounded shape",
           "content": {
-            "template": "search-results",
-            "variant": "contained",
-            "viewMode": "fullscreen",
-            "value": "Lisbon",
+            "template": "search-app",
+            "app": "mail",
+            "leadingIcon": "search",
             "placeholder": "Search mail",
             "ariaLabel": "Search mail",
             "fullWidth": true,
-            "results": [
-              {
-                "sender": "Alejandro Ortega",
-                "subject": "Train to Sintra",
-                "preview": "Booked the 9:00 from Rossio — seats together",
-                "time": "10:12",
-                "photo": 1005,
-                "starred": true
-              },
-              {
-                "sender": "Lily MacDonald",
-                "subject": "Alfama dinner table",
-                "preview": "Table for four at eight on Saturday",
-                "time": "9:41"
-              },
-              {
-                "sender": "Ines Moreau",
-                "subject": "Lisbon packing list",
-                "preview": "Bring a light jacket for the tram ride",
-                "time": "Thu",
-                "photo": 1027
-              }
-            ]
+            "opened": true,
+            "variant": "contained",
+            "viewMode": "fullscreen"
           }
         },
         {
           "label": "divided",
           "name": "Divided (baseline) — uses a divider to separate the search bar from suggestions and results, without the latest visual style, motion, or flexibility",
           "content": {
-            "template": "search-results",
-            "variant": "divided",
-            "viewMode": "fullscreen",
-            "value": "Lisbon",
+            "template": "search-app",
+            "app": "mail",
+            "leadingIcon": "search",
             "placeholder": "Search mail",
             "ariaLabel": "Search mail",
             "fullWidth": true,
-            "results": [
-              {
-                "sender": "Alejandro Ortega",
-                "subject": "Train to Sintra",
-                "preview": "Booked the 9:00 from Rossio — seats together",
-                "time": "10:12",
-                "photo": 1005,
-                "starred": true
-              },
-              {
-                "sender": "Lily MacDonald",
-                "subject": "Alfama dinner table",
-                "preview": "Table for four at eight on Saturday",
-                "time": "9:41"
-              },
-              {
-                "sender": "Ines Moreau",
-                "subject": "Lisbon packing list",
-                "preview": "Bring a light jacket for the tram ride",
-                "time": "Thu",
-                "photo": 1027
-              }
-            ]
+            "opened": true,
+            "variant": "divided",
+            "viewMode": "fullscreen"
           }
         }
-      ]
+      ],
+      "row": true,
+      "tools": {
+        "open": "search"
+      },
+      "stage": {
+        "devices": [
+          "phone",
+          "tablet"
+        ],
+        "device": "phone",
+        "height": 460,
+        "cameras": {
+          "phone": {
+            "zoom": 0.7,
+            "margin": 32,
+            "at": [
+              0.5,
+              0
+            ],
+            "on": [
+              0.5,
+              0.08
+            ]
+          },
+          "tablet": {
+            "zoom": 0.6,
+            "margin": 32,
+            "at": [
+              0.5,
+              0
+            ],
+            "on": [
+              0.5,
+              0.08
+            ]
+          }
+        },
+        "models": {
+          "tablet": "ipad-mini"
+        }
+      }
     },
     {
       "key": "layout",
       "title": "Layout",
-      "text": "Search suggestions and results appear in customizable lists, with two layout options: full-screen (expands to fill the screen) and docked (opens a list below the search bar, with a scrim covering main content).",
-      "layout": {
-        "name": "phone-top",
-        "width": 340,
-        "height": 464
-      },
-      "set": true,
-      "pairs": true,
+      "text": "Open, the search fills a phone's screen, or stays docked: a list below the bar, over a scrim, which suits a tablet.",
       "values": [
         {
           "label": "fullscreen-contained",
           "name": "Full-screen layout in the contained style",
           "content": {
-            "template": "search-results",
-            "variant": "contained",
-            "viewMode": "fullscreen",
-            "value": "Lisbon",
+            "template": "search-app",
+            "app": "mail",
+            "leadingIcon": "search",
             "placeholder": "Search mail",
             "ariaLabel": "Search mail",
             "fullWidth": true,
-            "results": [
-              {
-                "sender": "Alejandro Ortega",
-                "subject": "Train to Sintra",
-                "preview": "Booked the 9:00 from Rossio — seats together",
-                "time": "10:12",
-                "photo": 1005,
-                "starred": true
-              },
-              {
-                "sender": "Lily MacDonald",
-                "subject": "Alfama dinner table",
-                "preview": "Table for four at eight on Saturday",
-                "time": "9:41"
-              },
-              {
-                "sender": "Ines Moreau",
-                "subject": "Lisbon packing list",
-                "preview": "Bring a light jacket for the tram ride",
-                "time": "Thu",
-                "photo": 1027
-              }
-            ]
+            "opened": true,
+            "variant": "contained",
+            "viewMode": "fullscreen"
           }
         },
         {
           "label": "docked-contained",
           "name": "Docked layout in the contained style",
           "content": {
-            "template": "search-results",
-            "variant": "contained",
-            "viewMode": "docked",
-            "value": "Lisbon",
+            "template": "search-app",
+            "app": "mail",
+            "leadingIcon": "search",
             "placeholder": "Search mail",
             "ariaLabel": "Search mail",
             "fullWidth": true,
-            "results": [
-              {
-                "sender": "Alejandro Ortega",
-                "subject": "Train to Sintra",
-                "preview": "Booked the 9:00 from Rossio — seats together",
-                "time": "10:12",
-                "photo": 1005,
-                "starred": true
-              },
-              {
-                "sender": "Lily MacDonald",
-                "subject": "Alfama dinner table",
-                "preview": "Table for four at eight on Saturday",
-                "time": "9:41"
-              },
-              {
-                "sender": "Ines Moreau",
-                "subject": "Lisbon packing list",
-                "preview": "Bring a light jacket for the tram ride",
-                "time": "Thu",
-                "photo": 1027
-              }
-            ]
+            "opened": true,
+            "variant": "contained",
+            "viewMode": "docked"
           }
         },
         {
           "label": "fullscreen-divided",
           "name": "Full-screen layout in the divided style",
           "content": {
-            "template": "search-results",
-            "variant": "divided",
-            "viewMode": "fullscreen",
-            "value": "Lisbon",
+            "template": "search-app",
+            "app": "mail",
+            "leadingIcon": "search",
             "placeholder": "Search mail",
             "ariaLabel": "Search mail",
             "fullWidth": true,
-            "results": [
-              {
-                "sender": "Alejandro Ortega",
-                "subject": "Train to Sintra",
-                "preview": "Booked the 9:00 from Rossio — seats together",
-                "time": "10:12",
-                "photo": 1005,
-                "starred": true
-              },
-              {
-                "sender": "Lily MacDonald",
-                "subject": "Alfama dinner table",
-                "preview": "Table for four at eight on Saturday",
-                "time": "9:41"
-              },
-              {
-                "sender": "Ines Moreau",
-                "subject": "Lisbon packing list",
-                "preview": "Bring a light jacket for the tram ride",
-                "time": "Thu",
-                "photo": 1027
-              }
-            ]
+            "opened": true,
+            "variant": "divided",
+            "viewMode": "fullscreen"
           }
         },
         {
           "label": "docked-divided",
           "name": "Docked layout in the divided style",
           "content": {
-            "template": "search-results",
-            "variant": "divided",
-            "viewMode": "docked",
-            "value": "Lisbon",
+            "template": "search-app",
+            "app": "mail",
+            "leadingIcon": "search",
             "placeholder": "Search mail",
             "ariaLabel": "Search mail",
             "fullWidth": true,
-            "results": [
-              {
-                "sender": "Alejandro Ortega",
-                "subject": "Train to Sintra",
-                "preview": "Booked the 9:00 from Rossio — seats together",
-                "time": "10:12",
-                "photo": 1005,
-                "starred": true
-              },
-              {
-                "sender": "Lily MacDonald",
-                "subject": "Alfama dinner table",
-                "preview": "Table for four at eight on Saturday",
-                "time": "9:41"
-              },
-              {
-                "sender": "Ines Moreau",
-                "subject": "Lisbon packing list",
-                "preview": "Bring a light jacket for the tram ride",
-                "time": "Thu",
-                "photo": 1027
-              }
-            ]
+            "opened": true,
+            "variant": "divided",
+            "viewMode": "docked"
           }
         }
-      ]
+      ],
+      "row": true,
+      "tools": {
+        "open": "search"
+      },
+      "stage": {
+        "devices": [
+          "phone",
+          "tablet"
+        ],
+        "device": "phone",
+        "height": 460,
+        "cameras": {
+          "phone": {
+            "zoom": 0.7,
+            "margin": 32,
+            "at": [
+              0.5,
+              0
+            ],
+            "on": [
+              0.5,
+              0.08
+            ]
+          },
+          "tablet": {
+            "zoom": 0.6,
+            "margin": 32,
+            "at": [
+              0.5,
+              0
+            ],
+            "on": [
+              0.5,
+              0.08
+            ]
+          }
+        },
+        "models": {
+          "tablet": "ipad-mini"
+        }
+      }
     },
     {
       "key": "disabled",
       "title": "Disabled",
       "text": "Disabled, the bar shows and takes no input.",
-      "layout": "stage",
       "set": true,
       "stack": true,
       "values": [

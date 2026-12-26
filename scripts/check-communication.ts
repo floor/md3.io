@@ -195,24 +195,22 @@ try {
       await hoverKeeps(null, 'Favorite');
       await hoverKeeps('upload', 'Upload');
       await hoverKeeps('present-now', 'Present now');
-      // The Overview's phone corner: Notifications' tooltip shows at rest, also once the page's other figures have
+      // The Overview's player: Add to playlist's tooltip shows as the page opens, also once the page's other figures have
       // opened theirs (material keeps one open in a page), and gives way to the one the pointer asks for.
       await page.goto(`${server.url}components/tooltip/`);
-      const corner = page.locator('.property-corner--tooltip');
-      const opacity = async (text: string, value: string) => {
-        const tip = await corner.locator('.mtrl-tooltip', { hasText: text }).elementHandle();
-        await page.waitForFunction(([node, wanted]) => getComputedStyle(node as Element).opacity === wanted, [tip, value] as const);
-      };
       const rich = page.locator('section[aria-labelledby="property-variant"] .mtrl-tooltip--rich');
       await rich.scrollIntoViewIfNeeded();
       await rich.getByText('Dismiss', { exact: true }).waitFor();
-      await corner.scrollIntoViewIfNeeded();
-      await opacity('Notifications', '1');
-      const gaps = await corner.evaluate(node => { node.scrollIntoView({ block: 'center' }); const own = node.getBoundingClientRect(), block = node.parentElement!.getBoundingClientRect(); return [own.left - block.left, block.bottom - own.bottom]; });
-      assert(gaps.every(gap => Math.abs(gap) < 1), `The tooltip page's phone stands ${gaps.join(' and ')}px inside its block`);
-      await corner.getByRole('button', { name: 'Settings', exact: true }).hover();
-      await opacity('Settings', '1');
-      await opacity('Notifications', '0');
+      const playing = page.locator('[data-tip-app="player"]');
+      await playing.evaluate(node => node.closest('.device-stage')!.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      const opacity = async (tip: string, value: string) => {
+        const node = await playing.locator(`${tip} .mtrl-tooltip`).elementHandle();
+        await page.waitForFunction(([shown, wanted]) => getComputedStyle(shown as Element).opacity === wanted, [node, value] as const);
+      };
+      await opacity('md3-catalog-tooltip-figure', '1');
+      await playing.getByRole('button', { name: 'Next', exact: true }).hover();
+      await opacity('m-tooltip[text="Next"]', '1');
+      await opacity('md3-catalog-tooltip-figure', '0');
       await page.goto(`${server.url}components/tooltip/playground/`);
       await frame.locator('#stage > *').first().waitFor();
       const target = frame.getByRole('button', { name: 'Favorite', exact: true });

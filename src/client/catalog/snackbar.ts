@@ -7,78 +7,97 @@ import createSnackbar, { type SnackbarConfig } from 'material/components/snackba
 import { keepFocusInCard } from './card-focus';
 import { figure, surface } from './surface';
 import { SETTLE_STYLES, surfaceKit } from '../playground/surface';
-import { SURFACE_EVENTS } from '../playground/constants';
+import { ACTION, runSnackbarApp, SAY, type Say } from './snackbar-app';
 
 const config: SnackbarConfig = { message: 'Couldn’t send photo. Retrying in 5 seconds.', action: 'Retry', position: 'center', duration: 'indefinite' };
 
 // Shown, material puts the snackbar on <body>, fixed to the window. Here it is set back in
 // the card, at the foot of the phone's screen.
 registerStyles({
-  'catalog-snackbar': '.catalog-snackbar{display:flex;align-items:flex-end;justify-content:center;width:100%;padding:0 12px}'
-    + '.catalog-snackbar .mtrl-snackbar{position:relative!important;inset:auto!important;transform:none!important;translate:none!important;margin:0!important;width:100%;max-width:100%;min-width:0}',
+  'catalog-snackbar': '.catalog-snackbar{box-sizing:border-box;display:flex;align-items:flex-end;justify-content:center;width:100%;padding:0 12px}'
+    + '.catalog-snackbar--start{justify-content:flex-start}'
+    + '.catalog-snackbar .mtrl-snackbar{position:relative!important;inset:auto!important;transform:none!important;translate:none!important;margin:0!important;width:100%;max-width:min(100%,600px);min-width:0}'
+    // At an edge it is as wide as its text, from 344px.
+    + '.catalog-snackbar--start .mtrl-snackbar{width:auto;min-width:min(100%,344px)}',
 });
 
 // A property section's snackbar (playground) is live in place: its action or its close button
 // closes it, with material's transition, and the block's button shows it again. Material would move a shown
 // snackbar to the page's body and off it once closed: here its own visible class, inert and aria-hidden are set
 // in place, and a press on its buttons is caught before material's handlers take it away.
-const inPlace = (snackbarConfig: SnackbarConfig) => {
+// The app around it (snackbar-app.ts) gives it what to say: a new snackbar each time, one on screen at a time. Without an
+// action it goes after 4 seconds, material's own `short`.
+const GONE = 200, SHORT = 4000;
+const inPlace = (snackbarConfig: SnackbarConfig, scene: Record<string, unknown>) => {
   const host = document.createElement('div');
-  host.className = 'catalog-snackbar';
-  const snackbar = createSnackbar({ position: 'center', duration: 'indefinite', ...snackbarConfig });
-  const element = snackbar.element;
-  const kit = surfaceKit(host);
-  let shown = false;
+  host.className = `catalog-snackbar catalog-snackbar--${snackbarConfig.position ?? 'center'}`;
+  const build = (next: SnackbarConfig) => createSnackbar({ position: 'center', duration: 'indefinite', ...next });
+  let snackbar = build(snackbarConfig), shown = false, onAction: (() => void) | undefined, timer = 0;
+  const waiting: Say[] = [], kit = surfaceKit(host);
   const show = (open: boolean) => {
     if (open === shown) return;
     shown = open;
+    const { element } = snackbar;
     element.classList.toggle('mtrl-snackbar--visible', open);
     element.inert = !open;
     element.toggleAttribute('aria-hidden', !open);
     kit.announce(open);
   };
+  const hidden = () => { snackbar.element.inert = true; snackbar.element.toggleAttribute('aria-hidden', true); };
+  const next = () => {
+    const what = waiting.shift();
+    if (!what) return;
+    snackbar.destroy();
+    snackbar = build({ ...snackbarConfig, message: what.message, action: what.action });
+    onAction = what.onAction;
+    host.replaceChildren(snackbar.element);
+    hidden();
+    // Drawn closed first, so that it comes in.
+    snackbar.element.getBoundingClientRect();
+    show(true);
+    if (!what.action) timer = window.setTimeout(close, SHORT);
+  };
+  const close = () => {
+    clearTimeout(timer);
+    if (!shown) return next();
+    show(false);
+    timer = window.setTimeout(next, GONE);
+  };
+  const say = (event: Event) => {
+    const what = (event as CustomEvent<Say>).detail;
+    // One that waits its turn comes after the one shown; news about what was just done takes its place.
+    if (!what.queued) waiting.length = 0;
+    waiting.push(what);
+    if (!what.queued || (!shown && waiting.length === 1)) close();
+  };
   const onPress = (event: Event) => {
     const button = (event.target as Element).closest?.('button');
-    if (!button || !element.contains(button)) return;
+    if (!button || !snackbar.element.contains(button)) return;
     event.stopPropagation();
-    show(false);
-    if (button.matches('.mtrl-snackbar__action, .mtrl-snackbar__action *')) host.dispatchEvent(new CustomEvent('catalog-snackbar-action', { bubbles: true, composed: true }));
+    const act = button.matches('.mtrl-snackbar__action, .mtrl-snackbar__action *') ? onAction : undefined, acted = button.matches('.mtrl-snackbar__action, .mtrl-snackbar__action *');
+    onAction = undefined;
+    close();
+    if (act) act(); else if (acted) host.dispatchEvent(new CustomEvent(ACTION, { bubbles: true, composed: true }));
   };
-  host.append(element);
+  host.append(snackbar.element);
   host.addEventListener('click', onPress, true);
   kit.onOpenRequest(() => show(true));
-  kit.settle(() => show(true));
-  return { element: host, destroy: () => { host.removeEventListener('click', onPress, true); snackbar.destroy(); } };
+  let outer: Node | undefined;
+  queueMicrotask(() => { const root = host.getRootNode(); outer = root instanceof ShadowRoot ? root.host : host; outer.addEventListener(SAY, say); });
+  if (scene.shut) hidden(); else kit.settle(() => show(true));
+  return { element: host, destroy: () => { clearTimeout(timer); host.removeEventListener('click', onPress, true); outer?.removeEventListener(SAY, say); snackbar.destroy(); } };
 };
 
 export const define = (visual?: Element): void | (() => void) => {
-  figure('md3-catalog-snackbar-figure', ['progress', 'button', 'icon-button', 'snackbar', 'catalog-snackbar', SETTLE_STYLES], options => inPlace(options as never));
+  figure('md3-catalog-snackbar-figure', ['progress', 'button', 'icon-button', 'snackbar', 'catalog-snackbar', SETTLE_STYLES], (options, scene) => inPlace(options as never, scene));
   defineCard();
-  // A mail app (component-properties.ts): a message chosen is archived and the snackbar shows; Undo brings back the
-  // last one. The page loads with one just archived.
-  const scene = visual?.querySelector<HTMLElement>('.property-app--snack'), list = scene?.querySelector('m-list');
-  if (!scene || !list) return;
-  void import('./list').then(listScene => listScene.define());
-  const loaded = scene.querySelector<HTMLTemplateElement>('template[data-archived]')?.content.firstElementChild?.cloneNode(true) as Element | undefined;
-  let archived: { item: Element; before: Element | null } | undefined = loaded && { item: loaded, before: list.children[1] ?? null };
-  const onActivate = (event: Event) => {
-    const value = (event as CustomEvent<{ value: string }>).detail?.value;
-    const item = [...list.children].find(child => child.getAttribute('value') === value);
-    if (!item) return;
-    // A row acts here; it is not a choice that stays.
-    event.preventDefault();
-    archived = { item, before: item.nextElementSibling };
-    item.remove();
-    scene.querySelector('md3-catalog-snackbar-figure')?.dispatchEvent(new CustomEvent(SURFACE_EVENTS.OPEN));
-  };
-  const onUndo = () => {
-    if (!archived) return;
-    list.insertBefore(archived.item, archived.before?.parentElement === list ? archived.before : null);
-    archived = undefined;
-  };
-  list.addEventListener('activate', onActivate);
-  scene.addEventListener('catalog-snackbar-action', onUndo);
-  return () => { list.removeEventListener('activate', onActivate); scene.removeEventListener('catalog-snackbar-action', onUndo); };
+  const scene = visual?.querySelector<HTMLElement>('[data-snack-app]');
+  if (!scene) return;
+  void import('./scaffold').then(screen => screen.define(scene));
+  void import('./icon-button').then(button => button.define(visual));
+  if (scene.querySelector('m-toolbar')) void import('./toolbar').then(toolbar => toolbar.define());
+  if (scene.querySelector('m-text-field')) void import('./text-field').then(field => field.define());
+  return runSnackbarApp(scene);
 };
 const defineCard = (): void => surface('md3-catalog-snackbar', ['progress', 'button', 'icon-button', 'snackbar', 'catalog-snackbar'], () => {
   const host = document.createElement('div');

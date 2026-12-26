@@ -4,7 +4,6 @@
     "label": "hero",
     "name": "library's app bar",
     "background": "none",
-    "layout": "stage",
     "content": {
       "template": "app-bar-phone",
       "type": "small",
@@ -14,22 +13,79 @@
       "type": "small",
       "title": "My library",
       "scrollTarget": "library"
+    },
+    "stage": {
+      "devices": [
+        "phone"
+      ],
+      "device": "phone",
+      "still": true,
+      "cameras": {
+        "phone": {
+          "zoom": 0.8,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.1
+          ]
+        }
+      }
     }
   },
   "glance": {
     "label": "glance",
-    "name": "library's large app bar",
+    "name": "article's large app bar",
     "background": "none",
-    "layout": "stage",
     "content": {
       "template": "app-bar-phone",
       "type": "large",
-      "follow": true
+      "follow": true,
+      "app": "article"
     },
     "config": {
       "type": "large",
-      "title": "My library",
-      "scrollTarget": "library"
+      "title": "A week on the lake",
+      "scrollTarget": "article"
+    },
+    "stage": {
+      "devices": [
+        "phone",
+        "tablet"
+      ],
+      "device": "phone",
+      "height": 420,
+      "cameras": {
+        "phone": {
+          "zoom": 0.7,
+          "margin": 44,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.08
+          ]
+        },
+        "tablet": {
+          "zoom": 0.62,
+          "margin": 44,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.08
+          ]
+        }
+      },
+      "models": {
+        "tablet": "ipad-mini"
+      }
     }
   },
   "groups": [
@@ -37,7 +93,6 @@
       "key": "variants",
       "title": "Variants",
       "text": "Small and centre-aligned bars use one 64dp row. Medium and large put the title on a second row. The flexible variants add an optional subtitle, centred text and an image.",
-      "layout": "stage",
       "values": [
         {
           "label": "small",
@@ -126,7 +181,6 @@
       "key": "scroll",
       "title": "Scroll states",
       "text": "Flat at the top of the page; once it scrolls, the bar takes its scrolled colour and a level of elevation.",
-      "layout": "stage",
       "row": true,
       "values": [
         {
@@ -158,13 +212,49 @@
             "scrollTarget": "library"
           }
         }
-      ]
+      ],
+      "stage": {
+        "devices": [
+          "phone",
+          "tablet"
+        ],
+        "device": "phone",
+        "height": 460,
+        "cameras": {
+          "phone": {
+            "zoom": 0.7,
+            "margin": 32,
+            "at": [
+              0.5,
+              0
+            ],
+            "on": [
+              0.5,
+              0.08
+            ]
+          },
+          "tablet": {
+            "zoom": 0.6,
+            "margin": 32,
+            "at": [
+              0.5,
+              0
+            ],
+            "on": [
+              0.5,
+              0.08
+            ]
+          }
+        },
+        "models": {
+          "tablet": "ipad-mini"
+        }
+      }
     },
     {
       "key": "inset",
       "title": "Inset layout",
       "text": "Edge buttons of 48dp, 4dp from the edge; or wide, the insets and 40dp buttons of 3.16.",
-      "layout": "stage",
       "values": [
         {
           "label": "standard",

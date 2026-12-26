@@ -3,48 +3,226 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": "stage",
-    "name": "rich tooltip",
+    "name": "photo library's tooltip",
     "content": {
-      "template": "tooltip",
+      "template": "tooltip-app",
+      "app": "photos",
       "target": {
-        "icon": "settings",
-        "ariaLabel": "Upload settings",
+        "component": "button",
+        "text": "Group by place",
+        "icon": "explore",
         "variant": "tonal"
       },
-      "subhead": "Upload quality",
-      "text": "Photos upload in full quality. Change it any time in Settings.",
+      "subhead": "See where you were",
+      "text": "Your photos, together by the place you took them.",
       "actions": [
-        { "label": "Open settings" },
-        { "label": "Dismiss" }
+        {
+          "label": "Try it"
+        },
+        {
+          "label": "Not now"
+        }
       ],
       "variant": "rich",
-      "position": "top"
+      "position": "bottom-start"
+    },
+    "tools": {
+      "open": "notifications"
+    },
+    "stage": {
+      "devices": [
+        "phone"
+      ],
+      "device": "phone",
+      "still": true,
+      "cameras": {
+        "phone": {
+          "zoom": 1,
+          "margin": 40,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.1
+          ]
+        }
+      }
     }
   },
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": "stage",
-    "name": "notifications' tooltip",
+    "name": "player's tooltip",
     "content": {
-      "template": "tooltip-corner",
+      "template": "tooltip-app",
+      "app": "player",
       "target": {
-        "icon": "notifications",
-        "ariaLabel": "Notifications",
+        "icon": "playlistAdd",
+        "ariaLabel": "Add to playlist",
         "variant": "standard"
       },
-      "text": "Notifications",
+      "text": "Add to playlist",
       "variant": "plain",
-      "position": "bottom"
+      "position": "top"
+    },
+    "stage": {
+      "devices": [
+        "phone",
+        "tablet"
+      ],
+      "device": "phone",
+      "height": 360,
+      "cameras": {
+        "phone": {
+          "zoom": 1,
+          "margin": 20,
+          "at": [
+            0.5,
+            1
+          ],
+          "on": [
+            0.5,
+            0.93
+          ]
+        },
+        "tablet": {
+          "zoom": 1,
+          "margin": 20,
+          "at": [
+            0.5,
+            1
+          ],
+          "on": [
+            0.5,
+            0.93
+          ]
+        }
+      },
+      "models": {
+        "tablet": "ipad-mini"
+      }
     }
   },
   "groups": [
     {
+      "key": "placement",
+      "title": "Placement",
+      "text": "Above its button, or below it in an app bar, always 4dp away. Point at the other buttons, or reach them with the Tab key.",
+      "values": [
+        {
+          "label": "above",
+          "name": "Above, in a toolbar",
+          "content": {
+            "template": "tooltip-app",
+            "app": "note",
+            "target": {
+              "icon": "bold",
+              "ariaLabel": "Bold",
+              "variant": "standard"
+            },
+            "text": "Bold",
+            "variant": "plain",
+            "position": "top"
+          },
+          "stage": {
+            "devices": [
+              "phone",
+              "tablet"
+            ],
+            "device": "phone",
+            "height": 360,
+            "cameras": {
+              "phone": {
+                "zoom": 1,
+                "margin": 20,
+                "at": [
+                  0.5,
+                  1
+                ],
+                "on": [
+                  0.5,
+                  0.93
+                ]
+              },
+              "tablet": {
+                "zoom": 1,
+                "margin": 20,
+                "at": [
+                  0.5,
+                  1
+                ],
+                "on": [
+                  0.5,
+                  0.93
+                ]
+              }
+            },
+            "models": {
+              "tablet": "ipad-mini"
+            }
+          }
+        },
+        {
+          "label": "below",
+          "name": "Below, in an app bar",
+          "content": {
+            "template": "tooltip-app",
+            "app": "mail",
+            "target": {
+              "icon": "archive",
+              "ariaLabel": "Archive",
+              "variant": "standard"
+            },
+            "text": "Archive",
+            "variant": "plain",
+            "position": "bottom"
+          },
+          "stage": {
+            "devices": [
+              "phone",
+              "tablet"
+            ],
+            "device": "phone",
+            "height": 360,
+            "cameras": {
+              "phone": {
+                "zoom": 1,
+                "margin": 20,
+                "at": [
+                  0.5,
+                  0
+                ],
+                "on": [
+                  0.5,
+                  0.07
+                ]
+              },
+              "tablet": {
+                "zoom": 1,
+                "margin": 20,
+                "at": [
+                  0.5,
+                  0
+                ],
+                "on": [
+                  0.5,
+                  0.07
+                ]
+              }
+            },
+            "models": {
+              "tablet": "ipad-mini"
+            }
+          }
+        }
+      ]
+    },
+    {
       "key": "variant",
       "title": "Variant",
       "text": "Plain, a short label for an icon button; or rich, a few lines about a feature.",
-      "layout": "stage",
       "row": true,
       "values": [
         {
@@ -75,8 +253,12 @@
             "subhead": "Upload quality",
             "text": "Photos upload in full quality. Change it any time in Settings.",
             "actions": [
-              { "label": "Open settings" },
-              { "label": "Dismiss" }
+              {
+                "label": "Open settings"
+              },
+              {
+                "label": "Dismiss"
+              }
             ],
             "variant": "rich",
             "position": "top"
@@ -88,7 +270,6 @@
       "key": "caret",
       "title": "Caret",
       "text": "Opt-in: by default a tooltip has none, and sits 4dp from its target; with one, 8dp, as 3.16 always had it.",
-      "layout": "stage",
       "row": true,
       "values": [
         {

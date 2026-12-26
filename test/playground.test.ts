@@ -1,11 +1,11 @@
 // The property block's server markup (src/client/playground/render.ts) and the dialog's
 // Overview built on it (src/server/component-properties.ts).
 import { describe, expect, test } from 'bun:test';
-import { renderPlaygrounds } from '../src/client/playground/render';
+import { renderPlayground, renderPlaygrounds } from '../src/client/playground/render';
 import { playgroundCodePayload, propertyOverview } from '../src/server/component-properties';
 
 const links = { playground: '', develop: '', codeIcon: '', playIcon: '' };
-const blocksOf = (html: string) => html.split('class="catalog-visual catalog-visual--').slice(1).filter(part => /^[a-z-]+ property-stage playground"/.test(part));
+const blocksOf = (html: string) => html.split('class="catalog-visual catalog-visual--').slice(1).filter(part => /^[a-z-]+ property-stage playground( playground--staged)?"/.test(part));
 
 describe('renderPlaygrounds', () => {
   const html = renderPlaygrounds({
@@ -92,10 +92,9 @@ describe('the playgrounds\' JSON (data/overview, playground/schema.ts)', () => {
 
   test('a broken spec names what is wrong and where', async () => {
     const { validatePlaygroundPage } = await import('../src/client/playground/schema');
-    const errors = validatePlaygroundPage({ component: 'x', groups: [{ key: 'k', title: 't', text: 'x', layout: 'nowhere', tools: { open: { icon: 'a', at: 'middle' } },
+    const errors = validatePlaygroundPage({ component: 'x', groups: [{ key: 'k', title: 't', text: 'x', tools: { open: { icon: 'a', at: 'middle' } },
       values: [{ label: 'a' }, { label: 'a', config: 3 }] }] });
     expect(errors).toEqual([
-      'groups[0].layout: "nowhere" is not a layout (stage, screen, phone-top, phone-bottom, phone, tablet-side)',
       'groups[0].tools.open.at: "middle" is not a corner',
       'groups[0].values[1].label: a twice in the group',
       'groups[0].values[1].config: an object',
@@ -262,7 +261,7 @@ describe('the preview is what its code says (the owner, 2026-11-30)', () => {
       }
     }
     expect(wrong).toEqual([]);
-    expect(drawn).toBe(63);
+    expect(drawn).toBe(71);
     expect(compared).toBeGreaterThan(340);
   });
 
@@ -272,4 +271,13 @@ describe('the preview is what its code says (the owner, 2026-11-30)', () => {
     expect(validatePlaygroundPage(page({ set: { variant: 'standard' }, because: 'It opens over the page.' }))).toEqual([]);
     for (const bad of [{ set: { variant: 'standard' } }, { set: {}, because: 'x' }, { because: 'x' }, 'x']) expect(validatePlaygroundPage(page(bad)).length).toBe(1);
   });
+});
+
+test("a stage's settings button is under the mode's in the bottom corner; a still stage has none", () => {
+  const block = (staged: 'settings' | 'still') => renderPlayground({ id: 'p', slug: 'button', values: [] }, { key: 'k', name: 'n', figure: '<i></i>', staged });
+  const corner = (html: string) => /playground__corner--bottom-start">(.*?)<\/div>/.exec(html)?.[1] ?? '';
+  expect(corner(block('settings'))).toMatch(/playground__tool--mode.*playground__tool--settings/);
+  expect(corner(block('settings'))).toContain('aria-expanded="false"');
+  expect(corner(block('still'))).toContain('playground__tool--mode');
+  expect(block('still')).not.toContain('playground__tool--settings');
 });

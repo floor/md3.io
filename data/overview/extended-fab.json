@@ -3,36 +3,9 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": {
-      "name": "phone-bottom",
-      "height": 380
-    },
     "name": "trip's extended FAB",
     "content": {
-      "template": "list-app",
-      "scene": "Day 2",
-      "rows": [
-        [
-          "Fish market",
-          "8:00",
-          "restaurant"
-        ],
-        [
-          "Harbour walk",
-          "10:30",
-          "landscape"
-        ],
-        [
-          "Museum of design",
-          "14:00",
-          "explore"
-        ],
-        [
-          "Dinner with Sam",
-          "19:30",
-          "restaurant"
-        ]
-      ],
+      "template": "trip-app",
       "elements": [
         {
           "id": "stop",
@@ -41,33 +14,34 @@
           "size": "small"
         }
       ]
+    },
+    "stage": {
+      "devices": [
+        "phone"
+      ],
+      "device": "phone",
+      "still": true,
+      "cameras": {
+        "phone": {
+          "zoom": 0.55,
+          "at": [
+            0.5,
+            1
+          ],
+          "on": [
+            0.5,
+            0.97
+          ]
+        }
+      }
     }
   },
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": {
-      "name": "phone-bottom",
-      "height": 260
-    },
     "name": "mail's extended FAB",
     "content": {
-      "template": "list-app",
-      "scene": "Inbox",
-      "rows": [
-        [
-          "Ada Vale",
-          "Saturday works, I will bring the basil"
-        ],
-        [
-          "Sam Holt",
-          "Photos from the lake"
-        ],
-        [
-          "The Old Mill",
-          "Your tickets for Waterhouse"
-        ]
-      ],
+      "template": "compose-app",
       "elements": [
         {
           "id": "compose",
@@ -75,6 +49,17 @@
           "text": "Compose"
         }
       ]
+    },
+    "stage": {
+      "devices": [
+        "phone",
+        "tablet"
+      ],
+      "device": "phone",
+      "height": 600,
+      "models": {
+        "tablet": "ipad-mini"
+      }
     }
   },
   "groups": [
@@ -82,7 +67,6 @@
       "key": "variant",
       "title": "Variant",
       "text": "Its colour style: a container colour, or the colour itself.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -151,7 +135,6 @@
       "key": "size",
       "title": "Size",
       "text": "Expressive comes in small, medium and large. Baseline uses its own label style and spacing.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -197,7 +180,6 @@
       "key": "icon-position",
       "title": "Icon position",
       "text": "The icon before the label, or after it.",
-      "layout": "stage",
       "set": true,
       "values": [
         {

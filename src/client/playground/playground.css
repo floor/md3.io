@@ -16,6 +16,12 @@
   .playground-group--row > .catalog-visual.property-stage:last-child { border-radius: 0 var(--property-corner) var(--property-corner) 0; }
   .playground-group--row > .catalog-visual.property-stage:only-child { border-radius: var(--property-corner); }
   .playground-group--row > .playground .property-value { grid-template-columns: 2.5em auto; }
+  /* Four values: two rows of two. */
+  .playground-group--row:has(> .playground:nth-child(4)) { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .playground-group--row:has(> .playground:nth-child(4)) > .catalog-visual.property-stage:nth-child(1) { border-radius: var(--property-corner) 0 0 0; }
+  .playground-group--row:has(> .playground:nth-child(4)) > .catalog-visual.property-stage:nth-child(2) { border-radius: 0 var(--property-corner) 0 0; }
+  .playground-group--row:has(> .playground:nth-child(4)) > .catalog-visual.property-stage:nth-child(3) { border-radius: 0 0 0 var(--property-corner); }
+  .playground-group--row:has(> .playground:nth-child(4)) > .catalog-visual.property-stage:nth-child(4) { border-radius: 0 0 var(--property-corner) 0; }
 }
 .playground { position: relative; min-width: 0;
   /* The code view's font size (the owner, 2026-11-28): a page sets its own here. */
@@ -85,7 +91,7 @@
 
 /* ─── Code view: the code in the value's place, filling the block, in the site's mode ───── */
 .playground.playground--code { overflow: hidden; }
-.playground.playground--code > :not(.playground__corner, .playground__code), .playground.playground--code .playground__corner > :is(.playground__tool--open, .playground__tool--mode, .playground__tool--option) { display: none; }
+.playground.playground--code > :not(.playground__corner, .playground__code), .playground.playground--code .playground__corner > :is(.playground__tool--open, .playground__tool--mode, .playground__tool--option, .playground__tool--settings) { display: none; }
 .playground > .playground__code { position: absolute; inset: 0; display: flex; border-radius: inherit; }
 /* One pre per framework; the block shows the site's (features.ts). Long lines wrap: nothing runs off. */
 .playground__code > .playground__source { flex: 1; min-width: 0; height: 100%; box-sizing: border-box; margin: 0; overflow-y: auto; overflow-x: hidden;
@@ -110,19 +116,6 @@
 .playground__framework-menu .mtrl-menu__item-icon { display: grid; place-items: center; width: 20px; height: 20px; }
 .playground__framework-menu .mtrl-menu__item-icon svg { width: 20px; height: 20px; }
 
-/* ─── Frames (layouts.ts): a plain window, or a device's outline, whole or cropped ─────── */
-.playground__frame { position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: var(--playground-frame-width, auto); height: var(--playground-frame-height, auto); overflow: hidden; background: var(--mtrl-sys-color-surface); color: var(--mtrl-sys-color-on-surface); text-align: start; }
-.playground__screen { position: relative; flex: 1; min-height: 0; overflow: hidden; transform: translateZ(0); }
-.playground__frame--screen { border-radius: 12px; box-shadow: 0 0 0 1px var(--mtrl-sys-color-outline-variant); }
-.playground__frame--phone, .playground__frame--tablet { --playground-device-radius: 24px; border: 8px solid color-mix(in srgb, var(--mtrl-sys-color-outline) 70%, transparent); border-radius: var(--playground-device-radius); }
-.playground__frame--tablet { --playground-device-radius: 28px; }
-.playground__frame--crop-top { border-bottom: 0; border-radius: var(--playground-device-radius) var(--playground-device-radius) 0 0; }
-.playground__frame--crop-bottom { border-top: 0; border-radius: 0 0 var(--playground-device-radius) var(--playground-device-radius); }
-.playground__status { display: flex; justify-content: space-between; align-items: center; flex: none; height: 32px; padding: 0 20px; font: 500 13px/1 Roboto, sans-serif; color: var(--mtrl-sys-color-on-surface); background: var(--mtrl-sys-color-surface); }
-.playground__status .status-icons { height: 14px; width: auto; }
-.playground__home { position: absolute; inset-inline: 0; bottom: 8px; display: flex; justify-content: center; z-index: 100; pointer-events: none; }
-.playground__home span { width: 108px; height: 4px; border-radius: 2px; background: var(--mtrl-sys-color-on-surface); }
-
 /* ─── A scene (render.ts): its items in the page's flat layout ─────────────────────────── */
 .playground--scene { position: relative; overflow: hidden; }
 .playground__scene { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px; padding: 32px 16px; }
@@ -138,10 +131,6 @@
 .playground__note-measure { stroke: var(--playground-note); stroke-width: 1.5; }
 .playground__note-tick { stroke: var(--mtrl-sys-color-outline); stroke-width: 1; }
 .playground__note-label { fill: var(--playground-note); font: 500 10px/1 Roboto, sans-serif; text-anchor: middle; }
-/* A device cropped at one edge runs off the block there, as M3's figures: a phone's bottom half sticks to the
-   block's top (the owner, 2026-11-28), a phone's top half to its bottom. */
-.playground:has(> .property-value .playground__frame--crop-bottom, > .playground__frame--crop-bottom) { padding-top: 0; align-items: flex-start; }
-.playground:has(> .property-value .playground__frame--crop-top, > .playground__frame--crop-top) { padding-bottom: 0; align-items: flex-end; }
 /* A figure's images are part of its screen: they are not dragged out (features.ts stops it in Firefox). */
 .playground img { -webkit-user-drag: none; user-select: none; }
 /* No background of its own (render.ts, background: 'none'): the place it stands in keeps its own. */

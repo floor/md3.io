@@ -3,7 +3,6 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": "stage",
     "name": "room's switches",
     "content": {
       "template": "panel",
@@ -34,7 +33,6 @@
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": "stage",
     "name": "phone's settings",
     "content": {
       "template": "panel",
@@ -65,7 +63,6 @@
       "key": "state",
       "title": "State",
       "text": "Off or on: the change takes effect at once, without a save.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -92,7 +89,6 @@
       "key": "icon",
       "title": "Icon",
       "text": "On, the handle shows a check; an icon of your own can say what the setting is.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -120,7 +116,6 @@
       "key": "supporting",
       "title": "Supporting text",
       "text": "A line under the label says what the setting does.",
-      "layout": "stage",
       "set": true,
       "single": true,
       "values": [
@@ -140,7 +135,6 @@
       "key": "error",
       "title": "Error",
       "text": "An error shows that a required setting is missing.",
-      "layout": "stage",
       "set": true,
       "single": true,
       "values": [
@@ -161,7 +155,6 @@
       "key": "disabled",
       "title": "Disabled",
       "text": "Disabled, it keeps its state but takes no input.",
-      "layout": "stage",
       "set": true,
       "values": [
         {

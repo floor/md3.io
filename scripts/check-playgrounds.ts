@@ -114,10 +114,10 @@ try {
   const menuShown = () => surfaceMenu.evaluate(node => node.shadowRoot!.querySelector('.mtrl-menu')!.classList.contains('mtrl-menu--visible'));
   await until(menuShown, true, 'the menu shows open as the page loads');
   const menuHeight = Math.round(await menuBlock.evaluate(node => node.getBoundingClientRect().height));
-  await surfaceMenu.locator('[data-id="item-1"]').click();
+  await surfaceMenu.locator('[data-id="viewing"]').click();
   await until(menuShown, false, 'a choice closes the menu');
   assert(Math.round(await menuBlock.evaluate(node => node.getBoundingClientRect().height)) === menuHeight, 'the menu\'s block keeps its height');
-  await surfaceMenu.getByRole('button', { name: 'Edit' }).click();
+  await surfaceMenu.getByRole('button', { name: 'Mode' }).click();
   await until(menuShown, true, 'its button opens it again');
   await page.keyboard.press('Escape');
   await until(menuShown, false, 'Escape closes it');
@@ -128,7 +128,7 @@ try {
   await menuBlock.locator('.playground__tool--code').click();
   await page.evaluate(() => { document.documentElement.dataset.framework = 'html'; });
   await menuBlock.locator('.playground__tool--code').click();
-  await menuBlock.locator('pre[data-framework="html"]').evaluate(pre => { pre.textContent = pre.textContent!.replace('>Item 1<', '>Edited<').replace('<m-menu ', '<m-menu color="vibrant" '); });
+  await menuBlock.locator('pre[data-framework="html"]').evaluate(pre => { pre.textContent = pre.textContent!.replace('>Viewing<', '>Edited<').replace('<m-menu ', '<m-menu color="vibrant" '); });
   await menuBlock.locator('.playground__tool--code').click();
   await until(() => surfaceMenu.evaluate(node => node.shadowRoot!.querySelector('.mtrl-menu__item')!.textContent!.trim()), 'Edited', 'an edit of the code shows in the menu');
 
@@ -175,12 +175,20 @@ try {
   await sideBlock.hover();
   await sideBlock.locator('.playground__tool--open').click();
   await until(sideOpen, true, 'the block\'s button opens it again');
-  await sideBlock.locator('.property-sheet-scrim').click({ position: { x: 10, y: 10 }, force: true });
+  // Pressed where the reader sees it: the stage's camera cuts the screen, and the sheet and its toolbar lie over it.
+  const seen = await sideBlock.evaluate(block => {
+    const scrim = block.querySelector('.property-sheet-scrim')!, stage = block.querySelector('.device-stage__viewport')!.getBoundingClientRect();
+    for (let y = Math.max(stage.top, 0) + 8; y < Math.min(stage.bottom, innerHeight); y += 12) for (let x = stage.left + 8; x < stage.right; x += 12) if (document.elementFromPoint(x, y) === scrim) return { x, y };
+    return null;
+  });
+  assert(seen, 'a part of its scrim shows, on top of the page behind it');
+  await page.mouse.click(seen.x, seen.y);
   await until(sideOpen, false, 'its scrim closes it');
 
   // A snackbar, in place: its action closes it and it stays in the page; the block's button shows it again.
   await page.goto(`${base}/components/snackbar/`, { waitUntil: 'networkidle' });
-  const snackBlock = page.locator('.property-section .playground').nth(1);
+  const snackCards = page.locator('.property-section .playground:not(:has([data-snack-app]))');
+  const snackBlock = snackCards.nth(1);
   await snackBlock.scrollIntoViewIfNeeded();
   const snack = snackBlock.locator('md3-catalog-snackbar-figure');
   const snackShown = () => snack.evaluate(node => node.shadowRoot!.querySelector('.mtrl-snackbar')!.classList.contains('mtrl-snackbar--visible'));
@@ -190,7 +198,7 @@ try {
   await snackBlock.hover();
   await snackBlock.locator('.playground__tool--open').click();
   await until(snackShown, true, 'the block\'s button shows it again');
-  assert(await page.locator('.property-section .playground').nth(0).locator('.playground__tool--open').count() === 0, 'a message alone has no button to show it again');
+  assert(await snackCards.nth(0).locator('.playground__tool--open').count() === 0, 'a message alone has no button to show it again');
 
   // On load, with the components' scripts late, a figure is never shown before its components are drawn.
   for (const slug of ['split-button', 'button', 'fab-menu', 'menu']) {
@@ -209,7 +217,9 @@ try {
         for (const block of document.querySelectorAll('.playground')) {
           const figure = [...block.children].find(child => !child.classList.contains('playground__corner') && !child.classList.contains('playground__code'));
           if (!figure || getComputedStyle(figure).visibility === 'hidden') continue;
-          const raw = [...figure.querySelectorAll('*'), figure].find(node => node.localName.includes('-') && !/-item$|^m-(radio|chip)$/.test(node.localName) && !node.shadowRoot);
+          const raw = [...figure.querySelectorAll('*'), figure].find(node => node.localName.includes('-') && !/-item$|^m-(radio|chip)$/.test(node.localName) && !node.shadowRoot
+            // The layer over a device's app, empty until its menu or tooltip is there: the app shows without waiting for it.
+            && !(node.matches('.device-stage .property-app > .property-surface:empty') && getComputedStyle(node).position === 'absolute'));
           if (raw) seen.rawFrames.push(raw.localName);
         }
         requestAnimationFrame(look);

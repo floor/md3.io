@@ -32,11 +32,11 @@ describe('Search overview playgrounds', () => {
     expect(withoutCode).toContain('Full-screen layout in the divided style');
     expect(withoutCode).toContain('Docked layout in the divided style');
 
-    // Results content: our own mail results using m-list, m-list-item, m-icon-button stars, and local photos.
-    expect(withoutCode).toContain('Train to Sintra');
-    expect(withoutCode).toContain('Alfama dinner table');
+    // Working apps (2026-12-25): a mail app's messages, which the search narrows, and recipes with local photos.
+    expect(withoutCode).toContain('Train to Sintra from Lisbon');
     expect(withoutCode).toContain('Lisbon packing list');
-    expect(withoutCode).toContain('Star Train to Sintra');
+    expect(withoutCode).toContain('Strawberry jam');
+    expect(withoutCode.match(/data-search-opened/g)).toHaveLength(6);
     expect(withoutCode).toContain('/dist/photos/');
     expect(withoutCode).not.toMatch(/picsum\.photos\/id\//);
   });

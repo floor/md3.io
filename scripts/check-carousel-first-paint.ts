@@ -32,7 +32,7 @@ try {
   // The page's inline first fit shows a drawn figure once its sheets have loaded (fit.ts, firstFit).
   await page.waitForTimeout(300);
 
-  const measure = () => page.evaluate(() => [...document.querySelectorAll('.property-app--carousel > m-carousel')].map(element => {
+  const measure = () => page.evaluate(() => [...document.querySelectorAll('.property-app--carousel m-carousel')].map(element => {
     let visible = true;
     for (let node: Element | null = element; node; node = node.parentElement) {
       const style = getComputedStyle(node);
@@ -60,8 +60,8 @@ try {
     screen.items.forEach((width, k) => assert(Math.abs(width - (now.items[k] ?? 0)) <= 1,
       `${PATH}: screen #${i + 1}'s item ${k + 1} is ${width}px drawn, ${now.items[k]}px once upgraded: ${JSON.stringify(screen.items)} → ${JSON.stringify(now.items)}`));
   });
-  const edges = await page.evaluate(() => [...document.querySelectorAll('.property-app--carousel > m-carousel')].map(element => {
-    const screen = element.parentElement!.getBoundingClientRect(), own = element.getBoundingClientRect(), zoom = own.width / (element as HTMLElement).offsetWidth;
+  const edges = await page.evaluate(() => [...document.querySelectorAll('.property-app--carousel m-carousel')].map(element => {
+    const screen = element.closest('.property-app--carousel')!.getBoundingClientRect(), own = element.getBoundingClientRect(), zoom = own.width / (element as HTMLElement).offsetWidth;
     const first = Math.min(...[...element.shadowRoot!.querySelectorAll('[part~="item"]')].map(item => item.getBoundingClientRect()).filter(box => box.width > 0 && box.right > own.left + 16 * zoom + 1).map(box => box.left));
     return { left: (own.left - screen.left) / zoom, right: (screen.right - own.right) / zoom, photo: (first - screen.left) / zoom };
   }));

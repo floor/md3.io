@@ -3,36 +3,9 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": {
-      "name": "phone-bottom",
-      "height": 380
-    },
     "name": "files' FAB menu",
     "content": {
-      "template": "list-app",
-      "scene": "Files",
-      "rows": [
-        [
-          "Travel",
-          "12 files",
-          "folder"
-        ],
-        [
-          "Receipts",
-          "48 files",
-          "folder"
-        ],
-        [
-          "Plan for the garden",
-          "Edited yesterday",
-          "article"
-        ],
-        [
-          "Lake photos",
-          "31 photos",
-          "photoLibrary"
-        ]
-      ],
+      "template": "files-app",
       "elements": [
         {
           "id": "new",
@@ -59,37 +32,34 @@
           ]
         }
       ]
+    },
+    "stage": {
+      "devices": [
+        "phone"
+      ],
+      "device": "phone",
+      "still": true,
+      "cameras": {
+        "phone": {
+          "zoom": 0.55,
+          "at": [
+            0.5,
+            1
+          ],
+          "on": [
+            0.5,
+            0.97
+          ]
+        }
+      }
     }
   },
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": {
-      "name": "phone-bottom",
-      "height": 320
-    },
     "name": "notes' FAB menu",
     "content": {
-      "template": "list-app",
-      "scene": "Notes",
-      "rows": [
-        [
-          "Shopping list",
-          "Milk, eggs, bread"
-        ],
-        [
-          "Trip",
-          "Book the train"
-        ],
-        [
-          "Ideas",
-          "A garden bench"
-        ],
-        [
-          "Weekend",
-          "Call Anna, water the plants"
-        ]
-      ],
+      "template": "notes-menu-app",
       "elements": [
         {
           "id": "create",
@@ -115,6 +85,17 @@
           ]
         }
       ]
+    },
+    "stage": {
+      "devices": [
+        "phone",
+        "tablet"
+      ],
+      "device": "phone",
+      "height": 600,
+      "models": {
+        "tablet": "ipad-mini"
+      }
     }
   },
   "groups": [
@@ -122,7 +103,6 @@
       "key": "color",
       "title": "Color",
       "text": "Its colour set: primary, secondary or tertiary.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -215,7 +195,6 @@
       "key": "size",
       "title": "Size",
       "text": "The FAB's size: default, medium or large.",
-      "layout": "stage",
       "set": true,
       "values": [
         {

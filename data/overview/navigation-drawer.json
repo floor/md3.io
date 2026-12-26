@@ -3,11 +3,6 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": {
-      "name": "tablet-side",
-      "width": 600,
-      "height": 420
-    },
     "name": "files app's drawer",
     "content": {
       "template": "places",
@@ -68,6 +63,36 @@
             "Recipes",
             "14 files",
             "Nov 15"
+          ],
+          [
+            "Reading list",
+            "Edited by you",
+            "Nov 12"
+          ],
+          [
+            "House photos",
+            "86 files",
+            "Nov 9"
+          ],
+          [
+            "Insurance",
+            "5 files",
+            "Nov 3"
+          ],
+          [
+            "Piano scores",
+            "22 files",
+            "Oct 28"
+          ],
+          [
+            "Bike repairs",
+            "Edited by you",
+            "Oct 21"
+          ],
+          [
+            "Letters",
+            "9 files",
+            "Oct 14"
           ]
         ],
         "shared": [
@@ -85,6 +110,26 @@
             "Team calendar",
             "From Omar Said",
             "Nov 20"
+          ],
+          [
+            "Hiking routes",
+            "From Mia Torres",
+            "Nov 17"
+          ],
+          [
+            "Choir recordings",
+            "From Jordan Reyes",
+            "Nov 11"
+          ],
+          [
+            "Moving checklist",
+            "From Felix Braun",
+            "Nov 2"
+          ],
+          [
+            "Book club notes",
+            "From Grace Kim",
+            "Oct 26"
           ]
         ],
         "recent": [
@@ -97,6 +142,31 @@
             "Travel notes",
             "Opened yesterday",
             "18:02"
+          ],
+          [
+            "Recipes",
+            "Opened yesterday",
+            "12:40"
+          ],
+          [
+            "Budget 2027",
+            "Opened Thursday",
+            "16:15"
+          ],
+          [
+            "Choir recordings",
+            "Opened Tuesday",
+            "20:31"
+          ],
+          [
+            "Reading list",
+            "Opened Monday",
+            "8:12"
+          ],
+          [
+            "Hiking routes",
+            "Opened last week",
+            "Nov 20"
           ]
         ],
         "starred": [
@@ -104,25 +174,66 @@
             "Garden plan",
             "Edited by you",
             "9:24"
+          ],
+          [
+            "Recipes",
+            "14 files",
+            "Nov 15"
+          ],
+          [
+            "Hiking routes",
+            "From Mia Torres",
+            "Nov 17"
+          ],
+          [
+            "Insurance",
+            "5 files",
+            "Nov 3"
           ]
         ],
         "bin": [
           [
             "Old draft",
             "Deleted in 12 days"
+          ],
+          [
+            "Packing list, summer",
+            "Deleted in 19 days"
+          ],
+          [
+            "Untitled",
+            "Deleted in 26 days"
           ]
         ]
+      }
+    },
+    "stage": {
+      "devices": [
+        "desktop"
+      ],
+      "device": "desktop",
+      "still": true,
+      "cameras": {
+        "desktop": {
+          "zoom": 0.8,
+          "at": [
+            0,
+            0
+          ],
+          "on": [
+            0.07,
+            0.16
+          ]
+        }
+      },
+      "models": {
+        "desktop": "window-1024"
       }
     }
   },
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": {
-      "name": "tablet-side",
-      "width": 640,
-      "height": 420
-    },
     "name": "mail app's drawer",
     "content": {
       "template": "places",
@@ -190,6 +301,61 @@
             "Lee Chen",
             "Recipe to try",
             "Mon"
+          ],
+          [
+            "Mia Torres",
+            "Holiday photos",
+            "Sun"
+          ],
+          [
+            "Jordan Reyes",
+            "Choir on Thursday",
+            "Sat"
+          ],
+          [
+            "Priya Nair",
+            "Keys to the studio",
+            "Sat"
+          ],
+          [
+            "Sam Holt",
+            "The boat is booked",
+            "Fri"
+          ],
+          [
+            "Noah Berg",
+            "Chess, same time?",
+            "Dec 4"
+          ],
+          [
+            "Elena Rossi",
+            "Bread starter, day five",
+            "Dec 3"
+          ],
+          [
+            "Omar Haddad",
+            "Notes from the talk",
+            "Dec 2"
+          ],
+          [
+            "Grace Kim",
+            "A spare ticket",
+            "Dec 1"
+          ],
+          [
+            "Felix Braun",
+            "Moving day",
+            "Nov 29"
+          ],
+          [
+            "Lucia Marin",
+            "Garden plans",
+            "Nov 28"
+          ],
+          [
+            "Tom Baker",
+            "Lost umbrella",
+            "Nov 27"
           ]
         ],
         "outbox": [
@@ -201,6 +367,11 @@
           [
             "To the team",
             "Notes from Friday",
+            "Sending"
+          ],
+          [
+            "To Grace Kim",
+            "Re: A spare ticket",
             "Sending"
           ]
         ],
@@ -214,6 +385,31 @@
             "Mia Torres",
             "Holiday photos",
             "Oct 28"
+          ],
+          [
+            "Elena Rossi",
+            "Bread starter, day five",
+            "Dec 3"
+          ],
+          [
+            "Lucia Marin",
+            "Garden plans",
+            "Nov 28"
+          ],
+          [
+            "Priya Nair",
+            "Map of the studio",
+            "Nov 15"
+          ],
+          [
+            "Lee Chen",
+            "Dumplings, step by step",
+            "Nov 2"
+          ],
+          [
+            "Sam Holt",
+            "Lake cabin address",
+            "Sep 30"
           ]
         ],
         "trash": [
@@ -226,6 +422,26 @@
             "Store",
             "Your receipt",
             "Oct 27"
+          ],
+          [
+            "Cinema",
+            "This week's programme",
+            "Oct 24"
+          ],
+          [
+            "Garden club",
+            "Bulbs to plant now",
+            "Oct 20"
+          ],
+          [
+            "Library",
+            "Your loan ends soon",
+            "Oct 16"
+          ],
+          [
+            "Shoe shop",
+            "A parcel is on its way",
+            "Oct 12"
           ]
         ],
         "work": [
@@ -238,8 +454,76 @@
             "Omar Said",
             "Design review notes",
             "Mon"
+          ],
+          [
+            "Elena Rossi",
+            "Slides for Tuesday",
+            "Mon"
+          ],
+          [
+            "Noah Berg",
+            "Travel expenses",
+            "Fri"
+          ],
+          [
+            "Priya Nair",
+            "Studio booking",
+            "Thu"
+          ],
+          [
+            "Tom Baker",
+            "Print proofs",
+            "Dec 9"
+          ],
+          [
+            "Lucia Marin",
+            "Interview schedule",
+            "Dec 8"
+          ],
+          [
+            "Felix Braun",
+            "New desk layout",
+            "Dec 4"
           ]
         ]
+      }
+    },
+    "stage": {
+      "devices": [
+        "tablet",
+        "desktop"
+      ],
+      "device": "tablet",
+      "height": 420,
+      "cameras": {
+        "tablet": {
+          "zoom": 0.62,
+          "margin": 44,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.08
+          ]
+        },
+        "desktop": {
+          "zoom": 0.47,
+          "margin": 44,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.08
+          ]
+        }
+      },
+      "models": {
+        "tablet": "ipad-mini",
+        "desktop": "window-1024"
       }
     }
   },
@@ -248,7 +532,6 @@
       "key": "dense",
       "title": "Density",
       "text": "Dense items are 36dp high, with a 48dp hit target; the type and the icons stay the same.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -366,7 +649,6 @@
       "key": "icons",
       "title": "Icons",
       "text": "A destination can show an icon before its label.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -475,7 +757,6 @@
       "key": "sections",
       "title": "Sections",
       "text": "A destination with destinations of its own is a section that opens and closes.",
-      "layout": "stage",
       "set": true,
       "values": [
         {

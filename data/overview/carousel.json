@@ -3,11 +3,6 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": {
-      "name": "phone-top",
-      "width": 400,
-      "height": 420
-    },
     "name": "saved places",
     "content": {
       "template": "carousel-lists",
@@ -35,11 +30,27 @@
           "bookmark"
         ],
         [
-          "Favourites",
+          "Favorites",
           "Private · 9 places",
           "heart"
+        ],
+        [
+          "Travel plans",
+          "Shared · 4 trips",
+          "flight"
+        ],
+        [
+          "Restaurants to try",
+          "Private · 23 places",
+          "restaurant"
+        ],
+        [
+          "Weekend walks",
+          "Shared · 11 places",
+          "landscape"
         ]
-      ]
+      ],
+      "bar": "Explore"
     },
     "tools": {
       "options": [
@@ -49,16 +60,31 @@
           "label": "Loop the carousel"
         }
       ]
+    },
+    "stage": {
+      "devices": [
+        "phone"
+      ],
+      "device": "phone",
+      "still": true,
+      "cameras": {
+        "phone": {
+          "zoom": 0.6,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.07
+          ]
+        }
+      }
     }
   },
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": {
-      "name": "phone-top",
-      "width": 430,
-      "height": 320
-    },
     "name": "places at a glance",
     "content": {
       "template": "carousel-show-all",
@@ -73,9 +99,10 @@
         129,
         65
       ],
-      "count": 7,
-      "height": 210,
-      "action": "Show all"
+      "count": 8,
+      "height": 196,
+      "action": "Show all",
+      "less": "Show fewer"
     },
     "tools": {
       "options": [
@@ -85,6 +112,27 @@
           "label": "Loop the carousel"
         }
       ]
+    },
+    "stage": {
+      "devices": [
+        "phone"
+      ],
+      "device": "phone",
+      "height": 360,
+      "cameras": {
+        "phone": {
+          "zoom": 1,
+          "margin": 20,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.11
+          ]
+        }
+      }
     }
   },
   "groups": [
@@ -92,7 +140,6 @@
       "key": "multi-browse",
       "title": "Multi-browse",
       "text": "The default: at least one large, one medium and one small item, and more large ones as the container grows.",
-      "layout": "stage",
       "set": true,
       "single": true,
       "values": [
@@ -128,7 +175,6 @@
       "key": "uncontained",
       "title": "Uncontained",
       "text": "Items keep one size and run off the trailing edge, and the list scrolls freely, without settling on an item.",
-      "layout": "stage",
       "set": true,
       "single": true,
       "values": [
@@ -156,7 +202,6 @@
       "key": "hero",
       "title": "Hero",
       "text": "One large item, with a glimpse of the next.",
-      "layout": "stage",
       "set": true,
       "single": true,
       "values": [
@@ -184,7 +229,6 @@
       "key": "hero-center",
       "title": "Centred hero",
       "text": "One large item, centred between two small ones.",
-      "layout": "stage",
       "set": true,
       "single": true,
       "values": [
@@ -212,7 +256,6 @@
       "key": "full-screen",
       "title": "Full-screen",
       "text": "One item at a time, edge to edge, scrolling vertically: a phone's whole screen.",
-      "layout": "stage",
       "set": true,
       "single": true,
       "values": [

@@ -12,13 +12,11 @@ import { statusBar } from './catalog';
 import { shapeClip, type MaterialShapeName } from 'material/core/shapes';
 import { highlightCode } from './content';
 import { FRAMEWORKS, type ElementMeta, type Framework } from '../shared/frameworks';
-import { exampleCode } from './example-block';
+import { exampleCode, withOwnStyles } from './example-block';
 import { elementMeta } from './elements-meta';
 import { components } from '../shared/components';
 import { MENU_PROPERTIES, MENU_SPLIT, MENU_TRIGGERS, type MenuScene } from '../shared/content/menu-properties';
 import { nameIcons } from '../shared/icon-code';
-import { authoredHtml } from './authored-html';
-import { LIST_DETAIL_NOTE, treeCodes } from './tree-code';
 import { renderStyles, scaffoldStyles } from './element-styles';
 import { codeSet } from './code-set';
 import { frameworkLogo } from './playground-panel';
@@ -26,8 +24,24 @@ import { serverRender } from './server-render';
 import { carouselPhoto, carouselPhotoUrl, carouselPhotos, type CarouselVariant } from '../shared/carousel-photos';
 import { photoFilter } from '../shared/photo-filter';
 import { renderPlaygrounds, type PlaygroundTools } from '../client/playground/render';
-import { renderFrame, resolveLayout, type PlaygroundLayout } from '../client/playground/layouts';
-import { validatePlaygroundPage, type PlaygroundPageSpec, type PlaygroundValueSpec } from '../client/playground/schema';
+import { validatePlaygroundPage, type PlaygroundPageSpec, type PlaygroundStageSpec, type PlaygroundValueSpec } from '../client/playground/schema';
+import { deviceStage } from './device-stage';
+import { scaffoldScreen, type ScaffoldScreen } from './scaffold-screens';
+import { INFO_CODE, SETTINGS_CODE, infoApp, settingsApp, mapApp, PHOTO_CODE, photoApp, PLACE_CODE, SHARE_CODE, shareApp, SONG_CODE, songApp, staysApp, staysCode } from './sheet-screens';
+import { alarmApp, alarmsApp } from './alarm-screens';
+import { PICKER_APPS } from './picker-screens';
+import { appBar as smallBar, appScreen } from './app-screen';
+import { MODELS, modelFor } from '../shared/device-stage';
+import { newsApp } from './badge-screens';
+import { badgedApp, chatsApp, type Chat } from './chat-screens';
+import { albumApp, composeApp, filesApp, notesApp, notesMenuApp, tripApp } from './fab-screens';
+import { messageApp, noteApp } from './message-screens';
+import { PHOTO_TOOLBAR, SNACKBAR_APPS } from './snackbar-screens';
+import { MENU_APPS } from './menu-screens';
+import { FORMATTING, TOOLTIP_APPS, TRACKS } from './tooltip-screens';
+import { FIELDS_APPS } from './scroll-screens';
+import { WAIT_APPS } from './wait-screens';
+import { SEARCH_APPS, searchApp } from './search-screens';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { ADDON_NOTES, ADDON_PROPERTIES } from './addon-properties';
@@ -56,7 +70,7 @@ export interface PropertySection {
   /** `name` is the legend's wording (the label, capitalised, otherwise). */
   /** `config` is the value as the component's options: the frameworks' code comes from it (codesOf);
    *  `vanilla` writes the vanilla code out where the generator has none. */
-  values: readonly { label: string; markup: string; name?: string; config?: Record<string, unknown>; vanilla?: string; html?: string; tools?: PlaygroundTools; slug?: string; after?: string; items?: { label: string; config: Record<string, unknown>; slug?: string }[]; parent?: { slug: string; config: Record<string, unknown>; childrenKey: string } }[];
+  values: readonly { label: string; markup: string; staged?: 'settings' | 'still'; name?: string; config?: Record<string, unknown>; vanilla?: string; html?: string; tools?: PlaygroundTools; slug?: string; after?: string; items?: { label: string; config: Record<string, unknown>; slug?: string }[]; parent?: { slug: string; config: Record<string, unknown>; childrenKey: string } }[];
   /** The stage lays the values out in a column (wide or tall values). */
   stack?: boolean; pairs?: boolean; quads?: boolean;
   /** Room above each value for an open menu, and between them. */
@@ -108,19 +122,42 @@ const appBar = (type: string) => screen(m('app-bar', { type, headline: 'My libra
   m('icon-button', { slot: 'leading', icon: symbols.menu, 'aria-label': 'Open navigation' }) + m('icon-button', { slot: 'trailing', icon: symbols.heart, 'aria-label': 'Favorite' })), 'appbar');
 // The top of a phone: an app bar over a list that scrolls under it. With `scrollTarget` the bar follows
 // that list (its scrolled state, and a medium or large bar compresses), as the app bar's document says.
-const library = [['Mirror lake', 'Waterhouse'], ['Honeydew', 'Waterhouse'], ['Paper boats', 'The Lindens'], ['Northern line', 'Ada Vale'], ['Glasshouse', 'The Lindens'],
-  ['Slow river', 'Ada Vale'], ['Small hours', 'Waterhouse'], ['Harbour lights', 'The Lindens'], ['Open water', 'Ada Vale'], ['Late bloom', 'Waterhouse']];
+// A music library: each song with its album's cover.
+const covers = { 'Mirror lake': 1015, Glasshouse: 1060, 'Northern line': 1016, 'Open water': 1011, 'Slow tide': 1043, 'Paper streets': 1059, 'Winter garden': 1036, 'Field notes': 1039, 'Low light': 1018 } as const;
+const library: readonly [song: string, artist: string, album: keyof typeof covers, length: string][] = [
+  ['Honeydew', 'Waterhouse', 'Mirror lake', '3:25'], ['Paper boats', 'The Lindens', 'Glasshouse', '3:58'], ['Slow river', 'Ada Vale', 'Open water', '5:01'], ['Small hours', 'Waterhouse', 'Mirror lake', '3:39'],
+  ['Northbound', 'Ada Vale', 'Northern line', '3:46'], ['Glass garden', 'Marlow', 'Slow tide', '4:33'], ['First train', 'The Lindens', 'Paper streets', '2:58'], ['Lanterns', 'Waterhouse', 'Winter garden', '4:05'],
+  ['Half awake', 'Ada Vale', 'Field notes', '3:17'], ['Long way down', 'Marlow', 'Low light', '5:22'], ['Small maps', 'Waterhouse', 'Mirror lake', '3:52'], ['Harbour lights', 'The Lindens', 'Glasshouse', '4:44'],
+  ['Winter coat', 'Ada Vale', 'Northern line', '3:09'], ['Salt air', 'Marlow', 'Slow tide', '3:31'], ['Open window', 'The Lindens', 'Paper streets', '4:12'], ['Late bloom', 'Waterhouse', 'Winter garden', '3:48'],
+  ['High tide', 'Ada Vale', 'Open water', '4:20'], ['Quiet engine', 'Marlow', 'Low light', '3:55'], ['Greenhouse', 'The Lindens', 'Glasshouse', '3:12'], ['Letters home', 'Ada Vale', 'Field notes', '4:01'],
+];
+/** The apps under a phone's app bar: its title, its buttons, and what scrolls under it. */
+const barApps = {
+  library: { title: 'My library', leading: ['menu', 'Open navigation'], actions: [['search', 'Search'], ['moreVert', 'More options']],
+    content: () => m('list', { 'aria-label': 'My library', variant: 'segmented', tone: 'surface-container' }, library.map(([song, artist, album, length], index) => m('list-item', { headline: song, selected: index === 1, 'supporting-text': `${artist} · ${album}`, 'leading-image': `https://picsum.photos/id/${covers[album]}/112/112`, 'trailing-text': length })).join('')) },
+  article: { title: 'A week on the lake', leading: ['arrowBack', 'Back'], actions: [['bookmark', 'Save the article'], ['share', 'Share']],
+    content: () => `<article class="property-article">${m('carousel', { variant: 'hero', 'item-width': 480, 'aria-label': 'Photos of the lake' },
+      ([[1011, 'A canoe on the lake'], [873, 'The lake between its mountains'], [594, 'The boathouse at night'], [1015, 'The view from the ridge']] as const).map(([id, alt]) => m('carousel-item', { src: `https://picsum.photos/id/${id}/800/600`, alt })).join(''))}`
+      + m('list', { 'aria-label': 'Author', selection: 'none' }, m('list-item', { headline: 'Mia Torres', 'supporting-text': '6 min read', 'leading-avatar': 'M' }))
+      + '<p>We had planned five huts in seven days. By the second morning the boat had changed our minds: the shortest way between two points here is over the water, and nobody is in a hurry.</p>'
+      + '<p class="property-article__heading">Pack for the evenings</p><p>The days are warm and the nights are not. Bring a wool layer, a dry bag for the camera, and a second pair of socks for the crossing back.</p>'
+      + '<p class="property-article__heading">Where to start</p><p>The boathouse at the north end rents canoes by the week. Ask for the map with the springs on it; they are not marked on any other.</p>'
+      + '<p>From there it is two easy hours to the first island. Land on the east side, where the beach is sand rather than stone, and you will have the afternoon sun until six.</p>'
+      + '<p class="property-article__heading">When the wind turns</p><p>It comes from the west after lunch, most days. Cross in the morning, keep to the shore after two, and leave the long stretch for the last day.</p>'
+      + '<p>We came home with one hut stamped out of five, and no regrets.</p>'
+      + `${m('divider')}<p class="property-article__heading">Read next</p>${m('list', { 'aria-label': 'Read next', variant: 'segmented', tone: 'surface-container' },
+        ([['Five huts in seven days', 'The route on foot', 1018], ['A first canoe', 'What to rent, what to buy', 1015], ['Rain plans', 'Two days indoors, well spent', 1059]] as const).map(([headline, text, id]) => m('list-item', { headline, 'supporting-text': text, 'leading-image': `https://picsum.photos/id/${id}/112/112` })).join(''))}</article>` },
+} as const satisfies Record<string, { title: string; leading: readonly [keyof typeof symbols, string]; actions: readonly (readonly [keyof typeof symbols, string])[]; content: () => string }>;
+type BarApp = keyof typeof barApps;
 let screens = 0;
-const phoneTop = (type: string, follow = false, scrolled = false) => {
+const barApp = (type: string, follow = false, scrolled = false, name: BarApp = 'library') => {
+  const app = barApps[name];
   const id = `property-scroll-${++screens}`;
-  // The phone's status bar (the time, signal, battery), as the overview cards' frames show it.
-  return `<div class="property-top property-top--${type}"><div class="property-top__screen">${statusBar}<div class="property-top__body">`
-    + m('app-bar', { type, headline: 'My library', ...(follow ? { 'scroll-target': id } : { 'no-scroll': true }) },
-      m('icon-button', { slot: 'leading', icon: symbols.menu, 'aria-label': 'Open navigation' }) + m('icon-button', { slot: 'trailing', icon: symbols.heart, 'aria-label': 'Favorite' }))
-    // The library, material's list (FLO-1740), in the element the bar follows as it scrolls.
-    + `<div class="property-top__list" id="${id}" tabindex="0" aria-label="My library"${scrolled ? ' data-start-scroll' : ''}>`
-    + m('list', { 'aria-label': 'My library', selection: 'none' }, library.map(([title, artist]) => m('list-item', { headline: title!, 'supporting-text': artist! })).join(''))
-    + `</div></div></div></div>`;
+  const bar = m('app-bar', { slot: 'top', type, headline: app.title, ...(follow ? { 'scroll-target': id } : { 'no-scroll': true }) },
+    m('icon-button', { slot: 'leading', icon: symbols[app.leading[0]], 'aria-label': app.leading[1] }) + app.actions.map(([icon, label]) => m('icon-button', { slot: 'trailing', icon: symbols[icon], 'aria-label': label })).join(''));
+  // The app's content (its list is material's, FLO-1740), in the element the bar follows as it scrolls.
+  const list = `<div class="property-app__scroller" id="${id}" tabindex="0" aria-label="${app.title}"${scrolled ? ' data-start-scroll' : ''}>${app.content()}</div>`;
+  return `<div class="property-app property-app--scaffold property-app--barred">${appScreen({ top: bar, main: list })}</div>`;
 };
 // The variants, as M3's figure: each bar alone, at its own height, stacked and numbered.
 const variantBar = (type: string, insetLayout?: string, subtitle?: string, titleAlign?: string) => `<div class="property-bar property-bar--${type}">` + m('app-bar', { type, headline: 'Headline', 'no-scroll': true, 'inset-layout': insetLayout, subtitle, 'headline-align': titleAlign },
@@ -166,7 +203,7 @@ const codesOf = (page: string, value: { config?: Record<string, unknown>; vanill
   if (generated.vanilla) generated.vanilla = nameIcons(generated.vanilla);
   // A screen's own HTML (authored-html.ts) is its real markup, children and all.
   const own = value.html ? { ...generated, html: value.html } : generated;
-  const written = value.vanilla ? { ...own, vanilla: value.vanilla } : own;
+  const written = value.vanilla ? { ...own, vanilla: withOwnStyles(value.vanilla) } : own;
   // A screen written out whole in each framework (a scaffold's tree) replaces the code made from its config.
   return value.frameworks ? { ...written, ...value.frameworks } : written;
 };
@@ -228,22 +265,41 @@ const quoted = (text: string) => `'${text.replace(/\\/g, '\\\\').replace(/'/g, "
  */
 /** A contained carousel strip's widest, `.property-carousel`'s in styles/catalog.css. */
 const STRIP_WIDTH = 880;
-function carouselScreen(slug: string, settings: Record<string, unknown>, below: { markup: string; code: string; imports: string[]; parts: string[] }, frame?: PlaygroundLayout) {
-  const { layout, photos, count, height = 200, ...options } = settings as { layout: CarouselVariant; photos?: number[]; count?: number; height?: number };
+function carouselScreen(slug: string, settings: Record<string, unknown>, below: { markup: string; code: string; imports: string[]; parts: string[] }) {
+  const { layout, photos, count, height = 200, bar, inStage: _, ...options } = settings as { layout: CarouselVariant; photos?: number[]; count?: number; height?: number; bar?: string; inStage?: boolean };
   const { markup, config } = elementOf(slug, { ...options, ...(layout === 'multi-browse' ? {} : { variant: layout }), ariaLabel: 'Places to explore',
     slides: overviewPhotos(layout, photos).slice(0, count).map(photo => ({ image: carouselPhotoUrl(layout, photo.id), alt: `${photo.title}, ${photo.location}` })) });
   const carousel = exampleCode({ slug, config, handlers: [], actions: [] }).code.vanilla ?? '';
   const vanilla = nameIcons(carousel
-    .replace("import { createCarousel } from 'material';", `import { ${['createCarousel', ...below.imports].join(', ')} } from 'material';`)
+    .replace("import { createCarousel } from 'material';", `import { ${[...(bar ? ['createAppBar', 'createIconButton'] : []), 'createCarousel', ...below.imports].sort().join(', ')} } from 'material';\nimport createScaffold from 'material/components/scaffold';`)
     .replace(/carousel\.element\.style\.height = [^\n]*\n/, `carousel.element.style.height = '${height}px';\n`)
     .replace(/document\.body\.append\(carousel\.element\);\n?$/, '')
-    + below.code + `\ndocument.body.append(${['carousel.element', ...below.parts].join(', ')});\n`);
+    // The slides of their own, where what is below shows them too.
+    .replace(/^(const carousel = [\s\S]*?\n)  slides: (\[\n[\s\S]*?\n  \]),/m, (all, before: string, slides: string) => below.code.includes('slides.') ? `const slides = ${slides.replace(/^  /gm, '')};\n\n${before}  slides,` : all)
+    + below.code + scaffoldCode(bar, exploreBar, ['carousel.element', ...below.parts]));
   // Its width on the element: the server lays its items out at the width it is written (material/ssr, the carousel's
   // authored-width preview), so the first paint is the upgraded one (the owner, 2026-12-17: the header's photos moved
-  // on load). The phone's screen, less its 8px frame each side.
-  const width = frame?.frame === 'phone' && frame.width ? frame.width - 2 * 8 : 0;
-  return { config, vanilla, markup: `<div class="property-app property-app--carousel">${markup.replace(/ style="[^"]*"/, ` style="${width ? `width: ${width}px; ` : ''}height: ${height}px"`)}${below.markup}</div>` };
+  // on load). The stage's phone; the browser then gives it its pane's (src/client/catalog/carousel.ts).
+  const width = MODELS[modelFor('phone')].width;
+  return { config, vanilla, markup: `<div class="property-app property-app--scaffold property-app--carousel${bar ? '' : ' property-app--no-bar'}">${appScreen({ top: bar ? smallBar(bar, ...exploreBar) : '', main: `${markup.replace(/ style="[^"]*"/, ` style="width: ${width}px; height: ${height}px"`)}${below.markup}` })}</div>` };
 }
+/** A screen's bar: its leading button, then its actions. */
+type ScreenBar = readonly [readonly [keyof typeof symbols, string], (readonly (readonly [keyof typeof symbols, string])[])?];
+const exploreBar: ScreenBar = [['menu', 'Open navigation'], [['search', 'Search']]], usageBar: ScreenBar = [['arrowBack', 'Back']], downloadsBar: ScreenBar = [['arrowBack', 'Library'], [['search', 'Search']]];
+/** The end of a screen's code: what it made, in the page of a scaffold, under its app bar if it has one. */
+const scaffoldCode = (title: string | undefined, [leading, actions = []]: ScreenBar, parts: string[]) => `${title ? `
+const bar = createAppBar({ title: ${quoted(title)}, scrollable: false });
+${[leading, ...actions].map(([icon, label], at) => `bar.${at ? 'addTrailingElement' : 'addLeadingElement'}(createIconButton({ icon: '${symbols[icon]}', ariaLabel: ${quoted(label)} }).element);`).join('\n')}
+` : ''}
+const page = document.createElement('div');
+${title ? '' : "page.style.paddingTop = '16px';\n"}page.append(${parts.join(', ')});
+
+const scaffold = createScaffold({
+  layout: 'single-pane',
+${title ? '  top: bar.element,\n' : ''}  panes: { main: page },
+});
+document.body.append(scaffold.element);
+`;
 /** A figure drawn by a catalog script (src/client/catalog), from its code's options; its scene is what is no option. */
 const figureOf = (slug: string, config: Record<string, unknown>, scene?: Record<string, unknown>) =>
   `<md3-catalog-${slug}-figure class="property-surface" data-playground-surface="events" config="${escape(JSON.stringify(config))}"${scene ? ` scene="${escape(JSON.stringify(scene))}"` : ''}></md3-catalog-${slug}-figure>`;
@@ -261,46 +317,13 @@ const cardAnatomy: PropertySection[] = [
   { key: 'anatomy', title: 'Anatomy', text: 'The parts of a card, top to bottom, in the order the card places them.',
     values: [{ label: 'anatomy', name: 'Anatomy', markup: anatomyCard() }], anatomy: anatomyParts },
 ];
-const sheetText = '<p class="property-sheet__text">A place for useful context, related information and settings.</p>';
-const sideSheet = (position: string) => screen(`<div class="property-sheet-page">Page content</div>` + m('side-sheet', { open: true, headline: 'Details', width: 220, position }, sheetText), 'sheet');
-const bottomSheet = (attrs: Attributes) => screen(`<div class="property-sheet-page">Page content</div>` + m('bottom-sheet', { open: true, headline: 'Plan your visit', ...attrs }, sheetText), 'sheet');
 // A modal sheet opens in the top layer, over the whole page: its figure is the sheet in place with the
 // scrim a modal sheet has, drawn in the screen.
-const scrim = '<div class="property-sheet-scrim" data-playground-scrim aria-hidden="true"></div>';
 // The side sheet's scene: a shop's lamps, the sheet its filters; the bottom sheet's, a city and a place in it.
 // The shop's lamps, a two-line list as M3's: the name, the price under it. Beside a standard sheet, the page
 // keeps clear of it (at the end or the start); a modal one lies over it.
-const lamps = [['Arc floor lamp', '€189'], ['Linen table lamp', '€69'], ['Brass reading lamp', '€119'], ['Paper pendant', '€45']];
-const shopPage = (beside = '') => `<div class="property-shop${beside ? ` property-shop--beside-${beside}` : ''}"><h3>Lamps</h3>${m('list', { 'aria-label': 'Lamps', selection: 'none' }, lamps.map(([name, price]) => m('list-item', { headline: name, 'supporting-text': price })).join(''))}</div>`;
-const filters = () => `<div class="property-shop__filters">${m('checkbox', { checked: true }, 'Floor lamps')}${m('checkbox', { checked: true }, 'Table lamps')}${m('checkbox', {}, 'Pendants')}${m('checkbox', {}, 'Under €100')}</div>`;
 // data-playground-surface: the property block follows the sheet's open attribute (playground).
-const sideOf = (attrs: Attributes, modal = false) => screen(`${shopPage(modal ? "" : String(attrs.position ?? "end"))}${modal ? scrim : ''}` + m('side-sheet', { open: true, 'data-playground-surface': 'attribute', headline: 'Filters', width: 220, ...attrs }, filters()), 'sheet');
 // A sheet value's code: the factory's options for what the figure shows.
-const sideCode = (options: Record<string, unknown>) => ({ config: { title: 'Filters', width: 220, ...options } });
-const bottomCode = (options: Record<string, unknown>) => ({ config: { title: 'Ristorante Lumen', peekHeight: 196, ...options } });
-const cityPage = '<img class="property-map__photo" src="https://picsum.photos/id/1067/840/600" alt="" width="420" height="300">';
-const place = () => `<p class="property-sheet__text">Italian · 400 m · Open until 23:00</p><div class="property-map__actions">${m('button', { variant: 'filled', icon: symbols.schedule }, 'Book')}${m('button', { variant: 'tonal', icon: symbols.share }, 'Share')}</div>`
-  + '<p class="property-sheet__text property-sheet__more">Hand-made pasta, a terrace over the river, and a wine list from small Italian growers.</p>';
-const bottomOf = (attrs: Attributes, modal = false) => screen(`${cityPage}${modal ? scrim : ''}` + m('bottom-sheet', { open: true, 'data-playground-surface': 'attribute', headline: 'Ristorante Lumen', 'peek-height': 196, ...attrs }, place()), 'sheet property-screen--bottom');
-// Bottom sheet content, as M3's figures: actions as a list with icons, or as a grid, a divider between kinds.
-// Bottom sheet content as M3's figures, in material's components (the owner, 2026-11-28: always use material
-// components when possible; FLO-1740): actions as a list with leading icons, or as clickable cards in a grid;
-// people as clickable cards; dividers as m-divider.
-const sheetRows = (rows: [string, string][]) => m('list', { 'aria-label': 'Actions', selection: 'none', class: 'property-sheet-list' },
-  rows.map(([label, icon]) => m('list-item', { headline: label, 'leading-icon': icon })).join(''));
-const sheetGrid = (cells: [string, string][]) => `<div class="property-sheet-grid" role="group" aria-label="Actions">${cells.map(([label, icon]) => m('card', { clickable: true, variant: 'filled', 'aria-label': label, class: 'property-sheet-tile' }, `${icon}<span>${label}</span>`)).join('')}</div>`;
-const sheetDivider = () => m('divider', { class: 'property-sheet-divider' });
-const people = [['Ada Vale', 64], ['Sam Holt', 91], ['Lee Chen', 177], ['Rosa Diaz', 338], ['Tom Reyes', 1005]] as const;
-const phoneSheet = (photo: string, alt: string, content: string, handle = true) => `<div class="property-welcome property-welcome--sheet"><div class="property-bottom"><img src="${photo}" alt="${alt}" width="420" height="260">`
-  + m('bottom-sheet', { open: true, 'data-playground-surface': 'attribute', expanded: true, 'aria-label': alt, ...(handle ? {} : { 'no-drag-handle': true }) }, content)
-  + '<div class="property-phone__home" aria-hidden="true"><span></span></div></div></div>';
-// A phone's bottom sheet without its phone: the layout draws the frame (data/overview/bottom-sheet.json).
-const sheetOnPhoto = (photo: string, alt: string, content: string, options: Record<string, unknown>) => `<div class="property-bottom"><img src="${photo}" alt="${alt}" width="420" height="260">${sheetElement('bottom-sheet', options, content)}</div>`;
-const musicContent = m('list', { 'aria-label': 'Album', selection: 'none', class: 'property-sheet-list' },
-  m('list-item', { headline: 'Sunday morning', 'supporting-text': 'Various artists', 'leading-image': 'https://picsum.photos/id/160/112/112' })) + sheetDivider()
-  + sheetRows([['Add to playlist…', symbols.playlistAdd], ['Go to album', symbols.album], ['Go to artist', symbols.personSearch], ['Sleep timer', symbols.bedtime]]);
-const photosContent = () => sheetGrid([['Share', symbols.share], ['Add to', symbols.add], ['Trash', symbols.delete], ['Archive', symbols.archive]])
-  + `${sheetDivider()}<p class="property-sheet-label">Send</p><div class="property-sheet-people" role="group" aria-label="Send to">${people.map(([name, id]) => m('card', { clickable: true, variant: 'filled', 'aria-label': `Send to ${name}`, class: 'property-sheet-tile property-sheet-person' }, `<img src="https://picsum.photos/id/${id}/96/96" alt="" width="48" height="48"><span>${name.split(' ')[0]}</span>`)).join('')}</div>`;
 // Sheets in property blocks (playground): each closes as itself (its close button, its scrim,
 // Escape), and the block's button opens it again.
 
@@ -308,11 +331,11 @@ const photosContent = () => sheetGrid([['Share', symbols.share], ['Add to', symb
 // value (src/client/catalog/menu.ts), since <m-menu> opens in the top layer, one at a time. Its button opens
 // and closes it; its code comes from the same values (src/shared/content/menu-properties.ts).
 const menuOf = (suffix: string, label: string, name: string) => {
-  const { config = {}, entries, selected, trigger = 'button', submenu } = MENU_PROPERTIES[suffix]!;
-  const scene: MenuScene = { kind: trigger, selected, submenu };
-  // The code holds the menu and what opens it, as the figure: a button, a FAB, or the split button whose menu it is.
-  const options = trigger === 'split' ? { ...MENU_SPLIT, items: entries } : { trigger: MENU_TRIGGERS[trigger], ...config, items: entries };
-  const markup = `<div class="property-menu">${figureOf('menu', options, { ...scene })}</div>`;
+  const { config = {}, entries, selected, trigger = 'button', submenu, opener, app } = MENU_PROPERTIES[suffix]!;
+  const scene: MenuScene = { kind: app ? 'app' : trigger, selected, submenu };
+  // The code holds the menu and what opens it, as the figure: a button, or the split button whose menu it is.
+  const options = trigger === 'split' ? { ...MENU_SPLIT, items: entries } : { trigger: { ...MENU_TRIGGERS[trigger], ...opener }, ...config, items: entries };
+  const figure = figureOf('menu', options, { ...scene }), markup = app ? MENU_APPS[app](figure) : `<div class="property-menu">${figure}</div>`;
   if (trigger === 'split') return { label, name, markup, slug: 'split-button', config: options };
   // The selected item: the factory's only (FLO-1769: m-menu-item has no selected attribute).
   return { label, name, markup, after: selected ? `menu.setSelected('${selected}');\n` : undefined, config: options };
@@ -329,9 +352,9 @@ const snack = (config: Record<string, unknown>) => `<div class="property-snackba
 
 // ─── Playgrounds from JSON (data/overview/<slug>.json, playground/schema.ts) ─────────────────
 // A page's playgrounds are data: each group a property, each value its content (a named template, below), its
-// layout (playground/layouts.ts, the frame drawn around the content) and its config, from which its
+// device stage if it is seen on one (./device-stage.ts) and its config, from which its
 // code comes. A template makes the markup, and may give the config and the vanilla code it implies.
-type Made = { markup: string; config?: Record<string, unknown>; vanilla?: string; html?: string; /** Each framework's code written out (tree-code.ts), over the generated. */ frameworks?: Record<string, string>; slug?: string; after?: string; items?: { label: string; config: Record<string, unknown>; slug?: string }[]; parent?: { slug: string; config: Record<string, unknown>; childrenKey: string } };
+export type Made = { markup: string; config?: Record<string, unknown>; vanilla?: string; html?: string; /** Each framework's code written out (tree-code.ts), over the generated. */ frameworks?: Record<string, string>; slug?: string; after?: string; items?: { label: string; config: Record<string, unknown>; slug?: string }[]; parent?: { slug: string; config: Record<string, unknown>; childrenKey: string } };
 /** An icon named in the JSON (`"icon": "edit"`) is its symbol's markup. */
 const withIcons = (options: Record<string, unknown>): Record<string, unknown> => Object.fromEntries(Object.entries(options).map(([key, value]) =>
   [key, (/icon(AtMin)?$/i.test(key) || key === 'avatar') && typeof value === 'string' ? symbols[value as keyof typeof symbols] ?? value : Array.isArray(value) ? value.map(item => item && typeof item === 'object' ? withIcons(item as Record<string, unknown>) : item as unknown)
@@ -344,7 +367,8 @@ const iconConstants = new Map(Object.values(symbols).map(svg => [`${(symbolFile(
  * carries, waits for the catalog's module (data-indeterminate).
  */
 const elementOf = (slug: string, settings: Record<string, unknown>): { markup: string; config: Record<string, unknown> } => {
-  const { template: _, id: __, scene: ___, ...options } = settings;
+  // The figure's own settings, not the component's options: its template, its place and whether a stage holds it.
+  const { template: _, id: __, scene: ___, inStage: ____, ...options } = settings;
   const config = withIcons(options);
   const [element, script = ''] = exampleCode({ slug, config, handlers: [], actions: [] }).code.html!.split('<script type="module">');
   let markup = element!.trim();
@@ -383,107 +407,14 @@ const searchElement = (slug: string, settings: Record<string, unknown>) => eleme
   ...settings, ...(settings.avatar ? { avatar: avatarImg, avatarLabel: 'Ada Vale\'s account' } : {}) });
 type ElementItem = Record<string, unknown> & { id: string };
 const elementsOf = (slug: string, settings: Record<string, unknown>) => (settings.elements as ElementItem[]).map(item => ({ label: item.id, slug, ...elementOf(slug, item) }));
-// A clock's alarm settings, dimmed behind the dialog that changes the alarm's sound. The screen follows M3's
-// layout, read on 2026-11-28: a small top app bar with a back button and its headline
-// (https://m3.material.io/components/app-bars/specs), two-line list items with a leading icon, 16dp at the
-// start and 24dp at the end, no dividers (https://m3.material.io/components/lists/specs), and a switch for a
-// setting that applies at once (https://m3.material.io/components/switch/guidelines). Heights are Compose's:
-// a 64dp small app bar, a 72dp two-line item.
-const alarmScreen = (config: Record<string, unknown>) => `<div class="property-device property-device--dialog"><div class="property-device__screen property-dialog-screen">${statusBar}`
-      + `<div class="alarm-bar"><span class="alarm-bar__back" aria-hidden="true">${symbols.arrowBack}</span><h3>Alarm</h3></div>`
-      + '<ul class="alarm-list">'
-      + `<li><span class="alarm-list__icon" aria-hidden="true">${symbols.schedule}</span><span class="alarm-list__text"><strong>Time</strong><span>7:00 AM</span></span></li>`
-      + `<li><span class="alarm-list__icon" aria-hidden="true">${symbols.calendarToday}</span><span class="alarm-list__text"><strong>Repeat</strong><span>Weekdays</span></span></li>`
-      // The row reopens the dialog once it is closed (src/client/catalog/dialog.ts), and shows the sound OK chose.
-      + `<li><button type="button" class="alarm-list__row property-dialog-screen__open" aria-haspopup="dialog"><span class="alarm-list__icon" aria-hidden="true">${symbols.musicNote}</span><span class="alarm-list__text"><strong>Alarm sound</strong><span data-alarm-sound>None</span></span></button></li>`
-      + `<li><span class="alarm-list__icon" aria-hidden="true">${symbols.snooze}</span><span class="alarm-list__text"><strong>Snooze</strong><span>10 minutes</span></span>${m('switch', { checked: true, 'aria-label': 'Snooze' })}</li>`
-      // The dialog's own overlay is the scrim, so it fades in and out with material's transitions.
-      + `</ul>${figureOf('dialog', config, { in: 'alarm' })}</div></div>`;
-// The full-screen dialog's screen: the clock's alarms, and the FAB that opens a new one.
-const alarmsScreen = (config: Record<string, unknown>) => `<div class="property-device property-device--dialog"><div class="property-device__screen property-dialog-screen property-dialog-screen--full">${statusBar}`
-      + '<div class="alarm-bar alarm-bar--top"><h3>Alarms</h3></div>'
-      + '<ul class="alarm-list">'
-      + `<li><span class="alarm-list__icon" aria-hidden="true">${symbols.alarm}</span><span class="alarm-list__text"><strong>7:00 AM</strong><span>Weekdays</span></span>${m('switch', { checked: true, 'aria-label': '7:00 AM' })}</li>`
-      + `<li><span class="alarm-list__icon" aria-hidden="true">${symbols.alarm}</span><span class="alarm-list__text"><strong>9:30 AM</strong><span>Weekends</span></span>${m('switch', { 'aria-label': '9:30 AM' })}</li>`
-      + `</ul>${m('fab', { icon: symbols.add, 'aria-label': 'New alarm', 'aria-haspopup': 'dialog', class: 'alarm-fab property-dialog-screen__open' })}`
-      + `${figureOf('dialog', config, { in: 'alarm' })}</div></div>`;
+const fabScreen = (app: (button: string) => string, slug: string, settings: Record<string, unknown>) => { const items = elementsOf(slug, settings); return { items, markup: app(items.map(item => item.markup).join('')) }; };
 /** A sheet as its code writes it, around the figure's own content. The block follows its open attribute (playground). */
 const sheetElement = (slug: string, options: Record<string, unknown>, content: string) => {
   const open = /^<m-[^>]*>/.exec(elementOf(slug, { ...options, content: '<p></p>' }).markup)![0];
   return `${open.slice(0, -1)} data-playground-surface="attribute">${content}</m-${slug}>`;
 };
 /** A template: what it shows, from its settings and the value's options, which the code is written from too. */
-// The scaffold's screens. M3's scaffold (https://m3.material.io/foundations/layout/scaffold/overview, read 2026-12-06):
-// "The layout scaffold structures every piece of an adaptive layout into bars, rails, and panes"; its panes
-// (https://m3.material.io/foundations/layout/scaffold/panes, read 2026-12-06) are "Fixed: Width doesn't change based on
-// available space" or "Flexible", and its canonical layouts (https://m3.material.io/foundations/layout/canonical-layouts/overview,
-// read 2026-12-06) are feed, list-detail and supporting pane. As M3's figures draw them, the window is the surface
-// container, the status bar and the rail sit on it, and each pane is a rounded surface of its own. Each screen is
-// material's <m-scaffold>, drawn on the server, in a device as wide as its breakpoint: the scaffold reads its own width,
-// so the phone shows one pane and the tablet two. In list-detail a message chosen opens (src/client/catalog/scaffold.ts).
-type ScaffoldScreen = { device?: 'phone' | 'foldable' | 'tablet'; layout?: 'list-detail' | 'supporting-pane' | 'feed'; top?: boolean; bottom?: boolean; leading?: boolean; pane?: string; near?: boolean; small?: boolean; wide?: boolean; expanded?: boolean };
-const SCAFFOLD_MAIL = [
-  { from: 'Ali Connors', subject: 'Brunch this weekend?', time: '10:12', body: ['Are you free on Saturday? There is a new place by the river, and they keep a table for us until noon.', 'Sam and Ada are in. Bring the camera: the light on the water is lovely in the morning.'] },
-  { from: 'Trevor Hansen', subject: 'Summer BBQ', time: '9:40', body: ['We are planning the BBQ for the last Sunday of June, in the garden as last year.', 'Could you bring the long table? I will sort out the grill and the drinks.'] },
-  { from: 'Sandra Adams', subject: 'The photos from Lisbon', time: 'Yesterday', body: ['Here they are at last: the trams, the castle and that sunset in Alfama.', 'The album is shared with all four of us, so add yours when you can.'] },
-  { from: 'Britta Holt', subject: 'Recipe to try', time: 'Mon', body: ['The lemon cake from Sunday: two eggs, a cup of yoghurt, and the zest of three lemons.', 'Forty minutes in the oven, and let it cool before the glaze.'] },
-  { from: 'Jennifer Ray', subject: 'Birthday gift', time: 'Sun', body: ['Shall we all chip in for the record player Sam keeps looking at?', 'I can order it this week if everyone is in.'] },
-  { from: 'Ian Rowe', subject: 'The train tickets', time: 'Sat', body: ['Booked: the 8:15 on Friday, coach C, seats 41 to 44.', 'The tickets are in the app, and I printed a copy just in case.'] },
-  { from: 'Lena Park', subject: 'Book club on Thursday', time: 'Fri', body: ['We meet at mine at seven. Finish the last three chapters if you can.', 'I will make soup; bring something sweet.'] },
-];
-const SCAFFOLD_PLACES = [['inbox', 'Mail', symbols.inbox], ['chat', 'Chat', symbols.chatBubble], ['meet', 'Meet', symbols.videocam]] as const;
-const SCAFFOLD_TRAVEL = [['inbox', 'Explore', symbols.explore], ['saved', 'Saved', symbols.bookmark], ['photos', 'Photos', symbols.image], ['albums', 'Albums', symbols.photoLibrary]] as const;
-const SCAFFOLD_FEED = [['City lights', 'The skyline at dusk', 1067], ['The castle', 'On its hill above the forest', 1040], ['The valley', 'Pines along the river', 1043], ['First snow', 'A winter morning', 1036], ['The falls', 'A walk to the waterfall', 1039], ['High ground', 'Above the clouds', 1018], ['The river', 'Through the gorge', 1015]] as const;
-const SCAFFOLD_COMMENTS = [['Lily MacDonald', 'now', 'Thanks for the plan. Could we add Sintra on day two?'], ['Ziad Aouad', '23 minutes ago', 'The castle opens at nine: early is best, before the queues.'], ['Ada Vale', '1 hour ago', 'I booked the fado table for Saturday at eight.']] as const;
-// The screens' titles are the app's, not the page's: paragraphs, out of the page's outline.
-// One message is drawn, the first; the others are its text, which the page puts in its place when one is chosen
-// (src/client/catalog/scaffold.ts). Seven drawn messages per screen were most of the page's weight.
-const SCAFFOLD_MAIL_TEXT = escape(JSON.stringify(SCAFFOLD_MAIL));
-const scaffoldMessage = (message: typeof SCAFFOLD_MAIL[number], back: boolean) => `<article class="scaffold-mail" data-mail="${SCAFFOLD_MAIL_TEXT}">`
-  + `<div class="scaffold-mail__bar">${back ? m('icon-button', { icon: symbols.arrowBack, 'aria-label': 'Back to the inbox', 'data-scaffold-back': '' }) : ''}<span></span>`
-  + `${m('icon-button', { icon: symbols.archive, 'aria-label': 'Archive' })}${m('icon-button', { icon: symbols.delete, 'aria-label': 'Delete' })}${m('icon-button', { icon: symbols.moreVert, 'aria-label': 'More' })}</div>`
-  + `<p class="scaffold-title" data-mail-subject>${escape(message.subject)}</p><div class="scaffold-mail__from"><span class="scaffold-avatar" aria-hidden="true" data-mail-initial>${message.from.charAt(0)}</span><p><strong data-mail-from>${escape(message.from)}</strong><span data-mail-time>to me · ${escape(message.time)}</span></p></div>`
-  + `<div data-mail-body>${message.body.map(line => `<p>${escape(line)}</p>`).join('')}</div>`
-  + `<div class="scaffold-mail__actions">${m('button', { variant: 'tonal', icon: symbols.reply }, 'Reply')}${m('button', { variant: 'outlined', icon: symbols.share }, 'Forward')}</div></article>`;
-const scaffoldPanes = (layout: NonNullable<ScaffoldScreen['layout']>, back: boolean): string => {
-  if (layout === 'feed') return `<div slot="feed" class="scaffold-pane scaffold-feed">${SCAFFOLD_FEED.map(([city, line, photo]) => m('card', { variant: 'filled' },
-    `<img src="https://picsum.photos/id/${photo}/480/300" alt="" width="480" height="300" loading="lazy"><p class="scaffold-feed__name">${escape(city)}</p><p class="scaffold-feed__line">${escape(line)}</p>`)).join('')}</div>`;
-  if (layout === 'supporting-pane') return '<article slot="main" class="scaffold-pane scaffold-doc"><p class="scaffold-title">Three days in Lisbon</p><p class="scaffold-doc__meta">Shared with 3 people · Edited 10 minutes ago</p>'
-    + '<p class="scaffold-heading">Day one: Baixa and Alfama</p><p>The 28 tram climbs from Martim Moniz to the castle. Walk down through Alfama in the late afternoon, and stay for fado: the small houses keep a few tables for those who come early.</p>'
-    + '<p class="scaffold-heading">Day two: Belém</p><p>The monastery opens at ten. Take the train along the river, and leave the tower and the custard tarts for the afternoon, when the queues are shorter.</p>'
-    + '<p class="scaffold-heading">Day three: Sintra</p><p>An early train from Rossio, forty minutes. The palace gardens are best before noon.</p></article>'
-    + `<aside slot="supporting" class="scaffold-pane scaffold-comments"><div class="scaffold-comments__head"><p class="scaffold-heading">Comments</p>${m('icon-button', { icon: symbols.close, 'aria-label': 'Close comments' })}</div>`
-    + SCAFFOLD_COMMENTS.map(([who, when, said]) => `<div class="scaffold-comment"><div class="scaffold-mail__from"><span class="scaffold-avatar" aria-hidden="true">${who.charAt(0)}</span><p><strong>${escape(who)}</strong><span>${escape(when)}</span></p></div><p>${escape(said)}</p></div>`).join('')
-    + '</aside>';
-  return `<div slot="list" class="scaffold-pane scaffold-inbox">${m('list', { 'aria-label': 'Inbox', selection: 'single', value: '0' }, SCAFFOLD_MAIL.map((message, at) => m('list-item', { value: String(at), headline: message.from, 'supporting-text': message.subject, 'trailing-text': message.time, 'leading-avatar': message.from.charAt(0) })).join(''))}</div>`
-    + `<div slot="detail" class="scaffold-pane scaffold-detail">${scaffoldMessage(SCAFFOLD_MAIL[0]!, back)}</div>`;
-};
-const scaffoldScreen = (settings: ScaffoldScreen): Made => {
-  const { device = 'tablet', layout = 'list-detail', top, bottom, leading, pane, near, small, wide, expanded } = settings;
-  // Mail is list-detail's; the trip plans and the feed are a travel app's, with its own destinations: the bar holds
-  // three, a rail all four.
-  const places = layout === 'list-detail' ? SCAFFOLD_PLACES : SCAFFOLD_TRAVEL;
-  const labels: Record<string, Record<string, string>> = { 'list-detail': { 'list-label': 'Inbox', 'detail-label': 'Message' }, 'supporting-pane': { 'main-label': 'Three days in Lisbon', 'supporting-label': 'Comments' }, feed: { 'feed-label': 'Places' } };
-  const title = layout === 'feed' ? 'Places' : layout === 'supporting-pane' ? 'Trip plans' : 'Inbox';
-  // The rail's FAB is the default 56dp one: material's rail pads its header for it (20dp each side of 96dp); the 80dp
-  // medium FAB overflowed it and was cut.
-  const regions = (top ? m('app-bar', { slot: 'top', headline: title, 'no-scroll': true }, m('icon-button', { slot: 'trailing', icon: symbols.search, 'aria-label': 'Search' })) : '')
-    + (bottom ? m('navigation-bar', { slot: 'bottom', value: 'inbox', 'aria-label': 'Main' }, places.slice(0, 3).map(([value, label, icon]) => m('navigation-bar-item', { value, icon }, label)).join('')) : '')
-    + (leading ? m('navigation-rail', { slot: 'leading', value: 'inbox', 'aria-label': 'Main', ...(expanded ? { expanded: true, 'expanded-width': 220 } : { 'no-toggle': true }) },
-      (expanded ? m('extended-fab', { slot: 'header', icon: symbols.add, size: 'medium', variant: 'tertiary' }, layout === 'list-detail' ? 'Compose' : 'New trip')
-        : m('fab', { slot: 'header', icon: layout === 'list-detail' ? symbols.edit : symbols.add, 'aria-label': layout === 'list-detail' ? 'Compose' : 'New trip', variant: 'tertiary' })) + places.map(([value, label, icon]) => m('navigation-rail-item', { value, icon }, label)).join('')) : '');
-  const children = regions + scaffoldPanes(layout, device !== 'tablet');
-  // Its stylesheet linked, as every element's is (element-styles.ts): a page of nine scaffolds carried nine copies.
-  const scaffold = renderScaffold({ layout, ...labels[layout], ...(pane ? { pane } : {}) }, children, scaffoldStyles);
-  // Its code is the same tree, as written: the scaffold with its bars, rails and panes.
-  const html = authoredHtml(`<m-scaffold${attributes({ layout, ...labels[layout], ...(pane ? { pane } : {}) })}>${children}</m-scaffold>`);
-  // Every framework's code is the same tree (the owner, 2026-12-24: "all the code"), its icons imported.
-  const frameworks = treeCodes(`<m-scaffold${attributes({ layout, ...labels[layout], ...(pane ? { pane } : {}) })}>${children}</m-scaffold>`,
-    layout === 'list-detail' ? { note: LIST_DETAIL_NOTE } : {});
-  const camelLabels = Object.fromEntries(Object.entries(labels[layout]!).map(([name, value]) => [name.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase()), value]));
-  return { config: { layout, ...camelLabels, ...(pane ? { pane } : {}) }, markup: `<div class="property-device property-device--scaffold property-device--${device}${near ? ' property-device--near' : ''}${small ? ' property-device--small' : ''}${wide ? ' property-device--wide' : ''}"><div class="property-device__screen scaffold-screen">${statusBar}${scaffold}</div></div>`, html, frameworks };
-};
-const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>, options: Record<string, unknown>, layout?: PlaygroundLayout) => Made> = {
+const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>, options: Record<string, unknown>) => Made> = {
   // The component as it is, its options the settings: one, or several in a row.
   element: (slug, settings) => elementOf(slug, settings),
   // A live <m-scroll-field> element for the Scroll fields Accessibility tab figures.
@@ -526,7 +457,7 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
   },
   // A maps app's saved places (as M3's carousel figure): a carousel of photos over the visitor's lists, each a material
   // list row with its icon and a menu.
-  'carousel-lists': (slug, settings, _options, layout) => {
+  'carousel-lists': (slug, settings) => {
     const { title, rows, ...options } = settings as { title: string; rows: string[][] };
     const icon = (name: string) => symbols[name as keyof typeof symbols];
     const items = rows.flatMap(([headline, supporting, symbol], at) => [
@@ -534,7 +465,7 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
       m('list-item', { headline: headline!, 'supporting-text': supporting!, 'leading-icon': icon(symbol!), 'trailing-icon': symbols.moreVert }),
     ]).join('');
     return carouselScreen(slug, options, {
-      markup: `<h3>${escape(title)}</h3>${m('list', { 'aria-label': title, selection: 'none' }, items)}`,
+      markup: `<p class="property-app__heading">${escape(title)}</p>${m('list', { 'aria-label': title, selection: 'none' }, items)}`,
       imports: ['createList'], parts: ['heading', 'lists.element'],
       code: `
 const heading = document.createElement('h2');
@@ -548,21 +479,38 @@ ${rows.map(([headline, supporting, symbol], at) => `${at ? "    { kind: 'divider
   ],
 });
 `,
-    }, layout);
+    });
   },
   // Places at a glance (as M3's hero carousel figure): the carousel, and a text button under it to show them all.
-  'carousel-show-all': (slug, settings, _options, layout) => {
-    const { action, ...options } = settings as { action: string };
+  'carousel-show-all': (slug, settings) => {
+    const { action, less, ...options } = settings as { action: string; less: string; layout: CarouselVariant; photos: number[]; count: number };
+    const all = overviewPhotos(options.layout, options.photos).slice(0, options.count).map(photo => `<img loading="lazy" src="${carouselPhotoUrl(options.layout, photo.id)}" alt="${escape(`${photo.title}, ${photo.location}`)}" width="240" height="240">`).join('');
     return carouselScreen(slug, options, {
-      markup: `<div class="property-app__actions">${m('button', { variant: 'text' }, escape(action))}</div>`,
-      imports: ['createButton'], parts: ['showAll.element'],
+      markup: `<div class="property-app__actions">${m('button', { variant: 'text', 'data-show-all': less, 'aria-expanded': 'false' }, escape(action))}</div><div class="property-saved__grid" data-all-photos hidden>${all}</div>`,
+      imports: ['createButton'], parts: ['showAll.element', 'grid'],
       code: `
 const showAll = createButton({ text: ${quoted(action)}, variant: 'text' });
+
+// Every photo in a grid, in the carousel's place until the button is pressed again.
+const grid = document.createElement('div');
+grid.style.cssText = 'display: none; grid-template-columns: 1fr 1fr; gap: 4px';
+grid.append(...slides.map(({ image, alt }) => {
+  const photo = Object.assign(document.createElement('img'), { src: image, alt, loading: 'lazy' });
+  photo.style.cssText = 'width: 100%; aspect-ratio: 1; object-fit: cover';
+  return photo;
+}));
+let open = false;
+showAll.on('click', () => {
+  open = !open;
+  grid.style.display = open ? 'grid' : 'none';
+  carousel.element.style.display = open ? 'none' : '';
+  showAll.setText(!open ? ${quoted(action)} : ${quoted(less)});
+});
 `,
-    }, layout);
+    });
   },
   // An app's list, filling its screen.
-  'list-screen': (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-app">${markup}</div>` }; },
+  'chats-app': (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: chatsApp(markup) }; },
   // Tasks to tick (src/client/catalog/list.ts).
   tasks: (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-tasks"><h3>${escape(String(settings.scene))}</h3>${markup}</div>` }; },
   // A divider between two rows; or, vertical, between a row's actions.
@@ -582,9 +530,12 @@ const showAll = createButton({ text: ${quoted(action)}, variant: 'text' });
     const shown = Object.entries(lists).map(([place, rows], at) => m('list', { 'aria-label': place, selection: 'none', 'data-for': place, ...(at ? { hidden: true } : {}) },
       rows.map(([headline, supporting, trailing]) => m('list-item', { headline: headline!, 'supporting-text': supporting!, ...(trailing ? { 'trailing-text': trailing } : {}) })).join(''))).join('');
     const content = `<div class="property-app__lists">${shown}</div>`;
-    // Over a bar: material's scaffold holds the screen (the owner, 2026-11-30: for small pieces of UI too), drawn on the server.
-    if (frame === 'bar') return { config, markup: `<div class="property-app property-app--scaffold" data-places>${renderScaffold({ layout: 'single-pane' }, `<div slot="main">${shown}</div>${markup.replace('<m-navigation-bar', '<m-navigation-bar slot="bottom"')}`, scaffoldStyles)}</div>` };
-    return { config, markup: `<div class="property-app property-app--${frame}" data-places>${frame === 'side' ? markup + content : m('app-bar', { headline: title!, 'no-scroll': true }, m('icon-button', { slot: 'leading', icon: symbols.arrowBack, 'aria-label': 'Back' })) + markup + content}</div>` };
+    // Material's scaffold holds the screen (the owner, 2026-11-30: for small pieces of UI too), drawn on the server: a bar
+    // at its bottom, and in a device stage a rail or a drawer along its leading side, or tabs under its app bar.
+    const slot = frame === 'bar' ? 'bottom' : !settings.inStage ? undefined : frame === 'side' ? 'leading' : 'top';
+    const bar = (name?: string) => m('app-bar', { ...(name ? { slot: name } : {}), headline: title!, 'no-scroll': true }, m('icon-button', { slot: 'leading', icon: symbols.arrowBack, 'aria-label': 'Back' }));
+    if (slot) return { config, markup: `<div class="property-app property-app--scaffold" data-places>${renderScaffold({ layout: 'single-pane' }, `${frame === 'tabs' ? bar(slot) : ''}<div slot="main">${shown}</div>${markup.replace(`<m-${slug}`, `<m-${slug} slot="${slot}"`)}`, scaffoldStyles)}</div>` };
+    return { config, markup: `<div class="property-app property-app--${frame}" data-places>${frame === 'side' ? markup + content : bar() + markup + content}</div>` };
   },
   // A music app's downloads, as M3's segmented button figure: a title, the choice of what to show, and the list.
   // A phone's data usage, overall or today (as M3's figure): the amount used and its share of the limit, then the
@@ -603,12 +554,8 @@ const showAll = createButton({ text: ${quoted(action)}, variant: 'text' });
       + '</div>').join('');
     const q = (text: string) => `'${text.replace(/'/g, "\\'")}'`;
     const vanilla = nameIcons(`import { createSegmentedButton } from 'material/components/segmented-button';
-import { createIconButton, createList, createProgress } from 'material';
-
-const screen = document.createElement('section');
-const back = createIconButton({ icon: '${symbols.arrowBack}', ariaLabel: 'Back' });
-const title = document.createElement('h1');
-title.textContent = ${q(title)};
+import { createAppBar, createIconButton, createList, createProgress } from 'material';
+import createScaffold from 'material/components/scaffold';
 
 const period = createSegmentedButton({
   ariaLabel: ${q(String(options.ariaLabel ?? title))},
@@ -640,11 +587,8 @@ const panels = Object.fromEntries(Object.entries(usage).map(([key, { used, of, v
 const show = key => { for (const [name, panel] of Object.entries(panels)) panel.hidden = name !== key; };
 period.on('change', ({ value }) => show(value[0]));
 show(${q(selected ?? Object.keys(periods)[0]!)});
-
-screen.append(back.element, title, period.element, ...Object.values(panels));
-document.body.append(screen);
-`);
-    return { config, vanilla, markup: `<div class="property-app property-app--usage" data-places>${m('icon-button', { icon: symbols.arrowBack, 'aria-label': 'Back' })}<div class="property-usage__head"><h3>${escape(title)}</h3>${markup}</div>${shown}</div>` };
+${scaffoldCode(title, usageBar, ['period.element', '...Object.values(panels)'])}`);
+    return { config, vanilla, markup: `<div class="property-app property-app--scaffold" data-places>${appScreen({ top: smallBar(title, ...usageBar), main: `<div class="property-choice">${markup}${shown}</div>` })}</div>` };
   },
   downloads: (slug, settings) => {
     // One material list per segment, the selected one shown; choosing another shows its own (src/client/catalog/glance.ts).
@@ -652,15 +596,12 @@ document.body.append(screen);
     const { markup, config } = elementOf(slug, options);
     const selected = options.segments.find(segment => segment.selected)?.value;
     const shown = Object.entries(lists).map(([kind, rows]) => m('list', { variant: 'segmented', tone: 'surface-container', selection: 'none', 'aria-label': kind, 'data-for': kind, ...(kind === selected ? {} : { hidden: true }) },
-      rows.map(([headline, supporting, image]) => m('list-item', { headline: headline!, 'supporting-text': supporting!, 'leading-image': image!, 'trailing-icon': symbols.playCircle })).join(''))).join('');
+      rows.map(([headline, supporting, image]) => m('list-item', { headline: headline!, 'supporting-text': supporting!, 'leading-image': image! }, m('icon-button', { slot: 'trailing', icon: symbols.playArrow, 'aria-label': `Play ${headline}`, 'data-play': headline }))).join(''))).join('');
     // Its code is the whole screen: the title, the segmented button, a list per choice and the switch between them.
     const q = (text: string) => `'${text.replace(/'/g, "\\'")}'`;
     const vanilla = nameIcons(`import { createSegmentedButton } from 'material/components/segmented-button';
-import { createList } from 'material';
-
-const screen = document.createElement('section');
-const title = document.createElement('h1');
-title.textContent = ${q(title)};
+import { createAppBar, createIconButton, createList } from 'material';
+import createScaffold from 'material/components/scaffold';
 
 const choice = createSegmentedButton({
   ariaLabel: ${q(String(options.ariaLabel ?? title))},
@@ -673,8 +614,24 @@ const downloads = {
 ${Object.entries(lists).map(([kind, rows]) => `  ${kind}: [\n${rows.map(([headline, supporting, image]) => `    { headline: ${q(headline!)}, supportingText: ${q(supporting!)}, cover: ${q(image!)} },`).join('\n')}\n  ],`).join('\n')}
 };
 
-// One segmented list per choice, its covers leading and a play icon trailing.
+// One segmented list per choice, its covers leading and a play button trailing; one plays at a time.
 const cover = src => Object.assign(document.createElement('img'), { src, alt: '' });
+const play = { icon: '${symbols.playArrow}', verb: 'Play' }, pause = { icon: '${symbols.pause}', verb: 'Pause' };
+let playing;
+const playButton = name => {
+  const button = createIconButton({ icon: play.icon, ariaLabel: \`Play \${name}\` });
+  const set = on => {
+    const { icon, verb } = on ? pause : play;
+    button.setIcon(icon).setAriaLabel(\`\${verb} \${name}\`);
+  };
+  button.on('click', () => {
+    const same = playing === set;
+    playing?.(false);
+    playing = same ? undefined : set;
+    playing?.(true);
+  });
+  return button.element;
+};
 const lists = Object.fromEntries(Object.entries(downloads).map(([kind, rows]) => [kind, createList({
   variant: 'segmented',
   tone: 'surface-container',
@@ -682,7 +639,7 @@ const lists = Object.fromEntries(Object.entries(downloads).map(([kind, rows]) =>
   items: rows.map(({ cover: src, ...row }) => ({
     ...row,
     leading: { type: 'image', content: cover(src) },
-    trailing: { type: 'icon', content: '${symbols.playCircle}' },
+    trailing: { type: 'control', content: playButton(row.headline) },
   })),
 })]));
 
@@ -690,74 +647,61 @@ const lists = Object.fromEntries(Object.entries(downloads).map(([kind, rows]) =>
 const show = kind => { for (const [key, list] of Object.entries(lists)) list.element.hidden = key !== kind; };
 choice.on('change', ({ value }) => show(value[0]));
 show(${q(selected ?? Object.keys(lists)[0]!)});
-
-screen.append(title, choice.element, ...Object.values(lists).map(list => list.element));
-document.body.append(screen);
-`);
-    return { config, vanilla, markup: `<div class="property-app property-app--downloads" data-places><h3>${escape(title)}</h3>${markup}${shown}</div>` };
+${scaffoldCode(title, downloadsBar, ['choice.element', '...Object.values(lists).map(list => list.element)'])}`);
+    return { config, vanilla, markup: `<div class="property-app property-app--scaffold" data-places>${appScreen({ top: smallBar(title, ...downloadsBar), main: `<div class="property-choice">${markup}${shown}</div>` })}</div>` };
   },
   // The component in a plain window of a size of its own (`screen`).
   'in-screen': (slug, settings) => { const { markup, config } = elementOf(slug, { ...settings, screen: undefined }); return { config, markup: screen(markup, String(settings.screen)) }; },
-  // A message open in a mail app, its actions in a toolbar over it.
-  'mail-message': (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-app property-app--mail">${m('list', { 'aria-label': 'From', selection: 'none' }, m('list-item', { headline: 'Ada Vale', 'supporting-text': 'to me', 'trailing-text': '9:24', 'leading-avatar': 'A' }))}<h3>Saturday at the lake</h3><p>The boat is ours from ten until four. I will bring the basil and the good bread, so you only need the towels.</p><p>Shall we meet at the pier?</p>${markup}</div>` }; },
-  // A note being written, its formatting in a toolbar under it.
-  note: (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-memo"><h3>Packing for the coast</h3><p>Walking shoes, a warm layer for the evenings, and the small tent. Ask Sam about the stove.</p>${markup}</div>` }; },
+  // A message being read, and a note being written, each with its toolbar (message-screens.ts).
+  'mail-message': (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: messageApp(markup, settings.variant === 'docked') }; },
+  note: (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: noteApp(markup) }; },
   // A bar whose destinations carry badges; in a phone, under its messages.
   'badged-bar': (_, settings) => { const { markup, config } = elementOf('navigation-bar', settings); return { config, slug: 'navigation-bar', markup: screen(markup, 'wide') }; },
   'badged-item': (_, settings) => { const { markup, config } = elementOf('navigation-bar', settings); return { config, slug: 'navigation-bar', markup: `<div class="property-badge-item">${screen(markup, 'wide')}</div>` }; },
-  'badged-phone': (_, settings) => { const { markup, config } = elementOf('navigation-bar', { ...settings, rows: undefined }); return { config, slug: 'navigation-bar', markup: `<div class="property-app property-app--bar">${m('list', { 'aria-label': 'Chats' }, (settings.rows as string[][]).map(([headline, supporting, time]) => m('list-item', { headline, 'supporting-text': supporting, 'trailing-text': time, 'leading-avatar': headline!.charAt(0) })).join(''))}${markup}</div>` }; },
+  // A dot on the button that opens what is new, both in its code.
+  'news-app': (_, { inStage: __ }) => {
+    const button = elementOf('icon-button', { icon: 'notifications', ariaLabel: 'Notifications' }), badge = elementOf('badge', { variant: 'small', label: 'New' });
+    return { items: [{ label: 'button', slug: 'icon-button', ...button }, { label: 'badge', slug: 'badge', ...badge }], markup: newsApp(button.markup.replace('<m-icon-button', '<m-icon-button data-opens-updates'), badge.markup) };
+  },
+  // The bar or the rail, and each unread chat's badge, all in its code.
+  'badged-app': (_, { lists, title = 'Messages', rail, inStage: __, ...settings }) => {
+    const nav = rail ? 'navigation-rail' : 'navigation-bar', bar = elementOf(nav, settings), badges: { label: string; slug: string; markup: string; config: Record<string, unknown> }[] = [];
+    const markup = badgedApp(String(title), lists as Record<string, Chat[]>, bar.markup, ([from, , , unread]) => { const badge = elementOf('badge', { label: String(unread), ariaLabel: `${unread} unread` }); badges.push({ label: from, slug: 'badge', ...badge }); return badge.markup; });
+    return { markup, items: [{ label: rail ? 'rail' : 'bar', slug: nav, ...bar }, ...badges] };
+  },
   // The component in a card, its task: a form to fill, a wait to follow.
   'in-card': (slug, settings) => {
     const card = settings.card as { headline: string; subhead: string; actions: [string, string][] };
-    // `units: 'temperature'`: a temperature then its unit (°C, °F), converted when the unit changes (catalog/scroll-fields.ts).
-    const units = settings.units === 'temperature' ? ' data-scroll-temperature' : '';
-    const items = settings.elements ? elementsOf(slug, settings) : null, one = items ? null : elementOf(slug, { ...settings, card: undefined, units: undefined });
+    const items = settings.elements ? elementsOf(slug, settings) : null, one = items ? null : elementOf(slug, { ...settings, card: undefined });
     return { ...(items ? { items } : { config: one!.config }), markup: `<div class="property-card property-card--form"${items ? ' data-playground-set' : ''}>${m('card', { variant: 'elevated', headline: card.headline, subhead: card.subhead },
-      `<div class="property-form property-form--${slug}"${units}>${items ? items.map(item => item.markup).join('') : one!.markup}</div>` + card.actions.map(([variant, text]) => m('button', { slot: 'actions', variant }, text)).join(''))}</div>` };
+      `<div class="property-form property-form--${slug}">${items ? items.map(item => item.markup).join('') : one!.markup}</div>` + card.actions.map(([variant, text]) => m('button', { slot: 'actions', variant }, text)).join(''))}</div>` };
   },
-  // A list refreshing under its indicator.
-  refresh: (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-app property-app--refresh">${markup}${m('list', { 'aria-label': 'Tables tonight', selection: 'none' }, [['Ristorante Lumen', 'Italian, 400 m', '19:30'], ['The Old Mill', 'Grill, 1.2 km', '20:00']].map(([headline, supporting, time]) => m('list-item', { headline: headline!, 'supporting-text': supporting!, 'trailing-text': time! })).join(''))}</div>` }; },
-  // A search bar; its view open in a phone frame (Style & Layout, backed by M3 Search specs & guidelines
-  // read 2026-12-09: https://m3.material.io/components/search/overview, /specs, /guidelines); and over a mail app's list.
+  // An app that waits, then has its result (wait-screens.ts): the indicator is in it, its code alone in the block's.
+  'wait-app': (slug, { app, ...settings }) => { const { markup, config } = elementOf(slug, settings); return { config, markup: WAIT_APPS[app as keyof typeof WAIT_APPS](markup) }; },
+  // Scroll fields in the app they set (scroll-screens.ts).
+  'fields-app': (slug, { app, inStage: _, ...settings }) => { const items = elementsOf(slug, settings); return { items, markup: FIELDS_APPS[app as keyof typeof FIELDS_APPS](items.map(item => item.markup)) }; },
+  // A search bar.
   'search-bar': (slug, settings) => { const { markup, config } = searchElement(slug, settings); return { config, markup: `<div class="property-search">${markup}</div>` }; },
-  'search-view': (slug, settings) => { const { markup, config } = searchElement(slug, settings); return { config, markup: `<div class="property-search property-search--open">${markup.replace('<m-search', '<m-search data-shown-open')}</div>` }; },
-  'search-results': (slug, settings) => {
-    const results = (settings.results as { sender: string; subject: string; preview: string; time: string; photo?: number; starred?: boolean }[]) ?? [];
-    const variant = settings.variant === 'divided' ? 'divided' : 'contained';
-    const viewMode = settings.viewMode === 'docked' ? 'docked' : 'fullscreen';
-    const { markup, config } = searchElement(slug, { ...settings, results: undefined });
-    const rows = results.map(row => {
-      const leadingAvatar = row.photo
-        ? `<img src="https://picsum.photos/id/${row.photo}/80/80" alt="" width="40" height="40">`
-        : row.sender.charAt(0);
-      const item = m('list', { 'aria-label': row.subject, selection: 'none' },
-        m('list-item', { overline: row.sender, headline: row.subject, 'supporting-text': row.preview, 'leading-avatar': leadingAvatar, 'trailing-text': row.time }));
-      const star = m('icon-button', { variant: 'standard', toggle: true, ...(row.starred ? { selected: true } : {}), icon: symbols.star, 'aria-label': `Star ${row.subject}` });
-      return `<div class="property-search-results__row">${item}${star}</div>`;
-    }).join('');
-    const divider = variant === 'divided' ? m('divider', {}) : '';
-    const inner = `<div class="property-search-results__bar">${markup}</div>${divider}<p class="property-search-results__heading">Results</p><div class="property-search-results__list">${rows}</div>`;
-    const body = viewMode === 'docked'
-      ? `<div class="property-search-frame property-search-frame--docked property-search-frame--${variant}"><div class="property-search-frame__card">${inner}</div></div>`
-      : `<div class="property-search-frame property-search-frame--fullscreen property-search-frame--${variant}">${inner}</div>`;
-    return { config, markup: body };
+  // An app with its search over its list (search-screens.ts).
+  'search-app': (slug, { app, opened, ...settings }) => {
+    const name = app as keyof typeof SEARCH_APPS, { markup, config } = searchElement(slug, { suggestions: SEARCH_APPS[name].recent.map(text => ({ text, icon: 'schedule', group: 'Recent' })), ...settings });
+    return { config, markup: searchApp(name, markup, { divided: settings.variant === 'divided', opened: opened === true }) };
   },
-  'search-app': (slug, settings) => { const { markup, config } = searchElement(slug, { ...settings, rows: undefined }); return { config, markup: `<div class="property-app property-app--search">${markup}${m('list', { 'aria-label': 'Results', selection: 'none' }, (settings.rows as string[][]).map(([headline, supporting, trailing]) => m('list-item', { headline: headline!, 'supporting-text': supporting!, 'trailing-text': trailing!, 'leading-avatar': headline!.charAt(0) })).join(''))}</div>` }; },
-  // A tooltip shown by its button (src/client/catalog/tooltip.ts), alone or at the top of a phone.
+  // A tooltip shown by its button (src/client/catalog/tooltip.ts), alone or in an app (tooltip-screens.ts).
   tooltip: (slug, settings) => { const { template: _, ...config } = withIcons(settings); return { config, markup: `<div class="playground__tooltip">${figureOf(slug, config)}</div>` }; },
-  'tooltip-corner': (slug, settings) => { const { template: _, ...config } = withIcons(settings); return { config, markup: `<div class="property-corner property-corner--tooltip"><div class="property-corner__screen playground__tooltip-screen">${statusBar}${figureOf(slug, config, { in: 'corner' })}</div></div>` }; },
+  'tooltip-app': (slug, { template: _, inStage: __, app, ...settings }) => { const config = withIcons(settings); return { config, markup: TOOLTIP_APPS[app as keyof typeof TOOLTIP_APPS](figureOf(slug, config, { in: 'app' }), elementOf('toolbar', FORMATTING).markup) }; },
   // A picker, open in place (src/client/catalog/timepicker.ts, datepicker.ts).
   picker: (slug, { template: _, opener: __, ...options }) => ({ config: { ...options, open: true }, markup: `<md3-catalog-${slug}-figure class="property-picker" config="${escape(JSON.stringify(options))}"></md3-catalog-${slug}-figure>` }),
-  // A mail app: a message chosen is archived, the snackbar says so, Undo brings it back (src/client/catalog/snackbar.ts).
-  'mail-snackbar': (slug, settings) => { const { template: _, ...config } = settings, row = ([headline, supporting, time]: string[]) => m('list-item', { value: headline!, headline: headline!, 'supporting-text': supporting!, 'trailing-text': time! });
-    return { config, markup: `<div class="property-app property-app--snack">${m('list', { 'aria-label': 'Inbox', selection: 'single' }, [['Ali Connors', 'Brunch this weekend?', '10:12'], ['Trevor Hansen', 'The train tickets', 'Thu'], ['Britta Holt', 'Birthday gift', 'Wed']].map(row).join(''))}<template data-archived>${row(['Sandra Adams', 'Summer barbecue', '9:41'])}</template>${figureOf(slug, config)}</div>` }; },
-  // A photo saved.
-  // The hero frame is 420px wide (phone-bottom) and the source is 840×640, so the slot is
-  // half of that. A larger slot makes the 2x candidate an upscale, and that file is the LCP image.
-  'photo-snackbar': (slug, settings) => { const { template: _, ...config } = settings; return { config, markup: `<div class="property-app property-app--snack"><img src="https://picsum.photos/id/1080/420/320" alt="Strawberries in a punnet" width="420" height="320">${figureOf(slug, config)}</div>` }; },
+  // A picker in the app that uses it (picker-screens.ts).
+  'picker-app': (slug, { template: _, app, inStage: __, ...options }) => ({ config: { ...options, open: true },
+    markup: PICKER_APPS[app as keyof typeof PICKER_APPS](figureOf(slug, options, { in: 'app' }).replace(' class=', ` data-picker="${escape(String(options.value))}" class=`)) }),
+  // The apps of the snackbar's page, each with its snackbar over it (snackbar-screens.ts). `shut`: it waits for a press.
+  'snackbar-app': (slug, { template: _, inStage: __, app, shut, ...config }) => ({ config,
+    markup: SNACKBAR_APPS[app as keyof typeof SNACKBAR_APPS](figureOf(slug, config, { shut: shut === true }), app === 'photos' ? elementOf('toolbar', PHOTO_TOOLBAR).markup : '') }),
   // A clock's alarm settings, the dialog over them.
-  'alarm-screen': (_, settings) => { const made = alarmDialog(settings.option as Record<string, unknown>); return { markup: alarmScreen(made.config), ...made }; },
-  'new-alarm-screen': () => { const made = newAlarmDialog(); return { markup: alarmsScreen(made.config), ...made }; },
+  // The screen alone: the stage draws the phone.
+  'alarm-screen': (_, settings) => { const made = alarmDialog(settings.option as Record<string, unknown>); return { markup: alarmApp(figureOf('dialog', made.config, { in: 'alarm' })), ...made }; },
+  'new-alarm-screen': () => { const made = newAlarmDialog(); return { markup: alarmsApp(figureOf('dialog', made.config, { in: 'alarm' })), ...made }; },
   'scaffold-screen': (_, settings) => scaffoldScreen(settings as ScaffoldScreen),
   // A control at its width.
   field: (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-${slug}${settings.direction === 'horizontal' ? ` property-${slug}--row` : settings.orientation === 'vertical' ? ` property-${slug}--vertical` : ''}">${markup}</div>` }; },
@@ -777,11 +721,11 @@ document.body.append(screen);
   },
   // A sign-up screen (a blog post's header, the owner 2026-12-22): a photo cut by a Material shape, a title, and the
   // connected fields of 'field-group' under it, which the code shows.
-  'account-screen': (slug, settings, options, layout) => {
+  'account-screen': (slug, settings, options) => {
     const { photo, shape, title, ...group } = settings;
-    const made = TEMPLATES['field-group']!(slug, group, options, layout);
-    return { ...made, markup: `<div class="property-account"><img class="property-account__photo" src="${escape(String(photo))}" width="480" height="480" alt="" style="clip-path:${shapeClip(String(shape) as MaterialShapeName)}">`
-      + `<p class="property-account__title">${escape(String(title))}</p>${made.markup}</div>` };
+    const made = TEMPLATES['field-group']!(slug, group, options);
+    return { ...made, markup: `<div class="property-app property-app--scaffold">${appScreen({ main: `<div class="property-account"><img class="property-account__photo" src="${escape(String(photo))}" width="480" height="480" alt="" style="clip-path:${shapeClip(String(shape) as MaterialShapeName)}">`
+      + `<p class="property-account__title">${escape(String(title))}</p>${made.markup}</div>` })}</div>` };
   },
   // What to pack: a list to tick.
   'packing-card': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-card property-card--form" data-playground-set data-count="packed">${m('card', { variant: 'elevated', headline: 'Weekend at the lake', subhead: 'What to pack' },
@@ -806,11 +750,13 @@ document.body.append(screen);
   'element-column': (slug, settings) => { const items = elementsOf(slug, settings); return { markup: `<div class="property-column">${items.map(item => item.markup).join('')}</div>`, items }; },
   // A call's controls in a window as wide as their size asks.
   'call-controls': (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-call property-call--${String(settings.size)}">${markup}</div>` }; },
-  // An app's list, its action at the end, above it.
-  'list-app': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-app" data-playground-set>${m('list', { 'aria-label': String(settings.scene) },
-    (settings.rows as string[][]).map(([headline, supporting, icon]) => m('list-item', { headline, 'supporting-text': supporting, ...(icon ? { 'leading-icon': symbols[icon as keyof typeof symbols] } : {}) })).join(''))}${items.map(item => item.markup).join('')}</div>` }; },
-  // A trip's photos.
-  'album-app': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-app" data-playground-set><div class="property-album">${[['1036', 'Tents in the snow'], ['29', 'Peaks under a blue sky'], ['1018', 'A mountain valley'], ['1015', 'A river between cliffs']].map(([id, alt]) => `<img src="https://picsum.photos/id/${id}/420/300" width="420" height="300" alt="${alt}">`).join('')}</div>${items.map(item => item.markup).join('')}</div>` }; },
+  // The apps a FAB acts on (fab-screens.ts).
+  'album-app': (slug, settings) => fabScreen(albumApp, slug, settings),
+  'notes-app': (slug, settings) => fabScreen(notesApp, slug, settings),
+  'trip-app': (slug, settings) => fabScreen(tripApp, slug, settings),
+  'compose-app': (slug, settings) => fabScreen(composeApp, slug, settings),
+  'files-app': (slug, settings) => fabScreen(filesApp, slug, settings),
+  'notes-menu-app': (slug, settings) => fabScreen(notesMenuApp, slug, settings),
   // A photo someone shared, and what to do with it; the last action at the end.
   'photo-post': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-card property-card--post" data-playground-set>${m('card', { variant: 'elevated', headline: 'Base camp', subhead: 'Ada Vale · 2 hours ago' },
     '<img slot="media" src="https://picsum.photos/id/1036/720/360" width="720" height="360" alt="Tents beside a stone wall in a snowy valley">'
@@ -818,10 +764,8 @@ document.body.append(screen);
   // A music player: its track, the heart beside it, the seek bar, then its controls (src/client/catalog/player.ts).
   player: (slug, settings) => {
     const items = elementsOf(slug, settings), [like, ...controls] = items;
-    const tracks = [{ title: 'One More Time', artist: 'Daft Punk', length: 320, cover: 'https://picsum.photos/id/158/320/320', alt: 'Beams of light over a crowd' },
-      { title: 'Around the World', artist: 'Daft Punk', length: 429, cover: 'https://picsum.photos/id/452/320/320', alt: 'A crowd, arms raised, in front of a lit stage' }];
-    const track = tracks[0]!;
-    return { items, markup: `<div class="property-player" data-playground-set data-tracks="${escape(JSON.stringify(tracks))}">${m('card', { variant: 'elevated' },
+    const [track] = TRACKS;
+    return { items, markup: `<div class="property-player" data-playground-set data-tracks="${escape(JSON.stringify(TRACKS))}">${m('card', { variant: 'elevated' },
       `<div class="property-player__body"><img data-player="cover" src="${track.cover}" width="160" height="160" alt="${track.alt}"><div class="property-player__side">`
       + `<div class="property-player__track"><div><strong data-player="title">${track.title}</strong><span data-player="artist">${track.artist}</span></div>${like!.markup}</div>`
       + `<div class="property-player__seek">${m('slider', { value: 72, min: 0, max: track.length, size: 'XS', 'aria-label': 'Position' })}<div class="property-player__times"><span data-player="time">1:12</span><span data-player="total">5:20</span></div></div>`
@@ -866,69 +810,64 @@ document.body.append(screen);
     const { markup } = elementOf(slug, config);
     return { config, markup: `<div class="marks__sheet">${markup.replace(/^<m-[\w-]+/, '$& open')}</div>` };
   },
-  // A shop's lamps, the side sheet its filters.
-  'shop-side-sheet': (slug, settings, options) => ({ config: { content: SIDE_SHEET_CODE }, markup: `${shopPage(settings.modal ? '' : String(options.position ?? 'end'))}${settings.modal ? scrim : ''}${sheetElement(slug, options, filters())}` }),
+  // In a device stage, the sheets' apps are whole screens (sheet-screens.ts).
+  'stays-side-sheet': (slug, settings, options) => ({ config: { content: staysCode(settings.modal === true) }, markup: staysApp(settings.modal === true, settings.list === true, content => sheetElement(slug, options, content)) }),
+  'photo-side-sheet': (slug, _, options) => ({ config: { content: INFO_CODE }, markup: infoApp(content => sheetElement(slug, options, content)) }),
+  'settings-side-sheet': (slug, _, options) => ({ config: { content: SETTINGS_CODE }, markup: settingsApp(content => sheetElement(slug, options, content)) }),
+  'map-bottom-sheet': (slug, settings, options) => ({ config: { content: PLACE_CODE }, markup: mapApp(settings.modal === true, content => sheetElement(slug, options, content)) }),
+  'song-bottom-sheet': (slug, settings, options) => ({ config: { content: SONG_CODE }, markup: songApp(settings.modal === true, content => sheetElement(slug, options, content)) }),
+  'share-bottom-sheet': (slug, settings, options) => ({ config: { content: SHARE_CODE }, markup: shareApp(settings.modal === true, content => sheetElement(slug, options, content)) }),
+  'photo-bottom-sheet': (slug, settings, options) => ({ config: { content: PHOTO_CODE }, markup: photoApp(settings.modal === true, content => sheetElement(slug, options, content)) }),
   // An app bar alone, as M3's variants figure; and in a phone over a library, following its scrolling.
   // Each adds its buttons to the code, with their icons (the JSON cannot hold icon markup).
   'app-bar-variant': (_, settings, options) => ({ markup: variantBar(String(settings.type), settings.insetLayout as string | undefined, options.subtitle as string | undefined, options.titleAlign as string | undefined),
     config: { leading: { icon: symbols.arrowBack, ariaLabel: 'Back' }, actions: [{ icon: symbols.search, ariaLabel: 'Search' }, { icon: symbols.heart, ariaLabel: 'Favorite' }] } }),
-  'app-bar-phone': (_, settings) => ({ markup: phoneTop(String(settings.type), settings.follow === true, settings.scrolled === true),
-    config: { leading: { icon: symbols.menu, ariaLabel: 'Open navigation' }, actions: [{ icon: symbols.heart, ariaLabel: 'Favorite' }] } }),
-  // A city's photo, the bottom sheet a restaurant in it. Each sheet's code holds its content (SHEET_CODE), as the
-  // figure shows it (the owner, 2026-11-28: the code represents the playground).
-  'restaurant-bottom-sheet': (slug, settings, options) => ({ config: { content: SHEET_CODE.restaurant }, markup: `${cityPage}${settings.modal ? scrim : ''}${sheetElement(slug, options, place())}` }),
-  // A photo's actions, a list in a sheet without its handle: the bottom sheet's At a glance (as M3's figure).
-  'photo-actions-bottom-sheet': (_, __, options) => ({ config: { content: SHEET_CODE.photoActions }, markup: sheetOnPhoto('https://picsum.photos/id/1080/840/520', 'Strawberries in a punnet', sheetRows([['Share', symbols.share], ['Get link', symbols.link], ['Edit name', symbols.edit]]), options) }),
-  'music-bottom-sheet': (_, __, options) => ({ config: { content: SHEET_CODE.music }, markup: sheetOnPhoto('https://picsum.photos/id/145/840/520', 'Album art', musicContent, options) }),
-  'photos-bottom-sheet': (_, __, options) => ({ config: { content: SHEET_CODE.photos }, markup: sheetOnPhoto('https://picsum.photos/id/1011/840/520', 'Photos', photosContent(), options) }),
+  'app-bar-phone': (_, settings) => {
+    const name = (settings.app ?? 'library') as BarApp, { leading, actions } = barApps[name];
+    return { markup: barApp(String(settings.type), settings.follow === true, settings.scrolled === true, name),
+      config: { leading: { icon: symbols[leading[0]], ariaLabel: leading[1] }, actions: actions.map(([icon, ariaLabel]) => ({ icon: symbols[icon], ariaLabel })) } };
+  },
 };
-
-/** A sheet's content as its code writes it: markup in one root, the figure's text and buttons, no icons. */
-const sheetCode = (...parts: string[]) => `<div>${parts.join('')}</div>`;
-const codeButtons = (...labels: [string, string][]) => `<div>${labels.map(([variant, text]) => `<m-button variant="${variant}">${text}</m-button>`).join('')}</div>`;
-// The same components as the figure (FLO-1740), so an edit finds its place in the preview (edit.ts).
-const codeList = (...labels: string[]) => `<m-list>${labels.map(text => `<m-list-item headline="${text}"></m-list-item>`).join('')}</m-list>`;
-const codeCards = (...labels: string[]) => `<div>${labels.map(text => `<m-card clickable="" variant="filled"><span>${text}</span></m-card>`).join('')}</div>`;
-const codeDivider = '<m-divider></m-divider>';
-const SHEET_CODE: Record<string, string> = {
-  restaurant: sheetCode('<p>Italian · 400 m · Open until 23:00</p>', codeButtons(['filled', 'Book'], ['tonal', 'Share']), '<p>Hand-made pasta, a terrace over the river, and a wine list from small Italian growers.</p>'),
-  photoActions: sheetCode(codeList('Share', 'Get link', 'Edit name')),
-  music: sheetCode('<m-list><m-list-item headline="Sunday morning" supporting-text="Various artists"></m-list-item></m-list>', codeDivider, codeList('Add to playlist…', 'Go to album', 'Go to artist', 'Sleep timer')),
-  photos: sheetCode(codeCards('Share', 'Add to', 'Trash', 'Archive'), codeDivider, '<p>Send</p>', codeCards(...people.map(([name]) => name.split(' ')[0]!))),
-};
-
-// The side sheet's filters, as its code writes them (the owner, 2026-11-28: the code represents the preview).
-const SIDE_SHEET_CODE = `<div>${[['Floor lamps', true], ['Table lamps', true], ['Pendants', false], ['Under €100', false]].map(([label, checked]) => `<m-checkbox${checked ? ' checked=""' : ''}>${label}</m-checkbox>`).join('')}</div>`;
 
 const OVERVIEW = resolve(import.meta.dir, '../../data/overview');
-/** A day ahead in the JSON (`{day+7}`), written when the page is served: the figure and its code have the same one. */
-const withDays = (html: string): string => html.replace(/\{day\+(\d+)\}/g, (_, days: string) => {
+/** A day ahead in the JSON (`{day+7}`), written when the page is served: the figure and its code have the same one. An app's
+    own text has it as people read it (`{short+7}`, Jan 1). */
+const withDays = (html: string): string => html.replace(/\{(day|short)\+(\d+)\}/g, (_, form: string, days: string) => {
   const day = new Date();
   day.setDate(day.getDate() + Number(days));
+  if (form === 'short') return day.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
   return `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, '0')}-${String(day.getDate()).padStart(2, '0')}`;
 });
 /** A value's figure and what its code is written from: the same options, save those its `preview` sets apart (schema.ts). */
-function makeValue(slug: string, value: PlaygroundValueSpec): Made {
+function makeValue(slug: string, value: PlaygroundValueSpec, stage = value.stage): Made {
   if (!value.content) return { markup: '' };
   const template = TEMPLATES[value.content.template];
   if (!template) throw new Error(`data/overview/${slug}.json: no template ${value.content.template}`);
-  const layout = value.layout ? resolveLayout(value.layout) : undefined;
-  const made = template(slug, value.content, value.config ?? {}, layout);
+  // In a device stage, a template that draws a device draws its screen alone.
+  const content = stage ? { ...value.content, inStage: true } : value.content;
+  const made = template(slug, content, value.config ?? {});
   if (!value.preview) return made;
-  const shown = template(slug, { ...value.content, ...value.preview.set }, { ...value.config, ...value.preview.set }, layout);
+  const shown = template(slug, { ...content, ...value.preview.set }, { ...value.config, ...value.preview.set });
   return { ...made, markup: shown.markup };
 }
+/** A value's figure: its content alone, or in a device stage, which draws the device around it and
+ * places it by its camera (src/server/device-stage.ts). */
+const figureIn = (slug: string, name: string, stage: PlaygroundStageSpec | undefined, markup: string) => (stage
+  ? deviceStage({ content: slug, title: name, ...stage }, { markup: serverRender(markup), folded: true })
+  : serverRender(markup));
+/** A staged figure's block opens its stage's controls with its settings button; a still stage has none. */
+const stagedAs = (stage: PlaygroundStageSpec | undefined) => (stage ? stage.still ? 'still' as const : 'settings' as const : undefined);
 /** Every figure of a component with its code's element, for the check that they are the same (test/playground.test.ts). */
-export function figuresOf(slug: string): { at: string; slug: string; markup: string; html: string; preview?: PlaygroundValueSpec['preview'] }[] {
+export function figuresOf(slug: string): { at: string; slug: string; markup: string; html: string; vanilla: string; preview?: PlaygroundValueSpec['preview'] }[] {
   const file = resolve(OVERVIEW, `${slug}.json`);
   if (!existsSync(file)) return [];
   const spec = JSON.parse(readFileSync(file, 'utf8')) as PlaygroundPageSpec;
-  const values = [...(['hero', 'glance'] as const).flatMap(key => spec[key] ? [[key, spec[key]!] as const] : []), ...spec.groups.flatMap(group => group.values.map(value => [`${group.key}/${value.label}`, value] as const))];
+  const values = [...(['hero', 'glance'] as const).flatMap(key => spec[key] ? [[key, spec[key]!] as const] : []), ...spec.groups.flatMap(group => group.values.map(value => [`${group.key}/${value.label}`, { ...value, stage: value.stage ?? group.stage }] as const))];
   return values.map(([at, value]) => {
     const made = makeValue(slug, value);
     const config = made.config || value.config ? { ...value.config, ...made.config, ...value.config } : undefined;
     const codes = codesOf(slug, { config, vanilla: value.vanilla ?? made.vanilla, html: made.html, frameworks: made.frameworks, slug: made.slug, after: made.after, items: made.items, parent: made.parent });
-    return { at, slug: made.slug ?? slug, markup: made.markup, html: codes.html ?? '', preview: value.preview };
+    return { at, slug: made.slug ?? slug, markup: made.markup, html: codes.html ?? '', vanilla: codes.vanilla ?? '', preview: value.preview };
   });
 }
 /** A component's playground groups from its JSON, validated; a template it names must exist. */
@@ -941,10 +880,11 @@ function playgroundSections(slug: string): PropertySection[] | undefined {
   return spec.groups.map(group => ({
     key: group.key, title: group.title, text: group.text, hidden: group.hidden, apart: true, row: group.row, single: group.single, plain: group.plain, set: group.set, stack: group.stack, pairs: group.pairs, quads: group.quads, tools: group.tools,
     values: group.values.map(value => {
-      const made = makeValue(slug, value);
+      const stage = value.stage ?? group.stage;
+      const made = makeValue(slug, value, stage);
       return {
-        label: value.label, name: value.name, tools: value.tools,
-        markup: serverRender(renderFrame(resolveLayout(value.layout ?? group.layout), made.markup)),
+        label: value.label, name: value.name, tools: value.tools, staged: stagedAs(stage),
+        markup: figureIn(slug, value.name ?? `${slug} ${value.label}`, stage, made.markup),
         config: made.config || value.config ? { ...value.config, ...made.config, ...value.config } : undefined, vanilla: value.vanilla ?? made.vanilla, html: made.html, frameworks: made.frameworks, slug: made.slug, after: made.after, items: made.items, parent: made.parent,
       };
     }),
@@ -970,8 +910,8 @@ export function playgroundOf(slug: string, value: PlaygroundValueSpec, id: strin
   return withDays(renderPlaygrounds({
     id, slug, frameworks: FRAMEWORK_LOGOS(),
     values: [{ key, name: value.name ?? `${slug.replace('-', ' ')}`, tools: value.tools, background: value.background,
-      // One figure, no number: its frame alone, as a single value's.
-      figure: serverRender(renderFrame(resolveLayout(value.layout), made.markup)),
+      // One figure, no number: its frame alone, as a single value's, or its stage.
+      figure: figureIn(slug, value.name ?? slug, value.stage, made.markup), staged: stagedAs(value.stage),
       codeUrl: payload?.url,
       codeFrameworks: payload?.frameworks,
       developHref: `/components/${slug}/develop/`,
@@ -1112,7 +1052,7 @@ const PROPERTIES: Partial<Record<string, PropertySection[]>> = {
 // A component at a glance, as m3.material.io's component pages open: a few points in our own
 // words, from the component's document (docs/components/<slug>.md), beside the component in a
 // phone screen.
-export interface ExpressiveNote { points: string; stage?: string; caption: string; kind?: string; advice?: string; endNote?: string }
+export interface ExpressiveNote { points: string; /** An add-on's figure (addon-properties.ts); a component's is its glance playground. */ stage?: string; caption: string; kind?: string; advice?: string; endNote?: string }
 // A music app, scrollable inside the phone: one list per destination of the bar, the current one
 // shown; choosing a destination shows its list (src/client/catalog/navigation-bar.ts).
 const destinationsOfPhone = [{ value: 'home', label: 'Home', icon: symbols.home }, { value: 'music', label: 'Music', icon: symbols.libraryMusic }, { value: 'podcasts', label: 'Podcasts', icon: symbols.podcasts }];
@@ -1153,14 +1093,14 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>A line or a circle, flat or wavy, thin or thick.</li>'
       + '<li>With a value, from 0 to its maximum; indeterminate, when the end is not known.</li>'
       + '<li>The value can show as a percentage; its label for screen readers is <code>aria-label</code>.</li></ul>',
-    caption: 'A map downloading: 72 percent, with the choice to stop.', kind: 'progress',
+    caption: 'Maps coming down one after the other. Pause one, or skip it.', kind: 'progress',
   },
   'loading-indicator': {
     points: '<ul><li>A short wait, shown as a shape that changes: a screen loading, a list refreshing.</li>'
       + '<li>Bare, or on a primary-container circle for contrast over content.</li>'
       + '<li>It loops while the wait is open-ended, or shows a value from 0 to 1.</li>'
       + '<li>From 24 to 240 pixels: 48 by default.</li></ul>',
-    caption: 'A list of tables refreshing, the indicator contained over it.', kind: 'loading-indicator',
+    caption: 'Tables tonight, read again: press refresh for the latest times.', kind: 'loading-indicator',
   },
   timepicker: {
     // https://m3.material.io/components/time-pickers/overview (read 2026-12-03): scroll pickers inline, dial pickers in a
@@ -1169,43 +1109,41 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Scroll fields in the page, a dial in a dialog, and a toggle to type the time instead.</li>'
       + '<li>12-hour or 24-hour, with seconds where they matter; the value is 24-hour either way.</li>'
       + '<li>Upright, or on its side with the dial beside the time.</li></ul>',
-    caption: 'A time typed rather than scrolled or dialled.', kind: 'timepicker',
+    caption: 'A clock\'s alarms. Press one to change its time, or the plus to add another.', kind: 'timepicker',
   },
   datepicker: {
     points: '<ul><li>A date, or a start and an end.</li>'
       + '<li>Docked under its field, in a dialog, or in a dialog opened on date entry.</li>'
       + '<li>The calendar opens on the days, the months or the years.</li>'
       + '<li>The arrow keys move through the calendar; Escape closes it.</li></ul>',
-    caption: 'A date typed in a dialog, with the calendar a press away.', kind: 'datepicker',
+    caption: 'A birthday typed in a dialog, with the calendar a press away.', kind: 'datepicker',
   },
   tooltip: {
     points: '<ul><li>A short label or a few lines of context for a button or another element.</li>'
       + '<li>Plain, to name what an icon button does; rich, to say more about a feature.</li>'
       + '<li>It shows on hover and on keyboard focus, and hides when they end.</li>'
       + '<li>It adds to an element\'s name, never replaces it: the button keeps its own <code>aria-label</code>.</li></ul>',
-    caption: 'An icon button named by its plain tooltip, at the top of a phone.', kind: 'tooltip',
+    caption: 'A player\'s buttons, each named by its tooltip: point at one, or reach it with the Tab key.', kind: 'tooltip',
   },
   snackbar: {
     points: '<ul><li>A brief update about something the app did or will do, at the bottom of the screen.</li>'
       + '<li>It does not interrupt: people carry on without touching it.</li>'
       + '<li>One at a time; a new one waits for the last, or replaces it.</li>'
       + '<li>One action at most, such as Undo; a close button is optional.</li></ul>',
-    caption: 'A mail app: choose a message to archive it, Undo to bring it back.', kind: 'snackbar',
+    caption: 'An inbox. Archive a message, or write one: the snackbar tells, and Undo takes it back.', kind: 'snackbar',
   },
   'side-sheet': {
     points: '<ul><li>Secondary content or controls beside the page: filters, details, settings.</li>'
       + '<li>Standard, beside the page, which stays in use; or modal, over a scrim, for a task to finish first.</li>'
       + '<li>At the end edge, or the start, in the reading direction.</li>'
       + '<li>Modal, it keeps focus inside, and Escape or the scrim closes it.</li></ul>',
-    caption: 'A shop\'s filters in a modal side sheet, over its results under a scrim.', kind: 'side-sheet',
+    caption: 'A travel app\'s filters in a modal side sheet, over its places under a scrim.', kind: 'side-sheet',
   },
   'bottom-sheet': {
     points: '<ul><li>Secondary content anchored to the bottom of the screen, most often on a phone.</li>'
       + '<li>Standard, with the page still in use; or modal, over a scrim.</li>'
       + '<li>Dragged up to expand, down to collapse or dismiss; its handle does the same from the keyboard.</li>'
       + '<li>Partly open at its peek height, or expanded.</li></ul>',
-    // As M3's figure (the owner's reference, 2026-11-26): a photo's actions in a list, at the bottom of a phone.
-    stage: phoneSheet('https://picsum.photos/id/1080/840/520', 'Strawberries in a punnet', sheetRows([['Share', symbols.share], ['Get link', symbols.link], ['Edit name', symbols.edit]]), false),
     caption: 'A photo\'s actions in a bottom sheet, as a list.', kind: 'bottom-sheet',
   },
   search: {
@@ -1270,9 +1208,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Each item a label, with an icon, a keyboard shortcut or a line of supporting text.</li>'
       + '<li>Dividers or gaps group the items; an item can open a submenu.</li>'
       + '<li>Arrow keys move through it; Escape closes it and returns focus to its button.</li></ul>',
-    // A photo in a gallery, its menu open from the more button.
-    // A photo in a gallery, its menu open from the more button (a catalog surface, as the sections' menus).
-    caption: 'An editor\'s FAB opens its menu in front of the page: Undo and Redo, then Cut, Copy and Paste.', kind: 'menu',
+    caption: 'A playlist, in the order its menu gives it: choose another.', kind: 'menu',
   },
   // The button family at a glance: each in a small scene of its own, a card on the stage.
   button: {
@@ -1354,7 +1290,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Small, a dot; large, a label of up to four characters.</li>'
       + '<li>On navigation destinations through their <code>badge</code> attribute, an empty value for the dot; anywhere else with <code>&lt;m-badge&gt;</code>.</li>'
       + '<li>Give it a label for screen readers, such as <code>badge-label="3 new messages"</code>.</li></ul>',
-    caption: 'A messaging app\'s destinations: counts on Mail, Chat and Meet, a dot on Rooms.', kind: 'badge',
+    caption: 'A mail app\'s destinations: counts on Chat and Meet, a dot on Rooms. Choose one, and its badge goes.', kind: 'badge',
   },
   'app-bar': {
     points: '<ul><li>The current screen\'s title, a navigation button and its most important actions, at the top.</li>'
@@ -1362,7 +1298,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Medium flexible and large flexible add a subtitle, centred text and an optional image above the title.</li>'
       + '<li>As the page scrolls, the bar takes its scrolled colour and a level of elevation. Medium, large and flexible bars can compress to one row.</li>'
       + '<li>It follows the window\'s scrolling, or an element\'s, named by <code>scroll-target</code>.</li></ul>',
-    stage: phoneTop('large', true), caption: 'A large app bar over a library: scroll the list to compress it.', kind: 'app-bar',
+    caption: 'A large app bar over an article: scroll to read, and its title compresses to one row.', kind: 'app-bar',
     // M3's app bars page, read 2026-12-13: medium flexible and large flexible replace medium and large.
     endNote: 'M3 Expressive recommends medium flexible and large flexible app bars over the baseline medium and large variants. material has shipped both since 3.17.0. <a class="text-link" href="https://m3.material.io/components/app-bars/overview#0d652c97-f778-4d07-819b-58386137aa32">M3\'s note</a>',
   },
@@ -1424,8 +1360,7 @@ const expressiveNote = (slug: string): string => {
   return (note.advice ? `<p class="property-advice" role="note">${note.advice}</p>` : '')
     + `<section class="property-note" id="property-expressive" aria-label="Overview"><div class="property-note__body">`
     + `<div class="property-note__points">${note.points}</div>`
-    // A page whose JSON declares its glance shows it as a playground; the others, their stage.
-    + `<figure class="property-note__figure">${playgroundFigure(slug, 'glance') ?? `<div class="catalog-visual catalog-visual--${note.kind ?? slug} property-note__stage">${serverRender(note.stage ?? '')}</div>`}<figcaption>${note.caption}</figcaption></figure></div></section>`;
+    + `<figure class="property-note__figure">${playgroundFigure(slug, 'glance') ?? ''}<figcaption>${note.caption}</figcaption></figure></div></section>`;
 };
 
 // Known issues, at the end of a component's Overview: what M3 recommends that material does not do yet,
@@ -1601,7 +1536,7 @@ export function propertyOverview(slug: string, links: { playground: string; deve
           const codes = optionCodes({ ...section.tools, ...value.tools }, on => codesOf(slug, Object.keys(on).length ? { ...value, config: withOptionsOn(value.config, on) } : value));
           const payload = codes.length ? registerPlaygroundCode(slug, `${id}-${value.label}-code`, codes) : null;
           return {
-            key: value.label, name: `${name(value).toLowerCase()} ${slug}`, figure: section.single ? value.markup : figure(value, index), tools: value.tools,
+            key: value.label, name: `${name(value).toLowerCase()} ${slug}`, figure: section.single ? value.markup : figure(value, index), tools: value.tools, staged: value.staged,
             codeUrl: payload?.url,
             codeFrameworks: payload?.frameworks,
             developHref: links.develop,

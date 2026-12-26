@@ -3,7 +3,6 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": "stage",
     "name": "table's choices",
     "content": {
       "template": "in-card",
@@ -66,7 +65,6 @@
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": "stage",
     "name": "train's choices",
     "content": {
       "template": "in-card",
@@ -109,7 +107,6 @@
       "key": "variant",
       "title": "Variant",
       "text": "Filled or outlined, as a text field; or baseline, the filled field with a line under it and squarer top corners.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -199,7 +196,6 @@
       "key": "options",
       "title": "Options",
       "text": "Each option a label, with an icon before it where one helps.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -257,7 +253,6 @@
       "key": "supporting",
       "title": "Supporting text",
       "text": "A hint under the field, or what is wrong when it is in error.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -323,7 +318,6 @@
       "key": "state",
       "title": "State",
       "text": "Disabled, it shows its choice and cannot be opened.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -387,7 +381,6 @@
       "key": "density",
       "title": "Density",
       "text": "Compact fields are shorter, for dense forms and pointer use.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -451,7 +444,6 @@
       "key": "popup",
       "title": "List surface",
       "text": "Open each one: the baseline list has squarer corners, the Expressive one is rounded. By default the list follows the field's variant; popupSurface sets either one.",
-      "layout": "stage",
       "set": true,
       "values": [
         {

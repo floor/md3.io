@@ -85,6 +85,9 @@ describe('Blog', () => {
     const html = postPlayground('text-field', 'signup');
     const codeId = /\/api\/playground-code\/text-field\/(playground-post-[a-z-]+?)\.[a-f0-9]+\.json/.exec(html ?? '')?.[1];
     expect(codeId).toBeTruthy();
+    // The 3.22 post's sign-up screen: an app on material's scaffold, on a device stage shown still.
+    expect(html).toContain('device-stage--still');
+    expect(html).toContain('<m-scaffold');
     // A fresh process has rendered no post: a cached post's code link must still answer.
     const cold = Bun.spawnSync(['bun', '-e', `const { playgroundCodePayload } = await import('./src/server/component-properties'); console.log(playgroundCodePayload('text-field', '${codeId}') ? 'found' : 'missing');`], { cwd: resolve(import.meta.dir, '..') });
     expect(cold.stdout.toString().trim().split('\n').at(-1)).toBe('found');

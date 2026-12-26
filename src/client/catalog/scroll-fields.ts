@@ -2,6 +2,7 @@
 import 'material/elements/css/scroll-field';
 import { defineScrollField } from 'material/components/scroll-field/element';
 import { SETTINGS_MONTHS, daysInMonth } from '../../shared/content/scroll-fields';
+import { runFieldsApp } from './scroll-app';
 
 export interface ScrollFieldModeHost {
   mode?: string;
@@ -126,7 +127,7 @@ export function wireTemperatureUnit(temperature: TemperatureField, unit: Tempera
   });
 }
 
-export const define = (visual?: Element): void => {
+export const define = (visual?: Element): void | (() => void) => {
   defineScrollField();
   if (visual?.querySelector('m-card')) void import('./card').then(scene => scene.define());
   if (visual?.querySelector('m-list')) void import('./list').then(scene => scene.define());
@@ -158,4 +159,6 @@ export const define = (visual?: Element): void => {
     form.dataset.wired = 'true';
     wireTemperatureUnit(temperature, unit);
   }
+  const app = visual?.querySelector<HTMLElement>('[data-fields-app]');
+  if (app) return runFieldsApp(app);
 };

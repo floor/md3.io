@@ -3,10 +3,10 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": "stage",
-    "name": "date range picker",
+    "name": "stay's date range picker",
     "content": {
-      "template": "picker",
+      "template": "picker-app",
+      "app": "stay",
       "label": "Select dates",
       "variant": "modal",
       "selectionMode": "range",
@@ -14,18 +14,49 @@
         "{day+7}",
         "{day+13}"
       ]
+    },
+    "stage": {
+      "devices": [
+        "phone"
+      ],
+      "device": "phone",
+      "still": true,
+      "cameras": {
+        "phone": {
+          "zoom": 0.75,
+          "at": [
+            0.5,
+            0.5
+          ],
+          "on": [
+            0.5,
+            0.5
+          ]
+        }
+      }
     }
   },
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": "stage",
-    "name": "date entry",
+    "name": "contact's date entry",
     "content": {
-      "template": "picker",
-      "label": "Select date",
+      "template": "picker-app",
+      "app": "contact",
+      "label": "Birthday",
       "variant": "modal-input",
-      "value": "{day+7}"
+      "value": "1994-05-14"
+    },
+    "stage": {
+      "devices": [
+        "phone",
+        "tablet"
+      ],
+      "device": "phone",
+      "height": 600,
+      "models": {
+        "tablet": "ipad-mini"
+      }
     }
   },
   "groups": [
@@ -33,7 +64,6 @@
       "key": "variant",
       "title": "Variant",
       "text": "The form: inline under the field, a dialog, or a dialog opened on date entry.",
-      "layout": "stage",
       "row": true,
       "values": [
         {
@@ -70,7 +100,6 @@
       "key": "selection",
       "title": "Selection",
       "text": "One date, or a start and an end.",
-      "layout": "stage",
       "row": true,
       "values": [
         {
@@ -101,7 +130,6 @@
       "key": "view",
       "title": "Initial view",
       "text": "The calendar opens on the days, the months or the years.",
-      "layout": "stage",
       "row": true,
       "values": [
         {

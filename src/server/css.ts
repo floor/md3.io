@@ -14,7 +14,7 @@ const shell = ['tokens', 'shell', 'navigation', 'ui', 'content', 'syntax', 'mtrl
 const catalog = [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'component-list', 'preupgrade', 'catalog', 'mtrl:button', 'mtrl:icon-button', 'mtrl:tooltip'] as const;
 // A component page's hero shows its overview card's scene: the catalog's pre-upgrade and
 // visual rules come too.
-const materialPanel = [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'component-list', 'playground-material', 'preupgrade', 'catalog', 'component-pages', 'mtrl:icon-button', 'mtrl:menu', 'component:playground', 'mtrl:tooltip'] as const;
+const materialPanel = [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'component-list', 'playground-material', 'preupgrade', 'catalog', 'component-pages', 'scaffold-screens', 'mtrl:icon-button', 'mtrl:menu', 'component:playground', 'mtrl:tooltip'] as const;
 
 // The home page's own elements, and the drawer a phone's menu button opens: material's pre-upgrade rules for these only
 // (test/css.test.ts holds the list against the page). Every element's together are 57 KB, for a page that waits for its sheet.
@@ -30,15 +30,22 @@ export const stylesheetBundles = {
   // Docs, a component playground, and every other page: the shell, without the homepage.
   'get-started': [...shell, 'site', 'component:navigation-tabs', 'search', 'preupgrade', 'get-started', 'mtrl:card', 'mtrl:icon-button', 'mtrl:menu'],
   page: [...shell, 'site', 'component:navigation-tabs', 'search', 'mtrl:icon-button'],
+  // The device stage's Overview (src/client/device-stage): a component tab's sheets, with the stage's. Its screens are
+  // the page's, as a component page's figures are: the elements' pre-upgrade rules and the content's.
+  'device-stage': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'component-pages', 'scaffold-screens', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'component:playground', 'mtrl:tooltip', 'device-stage'],
+  // A device stage's window (src/server/device-stage.ts): an app of its own, so material's base sheet with its resets
+  // and body styles, its type, the elements' pre-upgrade rules, and the app's content.
+  'device-frame': ['mtrl:base', 'mtrl:typography', 'roboto', 'preupgrade', 'scaffold-screens', 'device-frame'],
   // The specs matrix (src/server/specs.ts).
-  specs: [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'component-pages', 'mtrl:button', 'mtrl:icon-button', 'vlist', 'specs'],
+  specs: [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'component-pages', 'scaffold-screens', 'mtrl:button', 'mtrl:icon-button', 'vlist', 'specs'],
   'material-panel': materialPanel,
   'addon-panel': [...materialPanel, 'mtrl:list', 'addons:styles'],
-  'component-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'component-pages', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'component:playground', 'mtrl:tooltip'],
+  // With the device stage's sheet: a playground's figure can be a stage (src/client/playground/schema.ts, stage).
+  'component-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'component-pages', 'scaffold-screens', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'component:playground', 'mtrl:tooltip', 'device-stage'],
   // An add-on's Overview, Develop and Accessibility: a component tab's sheets, with the add-ons' own.
-  'addon-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'component-pages', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'mtrl:list', 'component:playground', 'addons:styles', 'mtrl:tooltip'],
+  'addon-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'component-pages', 'scaffold-screens', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'mtrl:list', 'component:playground', 'addons:styles', 'mtrl:tooltip'],
   // A component's specs matrix: the component pages' layout, with the matrix's sheet.
-  'specs-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'component-pages', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'component:playground', 'specs', 'mtrl:tooltip'],
+  'specs-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'component-pages', 'scaffold-screens', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'component:playground', 'specs', 'mtrl:tooltip'],
   // Add-on visuals that use factories need their light-DOM styles.
   catalog,
   'addons-catalog': [...catalog, 'mtrl:button', 'mtrl:text-field', 'mtrl:listbox', 'mtrl:list', 'addons:styles'],

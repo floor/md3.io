@@ -50,12 +50,85 @@ const card = (): void => surface('md3-catalog-toolbar', ['button', 'icon-button'
   fab: createFab({ icon: symbols.reply, ariaLabel: 'Reply', variant: 'tertiary-container' }),
 }));
 
-export const define = (visual?: Element): void => {
+/** The button pressed in an app's toolbar, by its label. */
+const pressed = (event: Event) => (event.target as Element).closest?.('m-icon-button, m-fab')?.getAttribute('aria-label');
+
+// A message (src/server/message-screens.ts): dealt with, it gives way to the next one; Reply opens a reply under it.
+const readMail = (mail: HTMLElement, signal: AbortSignal) => {
+  const messages = [...mail.querySelectorAll<HTMLElement>('[data-message]')], reply = mail.querySelector<HTMLElement>('[data-reply]')!;
+  // The scaffold's pane, which scrolls what it holds.
+  const scroll = (end: boolean) => { const pane = mail.querySelector('[slot="main"]')?.assignedSlot?.closest('.mtrl-scaffold__pane'); if (pane) pane.scrollTop = end ? pane.scrollHeight : 0; };
+  mail.querySelector('m-toolbar')?.addEventListener('click', event => {
+    const label = pressed(event);
+    if (!label) return;
+    if (label === 'Reply') {
+      reply.hidden = false;
+      scroll(true);
+      reply.querySelector<HTMLElement>('m-text-field')?.focus({ preventScroll: true });
+      return;
+    }
+    const at = messages.findIndex(message => !message.hidden);
+    messages.forEach((message, index) => { message.hidden = index !== (at + 1) % messages.length; });
+    reply.hidden = true;
+    scroll(false);
+  }, { signal });
+};
+
+// A note: the toolbar formats the selected text, or what is typed next, and shows the format at the cursor. The browser's
+// own editing does the work: execCommand is marked deprecated, yet nothing has replaced it and every browser keeps it.
+const FORMATS: Record<string, string> = { Bold: 'bold', Italic: 'italic', Underline: 'underline' };
+const writeNote = (note: HTMLElement, signal: AbortSignal) => {
+  const text = note.querySelector<HTMLElement>('[data-note]')!, toolbar = note.querySelector<HTMLElement>('m-toolbar')!;
+  let range: Range | undefined;
+  const colored = () => {
+    const node = range?.startContainer, element = node instanceof Element ? node : node?.parentElement;
+    const color = element?.closest('font[color], [style*="color"]');
+    return !!color && text.contains(color);
+  };
+  const show = () => {
+    for (const button of toolbar.querySelectorAll('m-icon-button')) {
+      const label = button.getAttribute('aria-label')!, command = FORMATS[label];
+      if (command || label === 'Text color') button.toggleAttribute('selected', command ? document.queryCommandState(command) : colored());
+    }
+  };
+  document.addEventListener('selectionchange', () => {
+    const selection = getSelection();
+    if (!selection?.rangeCount || !text.contains(selection.anchorNode)) return;
+    range = selection.getRangeAt(0).cloneRange();
+    show();
+  }, { signal });
+  // A press on the toolbar leaves the note its selection; from the keyboard, it is put back.
+  toolbar.addEventListener('pointerdown', event => event.preventDefault(), { signal });
+  toolbar.addEventListener('mousedown', event => event.preventDefault(), { signal });
+  toolbar.addEventListener('click', event => {
+    const label = pressed(event);
+    if (!label) return;
+    const kept = range;
+    text.focus({ preventScroll: true });
+    if (kept) { const selection = getSelection()!; selection.removeAllRanges(); selection.addRange(kept); }
+    if (label === 'Undo') document.execCommand('undo');
+    else if (label === 'Text color') { const style = getComputedStyle(note), name = colored() ? '--mtrl-sys-color-on-surface' : '--mtrl-sys-color-primary'; document.execCommand('foreColor', false, style.getPropertyValue(name).trim()); }
+    else if (FORMATS[label]) document.execCommand(FORMATS[label]);
+    // After the button's own toggle.
+    requestAnimationFrame(show);
+  }, { signal });
+};
+
+export const define = (visual?: Element): void | (() => void) => {
   card();
   // The Overview's playgrounds: the element itself, its buttons and its FAB.
   defineIconButtonCard();
   defineToolbar();
   if (visual?.querySelector('m-fab')) void import('./fab').then(scene => scene.define());
-  // A figure's scene may hold one.
+  // A figure's scene may hold these.
   if (visual?.querySelector('m-list')) void import('./list').then(scene => scene.define());
+  if (visual?.querySelector('m-scaffold')) void import('./scaffold').then(scene => scene.define());
+  if (visual?.querySelector('m-app-bar')) void import('./app-bar').then(scene => scene.define());
+  if (visual?.querySelector('m-text-field')) void import('./text-field').then(scene => scene.define());
+  const mail = visual?.querySelector<HTMLElement>('.property-mail'), note = visual?.querySelector<HTMLElement>('.property-note');
+  if (!mail && !note) return;
+  const stop = new AbortController();
+  if (mail) readMail(mail, stop.signal);
+  if (note) writeNote(note, stop.signal);
+  return () => stop.abort();
 };

@@ -3,7 +3,6 @@
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": "stage",
     "name": "mail app on a phone",
     "content": {
       "template": "scaffold-screen",
@@ -19,7 +18,6 @@
       "key": "layout",
       "title": "Layouts",
       "text": "M3's three canonical layouts. List-detail shows a list beside the chosen item's details. Supporting pane keeps the main content large, with related content beside it. Feed arranges cards in a grid that adds columns as the width grows. material adds split-pane, two flexible panes side by side, and layouts of your own.",
-      "layout": "stage",
       "values": [
         {
           "label": "list-detail",
@@ -63,7 +61,6 @@
       "key": "breakpoint",
       "title": "Breakpoints",
       "text": "The scaffold reads its own width, not the window's. Compact, under 600dp, shows one pane: the one selected. Medium, from 600dp, still shows one, as M3 recommends. Expanded, from 840dp, shows two side by side. Large, from 1200dp, and extra-large, from 1600dp, widen the fixed pane from 360 to 412dp. These are M3's window size classes; since 3.23.0 material's responsive utilities use the same widths.",
-      "layout": "stage",
       "values": [
         {
           "label": "compact",
@@ -103,7 +100,6 @@
       "key": "region",
       "title": "Regions",
       "text": "Bars frame the screen: an app bar at the top, a navigation bar at the bottom, beside the status bar's safety region. Rails fill the sides from 600dp: a navigation rail takes the bar's place, and on a large window it expands, its labels beside the icons. Panes hold the content.",
-      "layout": "stage",
       "values": [
         {
           "label": "bars",
@@ -145,7 +141,6 @@
     "layouts": {
       "label": "hero",
       "background": "none",
-      "layout": "stage",
       "name": "mail app on a phone",
       "content": {
         "template": "scaffold-screen",

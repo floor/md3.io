@@ -15,6 +15,7 @@ import brush from '../../icons/brush.svg' with { type: 'text' };
 import callEnd from '../../icons/call_end.svg' with { type: 'text' };
 import check from '../../icons/check.svg' with { type: 'text' };
 import checkBox from '../../icons/check_box.svg' with { type: 'text' };
+import refresh from '../../icons/refresh.svg' with { type: 'text' };
 import remove from '../../icons/remove.svg' with { type: 'text' };
 import expandMore from '../../icons/expand_more.svg' with { type: 'text' };
 import unfoldMore from '../../icons/unfold_more.svg' with { type: 'text' };
@@ -31,6 +32,12 @@ import textFields from '../../icons/text_fields.svg' with { type: 'text' };
 import palette from '../../icons/palette.svg' with { type: 'text' };
 import category from '../../icons/category.svg' with { type: 'text' };
 import zoomIn from '../../icons/zoom_in.svg' with { type: 'text' };
+import zoomOut from '../../icons/zoom_out.svg' with { type: 'text' };
+import screenRotation from '../../icons/screen_rotation.svg' with { type: 'text' };
+import fitScreen from '../../icons/fit_screen.svg' with { type: 'text' };
+import smartphone from '../../icons/smartphone.svg' with { type: 'text' };
+import tablet from '../../icons/tablet.svg' with { type: 'text' };
+import desktopWindows from '../../icons/desktop_windows.svg' with { type: 'text' };
 import casino from '../../icons/casino.svg' with { type: 'text' };
 import waves from '../../icons/waves.svg' with { type: 'text' };
 import scatterPlot from '../../icons/scatter_plot.svg' with { type: 'text' };
@@ -171,6 +178,12 @@ export const symbols = {
   palette: trim(palette),
   category: trim(category),
   zoomIn: trim(zoomIn),
+  zoomOut: trim(zoomOut),
+  screenRotation: trim(screenRotation),
+  fitScreen: trim(fitScreen),
+  smartphone: trim(smartphone),
+  tablet: trim(tablet),
+  desktopWindows: trim(desktopWindows),
   casino: trim(casino),
   waves: trim(waves),
   scatterPlot: trim(scatterPlot),
@@ -317,6 +330,7 @@ export const symbols = {
   pets: trim(pets),
   playCircle: trim(playCircle),
   loop: trim(loop),
+  refresh: trim(refresh),
   radio: trim(radio),
   shoppingCart: trim(shoppingCart),
   payments: trim(payments),
@@ -341,6 +355,12 @@ const files: Record<keyof typeof symbols, string> = {
   palette: 'palette',
   category: 'category',
   zoomIn: 'zoom_in',
+  zoomOut: 'zoom_out',
+  screenRotation: 'screen_rotation',
+  fitScreen: 'fit_screen',
+  smartphone: 'smartphone',
+  tablet: 'tablet',
+  desktopWindows: 'desktop_windows',
   casino: 'casino',
   waves: 'waves',
   scatterPlot: 'scatter_plot',
@@ -485,6 +505,7 @@ const files: Record<keyof typeof symbols, string> = {
   pets: 'pets',
   playCircle: 'play_circle',
   loop: 'loop',
+  refresh: 'refresh',
   radio: 'radio',
   shoppingCart: 'shopping_cart',
   payments: 'payments',

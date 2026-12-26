@@ -3,7 +3,6 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": "stage",
     "name": "sign-up fields",
     "content": {
       "template": "in-card",
@@ -43,7 +42,6 @@
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": "stage",
     "name": "delivery form's fields",
     "content": {
       "template": "in-card",
@@ -77,7 +75,6 @@
       "key": "variant",
       "title": "Variant",
       "text": "Filled, with more emphasis; outlined, lighter, for forms with many fields; or baseline, the filled field with a line under it and squarer top corners.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -113,7 +110,6 @@
       "key": "connected",
       "title": "Connected",
       "text": "Related fields can join into one block: the corners between them tighten, with a 2px gap. Stack them, or set two side by side. A field in error stands apart until it is fixed.",
-      "layout": "stage",
       "values": [
         {
           "label": "stacked",
@@ -189,7 +185,6 @@
       "key": "icons",
       "title": "Icons",
       "text": "An icon before the text says what the field is for; one after it can act on it, such as clearing it.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -219,7 +214,6 @@
       "key": "multiline",
       "title": "Multi-line",
       "text": "A multi-line field starts at one line and grows as the text does. maxRows caps the growth, and rows fixes the height; past either, the text scrolls inside.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -260,7 +254,6 @@
       "key": "affixes",
       "title": "Prefix and suffix",
       "text": "Fixed text before or after the value, such as a currency or a unit.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -289,7 +282,6 @@
       "key": "supporting",
       "title": "Supporting text",
       "text": "A line under the field: a hint, a character count, or what is wrong.",
-      "layout": "stage",
       "set": true,
       "stack": true,
       "values": [
@@ -329,7 +321,6 @@
       "key": "state",
       "title": "State",
       "text": "Disabled, it shows its value and takes no input; read only, it can be focused and copied, not changed.",
-      "layout": "stage",
       "set": true,
       "stack": true,
       "values": [
@@ -368,7 +359,6 @@
       "key": "density",
       "title": "Density",
       "text": "Compact fields are shorter, for dense forms and pointer use.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -397,10 +387,6 @@
     "signup": {
       "label": "hero",
       "background": "none",
-      "layout": {
-        "name": "phone-top",
-        "width": 400
-      },
       "name": "sign-up screen",
       "content": {
         "template": "account-screen",
@@ -426,6 +412,27 @@
             "autocomplete": "email"
           }
         ]
+      },
+      "stage": {
+        "devices": [
+          "phone"
+        ],
+        "device": "phone",
+        "still": true,
+        "cameras": {
+          "phone": {
+            "zoom": 0.9,
+            "margin": 24,
+            "at": [
+              0.5,
+              0
+            ],
+            "on": [
+              0.5,
+              0.11
+            ]
+          }
+        }
       }
     }
   }

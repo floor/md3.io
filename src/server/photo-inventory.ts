@@ -6,6 +6,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { carouselPhotos } from '../shared/carousel-photos';
 import { carouselPlaces } from '../shared/carousel-places';
+import { PLACES } from '../shared/town-places';
 import { addonSlugs } from '../shared/addons';
 import { componentSlugs } from '../shared/components';
 import { hasPropertyOverview, playgroundHero, propertyOverview } from './component-properties';
@@ -56,6 +57,7 @@ export function collectPhotoSlots(): PhotoSlot[] {
 
   // 3. Explicit dynamic builders that construct picsum URLs with template variables.
   for (const place of carouselPlaces) add(place.id, 400, 296);
+  for (const place of PLACES) for (const [id] of place.photos) add(id, 320, 240);
   const carouselSizes: readonly [number, number][] = [[560, 376], [800, 536], [640, 960]];
   for (const photo of carouselPhotos('hero')) {
     for (const [w, h] of carouselSizes) add(photo.id, w, h);

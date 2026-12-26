@@ -5,12 +5,29 @@ import 'material/elements/css/button';
 import 'material/elements/css/icon-button';
 import 'material/elements/css/datepicker';
 import createDatePicker from 'material/components/datepicker';
-import { figure, inPlace, surface } from './surface';
+import { runPickerApp } from './picker-app';
+import { figure, inPlace, overApp, surface, tellApp } from './surface';
 
 const fromToday = (days: number): Date => { const today = new Date(); return new Date(today.getFullYear(), today.getMonth(), today.getDate() + days); };
 
-export const define = (): void => {
+/** The picker of an app in a device (src/server/picker-screens.ts), over it: it opens again on the dates last chosen. */
+const inApp = (options: Record<string, unknown>) => {
+  let value = options.value;
+  return overApp((_, asked) => {
+    const picker = createDatePicker({ animate: asked, ...options, value } as never);
+    picker.on('change', ((picked: { value: Date | [Date, Date] | null }) => {
+      if (!picked.value) return;
+      value = picked.value;
+      const [start, end] = [picked.value].flat();
+      tellApp(picker.element, { value: start!, end });
+    }) as never);
+    return picker as never;
+  });
+};
+
+export const define = (visual?: Element): void | (() => void) => {
   surface('md3-catalog-datepicker', ['progress', 'button', 'icon-button', 'datepicker'], () =>
     inPlace(() => createDatePicker({ variant: 'modal', selectionMode: 'range', value: [fromToday(7), fromToday(13)], label: 'Select dates', animate: false }) as never));
-  figure('md3-catalog-datepicker-figure', ['progress', 'button', 'icon-button', 'datepicker'], options => inPlace(() => createDatePicker({ animate: false, ...options } as never) as never));
+  figure('md3-catalog-datepicker-figure', ['progress', 'button', 'icon-button', 'datepicker'], (options, scene) => scene.in === 'app' ? inApp(options) : inPlace(() => createDatePicker({ animate: false, ...options } as never) as never));
+  return runPickerApp(visual);
 };

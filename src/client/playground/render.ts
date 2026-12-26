@@ -84,6 +84,10 @@ export interface PlaygroundValue {
   /** Its figure is whole in the markup and fills the block (a pattern the server drew): shown at first paint, with
    *  nothing to fit or wait for (the owner, 2026-12-19: "the header takes no time to be displayed, not the playground"). */
   drawn?: boolean;
+  /** Its figure is a device stage (src/server/device-stage.ts): it fills the block and places its device itself.
+   *  `settings`: its controls fold away, and a button in the bottom corner, under the mode's, opens them (the owner,
+   *  2026-12-25); `still`: it has none. */
+  staged?: 'settings' | 'still';
 }
 
 export interface PlaygroundsOptions {
@@ -104,7 +108,8 @@ const escape = (value: string) => value.replace(/[&<>"]/g, char => ({ '&': '&amp
 const tool = (kind: string, icon: string, label: string, extra = '') =>
   `<button type="button" class="playground__tool playground__tool--${kind} playground__reveal" data-icon="${icon}" aria-label="${escape(label)}"${extra}></button>`;
 
-// The block's last child: a block stays its group's first and last child (its corners).
+// The block's last child: a block stays its group's first and last child (its corners). A stage's comes right after its
+// figure: it shows before its code is parsed.
 const FIRST_FIT_CALL = '<script>window.playgroundFirstFit?.(document.currentScript.parentElement)</script>';
 /**
  * For the head of a page with playgrounds, before its body: figures the server has drawn are fitted and shown as the
@@ -130,9 +135,11 @@ export function renderPlayground(options: PlaygroundsOptions, value: PlaygroundV
     ...(tools.options ?? []).map(option => [option.at ?? 'top-start', tool('option', option.icon, option.label,
       ` aria-pressed="false" data-playground-option="${escape(option.attribute)}" data-playground-target="m-${escape(options.slug)}"`)] as [PlaygroundCorner, string]),
   ];
+  // Under the mode's: a stage's corner is a column (device-stage.css).
+  if (value.staged === 'settings') placed.push(['bottom-start', tool('settings', 'settings', 'Show the settings', ' aria-expanded="false"')]);
   // Each corner that holds a button, its buttons in order.
   const buttons = (['top-start', 'top-end', 'bottom-start', 'bottom-end'] as const)
-    .map(corner => [corner, placed.filter(([at]) => at === corner).map(([, html]) => html).join('')] as const)
+    .map(at => [at, placed.filter(([placedAt]) => placedAt === at).map(([, html]) => html).join('')] as const)
     .filter(([, html]) => html)
     .map(([corner, html]) => `<div class="playground__corner playground__corner--${corner}">${html}</div>`).join('');
   const frameworks = (options.frameworks ?? []).filter(framework =>
@@ -146,7 +153,7 @@ export function renderPlayground(options: PlaygroundsOptions, value: PlaygroundV
     : value.codeUrl
       ? `<div class="playground__code" id="${codeId}" data-code-url="${escape(value.codeUrl)}"${value.developHref ? ` data-develop-href="${escape(value.developHref)}"` : ''} hidden>${menu}</div>`
       : '';
-  return `<div class="catalog-visual catalog-visual--${options.slug} property-stage playground${value.background === 'none' ? ' playground--no-background' : ''}"${value.drawn ? ' data-playground-fitted' : ''}>${buttons}${value.figure}${view}${value.drawn ? '' : FIRST_FIT_CALL}</div>`;
+  return `<div class="catalog-visual catalog-visual--${options.slug} property-stage playground${value.background === 'none' ? ' playground--no-background' : ''}${value.staged ? ' playground--staged' : ''}"${value.drawn ? ' data-playground-fitted' : ''}>${buttons}${value.figure}${value.drawn || !value.staged ? '' : FIRST_FIT_CALL}${view}${value.drawn || value.staged ? '' : FIRST_FIT_CALL}</div>`;
 }
 
 export function renderPlaygrounds(options: PlaygroundsOptions): string {

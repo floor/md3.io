@@ -16,7 +16,7 @@ type IconButton = ReturnType<typeof createIconButton>;
 /** What the features share: the element, what to undo on destroy, and the block's icon buttons by kind. */
 export interface Parts extends ElementComponent {
   cleanups: (() => void)[];
-  tools: Partial<Record<'open' | 'code' | 'mode' | 'turn', IconButton>>;
+  tools: Partial<Record<'open' | 'code' | 'mode' | 'turn' | 'settings', IconButton>>;
   emit?: (event: string, data?: unknown) => void;
   on?: (event: 'code', handler: (data: { shown: boolean }) => void) => unknown;
 }
@@ -39,7 +39,7 @@ export const withAdoptedElement = (config: PlaygroundConfig) => <T extends BaseC
 export const withTools = (config: ResolvedPlaygroundConfig) => <T extends Parts>(component: T): T => {
   for (const placeholder of component.element.querySelectorAll<HTMLButtonElement>(`:scope > .${C.CORNER} > button.${C.TOOL}`)) {
     const kind = placeholder.classList.contains(C.OPEN) ? 'open' : placeholder.classList.contains(C.CODE) ? 'code' : placeholder.classList.contains(C.TURN) ? 'turn'
-      : placeholder.classList.contains(C.OPTION) ? 'option' : 'mode';
+      : placeholder.classList.contains(C.OPTION) ? 'option' : placeholder.classList.contains(C.SETTINGS) ? 'settings' : 'mode';
     const button = createIconButton({
       icon: config.icons[placeholder.dataset.icon ?? ''] ?? '', ariaLabel: placeholder.getAttribute('aria-label') ?? '',
       // The open button is the block's main action: tonal (the owner, 2026-11-28); an option's, filled, so on and
@@ -100,6 +100,42 @@ export const withOptions = <T extends Parts>(component: T): T => {
   });
   return component;
 };
+
+/**
+ * The settings button (render.ts, `staged: 'settings'`): it unfolds the figure's settings along the block's bottom
+ * edge, and folds them again. The block has their height as --playground-settings-height, so its corner's buttons
+ * move above them; folded, they are inert, out of the keyboard's way.
+ */
+export const withSettings = <T extends Parts>(component: T): T => {
+  const block = component.element;
+  const button = component.tools.settings?.element;
+  const panel = block.querySelector<HTMLElement>(`[${C.SETTINGS_PANEL}]`);
+  const content = panel?.firstElementChild as HTMLElement | null | undefined;
+  if (!button || !panel || !content) return component;
+  panel.id ||= `playground-settings-${++settingsPanels}`;
+  button.setAttribute('aria-controls', panel.id);
+  const show = (open: boolean) => {
+    block.classList.toggle(C.IS_SETTINGS, open);
+    panel.inert = !open;
+    button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-label', open ? 'Hide the settings' : 'Show the settings');
+  };
+  const onClick = () => show(!block.classList.contains(C.IS_SETTINGS));
+  // Escape in the settings folds them, focus back on their button; a menu open over them takes its own Escape first.
+  const onKey = (event: KeyboardEvent) => {
+    if (event.key !== 'Escape' || event.defaultPrevented || panel.querySelector('[aria-expanded="true"]')) return;
+    show(false);
+    button.focus({ preventScroll: true });
+  };
+  // Their height at their own width: a narrow block's take two rows.
+  const measured = new ResizeObserver(() => block.style.setProperty('--playground-settings-height', `${content.scrollHeight}px`));
+  measured.observe(content.firstElementChild ?? content);
+  button.addEventListener('click', onClick);
+  panel.addEventListener('keydown', onKey);
+  component.cleanups.push(() => { measured.disconnect(); button.removeEventListener('click', onClick); panel.removeEventListener('keydown', onKey); });
+  return component;
+};
+let settingsPanels = 0;
 
 /** Material's icon button reads its state from the attribute and from its class: both, or the look stays. */
 const setDisabled = (button: IconButton | undefined, disabled: boolean) => {
