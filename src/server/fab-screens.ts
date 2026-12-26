@@ -44,8 +44,9 @@ export const notesApp = (button: string) => screen({ title: 'Notes', leading: ['
   editor: editor('Note', ['check', 'Save'], m('text-field', { label: 'Title', 'data-fab-field': 'headline' }) + m('text-field', { label: 'Note', type: 'multiline', rows: 6, 'data-fab-field': 'supporting-text' })) }, button);
 
 const stop = ([headline, text, icon, time]: readonly [string, string, Icon, string]) => row(headline, text, { 'leading-icon': symbols[icon], 'trailing-text': time });
-const STOPS = [['Fish market', 'Breakfast at the counter', 'restaurant', '8:00'], ['Harbor walk', 'To the lighthouse and back', 'landscape', '10:30'], ['Old town', 'The clock tower, then the market hall', 'explore', '11:45'],
-  ['Museum of design', 'Tickets are in the folder', 'explore', '14:00'], ['Coffee with Rosa', 'The café beside the museum', 'restaurant', '15:45'], ['Sunset point', 'Bus 12 goes up the hill', 'landscape', '17:40'], ['Dinner with Sam', 'A table for four', 'restaurant', '19:30']] as const;
+const STOPS = [['Morning swim', 'The beach below the hotel', 'landscape', '7:00'], ['Fish market', 'Breakfast at the counter', 'restaurant', '8:00'], ['Harbor walk', 'To the lighthouse and back', 'landscape', '10:30'], ['Old town', 'The clock tower, then the market hall', 'explore', '11:45'],
+  ['Noodle bar', 'Two seats by the window', 'restaurant', '13:00'], ['Museum of design', 'Tickets are in the folder', 'explore', '14:00'], ['Coffee with Rosa', 'The café beside the museum', 'restaurant', '15:45'], ['Sunset point', 'Bus 12 goes up the hill', 'landscape', '17:40'], ['Dinner with Sam', 'A table for four', 'restaurant', '19:30'],
+  ['Concert in the park', 'Bring a blanket', 'explore', '21:15']] as const;
 const NEW_STOPS = [['Botanical garden', 'The glasshouse is open', 'landscape', '16:30'], ['Lunch on the pier', 'If the sun is out', 'restaurant', '12:30'], ['Night ferry', 'From the old dock', 'explore', '22:00'], ['Bookshop', 'On the way to dinner', 'explore', '18:30']] as const;
 /** A stop added takes its place by its time. */
 export const tripApp = (button: string) => screen({ title: 'Day 2', leading: ['arrowBack', 'The trip'], unit: ['stop', 'stops'], count: STOPS.length, items: list('Stops', STOPS.map(stop).join(''), { 'data-fab-sorted': true }), additions: NEW_STOPS.map(stop).join('') }, button);
