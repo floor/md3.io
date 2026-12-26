@@ -14,10 +14,9 @@ export const define = (visual?: Element): void | (() => void) => {
   const tasks = visual?.querySelector('[data-tasks]'), list = tasks?.querySelector('m-list'), done = tasks?.querySelector('[data-tasks-done]');
   if (!list || !done) return;
   void import('./card').then(scene => scene.define());
-  const count = () => {
-    // The list keeps a row's own trailing content in its root.
-    const checks = [...(list.shadowRoot ?? list).querySelectorAll<HTMLElement & { checked: boolean }>('m-checkbox')];
-    done.textContent = `${checks.filter(check => check.checked).length} of ${checks.length} done`;
+  const count = (event: Event) => {
+    const { values } = (event as CustomEvent<{ values?: string[] }>).detail ?? {};
+    if (values) done.textContent = `${values.length} of ${list.children.length} done`;
   };
   list.addEventListener('change', count);
   return () => list.removeEventListener('change', count);

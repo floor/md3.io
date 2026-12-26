@@ -60,7 +60,8 @@ function vanillaOf({ ariaLabel, variant, selection = 'none', rows }: ListSpec): 
     ...(used.has('createSwitch') ? ["// The list names each switch after its row.\nconst onOff = checked => ({ type: 'control', content: createSwitch({ checked }).element });"] : []),
     ...(used.has('createIconButton') ? ["const actions = (...buttons) => {\n  const content = document.createElement('span');\n  content.append(...buttons.map(button => createIconButton({ toggle: true, ...button }).element));\n  return { type: 'control', content };\n};"] : []),
   ];
-  const chosen = rows.filter(row => row.selected).map(row => quote(row.id));
+  // Among several choices a checked row is a chosen one.
+  const chosen = rows.filter(row => row.selected || (selection === 'multiple' && row.checkbox)).map(row => quote(row.id));
   return `import { ${[...used].sort().join(', ')} } from 'material';
 ${[...icons].map(([name, file]) => `import ${name} from './icons/${file}.svg?raw';\n`).join('')}
 ${helpers.length ? `${helpers.join('\n')}\n` : ''}const list = createList({
