@@ -39,6 +39,8 @@ function attributes(element: Element, framework: Framework, icons: IconNamer): s
       return framework === 'vue' ? ` :${name}="${icon}"` : ` ${name}={${icon}}`;
     }
     const text = unescape(value);
+    // React's style is an object.
+    if (framework === 'react' && raw === 'style') return ` style={{ ${text.split(';').filter(rule => rule.trim()).map(rule => { const [property, ...rest] = rule.split(':'); return `${camel(property!.trim())}: ${quoteJs(rest.join(':').trim())}`; }).join(', ')} }}`;
     // JSX and Svelte read braces in a quoted value; Vue's attribute is HTML.
     if (framework !== 'vue' && /["{}]/.test(text)) return ` ${name}={${quoteJs(text)}}`;
     return ` ${name}="${framework === 'vue' ? value : text}"`;
