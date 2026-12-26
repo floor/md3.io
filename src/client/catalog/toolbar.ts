@@ -57,7 +57,7 @@ const pressed = (event: Event) => (event.target as Element).closest?.('m-icon-bu
 const readMail = (mail: HTMLElement, signal: AbortSignal) => {
   const messages = [...mail.querySelectorAll<HTMLElement>('[data-message]')], reply = mail.querySelector<HTMLElement>('[data-reply]')!;
   // The scaffold's pane, which scrolls what it holds.
-  const scroll = (end: boolean) => { const pane = mail.querySelector('[slot="main"]')?.assignedSlot?.closest('.mtrl-scaffold__pane'); if (pane) pane.scrollTop = end ? pane.scrollHeight : 0; };
+  const scroll = (end: boolean) => { const pane = mail.querySelector('[slot="main"]')?.assignedSlot?.closest('.mtrl-scaffold__pane'); pane?.scrollTo({ top: end ? pane.scrollHeight : 0, behavior: end && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant' }); };
   mail.querySelector('m-toolbar')?.addEventListener('click', event => {
     const label = pressed(event);
     if (!label) return;

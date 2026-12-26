@@ -9,6 +9,7 @@ import { PLACES, placeSheet } from '../../shared/town-places';
 import { define as defineButtonCard } from './button';
 import { define as defineChipsCard } from './chips';
 import { define as defineIconButtonCard } from './icon-button';
+import { appear } from './motion';
 import { localCatalogPhotoUrl } from './photo';
 
 // Material gives the sheet 56px at each side in a window wider than 640px, as M3 does. It asks the browser's window; in a
@@ -68,6 +69,7 @@ const pickPlaces = (visual: Element): (() => void) | void => {
       for (const one of markers) one.setAttribute('aria-pressed', String(one === marker));
       sheet.innerHTML = placeSheet(place, localCatalogPhotoUrl);
       sheet.setAttribute('headline', place.name);
+      appear(...sheet.children);
       center(marker);
     }
     if (!sheet.hasAttribute('open')) sheet.show?.();

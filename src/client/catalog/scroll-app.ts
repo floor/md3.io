@@ -1,5 +1,6 @@
 // The scroll fields page's apps (src/server/scroll-screens.ts): the heating of the room chosen, a day's water, and a camera
 // whose picture shows what its three values do.
+import { appear } from './motion';
 import { $ } from './app-rows';
 
 type Field = HTMLElement & { value?: unknown; values?: unknown; mode?: string };
@@ -84,7 +85,7 @@ const camera = (scene: HTMLElement, [iso, shutter, aperture]: Field[], signal: A
     for (const name of ['data-view', 'loading']) image.removeAttribute(name);
     image.setAttribute('alt', 'The last photo');
     last.replaceChildren(shot);
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) view.animate({ opacity: [0, 1] }, { duration: 240, easing: 'ease-out' });
+    appear(view, last);
   }, { signal });
 };
 

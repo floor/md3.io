@@ -1,6 +1,8 @@
 // The apps under the FAB, the extended FAB and the FAB menu (src/server/fab-screens.ts): the button adds to the app's list or
 // grid, or opens its editor. An extended FAB is a FAB while the app scrolls down, as M3 has it, with material's own
 // `collapse()` and `expand()`.
+import { glide } from './motion';
+
 const BUTTONS = ':scope > :is(m-fab, m-extended-fab, m-fab-menu)';
 type Field = HTMLElement & { value: string };
 
@@ -22,7 +24,7 @@ export const runFabApp = (visual?: Element): void | (() => void) => {
     if (item.localName === 'm-list-item') item.setAttribute('value', `new-${++made}`);
     const time = (row: Element) => (row.getAttribute('trailing-text') ?? '').padStart(5, '0');
     const after = items.hasAttribute('data-fab-sorted') ? [...items.children].find(row => time(row) > time(item)) ?? null : items.firstElementChild;
-    items.insertBefore(item, after);
+    glide([...items.children] as HTMLElement[], () => { items.insertBefore(item, after); });
     if (count) count.textContent = `${items.children.length} ${items.children.length === 1 ? count.dataset.one : count.dataset.many}`;
     if (!items.hasAttribute('data-fab-sorted')) pane()?.scrollTo({ top: 0 });
   };

@@ -4,6 +4,7 @@
 // (scaffold.dismiss), as material's scaffold guide shows.
 import 'material/elements/css/scaffold';
 import { defineScaffold } from 'material/components/scaffold/element';
+import { appear } from './motion';
 
 const scenes = [
   ['m-list', () => import('./list')],
@@ -34,6 +35,8 @@ function messages(scaffold: Scaffold): () => void {
       field('initial').textContent = message.from.charAt(0);
       field('from').textContent = message.from;
       field('time').textContent = `to me · ${message.time}`;
+      // In one pane the scaffold slides it in; beside the list, it takes the place of the last.
+      if ((scaffold.visible?.length ?? 1) > 1) appear(...article.children);
       field('body').replaceChildren(...message.body.map(line => Object.assign(document.createElement('p'), { textContent: line })));
     }
     scaffold.show?.('detail');

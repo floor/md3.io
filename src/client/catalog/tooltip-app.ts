@@ -1,6 +1,7 @@
 // The tooltip page's apps (src/server/tooltip-screens.ts): each icon button gets its <m-tooltip>, which shows on hover, focus
 // and touch as material has it; the page opens with one shown (tooltip-over.ts), until another is asked for.
 import { $, pressed } from './app-rows';
+import { glide } from './motion';
 import { TIP_ACTION, TIP_HIDE, TIP_SHOW } from './tooltip-over';
 
 type Undo = void | (() => void);
@@ -12,8 +13,10 @@ const photos = (scene: HTMLElement, signal: AbortSignal, hide: () => void) => {
   let grouped = false;
   const group = () => {
     grouped = !grouped;
-    for (const heading of headings) heading.hidden = !grouped;
-    library.append(...(grouped ? headings.flatMap(heading => [heading, ...newest.filter(picture => placeOf(picture) === heading.dataset.heading)]) : newest));
+    glide(newest as HTMLElement[], () => {
+      for (const heading of headings) heading.hidden = !grouped;
+      library.append(...(grouped ? headings.flatMap(heading => [heading, ...newest.filter(picture => placeOf(picture) === heading.dataset.heading)]) : newest));
+    });
     button.textContent = grouped ? 'Newest first' : 'Group by place';
     hide();
   };

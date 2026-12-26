@@ -351,6 +351,10 @@
   .is-live :is([data-album], [data-all-photos]) > :nth-child(4n + 2), .is-live [data-page] > :nth-child(2) { transition-delay: 120ms; }
   .is-live :is([data-album], [data-all-photos]) > :nth-child(4n + 3), .is-live [data-page] > :nth-child(n + 3) { transition-delay: 240ms; }
   .is-live :is([data-album], [data-all-photos]) > :nth-child(4n) { transition-delay: 360ms; }
+  /* What is added to a place: a message, a photo; and the map's markers, both ways. */
+  .is-live :is(.property-chat__line, [data-fab-items]:not(m-list) > *) { transition: opacity 350ms linear, translate 400ms cubic-bezier(.05, .7, .1, 1); }
+  .is-live .property-town__marker { transition: opacity 200ms linear, display 200ms allow-discrete; }
+  .is-live .property-town__marker[hidden] { opacity: 0; pointer-events: none; }
   .is-live [data-page][hidden] { opacity: 0; transition: opacity 200ms linear, display 200ms allow-discrete; }
   .is-live .property-app:has(> .property-saved) { --from: 96px; }
   .is-live .property-saved { transition: opacity 200ms linear 60ms, translate 400ms cubic-bezier(.05, .7, .1, 1), display 400ms allow-discrete; }
@@ -363,6 +367,8 @@
   .is-live .property-app__write { transition: translate 400ms cubic-bezier(.05, .7, .1, 1), display 400ms allow-discrete; }
   .is-live .property-app__write[hidden] { translate: 0 100%; pointer-events: none; transition-duration: 200ms; transition-timing-function: cubic-bezier(.3, 0, .8, .15); }
   @starting-style {
+    .is-live :is(.property-chat__line, [data-fab-items]:not(m-list) > *) { opacity: 0; translate: 0 16px; }
+    .is-live .property-town__marker:not([hidden]) { opacity: 0; }
     .is-live .property-app__write:not([hidden]) { translate: 0 100%; }
     .is-live :is([data-state], [data-for], [data-tab], [data-photo], [data-message], [data-reply], [data-stay], [data-none], [data-search-none], [data-title], [data-heading], [data-settings-panel], m-carousel), .is-live :is([data-page], [data-album], [data-all-photos]) > * { opacity: 0; }
     .is-live :is([data-page], [data-album], [data-all-photos]) > * { translate: 0 32px; }
