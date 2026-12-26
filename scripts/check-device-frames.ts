@@ -3,6 +3,7 @@
 // frame. Content a pane or list inside the screen clips or scrolls is its own (a feed's next cards), not the frame's.
 // A device stage's phone (styles/device-stage.css) is held to the same, at its own model's width.
 // Checked on the pages that show such phones, wide and narrow, light and dark.
+// A stage also keeps the device in sight when its size changes under a view the reader chose.
 import { chromium, type Page } from 'playwright';
 import { handleRequest } from '../server';
 
@@ -49,8 +50,45 @@ async function framesOf(page: Page) {
   }), PHONE);
 }
 
+/** The device against its stage: how much of it is in sight on each axis, and its scale. */
+const seen = (page: Page, app: string) => page.locator(app).evaluate(node => {
+  const stage = node.closest('.device-stage')!, device = stage.querySelector<HTMLElement>('.device-stage__device')!;
+  const a = stage.querySelector('.device-stage__viewport')!.getBoundingClientRect(), b = device.getBoundingClientRect();
+  return { across: Math.round(Math.min(a.right, b.right) - Math.max(a.left, b.left)), down: Math.round(Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top)),
+    width: Math.round(b.width), height: Math.round(b.height), scale: Math.round(b.width / device.offsetWidth * 100) };
+});
+const toStage = (page: Page, app: string) => page.locator(app).evaluate(node => node.closest('.device-stage')!.scrollIntoView({ block: 'center', behavior: 'instant' }));
+
+/** A stage made narrower under the reader's own view: moved, it keeps its scale and a part of the device in sight; fitted, the whole device. */
+async function checkResize(page: Page) {
+  const app = '[data-menu-app="files"]', stage = page.locator('.device-stage').filter({ has: page.locator(app) });
+  for (const how of ['moved', 'fitted'] as const) {
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.goto(new URL('/components/menu/', base).href, { waitUntil: 'networkidle' });
+    await toStage(page, app);
+    if (how === 'moved') {
+      await stage.locator('.device-stage__viewport').focus();
+      for (let press = 0; press < 40; press++) await page.keyboard.press('ArrowLeft');
+    } else await stage.locator('[data-zoom="fit"]').evaluate(node => (node as HTMLElement).click());
+    const before = await seen(page, app);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForTimeout(400);
+    const after = await seen(page, app);
+    if (how === 'moved' && (after.across < 48 || after.down < 48)) problems.push(`A moved device leaves its stage when the window narrows: ${JSON.stringify(after)}`);
+    if (how === 'moved' && after.scale !== before.scale) problems.push(`A moved device loses the reader's scale when the window narrows: ${before.scale}%, then ${after.scale}%`);
+    if (how === 'fitted' && (after.across < after.width - 1 || after.down < after.height - 1)) problems.push(`A fitted device is not whole when the window narrows: ${JSON.stringify(after)}`);
+  }
+}
+
 const browser = await chromium.launch({ headless: true });
 try {
+  await Promise.all([checkResize].map(async check => {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    page.setDefaultTimeout(10000);
+    await check(page).catch(error => problems.push(`${check.name}: ${String(error).split('\n').slice(0, 4).join(' ')}`));
+    await context.close();
+  }));
   for (const { width, scheme } of SETTINGS) {
     const context = await browser.newContext({ viewport: { width, height: 1000 }, colorScheme: scheme });
     const page = await context.newPage();
@@ -79,4 +117,4 @@ if (problems.length) {
   console.error(`Device frames: ${problems.length} problems\n${problems.join('\n')}`);
   process.exit(1);
 }
-console.log(`Device frames checked: ${PAGES.length} pages, ${SETTINGS.length} settings; each phone a whole window at its own width, nothing cut.`);
+console.log(`Device frames checked: ${PAGES.length} pages, ${SETTINGS.length} settings; each phone a whole window at its own width, nothing cut; a stage keeps its device.`);

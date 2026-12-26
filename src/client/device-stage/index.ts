@@ -50,8 +50,9 @@ function mountStage(figure: HTMLElement): () => void {
   let landscape = !!config.landscape;
   let current: Device = deviceOf(chosen[kind], landscape);
   let view: View = { zoom: 1, x: 0, y: 0 };
-  // Until the reader moves or zooms, the view is the camera's, and follows the stage's size.
-  let own = false;
+  // What the view becomes when the stage's size changes: the camera's, until the reader fits the device (fitted again) or
+  // moves or zooms it (their own view, with a part of the device kept in sight).
+  let follow = () => {};
   const stage = () => ({ width: viewport.clientWidth, height: viewport.clientHeight });
   // The device's whole size; no device is the stage's, at its real size unless its camera says otherwise.
   const sizeOf = () => (current.kind === 'none' ? stage() : deviceSize(current));
@@ -124,11 +125,11 @@ function mountStage(figure: HTMLElement): () => void {
     scale.textContent = `${Math.round(view.zoom * 100)}%`;
     scale.setAttribute('aria-label', `Zoom ${Math.round(view.zoom * 100)}%: real size`);
   };
-  const reset = () => { own = false; view = cameraView(sizeOf(), cameraFor(config, current), stage()); apply(); };
+  const reset = () => { follow = reset; view = cameraView(sizeOf(), cameraFor(config, current), stage()); apply(); };
   // Fit shows the whole device; the content alone, at its real size in the middle.
-  const fit = () => { own = true; view = cameraView(sizeOf(), { zoom: current.kind === 'none' ? 1 : 'fit' }, stage()); apply(); };
+  const fit = () => { follow = fit; view = cameraView(sizeOf(), { zoom: current.kind === 'none' ? 1 : 'fit' }, stage()); apply(); };
   // The reader's own view: moved or zoomed, the device keeps a part of itself on the stage.
-  const setOwnView = (next: View) => { own = true; view = keepInView(next, sizeOf(), stage()); apply(); };
+  const setOwnView = (next: View) => { follow = () => setOwnView(view); view = keepInView(next, sizeOf(), stage()); apply(); };
   const zoomTo = (factor: number, x = stage().width / 2, y = stage().height / 2) => setOwnView(zoomAround(view, factor, x, y));
   const move = (dx: number, dy: number) => setOwnView({ ...view, x: view.x + dx, y: view.y + dy });
 
@@ -228,8 +229,7 @@ function mountStage(figure: HTMLElement): () => void {
     move(-scrollLeft, -scrollTop);
   });
 
-  // The stage's size changes the camera's view until the reader has their own.
-  const resized = new ResizeObserver(() => { if (!own) reset(); });
+  const resized = new ResizeObserver(() => follow());
   resized.observe(viewport);
   undo.push(() => resized.disconnect());
 
