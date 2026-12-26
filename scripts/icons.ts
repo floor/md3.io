@@ -102,6 +102,8 @@ const names = [
   'arrow_forward',
   // A phone's settings, in the lists' header.
   'battery_full',
+  // A song kept and downloaded, in the lists' rows.
+  'download_done',
   'storage',
   'call',
   'call_end',

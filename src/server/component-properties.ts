@@ -33,7 +33,8 @@ import { appBar as smallBar, appScreen } from './app-screen';
 import { MODELS, modelFor } from '../shared/device-stage';
 import { newsApp } from './badge-screens';
 import { badgedApp, type Chat } from './chat-screens';
-import { taskList, type Task } from './task-screens';
+import { taskList } from './task-screens';
+import { listRows, type ListRow, type ListSpec } from './list-rows';
 import { phoneSettings } from './settings-screens';
 import { authoredHtml } from './authored-html';
 import { albumApp, composeApp, filesApp, notesApp, notesMenuApp, tripApp } from './fab-screens';
@@ -515,7 +516,9 @@ showAll.on('click', () => {
   'phone-settings': () => phoneSettings(),
   // Tasks to tick (src/client/catalog/list.ts).
   // Its codes are its own tree's: a control in a row is an element, which no option holds.
-  tasks: (_, settings) => { const { list, vanilla, frameworks, markup } = taskList(String(settings.title), settings.items as Task[]); return { markup, vanilla, html: authoredHtml(list), frameworks: { ...frameworks, vanilla } }; },
+  tasks: (_, settings) => taskList(String(settings.title), settings.rows as ListRow[]),
+  // A list whose rows have a control of their own (list-rows.ts).
+  'list-rows': (_, { template: _template, ...spec }) => { const { list, ...codes } = listRows(spec as unknown as ListSpec); return { ...codes, markup: `<div class="property-list">${list}</div>` }; },
   // A divider between two rows; or, vertical, between a row's actions.
   between: (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: settings.orientation === 'vertical'
     ? `<div class="property-divider property-divider--row">${([['bold', 'Bold'], ['italic', 'Italic']] as const).map(([icon, label]) => m('icon-button', { icon: symbols[icon], 'aria-label': label })).join('')}${markup}${([['link', 'Link'], ['image', 'Image']] as const).map(([icon, label]) => m('icon-button', { icon: symbols[icon], 'aria-label': label })).join('')}</div>`
@@ -1383,7 +1386,7 @@ const KNOWN_ISSUES: Partial<Record<string, { missing?: string[]; bugs?: string[]
   ] },
   // Checked against material 3.18.6 and 3.19.0-next.5 on 2026-12-14.
   list: { missing: [
-    'Items with a primary action and secondary actions of their own, such as a bookmark or a menu button.',
+    'A checkbox or a radio button before the text of an <m-list-item>.',
     'Expanding and collapsing an item to show the items under it.',
     'Swiping an item to reveal more actions.',
   ] },

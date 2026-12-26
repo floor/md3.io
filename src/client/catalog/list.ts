@@ -8,6 +8,8 @@ import { runSettingsApp } from './settings-app';
 export const define = (visual?: Element): void | (() => void) => {
   defineCheckbox();
   defineList();
+  if (visual?.querySelector('m-icon-button')) void import('./icon-button').then(scene => scene.define());
+  if (visual?.querySelector('m-switch')) void import('./switch').then(scene => scene.define());
   if (visual?.matches('.catalog-visual--list') && visual.querySelector('[data-settings-app]')) return runSettingsApp(visual);
   const tasks = visual?.querySelector('[data-tasks]'), list = tasks?.querySelector('m-list'), done = tasks?.querySelector('[data-tasks-done]');
   if (!list || !done) return;

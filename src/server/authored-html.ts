@@ -31,8 +31,8 @@ export function parse(markup: string): Node[] {
 
 const quoted = (value: string) => value.replace(/"/g, '\\"');
 
-/** The authored markup, indented, its icons set by a module script. */
-export function authoredHtml(markup: string): string {
+/** The authored markup, indented, its icons set by a module script; `note`, a comment on that script. */
+export function authoredHtml(markup: string, note = ''): string {
   const namer = createIconNamer();
   // Each icon once per selector and attribute: every element it matches takes it.
   const sets = new Map<string, { name: string; icon: string; count: number }>();
@@ -80,5 +80,5 @@ export function authoredHtml(markup: string): string {
       ? `  for (const element of ${name}.querySelectorAll('${selector}')) element.setAttribute('${attribute}', ${icon});`
       : `  ${name}.querySelector('${selector}').setAttribute('${attribute}', ${icon});`;
   });
-  return `${html}\n\n<script type="module">\n${namer.imports('  ')}${namer.declarations('  ')}\n  const ${name} = document.querySelector('${rootSelector.replace(/'/g, "\\'")}');\n${lines.join('\n')}\n</script>\n`;
+  return `${html}\n\n<script type="module">\n${namer.imports('  ')}${namer.declarations('  ')}\n${note ? `  // ${note}\n` : ''}  const ${name} = document.querySelector('${rootSelector.replace(/'/g, "\\'")}');\n${lines.join('\n')}\n</script>\n`;
 }
