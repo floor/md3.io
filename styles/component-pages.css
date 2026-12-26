@@ -44,7 +44,7 @@
   .property-note__figure > .playground-group > .playground--staged { padding-bottom: 0; }
   .property-note__figure > .playground-group > .playground--staged > .device-stage.device-stage { height: 100%; }
   /* The snackbar's, the bottom of its phone, and the carousel's, the top: its photos and their button (the owner, 2026-12-26). */
-  .property-note__body:has(> .property-note__figure > .playground-group > .playground--staged :is(.property-app--snack, .property-app--carousel, .property-app--wait, .property-app--menu)) { grid-auto-rows: minmax(360px, auto); }
+  .property-note__body:has(> .property-note__figure > .playground-group > .playground--staged :is(.property-app--snack, .property-app--carousel, .property-app--wait, .property-app--menu, .property-app--tips)) { grid-auto-rows: minmax(360px, auto); }
   /* The segmented button's data usage: its amount and the apps below the period's choice. */
   .property-note__body:has(> .property-note__figure .property-app--usage) { grid-auto-rows: minmax(420px, auto); }
   .property-note__figure:has(> .playground-group) > figcaption { position: absolute; top: 100%; inset-inline-start: 0; inset-inline-end: 0; }
@@ -336,7 +336,7 @@
 .property-task__photos img.is-sent { opacity: 1; }
 /* The search spans the list's width (the owner, 2026-12-10): material's own inset (24px at rest, 12px open) is its only margin. */
 /* The apps of the snackbar and the toolbar (src/server/message-screens.ts): a bar, what scrolls, and the component over it. */
-.property-app--snack, .property-app--menu, .property-mail, .property-note { transform: translateZ(0); }
+.property-app--snack, .property-app--menu, .property-app--tips, .property-mail, .property-note { transform: translateZ(0); }
 .property-saved[hidden] { display: none; }
 .property-saved { position: absolute; inset: 0; z-index: 3; background: var(--mtrl-sys-color-surface); }
 .property-saved__grid[hidden] { display: none; }
@@ -681,9 +681,6 @@
 .property-screen--glance { width: 520px; max-width: 100%; height: 300px; }
 .property-screen--bottom { height: 340px; }
 .property-sheet__more { margin-top: 16px; }
-/* The side sheet's glance, as M3's figure: a tablet's top-end corner, its screen running off the stage. */
-.property-corner { width: 560px; max-width: 100%; height: 320px; box-sizing: border-box; border: 8px solid color-mix(in srgb, var(--mtrl-sys-color-outline) 70%, transparent); border-inline-start: 0; border-bottom: 0; border-start-start-radius: 0; border-start-end-radius: 40px; border-end-end-radius: 0; border-end-start-radius: 0; overflow: hidden; }
-.property-corner__screen { position: relative; height: 100%; transform: translateZ(0); background: var(--mtrl-sys-color-surface); overflow: hidden; }
 .property-sheet-scrim { background: color-mix(in srgb, var(--mtrl-sys-color-scrim, #000) 40%, transparent); }
 /* Bottom sheet content: rows (56dp, an icon then the label), a grid of icon-over-label actions, people. */
 .property-sheet-divider { margin: 12px 0; }
@@ -698,10 +695,22 @@
 .property-snack-screen > md3-catalog-snackbar-figure { display: block; margin: 0 0 8px; }
 .property-snack-screen .property-phone__home { display: flex; justify-content: center; padding: 8px 0 10px; background: var(--mtrl-sys-color-surface-container); }
 .property-snack-screen .property-phone__home span { width: 108px; height: 4px; border-radius: 2px; background: var(--mtrl-sys-color-on-surface); }
-/* Tooltip: a figure's room above or below its target; the glance, a phone's top corner. */
+/* Tooltip: a figure's room above its target. The apps' (src/server/tooltip-screens.ts) is over their whole screen. */
+.property-app--tips > .property-surface { position: absolute; inset: 0; z-index: 2; display: block; pointer-events: none; }
+.property-library__bar { padding: 4px 16px 12px; }
+.property-library { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 4px; }
+.property-library img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.property-library .property-library__place { grid-column: 1 / -1; margin: 0; padding: 12px 16px 4px; font-size: 16px; line-height: 24px; color: var(--mtrl-sys-color-on-surface); }
+.property-library .property-library__place[hidden] { display: none; }
+.property-app--tips [slot="main"]:has(> .property-now) { height: 100%; }
+.property-now { display: grid; align-content: end; gap: 16px; min-height: 100%; max-width: 440px; margin: 0 auto; padding: 24px 24px 40px; box-sizing: border-box; }
+.property-now img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 28px; }
+.property-now__track { display: grid; }
+.property-now__track strong { font-size: 24px; line-height: 32px; font-weight: 500; color: var(--mtrl-sys-color-on-surface); }
+.property-now__track span { font-size: 16px; line-height: 24px; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-now m-slider { display: block; width: 100%; }
+.property-now__controls { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; }
 .playground__tooltip { min-height: 140px; display: grid; align-items: end; }
-.playground__tooltip-screen { padding: 0 16px; }
-.playground__tooltip-screen > .catalog-frame__status { display: flex; justify-content: space-between; align-items: center; padding: 14px 8px 8px; }
 /* Divider: two rows of a list each, a phone's width; a row of actions for the vertical one. */
 .property-divider { width: 320px; max-width: 100%; background: var(--mtrl-sys-color-surface); border-radius: 16px; overflow: hidden; }
 .property-divider--row { display: flex; align-items: center; gap: 4px; width: auto; padding: 8px 12px; }
@@ -714,13 +723,6 @@
 .property-scene--divided h3 { padding: 0 16px; }
 .property-divider-label, .md .property-divider-label { margin: 8px 16px 0; font: 500 14px/20px Roboto, sans-serif; color: var(--mtrl-sys-color-primary); }
 .property-scene p.property-divider-label, .md .property-scene p.property-divider-label { margin: 12px 16px 4px; }
-/* The tooltip's glance, as M3's figure: the phone's corner runs off the block's start and bottom edges (the owner, 2026-12-21).
-   Clipped, not hidden: the block's icon buttons have targets 4px past its edge, which a hidden one scrolls to. */
-.property-note__figure > .playground-group > .catalog-visual--tooltip.property-stage.playground:has(> .property-corner) { padding-block: 40px 0; padding-inline: 0 24px; flex-wrap: nowrap; align-items: stretch; justify-content: flex-start; overflow: clip; }
-.property-corner--tooltip { display: grid; width: 100%; max-width: none; height: auto; min-height: 260px; }
-.property-corner--tooltip > .property-corner__screen { height: auto; }
-/* Beside its points the block has a height, which the phone takes: its icons keep their size. */
-@media (min-width: 900px) { .property-corner--tooltip { min-height: 0; } }
 /* Add-ons' property stages (src/server/addon-properties.ts): a stepper takes a working
    width, so their labels do not break; the glance's people stand in a column. */
 .catalog-visual--stepper.property-stage .property-value { width: min(100%, 640px); }

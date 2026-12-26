@@ -37,6 +37,7 @@ import { albumApp, composeApp, filesApp, notesApp, notesMenuApp, tripApp } from 
 import { messageApp, noteApp } from './message-screens';
 import { PHOTO_TOOLBAR, SNACKBAR_APPS } from './snackbar-screens';
 import { MENU_APPS } from './menu-screens';
+import { FORMATTING, TOOLTIP_APPS, TRACKS } from './tooltip-screens';
 import { WAIT_APPS } from './wait-screens';
 import { SEARCH_APPS, searchApp } from './search-screens';
 import { existsSync, readFileSync } from 'node:fs';
@@ -679,9 +680,9 @@ ${scaffoldCode(title, downloadsBar, ['choice.element', '...Object.values(lists).
     const name = app as keyof typeof SEARCH_APPS, { markup, config } = searchElement(slug, { suggestions: SEARCH_APPS[name].recent.map(text => ({ text, icon: 'schedule', group: 'Recent' })), ...settings });
     return { config, markup: searchApp(name, markup, { divided: settings.variant === 'divided', opened: opened === true }) };
   },
-  // A tooltip shown by its button (src/client/catalog/tooltip.ts), alone or at the top of a phone.
+  // A tooltip shown by its button (src/client/catalog/tooltip.ts), alone or in an app (tooltip-screens.ts).
   tooltip: (slug, settings) => { const { template: _, ...config } = withIcons(settings); return { config, markup: `<div class="playground__tooltip">${figureOf(slug, config)}</div>` }; },
-  'tooltip-corner': (slug, settings) => { const { template: _, ...config } = withIcons(settings); return { config, markup: `<div class="property-corner property-corner--tooltip"><div class="property-corner__screen playground__tooltip-screen">${statusBar}${figureOf(slug, config, { in: 'corner' })}</div></div>` }; },
+  'tooltip-app': (slug, { template: _, inStage: __, app, ...settings }) => { const config = withIcons(settings); return { config, markup: TOOLTIP_APPS[app as keyof typeof TOOLTIP_APPS](figureOf(slug, config, { in: 'app' }), elementOf('toolbar', FORMATTING).markup) }; },
   // A picker, open in place (src/client/catalog/timepicker.ts, datepicker.ts).
   picker: (slug, { template: _, opener: __, ...options }) => ({ config: { ...options, open: true }, markup: `<md3-catalog-${slug}-figure class="property-picker" config="${escape(JSON.stringify(options))}"></md3-catalog-${slug}-figure>` }),
   // A picker in the app that uses it (picker-screens.ts).
@@ -756,10 +757,8 @@ ${scaffoldCode(title, downloadsBar, ['choice.element', '...Object.values(lists).
   // A music player: its track, the heart beside it, the seek bar, then its controls (src/client/catalog/player.ts).
   player: (slug, settings) => {
     const items = elementsOf(slug, settings), [like, ...controls] = items;
-    const tracks = [{ title: 'One More Time', artist: 'Daft Punk', length: 320, cover: 'https://picsum.photos/id/158/320/320', alt: 'Beams of light over a crowd' },
-      { title: 'Around the World', artist: 'Daft Punk', length: 429, cover: 'https://picsum.photos/id/452/320/320', alt: 'A crowd, arms raised, in front of a lit stage' }];
-    const track = tracks[0]!;
-    return { items, markup: `<div class="property-player" data-playground-set data-tracks="${escape(JSON.stringify(tracks))}">${m('card', { variant: 'elevated' },
+    const [track] = TRACKS;
+    return { items, markup: `<div class="property-player" data-playground-set data-tracks="${escape(JSON.stringify(TRACKS))}">${m('card', { variant: 'elevated' },
       `<div class="property-player__body"><img data-player="cover" src="${track.cover}" width="160" height="160" alt="${track.alt}"><div class="property-player__side">`
       + `<div class="property-player__track"><div><strong data-player="title">${track.title}</strong><span data-player="artist">${track.artist}</span></div>${like!.markup}</div>`
       + `<div class="property-player__seek">${m('slider', { value: 72, min: 0, max: track.length, size: 'XS', 'aria-label': 'Position' })}<div class="property-player__times"><span data-player="time">1:12</span><span data-player="total">5:20</span></div></div>`
@@ -1117,7 +1116,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Plain, to name what an icon button does; rich, to say more about a feature.</li>'
       + '<li>It shows on hover and on keyboard focus, and hides when they end.</li>'
       + '<li>It adds to an element\'s name, never replaces it: the button keeps its own <code>aria-label</code>.</li></ul>',
-    caption: 'An icon button named by its plain tooltip, at the top of a phone.', kind: 'tooltip',
+    caption: 'A player\'s buttons, each named by its tooltip: point at one, or reach it with the Tab key.', kind: 'tooltip',
   },
   snackbar: {
     points: '<ul><li>A brief update about something the app did or will do, at the bottom of the screen.</li>'

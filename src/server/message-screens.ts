@@ -17,10 +17,12 @@ const MESSAGES = [
   ['Trevor Hansen', '9:20', 'The train tickets', ['Booked: four seats together, by the window, with a table for the cards.', 'We leave at 8:52 from platform six. The tickets are in the shared folder, one for each of you.'], [[1016, 'The canyon the line crosses'], [1018, 'Mountains from the window']]],
   ['Britta Holt', '8:47', 'Birthday gift', ['I found the lamp Sam was looking at, in green. It is a little over what we said, so tell me before noon if that is too much.', 'I can pick it up on my way home and wrap it tonight.'], [[1060, 'The café beside the shop'], [1059, 'Inside the shop']]],
 ] as const;
-/** A message with its toolbar: archived, deleted, snoozed or marked unread, it gives way to the next; Reply opens a reply. */
-export const messageApp = (toolbar: string, docked: boolean) => `<div class="property-app property-app--scaffold property-mail${docked ? '' : ' property-mail--floating'}">${appScreen({ top: appBar('', ['arrowBack', 'Back to the inbox'], [['star', 'Star']]), bottom: docked ? toolbar : '', main: '<div aria-live="polite">'
+/** Messages read one at a time. */
+export const mailMessages = '<div aria-live="polite">'
   + MESSAGES.map(([from, time, subject, text, photos], index) => `<article class="property-mail__message" data-message${index ? ' hidden' : ''}><p class="property-mail__subject">${subject}</p>${m('list', { 'aria-label': 'From', selection: 'none' }, m('list-item', { headline: from, 'supporting-text': 'to me', 'trailing-text': time, 'leading-avatar': from.charAt(0) }))}${text.map(line => `<p>${line}</p>`).join('')}<div class="property-mail__photos">${photos.map(([id, alt]) => photo(id, 400, 300, alt)).join('')}</div></article>`).join('')
-  + `<div class="property-mail__reply" data-reply hidden>${m('text-field', { variant: 'outlined', label: 'Your reply', type: 'multiline', rows: 3 })}</div></div>` })}${docked ? '' : toolbar}</div>`;
+  + `<div class="property-mail__reply" data-reply hidden>${m('text-field', { variant: 'outlined', label: 'Your reply', type: 'multiline', rows: 3 })}</div></div>`;
+/** A message with its toolbar: archived, deleted, snoozed or marked unread, it gives way to the next; Reply opens a reply. */
+export const messageApp = (toolbar: string, docked: boolean) => `<div class="property-app property-app--scaffold property-mail${docked ? '' : ' property-mail--floating'}">${appScreen({ top: appBar('', ['arrowBack', 'Back to the inbox'], [['star', 'Star']]), bottom: docked ? toolbar : '', main: mailMessages })}${docked ? '' : toolbar}</div>`;
 
 /** A note being written: its text can be edited, and its toolbar formats what is selected. */
 export const noteApp = (toolbar: string) => `<div class="property-app property-app--scaffold property-note">${appScreen({ top: appBar('Notes', ['arrowBack', 'All notes']), bottom: toolbar, main: '<div class="property-note__text" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Note" spellcheck="false" data-note>'
