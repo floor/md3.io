@@ -1,9 +1,9 @@
 {
-  "version": "3.23.7",
+  "version": "3.23.8",
   "repository": "https://github.com/floor/material",
-  "commit": "7099fcf3296b3166fa12f1961fe4f0580a15b67c",
+  "commit": "7bc4667d093b43687ce8d9caebf76fdc29c9e0db",
   "path": "scripts/generate-themes.ts",
   "sha256": "450d4743880aa320303379895a8cdddd10e874cc0d2e6a65e595b8ddf26d84a7",
-  "license": "material-3.23.7-LICENSE.txt",
+  "license": "material-3.23.8-LICENSE.txt",
   "bytes": 28756
 }
