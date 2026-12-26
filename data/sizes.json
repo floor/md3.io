@@ -1,5 +1,5 @@
 {
-  "material": "3.23.8",
+  "material": "3.23.9",
   "measured": "2026-12-26",
   "gzip": 9,
   "core": {
@@ -69,9 +69,9 @@
     },
     "fab": {
       "factory": {
-        "alone": 11555,
+        "alone": 11554,
         "lazy": 0,
-        "added": 2012
+        "added": 2011
       },
       "element": {
         "alone": 18379,
@@ -165,9 +165,9 @@
     },
     "text-field": {
       "factory": {
-        "alone": 23062,
+        "alone": 23063,
         "lazy": 2063,
-        "added": 13634
+        "added": 13635
       },
       "element": {
         "alone": 30041,
@@ -237,9 +237,9 @@
     },
     "navigation-rail": {
       "factory": {
-        "alone": 15324,
+        "alone": 15323,
         "lazy": 0,
-        "added": 7192
+        "added": 7191
       },
       "element": {
         "alone": 23356,
@@ -249,9 +249,9 @@
     },
     "navigation-bar": {
       "factory": {
-        "alone": 12091,
+        "alone": 12092,
         "lazy": 0,
-        "added": 4071
+        "added": 4072
       },
       "element": {
         "alone": 23512,
@@ -285,9 +285,9 @@
     },
     "menu": {
       "factory": {
-        "alone": 28208,
+        "alone": 28209,
         "lazy": 2539,
-        "added": 19177
+        "added": 19178
       },
       "element": {
         "alone": 36532,
@@ -381,9 +381,9 @@
     },
     "bottom-sheet": {
       "factory": {
-        "alone": 14586,
+        "alone": 14587,
         "lazy": 0,
-        "added": 5998
+        "added": 5999
       },
       "element": {
         "alone": 21871,
