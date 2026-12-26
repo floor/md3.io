@@ -119,9 +119,12 @@
 }
 .device-stage__camera { display: flex; align-items: center; gap: 2px; }
 .device-stage__camera { margin-inline-start: auto; }
-.device-stage__scale {
-  min-width: 48px; padding: 6px 4px; border: 0; border-radius: 8px; background: none; color: var(--mtrl-sys-color-on-surface-variant);
-  font: 500 12px/16px Roboto, system-ui, sans-serif; font-variant-numeric: tabular-nums; cursor: pointer;
+/* Material's buttons, zoomed as the playground's are (playground.css; the owner, 2026-12-26): its 40px ones, and its 32px
+   one with a text, which stays 12px, are 28px. Whole under a finger. The model's opens a menu, which material does not
+   place right by a zoomed button yet (floor/material#2298): it is not zoomed. */
+@media not (pointer: coarse) {
+  .device-stage__devices, .device-stage__controls m-icon-button { zoom: 0.7; }
+  .device-stage__scale { zoom: 0.875; }
 }
-.device-stage__scale:hover { background: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 8%, transparent); }
-.device-stage__scale:focus-visible { outline: 2px solid var(--mtrl-sys-color-primary); }
+/* As wide at 5% as at 100%: the buttons beside it stay in place. */
+.device-stage__scale { justify-content: center; min-width: 64px; font-variant-numeric: tabular-nums; }
