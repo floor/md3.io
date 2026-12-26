@@ -689,9 +689,9 @@ ${scaffoldCode(title, downloadsBar, ['choice.element', '...Object.values(lists).
   // A search bar.
   'search-bar': (slug, settings) => { const { markup, config } = searchElement(slug, settings); return { config, markup: `<div class="property-search">${markup}</div>` }; },
   // An app with its search over its list (search-screens.ts).
-  'search-app': (slug, { app, opened, ...settings }) => {
+  'search-app': (slug, { app, opened, adaptive, ...settings }) => {
     const name = app as keyof typeof SEARCH_APPS, { markup, config } = searchElement(slug, { suggestions: SEARCH_APPS[name].recent.map(text => ({ text, icon: 'schedule', group: 'Recent' })), ...settings });
-    return { config, markup: searchApp(name, markup, { divided: settings.variant === 'divided', opened: opened === true }) };
+    return { config, markup: searchApp(name, markup, { divided: settings.variant === 'divided', opened: opened === true, adaptive: adaptive === true }) };
   },
   // A tooltip shown by its button (src/client/catalog/tooltip.ts), alone or in an app (tooltip-screens.ts).
   tooltip: (slug, settings) => { const { template: _, ...config } = withIcons(settings); return { config, markup: `<div class="playground__tooltip">${figureOf(slug, config)}</div>` }; },

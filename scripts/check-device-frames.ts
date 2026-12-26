@@ -217,17 +217,29 @@ async function checkSearch(page: Page) {
     const scrim = root.querySelector('[data-search-scrim]:popover-open');
     return { open: app.querySelector('m-search')!.hasAttribute('open'), at: (field.top + field.height / 2 - box.top) / (box.width / (app as HTMLElement).offsetWidth), window: scrim ? getComputedStyle(scrim, '::backdrop').backgroundColor : 'none' };
   };
-  for (const [name, app] of [['header', page.locator('.component-hero .property-search-frame')], ['At a glance', page.locator('.property-note__figure .property-search-frame')]] as const) {
+  const apps = page.locator('.property-search-frame');
+  for (let n = 0; n < await apps.count(); n++) {
+    const app = apps.nth(n), name = `Search ${n + 1}`;
     await app.evaluate(node => node.closest('.playground')!.scrollIntoView({ block: 'center', behavior: 'instant' }));
     await page.waitForTimeout(300);
+    // Some are shown open: their back arrow closes them.
+    if ((await app.evaluate(read)).open) { await app.locator('m-search button').first().click(); await page.waitForTimeout(300); }
     const closed = await app.evaluate(read);
     await app.locator('m-search input').click();
     await page.waitForTimeout(400);
     const open = await app.evaluate(read);
-    if (!open.open) problems.push(`The search in the ${name} does not open`);
-    if (Math.abs(open.at - closed.at) > 1) problems.push(`The search in the ${name} moves ${(open.at - closed.at).toFixed(1)}px down as it opens`);
-    if (!/^none$|, 0\)$|\/ 0\)$/.test(open.window)) problems.push(`The search in the ${name} dims the whole window: ${open.window}`);
+    if (closed.open || !open.open) problems.push(`${name} does not ${closed.open ? 'close' : 'open'}`);
+    if (Math.abs(open.at - closed.at) > 1) problems.push(`${name} moves ${(open.at - closed.at).toFixed(1)}px down as it opens`);
+    if (!/^none$|, 0\)$|\/ 0\)$/.test(open.window)) problems.push(`${name} dims the whole window: ${open.window}`);
     await page.keyboard.press('Escape');
+  }
+  // One follows its device, as material's does a window: full screen on a phone, docked on a tablet.
+  const app = page.locator('[data-search-adaptive]'), stage = page.locator('.device-stage', { has: app });
+  for (const [kind, mode] of [['phone', 'fullscreen'], ['tablet', 'docked']] as const) {
+    if (kind === 'tablet') await stage.locator('.device-stage__devices button').nth(1).evaluate((node: HTMLElement) => node.click());
+    await page.waitForTimeout(400);
+    const shown = await app.locator('m-search').getAttribute('view-mode');
+    if (shown !== mode) problems.push(`The search on a ${kind} opens ${shown}, not ${mode}`);
   }
 }
 
