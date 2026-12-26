@@ -180,7 +180,7 @@
     {
       "key": "scroll",
       "title": "Scroll states",
-      "text": "Flat at the top of the page; once it scrolls, the bar takes its scrolled colour and a level of elevation.",
+      "text": "On the surface's own colour at the top of the page; once content scrolls under it, the bar takes its scrolled colour. The colour alone sets it apart, without a shadow.",
       "row": true,
       "values": [
         {

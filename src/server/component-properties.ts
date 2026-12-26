@@ -1324,7 +1324,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
     points: '<ul><li>The current screen\'s title, a navigation button and its most important actions, at the top.</li>'
       + '<li>Small and centre-aligned bars use one row. Medium and large bars have a second row for the title.</li>'
       + '<li>Medium flexible and large flexible add a subtitle, centred text and an optional image above the title.</li>'
-      + '<li>As the page scrolls, the bar takes its scrolled colour and a level of elevation. Medium, large and flexible bars can compress to one row.</li>'
+      + '<li>As the page scrolls, the bar takes its scrolled colour, without a shadow. Medium, large and flexible bars can compress to one row.</li>'
       + '<li>It follows the window\'s scrolling, or an element\'s, named by <code>scroll-target</code>.</li></ul>',
     caption: 'A large app bar over an article: scroll to read, and its title compresses to one row.', kind: 'app-bar',
     // M3's app bars page, read 2026-12-13: medium flexible and large flexible replace medium and large.
