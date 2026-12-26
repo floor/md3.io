@@ -92,7 +92,12 @@ try {
           await part(reach.from).focus();
           if (!(await hasFocus(part(reach.from)))) await walkTo(reach.from);
           if (!(await hasFocus(part(reach.from)))) throw new Error(`the probe's focus could not start on ${reach.from}: ${await focused(page)}`);
-          await press(reach.press);
+          // What the first key opens takes the focus a moment later (a menu after some 135 ms), and a key before that is
+          // lost: the next one waits until the focus has left, or half a second where it stays, as in a combobox.
+          for (const [index, name] of reach.press.entries()) {
+            await press([name]);
+            for (let waited = 0; index === 0 && reach.press.length > 1 && waited < 500 && await hasFocus(part(reach.from)); waited += 50) await page.waitForTimeout(50);
+          }
           await part(name).waitFor();
           await page.waitForTimeout(150);
         }
