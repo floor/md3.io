@@ -20,20 +20,19 @@ const none = (text: string, rest = '') => `<p class="property-app__none" data-no
 
 const PHOTOS = [[1011, 'A canoe on a mountain lake', 'Canoe'], [1015, 'A river between hills', 'River'], [1016, 'A canyon at dusk', 'Canyon'], [1018, 'Green mountains under clouds', 'Mountains'], [1036, 'Yellow tents in the snow', 'Snow camp'], [1043, 'A cliff above a river and its pines', 'Cliff']] as const;
 const image = (id: number, width: number, height: number, alt: string) => `<img src="https://picsum.photos/id/${id}/${width}/${height}" alt="${alt}" width="${width}" height="${height}">`;
-/** A photo open in a gallery, its actions in the toolbar; all the photos open over it. */
+/** A photo open in a gallery, its actions in the toolbar. */
 const photosApp = (snackbar: string, toolbar: string) => app('photos', 'toolbar', appScreen({
-  top: appBar(PHOTOS[1][2], ['arrowBack', 'All photos', { 'data-photos-all': true }]),
+  top: appBar(PHOTOS[1][2]),
   main: `<div class="property-photo-view">${PHOTOS.map(([id, alt, title], index) => `<figure data-photo="${id}" data-title="${title}"${index === 1 ? '' : ' hidden'}>${image(id, 440, 900, alt)}</figure>`).join('')}${none('No photos left')}</div>`,
   bottom: toolbar,
-}), snackbar, `<div class="property-saved property-app--scaffold" data-photos-grid hidden>${appScreen({ top: appBar('Photos', ['arrowBack', 'Back to the photo', { 'data-photos-back': true }]),
-  main: `<div class="property-saved__grid">${PHOTOS.map(([id, alt]) => `<button type="button" data-open-photo="${id}" aria-label="${alt}">${image(id, 240, 240, '')}</button>`).join('')}</div>` })}</div>`);
+}), snackbar);
 
 const message = ([from, subject]: readonly [string, string, string]) => m('list-item', { value: from, headline: from, 'supporting-text': subject, 'leading-avatar': from.charAt(0) }, rowButton(from, 'archive', `Archive the message from ${from}`, 'archive'));
 /** Messages archived from their row and brought back, and a message written from the FAB, which the snackbar stays above. */
 const inboxApp = (snackbar: string) => app('inbox', 'fab', appScreen({ top: appBar('Inbox'), main: rows('Inbox', INBOX.map(message).join('')) + none('Nothing left to read') }), snackbar,
   `<template data-first>${message(['Sandra Adams', 'Summer barbecue', '9:41'])}</template>${m('fab', { icon: symbols.edit, 'aria-label': 'Compose', 'data-compose': true })}`
-  + `<div class="property-saved property-app--scaffold" data-editor hidden>${appScreen({ top: appBar('New message', ['close', 'Close', { 'data-editor-close': true }], [['send', 'Send', { 'data-editor-send': true }]]),
-    main: `<div class="property-app__fields">${m('text-field', { label: 'To', type: 'email' }) + m('text-field', { label: 'Subject' }) + m('text-field', { label: 'Message', type: 'multiline', rows: 6 })}</div>` })}</div>`);
+  + `<div class="property-app__write" data-editor role="group" aria-label="New message" hidden>${m('text-field', { label: 'To', type: 'email' }) + m('text-field', { label: 'Message' })}`
+  + `<div class="property-app__save">${m('button', { variant: 'text', 'data-editor-close': true }, 'Discard') + m('button', { variant: 'filled', 'data-editor-send': true }, 'Send')}</div></div>`);
 
 const tabs = (items: readonly (readonly [string, string, Icon])[], tag: 'navigation-bar' | 'navigation-rail', label: string) =>
   m(tag, { value: items[0]![0], 'aria-label': label, 'data-tabs': true, ...(tag === 'navigation-rail' ? { 'no-toggle': true } : {}) }, items.map(([value, text, icon]) => m(`${tag}-item`, { value, icon: symbols[icon] }, text)).join(''));
@@ -41,7 +40,8 @@ const recipe = ([headline, text, time, id]: (typeof RECIPES)[number], kept: bool
   rowButton(headline, 'heart', `Favorite: ${headline}`, 'keep', { toggle: true, 'selected-icon': symbols.heartFill, ...(kept ? { selected: true } : {}) }));
 /** Recipes given a heart, and those under their own destination, which the snackbar's View opens. */
 const recipesApp = (snackbar: string) => {
-  const kept = [1, 4];
+  // Enough to fill the screen, the newest last.
+  const kept = [0, 2, 3, 4, 5, 6, 7, 8, 1];
   return app('recipes', 'bar', appScreen({ top: appBar('Recipes'),
     main: `<div data-tab="all" data-title="Recipes">${rows('Recipes', RECIPES.map((row, index) => recipe(row, kept.includes(index))).join(''))}</div><div data-tab="kept" data-title="Favorites" hidden>${rows('Favorites', kept.map(index => recipe(RECIPES[index]!, true)).join(''))}${none('Give a recipe a heart to find it here')}</div>`,
     bottom: tabs([['all', 'Recipes', 'restaurant'], ['kept', 'Favorites', 'heart']], 'navigation-bar', 'Recipe book') }), snackbar);
@@ -56,13 +56,13 @@ const filesApp = (snackbar: string) => app('files', 'rail', appScreen({ top: app
 
 /** A form: Save says it too, as a snackbar that goes by itself is easily missed. */
 const profileApp = (snackbar: string) => app('profile', 'none', appScreen({ top: appBar('Profile'), main: '<div class="property-app__fields">'
-  + m('text-field', { label: 'Name', value: 'Ada Vale' }) + m('text-field', { label: 'City', value: 'Annecy' }) + m('text-field', { label: 'About', type: 'multiline', rows: 3, value: 'Out on the lake whenever it is not raining.' })
+  + m('text-field', { label: 'Name', value: 'Ada Vale' }) + m('text-field', { label: 'Email', type: 'email', value: 'ada@example.com' }) + m('text-field', { label: 'Phone', type: 'tel', value: '555 0142' }) + m('text-field', { label: 'City', value: 'Annecy' }) + m('text-field', { label: 'About', type: 'multiline', rows: 10, value: 'Out on the lake whenever it is not raining.' })
   + `<div class="property-app__save">${m('button', { variant: 'filled', 'data-save': true }, 'Save')}</div></div>` }), snackbar);
 
-const MAPS = [['Annecy', '64 MB'], ['Lisbon', '182 MB'], ['Rome', '210 MB'], ['Oslo', '96 MB'], ['Porto', '88 MB'], ['Ghent', '41 MB']] as const;
+const MAPS = [['Annecy', '64 MB'], ['Lisbon', '182 MB'], ['Rome', '210 MB'], ['Oslo', '96 MB'], ['Porto', '88 MB'], ['Ghent', '41 MB'], ['Vienna', '134 MB'], ['Bergen', '52 MB'], ['Turin', '118 MB']] as const;
 /** Maps kept for later: several can come down at once, and each is told in its turn. */
-const mapsApp = (snackbar: string) => app('maps', 'none', appScreen({ top: appBar('Offline maps'), main: `<div class="property-app__save property-app__save--top">${m('button', { variant: 'tonal', icon: symbols.download, 'data-download-all': true }, 'Download all')}</div>`
-  + rows('Maps', MAPS.map(([city, size]) => m('list-item', { value: city, headline: city, 'supporting-text': size, 'leading-icon': symbols.explore }, rowButton(city, 'download', `Download ${city}`, 'download'))).join('')) }), snackbar);
+const mapsApp = (snackbar: string) => app('maps', 'none', appScreen({ top: appBar('Offline maps'), main: rows('Maps', MAPS.map(([city, size]) => m('list-item', { value: city, headline: city, 'supporting-text': size, 'leading-icon': symbols.explore }, rowButton(city, 'download', `Download ${city}`, 'download'))).join(''))
+  + `<div class="property-app__save property-app__save--list">${m('button', { variant: 'tonal', icon: symbols.download, 'data-download-all': true }, 'Download all')}</div>` }), snackbar);
 
 /** The open photo's toolbar. */
 export const PHOTO_TOOLBAR = { variant: 'docked', ariaLabel: 'Photo actions', items: [{ icon: 'heart', ariaLabel: 'Favorite', toggle: true, selectedIcon: 'heartFill' }, { icon: 'photoLibrary', ariaLabel: 'Add to Summer', toggle: true }, { icon: 'delete', ariaLabel: 'Delete' }] };

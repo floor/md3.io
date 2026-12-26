@@ -50,8 +50,7 @@ const tabbed = ({ scene, signal }: App) => {
 /** What the photo's toolbar marks, and what the snackbar says of it. */
 const MARKS: Record<string, [on: string, off: string]> = { Favorite: ['Added to favorites', 'Removed from favorites'], 'Add to Summer': ['Added to Summer', 'Removed from Summer'] };
 const photos = ({ scene, signal, say, onFirst }: App) => {
-  const view = $(scene, '.property-photo-view'), grid = $(scene, '[data-photos-grid]'), all = $(grid, '.property-saved__grid');
-  const scaffold = $(scene, ':scope > m-scaffold'), bar = $(scaffold, ':scope > m-app-bar');
+  const view = $(scene, '.property-photo-view'), bar = $(scene, 'm-app-bar');
   const button = (label: string) => scene.querySelector<Button>(`m-toolbar m-icon-button[aria-label="${label}"]`);
   const marked = new Set<string>(), key = (photo: HTMLElement, label: string) => `${photo.dataset.photo} ${label}`;
   const pictures = () => [...view.querySelectorAll<HTMLElement>('[data-photo]')], shown = () => pictures().find(photo => !photo.hidden);
@@ -61,18 +60,12 @@ const photos = ({ scene, signal, say, onFirst }: App) => {
     bar.setAttribute('headline', photo?.dataset.title ?? 'Photos');
     for (const label of Object.keys(MARKS)) { const own = button(label); if (own) own.selected = !!photo && marked.has(key(photo, label)); }
   };
-  const open = (on: boolean) => {
-    grid.hidden = !on;
-    scaffold.inert = on;
-    $(scene, on ? '[data-photos-back]' : '[data-photos-all]').focus({ preventScroll: true });
-  };
   const remove = (photo: HTMLElement) => {
-    const small = $(all, `[data-open-photo="${photo.dataset.photo}"]`), before = photo.nextElementSibling, smallBefore = small.nextElementSibling;
+    const before = photo.nextElementSibling;
     const next = (before?.matches('[data-photo]') ? before : photo.previousElementSibling) as HTMLElement | null;
     photo.remove();
-    small.remove();
     show(next ?? undefined);
-    return () => { putBack(view, photo, before); putBack(all, small, smallBefore); show(photo); };
+    return () => { putBack(view, photo, before); show(photo); };
   };
   // The page opens on a photo just deleted, so its Undo has one to bring back.
   onFirst(remove(pictures()[0]!));
@@ -81,10 +74,6 @@ const photos = ({ scene, signal, say, onFirst }: App) => {
     if (shown() === photo) button(label)!.selected = on;
   };
   scene.addEventListener('click', event => {
-    const opened = pressed(event, '[data-open-photo]');
-    if (opened) { show(pictures().find(photo => photo.dataset.photo === opened.dataset.openPhoto)); return open(false); }
-    if (pressed(event, '[data-photos-all]')) return open(true);
-    if (pressed(event, '[data-photos-back]')) return open(false);
     const label = pressed(event, 'm-toolbar m-icon-button')?.getAttribute('aria-label'), photo = shown();
     if (!label || !photo) return;
     if (label === 'Delete') return say({ message: 'Photo moved to the bin', action: 'Undo', onAction: remove(photo) });
@@ -129,17 +118,22 @@ const recipes = (app: App) => {
       const own = heart.cloneNode(true) as Element;
       own.toggleAttribute('selected', true);
       copy.replaceChildren(own);
-      kept.prepend(copy);
+      kept.append(copy);
     }
     empty(kept);
   };
-  onFirst(() => go('kept'));
+  // The newest is last: the page is at its end.
+  const view = () => {
+    go('kept');
+    requestAnimationFrame(() => { let pane: HTMLElement | null = kept.closest<HTMLElement>('[slot="main"]')!.assignedSlot; while (pane && pane.scrollHeight <= pane.clientHeight) pane = pane.parentElement; pane?.scrollTo({ top: pane.scrollHeight }); });
+  };
+  onFirst(view);
   scene.addEventListener('click', event => {
     const button = pressed(event, '[data-keep]');
     if (!button) return;
     const value = button.dataset.row!, on = !rowNamed(kept, value);
     requestAnimationFrame(() => keep(value, on));
-    say(on ? { message: 'Added to favorites', action: 'View', onAction: () => go('kept') } : { message: 'Removed from favorites', action: 'Undo', onAction: () => keep(value, true) });
+    say(on ? { message: 'Added to favorites', action: 'View', onAction: view } : { message: 'Removed from favorites', action: 'Undo', onAction: () => keep(value, true) });
   }, { signal });
 };
 

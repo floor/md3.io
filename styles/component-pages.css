@@ -43,6 +43,8 @@
   .property-note__body:has(> .property-note__figure > .playground-group > .playground--staged) { grid-auto-rows: minmax(480px, auto); }
   .property-note__figure > .playground-group > .playground--staged { padding-bottom: 0; }
   .property-note__figure > .playground-group > .playground--staged > .device-stage.device-stage { height: 100%; }
+  /* The snackbar's: the bottom of its phone (the owner, 2026-12-26). */
+  .property-note__body:has(> .property-note__figure > .playground-group > .playground--staged .property-app--snack) { grid-auto-rows: minmax(360px, auto); }
   /* The segmented button's data usage: its amount and the apps below the period's choice. */
   .property-note__body:has(> .property-note__figure .property-app--usage) { grid-auto-rows: minmax(420px, auto); }
   /* The carousel's: its photos and the button under them. */
@@ -339,14 +341,17 @@
 .property-app--over-fab > m-fab { position: absolute; inset-inline-end: 16px; bottom: 16px; z-index: 1; }
 .property-app__none, .md .property-app__none { margin: 0; padding: 48px 24px; text-align: center; font-size: 16px; line-height: 24px; color: var(--mtrl-sys-color-on-surface-variant); }
 .property-app__save { display: flex; justify-content: flex-end; }
-.property-app__save--top { padding: 0 16px 8px; justify-content: flex-start; }
+.property-app__save--list { padding: 8px 16px; }
+/* A message written over the inbox, at the bottom, where the FAB was. */
+.property-app__write { position: absolute; inset: auto 0 0; z-index: 3; display: grid; gap: 12px; padding: 24px 16px; border-radius: 28px 28px 0 0; background: var(--mtrl-sys-color-surface-container-low); box-shadow: var(--mtrl-sys-elevation-level1); }
+.property-app__write[hidden] { display: none; }
+.property-app__write .property-app__save { gap: 8px; }
 .property-photo-view { position: relative; height: 100%; }
 .property-photo-view figure { height: 100%; margin: 0; }
+.property-photo-view .property-app__none { position: absolute; inset: 50% 0 auto; }
 .property-photo-view figure[hidden] { display: none; }
 .property-photo-view img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .property-app--over-toolbar > m-scaffold [slot="main"] { height: 100%; }
-.property-saved__grid > button { display: block; padding: 0; border: 0; border-radius: 4px; background: none; cursor: pointer; }
-.property-saved__grid > button:focus-visible { outline: 3px solid var(--mtrl-sys-color-secondary); outline-offset: 2px; }
 .catalog-visual:is(.catalog-visual--timepicker, .catalog-visual--datepicker).playground .property-picker { zoom: 1; }
 .property-summary { margin: 0 -16px; }
 .property-summary m-list { display: block; }
