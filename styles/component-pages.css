@@ -44,7 +44,7 @@
   .property-note__figure > .playground-group > .playground--staged { padding-bottom: 0; }
   .property-note__figure > .playground-group > .playground--staged > .device-stage.device-stage { height: 100%; }
   /* The snackbar's, the bottom of its phone, and the carousel's, the top: its photos and their button (the owner, 2026-12-26). */
-  .property-note__body:has(> .property-note__figure > .playground-group > .playground--staged :is(.property-app--snack, .property-app--carousel, .property-app--wait)) { grid-auto-rows: minmax(360px, auto); }
+  .property-note__body:has(> .property-note__figure > .playground-group > .playground--staged :is(.property-app--snack, .property-app--carousel, .property-app--wait, .property-app--menu)) { grid-auto-rows: minmax(360px, auto); }
   /* The segmented button's data usage: its amount and the apps below the period's choice. */
   .property-note__body:has(> .property-note__figure .property-app--usage) { grid-auto-rows: minmax(420px, auto); }
   .property-note__figure:has(> .playground-group) > figcaption { position: absolute; top: 100%; inset-inline-start: 0; inset-inline-end: 0; }
@@ -336,7 +336,7 @@
 .property-task__photos img.is-sent { opacity: 1; }
 /* The search spans the list's width (the owner, 2026-12-10): material's own inset (24px at rest, 12px open) is its only margin. */
 /* The apps of the snackbar and the toolbar (src/server/message-screens.ts): a bar, what scrolls, and the component over it. */
-.property-app--snack, .property-mail, .property-note { transform: translateZ(0); }
+.property-app--snack, .property-app--menu, .property-mail, .property-note { transform: translateZ(0); }
 .property-saved[hidden] { display: none; }
 .property-saved { position: absolute; inset: 0; z-index: 3; background: var(--mtrl-sys-color-surface); }
 .property-saved__grid[hidden] { display: none; }
@@ -594,6 +594,21 @@
 .property-tasks__check { pointer-events: none; }
 /* Menus open in place: each under its button, the stage tall enough for it. */
 .property-menu { min-height: 260px; }
+/* The apps with a menu (src/server/menu-screens.ts): it opens over the whole screen, and takes presses alone. */
+.property-app--menu > .property-surface { position: absolute; inset: 0; z-index: 2; display: block; pointer-events: none; }
+.property-app--menu [slot="main"]:has(> :is(.property-photo-view, .property-chat)) { height: 100%; }
+.property-photo-view--edit figure { position: relative; container-type: size; overflow: hidden; }
+.property-photo-view--edit img { position: absolute; top: 50%; left: 50%; width: 100cqw; height: 100cqh; translate: -50% -50%; transition: rotate 300ms, filter 300ms; }
+.property-photo-view--edit img.is-across { width: 100cqh; height: 100cqw; }
+.property-photo-view--edit img.is-mono { filter: grayscale(1); }
+.property-photo-view--edit img.is-bright { filter: brightness(1.3); }
+.property-photo-view--edit img.is-mono.is-bright { filter: grayscale(1) brightness(1.3); }
+@media (prefers-reduced-motion: reduce) { .property-photo-view--edit img { transition: none; } }
+.property-chat__answer--add { display: flex; align-items: center; gap: 4px; padding-inline: 8px; }
+.property-chat__answer--add m-text-field { flex: 1; width: auto; }
+.property-chat .property-chat__line:has(> img) { padding: 4px; }
+.property-chat__line > img { display: block; width: 220px; height: 140px; object-fit: cover; border-radius: 16px 16px 2px; }
+.property-chat__sent { display: flex; align-items: center; gap: 8px; }
 .property-scene--photo { padding: 0; overflow: visible; }
 .property-scene--photo img { display: block; width: 100%; height: auto; border-radius: 28px 28px 0 0; }
 .property-scene__bar { display: flex; align-items: center; justify-content: space-between; padding-block: 12px; padding-inline: 20px 8px; }
@@ -604,8 +619,6 @@
 .catalog-visual--menu.property-stage .property-value { align-self: start; }
 /* The welcome screen's top is cut: it sticks to the block's top. */
 .property-note__figure > .playground-group > .playground:has(> .property-welcome) { padding-top: 0; align-items: flex-start; }
-/* The menu's glance is a screen's corner, cut at its top and left: it sticks to the block's. */
-.property-note__figure > .playground-group > .catalog-visual--menu.property-stage.playground { padding-block: 0 40px; padding-inline: 0 24px; justify-content: flex-start; align-items: flex-start; }
 /* The checkbox's glance: a parent over its group, indented as M3 nests them. */
 .property-checks { display: grid; gap: 4px; }
 .property-checks__group { display: grid; gap: 4px; padding-inline-start: 32px; }

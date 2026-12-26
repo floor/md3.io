@@ -114,10 +114,10 @@ try {
   const menuShown = () => surfaceMenu.evaluate(node => node.shadowRoot!.querySelector('.mtrl-menu')!.classList.contains('mtrl-menu--visible'));
   await until(menuShown, true, 'the menu shows open as the page loads');
   const menuHeight = Math.round(await menuBlock.evaluate(node => node.getBoundingClientRect().height));
-  await surfaceMenu.locator('[data-id="item-1"]').click();
+  await surfaceMenu.locator('[data-id="viewing"]').click();
   await until(menuShown, false, 'a choice closes the menu');
   assert(Math.round(await menuBlock.evaluate(node => node.getBoundingClientRect().height)) === menuHeight, 'the menu\'s block keeps its height');
-  await surfaceMenu.getByRole('button', { name: 'Edit' }).click();
+  await surfaceMenu.getByRole('button', { name: 'Mode' }).click();
   await until(menuShown, true, 'its button opens it again');
   await page.keyboard.press('Escape');
   await until(menuShown, false, 'Escape closes it');
@@ -128,7 +128,7 @@ try {
   await menuBlock.locator('.playground__tool--code').click();
   await page.evaluate(() => { document.documentElement.dataset.framework = 'html'; });
   await menuBlock.locator('.playground__tool--code').click();
-  await menuBlock.locator('pre[data-framework="html"]').evaluate(pre => { pre.textContent = pre.textContent!.replace('>Item 1<', '>Edited<').replace('<m-menu ', '<m-menu color="vibrant" '); });
+  await menuBlock.locator('pre[data-framework="html"]').evaluate(pre => { pre.textContent = pre.textContent!.replace('>Viewing<', '>Edited<').replace('<m-menu ', '<m-menu color="vibrant" '); });
   await menuBlock.locator('.playground__tool--code').click();
   await until(() => surfaceMenu.evaluate(node => node.shadowRoot!.querySelector('.mtrl-menu__item')!.textContent!.trim()), 'Edited', 'an edit of the code shows in the menu');
 
@@ -217,7 +217,9 @@ try {
         for (const block of document.querySelectorAll('.playground')) {
           const figure = [...block.children].find(child => !child.classList.contains('playground__corner') && !child.classList.contains('playground__code'));
           if (!figure || getComputedStyle(figure).visibility === 'hidden') continue;
-          const raw = [...figure.querySelectorAll('*'), figure].find(node => node.localName.includes('-') && !/-item$|^m-(radio|chip)$/.test(node.localName) && !node.shadowRoot);
+          const raw = [...figure.querySelectorAll('*'), figure].find(node => node.localName.includes('-') && !/-item$|^m-(radio|chip)$/.test(node.localName) && !node.shadowRoot
+            // The layer over a device's app, empty until its menu or tooltip is there: the app shows without waiting for it.
+            && !(node.matches('.device-stage .property-app > .property-surface:empty') && getComputedStyle(node).position === 'absolute'));
           if (raw) seen.rawFrames.push(raw.localName);
         }
         requestAnimationFrame(look);

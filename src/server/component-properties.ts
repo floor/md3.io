@@ -36,6 +36,7 @@ import { badgedApp, chatsApp, type Chat } from './chat-screens';
 import { albumApp, composeApp, filesApp, notesApp, notesMenuApp, tripApp } from './fab-screens';
 import { messageApp, noteApp } from './message-screens';
 import { PHOTO_TOOLBAR, SNACKBAR_APPS } from './snackbar-screens';
+import { MENU_APPS } from './menu-screens';
 import { WAIT_APPS } from './wait-screens';
 import { SEARCH_APPS, searchApp } from './search-screens';
 import { existsSync, readFileSync } from 'node:fs';
@@ -327,11 +328,11 @@ const cardAnatomy: PropertySection[] = [
 // value (src/client/catalog/menu.ts), since <m-menu> opens in the top layer, one at a time. Its button opens
 // and closes it; its code comes from the same values (src/shared/content/menu-properties.ts).
 const menuOf = (suffix: string, label: string, name: string) => {
-  const { config = {}, entries, selected, trigger = 'button', submenu } = MENU_PROPERTIES[suffix]!;
-  const scene: MenuScene = { kind: trigger, selected, submenu };
-  // The code holds the menu and what opens it, as the figure: a button, a FAB, or the split button whose menu it is.
-  const options = trigger === 'split' ? { ...MENU_SPLIT, items: entries } : { trigger: MENU_TRIGGERS[trigger], ...config, items: entries };
-  const markup = `<div class="property-menu">${figureOf('menu', options, { ...scene })}</div>`;
+  const { config = {}, entries, selected, trigger = 'button', submenu, opener, app } = MENU_PROPERTIES[suffix]!;
+  const scene: MenuScene = { kind: app ? 'app' : trigger, selected, submenu };
+  // The code holds the menu and what opens it, as the figure: a button, or the split button whose menu it is.
+  const options = trigger === 'split' ? { ...MENU_SPLIT, items: entries } : { trigger: { ...MENU_TRIGGERS[trigger], ...opener }, ...config, items: entries };
+  const figure = figureOf('menu', options, { ...scene }), markup = app ? MENU_APPS[app](figure) : `<div class="property-menu">${figure}</div>`;
   if (trigger === 'split') return { label, name, markup, slug: 'split-button', config: options };
   // The selected item: the factory's only (FLO-1769: m-menu-item has no selected attribute).
   return { label, name, markup, after: selected ? `menu.setSelected('${selected}');\n` : undefined, config: options };
@@ -1201,9 +1202,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Each item a label, with an icon, a keyboard shortcut or a line of supporting text.</li>'
       + '<li>Dividers or gaps group the items; an item can open a submenu.</li>'
       + '<li>Arrow keys move through it; Escape closes it and returns focus to its button.</li></ul>',
-    // A photo in a gallery, its menu open from the more button.
-    // A photo in a gallery, its menu open from the more button (a catalog surface, as the sections' menus).
-    caption: 'An editor\'s FAB opens its menu in front of the page: Undo and Redo, then Cut, Copy and Paste.', kind: 'menu',
+    caption: 'A playlist, in the order its menu gives it: choose another.', kind: 'menu',
   },
   // The button family at a glance: each in a small scene of its own, a card on the stage.
   button: {
