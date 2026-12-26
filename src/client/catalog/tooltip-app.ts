@@ -69,6 +69,18 @@ export const runTooltipApp = (scene: HTMLElement): (() => void) => {
   const target = $(scene, '[data-tip-target]');
   const other = (event: Event) => { const button = pressed(event, 'm-icon-button'); if (button && button !== target) hide(); };
   for (const type of ['pointerover', 'focusin']) scene.addEventListener(type, other, { signal });
+  // A tooltip keeps to the window, which here is the page: at the screen's side, it lines up with its button's edge, to stay
+  // in the device. Set as the pointer or the focus comes into the app: what it shows may have changed.
+  const keepIn = () => {
+    const screen = scene.getBoundingClientRect(), near = 40 * screen.width / scene.offsetWidth, rtl = getComputedStyle(scene).direction === 'rtl';
+    for (const [button, tip] of tips) {
+      const at = button.getBoundingClientRect(), side = scene.dataset.tips!;
+      if (!at.width) continue;
+      const left = at.left - screen.left < near, right = screen.right - at.right < near;
+      tip.setAttribute('position', left === right ? side : `${side}-${left === rtl ? 'end' : 'start'}`);
+    }
+  };
+  for (const type of ['pointerenter', 'focusin']) scene.addEventListener(type, keepIn, { signal });
   const start = () => { if (!signal.aborted && (!target.offsetWidth || figure.dispatchEvent(new CustomEvent(TIP_SHOW, { cancelable: true, detail: target })))) requestAnimationFrame(start); };
   requestAnimationFrame(start);
   return () => stop.abort();
