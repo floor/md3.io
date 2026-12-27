@@ -1,5 +1,5 @@
 // The fields set the room chosen in the list; the unit changes what shows, the rooms keep °C.
-function heatRooms(app) {
+function heatRooms(app, signal) {
   const [temperature, unit] = app.querySelectorAll('m-scroll-field');
   const list = app.querySelector('m-list'), rooms = [...list.children];
   let room = rooms[0];
@@ -24,14 +24,14 @@ function heatRooms(app) {
     if (value === shown(room.dataset.set)) return;
     room.dataset.set = unit.value === '°F' ? ((value - 32) * 5) / 9 : value;
     show();
-  });
+  }, { signal });
   unit.addEventListener('change', () => {
     fill();
     show();
-  });
+  }, { signal });
   list.addEventListener('activate', (event) => {
     room = rooms.find((row) => row.getAttribute('value') === event.detail.value);
     fill();
     show();
-  });
+  }, { signal });
 }

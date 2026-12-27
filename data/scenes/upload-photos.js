@@ -1,5 +1,5 @@
 // Sends the photos, one progress for all of them: each shows in full once it is sent. The steps stand for your own upload.
-function uploadPhotos(app) {
+function uploadPhotos(app, signal) {
   const progress = app.querySelector('m-progress');
   const photos = [...app.querySelectorAll('img')];
   const title = app.querySelector('[data-task]'), left = app.querySelector('[data-left]');
@@ -39,15 +39,15 @@ function uploadPhotos(app) {
     }
     if (value === 100) value = 0;
     go();
-  });
+  }, { signal });
   app.querySelector('[data-does="cancel"]').addEventListener('click', () => {
     stop();
     value = 0;
     show();
     say('Upload cancelled', 'Send again');
-  });
+  }, { signal });
   value = progress.value;
   show();
   go();
-  return stop;
+  signal?.addEventListener('abort', stop);
 }

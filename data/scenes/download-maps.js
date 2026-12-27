@@ -1,5 +1,5 @@
 // One map comes down at a time, at the top; the others wait their turn in the list. The steps stand for your own download.
-function downloadMaps(app) {
+function downloadMaps(app, signal) {
   const progress = app.querySelector('m-progress');
   const maps = [...app.querySelector('m-list').children];
   const title = app.querySelector('[data-task]'), left = app.querySelector('[data-left]');
@@ -40,8 +40,8 @@ function downloadMaps(app) {
     stop();
     say('Paused');
     pause.textContent = 'Resume';
-  });
-  skip.addEventListener('click', () => next('Skipped'));
+  }, { signal });
+  skip.addEventListener('click', () => next('Skipped'), { signal });
   go();
-  return stop;
+  signal?.addEventListener('abort', stop);
 }

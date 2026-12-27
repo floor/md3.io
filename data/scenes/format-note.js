@@ -1,5 +1,5 @@
 // The toolbar formats the selected text, or what is typed next, and shows the format at the cursor.
-function formatNote(app) {
+function formatNote(app, signal) {
   const note = app.querySelector('[data-note]'), toolbar = app.querySelector('m-toolbar');
   const formats = { Bold: 'bold', Italic: 'italic', Underline: 'underline' };
   const primary = () => getComputedStyle(note).getPropertyValue('--mtrl-sys-color-primary').trim();
@@ -10,14 +10,14 @@ function formatNote(app) {
     }
   };
   // A press on the toolbar leaves the note its selection.
-  toolbar.addEventListener('mousedown', (event) => event.preventDefault());
+  toolbar.addEventListener('mousedown', (event) => event.preventDefault(), { signal });
   toolbar.addEventListener('click', (event) => {
     const label = event.target.closest('m-icon-button')?.getAttribute('aria-label');
     if (label === 'Undo') document.execCommand('undo');
     else if (label === 'Text color') document.execCommand('foreColor', false, primary());
     else if (formats[label]) document.execCommand(formats[label]);
     requestAnimationFrame(show);
-  });
-  note.addEventListener('keyup', show);
-  note.addEventListener('pointerup', show);
+  }, { signal });
+  note.addEventListener('keyup', show, { signal });
+  note.addEventListener('pointerup', show, { signal });
 }

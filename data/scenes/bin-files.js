@@ -1,5 +1,5 @@
 // A file deleted goes to the bin, one restored goes back; the snackbar's Undo does the contrary.
-function binFiles(app) {
+function binFiles(app, signal) {
   const rail = app.querySelector('[data-tabs]'), parts = [...app.querySelectorAll('[data-tab]')], snackbar = app.querySelector('m-snackbar');
   const list = (tab) => app.querySelector(`[data-tab="${tab}"] m-list`);
   let undo;
@@ -18,7 +18,7 @@ function binFiles(app) {
   rail.addEventListener('change', (event) => {
     for (const part of parts) part.hidden = part.dataset.tab !== event.detail.value;
     app.querySelector('m-app-bar').setAttribute('headline', parts.find((part) => !part.hidden).dataset.title);
-  });
+  }, { signal });
   app.addEventListener('click', (event) => {
     // The lists keep their rows' buttons in their own roots: the one pressed is on the event's path.
     const button = event.composedPath().find((node) => node.hasAttribute?.('data-bin'));
@@ -28,6 +28,6 @@ function binFiles(app) {
     undo = move(row, list(binned ? 'all' : 'bin'));
     snackbar.setAttribute('message', `${row.getAttribute('headline')} ${binned ? 'restored' : 'moved to the bin'}`);
     snackbar.show();
-  });
-  snackbar.addEventListener('action', () => undo?.());
+  }, { signal });
+  snackbar.addEventListener('action', () => undo?.(), { signal });
 }

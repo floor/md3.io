@@ -1,5 +1,5 @@
 // One plays at a time, and its button shows what stops it.
-function playOne(app) {
+function playOne(app, signal) {
   let playing;
   const set = (button, on) => {
     button.setAttribute('icon', on ? pauseIcon : playArrowIcon);
@@ -12,5 +12,5 @@ function playOne(app) {
     if (playing) set(playing, false);
     playing = playing === button ? undefined : button;
     if (playing) set(playing, true);
-  });
+  }, { signal });
 }

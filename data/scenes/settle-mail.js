@@ -1,5 +1,5 @@
 // Each density shows less of a message; the times come and go.
-function settleMail(app) {
+function settleMail(app, signal) {
   const settings = app.querySelector('[data-mail-settings]'), list = app.querySelector('.mail__list');
   const density = settings.querySelector('m-radios'), times = settings.querySelector('m-checkbox');
   const names = ['leading-avatar', 'supporting-text', 'trailing-text'];
@@ -10,5 +10,5 @@ function settleMail(app) {
       if (shown[index]) row.setAttribute(name, has[index]);
       else row.removeAttribute(name);
     });
-  });
+  }, { signal });
 }

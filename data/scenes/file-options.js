@@ -1,5 +1,5 @@
 // One menu for every row: it opens from the button pressed, and acts on that row.
-function fileOptions(app) {
+function fileOptions(app, signal) {
   const list = app.querySelector('m-list'), menu = app.querySelector('m-menu'), none = app.querySelector('[data-none]');
   const icons = new Map([...list.children].map((row) => [row, row.getAttribute('leading-icon')]));
   let row;
@@ -10,7 +10,7 @@ function fileOptions(app) {
     row = [...list.children].find((item) => item.getAttribute('value') === button.dataset.row);
     menu.anchor = button;
     menu.show();
-  });
+  }, { signal });
   menu.addEventListener('select', (event) => {
     const choice = event.detail.value;
     if (choice === 'star') row.setAttribute('leading-icon', row.getAttribute('leading-icon') === starsFillIcon ? icons.get(row) : starsFillIcon);
@@ -26,5 +26,5 @@ function fileOptions(app) {
       row.after(copy);
     }
     none.hidden = list.children.length > 0;
-  });
+  }, { signal });
 }

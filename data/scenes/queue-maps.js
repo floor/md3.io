@@ -1,5 +1,5 @@
 // Each map tells when it is here: the messages wait for one another. The pause stands for your own download.
-function queueMaps(app) {
+function queueMaps(app, signal) {
   const list = app.querySelector('m-list'), snackbar = app.querySelector('m-snackbar');
   const timers = new Set(), ready = [];
   const buttonOf = (row) => row.querySelector('m-icon-button') ?? list.shadowRoot.querySelector(`[data-row="${row.getAttribute('value')}"]`);
@@ -26,10 +26,10 @@ function queueMaps(app) {
     const button = event.composedPath().find((node) => node.hasAttribute?.('data-download'));
     const row = button && [...list.children].find((item) => item.getAttribute('value') === button.dataset.row);
     if (row && waiting(row)) download(row, 1500);
-  });
+  }, { signal });
   app.querySelector('[data-download-all]').addEventListener('click', () => {
     [...list.children].filter(waiting).forEach((row, index) => download(row, 1200 + index * 500));
-  });
-  snackbar.addEventListener('close', () => setTimeout(next, 200));
-  return () => timers.forEach(clearTimeout);
+  }, { signal });
+  snackbar.addEventListener('close', () => setTimeout(next, 200), { signal });
+  signal?.addEventListener('abort', () => timers.forEach(clearTimeout));
 }

@@ -1,5 +1,5 @@
 // Looks for a table, then offers the times found. The pause stands for your own request.
-function bookTable(app) {
+function bookTable(app, signal) {
   let search = 0;
   const show = (state) => {
     for (const part of app.querySelectorAll('[data-state]')) part.hidden = part.dataset.state !== state;
@@ -20,7 +20,7 @@ function bookTable(app) {
       app.querySelector('[data-booked]').textContent = `Four people at ${button.textContent}`;
       show('booked');
     }
-  });
+  }, { signal });
   find();
-  return () => clearTimeout(search);
+  signal?.addEventListener('abort', () => clearTimeout(search));
 }

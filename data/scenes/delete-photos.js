@@ -1,5 +1,5 @@
 // The toolbar marks or deletes the photo shown; the snackbar says so, and its Undo takes it back.
-function deletePhotos(app) {
+function deletePhotos(app, signal) {
   const view = app.querySelector('.photo-view'), toolbar = app.querySelector('m-toolbar'), snackbar = app.querySelector('m-snackbar');
   const says = { Favorite: ['Added to favorites', 'Removed from favorites'], 'Add to Summer': ['Added to Summer', 'Removed from Summer'] };
   const marks = new Map();
@@ -39,6 +39,6 @@ function deletePhotos(app) {
       view.insertBefore(photo, after);
       show(photo);
     });
-  });
-  snackbar.addEventListener('action', () => undo?.());
+  }, { signal });
+  snackbar.addEventListener('action', () => undo?.(), { signal });
 }

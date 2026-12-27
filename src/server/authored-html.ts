@@ -41,7 +41,7 @@ export function registration(markup: string): { imports: string; calls: string }
   };
 }
 /** The functions of a script that take the scene's element. */
-export const startsOf = (script: string) => [...script.matchAll(/^function (\w+)\(app\)/gm)].map(match => match[1]!);
+export const startsOf = (script: string) => [...script.matchAll(/^function (\w+)\(app(?:, signal)?\)/gm)].map(match => match[1]!);
 
 const quoted = (value: string) => value.replace(/"/g, '\\"');
 

@@ -165,14 +165,15 @@ function pageCodes(nodes: readonly Node[], { css, script, calls, icons: extra }:
     const head = `${imports(used, framework, indent)}${icons.imports(indent) ? `\n${icons.imports(indent)}` : ''}${icons.declarations(indent) ? `\n${icons.declarations(indent)}` : ''}`;
     return { head, tree: script ? tree.replace(/^(\s*<[\w-]+)/, (_, open: string) => open + root) : tree };
   };
-  /** Starts what the scene does; returns what stops it. */
-  const start = (root: string) => calls.length === 1 ? `() => ${calls[0]}(${root})`
-    : `() => {\n    const stops = [${calls.map(call => `${call}(${root})`).join(', ')}];\n    return () => stops.forEach((stop) => stop?.());\n  }`;
+  // What the scene listens to and has running ends with the signal, as its component goes (or React mounts it twice).
+  const stops = /\bsignal\b/.test(script), made = 'const stop = new AbortController();';
+  const run = (root: string, pad: string) => calls.map(call => `${pad}${call}(${root}${new RegExp(`function ${call}\\(\\w+, signal\\)`).test(script) ? ', stop.signal' : ''});\n`).join('');
+  const start = (root: string) => `() => {\n${stops ? `    ${made}\n` : ''}${run(root, '    ')}${stops ? '    return () => stop.abort();\n' : ''}  }`;
   const jsx = (framework: 'react' | 'solid') => {
     const { head, tree } = written(framework, css ? 3 : 2, '');
-    const from = framework === 'react' ? "import { useEffect, useRef } from 'react';\n" : "import { onCleanup, onMount } from 'solid-js';\n";
+    const from = framework === 'react' ? "import { useEffect, useRef } from 'react';\n" : `import { ${stops ? 'onCleanup, ' : ''}onMount } from 'solid-js';\n`;
     const hooks = framework === 'react' ? `  const root = useRef(null);\n  useEffect(${start('root.current')}, []);\n`
-      : `  let root;\n  onMount(() => {\n    const stops = [${calls.map(call => `${call}(root)`).join(', ')}];\n    onCleanup(() => stops.forEach((stop) => stop?.()));\n  });\n`;
+      : `  let root;\n  onMount(() => {\n${stops ? `    ${made}\n` : ''}${run('root', '    ')}${stops ? '    onCleanup(() => stop.abort());\n' : ''}  });\n`;
     const body = css ? `    <>\n${tree}\n      <style>{styles}</style>\n    </>` : tree;
     return `${script ? from : ''}${head}\nexport function Example() {\n${script ? hooks : ''}  return (\n${body}\n  );\n}\n`
       + (script ? `\n${script}\n` : '') + (css ? `\nconst styles = \`\n${indented(css.replace(/\\/g, '\\\\').replace(/`/g, '\\`'))}\n\`;\n` : '');
@@ -180,7 +181,7 @@ function pageCodes(nodes: readonly Node[], { css, script, calls, icons: extra }:
   const vue = written('vue', 1, ''), svelte = written('svelte', 0, '  ');
   return {
     vanilla: '', react: jsx('react'), solid: jsx('solid'),
-    vue: `<script setup lang="ts">\n${script ? "import { onBeforeUnmount, onMounted, ref } from 'vue';\n" : ''}${vue.head}${script ? `\nconst root = ref();\nlet stops = [];\nonMounted(() => { stops = [${calls.map(call => `${call}(root.value)`).join(', ')}]; });\nonBeforeUnmount(() => stops.forEach((stop) => stop?.()));\n\n${script}\n` : ''}</script>\n\n<template>\n${vue.tree}\n</template>\n${css ? `\n<style>\n${css}\n</style>\n` : ''}`,
+    vue: `<script setup lang="ts">\n${script ? `import { ${stops ? 'onBeforeUnmount, ' : ''}onMounted, ref } from 'vue';\n` : ''}${vue.head}${script ? `\nconst root = ref();\n${stops ? `${made}\n` : ''}onMounted(() => {\n${run('root.value', '  ')}});\n${stops ? 'onBeforeUnmount(() => stop.abort());\n' : ''}\n${script}\n` : ''}</script>\n\n<template>\n${vue.tree}\n</template>\n${css ? `\n<style>\n${css}\n</style>\n` : ''}`,
     svelte: `<script lang="ts">\n${script ? "  import { onMount } from 'svelte';\n" : ''}${svelte.head}${script ? `\n  let root;\n  onMount(${start('root')});\n\n${indented(script)}\n` : ''}</script>\n\n${svelte.tree}\n${css ? `\n<style>\n  :global {\n${indented(css, '    ')}\n  }\n</style>\n` : ''}`,
   };
 }

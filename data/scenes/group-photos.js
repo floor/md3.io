@@ -1,5 +1,5 @@
 // The button puts the photos under the places they were taken, or back with the newest first; so does the tooltip's Try it.
-function groupPhotos(app) {
+function groupPhotos(app, signal) {
   const library = app.querySelector('[data-library]'), button = app.querySelector('#tooltip-target');
   const tooltip = app.querySelector('m-tooltip');
   const photos = [...library.querySelectorAll('img')], places = [...library.querySelectorAll('[data-heading]')];
@@ -13,7 +13,7 @@ function groupPhotos(app) {
     button.textContent = grouped ? 'Newest first' : 'Group by place';
     tooltip.hide();
   };
-  button.addEventListener('click', group);
+  button.addEventListener('click', group, { signal });
   tooltip.actions = [
     { label: 'Try it', onClick: group },
     { label: 'Not now', onClick: () => tooltip.hide() },

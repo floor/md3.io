@@ -1,5 +1,5 @@
 // A message archived leaves the list, and Undo puts it back; the button writes a new one.
-function archiveMessages(app) {
+function archiveMessages(app, signal) {
   const list = app.querySelector('m-list'), snackbar = app.querySelector('m-snackbar'), none = app.querySelector('[data-none]');
   const screen = app.querySelector('m-scaffold'), editor = app.querySelector('[data-editor]'), compose = app.querySelector('[data-compose]');
   let undo;
@@ -24,15 +24,15 @@ function archiveMessages(app) {
       list.insertBefore(row, after);
       none.hidden = true;
     });
-  });
+  }, { signal });
   compose.addEventListener('click', () => {
     for (const field of editor.querySelectorAll('m-text-field')) field.value = '';
     write(true);
-  });
-  editor.querySelector('[data-editor-close]').addEventListener('click', () => write(false));
+  }, { signal });
+  editor.querySelector('[data-editor-close]').addEventListener('click', () => write(false), { signal });
   editor.querySelector('[data-editor-send]').addEventListener('click', () => {
     write(false);
     say('Message sent', () => write(true));
-  });
-  snackbar.addEventListener('action', () => undo?.());
+  }, { signal });
+  snackbar.addEventListener('action', () => undo?.(), { signal });
 }

@@ -1,5 +1,6 @@
 // Every example's code is its whole scene's (the owner, 2026-12-26: "can we see the real code of the whole scene"): each
 // component its figure shows, the rules that place it, and what it does (src/server/scene-code.ts, data/scenes).
+import { treeCodes } from '../src/server/tree-code';
 import { describe, expect, test } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -61,9 +62,28 @@ describe("an example's code is its whole scene", () => {
   test('every script is of a scene, and starts with a function on its element', () => {
     const all = scenes.map(({ html }) => scriptOf(html)).join('\n');
     for (const file of readdirSync(SCENES)) {
-      const start = /^function (\w+)\(app\) \{$/m.exec(readFileSync(resolve(SCENES, file), 'utf8'))?.[1];
+      const start = /^function (\w+)\(app(?:, signal)?\) \{$/m.exec(readFileSync(resolve(SCENES, file), 'utf8'))?.[1];
       expect(start, file).toBeDefined();
       expect(all.includes(`  ${start}(`), `${file} is of no scene`).toBe(true);
     }
+  });
+
+  test('all a script listens to ends with the signal its framework aborts', () => {
+    for (const file of readdirSync(SCENES)) {
+      const script = readFileSync(resolve(SCENES, file), 'utf8');
+      const listens = script.match(/(?<!signal\?)\.addEventListener\(/g)?.length ?? 0, ends = script.match(/\bsignal \}\)/g)?.length ?? 0;
+      expect(ends, file).toBe(listens);
+      if (/setInterval|new \w+Observer/.test(script)) expect(script, file).toContain("signal?.addEventListener('abort'");
+    }
+  });
+
+  test('a framework starts the script with its signal, and what the reader changes is a starting value', () => {
+    const markup = '<div class="app"><m-switch checked aria-label="Wi-Fi"></m-switch><m-menu anchor="more"></m-menu></div>';
+    const { react, vue } = treeCodes(markup, { page: { css: '', script: 'function count(app, signal) {\n}', calls: ['count'], icons: [] } });
+    expect(react).toContain('count(root.current, stop.signal);\n    return () => stop.abort();');
+    expect(react).toContain('<Switch defaultChecked ariaLabel="Wi-Fi" />');
+    expect(react).toContain('<Menu anchor="more" />');
+    expect(vue).toContain('onBeforeUnmount(() => stop.abort());');
+    expect(vue).toContain('<MSwitch default-checked aria-label="Wi-Fi" />');
   });
 });

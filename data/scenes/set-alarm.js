@@ -1,5 +1,5 @@
 // The time picked and the days chosen, said in a line.
-function setAlarm(app) {
+function setAlarm(app, signal) {
   const week = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   const picker = app.querySelector('m-timepicker'), days = app.querySelector('m-button-group');
   let time = picker.value, chosen = week.slice(0, 5);
@@ -16,9 +16,9 @@ function setAlarm(app) {
   for (const type of ['input', 'change']) picker.addEventListener(type, () => {
     time = picker.value;
     show();
-  });
+  }, { signal });
   days.addEventListener('change', (event) => {
     chosen = week.filter((day) => event.detail.value.includes(day));
     show();
-  });
+  }, { signal });
 }

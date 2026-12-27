@@ -1,5 +1,5 @@
 // A person pressed opens the conversation, read from then on: the badges count what is left.
-function openChat(app) {
+function openChat(app, signal) {
   const screen = app.querySelector('m-scaffold'), chat = app.querySelector('[data-chat]');
   const log = chat.querySelector('[data-chat-log]'), answer = chat.querySelector('[data-chat-answer]');
   const said = new Map();
@@ -35,7 +35,7 @@ function openChat(app) {
     for (const text of said.get(person) ?? []) line(text, true);
     read(person);
     show(true);
-  });
+  }, { signal });
   const send = () => {
     const text = answer.value.trim();
     if (!text) return;
@@ -43,7 +43,7 @@ function openChat(app) {
     line(text, true);
     answer.value = '';
   };
-  chat.querySelector('[data-chat-back]').addEventListener('click', () => show(false));
-  chat.querySelector('[data-chat-send]').addEventListener('click', send);
-  answer.addEventListener('keydown', (event) => { if (event.key === 'Enter') send(); });
+  chat.querySelector('[data-chat-back]').addEventListener('click', () => show(false), { signal });
+  chat.querySelector('[data-chat-send]').addEventListener('click', send, { signal });
+  answer.addEventListener('keydown', (event) => { if (event.key === 'Enter') send(); }, { signal });
 }

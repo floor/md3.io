@@ -1,5 +1,5 @@
 // The rest of the list comes once its end is reached: the indicator is after the last row. The pause stands for your own request.
-function loadRecipes(app) {
+function loadRecipes(app, signal) {
   const list = app.querySelector('m-list');
   const first = [...list.children];
   const more = app.querySelector('[data-more]');
@@ -21,9 +21,9 @@ function loadRecipes(app) {
     done.hidden = true;
     waiting.hidden = false;
     request = 0;
-  });
-  return () => {
+  }, { signal });
+  signal?.addEventListener('abort', () => {
     seen.disconnect();
     clearTimeout(request);
-  };
+  });
 }

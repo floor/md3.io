@@ -1,5 +1,5 @@
 // An alarm pressed, or the button for a new one, opens the time picker; the time confirmed goes to its row.
-function editAlarms(app) {
+function editAlarms(app, signal) {
   const list = app.querySelector('[data-picker-alarms]'), picker = app.querySelector('m-timepicker');
   const model = app.querySelector('[data-picker-new]');
   const clock = (time) => {
@@ -15,8 +15,8 @@ function editAlarms(app) {
   list.addEventListener('activate', (event) => {
     list.value = null;
     open([...list.children].find((row) => row.getAttribute('value') === event.detail.value));
-  });
-  app.querySelector('[data-picker-add]').addEventListener('click', () => open());
+  }, { signal });
+  app.querySelector('[data-picker-add]').addEventListener('click', () => open(), { signal });
   picker.addEventListener('confirm', () => {
     const row = alarm ?? (model.content?.firstElementChild ?? model.firstElementChild).cloneNode(true);
     row.dataset.time = picker.value;
@@ -24,5 +24,5 @@ function editAlarms(app) {
     if (alarm) return;
     row.setAttribute('value', `new-${++added}`);
     list.append(row);
-  });
+  }, { signal });
 }

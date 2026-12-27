@@ -1,5 +1,5 @@
 // Each episode comes down from its own row: a circle around the button, which stops it. The steps stand for your own download.
-function downloadEpisodes(app) {
+function downloadEpisodes(app, signal) {
   const list = app.querySelector('m-list');
   const running = new Map();
   const buttonOf = (row) => row.querySelector('m-icon-button') ?? list.shadowRoot.querySelector(`[data-row="${row.getAttribute('value')}"]`);
@@ -38,7 +38,7 @@ function downloadEpisodes(app) {
     if (running.has(row)) stop(row);
     else if (!button.getAttribute('aria-label').startsWith('Remove')) return start(row);
     show(row, downloadIcon, 'Download');
-  });
-  customElements.whenDefined('m-list').then(() => requestAnimationFrame(() => start(list.children[0], 60)));
-  return () => running.forEach(clearInterval);
+  }, { signal });
+  customElements.whenDefined('m-list').then(() => requestAnimationFrame(() => { if (!signal?.aborted) start(list.children[0], 60); }));
+  signal?.addEventListener('abort', () => [...running.keys()].forEach(stop));
 }

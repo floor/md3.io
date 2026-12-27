@@ -1,5 +1,5 @@
 // The menu's choices, on the photo shown.
-function editInMenu(app) {
+function editInMenu(app, signal) {
   const photos = [...app.querySelectorAll('figure')], menu = app.querySelector('m-menu');
   menu.addEventListener('select', (event) => {
     const choice = event.detail.value;
@@ -18,5 +18,5 @@ function editInMenu(app) {
       // Black and white, or brighter: a class each.
       photo.classList.toggle({ mono: 'is-mono', bright: 'is-bright' }[choice]);
     }
-  });
+  }, { signal });
 }

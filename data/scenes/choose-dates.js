@@ -1,5 +1,5 @@
 // Dates opens the picker; the dates chosen change the stay, its nights and its price.
-function chooseDates(app) {
+function chooseDates(app, signal) {
   const dates = app.querySelector('[data-picker-dates]'), nights = app.querySelector('[data-picker-nights]');
   const total = app.querySelector('[data-picker-total]'), picker = app.querySelector('m-datepicker');
   const price = Number(app.dataset.night), cleaning = Number(app.dataset.fee);
@@ -8,7 +8,7 @@ function chooseDates(app) {
   list.addEventListener('activate', () => {
     list.value = null;
     picker.show();
-  });
+  }, { signal });
   picker.addEventListener('change', () => {
     const [start, end] = String(picker.value).split('/').map((date) => new Date(`${date}T00:00`));
     if (!end) return;
@@ -17,5 +17,5 @@ function chooseDates(app) {
     nights.setAttribute('headline', `€${price} × ${said}`);
     nights.setAttribute('trailing-text', `€${price * count}`);
     total.setAttribute('trailing-text', `€${price * count + cleaning}`);
-  });
+  }, { signal });
 }

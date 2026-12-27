@@ -1,5 +1,5 @@
 // What is typed narrows the list and the suggestions; so does a suggestion chosen.
-function searchRecipes(app) {
+function searchRecipes(app, signal) {
   const search = app.querySelector('m-search'), list = app.querySelector('m-list'), none = app.querySelector('[data-search-none]');
   const rows = [...list.children], recent = [...search.querySelectorAll('m-search-suggestion')];
   const narrow = (value) => {
@@ -20,8 +20,8 @@ function searchRecipes(app) {
       suggestion.setAttribute('value', row.getAttribute('headline'));
       return suggestion;
     }) : recent));
-  });
+  }, { signal });
   for (const type of ['select', 'change']) search.addEventListener(type, (event) => {
     if (event.detail?.value !== undefined) narrow(event.detail.value);
-  });
+  }, { signal });
 }

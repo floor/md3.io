@@ -1,5 +1,5 @@
 // Plays, seeks and changes track. The clock stands for your own audio element.
-function playTracks(app) {
+function playTracks(app, signal) {
   const root = app.closest('[data-tracks]') ?? app.querySelector('[data-tracks]');
   const tracks = JSON.parse(root.dataset.tracks);
   const part = (name) => root.querySelector(`[data-player="${name}"]`);
@@ -31,13 +31,13 @@ function playTracks(app) {
     timer = timer ? 0 : setInterval(() => (seconds + 1 < tracks[current].length ? seek(seconds + 1) : show(current + 1)), 1000);
     play.setAttribute('icon', timer ? pauseFillIcon : playArrowFillIcon);
     play.setAttribute('aria-label', timer ? 'Pause' : 'Play');
-  });
-  button('Previous').addEventListener('click', () => (seconds > 3 ? seek(0) : show(current - 1)));
-  button('Next').addEventListener('click', () => show(current + 1));
-  like.addEventListener('change', (event) => { liked[current] = event.detail.selected; });
+  }, { signal });
+  button('Previous').addEventListener('click', () => (seconds > 3 ? seek(0) : show(current - 1)), { signal });
+  button('Next').addEventListener('click', () => show(current + 1), { signal });
+  like.addEventListener('change', (event) => { liked[current] = event.detail.selected; }, { signal });
   slider.addEventListener('input', (event) => {
     seconds = event.detail.value;
     part('time').textContent = clock(seconds);
-  });
-  return () => clearInterval(timer);
+  }, { signal });
+  signal?.addEventListener('abort', () => clearInterval(timer));
 }

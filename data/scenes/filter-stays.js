@@ -1,5 +1,5 @@
 // The places that fit what is ticked: any of the types, and every extra.
-function filterStays(app) {
+function filterStays(app, signal) {
   const kinds = ['House', 'Cabin', 'Tent', 'Historic'];
   const stays = [
     ['House', 'Breakfast', 'Water view'], ['Cabin', 'Pets welcome'], ['House', 'Breakfast'], ['Cabin', 'Water view', 'Pets welcome'],
@@ -23,10 +23,10 @@ function filterStays(app) {
     const button = app.querySelector('[data-stays-show]');
     if (button) button.textContent = `Show ${fits.length} ${fits.length === 1 ? 'place' : 'places'}`;
   };
-  app.querySelector('[data-stays-filters]').addEventListener('change', show);
+  app.querySelector('[data-stays-filters]').addEventListener('change', show, { signal });
   app.querySelector('[data-stays-clear]').addEventListener('click', () => {
     for (const box of boxes) box.checked = false;
     show();
-  });
-  app.querySelector('[data-stays-show]')?.addEventListener('click', () => app.querySelector('m-side-sheet').close());
+  }, { signal });
+  app.querySelector('[data-stays-show]')?.addEventListener('click', () => app.querySelector('m-side-sheet').close(), { signal });
 }

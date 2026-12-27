@@ -1,5 +1,5 @@
 // Opens the album chosen in the rail: its name in the bar, and the indicator until its photos can be drawn.
-function openAlbums(app) {
+function openAlbums(app, signal) {
   const rail = app.querySelector('m-navigation-rail');
   const waiting = app.querySelector('[data-state="wait"]');
   const albums = [...app.querySelectorAll('[data-album]')];
@@ -18,6 +18,6 @@ function openAlbums(app) {
     album.hidden = false;
   };
 
-  rail.addEventListener('change', (event) => open(event.detail.value));
+  rail.addEventListener('change', (event) => open(event.detail.value), { signal });
   open(rail.value);
 }

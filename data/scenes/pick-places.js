@@ -1,5 +1,5 @@
 // A marker brings its restaurant into the sheet; the chips leave the markers that fit them all; the map is dragged sideways.
-function pickPlaces(app) {
+function pickPlaces(app, signal) {
   const places = $PLACES;
   const page = app.querySelector('.map-page'), town = app.querySelector('.town'), sheet = app.querySelector('m-bottom-sheet');
   const markers = [...app.querySelectorAll('.town__marker')], filters = app.querySelector('[data-map-filters]');
@@ -34,18 +34,18 @@ function pickPlaces(app) {
   town.addEventListener('click', (event) => {
     const marker = event.target.closest('.town__marker');
     if (marker && !dragged) choose(marker);
-  });
+  }, { signal });
   filters.addEventListener('change', () => {
     for (const marker of markers) marker.hidden = !filters.value.every((one) => marker.dataset.fits.split(' ').includes(one));
-  });
+  }, { signal });
   town.addEventListener('pointerdown', (event) => {
     from = event.clientX - x;
     dragged = false;
-  });
+  }, { signal });
   page.addEventListener('pointermove', (event) => {
     if (from === undefined || Math.abs(event.clientX - from - x) < 6) return;
     dragged = true;
     slide(event.clientX - from);
-  });
-  for (const type of ['pointerup', 'pointercancel', 'pointerleave']) page.addEventListener(type, () => { from = undefined; });
+  }, { signal });
+  for (const type of ['pointerup', 'pointercancel', 'pointerleave']) page.addEventListener(type, () => { from = undefined; }, { signal });
 }

@@ -1,5 +1,5 @@
 // Refresh looks for the times again, the list still there under the indicator. The pause stands for your own request.
-function refreshTables(app) {
+function refreshTables(app, signal) {
   const times = ['19:00', 'Full', '19:30', '20:15', '18:45', '21:00', '20:30', 'Full', '19:45', '20:00', '21:15'];
   const waiting = app.querySelector('[data-state="wait"]');
   let request = 0, turn = 0;
@@ -12,7 +12,7 @@ function refreshTables(app) {
       waiting.hidden = true;
     }, 2800);
   };
-  app.querySelector('[data-does="start"]').addEventListener('click', refresh);
+  app.querySelector('[data-does="start"]').addEventListener('click', refresh, { signal });
   refresh();
-  return () => clearTimeout(request);
+  signal?.addEventListener('abort', () => clearTimeout(request));
 }

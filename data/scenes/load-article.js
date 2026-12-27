@@ -1,5 +1,5 @@
 // First only that the page loads; then, once its size is known, how far it is. The steps stand for your own request.
-function loadArticle(app) {
+function loadArticle(app, signal) {
   const edge = app.querySelector('.wait__edge'), page = app.querySelector('[data-page]');
   const progress = app.querySelector('m-progress');
   let timer = 0;
@@ -20,7 +20,7 @@ function loadArticle(app) {
     };
     timer = setTimeout(step, 2600);
   };
-  app.querySelector('[data-does="start"]').addEventListener('click', load);
+  app.querySelector('[data-does="start"]').addEventListener('click', load, { signal });
   load();
-  return () => clearTimeout(timer);
+  signal?.addEventListener('abort', () => clearTimeout(timer));
 }
