@@ -1,5 +1,5 @@
 {
-  "material": "3.23.13",
+  "material": "3.23.14",
   "measured": "2026-12-27",
   "gzip": 9,
   "core": {
@@ -50,9 +50,9 @@
         "added": 14529
       },
       "element": {
-        "alone": 46947,
+        "alone": 46948,
         "lazy": 11372,
-        "added": 32433
+        "added": 32427
       }
     },
     "segmented-button": {
@@ -86,7 +86,7 @@
         "added": 16347
       },
       "element": {
-        "alone": 32287,
+        "alone": 32284,
         "lazy": 17920,
         "added": 17550
       }
@@ -122,7 +122,7 @@
         "added": 3086
       },
       "element": {
-        "alone": 20437,
+        "alone": 20436,
         "lazy": 0,
         "added": 4366
       }
@@ -136,7 +136,7 @@
       "element": {
         "alone": 18693,
         "lazy": 0,
-        "added": 4265
+        "added": 4264
       }
     },
     "chips": {
@@ -201,9 +201,9 @@
     },
     "datepicker": {
       "factory": {
-        "alone": 27112,
+        "alone": 27111,
         "lazy": 0,
-        "added": 17885
+        "added": 17884
       },
       "element": {
         "alone": 34074,
@@ -213,26 +213,26 @@
     },
     "timepicker": {
       "factory": {
-        "alone": 42174,
+        "alone": 42229,
         "lazy": 0,
-        "added": 33062
+        "added": 33112
       },
       "element": {
-        "alone": 48890,
+        "alone": 48941,
         "lazy": 0,
-        "added": 34296
+        "added": 34348
       }
     },
     "scroll-fields": {
       "factory": {
-        "alone": 16827,
+        "alone": 16901,
         "lazy": 0,
-        "added": 13105
+        "added": 13165
       },
       "element": {
-        "alone": 25671,
+        "alone": 25741,
         "lazy": 0,
-        "added": 14881
+        "added": 14939
       }
     },
     "navigation-rail": {
@@ -424,7 +424,7 @@
       "element": {
         "alone": 23322,
         "lazy": 0,
-        "added": 8285
+        "added": 8284
       }
     },
     "loading-indicator": {
