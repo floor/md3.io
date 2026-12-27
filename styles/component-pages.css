@@ -1109,8 +1109,7 @@
 .property-setting__fields::before, .property-setting__fields::after { content: ''; display: block; height: 8px; }
 .property-setting__fields::after { height: 20px; }
 .property-setting__fields[hidden] { display: none; }
-.property-setting__part[data-part="date"] m-scroll-field { --mtrl-scroll-field-min-width: 0; --mtrl-scroll-field-active-font-size: 36px; --mtrl-scroll-field-active-line-height: 44px; --mtrl-scroll-field-inactive-font-size: 28px; --mtrl-scroll-field-inactive-line-height: 36px; }
-.property-setting__part[data-part="date"] m-scroll-field::part(container) { padding-inline: 4px; }
+.property-setting__part[data-part="date"] m-scroll-field { --mtrl-scroll-field-min-width: 0; --mtrl-scroll-field-padding-inline: 4px; --mtrl-scroll-field-active-font-size: 36px; --mtrl-scroll-field-active-line-height: 44px; --mtrl-scroll-field-inactive-font-size: 28px; --mtrl-scroll-field-inactive-line-height: 36px; }
 .property-setting__fields m-button-group { display: flex; }
 /* The measurements' screen is darker than its cards, and its bar with it; the values are the screen's colour, and the back button a card's. */
 .property-app--measures, .device-stage__display:has(.property-app--measures), .device-stage__display:has(.property-app--measures) > .device-stage__bar { background: var(--mtrl-sys-color-surface-container-high); }
