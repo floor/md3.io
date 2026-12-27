@@ -1015,7 +1015,11 @@
 /* The header's tablet fits its half of the page. */
 .property-device--scaffold.property-device--small { zoom: 0.48; }
 /* The apps scroll fields set (src/server/scroll-screens.ts). */
-.property-app--fields { transform: translateZ(0); }
+.property-app--fields { transform: translateZ(0); --mtrl-list-item-container-color: transparent; }
+/* A field stands on the lowest container: the screen, its status bar with it, is two steps or more above, so it shows. */
+.property-app--fields, .device-stage__display:has(.property-app--fields), .device-stage__display:has(.property-app--fields) > .device-stage__bar { background: var(--mtrl-sys-color-surface-container); }
+.property-app--fields m-app-bar::part(top-app-bar) { background: transparent; }
+.property-app--fields:has(.property-camera), .device-stage__display:has(.property-camera), .device-stage__display:has(.property-camera) > .device-stage__bar { background: var(--mtrl-sys-color-surface-container-high); }
 .property-fields { display: grid; gap: 16px; padding: 8px 16px 24px; }
 .property-fields .property-fields__title { margin: 0; font-size: 28px; line-height: 36px; color: var(--mtrl-sys-color-on-surface); }
 .property-fields .property-fields__text { margin: 0; font-size: 16px; line-height: 24px; color: var(--mtrl-sys-color-on-surface-variant); }
@@ -1033,6 +1037,8 @@
 .property-fields__total { display: grid; gap: 12px; }
 .property-fields--end > m-button { justify-self: center; }
 .property-camera { display: grid; grid-template-rows: 1fr auto auto; gap: 20px; height: 100%; padding-bottom: 32px; box-sizing: border-box; }
+/* Three fields side by side: digits that let 800 stand whole on a 360px phone. */
+.property-camera > .property-fields__row { --mtrl-scroll-field-active-font-size: 40px; --mtrl-scroll-field-active-line-height: 48px; --mtrl-scroll-field-inactive-font-size: 32px; --mtrl-scroll-field-inactive-line-height: 40px; }
 .property-camera__view { position: relative; min-height: 0; overflow: hidden; background: #000; }
 .property-camera__view img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .property-camera__view picture { display: contents; }
