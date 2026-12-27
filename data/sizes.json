@@ -1,5 +1,5 @@
 {
-  "material": "3.23.14",
+  "material": "3.23.15",
   "measured": "2026-12-27",
   "gzip": 9,
   "core": {
@@ -33,13 +33,13 @@
     },
     "button-group": {
       "factory": {
-        "alone": 23189,
+        "alone": 23190,
         "lazy": 17760,
-        "added": 14648
+        "added": 14649
       },
       "element": {
-        "alone": 31515,
-        "lazy": 17847,
+        "alone": 31513,
+        "lazy": 17850,
         "added": 17372
       }
     },
@@ -201,9 +201,9 @@
     },
     "datepicker": {
       "factory": {
-        "alone": 27111,
+        "alone": 27112,
         "lazy": 0,
-        "added": 17884
+        "added": 17885
       },
       "element": {
         "alone": 34074,
@@ -213,33 +213,33 @@
     },
     "timepicker": {
       "factory": {
-        "alone": 42229,
+        "alone": 42274,
         "lazy": 0,
-        "added": 33112
+        "added": 33154
       },
       "element": {
-        "alone": 48941,
+        "alone": 49008,
         "lazy": 0,
-        "added": 34348
+        "added": 34409
       }
     },
     "scroll-fields": {
       "factory": {
-        "alone": 16901,
+        "alone": 16888,
         "lazy": 0,
-        "added": 13165
+        "added": 13152
       },
       "element": {
-        "alone": 25741,
+        "alone": 25738,
         "lazy": 0,
-        "added": 14939
+        "added": 14937
       }
     },
     "navigation-rail": {
       "factory": {
-        "alone": 15720,
+        "alone": 15721,
         "lazy": 0,
-        "added": 7564
+        "added": 7565
       },
       "element": {
         "alone": 23722,
@@ -309,9 +309,9 @@
     },
     "toolbar": {
       "factory": {
-        "alone": 21764,
+        "alone": 21765,
         "lazy": 15860,
-        "added": 12535
+        "added": 12536
       },
       "element": {
         "alone": 29259,
@@ -321,9 +321,9 @@
     },
     "card": {
       "factory": {
-        "alone": 17661,
+        "alone": 17662,
         "lazy": 11944,
-        "added": 10146
+        "added": 10147
       },
       "element": {
         "alone": 26057,
@@ -345,9 +345,9 @@
     },
     "carousel": {
       "factory": {
-        "alone": 30403,
+        "alone": 30401,
         "lazy": 0,
-        "added": 22185
+        "added": 22183
       },
       "element": {
         "alone": 37743,
@@ -364,7 +364,7 @@
       "element": {
         "alone": 14567,
         "lazy": 0,
-        "added": 918
+        "added": 922
       }
     },
     "dialog": {
