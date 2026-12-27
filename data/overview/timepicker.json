@@ -35,13 +35,13 @@
   "glance": {
     "label": "glance",
     "background": "none",
-    "name": "alarms' time picker",
+    "name": "an alert's time picker",
     "content": {
-      "template": "picker-app",
-      "app": "alarms",
-      "title": "Select time",
+      "template": "alert-app",
+      "inline": true,
       "type": "scroll",
-      "value": "07:00"
+      "value": "07:00",
+      "ariaLabel": "Time"
     },
     "stage": {
       "devices": [
@@ -49,7 +49,33 @@
         "tablet"
       ],
       "device": "phone",
-      "height": 600,
+      "height": 420,
+      "cameras": {
+        "phone": {
+          "zoom": 1,
+          "margin": 20,
+          "at": [
+            0.5,
+            0.0988
+          ],
+          "on": [
+            0.5,
+            0
+          ]
+        },
+        "tablet": {
+          "zoom": 1,
+          "margin": 20,
+          "at": [
+            0.5,
+            0.085
+          ],
+          "on": [
+            0.5,
+            0
+          ]
+        }
+      },
       "models": {
         "tablet": "ipad-mini"
       }

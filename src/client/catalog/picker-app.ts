@@ -27,34 +27,19 @@ export const runPickerApp = (visual?: Element): void | (() => void) => {
   void import('./icon-button').then(scene => scene.define(visual));
   void import('./list').then(scene => scene.define());
   if (app.querySelector('m-switch')) void import('./switch').then(scene => scene.define());
-  if (app.querySelector('m-fab')) void import('./fab').then(scene => scene.define());
   if (app.querySelector('m-button-group')) void import('./button-group').then(scene => scene.define());
   if (app.querySelector('m-text-field')) void import('./text-field').then(scene => scene.define());
   const stop = new AbortController(), { signal } = stop;
   const part = (name: string) => app.querySelector<HTMLElement>(`[data-picker-${name}]`);
-  const open = (value?: string) => figure.dispatchEvent(new CustomEvent(PICKER_OPEN, { detail: value }));
 
-  // The row a picker was opened from: its list says which, and a row that opens something is not a choice that stays.
-  let row: HTMLElement | undefined;
+  // A row that opens the picker is not a choice that stays.
   app.addEventListener('activate', event => {
     const list = (event.target as Element).closest<Valued>('m-list');
     const pressed = [...list?.children ?? []].find(child => child.getAttribute('value') === (event as CustomEvent<{ value: string }>).detail?.value) as HTMLElement | undefined;
     if (!list || !pressed?.hasAttribute('data-opens-picker')) return;
     list.value = null;
-    row = pressed;
-    open(pressed.dataset.time);
+    figure.dispatchEvent(new CustomEvent(PICKER_OPEN));
   }, { signal });
-
-  const alarms = part('alarms'), added = app.querySelector<HTMLTemplateElement>('template[data-picker-new]')?.content.firstElementChild;
-  let made = 0;
-  part('add')?.addEventListener('click', () => { row = undefined; open('08:00'); }, { signal });
-  const setAlarm = (time: string) => {
-    const alarm = row ?? added?.cloneNode(true) as HTMLElement;
-    if (!row) alarm.setAttribute('value', `new-${++made}`);
-    alarm.dataset.time = time;
-    alarm.setAttribute('headline', clock(time));
-    if (!row) alarms!.append(alarm);
-  };
 
   // The alarm edited in its page: its line follows the time and the days.
   const days = part('days'), rings = part('rings');
@@ -79,7 +64,8 @@ export const runPickerApp = (visual?: Element): void | (() => void) => {
   figure.addEventListener(PICK, event => {
     const { value, end } = (event as CustomEvent<Picked>).detail;
     if (typeof value === 'string') {
-      if (alarms) setAlarm(value); else { time = value; ring(); }
+      time = value;
+      ring();
     } else if (part('nights')) setStay(value, end ?? null);
     else part('birthday')?.setAttribute('supporting-text', value.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }));
   }, { signal });

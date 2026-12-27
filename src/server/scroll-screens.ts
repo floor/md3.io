@@ -1,7 +1,9 @@
-// The apps the scroll fields page shows in a device stage: a home's heating, an alert's date and time, and a camera. What the fields do
+// The apps the scroll fields page shows in a device stage: a home's heating, an alert's date and time (the time picker page's
+// too), and a camera. What the fields do
 // there is in src/client/catalog/scroll-app.ts. Where they stand follows
 // https://m3.material.io/components/scroll-fields/guidelines (read 2026-12-26): in the content they change, a value beside
 // its unit, each labelled when they set different values, and a button near them to type a value instead.
+import { SETTINGS_MONTHS } from '../shared/content/scroll-fields';
 import { symbols } from '../shared/icons';
 import { m } from '../shared/markup';
 import { appBar, appScreen } from './app-screen';
@@ -24,10 +26,16 @@ const setting = (name: string, icon: Icon, said: string, fields: string, open = 
   + m('list', { 'aria-label': name, selection: 'none' }, m('list-item', { headline: name, 'leading-icon': symbols[icon] },
     m('button', { slot: 'trailing', variant: 'tonal', size: 'xs', 'aria-expanded': String(open), 'data-sets': name.toLowerCase() }, said)))
   + `<div class="property-alert__fields"${open ? '' : ' hidden'}>${fields}</div></div>`;
-const alertApp = (fields: string[]) => app('alert', appScreen({ top: appBar('New alert', ['arrowBack', 'All alerts']), main: `<div class="property-alert"><div class="property-alert__group">`
+const INLINE_TIME = m('timepicker', { inline: true, type: 'scroll', value: '07:00', 'aria-label': 'Time' });
+const alertApp = (fields: string[], picker = INLINE_TIME) => app('alert', appScreen({ top: appBar('New alert', ['arrowBack', 'All alerts']), main: `<div class="property-alert"><div class="property-alert__group">`
   + setting('Date', 'calendarTodayFill', 'Fri, Nov 5, 2027', `<div class="property-fields__row">${fields.join('')}</div>`)
-  + `${setting('Time', 'scheduleFill', '7:00 AM', m('timepicker', { inline: true, type: 'scroll', value: '07:00', 'aria-label': 'Time' }), true)}</div>`
+  + `${setting('Time', 'scheduleFill', '7:00 AM', picker, true)}</div>`
   + `<div class="property-alert__part">${m('list', { 'aria-label': 'Repeat', selection: 'none' }, m('list-item', { headline: 'Recurring' }, m('switch', { slot: 'trailing', 'aria-label': 'Recurring' })))}</div></div>` }), 'alert');
+
+const upTo = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, index) => from + index);
+/** The alert of the time picker page: the picker is that page's own, the date's fields are the app's. */
+export const alertWith = (picker: string) => alertApp(([['Month', SETTINGS_MONTHS, 'Nov'], ['Day', upTo(1, 30), 5], ['Year', upTo(2026, 2032), 2027]] as const)
+  .map(([label, values, value]) => m('scroll-field', { values: values.join(','), value, sizing: 'fill', 'aria-label': label })), picker);
 
 /** A camera: its three values are set together, and the picture shows what they do. */
 const cameraApp = (fields: string[]) => app('camera', appScreen({ main: `<div class="property-camera"><div class="property-camera__view"><img src="https://picsum.photos/id/1039/640/800" width="640" height="800" alt="A waterfall in a green valley" data-view>`
