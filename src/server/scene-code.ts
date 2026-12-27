@@ -69,7 +69,7 @@ function matching(selector: string, named: Named, whole = true): string | null {
   const plain = kept.replace(/:not\((?:[^()]|\([^()]*\))*\)/g, '');
   for (const [, name] of plain.matchAll(/\.([\w-]+)/g)) if (!named.classes.has(name!)) return null;
   for (const [, name] of plain.matchAll(/\[([\w-]+)/g)) if (!named.attributes.has(name!)) return null;
-  for (const [, name] of plain.replace(/\[[^\]]*\]|::?[\w-]+/g, '').matchAll(TAG)) if (!named.tags.has(name!)) return null;
+  for (const [, name] of plain.replace(/\[[^\]]*\]|::part\([^)]*\)|::?[\w-]+/g, '').matchAll(TAG)) if (!named.tags.has(name!)) return null;
   if (/^[>+~]/.test(kept) || (whole && !/property-/.test(selector))) return null;
   return kept;
 }
