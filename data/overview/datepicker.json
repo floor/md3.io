@@ -24,14 +24,8 @@
       "cameras": {
         "phone": {
           "zoom": 0.75,
-          "at": [
-            0.5,
-            0.5
-          ],
-          "on": [
-            0.5,
-            0.5
-          ]
+          "at": [0.5, 0.5],
+          "on": [0.5, 0.5]
         }
       }
     }
@@ -39,21 +33,36 @@
   "glance": {
     "label": "glance",
     "background": "none",
-    "name": "contact's date entry",
+    "name": "a new event's date picker",
     "content": {
-      "template": "picker-app",
-      "app": "contact",
-      "label": "Birthday",
-      "variant": "modal-input",
-      "value": "1994-05-14"
+      "template": "event-app",
+      "label": "Date",
+      "variant": "docked",
+      "value": "{day+7}",
+      "closeOnSelect": true
     },
     "stage": {
       "devices": [
         "phone",
         "tablet"
       ],
-      "device": "phone",
-      "height": 600,
+      "device": "tablet",
+      "height": 520,
+      "cameras": {
+        "phone": {
+          "zoom": 0.7,
+          "margin": 20,
+          "at": [0.5, 0.5],
+          "on": [0.5, 0.48]
+        },
+        "tablet": {
+          "zoom": 1,
+          "margin": 40,
+          "least": 0.62,
+          "at": [0.5, 0.045],
+          "on": [0.5, 0]
+        }
+      },
       "models": {
         "tablet": "ipad-mini"
       }

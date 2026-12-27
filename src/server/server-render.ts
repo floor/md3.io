@@ -15,11 +15,12 @@ export const RENDERED = new Set(['m-button', 'm-icon-button', 'm-button-group', 
   // checked on Overview, Develop and Accessibility.
   'm-scroll-field',
   // material 3.22 draws connected text-field groups on the server with inner corner custom properties.
-  'm-text-field-group']);
+  'm-text-field-group',
+  // A date picker's field (2026-12-27); a calendar open in the page shows with the script, until material draws it open.
+  'm-datepicker']);
 
 /** Renderable tags intentionally skipped by serverRender(), with the reason each waits or renders elsewhere. */
 export const NOT_DRAWN: Readonly<Record<string, string>> = {
-  'm-datepicker': 'Calendar overlay and picker dialog; figures wait for client upgrade.',
   'm-dialog': 'Modal overlay opened on demand; figures wait for client upgrade.',
   'm-menu': 'Anchored popover overlay opened on demand; figures wait for client upgrade.',
   'm-scaffold': 'Drawn directly by material/components/scaffold/server (renderScaffold) rather than renderElement.',
@@ -47,6 +48,7 @@ function closeOf(markup: string, tag: string, from: number): [number, number] | 
 }
 
 /** The markup with its outermost renderable components drawn. One material refuses stays as it is (once, with a warning).
+ *  `data-playground-open`: open with the page, and inert until its script has taken it over, so it takes no focus.
  *  `also`: tags a page draws besides (the specs cards' determinate m-progress: its frame now, its canvas bar with the script). */
 export function serverRender(markup: string, also: readonly string[] = []): string {
   const drawn = (tag: string) => RENDERED.has(tag) || also.includes(tag);
@@ -71,7 +73,7 @@ export function serverRender(markup: string, also: readonly string[] = []): stri
     const inside = [...inner.matchAll(/<(m-[a-z-]+)/g)].map(([, name]) => name!);
     if (inside.some(name => !drawn(name) && !/-(item|option|suggestion)$|^m-(radio|chip|tab|segment)$/.test(name))) continue;
     try {
-      const element = renderElement(tag, { ...attributesOf(attributes), ...(mixed ? { indeterminate: true } : {}) }, inner, renderStyles);
+      const element = renderElement(tag, { ...attributesOf(attributes), ...(mixed ? { indeterminate: true } : {}), ...(attributes.includes(' data-playground-open') ? { open: true, inert: true } : {}) }, inner, renderStyles);
       out += markup.slice(at, match.index) + element;
       at = open.lastIndex = close[1];
     } catch (error) {

@@ -1,5 +1,5 @@
 // The apps around the time and the date pickers in a device stage, each on material's scaffold: an alarm edited in its page,
-// a stay to book and a contact. The picker is the page's own, written with its code; it stands in the page
+// a stay to book, and an event to add. The picker is the page's own, written with its code; it stands in the page
 // (inline) or over the app, its scrim with it. What a press does is in src/client/catalog/picker-app.ts.
 import { symbols } from '../shared/icons';
 import { m } from '../shared/markup';
@@ -31,8 +31,23 @@ const stayApp = (picker: string) => app(appScreen({ top: appBar(STAY.name, ['arr
     + m('divider')
     + m('list', { 'aria-label': 'Good to know', selection: 'none' }, row('schedule', 'Arrive from 3:00 PM', 'Leave by 11:00 AM') + row('person', 'Mia Torres is your host', 'Answers within an hour')) }), { night: String(NIGHT), fee: String(FEE), over: picker });
 
-const contactApp = (picker: string) => app(appScreen({ top: appBar('Edit contact', ['arrowBack', 'All contacts']),
-  main: `<div class="property-app__fields">${m('text-field', { variant: 'outlined', label: 'Name', value: 'Ada Vale' })}${m('text-field', { variant: 'outlined', label: 'Email', value: 'ada@example.com' })}${m('text-field', { variant: 'outlined', label: 'City', value: 'Geneva' })}</div>`
-    + m('list', { 'aria-label': 'Details', selection: 'single' }, row('calendarToday', 'Birthday', 'May 14, 1994', { value: 'birthday', 'data-opens-picker': true, 'data-picker-birthday': true })) }), { over: picker });
+/** What a week holds, from Sunday. */
+const WEEK: readonly (readonly [Icon, string, string])[][] = [
+  [['restaurant', 'Brunch at home', '11:00 AM']],
+  [['groups', 'Team meeting', '9:30 AM'], ['musicNote', 'Piano lesson', '6:00 PM']],
+  [['person', 'Dentist', '2:15 PM']],
+  [],
+  [['restaurant', 'Lunch with Mia', '12:30 PM'], ['shoppingCart', 'Groceries', '5:30 PM']],
+  [['videocam', 'Call with Leo', '10:00 AM'], ['pets', 'Vet, with Biscuit', '4:45 PM']],
+  [['shoppingCart', 'Farmers market', '9:00 AM'], ['musicNote', 'Choir', '3:00 PM']],
+];
+/** An event added to a calendar (the owner, 2026-12-27). Its date picker is a dialog on a compact screen and docked under
+ *  its field on a larger one, as M3 has it (https://m3.material.io/components/date-pickers/guidelines); `day` is its date. */
+export const eventApp = (picker: string, day: Date) => `<div class="property-app property-app--scaffold property-app--event" data-event-app>${appScreen({
+  top: appBar('New event', ['close', 'Close'], [m('button', { slot: 'trailing', variant: 'filled', size: 'xs', 'data-save': true }, 'Save')]),
+  main: `<div class="property-event"><div class="property-event__form">${m('text-field', { variant: 'outlined', label: 'Title', value: 'Dinner with Ada', 'data-event-title': true })}${picker}${m('text-field', { variant: 'outlined', label: 'Place', value: 'Chez Luc', 'data-event-place': true })}</div>`
+    + `<div class="property-event__plan" data-event-plan><p class="property-event__day" role="status" data-event-day>${day.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</p>`
+    + WEEK.map((events, at) => `<div data-weekday="${at}"${at === day.getDay() ? '' : ' hidden'}>${events.length ? m('list', { 'aria-label': 'Already planned', selection: 'none', variant: 'segmented' }, events.map(([icon, name, time]) => row(icon, name, time)).join('')) : '<p class="property-event__free">Nothing else that day</p>'}</div>`).join('')
+    + `${m('list', { 'aria-label': 'New', selection: 'none', variant: 'segmented', class: 'property-event__new' }, row('calendarToday', 'Dinner with Ada', '7:30 PM, Chez Luc', { 'data-event-new': true }))}</div></div>` })}</div>`;
 
-export const PICKER_APPS = { alarm: alarmApp, stay: stayApp, contact: contactApp };
+export const PICKER_APPS = { alarm: alarmApp, stay: stayApp };

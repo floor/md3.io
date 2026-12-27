@@ -56,7 +56,7 @@ interface InPlacePicker extends ElementComponent {
 
 // In place, not in the top layer. The library locks scrolling on the dialog's document,
 // so this one answers with a spare body and the page itself is never locked.
-const keepInPlace = (root: HTMLElement) => {
+export const keepInPlace = (root: ParentNode) => {
   for (const dialog of root.querySelectorAll('dialog')) {
     dialog.showModal = () => dialog.setAttribute('open', '');
     Object.defineProperty(dialog, 'ownerDocument', { value: unlockableDocument });

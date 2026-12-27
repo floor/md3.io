@@ -67,7 +67,6 @@ export const runPickerApp = (visual?: Element): void | (() => void) => {
       time = value;
       ring();
     } else if (part('nights')) setStay(value, end ?? null);
-    else part('birthday')?.setAttribute('supporting-text', value.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }));
   }, { signal });
   return () => stop.abort();
 };

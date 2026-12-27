@@ -28,7 +28,7 @@ import { deviceStage } from './device-stage';
 import { scaffoldScreen, type ScaffoldScreen } from './scaffold-screens';
 import { INFO_CODE, SETTINGS_CODE, infoApp, settingsApp, mapApp, PHOTO_CODE, photoApp, PLACE_CODE, SHARE_CODE, shareApp, SONG_CODE, songApp, staysApp, staysCode } from './sheet-screens';
 import { alarmApp, alarmsApp } from './alarm-screens';
-import { PICKER_APPS } from './picker-screens';
+import { PICKER_APPS, eventApp } from './picker-screens';
 import { appBar as smallBar, appScreen } from './app-screen';
 import { MODELS, modelFor } from '../shared/device-stage';
 import { newsApp } from './badge-screens';
@@ -722,6 +722,11 @@ ${scaffoldCode(title, downloadsBar, ['choice.element', '...Object.values(lists).
   'tooltip-app': (slug, { template: _, inStage: __, app, ...settings }) => { const config = withIcons(settings); return { config, markup: TOOLTIP_APPS[app as keyof typeof TOOLTIP_APPS](figureOf(slug, config, { in: 'app' }), elementOf('toolbar', FORMATTING).markup) }; },
   // A picker, open in place (src/client/catalog/timepicker.ts, datepicker.ts).
   picker: (slug, { template: _, opener: __, ...options }) => ({ config: { ...options, open: true }, markup: `<md3-catalog-${slug}-figure class="property-picker" config="${escape(JSON.stringify(options))}"></md3-catalog-${slug}-figure>` }),
+  // A date picker in the form it is a field of (picker-screens.ts). Its date is written now: the server draws the calendar.
+  'event-app': (slug, settings) => {
+    const { markup, config } = elementOf(slug, { ...settings, value: withDays(String(settings.value)) });
+    return { config, markup: eventApp(markup.replace('<m-datepicker', '<m-datepicker data-playground-open'), new Date(`${config.value}T00:00`)) };
+  },
   // A picker in the app that uses it (picker-screens.ts).
   'picker-app': (slug, { template: _, app, inStage: __, ...options }) => ({ config: { ...options, open: true },
     markup: PICKER_APPS[app as keyof typeof PICKER_APPS](figureOf(slug, options, { in: 'app' }).replace(' class=', ` data-picker="${escape(String(options.value))}" class=`)) }),
@@ -1148,7 +1153,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Docked under its field, in a dialog, or in a dialog opened on date entry.</li>'
       + '<li>The calendar opens on the days, the months or the years.</li>'
       + '<li>The arrow keys move through the calendar; Escape closes it.</li></ul>',
-    caption: 'A birthday typed in a dialog, with the calendar a press away.', kind: 'datepicker',
+    caption: 'A new event: choose its date, and see what that day already holds.', kind: 'datepicker',
   },
   tooltip: {
     points: '<ul><li>A short label or a few lines of context for a button or another element.</li>'

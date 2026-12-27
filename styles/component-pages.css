@@ -1034,6 +1034,22 @@
 .property-fields__row > m-scroll-field { flex: 1; width: auto; min-width: 0; }
 .property-camera > .property-fields__row { width: 100%; max-width: 480px; margin: 0 auto; padding: 0 16px; box-sizing: border-box; }
 .property-app--fields [slot="main"]:has(> .property-camera) { height: 100%; }
+/* A new event (the date picker's): its form, and beside it, or under it on a phone, the plan of its day. */
+.property-app--event { transform: translateZ(0); }
+.property-event { display: flex; flex-wrap: wrap; gap: 24px 16px; padding: 8px 16px 24px; }
+.property-event__form { display: grid; flex: 1 1 360px; align-content: start; gap: 16px; min-width: 0; }
+.property-event__form > m-text-field, .property-event__form > m-datepicker { display: block; width: 100%; }
+.property-event__plan { display: grid; flex: 1 1 280px; align-content: start; gap: 8px; min-width: 0; }
+.property-event__plan .property-event__day { margin: 0; padding: 12px 16px 4px; font: 500 16px/24px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface); }
+.property-event__plan .property-event__free { margin: 0; padding: 4px 16px 8px; font: 400 14px/20px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-event__form > m-datepicker::part(datepicker) { max-width: none; }
+.property-event__new { --mtrl-list-item-container-color: var(--mtrl-sys-color-secondary-container); }
+/* In a device its dialog is over the screen, not the page: its scrim is the screen's, the status bar's with it. */
+.device-stage__display > .device-stage__screen:has(> .property-app--event), .device-stage__screen > .property-app--event { overflow: visible; }
+.device-stage__screen > .property-app--event::after { content: ''; position: absolute; z-index: 5; inset: calc(-1 * var(--bar)) 0 0; background: color-mix(in srgb, var(--mtrl-sys-color-scrim) 32%, transparent); opacity: 0; visibility: hidden; transition: opacity 150ms linear, visibility 0s 150ms; }
+.device-stage__screen > .property-app--event:has(m-datepicker[variant="modal"][open])::after { opacity: 1; visibility: visible; transition: opacity 500ms linear; }
+.device-stage__screen m-datepicker[variant="modal"]::part(calendar) { z-index: 6; }
+@media (prefers-reduced-motion: reduce) { .device-stage__screen > .property-app--event::after { transition: none; } }
 /* Values set in place (the alert, the measurements): cards in groups, a row over the fields its button opens; the
    button of the open one is the page's colour. */
 .property-app--setting { transform: translateZ(0); }
