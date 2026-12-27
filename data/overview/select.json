@@ -178,16 +178,18 @@
       "overlays": true,
       "devices": [
         "phone",
-        "tablet"
+        "tablet",
+        "desktop"
       ],
-      "device": "phone",
+      "device": "desktop",
       "height": 580,
       "models": {
-        "tablet": "ipad-mini"
+        "tablet": "ipad-mini",
+        "desktop": "window-1024"
       },
       "cameras": {
         "phone": {
-          "zoom": 0.8,
+          "zoom": 0.71,
           "margin": 20,
           "at": [0.5, 0.05],
           "on": [0.5, 0]
@@ -198,6 +200,12 @@
           "least": 0.62,
           "at": [0.5, 0.045],
           "on": [0.5, 0]
+        },
+        "desktop": {
+          "zoom": 1,
+          "margin": -70,
+          "at": [0.5, 0],
+          "on": [0.5, 0.06]
         }
       }
     }

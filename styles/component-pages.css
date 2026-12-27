@@ -1120,3 +1120,15 @@
 .property-print__text > div { margin: 0 0 3cqmin; }
 .property-print__text > .property-print__title + span { display: block; margin: -2cqmin 0 3cqmin; }
 @media (prefers-reduced-motion: reduce) { .property-print__page, .property-print__page img, .property-print__text { transition: none; } }
+/* On a desktop, a window over the recipe. */
+.property-app--print { container: print / inline-size; }
+.property-recipe { display: none; }
+@container print (min-width: 840px) {
+  .property-app--print > .property-recipe { display: block; position: absolute; inset: 0; overflow: hidden; background: var(--mtrl-sys-color-surface); color: var(--mtrl-sys-color-on-surface); }
+  .property-app--print > .property-recipe::after { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--mtrl-sys-color-scrim) 32%, transparent); }
+  .property-app--print > m-scaffold { position: absolute; inset: 0; width: 720px; height: 396px; margin: auto; overflow: hidden; border-radius: 28px; --mtrl-sys-color-surface: var(--mtrl-sys-color-surface-bright); background: var(--mtrl-sys-color-surface); box-shadow: var(--mtrl-sys-elevation-level3, 0 4px 8px 3px rgb(0 0 0 / .15)); }
+}
+.property-recipe img { display: block; width: 100%; height: 284px; object-fit: cover; }
+.property-recipe__text { display: grid; gap: 16px; max-width: 640px; margin: 0 auto; padding: 32px 24px; font: 400 16px/24px Roboto, system-ui, sans-serif; }
+.property-recipe__title { font-size: 45px; line-height: 52px; }
+.property-recipe__heading { font-size: 22px; line-height: 28px; }

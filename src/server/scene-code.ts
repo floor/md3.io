@@ -82,8 +82,8 @@ const declarations = (body: string, head: string) => body.split(/;(?![^(]*\))/).
 function styleLines(rules: readonly Rule[], named: Named, pad = ''): string[] {
   return rules.flatMap(rule => {
     if (rule.rules) {
-      // A block's own size is the page's concern.
-      if (/^@container\b/.test(rule.head)) return [];
+      // A block's own size is the page's concern; a container with a name is the scene's.
+      if (/^@container\s*\(/.test(rule.head)) return [];
       const inner = styleLines(rule.rules, named, `${pad}  `);
       return inner.length ? [`${pad}${rule.head} {`, ...inner, `${pad}}`] : [];
     }
