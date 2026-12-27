@@ -48,7 +48,7 @@ const write = (button: HTMLElement, text: string) => {
 };
 
 /** Rows that open onto their fields, one at a time; gives what is in a row, which its list has taken into its own root. */
-const settings = (scene: HTMLElement, signal: AbortSignal, opened?: (part: HTMLElement) => void) => {
+const settings = (scene: HTMLElement, signal: AbortSignal) => {
   const parts = [...scene.querySelectorAll<HTMLElement>('[data-part]')];
   const inRow = (name: string, selector: string) => { const list = $(scene, `[data-part="${name}"] > m-list`); return list.querySelector<HTMLElement>(selector) ?? list.shadowRoot?.querySelector<HTMLElement>(selector); };
   scene.addEventListener('click', event => {
@@ -60,7 +60,6 @@ const settings = (scene: HTMLElement, signal: AbortSignal, opened?: (part: HTMLE
       const open = part.toggleAttribute('data-shown'), typing = inRow(part.dataset.part!, '[data-types]');
       inRow(part.dataset.part!, 'm-button')!.setAttribute('aria-expanded', String(open));
       if (typing) typing.hidden = !open;
-      if (open) opened?.(part);
     }
     unfold(changing.map(part => [$(part, '.property-setting__fields'), part.hasAttribute('data-shown')]));
   }, { signal });
@@ -87,8 +86,7 @@ const alert = (scene: HTMLElement, [month, day, year]: Field[], signal: AbortSig
 const measurements = (scene: HTMLElement, [pounds, kilograms, feet, inches, centimeters]: Field[], signal: AbortSignal) => {
   let metric = false, used = feet!;
   const fields = [pounds!, kilograms!, feet!, inches!, centimeters!], save = $(scene, '[data-save]');
-  const fieldsOf = (part: Element) => [...part.querySelectorAll<Field>(`[data-unit="${metric ? 'metric' : 'imperial'}"] m-scroll-field`)];
-  const { say } = settings(scene, signal, part => { used = fieldsOf(part)[0] ?? used; });
+  const { say } = settings(scene, signal);
   // Kept in kilograms and centimeters, as chosen: a change of units and back gives the same numbers.
   let weight = numberOf(pounds!) * 0.45359237, height = (numberOf(feet!) * 12 + numberOf(inches!)) * 2.54;
   const said = () => {
@@ -125,8 +123,14 @@ const measurements = (scene: HTMLElement, [pounds, kilograms, feet, inches, cent
     converting = false;
     said();
   }, { signal });
-  // The keyboard types in the open row's field, the one used last; the field scrolls again once it is left.
-  scene.addEventListener('click', event => { if (pressed(event, '[data-types]')) { used.mode = 'input'; used.setAttribute('mode', 'input'); } }, { signal });
+  // The keyboard types in a field the open row shows: the one used last, or its first. A field scrolls again once it is left.
+  scene.addEventListener('click', event => {
+    if (!pressed(event, '[data-types]')) return;
+    const shown = [...scene.querySelectorAll<Field>(`[data-shown] [data-unit="${metric ? 'metric' : 'imperial'}"] m-scroll-field`)], field = shown.includes(used) ? used : shown[0];
+    if (!field) return;
+    field.mode = 'input';
+    field.setAttribute('mode', 'input');
+  }, { signal });
   save.addEventListener('click', () => { write(save, 'Saved'); }, { signal });
 };
 

@@ -28,7 +28,11 @@ function setMeasurements(app, signal) {
   };
   app.addEventListener('click', (event) => {
     const path = event.composedPath();
-    if (path.some((node) => node.dataset?.types !== undefined)) used.mode = 'input';
+    // The keyboard types in a field the open row shows: the one used last, or its first.
+    if (path.some((node) => node.dataset?.types !== undefined)) {
+      const fields = [...app.querySelectorAll(`[data-shown] [data-unit="${metric ? 'metric' : 'imperial'}"] m-scroll-field`)];
+      (fields.includes(used) ? used : fields[0]).mode = 'input';
+    }
     const name = path.find((node) => node.dataset?.sets)?.dataset.sets;
     if (!name) return;
     for (const part of parts) {
@@ -37,7 +41,6 @@ function setMeasurements(app, signal) {
       part.querySelector('.setting__fields').hidden = !shown;
       inRow(part.dataset.part, 'm-button').setAttribute('aria-expanded', shown);
       if (typing) typing.hidden = !shown;
-      if (shown) used = part.querySelector(`[data-unit="${metric ? 'metric' : 'imperial'}"] m-scroll-field`) ?? used;
     }
   }, { signal });
   const changes = new Map([
