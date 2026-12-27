@@ -1,6 +1,6 @@
 {
-  "material": "3.23.11",
-  "measured": "2026-12-26",
+  "material": "3.23.12",
+  "measured": "2026-12-27",
   "gzip": 9,
   "core": {
     "factory": 18745,
@@ -177,9 +177,9 @@
     },
     "select": {
       "factory": {
-        "alone": 34180,
+        "alone": 34181,
         "lazy": 20685,
-        "added": 25405
+        "added": 25406
       },
       "element": {
         "alone": 39399,
@@ -333,14 +333,14 @@
     },
     "list": {
       "factory": {
-        "alone": 15024,
+        "alone": 15023,
         "lazy": 0,
-        "added": 6926
+        "added": 6913
       },
       "element": {
-        "alone": 23811,
+        "alone": 23932,
         "lazy": 0,
-        "added": 9587
+        "added": 9697
       }
     },
     "carousel": {
