@@ -83,7 +83,7 @@ describe('GitHub webhook routing table', () => {
     const prod = matchWebhookRoute(DEFAULT_WEBHOOK_ROUTES, 'floor/md3.io', 'main');
     expect(prod?.site).toBe('md3.io');
     expect(prod?.passSha).toBe(true);
-    expect(prod?.command.at(-1)).toContain('deploy-stable.sh');
+    expect(prod?.command.at(-1)).toContain('deploy-stable-guard.sh');
 
     const previewSite = matchWebhookRoute(DEFAULT_WEBHOOK_ROUTES, 'floor/md3.io', 'next');
     expect(previewSite?.site).toBe('next.md3.io');
@@ -265,7 +265,7 @@ describe('GitHub webhook HTTP handler', () => {
     await queue.drain();
 
     expect(runs).toHaveLength(1);
-    expect(runs[0]!.argv).toEqual(['/bin/bash', '/home/floor/md3.io/scripts/deploy-stable.sh', SHA_1]);
+    expect(runs[0]!.argv).toEqual(['/bin/bash', '/home/floor/md3io-webhook/current/scripts/deploy-stable-guard.sh', SHA_1]);
     expect(logs.some(l => l.delivery === 'delivery-prod-42' && l.repo === 'floor/md3.io' && l.branch === 'main' && l.sha === SHA_1 && l.outcome === '202 started')).toBe(true);
     expect(JSON.stringify(logs)).not.toContain(SECRET);
   });
@@ -308,7 +308,7 @@ describe('GitHub webhook HTTP handler', () => {
 describe('Cross-process deploy locks and pm2 release-safe paths', () => {
   const repoRoot = resolve(import.meta.dir, '..');
 
-  test('ecosystem.webhook.config.cjs pins cwd and script paths through /home/floor/md3.io, not __dirname', () => {
+  test('ecosystem.webhook.config.cjs keeps the live cwd and starts automatic entry points outside releases', () => {
     const raw = readFileSync(join(repoRoot, 'ecosystem.webhook.config.cjs'), 'utf8');
     expect(raw).not.toMatch(/cwd:\s*__dirname/);
     const config = require(join(repoRoot, 'ecosystem.webhook.config.cjs')) as {
@@ -317,12 +317,13 @@ describe('Cross-process deploy locks and pm2 release-safe paths', () => {
     const webhook = config.apps.find(a => a.name === 'md3.io-webhook');
     const hourly = config.apps.find(a => a.name === 'md3.io-hourly-check');
     expect(webhook?.cwd).toBe('/home/floor/md3.io');
-    expect(webhook?.args).toBe('/home/floor/md3.io/scripts/webhook-listener.ts');
+    expect(webhook?.args).toBe('/home/floor/md3io-webhook/current/scripts/webhook-listener.ts');
+    expect(hourly?.args).toContain('while :; do /bin/bash /home/floor/md3io-webhook/current/scripts/webhook-hourly-check.sh; sleep 3600; done');
     expect(hourly?.cwd).toBe('/home/floor/md3.io');
   });
 
   test('deploy-stable.sh and preview-next.sh enforce per-site flock locks and refuse symlinks', async () => {
-    const stableScript = readFileSync(join(repoRoot, 'scripts/deploy-stable.sh'), 'utf8');
+    const stableScript = readFileSync(join(repoRoot, 'scripts/deploy-release.sh'), 'utf8');
     const previewScript = readFileSync(join(repoRoot, 'scripts/preview-next.sh'), 'utf8');
     expect(stableScript).toContain('.md3io-stable-deploy.lock');
     expect(stableScript).toContain('flock -x 8');
@@ -333,12 +334,12 @@ describe('Cross-process deploy locks and pm2 release-safe paths', () => {
     if (process.platform === 'linux') {
       const dir = mkdtempSync(join(tmpdir(), 'md3io-lock-test-'));
       try {
-        const lockFile = join(dir, '.md3io-stable-deploy.lock');
+        const lockFile = join(dir, '.md3io-stable-guard.lock');
         // 1. Symlink lock file is refused immediately.
         const target = join(dir, 'target');
         writeFileSync(target, '');
         symlinkSync(target, lockFile);
-        const sym = Bun.spawnSync(['/bin/bash', join(repoRoot, 'scripts/deploy-stable.sh'), SHA_1], {
+        const sym = Bun.spawnSync(['/bin/bash', join(repoRoot, 'scripts/deploy-stable-guard.sh'), SHA_1], {
           env: { ...process.env, DEPLOY_DIR: dir },
         });
         expect(sym.exitCode).not.toBe(0);
@@ -357,7 +358,7 @@ describe('Cross-process deploy locks and pm2 release-safe paths', () => {
 
         const t0 = performance.now();
         // Second caller tries to deploy an invalid SHA after acquiring the lock (proves it waited before running).
-        const waiter = Bun.spawn(['/bin/bash', join(repoRoot, 'scripts/deploy-stable.sh'), 'not-a-sha'], {
+        const waiter = Bun.spawn(['/bin/bash', join(repoRoot, 'scripts/deploy-stable-guard.sh'), 'not-a-sha'], {
           env: { ...process.env, DEPLOY_DIR: dir },
           stdout: 'pipe',
           stderr: 'pipe',

@@ -42,6 +42,48 @@ export function revision(repo: string): string {
   return git(repo, ['rev-parse', 'HEAD']);
 }
 
+/** A real candidate manifest, fetched by the installed guard's version probe. */
+export function pinMaterial(fixture: DeployFixture, version: string): string {
+  const seed = join(fixture.root, 'seed-site');
+  writeFileSync(join(seed, 'package.json'), JSON.stringify({ dependencies: { material: version } }));
+  git(seed, ['add', 'package.json']);
+  git(seed, ['commit', '-q', '-m', `pin material ${version}`]);
+  git(seed, ['push', '-q', 'origin', 'HEAD:refs/heads/main']);
+  return revision(seed);
+}
+
+export const webhookFiles = ['scripts/deploy-stable-guard.sh', 'scripts/stable-deploy-hold.sh', 'scripts/webhook-hourly-check.sh', 'scripts/webhook-listener.ts', 'src/server/webhook-listener.ts', 'ecosystem.webhook.config.cjs'];
+
+/** An installed guard and an old live deploy script which knows nothing about holds. */
+export function installGuardFixture(fixture: DeployFixture): string {
+  const installed = join(fixture.dir, 'md3io-webhook/current');
+  for (const file of webhookFiles) {
+    const text = readFileSync(join(repoRoot, file), 'utf8')
+      .replaceAll('/home/floor/md3io-webhook/current', installed)
+      .replaceAll('/home/floor/md3.io-next', join(fixture.dir, 'md3.io-next'))
+      .replaceAll('origin=https://github.com/floor/md3.io.git', `origin='${join(fixture.root, 'md3.io.git')}'`);
+    for (const root of [installed, fixture.site]) {
+      mkdirSync(join(root, file, '..'), { recursive: true });
+      writeFileSync(join(root, file), text);
+    }
+  }
+  writeFileSync(join(fixture.site, 'scripts/deploy-stable.sh'), '#!/bin/bash\nset -euo pipefail\nprintf "prebuild %s\\nswitch %s\\n" "$1" "$1" >> "$DEPLOY_STUB_LOG"\nprintf "%s" "$1" > "$DEPLOY_DIR/deployed"\n');
+  writeFileSync(join(fixture.bin, 'flock'), '#!/bin/sh\nexit 0\n', { mode: 0o755 });
+  return installed;
+}
+
+export function runGuard(fixture: DeployFixture, entry: 'hourly' | 'webhook', sha = fixture.siteOrigin): RemoteRun {
+  const installed = join(fixture.dir, 'md3io-webhook/current');
+  const script = join(installed, 'scripts', entry === 'hourly' ? 'webhook-hourly-check.sh' : 'deploy-stable-guard.sh');
+  const run = spawnSync('bash', [script, ...(entry === 'webhook' ? [sha] : [])], {
+    // Neither the listener nor the hourly runner may depend on the live cwd.
+    cwd: fixture.root,
+    encoding: 'utf8', timeout: 15000,
+    env: { ...process.env, DEPLOY_DIR: fixture.dir, DEPLOY_STUB_LOG: fixture.stubLog, PATH: `${fixture.bin}:${process.env.PATH}`, DEPLOY_REAL_GIT: Bun.which('git')!, GIT_TERMINAL_PROMPT: '0' },
+  });
+  return { status: run.status, stdout: run.stdout ?? '', stderr: run.stderr ?? '' };
+}
+
 export function readStubLog(fixture: DeployFixture): string {
   return readFileSync(fixture.stubLog, 'utf8');
 }
@@ -194,8 +236,21 @@ export function runRemote(fixture: DeployFixture, options: DeployOptions = {}): 
     .replaceAll('/home/admin/.pm2', fixture.pm2Home)
     .replace('origin=https://github.com/floor/md3.io.git', `origin='${join(fixture.root, 'md3.io.git')}'`)
     .replaceAll('flock -x 9', process.platform === 'linux' ? 'flock -x 9' : ': # flock is Linux-only')
+    .replaceAll('flock -x 8', process.platform === 'linux' ? 'flock -x 8' : ': # flock is Linux-only')
+    .replaceAll('flock -x 7', process.platform === 'linux' ? 'flock -x 7' : ': # flock is Linux-only')
     .replace('live="$site_dir/$app"', `live="$site_dir/$app"
 ${options.exerciseRelease ? `# PM2 is simulated, so resolve release identity through the live path.
+${process.platform !== 'linux' ? `# GNU mv's exact-target rename, for the release harness on macOS.
+mv() {
+  if [[ "$1" = -Tf || "$1" = -T ]]; then
+    shift; [[ "$1" != -- ]] || shift
+    python3 -c 'import os,sys; os.replace(sys.argv[1],sys.argv[2])' "$1" "$2"
+  else command mv "$@"; fi
+}
+find() {
+  python3 -c 'import os,sys; [print(str(e.stat().st_mtime) + " " + e.path) for e in os.scandir(sys.argv[1]) if e.is_dir(follow_symlinks=False)]' "$1"
+}
+` : ''}
 readlink() {
   case "$1" in /proc/*/cwd) (cd "$live" && pwd -P) ;; *) command readlink "$@" ;; esac
 }
