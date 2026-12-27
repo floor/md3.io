@@ -36,3 +36,13 @@ export const paneOf = (element: Element): HTMLElement | null => {
   while (pane && pane.scrollHeight <= pane.clientHeight) pane = pane.parentElement;
   return pane;
 };
+/** Brings a part into view in its pane, and moves nothing else: neither the page nor the device's picture. */
+export const intoPane = (element: Element) => {
+  const pane = paneOf(element);
+  if (!pane) return;
+  const box = element.getBoundingClientRect(), room = pane.getBoundingClientRect(), scale = room.height / pane.offsetHeight || 1;
+  // A stage may show the device's top only.
+  const bottom = Math.min(room.bottom, element.closest('.device-stage')?.getBoundingClientRect().bottom ?? Infinity);
+  const by = box.top < room.top ? box.top - room.top - 16 * scale : box.bottom > bottom ? box.bottom - bottom + 16 * scale : 0;
+  if (by) pane.scrollBy({ top: by / scale });
+};

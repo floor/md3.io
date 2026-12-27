@@ -68,7 +68,8 @@
           "label": "Name",
           "value": "Ada Vale",
           "autocomplete": "name",
-          "required": true
+          "required": true,
+          "pattern": ".*\\S.*"
         },
         {
           "id": "email",
@@ -85,7 +86,8 @@
           "label": "Street and number",
           "value": "12 Harbor Street",
           "autocomplete": "street-address",
-          "required": true
+          "required": true,
+          "pattern": ".*\\S.*"
         },
         {
           "id": "postcode",
@@ -102,7 +104,8 @@
           "label": "City",
           "value": "Port Lumen",
           "autocomplete": "address-level2",
-          "required": true
+          "required": true,
+          "pattern": ".*\\S.*"
         },
         {
           "id": "note",

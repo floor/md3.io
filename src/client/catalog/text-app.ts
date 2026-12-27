@@ -1,6 +1,6 @@
 // The apps of the text field page (src/server/text-screens.ts): a form says what is wrong under the field it is about, and
 // what it sent. The browser checks the fields: material's are part of their form.
-import { $ } from './app-rows';
+import { $, intoPane } from './app-rows';
 import { appear } from './motion';
 
 type Field = HTMLElement & { value: string; name?: string };
@@ -28,7 +28,7 @@ export const runTextApp = (app: HTMLElement): (() => void) => {
   const show = (part: HTMLElement, other: HTMLElement) => { other.hidden = true; part.hidden = false; appear(part); };
   form.addEventListener('submit', event => {
     event.preventDefault();
-    if (!form.checkValidity()) return $(form, '[error]').focus({ preventScroll: true });
+    if (!form.checkValidity()) { const wrong = $(form, '[error]'); wrong.focus({ preventScroll: true }); return intoPane(wrong); }
     if (sent) {
       $(sent, '[data-address]').textContent = fields.at(-1)!.value;
       show(sent, form); $(sent, '[tabindex]').focus({ preventScroll: true });
