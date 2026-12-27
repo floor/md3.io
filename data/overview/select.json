@@ -5,38 +5,53 @@
     "background": "none",
     "name": "table's choices",
     "content": {
-      "template": "in-card",
-      "card": {
-        "headline": "Book a table",
-        "subhead": "Ristorante Lumen, Saturday",
-        "actions": [
-          [
-            "filled",
-            "Book"
-          ]
-        ]
-      },
+      "template": "select-app",
+      "app": "booking",
       "elements": [
         {
           "id": "party",
           "label": "Party size",
-          "value": "four",
+          "value": "4",
           "options": [
             {
-              "id": "two",
+              "id": "2",
               "text": "2 people"
             },
             {
-              "id": "four",
+              "id": "4",
               "text": "4 people"
             },
             {
-              "id": "six",
+              "id": "6",
               "text": "6 people"
             },
             {
-              "id": "eight",
+              "id": "8",
               "text": "8 people"
+            }
+          ]
+        },
+        {
+          "id": "time",
+          "label": "Time",
+          "value": "7:30",
+          "options": [
+            {
+              "id": "6:30",
+              "text": "6:30 PM"
+            },
+            {
+              "id": "7:30",
+              "text": "7:30 PM"
+            },
+            {
+              "id": "8:00",
+              "text": "8:00 PM",
+              "disabled": true
+            },
+            {
+              "id": "9:00",
+              "text": "9:00 PM"
             }
           ]
         },
@@ -46,12 +61,12 @@
           "value": "terrace",
           "options": [
             {
-              "id": "inside",
-              "text": "Inside"
-            },
-            {
               "id": "terrace",
               "text": "Terrace"
+            },
+            {
+              "id": "inside",
+              "text": "Inside"
             },
             {
               "id": "bar",
@@ -60,46 +75,131 @@
           ]
         }
       ]
+    },
+    "stage": {
+      "overlays": true,
+      "devices": [
+        "phone"
+      ],
+      "device": "phone",
+      "still": true,
+      "cameras": {
+        "phone": {
+          "zoom": 0.7,
+          "at": [0.5, 0.47],
+          "on": [0.5, 0.62]
+        }
+      }
     }
   },
   "glance": {
     "label": "glance",
     "background": "none",
-    "name": "train's choices",
+    "name": "recipe's print settings",
     "content": {
-      "template": "in-card",
-      "card": {
-        "headline": "Geneva to Lisbon",
-        "subhead": "Friday 14 May",
-        "actions": [
-          [
-            "filled",
-            "Continue"
-          ]
-        ]
-      },
+      "template": "select-app",
+      "app": "print",
       "elements": [
         {
-          "id": "time",
-          "label": "Departure",
-          "value": "early",
+          "id": "printer",
+          "label": "Printer",
+          "value": "kitchen",
           "options": [
             {
-              "id": "early",
-              "text": "8:05"
+              "id": "kitchen",
+              "text": "Kitchen printer",
+              "icon": "print"
             },
             {
-              "id": "full",
-              "text": "9:15",
+              "id": "office",
+              "text": "Office printer, offline",
+              "icon": "printDisabled",
               "disabled": true
             },
             {
-              "id": "noon",
-              "text": "12:30"
+              "id": "pdf",
+              "text": "Save as PDF",
+              "icon": "pictureAsPdf"
+            }
+          ]
+        },
+        {
+          "id": "paper",
+          "label": "Paper",
+          "value": "a4",
+          "options": [
+            {
+              "id": "a4",
+              "text": "A4"
+            },
+            {
+              "id": "letter",
+              "text": "Letter"
+            },
+            {
+              "id": "a5",
+              "text": "A5"
+            }
+          ]
+        },
+        {
+          "id": "color",
+          "label": "Color",
+          "value": "color",
+          "options": [
+            {
+              "id": "color",
+              "text": "Color"
+            },
+            {
+              "id": "mono",
+              "text": "Black and white"
+            }
+          ]
+        },
+        {
+          "id": "layout",
+          "label": "Layout",
+          "value": "portrait",
+          "options": [
+            {
+              "id": "portrait",
+              "text": "Portrait"
+            },
+            {
+              "id": "landscape",
+              "text": "Landscape"
             }
           ]
         }
       ]
+    },
+    "stage": {
+      "overlays": true,
+      "devices": [
+        "phone",
+        "tablet"
+      ],
+      "device": "phone",
+      "height": 580,
+      "models": {
+        "tablet": "ipad-mini"
+      },
+      "cameras": {
+        "phone": {
+          "zoom": 0.8,
+          "margin": 20,
+          "at": [0.5, 0.05],
+          "on": [0.5, 0]
+        },
+        "tablet": {
+          "zoom": 1,
+          "margin": 40,
+          "least": 0.62,
+          "at": [0.5, 0.045],
+          "on": [0.5, 0]
+        }
+      }
     }
   },
   "groups": [

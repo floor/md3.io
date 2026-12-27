@@ -89,7 +89,7 @@
 .catalog-stack--progress m-progress:first-child { flex: 0 1 200px; }
 
 .catalog-visual--tabs md3-catalog-tabs { width: 320px; zoom: 0.85; }
-.catalog-visual--text-field m-text-field, .catalog-visual--select m-select, .catalog-visual--datepicker m-datepicker { width: min(100%, 280px); }
+.catalog-visual--text-field m-text-field, .catalog-visual--select m-select:not(m-text-field-group > *), .catalog-visual--datepicker m-datepicker { width: min(100%, 280px); }
 .catalog-visual--search m-search { flex: 1; width: 100%; min-width: 0; max-width: 100%; }
 .catalog-visual--search m-search::part(search) { min-width: 0; width: 100%; }
 .catalog-visual--tabs .catalog-frame__screen { padding: 4px 0 0; }

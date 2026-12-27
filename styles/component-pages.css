@@ -1096,3 +1096,27 @@
    2026-12-17: the camera's three fields were cropped). */
 .property-card--form:has(.property-form--scroll-fields) { width: fit-content; min-width: 400px; }
 .property-scroll-days, .property-scroll-toggle { display: flex; align-items: center; gap: 16px; }
+
+/* The select page's apps (src/server/select-screens.ts): a table to book, and a recipe to print. */
+.property-booking__photo { display: block; width: 100%; height: auto; aspect-ratio: 5 / 2; object-fit: cover; }
+.property-booking { display: grid; gap: 16px; padding: 8px 16px 24px; }
+.property-booking__end { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-inline-start: 16px; }
+.property-booking .property-booking__table { margin: 0; font: 400 14px/20px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-print { display: flex; flex-wrap: wrap; gap: 16px; padding: 8px 16px 24px; }
+.property-print > * { flex: 1 1 320px; min-width: 0; }
+.property-print__preview { display: grid; place-items: center; height: 284px; border-radius: 16px; background: var(--mtrl-sys-color-surface-container-high); }
+/* A paper's own size in millimetres, at one scale for all. */
+.property-print__page { position: relative; container-type: size; width: calc(var(--across) * .85px); height: calc(var(--down) * .85px); overflow: hidden; background: #fff; color: #1d1b20; font-family: Roboto, system-ui, sans-serif; box-shadow: var(--mtrl-sys-elevation-level1, 0 1px 3px rgb(0 0 0 / .3)); transition: width 400ms cubic-bezier(.2, 0, 0, 1), height 400ms cubic-bezier(.2, 0, 0, 1), filter 400ms; }
+.property-print__page[data-paper="a4"] { --across: 210; --down: 297; }
+.property-print__page[data-paper="letter"] { --across: 216; --down: 279; }
+.property-print__page[data-paper="a5"] { --across: 148; --down: 210; }
+.property-print__page[data-layout="landscape"] { width: calc(var(--down) * .85px); height: calc(var(--across) * .85px); }
+.property-print__page[data-color="mono"] { filter: grayscale(1); }
+.property-print__page img { position: absolute; inset: 0 auto auto 0; width: 100%; height: 44%; object-fit: cover; transition: width 400ms cubic-bezier(.2, 0, 0, 1), height 400ms cubic-bezier(.2, 0, 0, 1); }
+.property-print__text { position: absolute; inset: 44% 0 0 0; padding: 6cqmin; font-size: 4.6cqmin; line-height: 1.4; transition: inset 400ms cubic-bezier(.2, 0, 0, 1); }
+.property-print__page[data-layout="landscape"] img { width: 44%; height: 100%; }
+.property-print__page[data-layout="landscape"] > .property-print__text { inset: 0 0 0 44%; }
+.property-print__text > .property-print__title { font-size: 8cqmin; font-weight: 500; line-height: 1.25; }
+.property-print__text > div { margin: 0 0 3cqmin; }
+.property-print__text > .property-print__title + span { display: block; margin: -2cqmin 0 3cqmin; }
+@media (prefers-reduced-motion: reduce) { .property-print__page, .property-print__page img, .property-print__text { transition: none; } }
