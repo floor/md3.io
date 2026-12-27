@@ -401,6 +401,8 @@
 .property-app--scaffold m-toolbar[slot="bottom"] { display: block; }
 .property-note__text { min-height: 100%; box-sizing: border-box; padding: 0 8px 24px; outline: none; cursor: text; -webkit-user-select: text; user-select: text; }
 .property-note__text .property-note__title { font-size: 24px; line-height: 32px; }
+.property-note__photos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px 16px; cursor: default; }
+.property-note__photos img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; }
 /* The snackbar clears what stands under it: the FAB (16 + 56 + 16dp), the docked toolbar, the navigation bar; beside a rail,
    it is over the content only. What scrolls ends above both. */
 .property-app--snack { --snack-over: 0px; }
