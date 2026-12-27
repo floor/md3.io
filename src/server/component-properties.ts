@@ -28,6 +28,7 @@ import { deviceStage } from './device-stage';
 import { scaffoldScreen, type ScaffoldScreen } from './scaffold-screens';
 import { INFO_CODE, SETTINGS_CODE, infoApp, settingsApp, mapApp, PHOTO_CODE, photoApp, PLACE_CODE, SHARE_CODE, shareApp, SONG_CODE, songApp, staysApp, staysCode } from './sheet-screens';
 import { alarmApp, alarmsApp } from './alarm-screens';
+import { deleteApp } from './dialog-screens';
 import { PICKER_APPS, eventApp } from './picker-screens';
 import { SELECT_APPS } from './select-screens';
 import { TEXT_APPS } from './text-screens';
@@ -744,6 +745,8 @@ ${scaffoldCode(title, downloadsBar, ['choice.element', '...Object.values(lists).
   // A clock's alarm settings, the dialog over them.
   // The screen alone: the stage draws the phone.
   'alarm-screen': (_, settings) => { const made = alarmDialog(settings.option as Record<string, unknown>); return { markup: alarmApp(figureOf('dialog', made.config, { in: 'alarm' })), ...made }; },
+  // Photos picked in a library, the dialog over them.
+  'delete-screen': (_, { template: __, inStage: ___, ...settings }) => { const config = { ...settings, open: true }; return { config, markup: deleteApp(figureOf('dialog', config, { in: 'alarm' })) }; },
   'new-alarm-screen': () => { const made = newAlarmDialog(); return { markup: alarmsApp(figureOf('dialog', made.config, { in: 'alarm' })), ...made }; },
   'scaffold-screen': (_, settings) => scaffoldScreen(settings as ScaffoldScreen),
   // A control at its width.
@@ -1319,7 +1322,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>A title, content such as a message or a few choices, and the actions at the end.</li>'
       + '<li>A scrim dims the page behind it; keyboard focus stays inside until it closes.</li>'
       + '<li>Two variants: a basic dialog, small or medium, and a full-screen one on a phone.</li></ul>',
-    caption: 'An alarm\'s sound, chosen in a dialog: OK keeps the choice, Cancel leaves it.', kind: 'dialog',
+    caption: 'Photos picked in a library: the dialog asks before they go for good.', kind: 'dialog',
   },
   list: {
     points: '<ul><li>Rows of related items to scan, find one, and act on it.</li>'
