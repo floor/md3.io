@@ -16,7 +16,7 @@ type Framework = 'react' | 'solid' | 'vue' | 'svelte';
 const PREFIX = 'm-';
 /** A component with its own entry (material/<framework>/<entry>); the others come from material/<framework>. */
 /** HTML's own attributes React spells its way. */
-const REACT_NAMES: Record<string, string> = { class: 'className', for: 'htmlFor', tabindex: 'tabIndex', contenteditable: 'contentEditable', spellcheck: 'spellCheck', autocomplete: 'autoComplete', maxlength: 'maxLength', readonly: 'readOnly' };
+const REACT_NAMES: Record<string, string> = { class: 'className', for: 'htmlFor', tabindex: 'tabIndex', contenteditable: 'contentEditable', spellcheck: 'spellCheck', autocomplete: 'autoComplete', maxlength: 'maxLength', readonly: 'readOnly', novalidate: 'noValidate' };
 const ENTRIES = new Map([['scaffold', 'scaffold'], ['segmented-button', 'segmented-button'], ['segment', 'segmented-button']]);
 /** The panes and bars the scaffold places; the factory takes them as options, not as slotted children. */
 const REGIONS = new Set(['top', 'bottom', 'leading', 'trailing', 'top-rail', 'bottom-rail']);
