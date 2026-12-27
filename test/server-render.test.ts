@@ -58,6 +58,11 @@ describe('serverRender allow-list and figure SSR guard', () => {
     expect(unlisted, `Unlisted renderable tags in component figures: ${unlisted.join(', ')}`).toEqual([]);
   }, 30000);
 
+  test('a time picker in the page is drawn on the server, its dialog is not', () => {
+    expect(serverRender('<m-timepicker inline type="scroll" value="07:00"></m-timepicker>')).toContain('<template shadowrootmode');
+    expect(serverRender('<m-timepicker type="scroll" value="07:00" title="Inline time"></m-timepicker>')).not.toContain('<template shadowrootmode');
+  });
+
   test('scroll-fields Overview, Develop, and Accessibility render every m-scroll-field on the server', async () => {
     for (const [path, minCount] of [
       // Usage, Anatomy and Behavior are hidden while Usage is redone (the owner, 2026-12-18).
