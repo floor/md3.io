@@ -1021,6 +1021,8 @@
 .property-fields .property-fields__text { margin: 0; font-size: 16px; line-height: 24px; color: var(--mtrl-sys-color-on-surface-variant); }
 .property-fields__title + .property-fields__text { margin-top: -12px; }
 .property-fields__row { display: flex; align-items: center; gap: 8px; }
+/* The rooms under the fields keep the fields' margins: the chosen one's background lines up with them. */
+.property-fields + m-list { margin: 0 16px 24px; }
 .property-fields__row > m-scroll-field { flex: 1; width: auto; min-width: 0; }
 .property-camera > .property-fields__row { width: 100%; max-width: 480px; margin: 0 auto; padding: 0 16px; box-sizing: border-box; }
 .property-app--fields [slot="main"]:has(> .property-fields--end, > .property-camera) { height: 100%; }
