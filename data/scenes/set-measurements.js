@@ -9,10 +9,11 @@ function setMeasurements(app, signal) {
   };
   // Kept in kilograms and centimeters: a change of units and back gives the same numbers.
   let metric = false, used = feet, weight = 138 * 0.45359237, height = 73 * 2.54;
-  // Written only when it is new: a button whose words are replaced while it is pressed is not clicked.
+  // A button's text itself is changed: one whose text is replaced while it is pressed is not clicked.
   const write = (button, text) => {
-    if (button.textContent === text) return false;
-    button.textContent = text;
+    const words = button.firstChild;
+    if (words.data === text) return false;
+    words.data = text;
     return true;
   };
   const say = () => {
@@ -25,7 +26,6 @@ function setMeasurements(app, signal) {
     const changed = Object.entries(said).filter(([name, text]) => write(inRow(name, 'm-button'), text));
     if (changed.length) write(save, 'Save');
   };
-  app.addEventListener('input', () => write(save, 'Save'), { signal });
   app.addEventListener('click', (event) => {
     const path = event.composedPath();
     if (path.some((node) => node.dataset?.types !== undefined)) used.mode = 'input';
@@ -49,6 +49,7 @@ function setMeasurements(app, signal) {
   ]);
   for (const [field, change] of changes) {
     field.addEventListener('change', () => {
+      used = field;
       change();
       say();
     }, { signal });
@@ -61,5 +62,5 @@ function setMeasurements(app, signal) {
     for (const [field, value] of [[pounds, weight / 0.45359237], [kilograms, weight], [feet, Math.floor(tall / 12)], [inches, tall % 12], [centimeters, height]]) field.setValue(Math.round(value));
     say();
   }, { signal });
-  save.addEventListener('click', () => { save.textContent = 'Saved'; }, { signal });
+  save.addEventListener('click', () => write(save, 'Saved'), { signal });
 }

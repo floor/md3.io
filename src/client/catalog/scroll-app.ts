@@ -39,6 +39,14 @@ const home = (scene: HTMLElement, [temperature, unit]: Field[], signal: AbortSig
   }, { signal });
 };
 
+/** A button's words, and whether they are new. Its text itself is changed: one whose text is replaced while it is pressed is not clicked. */
+const write = (button: HTMLElement, text: string) => {
+  const words = button.firstChild as Text;
+  if (words.data === text) return false;
+  words.data = text;
+  return true;
+};
+
 /** Rows that open onto their fields, one at a time; gives what is in a row, which its list has taken into its own root. */
 const settings = (scene: HTMLElement, signal: AbortSignal, opened?: (part: HTMLElement) => void) => {
   const parts = [...scene.querySelectorAll<HTMLElement>('[data-part]')];
@@ -56,13 +64,8 @@ const settings = (scene: HTMLElement, signal: AbortSignal, opened?: (part: HTMLE
     }
     unfold(changing.map(part => [$(part, '.property-setting__fields'), part.hasAttribute('data-shown')]));
   }, { signal });
-  /** What a row says, and whether that is new: a button whose words are replaced while it is pressed is not clicked. */
-  const say = (name: string, text: string) => {
-    const button = inRow(name, 'm-button')!;
-    if (button.textContent === text) return false;
-    button.textContent = text;
-    return true;
-  };
+  /** What a row says, and whether that is new. */
+  const say = (name: string, text: string) => write(inRow(name, 'm-button')!, text);
   return { say };
 };
 
@@ -86,14 +89,12 @@ const measurements = (scene: HTMLElement, [pounds, kilograms, feet, inches, cent
   const fields = [pounds!, kilograms!, feet!, inches!, centimeters!], save = $(scene, '[data-save]');
   const fieldsOf = (part: Element) => [...part.querySelectorAll<Field>(`[data-unit="${metric ? 'metric' : 'imperial'}"] m-scroll-field`)];
   const { say } = settings(scene, signal, part => { used = fieldsOf(part)[0] ?? used; });
-  const unsaved = () => { if (save.textContent !== 'Save') save.textContent = 'Save'; };
-  scene.addEventListener('input', unsaved, { signal });
   // Kept in kilograms and centimeters, as chosen: a change of units and back gives the same numbers.
   let weight = numberOf(pounds!) * 0.45359237, height = (numberOf(feet!) * 12 + numberOf(inches!)) * 2.54;
   const said = () => {
     const heavy = say('weight', metric ? `${valueOf(kilograms!)} kg` : `${valueOf(pounds!)} lbs`);
     const tall = say('height', metric ? `${valueOf(centimeters!)} cm` : `${valueOf(feet!)}' ${valueOf(inches!)}"`);
-    if (heavy || tall) unsaved();
+    if (heavy || tall) write(save, 'Save');
   };
   const convert = () => {
     if (metric) { set(kilograms!, Math.round(weight)); set(centimeters!, Math.round(height)); return; }
@@ -106,6 +107,7 @@ const measurements = (scene: HTMLElement, [pounds, kilograms, feet, inches, cent
   for (const field of fields) {
     field.addEventListener('change', () => {
       if (converting) return;
+      used = field;
       if (field === kilograms) weight = numberOf(field);
       else if (field === pounds) weight = numberOf(field) * 0.45359237;
       else height = field === centimeters ? numberOf(field) : (numberOf(feet!) * 12 + numberOf(inches!)) * 2.54;
@@ -125,7 +127,7 @@ const measurements = (scene: HTMLElement, [pounds, kilograms, feet, inches, cent
   }, { signal });
   // The keyboard types in the open row's field, the one used last; the field scrolls again once it is left.
   scene.addEventListener('click', event => { if (pressed(event, '[data-types]')) { used.mode = 'input'; used.setAttribute('mode', 'input'); } }, { signal });
-  save.addEventListener('click', () => { save.textContent = 'Saved'; }, { signal });
+  save.addEventListener('click', () => { write(save, 'Saved'); }, { signal });
 };
 
 const camera = (scene: HTMLElement, [iso, shutter, aperture]: Field[], signal: AbortSignal) => {
