@@ -20,12 +20,22 @@ fi
 [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || fail 'a full 40-hex commit SHA is required.'
 source "$script_dir/stable-deploy-hold.sh"
 held=0
-check_stable_hold "$sha" automatic || held=$?
-if [[ "$held" = 10 ]]; then exit 0; fi
-if [[ "$held" != 0 ]]; then exit 1; fi
+judgment=$(check_stable_hold "$sha" automatic) || held=$?
+stable_hold_snapshot=
+case "$held" in
+  0) ;;
+  20) stable_hold_snapshot=$judgment ;;
+  10) printf '%s\n' "$judgment"; exit 0 ;;
+  *) exit 1 ;;
+esac
 
 # The old release takes its own locks; fd 7 remains held through both steps.
 MD3_STABLE_GUARD_LOCKED=1 DEPLOY_DIR="$site_dir" bash "$site_dir/md3.io/scripts/deploy-stable.sh" "$sha"
+completed=0
+complete_stable_hold "$sha" "$stable_hold_snapshot" || completed=$?
+# A newer inner check may have returned "held" successfully without deploying.
+if [[ "$completed" = 10 ]]; then exit 0; fi
+if [[ "$completed" != 0 ]]; then exit 1; fi
 
 # Only after a successful deploy (or current-release no-op). A stale installation
 # must not undo the healthy switch, but remains visible on each hourly run.

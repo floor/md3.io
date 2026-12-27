@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync, renameSync, symlinkSync } from 'node:fs';
 import { join } from 'node:path';
 
 const repoRoot = join(import.meta.dir, '..');
@@ -46,7 +46,7 @@ export function revision(repo: string): string {
 export function pinMaterial(fixture: DeployFixture, version: string): string {
   const seed = join(fixture.root, 'seed-site');
   writeFileSync(join(seed, 'package.json'), JSON.stringify({ dependencies: { material: version } }));
-  git(seed, ['add', 'package.json']);
+  git(seed, ['add', '-A']);
   git(seed, ['commit', '-q', '-m', `pin material ${version}`]);
   git(seed, ['push', '-q', 'origin', 'HEAD:refs/heads/main']);
   return revision(seed);
@@ -67,19 +67,31 @@ export function installGuardFixture(fixture: DeployFixture): string {
       writeFileSync(join(root, file), text);
     }
   }
-  writeFileSync(join(fixture.site, 'scripts/deploy-stable.sh'), '#!/bin/bash\nset -euo pipefail\nprintf "prebuild %s\\nswitch %s\\n" "$1" "$1" >> "$DEPLOY_STUB_LOG"\nprintf "%s" "$1" > "$DEPLOY_DIR/deployed"\n');
+  writeFileSync(join(fixture.site, 'scripts/deploy-stable.sh'), `#!/bin/bash
+set -euo pipefail
+printf 'prebuild %s\\n' "$1" >> "$DEPLOY_STUB_LOG"
+[[ "\${GUARD_FAIL_PREBUILD:-}" != 1 ]] || exit 1
+if [[ "\${GUARD_SKIP_DEPLOY:-}" = 1 ]]; then exit 0; fi
+printf 'switch %s\\n' "$1" >> "$DEPLOY_STUB_LOG"
+[[ "\${GUARD_FAIL_ACTIVATION:-}" != 1 ]] || exit 1
+if [[ -n "\${GUARD_EXPECT_HOLD:-}" ]]; then cmp "$DEPLOY_DIR/.md3io-stable-deploy.hold" "$GUARD_EXPECT_HOLD"; fi
+git -C "$DEPLOY_DIR/md3.io" fetch -q origin "$1"
+git -C "$DEPLOY_DIR/md3.io" reset -q --hard "$1"
+if [[ "\${GUARD_EDIT_HOLD:-}" = 1 ]]; then printf 'new operator decision\\n' > "$DEPLOY_DIR/.md3io-stable-deploy.hold"; fi
+printf '%s' "$1" > "$DEPLOY_DIR/deployed"
+`);
   writeFileSync(join(fixture.bin, 'flock'), '#!/bin/sh\nexit 0\n', { mode: 0o755 });
   return installed;
 }
 
-export function runGuard(fixture: DeployFixture, entry: 'hourly' | 'webhook', sha = fixture.siteOrigin): RemoteRun {
+export function runGuard(fixture: DeployFixture, entry: 'hourly' | 'webhook' | 'direct', sha = fixture.siteOrigin, options: Record<string, string> = {}): RemoteRun {
   const installed = join(fixture.dir, 'md3io-webhook/current');
-  const script = join(installed, 'scripts', entry === 'hourly' ? 'webhook-hourly-check.sh' : 'deploy-stable-guard.sh');
-  const run = spawnSync('bash', [script, ...(entry === 'webhook' ? [sha] : [])], {
+  const script = entry === 'direct' ? join(fixture.site, 'scripts/deploy-stable.sh') : join(installed, 'scripts', entry === 'hourly' ? 'webhook-hourly-check.sh' : 'deploy-stable-guard.sh');
+  const run = spawnSync('bash', [script, ...(entry !== 'hourly' ? [sha] : [])], {
     // Neither the listener nor the hourly runner may depend on the live cwd.
     cwd: fixture.root,
     encoding: 'utf8', timeout: 15000,
-    env: { ...process.env, DEPLOY_DIR: fixture.dir, DEPLOY_STUB_LOG: fixture.stubLog, PATH: `${fixture.bin}:${process.env.PATH}`, DEPLOY_REAL_GIT: Bun.which('git')!, GIT_TERMINAL_PROMPT: '0' },
+    env: { ...remoteEnv(fixture, { exerciseRelease: true }), DEPLOY_DIR: fixture.dir, ...options },
   });
   return { status: run.status, stdout: run.stdout ?? '', stderr: run.stderr ?? '' };
 }
@@ -130,6 +142,7 @@ if [ "$1" = --bun ]; then
   export DEPLOY_STUB_PM2_RUNTIME=bun
   exec "$@"
 fi
+if [ "$1" = run ] && [ "$2" = build ] && [ -n "\${DEPLOY_EXPECT_HOLD:-}" ]; then cmp "$DEPLOY_DIR/.md3io-stable-deploy.hold" "$DEPLOY_EXPECT_HOLD" || exit 95; fi
 if [ "\${DEPLOY_FAIL_BUILD:-}" = 1 ] && [ "$1" = run ] && [ "$2" = build ]; then exit 1; fi
 if [ "\${DEPLOY_FIXTURE_RELEASE:-}" = 1 ] && [ "$1" = run ] && [ "$2" = build ]; then mkdir -p dist node_modules; fi
 exit 0
@@ -151,6 +164,8 @@ if [ "$1" = pid ]; then
   exit "\${DEPLOY_FAIL_PID:-0}"
 fi
 if [ "$1" = reload ]; then
+  if [ -n "\${DEPLOY_EXPECT_HOLD:-}" ]; then cmp "$DEPLOY_DIR/.md3io-stable-deploy.hold" "$DEPLOY_EXPECT_HOLD" || exit 95; fi
+  if [ "\${DEPLOY_EDIT_HOLD:-}" = 1 ]; then printf 'new operator decision\\n' > "$DEPLOY_DIR/.md3io-stable-deploy.hold"; fi
   if [ "\${DEPLOY_CHANGE_DAEMON:-0}" = 1 ]; then printf '%s' "$DEPLOY_REPLACEMENT_PID" > "$PM2_HOME/pm2.pid"; fi
   exit "\${DEPLOY_FAIL_RELOAD:-0}"
 fi
@@ -159,6 +174,7 @@ exit 99
     { mode: 0o755 },
   );
   writeFileSync(join(bin, 'curl'), `#!/bin/sh
+if [ -n "\${DEPLOY_EXPECT_HOLD:-}" ] && [ "\${DEPLOY_EDIT_HOLD:-}" != 1 ]; then cmp "$DEPLOY_DIR/.md3io-stable-deploy.hold" "$DEPLOY_EXPECT_HOLD" || exit 95; fi
 if [ -n "\${DEPLOY_BAD_RELEASE:-}" ] && [ "$(git -C "$DEPLOY_FIXTURE_LIVE" rev-parse HEAD)" = "$DEPLOY_BAD_RELEASE" ]; then
   echo 503
 else
@@ -208,6 +224,9 @@ export type DeployOptions = {
   args?: string[]; site?: 'next'; exerciseRelease?: boolean; badRelease?: string;
   /** TERM right after the rollback link is made, or after PREVIOUS is written. */
   signalAfter?: 'link' | 'previous';
+  /** Emit the prepared remote script for invocation by a real installed guard. */
+  scriptFile?: string;
+  sourceRef?: string;
 };
 export function runRemote(fixture: DeployFixture, options: DeployOptions = {}): RemoteRun {
   const path = `${fixture.bin}:${process.env.PATH ?? ''}`;
@@ -220,7 +239,14 @@ export function runRemote(fixture: DeployFixture, options: DeployOptions = {}): 
     GIT_TERMINAL_PROMPT: '0',
   };
   delete dryEnv.DEPLOY_HOST;
-  const dry = spawnSync('bash', ['./scripts/deploy.sh', ...(options.args ?? [])], { cwd: repoRoot, encoding: 'utf8', env: dryEnv, timeout: 15000 });
+  let deployScript = join(repoRoot, 'scripts/deploy.sh');
+  if (options.sourceRef) {
+    const source = join(fixture.root, 'old-tooling');
+    mkdirSync(source, { recursive: true });
+    for (const file of ['deploy.sh', 'deploy-release.sh']) writeFileSync(join(source, file), git(repoRoot, ['show', `${options.sourceRef}:scripts/${file}`]) + '\n');
+    deployScript = join(source, 'deploy.sh');
+  }
+  const dry = spawnSync('bash', [deployScript, ...(options.args ?? [])], { cwd: repoRoot, encoding: 'utf8', env: dryEnv, timeout: 15000 });
   const dryOut = dry.stdout ?? '';
   const dryErr = dry.stderr ?? '';
   if ((dry.status ?? 1) !== 0 || !dryOut.includes('\nset -euo pipefail\n')) {
@@ -258,12 +284,23 @@ sleep() { :; }
 ${options.signalAfter === 'link' ? 'ln() { command ln "$@" && case "${!#}" in "$releases"/[0-9a-f]*) kill -TERM "$BASHPID" ;; esac; }' : ''}
 ${options.signalAfter === 'previous' ? 'mv() { command mv "$@" && case "${!#}" in "$releases/PREVIOUS") kill -TERM "$BASHPID" ;; esac; }' : ''}
 ` : ''}`);
+  if (options.scriptFile) {
+    writeFileSync(options.scriptFile, remote.replace("sha='" + (options.args?.[1] ?? '') + "'", 'sha="$1"'));
+    return { status: 0, stdout: '', stderr: '' };
+  }
   const run = spawnSync('bash', ['-s'], {
     cwd: repoRoot,
     input: remote,
     encoding: 'utf8',
     timeout: 20000,
-    env: {
+    env: remoteEnv(fixture, options),
+  });
+  return { status: run.status, stdout: run.stdout ?? '', stderr: run.stderr ?? '' };
+}
+
+function remoteEnv(fixture: DeployFixture, options: DeployOptions = {}) {
+  const path = `${fixture.bin}:${process.env.PATH ?? ""}`;
+  return {
       ...process.env,
       PATH: path,
       DEPLOY_STUB_LOG: fixture.stubLog,
@@ -292,7 +329,34 @@ ${options.signalAfter === 'previous' ? 'mv() { command mv "$@" && case "${!#}" i
       http_proxy: 'http://127.0.0.1:9',
       HTTPS_PROXY: 'http://127.0.0.1:9',
       HTTP_PROXY: 'http://127.0.0.1:9',
-    },
-  });
-  return { status: run.status, stdout: run.stdout ?? '', stderr: run.stderr ?? '' };
+    };
+}
+
+/** Real prebuild/activation/recovery scripts behind the installed guard. The old
+ * revision predates holds; the modern one runs its second check under fd 7. */
+export function installLiveDeployFixture(fixture: DeployFixture, modern: boolean): void {
+  installGuardFixture(fixture);
+  const modes = modern ? ['automatic'] : ['prebuild', 'switch'];
+  const commands: string[] = [];
+  for (const mode of modes) {
+    const file = join(fixture.root, `${mode}.sh`);
+    const made = runRemote(fixture, { args: [mode, fixture.siteOrigin], exerciseRelease: true, scriptFile: file, sourceRef: modern ? undefined : 'c77f6ccb46e7894acaaeeee83c7974bd0a42109f' });
+    if (made.status !== 0) throw new Error(made.stderr);
+    commands.push(`bash '${file}' "$1"`);
+  }
+  writeFileSync(join(fixture.site, 'scripts/deploy-stable.sh'), '#!/bin/bash\nset -euo pipefail\n' + commands.join('\n') + '\n');
+  // Every candidate carries the same tooling, so a healthy deployment's copy
+  // comparison succeeds rather than hiding completion behind a stale warning.
+  const seed = join(fixture.root, 'seed-site');
+  for (const file of [...webhookFiles, 'scripts/deploy-stable.sh']) {
+    mkdirSync(join(seed, file, '..'), { recursive: true });
+    writeFileSync(join(seed, file), readFileSync(join(fixture.site, file)));
+  }
+  const releases = join(fixture.dir, 'md3.io-releases');
+  mkdirSync(releases);
+  const active = join(releases, fixture.siteLocal);
+  renameSync(fixture.site, active);
+  mkdirSync(join(active, 'dist')); mkdirSync(join(active, 'node_modules'));
+  writeFileSync(join(releases, `.${fixture.siteLocal}.ready`), 'built\n');
+  symlinkSync(active, fixture.site);
 }

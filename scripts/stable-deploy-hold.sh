@@ -2,10 +2,11 @@
 stable_hold_path="$site_dir/.md3io-stable-deploy.hold"
 
 check_stable_hold() {
-  # 10 means held (a successful no-op for automatic callers); 1 is an unsafe path.
+  # 0 is free; 10 is held; 20 is satisfied by this SHA (stdout is the exact
+  # hold's base64 snapshot). Checking never removes or rewrites a hold.
   # A candidate's manifest is read in a disposable Git probe, never pre-built or activated.
   python3 - "$stable_hold_path" "$1" "$2" "$origin" <<'PYTHON'
-import json, os, re, stat, subprocess, sys, tempfile
+import base64, json, os, re, stat, subprocess, sys, tempfile
 path, sha, mode, origin = sys.argv[1:]
 try:
     info = os.lstat(path)
@@ -22,9 +23,10 @@ lines = []
 try:
     if not stat.S_ISREG(info.st_mode) or not info.st_mode & 0o444 or info.st_size > 16384:
         raise ValueError('not a readable regular hold file')
-    with open(path, encoding='utf8') as source:
-        text = source.read(16385)
-    if len(text) > 16384 or any(ord(c) < 32 and c != '\n' for c in text):
+    with open(path, 'rb') as source:
+        content = source.read(16385)
+    text = content.decode('utf8')
+    if len(content) > 16384 or any(ord(c) < 32 and c != '\n' for c in text):
         raise ValueError('invalid hold text')
     lines = text.splitlines()
     first = lines[0] if lines and lines[0] else 'unrecognized hold'
@@ -52,12 +54,42 @@ if until:
             manifest = json.loads(git('show', sha + ':package.json'))
         pinned = re.fullmatch(version, manifest['dependencies']['material'])
         if pinned and tuple(map(int, pinned.groups())) >= tuple(map(int, until.groups())):
-            os.unlink(path)
-            sys.exit(0)
+            print(base64.b64encode(content).decode('ascii'))
+            sys.exit(20)
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
         pass
 print(f'held: {first}; main {sha} not deployed')
 sys.exit(10)
+PYTHON
+}
+
+# Only after a successful deployment, while fd 7 is still held. An automatic
+# child's exit 0 can also mean "held", so verify the live SHA before clearing.
+complete_stable_hold() {
+  [[ -n "$2" ]] || return 0
+  python3 - "$stable_hold_path" "$site_dir/md3.io" "$1" "$2" <<'PYTHON'
+import base64, os, stat, subprocess, sys
+path, live, sha, snapshot = sys.argv[1:]
+try:
+    current = subprocess.check_output(['git', '-C', live, 'rev-parse', '--verify', 'HEAD'], stderr=subprocess.DEVNULL).decode().strip()
+except (OSError, subprocess.SubprocessError):
+    sys.exit(10)
+if current != sha:
+    sys.exit(10)
+try:
+    expected = base64.b64decode(snapshot, validate=True)
+    descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(descriptor, 'rb') as source:
+        before = os.fstat(source.fileno())
+        if not stat.S_ISREG(before.st_mode) or source.read(16385) != expected:
+            sys.exit(0)
+        after = os.lstat(path)
+        if (before.st_dev, before.st_ino, before.st_mtime_ns, before.st_size) != (after.st_dev, after.st_ino, after.st_mtime_ns, after.st_size):
+            sys.exit(0)
+        os.unlink(path)
+except OSError:
+    # Missing, replaced, unreadable or edited: preserve the operator's decision.
+    pass
 PYTHON
 }
 

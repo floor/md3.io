@@ -285,12 +285,18 @@ if [[ "$app" = md3.io ]]; then
   if [[ "$mode" = release-hold ]]; then release_stable_hold; exit 0; fi
   if [[ "$mode" != rollback && "$mode" != prebuild ]]; then
     held=0
-    check_stable_hold "$sha" "$mode" || held=$?
-    if [[ "$held" != 0 ]]; then
-      if [[ "$held" = 10 && "$mode" = automatic ]]; then exit 0; fi
-      exit 1
-    fi
+    judgment=$(check_stable_hold "$sha" "$mode") || held=$?
+    stable_hold_snapshot=
+    case "$held" in
+      0) ;;
+      20) stable_hold_snapshot=$judgment ;;
+      10)
+        if [[ "$mode" = automatic ]]; then printf '%s\n' "$judgment"; exit 0; fi
+        exit 1 ;;
+      *) exit 1 ;;
+    esac
     if [[ "$mode" = automatic && -d "$live" && "$(git -C "$live" rev-parse --verify HEAD 2>/dev/null || true)" = "$sha" ]]; then
+      if [[ "${MD3_STABLE_GUARD_LOCKED:-}" != 1 ]]; then complete_stable_hold "$sha" "$stable_hold_snapshot"; fi
       echo "current: md3.io main $sha"
       exit 0
     fi
@@ -334,3 +340,6 @@ case "$mode" in
     activate "$sha" switch
     ;;
 esac
+if [[ "$app" = md3.io && "$mode" = automatic && "${MD3_STABLE_GUARD_LOCKED:-}" != 1 ]]; then
+  complete_stable_hold "$sha" "$stable_hold_snapshot"
+fi
