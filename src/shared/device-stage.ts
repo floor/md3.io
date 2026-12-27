@@ -271,7 +271,7 @@ export function cameraStyle(device: Device, camera: Camera | undefined, zoomed =
   const fits = camera?.zoom === undefined || camera.zoom === 'fit';
   const wanted = fits ? `${ratio('100cqw', FIT_MARGIN, width)}, ${ratio('100cqh', FIT_MARGIN, height)}` : String(clampZoom(Math.max(camera.least ?? 0, camera.zoom as number)));
   const bounds = camera?.margin === undefined ? wanted : `${wanted}, ${ratio('100cqw', camera.margin, width)}`;
-  const zoom = bounds.includes(',') ? `clamp(${Math.max(ZOOM_MIN, camera?.least ?? 0)}, min(${bounds}), ${ZOOM_MAX})` : bounds;
+  const zoom = bounds.includes(',') ? `clamp(${clampZoom(camera?.least ?? 0)}, min(${bounds}), ${ZOOM_MAX})` : bounds;
   const [ax, ay] = camera?.at ?? [0.5, 0.5], [ox, oy] = camera?.on ?? [0.5, 0.5];
   if (zoomed) {
     const place = (on: number, at: number, length: number) => `calc(${on * 100}% - ${none ? `${at * 100}% * var(--camera-zoom)` : `${at * length}px`})`;
