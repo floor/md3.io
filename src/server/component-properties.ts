@@ -1353,7 +1353,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Its items change size as they scroll, and settle into place.</li>'
       + '<li>Five layouts: multi-browse, uncontained, hero, centred hero and full-screen.</li>'
       + '<li>Scrolling settles on an item by default; an uncontained carousel scrolls freely.</li></ul>',
-    caption: 'Places to explore in the hero layout: one large photo, the next one narrow, and a button to show them all. Drag or scroll it.', kind: 'carousel',
+    caption: 'Places to explore in the hero layout: one large photo on a phone, more on a tablet, the next one narrow, and a button to show them all. Drag or scroll it.', kind: 'carousel',
   },
   card: {
     points: '<ul><li>One subject on one surface: its media, a title, supporting text and its actions.</li>'
