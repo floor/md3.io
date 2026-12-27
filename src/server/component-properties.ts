@@ -30,6 +30,7 @@ import { INFO_CODE, SETTINGS_CODE, infoApp, settingsApp, mapApp, PHOTO_CODE, pho
 import { alarmApp, alarmsApp } from './alarm-screens';
 import { PICKER_APPS, eventApp } from './picker-screens';
 import { SELECT_APPS } from './select-screens';
+import { TEXT_APPS } from './text-screens';
 import { appBar as smallBar, appScreen } from './app-screen';
 import { MODELS, modelFor } from '../shared/device-stage';
 import { newsApp } from './badge-screens';
@@ -713,6 +714,8 @@ ${scaffoldCode(title, downloadsBar, ['choice.element', '...Object.values(lists).
   'fields-app': (slug, { app, inStage: _, ...settings }) => { const items = elementsOf(slug, settings); return { items, markup: FIELDS_APPS[app as keyof typeof FIELDS_APPS](items.map(item => item.markup)) }; },
   // Connected selects in the app they set (select-screens.ts).
   'select-app': (slug, { app, inStage: _, ...settings }) => { const items = elementsOf(slug, settings); return { items, markup: SELECT_APPS[app as keyof typeof SELECT_APPS](items.map(item => item.markup)) }; },
+  // Text fields in the form they make (text-screens.ts).
+  'text-app': (slug, { app, inStage: _, ...settings }) => { const items = elementsOf(slug, settings); return { items, markup: TEXT_APPS[app as keyof typeof TEXT_APPS](items.map(item => item.markup)) }; },
   // A search bar.
   'search-bar': (slug, settings) => { const { markup, config } = searchElement(slug, settings); return { config, markup: `<div class="property-search">${markup}</div>` }; },
   // An app with its search over its list (search-screens.ts).
@@ -1226,7 +1229,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Filled or outlined; a label that moves up when the field has a value.</li>'
       + '<li>Icons, a prefix or a suffix, and a line of supporting text or a character count under it.</li>'
       + '<li>A real input in a form: <code>name</code>, <code>type</code>, <code>required</code>, <code>pattern</code>, <code>autocomplete</code>.</li></ul>',
-    caption: 'A delivery form: a name, and a note with a character count.', kind: 'text-field',
+    caption: 'A checkout: connected fields for a contact and an address, and a note with a character count.', kind: 'text-field',
   },
   select: {
     points: '<ul><li>One choice from a short list, shown in a field: a size, a time, a country.</li>'

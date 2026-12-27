@@ -5,69 +5,165 @@
     "background": "none",
     "name": "sign-up fields",
     "content": {
-      "template": "in-card",
-      "card": {
-        "headline": "Create an account",
-        "subhead": "Two fields, then your inbox",
-        "actions": [
-          [
-            "text",
-            "Sign in instead"
-          ],
-          [
-            "filled",
-            "Continue"
-          ]
-        ]
-      },
+      "template": "text-app",
+      "app": "signup",
       "elements": [
         {
-          "id": "name",
-          "label": "Name",
-          "value": "Ada Vale",
-          "autocomplete": "name",
-          "leadingIcon": "person"
+          "id": "first",
+          "name": "first",
+          "label": "First name",
+          "value": "Ada",
+          "autocomplete": "given-name"
+        },
+        {
+          "id": "last",
+          "name": "last",
+          "label": "Last name",
+          "value": "Vale",
+          "autocomplete": "family-name"
         },
         {
           "id": "email",
+          "name": "email",
           "label": "Email",
           "type": "email",
           "autocomplete": "email",
-          "leadingIcon": "mail",
-          "supportingText": "We send a link to confirm it"
+          "required": true,
+          "supportingText": "Required: we send a link to confirm it"
         }
       ]
+    },
+    "stage": {
+      "devices": [
+        "phone"
+      ],
+      "device": "phone",
+      "still": true,
+      "cameras": {
+        "phone": {
+          "zoom": 0.8,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.06
+          ]
+        }
+      }
     }
   },
   "glance": {
     "label": "glance",
     "background": "none",
-    "name": "delivery form's fields",
+    "name": "checkout's fields",
     "content": {
-      "template": "in-card",
-      "card": {
-        "headline": "Deliver to",
-        "subhead": "Order 2041",
-        "actions": [
-          [
-            "filled",
-            "Save"
-          ]
-        ]
-      },
+      "template": "text-app",
+      "app": "checkout",
       "elements": [
         {
-          "id": "who",
+          "id": "name",
+          "name": "name",
           "label": "Name",
           "value": "Ada Vale",
-          "autocomplete": "name"
+          "autocomplete": "name",
+          "required": true
+        },
+        {
+          "id": "email",
+          "name": "email",
+          "label": "Email",
+          "value": "ada@example.com",
+          "type": "email",
+          "autocomplete": "email",
+          "required": true
+        },
+        {
+          "id": "street",
+          "name": "street",
+          "label": "Street and number",
+          "value": "12 Harbor Street",
+          "autocomplete": "street-address",
+          "required": true
+        },
+        {
+          "id": "postcode",
+          "name": "postcode",
+          "label": "Postcode",
+          "autocomplete": "postal-code",
+          "inputMode": "numeric",
+          "pattern": "[0-9]{5}",
+          "required": true
+        },
+        {
+          "id": "city",
+          "name": "city",
+          "label": "City",
+          "value": "Port Lumen",
+          "autocomplete": "address-level2",
+          "required": true
         },
         {
           "id": "note",
+          "name": "note",
           "label": "Note for the driver",
+          "supportingText": "Optional",
           "maxLength": 60
         }
       ]
+    },
+    "stage": {
+      "devices": [
+        "phone",
+        "tablet",
+        "desktop"
+      ],
+      "device": "desktop",
+      "height": 580,
+      "models": {
+        "tablet": "ipad-mini",
+        "desktop": "window-1024"
+      },
+      "cameras": {
+        "phone": {
+          "zoom": 0.65,
+          "margin": 20,
+          "at": [
+            0.5,
+            0.05
+          ],
+          "on": [
+            0.5,
+            0
+          ]
+        },
+        "tablet": {
+          "zoom": 1,
+          "margin": 40,
+          "least": 0.62,
+          "at": [
+            0.5,
+            0.045
+          ],
+          "on": [
+            0.5,
+            0
+          ]
+        },
+        "desktop": {
+          "zoom": 1,
+          "margin": -55,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.06
+          ]
+        }
+      }
     }
   },
   "groups": [
