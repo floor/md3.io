@@ -15,15 +15,6 @@ if [[ ! "$site_dir" =~ ^/[A-Za-z0-9._/-]+$ ]] || [[ "$site_dir" =~ (^|/)\.\.(/|$
   exit 1
 fi
 
-# Per-site lock shared by the webhook listener and the hourly safety check (fd 8 avoids deploy-release.sh's fd 9).
-stable_lock="$site_dir/.md3io-stable-deploy.lock"
-if [[ -L "$stable_lock" ]]; then
-  echo "Refusing deploy: stable deploy lock must not be a symlink." >&2
-  exit 1
-fi
-exec 8<>"$stable_lock"
-flock -x 8
-
 sha="${1:-}"
 if [[ -z "$sha" ]]; then
   line=$(git ls-remote --exit-code "$origin" refs/heads/main) || { echo "Cannot read origin/main." >&2; exit 1; }
@@ -35,13 +26,6 @@ if [[ ! "$sha" =~ ^[0-9a-f]{40}$ ]]; then
   exit 1
 fi
 
-if [[ -d "$live" ]]; then
-  current=$(git -C "$live" rev-parse --verify HEAD 2>/dev/null || true)
-  if [[ "$current" = "$sha" ]]; then
-    echo "current: md3.io main $sha"
-    exit 0
-  fi
-fi
-
-DEPLOY_LOCAL=1 DEPLOY_SITE=stable DEPLOY_DIR="$site_dir" bash "$script_dir/deploy.sh" prebuild "$sha"
-DEPLOY_LOCAL=1 DEPLOY_SITE=stable DEPLOY_DIR="$site_dir" bash "$script_dir/deploy.sh" switch "$sha"
+# Resolve this script's installed bundle once. It remains in place across release
+# switches, and the shared lock covers the hold check, build and activation.
+DEPLOY_LOCAL=1 DEPLOY_SITE=stable DEPLOY_DIR="$site_dir" bash "$script_dir/deploy.sh" automatic "$sha"

@@ -264,13 +264,43 @@ activate() (
   echo "$app serves $rev. Previous: $old"
 )
 
-[[ -x "$bun" ]] || fail "Bun runtime is not executable: $bun"
 # Stable activation and the in-place fallback share a read-only lock on the
 # existing parent. The fallback can check PM2 and the checkout without writes.
 if [[ "$app" = md3.io ]]; then
   [[ -d "$site_dir" ]] || fail "checkout is missing or inaccessible: $live"
+  # The installed guard holds fd 7 while it calls an older release's deploy
+  # scripts. New manual operations take the same outer lock before touching a hold.
+  guard_lock="$site_dir/.md3io-stable-guard.lock"
+  [[ ! -L "$guard_lock" ]] || fail 'stable guard lock must not be a symlink.'
+  if [[ "${MD3_STABLE_GUARD_LOCKED:-}" != 1 ]]; then
+    exec 7<>"$guard_lock"
+    flock -x 7
+  fi
+  stable_lock="$site_dir/.md3io-stable-deploy.lock"
+  [[ ! -L "$stable_lock" ]] || fail 'stable deploy lock must not be a symlink.'
+  exec 8<>"$stable_lock"
+  flock -x 8
   exec 9<"$site_dir"
   flock -x 9
+  if [[ "$mode" = release-hold ]]; then release_stable_hold; exit 0; fi
+  if [[ "$mode" != rollback && "$mode" != prebuild ]]; then
+    held=0
+    judgment=$(check_stable_hold "$sha" "$mode") || held=$?
+    stable_hold_snapshot=
+    case "$held" in
+      0) ;;
+      20) stable_hold_snapshot=$judgment ;;
+      10)
+        if [[ "$mode" = automatic ]]; then printf '%s\n' "$judgment"; exit 0; fi
+        exit 1 ;;
+      *) exit 1 ;;
+    esac
+    if [[ "$mode" = automatic && -d "$live" && "$(git -C "$live" rev-parse --verify HEAD 2>/dev/null || true)" = "$sha" ]]; then
+      if [[ "${MD3_STABLE_GUARD_LOCKED:-}" != 1 ]]; then complete_stable_hold "$sha" "$stable_hold_snapshot"; fi
+      echo "current: md3.io main $sha"
+      exit 0
+    fi
+  fi
   if [[ "$mode" = legacy && ! -L "$live" ]]; then
     legacy_deploy
   fi
@@ -282,6 +312,7 @@ elif [[ "$mode" != prebuild ]]; then
   exec 8<>"$preview_lock"
   flock -x 8
 fi
+[[ -x "$bun" ]] || fail "Bun runtime is not executable: $bun"
 [[ ! -L "$releases" ]] || fail 'release directory must not be a symlink.'
 mkdir -p -- "$releases"
 if [[ "$app" = md3.io-next ]]; then
@@ -290,12 +321,17 @@ if [[ "$app" = md3.io-next ]]; then
   flock -x 9
 fi
 case "$mode" in
+  automatic) prebuild "$sha"; activate "$sha" switch ;;
   prebuild) prebuild "$sha" ;;
   switch) activate "$sha" switch ;;
   rollback)
     [[ -f "$releases/PREVIOUS" && ! -L "$releases/PREVIOUS" ]] || fail 'no previous release is recorded.'
     previous=$(cat "$releases/PREVIOUS")
     valid_sha "$previous" || fail 'invalid previous release.'
+    if [[ "$app" = md3.io ]]; then
+      ready "$previous" rollback || fail 'previous release is not ready.'
+      write_stable_hold
+    fi
     activate "$previous" rollback
     ;;
   legacy)
@@ -304,3 +340,6 @@ case "$mode" in
     activate "$sha" switch
     ;;
 esac
+if [[ "$app" = md3.io && "$mode" = automatic && "${MD3_STABLE_GUARD_LOCKED:-}" != 1 ]]; then
+  complete_stable_hold "$sha" "$stable_hold_snapshot"
+fi

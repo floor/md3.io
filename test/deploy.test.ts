@@ -1,8 +1,8 @@
 import { spawnSync } from 'node:child_process';
-import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, readlinkSync, rmdirSync, symlinkSync, utimesSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, readlinkSync, rmdirSync, symlinkSync, utimesSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, test } from 'bun:test';
-import { createDeployFixture, readStubLog, revision, runRemote, trashFixture, type DeployOptions } from './deploy-harness';
+import { createDeployFixture, installGuardFixture, installLiveDeployFixture, pinMaterial, readStubLog, revision, runGuard, runRemote, trashFixture, type DeployOptions } from './deploy-harness';
 
 describe('deploy script', () => {
   const slow = (name: string, fn: () => void) => test(name, fn, 20_000);
@@ -205,6 +205,323 @@ describe('deploy script', () => {
       expect(log.match(/^pm2 reload /gm) ?? []).toHaveLength(options.failBuild || options.loseDaemon || options.changeDaemonBeforeRecheck ? 0 : 1);
       if (options.changeDaemon || options.changeDaemonBeforeRecheck) expect(result.stderr).toContain('pm2-admin daemon changed during deploy');
       if (options.changeDaemonBeforeRecheck) expect(log.match(/^pm2 pid md3.io$/gm)).toHaveLength(1);
+    } finally { trashFixture(fixture); }
+  });
+});
+
+describe('stable rollback holds', () => {
+  const holdOf = (dir: string) => join(dir, '.md3io-stable-deploy.hold');
+  for (const entry of ['hourly', 'webhook', 'direct'] as const) {
+    for (const modern of entry === 'direct' ? [true] : [false, true]) {
+      test(`${entry}, ${modern ? 'new' : 'old'} release: preserve a satisfied hold through failures and retry`, () => {
+        const fixture = createDeployFixture();
+        try {
+          installLiveDeployFixture(fixture, modern);
+          const good = pinMaterial(fixture, '3.23.12');
+          const hold = `rollback 2026-12-27T00:00:00Z; from ${fixture.siteOrigin}; keep this exact decision\nuntil material 3.23.12\n`;
+          const expected = join(fixture.root, 'expected-hold');
+          writeFileSync(expected, hold); writeFileSync(holdOf(fixture.dir), hold);
+          const original = readlinkSync(fixture.site);
+          const failedBuild = runGuard(fixture, entry, good, { DEPLOY_FAIL_BUILD: '1', DEPLOY_EXPECT_HOLD: expected });
+          expect(failedBuild.status).not.toBe(0);
+          expect(readlinkSync(fixture.site)).toBe(original);
+          expect(revision(fixture.site)).toBe(fixture.siteLocal);
+          expect(readFileSync(holdOf(fixture.dir), 'utf8')).toBe(hold);
+
+          const failedActivation = runGuard(fixture, entry, good, { DEPLOY_BAD_RELEASE: good, DEPLOY_EXPECT_HOLD: expected });
+          expect(failedActivation.status).not.toBe(0);
+          expect(failedActivation.stderr).toContain(`Restoring ${fixture.siteLocal}`);
+          expect(readlinkSync(fixture.site)).toBe(original);
+          expect(revision(fixture.site)).toBe(fixture.siteLocal);
+          expect(readFileSync(holdOf(fixture.dir), 'utf8')).toBe(hold);
+
+          const lower = pinMaterial(fixture, '3.23.9');
+          writeFileSync(fixture.stubLog, '');
+          const held = runGuard(fixture, entry, lower);
+          expect(held.status).toBe(0);
+          expect(held.stdout).toStartWith('held: ');
+          expect(readStubLog(fixture)).not.toContain('bun install');
+          expect(readStubLog(fixture)).not.toContain('pm2 ');
+          expect(readFileSync(holdOf(fixture.dir), 'utf8')).toBe(hold);
+          expect(readlinkSync(fixture.site)).toBe(original);
+
+          const next = pinMaterial(fixture, '3.23.13');
+          // The runtime and health stubs compare the hold against this snapshot
+          // during build, reload and both health URLs, before completion clears it.
+          const success = runGuard(fixture, entry, next, { DEPLOY_EXPECT_HOLD: expected });
+          expect(success.stderr).toBe('');
+          expect(success.status).toBe(0);
+          expect(revision(fixture.site)).toBe(next);
+          expect(existsSync(holdOf(fixture.dir))).toBe(false);
+        } finally { trashFixture(fixture); }
+      }, 60_000);
+
+      test(`${entry}, ${modern ? 'new' : 'old'} release: preserve an edited hold after successful activation`, () => {
+        const fixture = createDeployFixture();
+        try {
+          installLiveDeployFixture(fixture, modern);
+          const good = pinMaterial(fixture, '3.23.12');
+          writeFileSync(holdOf(fixture.dir), 'until material 3.23.12\n');
+          const result = runGuard(fixture, entry, good, { DEPLOY_EDIT_HOLD: '1' });
+          expect(result.stderr).toBe('');
+          expect(result.status).toBe(0);
+          expect(revision(fixture.site)).toBe(good);
+          expect(readFileSync(holdOf(fixture.dir), 'utf8')).toBe('new operator decision\n');
+          if (modern) {
+            // The candidate is already live: the direct automatic current check
+            // and the guarded current check must also finish a satisfied hold.
+            writeFileSync(holdOf(fixture.dir), 'until material 3.23.12\n');
+            writeFileSync(fixture.stubLog, '');
+            const current = runGuard(fixture, entry, good);
+            expect(current.status).toBe(0);
+            expect(existsSync(holdOf(fixture.dir))).toBe(false);
+            expect(readStubLog(fixture)).not.toContain('bun install');
+            expect(readStubLog(fixture)).not.toContain('pm2 reload');
+          }
+        } finally { trashFixture(fixture); }
+      }, 20_000);
+    }
+  }
+
+  test('a successful no-op without the candidate live cannot clear a satisfied hold', () => {
+    const fixture = createDeployFixture();
+    try {
+      installGuardFixture(fixture);
+      const good = pinMaterial(fixture, '3.23.12');
+      const hold = 'until material 3.23.12\n';
+      writeFileSync(holdOf(fixture.dir), hold);
+      const result = runGuard(fixture, 'webhook', good, { GUARD_SKIP_DEPLOY: '1' });
+      expect(result.status).toBe(0);
+      expect(revision(fixture.site)).toBe(fixture.siteLocal);
+      expect(readFileSync(holdOf(fixture.dir), 'utf8')).toBe(hold);
+    } finally { trashFixture(fixture); }
+  });
+
+  for (const entry of ['hourly', 'webhook'] as const) {
+    test(`${entry}: an older release cannot bypass an indefinite hold`, () => {
+      const fixture = createDeployFixture();
+      try {
+        installGuardFixture(fixture);
+        const preview = join(fixture.dir, 'md3.io-next/scripts');
+        mkdirSync(preview, { recursive: true });
+        writeFileSync(join(preview, 'preview-next.sh'), '#!/bin/sh\nprintf "preview pass\\n" >> "$DEPLOY_STUB_LOG"\n');
+        writeFileSync(holdOf(fixture.dir), 'rollback for a bad release\n');
+        // The live deploy script deliberately has no hold check; installed copies
+        // differ too, but a hold must emit only its one line, successfully.
+        writeFileSync(join(fixture.site, 'scripts/deploy-stable-guard.sh'), 'old release\n');
+        const result = runGuard(fixture, entry);
+        expect(result).toEqual({ status: 0, stdout: `held: rollback for a bad release; main ${fixture.siteOrigin} not deployed\n`, stderr: '' });
+        expect(readStubLog(fixture)).not.toContain('prebuild ');
+        expect(readStubLog(fixture)).not.toContain('switch ');
+        expect(readStubLog(fixture).includes('preview pass')).toBe(entry === 'hourly');
+        expect(revision(fixture.site)).toBe(fixture.siteLocal);
+        expect(existsSync(join(fixture.dir, 'deployed'))).toBe(false);
+      } finally { trashFixture(fixture); }
+    });
+
+    for (const version of ['3.23.9', '3.23.11', '3.23.12', '3.24.0', '4.0.0', '^3.23.12', '3.23.12-rc.1']) {
+      test(`${entry}: until material 3.23.12 with pin ${version}`, () => {
+        const fixture = createDeployFixture();
+        try {
+          installGuardFixture(fixture);
+          const sha = pinMaterial(fixture, version), allowed = ['3.23.12', '3.24.0', '4.0.0'].includes(version);
+          writeFileSync(holdOf(fixture.dir), 'until material 3.23.12\n');
+          const result = runGuard(fixture, entry, sha);
+          expect(result.status).toBe(0);
+          expect(result.stderr).toBe('');
+          expect(existsSync(holdOf(fixture.dir))).toBe(!allowed);
+          if (allowed) {
+            expect(readStubLog(fixture)).toContain(`prebuild ${sha}\nswitch ${sha}`);
+            expect(result.stdout).toBe('');
+          } else {
+            expect(result.stdout).toBe(`held: until material 3.23.12; main ${sha} not deployed\n`);
+            expect(readStubLog(fixture)).not.toContain('prebuild ');
+          }
+        } finally { trashFixture(fixture); }
+      });
+    }
+
+    for (const problem of ['unreadable', 'malformed', 'directory', 'unknown candidate'] as const) {
+      test(`${entry}: ${problem} holds safely`, () => {
+        const fixture = createDeployFixture();
+        try {
+          installGuardFixture(fixture);
+          if (problem === 'directory') mkdirSync(holdOf(fixture.dir));
+          else {
+            writeFileSync(holdOf(fixture.dir), problem === 'malformed' ? 'until material 3.23.12\nunrecognized extra line\n' : 'until material 3.23.12\n');
+            if (problem === 'unreadable') chmodSync(holdOf(fixture.dir), 0);
+          }
+          const result = runGuard(fixture, entry);
+          expect(result.status).toBe(0);
+          expect(result.stdout.trim().split('\n')).toHaveLength(1);
+          expect(result.stdout).toStartWith('held: ');
+          expect(result.stderr).toBe('');
+          expect(readStubLog(fixture)).not.toContain('prebuild ');
+          expect(existsSync(holdOf(fixture.dir))).toBe(true);
+        } finally { trashFixture(fixture); }
+      });
+    }
+
+    test(`${entry}: a hold symlink is refused without touching its target`, () => {
+      const fixture = createDeployFixture();
+      try {
+        installGuardFixture(fixture);
+        const target = join(fixture.root, 'hold-target');
+        writeFileSync(target, 'preserve\n');
+        symlinkSync(target, holdOf(fixture.dir));
+        const result = runGuard(fixture, entry);
+        expect(result.status).toBe(1);
+        expect(result.stderr).toContain('hold must not be a symlink');
+        expect(readFileSync(target, 'utf8')).toBe('preserve\n');
+        expect(readStubLog(fixture)).not.toContain('prebuild ');
+      } finally { trashFixture(fixture); }
+    });
+
+    test(`${entry}: stale installation is reported after success and again on a current-release no-op`, () => {
+      const fixture = createDeployFixture();
+      try {
+        installGuardFixture(fixture);
+        writeFileSync(join(fixture.site, 'scripts/webhook-listener.ts'), 'updated listener\n');
+        const deployed = runGuard(fixture, entry);
+        expect(deployed.status).toBe(1);
+        expect(deployed.stdout).toContain('webhook install out of date, run ');
+        expect(readFileSync(join(fixture.dir, 'deployed'), 'utf8')).toBe(fixture.siteOrigin);
+        // The next pass sees the same release; it must still signal stale files.
+        writeFileSync(join(fixture.site, 'scripts/deploy-stable.sh'), '#!/bin/sh\nexit 0\n');
+        writeFileSync(fixture.stubLog, '');
+        const current = runGuard(fixture, entry);
+        expect(current.status).toBe(1);
+        expect(current.stdout).toContain('webhook install out of date, run ');
+        expect(readStubLog(fixture)).not.toContain('prebuild ');
+      } finally { trashFixture(fixture); }
+    });
+  }
+
+  test('manual deploys refuse a hold and name release-hold; release-hold removes it', () => {
+    const fixture = createDeployFixture();
+    try {
+      writeFileSync(holdOf(fixture.dir), 'until material 3.23.12\n');
+      for (const args of [[], ['switch', fixture.siteOrigin]]) {
+        const result = runRemote(fixture, { args });
+        expect(result.status).toBe(1);
+        expect(result.stderr).toContain('run deploy.sh release-hold first');
+        expect(readStubLog(fixture)).not.toContain('bun install');
+        expect(revision(fixture.site)).toBe(fixture.siteLocal);
+      }
+      const released = runRemote(fixture, { args: ['release-hold'] });
+      expect(released.status).toBe(0);
+      expect(existsSync(holdOf(fixture.dir))).toBe(false);
+      const deploy = runRemote(fixture);
+      expect(deploy.status).toBe(0);
+      expect(revision(fixture.site)).toBe(fixture.siteOrigin);
+    } finally { trashFixture(fixture); }
+  }, 30_000);
+
+  test('a held prebuild completes without moving the live link or changing the hold', () => {
+    const fixture = createDeployFixture();
+    try {
+      const active = join(fixture.root, 'active');
+      expect(spawnSync('mv', [fixture.site, active]).status).toBe(0);
+      symlinkSync(active, fixture.site);
+      const hold = 'until material 3.23.12\n';
+      writeFileSync(holdOf(fixture.dir), hold);
+      const result = runRemote(fixture, { args: ['prebuild', fixture.siteOrigin], exerciseRelease: true });
+      expect(result.status).toBe(0);
+      expect(result.stderr).toBe('');
+      expect(result.stdout).toContain(`Pre-built: ${fixture.siteOrigin}`);
+      expect(readlinkSync(fixture.site)).toBe(active);
+      expect(revision(fixture.site)).toBe(fixture.siteLocal);
+      expect(readFileSync(holdOf(fixture.dir), 'utf8')).toBe(hold);
+      expect(readStubLog(fixture)).not.toContain('pm2 ');
+    } finally { trashFixture(fixture); }
+  });
+
+  test('a stale webhook SHA cannot clear a hold for a different main tip', () => {
+    const fixture = createDeployFixture();
+    try {
+      installGuardFixture(fixture);
+      const stale = pinMaterial(fixture, '3.23.12');
+      pinMaterial(fixture, '3.23.9');
+      writeFileSync(holdOf(fixture.dir), 'until material 3.23.12\n');
+      const result = runGuard(fixture, 'webhook', stale);
+      expect(result.status).toBe(0);
+      expect(result.stdout).toStartWith('held: ');
+      expect(existsSync(holdOf(fixture.dir))).toBe(true);
+      expect(readStubLog(fixture)).not.toContain('prebuild ');
+    } finally { trashFixture(fixture); }
+  });
+
+  test('release-hold refuses a symlink without deleting it or changing its target', () => {
+    const fixture = createDeployFixture();
+    try {
+      const target = join(fixture.root, 'hold-target');
+      writeFileSync(target, 'preserve\n');
+      symlinkSync(target, holdOf(fixture.dir));
+      const result = runRemote(fixture, { args: ['release-hold'] });
+      expect(result.status).toBe(1);
+      expect(result.stderr).toContain('hold must not be a symlink');
+      expect(lstatSync(holdOf(fixture.dir)).isSymbolicLink()).toBe(true);
+      expect(readFileSync(target, 'utf8')).toBe('preserve\n');
+    } finally { trashFixture(fixture); }
+  });
+
+  test('rollback records time, release left and reason before activation, surviving an old release', () => {
+    const fixture = createDeployFixture();
+    try {
+      const releases = join(fixture.dir, 'md3.io-releases');
+      mkdirSync(releases);
+      const old = join(releases, fixture.siteLocal), active = join(releases, fixture.siteOrigin);
+      for (const sha of [fixture.siteLocal, fixture.siteOrigin]) {
+        const release = join(releases, sha);
+        expect(spawnSync('git', ['clone', '-q', fixture.site, release]).status).toBe(0);
+        expect(spawnSync('git', ['-C', release, 'reset', '-q', '--hard', sha]).status).toBe(0);
+        mkdirSync(join(release, 'dist')); mkdirSync(join(release, 'node_modules'));
+        writeFileSync(join(releases, `.${sha}.ready`), 'built\n');
+      }
+      // Move the bootstrap checkout aside; activation below exercises the regular
+      // symlink switch on every platform, without Linux's first-switch exchange.
+      expect(spawnSync('mv', [fixture.site, join(fixture.root, 'bootstrap')]).status).toBe(0);
+      symlinkSync(active, fixture.site);
+      writeFileSync(join(releases, 'PREVIOUS'), `${fixture.siteLocal}\n`);
+      const reason = `bad cards; don't deploy $(touch ${join(fixture.root, 'injected')})`;
+      const result = runRemote(fixture, { args: ['rollback', reason, '--until-material', '3.23.12'], exerciseRelease: true });
+      expect(result.stderr).toBe('');
+      expect(result.status).toBe(0);
+      expect(readlinkSync(fixture.site)).toBe(old);
+      const hold = readFileSync(holdOf(fixture.dir), 'utf8');
+      expect(hold).toMatch(/^rollback \d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ; from [0-9a-f]{40}; /);
+      expect(hold).toContain(`from ${fixture.siteOrigin}; ${reason}\nuntil material 3.23.12\n`);
+      expect(existsSync(join(fixture.root, 'injected'))).toBe(false);
+      // Install an outside guard after rollback; the old live tree has no new code.
+      installGuardFixture(fixture);
+      const held = runGuard(fixture, 'webhook');
+      expect(held.status).toBe(0);
+      expect(held.stdout).toStartWith(`held: ${hold.split('\n')[0]}`);
+    } finally { trashFixture(fixture); }
+  }, 20_000);
+
+  test('next ignores the stable hold and still follows its existing release path', () => {
+    const fixture = createDeployFixture();
+    try {
+      writeFileSync(holdOf(fixture.dir), 'stable is held\n');
+      const result = runRemote(fixture, { args: ['prebuild', fixture.siteOrigin], site: 'next', exerciseRelease: true });
+      expect(result.status).toBe(0);
+      expect(result.stdout).toContain(`Pre-built: ${fixture.siteOrigin}`);
+      expect(readFileSync(holdOf(fixture.dir), 'utf8')).toBe('stable is held\n');
+    } finally { trashFixture(fixture); }
+  });
+
+  test('one-command installation is independent of cwd and replaces the outside pointer', () => {
+    const fixture = createDeployFixture();
+    try {
+      const script = join(import.meta.dir, '../scripts/install-webhook.sh');
+      const run = () => spawnSync('bash', [script], { cwd: fixture.root, encoding: 'utf8', env: { ...process.env, DEPLOY_DIR: fixture.dir } });
+      expect(run().status).toBe(0);
+      const current = join(fixture.dir, 'md3io-webhook/current'), before = readlinkSync(current);
+      expect(readFileSync(join(current, 'scripts/deploy-stable-guard.sh'), 'utf8')).toBe(readFileSync(join(import.meta.dir, '../scripts/deploy-stable-guard.sh'), 'utf8'));
+      expect(run().status).toBe(0);
+      expect(readlinkSync(current)).not.toBe(before);
+      expect(existsSync(before)).toBe(true);
     } finally { trashFixture(fixture); }
   });
 });
