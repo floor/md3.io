@@ -13,11 +13,12 @@ import { componentSlugs, components } from '../src/shared/components';
 import { isHiddenComponent } from '../src/shared/visibility';
 // The checks see the published site: a component not published yet (scaffold) has no card there.
 // The scaffold's card too: its page is in Core (the owner, 2026-12-22), and its card links there.
-const publishedSlugs = [...componentSlugs.filter(slug => !isHiddenComponent(slug)), 'scaffold' as const];
-const cardHref = (slug: string) => slug === 'scaffold' ? '/core/layout/scaffold/' : `/components/${slug}/`;
+const publishedSlugs = componentSlugs.filter(slug => !isHiddenComponent(slug));
+const cardHref = (slug: string) => `/components/${slug}/`;
 import { addonSlugs, addons, isListedAddon, playgroundHref, upcomingAddons } from '../src/shared/addons';
 import { baseline, themeTokens } from '../src/server/tokens';
 import { playgroundPublic } from '../src/shared/visibility';
+import { switchMode } from './panel-driver';
 
 const server = process.env.BASE_URL ? null : Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: (await import('../server')).handleRequest });
 const base = (process.env.BASE_URL ?? server!.url.href).replace(/\/$/, '');
@@ -33,7 +34,7 @@ const sections = [
   { name: 'Loading & progress', slugs: ['loading-indicator', 'progress'] },
   { name: 'Navigation', slugs: ['navigation-bar', 'navigation-drawer', 'navigation-rail'] },
   { name: 'Sheets', slugs: ['bottom-sheet', 'side-sheet'] },
-  { name: 'All other components', slugs: ['app-bar', 'badge', 'card', 'carousel', 'checkbox', 'chips', 'dialog', 'divider', 'list', 'menu', 'radios', 'scaffold', 'scroll-fields', 'search', 'select', 'slider', 'snackbar', 'switch', 'tabs', 'text-field', 'toolbar', 'tooltip'] },
+  { name: 'All other components', slugs: ['app-bar', 'badge', 'card', 'carousel', 'checkbox', 'chips', 'dialog', 'divider', 'list', 'menu', 'radios', 'scroll-fields', 'search', 'select', 'slider', 'snackbar', 'switch', 'tabs', 'text-field', 'toolbar', 'tooltip'] },
 ] as const;
 const catalogOrder = sections.flatMap(section => [...section.slugs]);
 const families = sections.slice(0, -1);
@@ -433,7 +434,7 @@ try {
   const filled = () => page.locator('.catalog-visual--button m-button:not([variant])').first().evaluate(element => getComputedStyle(element.shadowRoot!.querySelector('button')!).backgroundColor);
   const rgb = (hex: string) => `rgb(${hex.slice(1).match(/../g)!.map(part => parseInt(part, 16)).join(', ')})`;
   const setMode = async (mode: 'light' | 'dark') => {
-    if (await page.locator('html').getAttribute('data-theme-mode') !== mode) await page.locator('#theme-toggle').click();
+    if (await page.locator('html').getAttribute('data-theme-mode') !== mode) await switchMode(page, page.locator('#theme-toggle'));
     // The button's colour transitions to the new mode.
     await page.locator('.catalog-visual--button m-button').first().evaluate(element => Promise.all(element.shadowRoot!.getAnimations().map(animation => animation.finished.catch(() => undefined))));
   };

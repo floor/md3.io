@@ -1,6 +1,7 @@
 // The search card: <m-search>, and the apps of the Overview's figures (src/server/search-screens.ts).
 import 'material/elements/css/search';
 import { defineSearch } from 'material/elements';
+import { sizeClass } from '../../shared/device-stage';
 
 // A search in a phone's frame opens its view in the phone, not over the page (the owner, 2026-12-10, an exception:
 // material always opens it in the top layer, modal when fullscreen, a popover when docked). The view opens as a plain
@@ -68,6 +69,15 @@ const searchList = (app: HTMLElement, signal: AbortSignal) => {
   }
 };
 
+// The view fills a phone and is docked on a tablet, as material's does in a window of that size: here the window is the
+// device, whose width the reader changes.
+const adapt = (app: HTMLElement): (() => void) => {
+  const search = app.querySelector('m-search')!;
+  const observer = new ResizeObserver(() => search.setAttribute('view-mode', sizeClass(app.offsetWidth) === 'Compact' ? 'fullscreen' : 'docked'));
+  observer.observe(app);
+  return () => observer.disconnect();
+};
+
 export const define = (visual?: Element): void | (() => void) => {
   defineSearch();
   // A figure's scene may hold a list and a divider, in material's scaffold.
@@ -77,12 +87,13 @@ export const define = (visual?: Element): void | (() => void) => {
   const app = visual?.querySelector<HTMLElement>('.property-search-frame');
   if (!visual || !app) return;
   const stop = new AbortController();
-  let confined: (() => void) | void;
+  let confined: (() => void) | void, adapted: (() => void) | undefined;
   // Once the search has built its view.
   void customElements.whenDefined('m-search').then(() => requestAnimationFrame(() => requestAnimationFrame(() => {
     if (stop.signal.aborted) return;
     confined = inPhone(visual);
+    if (app.matches('[data-search-adaptive]')) adapted = adapt(app);
     searchList(app, stop.signal);
   })));
-  return () => { stop.abort(); confined?.(); };
+  return () => { stop.abort(); confined?.(); adapted?.(); };
 };

@@ -65,7 +65,7 @@ export const withControls = (config: ResolvedPlaygroundConfig) => <T extends Par
   const destroys: (() => void)[] = [];
   for (const item of spec.items) {
     // The corner's other buttons' make: standard, the block's button size, shown while the pointer is over the block.
-    const button = createIconButton({ icon: config.icons[item.icon] ?? '', ariaLabel: item.label, variant: 'standard', size: config.buttonSize, class: `${C.TOOL} ${C.CONTROL} ${C.REVEAL}` });
+    const button = createIconButton({ icon: config.icons[item.icon] ?? '', ariaLabel: item.label, variant: 'standard', size: config.menuButtonSize, class: `${C.TOOL} ${C.CONTROL} ${C.REVEAL}` });
     buttons.push(button.element);
     if (item.kind === 'seed') {
       const shuffle = () => set({ [item.attribute ?? 'data-seed']: newSeed() });

@@ -32,6 +32,8 @@ try {
       return roots.every(root => [...root.querySelectorAll('link[rel="stylesheet"]')].every(link => (link as HTMLLinkElement).sheet));
     }, undefined, { timeout: 15000 });
     await page.evaluate(() => document.fonts.ready);
+    // One in a closed part (the alert's date) has no size: the part is opened, and it is held to the same.
+    await page.evaluate((name: string) => { for (const element of document.querySelectorAll(name)) for (let part = element.closest<HTMLElement>('[hidden]'); part; part = part.parentElement!.closest<HTMLElement>('[hidden]')) part.hidden = false; }, tag);
     const measure = () => page.evaluate((name: string) => [...document.querySelectorAll(name)].map(element => {
       const box = element.getBoundingClientRect();
       const selected = element.shadowRoot?.querySelector('[part="item"][data-selected] [part="label"]');

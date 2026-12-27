@@ -1,4 +1,4 @@
-// The messaging apps of the list and the badge pages (src/server/chat-screens.ts): a chat pressed opens, is read and can be
+// The messaging apps of the badge page (src/server/chat-screens.ts): a chat pressed opens, is read and can be
 // answered. Its badge goes once it is read, and the bar's badge is what is left: a count, or a dot for the groups.
 type Field = HTMLElement & { value: string };
 

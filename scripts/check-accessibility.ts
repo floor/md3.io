@@ -92,7 +92,12 @@ try {
           await part(reach.from).focus();
           if (!(await hasFocus(part(reach.from)))) await walkTo(reach.from);
           if (!(await hasFocus(part(reach.from)))) throw new Error(`the probe's focus could not start on ${reach.from}: ${await focused(page)}`);
-          await press(reach.press);
+          // What the first key opens takes the focus a moment later (a menu after some 135 ms), and a key before that is
+          // lost: the next one waits until the focus has left, or half a second where it stays, as in a combobox.
+          for (const [index, name] of reach.press.entries()) {
+            await press([name]);
+            for (let waited = 0; index === 0 && reach.press.length > 1 && waited < 500 && await hasFocus(part(reach.from)); waited += 50) await page.waitForTimeout(50);
+          }
           await part(name).waitFor();
           await page.waitForTimeout(150);
         }
@@ -174,7 +179,12 @@ try {
           }
           if (check.focus) expect(await hasFocus(part(check.focus)), at(`${what}: the focus is on ${await focused(page)}, not ${check.focus}`));
           if (check.leaves) expect(!(await part(check.leaves).evaluate(element => element.contains(document.activeElement))), at(`${what}: the focus is still in ${check.leaves}: ${await focused(page)}`));
-          if (check.gone) expect(!(await part(check.gone).isVisible().catch(() => false)), at(`${what}: ${check.gone} is still there`));
+          if (check.gone) {
+            // What closes fades out first (search's list, some 165 ms after the key): half a second to be gone.
+            const there = () => part(check.gone!).isVisible().catch(() => false);
+            for (let waited = 0; waited < 500 && await there(); waited += 50) await page.waitForTimeout(50);
+            expect(!(await there()), at(`${what}: ${check.gone} is still there`));
+          }
           for (const state of check.states ?? []) await stateIs(state, what);
         }
       }

@@ -24,7 +24,7 @@ const raw = (tag: string, attributes: Record<string, string | number | boolean>,
   `<${tag}${Object.entries(attributes).filter(([, value]) => value !== false).map(([name, value]) => value === true ? ` ${name}` : ` ${name}="${escape(String(value))}"`).join('')}>${inner}</${tag}>`;
 const label = (step: string) => step.charAt(0).toUpperCase() + step.slice(1).replaceAll('-', ' ');
 /** A photo's local copy (scripts/build-photos.ts), or picsum's when the build has not made one. */
-const photo = (slot: string) => loadPhotoManifest()?.slots[slot]?.webp2 ?? `https://picsum.photos/id/${slot}`;
+const photo = (slot: string) => loadPhotoManifest()?.slots[slot]?.avif2 ?? `https://picsum.photos/id/${slot}`;
 /** A shape's own export in material/core/shapes (shapeCircle, shapeCookie4Sided…): importing it carries that shape alone. */
 export const shapeExport = (name: MaterialShapeName) => `shape${name.charAt(0).toUpperCase()}${name.slice(1)}`;
 const paths = Object.fromEntries(SHAPE_NAMES.map(name => [name, shapePath(name)])) as Record<MaterialShapeName, string>;

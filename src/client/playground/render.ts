@@ -136,7 +136,7 @@ export function renderPlayground(options: PlaygroundsOptions, value: PlaygroundV
       ` aria-pressed="false" data-playground-option="${escape(option.attribute)}" data-playground-target="m-${escape(options.slug)}"`)] as [PlaygroundCorner, string]),
   ];
   // Under the mode's: a stage's corner is a column (device-stage.css).
-  if (value.staged === 'settings') placed.push(['bottom-start', tool('settings', 'settings', 'Show the settings', ' aria-expanded="false"')]);
+  if (value.staged === 'settings') placed.push(['bottom-start', tool('settings', 'settings', 'Settings', ' aria-expanded="false"')]);
   // Each corner that holds a button, its buttons in order.
   const buttons = (['top-start', 'top-end', 'bottom-start', 'bottom-end'] as const)
     .map(at => [at, placed.filter(([placedAt]) => placedAt === at).map(([, html]) => html).join('')] as const)

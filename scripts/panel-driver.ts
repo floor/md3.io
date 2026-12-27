@@ -196,6 +196,14 @@ async function clickUntil(page: Page, act: () => Promise<void>, took: () => Prom
   if (!await took()) throw new Error(`panel-driver: the click on ${what} did not take`);
 }
 
+/** Presses a mode button and waits for the change, and for the fade that shows it (src/client/theme/in-step.ts).
+ *  `holder` carries the mode: the page's root, or a playground's block. */
+export async function switchMode(page: Page, button: Locator, holder: Locator = page.locator('html')): Promise<void> {
+  const before = await holder.getAttribute('data-theme-mode');
+  await clickUntil(page, () => button.click(), async () => await holder.getAttribute('data-theme-mode') !== before, 'the mode button');
+  await page.waitForFunction(() => !document.documentElement.hasAttribute('data-mode-fading'));
+}
+
 /** Sets the site's mode, light or dark (the header's moon): site, preview and panel together. */
 export async function chooseMode(page: Page, mode: 'light' | 'dark'): Promise<void> {
   if (await page.evaluate(() => document.documentElement.dataset.themeMode) === mode) return;

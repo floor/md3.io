@@ -14,7 +14,7 @@ import createTooltip from 'material/components/tooltip';
 import { observeSize } from 'material/core/breakpoints';
 import {
   KINDS, MODELS, SIZE_CLASSES, cameraFor, cameraView, deviceAttributes, deviceLabel, deviceOf, deviceSize, deviceSummary, isKind, isModel, keepInView, modelFor, modelsOf,
-  sizeClass, turns, zoomAround, type Device, type DeviceKind, type ModelId, type StageConfig, type View,
+  sizeClass, turns, viewStyle, zoomAround, type Device, type DeviceKind, type ModelId, type StageConfig, type View,
 } from '../../shared/device-stage';
 import { applyTheme } from '../theme/theme-sheets';
 
@@ -103,10 +103,11 @@ function mountStage(figure: HTMLElement): () => void {
     measured.on('change', size => { summary.textContent = deviceSummary(current, classes[size]); });
     undo.push(() => measured.destroy());
   }
-  const scale = figure.querySelector<HTMLButtonElement>('.device-stage__scale')!;
+  const scale = figure.querySelector<HTMLElement>('.device-stage__scale')!;
   listen(scale, 'click', () => zoomTo(1 / view.zoom));
-  // Extra small for a mouse, as the server drew them; small for a finger, which needs 48 px and finds 32 there.
-  const sized = [...(group ? [group] : []), ...(modelButton ? [modelButton] : []), ...(turn ? [turn] : []), ...figure.querySelectorAll<HTMLElement>('.device-stage__camera m-icon-button')];
+  // The buttons with a text: extra small for a mouse, as the server drew them; small for a finger, which needs 48 px and
+  // finds 32 there. The others are small, zoomed out for a mouse (device-stage.css).
+  const sized = [...(modelButton ? [modelButton] : []), scale];
   const coarse = matchMedia('(pointer: coarse)');
   const size = () => { for (const control of sized) control.setAttribute('size', coarse.matches ? 's' : 'xs'); };
   size();
@@ -121,7 +122,7 @@ function mountStage(figure: HTMLElement): () => void {
   }
 
   const apply = () => {
-    device.style.transform = `translate(${view.x}px, ${view.y}px) scale(${view.zoom})`;
+    Object.assign(device.style, viewStyle(view, !!config.overlays && !frame));
     scale.textContent = `${Math.round(view.zoom * 100)}%`;
     scale.setAttribute('aria-label', `Zoom ${Math.round(view.zoom * 100)}%: real size`);
   };

@@ -34,7 +34,8 @@ export const PLACE_ACTIONS = [['filled', 'schedule', 'Book'], ['tonal', 'nearMe'
 /** The sheet's content; the browser gives its photos their local files. */
 export const placeSheet = (place: Place, file = (url: string) => url) => `<p class="property-sheet__text property-place__rating">${symbols.star}<span>${ratingOf(place)}</span></p><p class="property-sheet__text">${hoursOf(place)}</p>`
   + `<div class="property-map__actions">${PLACE_ACTIONS.map(([variant, icon, text]) => m('button', { variant, icon: symbols[icon] }, text)).join('')}</div>`
-  + m('carousel', { class: 'property-place__photos', 'item-width': 160, padding: 24, 'corner-radius': 16, 'aria-label': `Photos of ${place.name}` },
+  // The width the server lays the photos out for: the phone's, edge to edge over the sheet's 24px.
+  + m('carousel', { class: 'property-place__photos', style: 'width: 427px; max-width: calc(100% + 48px)', 'item-width': 160, padding: 24, 'corner-radius': 16, 'aria-label': `Photos of ${place.name}` },
     place.photos.map(([id, alt]) => m('carousel-item', { src: file(`https://picsum.photos/id/${id}/320/240`), alt })).join(''))
   + `<p class="property-sheet__text">${place.about}</p>`
   + m('list', { 'aria-label': 'Details', selection: 'none', class: 'property-sheet-list property-place__details' }, detailsOf(place).map(([headline, supporting, icon]) => m('list-item', { headline, 'supporting-text': supporting, 'leading-icon': symbols[icon] })).join(''));

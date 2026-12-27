@@ -1,4 +1,4 @@
-// The messaging apps of the list and the badge pages in a device stage: a chat pressed opens over the app, where it is
+// The messaging apps of the badge page in a device stage: a chat pressed opens over the app, where it is
 // answered; read, its badge goes, and the bar's count with it (src/client/catalog/chat-app.ts).
 import { m } from '../shared/markup';
 import { appBar, appScreen } from './app-screen';
@@ -6,9 +6,6 @@ import { appBar, appScreen } from './app-screen';
 const conversation = `<div class="property-saved property-app--scaffold" data-chat hidden>${appScreen({ top: appBar('', ['arrowBack', 'Back to the chats', { 'data-chat-back': true }], [['send', 'Send', { 'data-chat-send': true }]]),
   main: '<div class="property-chat" role="log" aria-label="Messages" data-chat-log></div>', bottom: `<div class="property-chat__answer">${m('text-field', { variant: 'outlined', label: 'Message', 'data-chat-answer': true })}</div>` })}</div>`;
 const app = (screen: string, name = '') => `<div class="property-app property-app--scaffold${name}" data-playground-set data-chat-app data-places>${screen}${conversation}</div>`;
-
-/** A list of chats, the page's own list. */
-export const chatsApp = (list: string) => app(appScreen({ top: appBar('Messages', ['menu', 'Open navigation'], [['search', 'Search']]), main: list }));
 
 /** Who, what they said, when, and how many are unread. */
 export type Chat = readonly [string, string, string, number?];

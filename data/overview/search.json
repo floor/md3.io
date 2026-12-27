@@ -46,7 +46,8 @@
       "trailingIcon": "mic",
       "trailingLabel": "Search by voice",
       "fullWidth": true,
-      "viewMode": "docked"
+      "viewMode": "fullscreen",
+      "adaptive": true
     },
     "stage": {
       "devices": [

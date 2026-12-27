@@ -6,8 +6,8 @@ import { $, buttonOf, paneOf, pressed, rowOf } from './app-rows';
 
 interface App {
   scene: HTMLElement; signal: AbortSignal;
-  /** Runs `then` after a time; the last asked for takes the place of the one before. */
-  after: (time: number, then: () => void) => void;
+  /** Runs `then` after a time, and once the photos of `shows` can be drawn; the last asked for takes the place of the one before. */
+  after: (time: number, then: () => void, shows?: Element) => void;
   /** Stops what was to come. */
   halt: () => void;
   /** Starts over after a rest, unless the visitor has taken over. */
@@ -17,6 +17,8 @@ interface App {
 }
 type Progress = HTMLElement & { value: number };
 
+/** The photos of a part, ready to be drawn: they come in whole. One that does not come does not hold the others for long. */
+const drawn = (part: Element) => Promise.race([new Promise(done => setTimeout(done, 4000)), Promise.all([...part.querySelectorAll('img')].map(image => { image.loading = 'eager'; return image.decode().catch(() => {}); }))]);
 /** Shows the parts of one state. */
 const show = (scene: HTMLElement, state: string) => { for (const part of scene.querySelectorAll<HTMLElement>('[data-state]')) part.hidden = part.dataset.state !== state; };
 const text = (element: Element, value: string) => { if (element.textContent !== value) element.textContent = value; };
@@ -65,12 +67,13 @@ const albums = ({ scene, signal, after, again }: App) => {
     for (const album of names) album.hidden = true;
     $(scene, 'm-app-bar').setAttribute('headline', name);
     show(scene, 'wait');
+    const opened = names.find(album => album.dataset.album === name)!;
     after(2600, () => {
       show(scene, 'done');
       for (const album of names) album.hidden = album.dataset.album !== name;
       const next = names[(names.findIndex(album => album.dataset.album === name) + 1) % names.length]!.dataset.album!;
       again(3200, () => { rail.value = next; open(next); });
-    });
+    }, opened);
   };
   rail.addEventListener('change', event => open((event as CustomEvent<{ value: string }>).detail.value), { signal });
   return () => open(rail.value || names[0]!.dataset.album!);
@@ -191,7 +194,7 @@ const episodes = ({ scene, signal, on }: App) => {
 
 const article = (app: App) => {
   const { scene, after, again, on } = app, progress = $<Progress>(scene, 'm-progress'), page = $(scene, '[data-page]'), edge = $(scene, '.property-wait__edge');
-  const load = transfer(app, progress, { step: () => 4 + Math.random() * 12, moved: () => {}, done: () => { edge.hidden = true; page.hidden = false; again(4200, start); } });
+  const load = transfer(app, progress, { step: () => 4 + Math.random() * 12, moved: () => {}, done: () => after(0, () => { edge.hidden = true; page.hidden = false; again(4200, start); }, page) });
   // First only that it loads; then, once its size is known, how far it is.
   const start = () => {
     page.hidden = true;
@@ -217,7 +220,14 @@ export const runWaitApp = (visual?: Element): void | (() => void) => {
   if (scene.querySelector('m-navigation-rail')) void import('./navigation-rail').then(rail => rail.define(scene));
   const stop = new AbortController(), { signal } = stop;
   let timer = 0, own = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const halt = () => clearTimeout(timer), after = (time: number, then: () => void) => { halt(); timer = window.setTimeout(then, time); };
+  const halt = () => { clearTimeout(timer); timer = 0; };
+  const after: App['after'] = (time, then, shows) => {
+    halt();
+    const ready = shows && drawn(shows), mine = timer = window.setTimeout(() => {
+      if (ready) void ready.then(() => { if (timer === mine) then(); });
+      else then();
+    }, time);
+  };
   signal.addEventListener('abort', halt);
   scene.addEventListener('click', () => { own = true; }, { signal, capture: true });
   const start = APPS[scene.dataset.waitApp!]!({ scene, signal, after, halt, again: (time, then) => { if (!own) after(time, () => { if (!own) then(); }); },

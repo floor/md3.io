@@ -17,10 +17,11 @@ export const SEARCH_APPS = {
   recipes: { name: 'Recipes', none: 'No recipes found', recent: ['Strawberry', 'Lemon', 'Soup'], rows: RECIPES.map(([headline, text, time, id]) => m('list-item', { headline, 'supporting-text': text, 'trailing-text': time, 'leading-image': `https://picsum.photos/id/${id}/112/112` })) },
 };
 
-/** The app with its search over its list. `opened`: the page shows the search's view open, without taking the focus. */
-export const searchApp = (app: keyof typeof SEARCH_APPS, search: string, { divided = false, opened = false }) => {
+/** The app with its search over its list. `opened`: the page shows the search's view open, without taking the focus.
+ *  `adaptive`: the view fills a compact screen, and is docked under the bar on a larger one. */
+export const searchApp = (app: keyof typeof SEARCH_APPS, search: string, { divided = false, opened = false, adaptive = false }) => {
   const { name, none, rows } = SEARCH_APPS[app];
-  return `<div class="property-app property-app--scaffold property-search-frame${divided ? ' property-search-frame--divided' : ''}"${opened ? ' data-search-opened' : ''}>`
+  return `<div class="property-app property-app--scaffold property-search-frame${divided ? ' property-search-frame--divided' : ''}"${opened ? ' data-search-opened' : ''}${adaptive ? ' data-search-adaptive' : ''}>`
     + `${appScreen({ top: `<div slot="top" class="property-search-frame__scrim" aria-hidden="true"></div><div slot="top" class="property-search-frame__bar">${search.replace('<m-search', '<m-search data-playground-surface="attribute"')}${divided ? m('divider', {}) : ''}</div>`,
       main: `${m('list', { 'aria-label': name, selection: 'none' }, rows.join(''))}<p class="property-search-frame__none" data-search-none hidden>${symbols.search}${none}</p>` })}</div>`;
 };

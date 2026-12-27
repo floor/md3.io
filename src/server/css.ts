@@ -40,8 +40,9 @@ export const stylesheetBundles = {
   specs: [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'component-pages', 'scaffold-screens', 'mtrl:button', 'mtrl:icon-button', 'vlist', 'specs'],
   'material-panel': materialPanel,
   'addon-panel': [...materialPanel, 'mtrl:list', 'addons:styles'],
-  // With the device stage's sheet: a playground's figure can be a stage (src/client/playground/schema.ts, stage).
-  'component-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'component-pages', 'scaffold-screens', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'component:playground', 'mtrl:tooltip', 'device-stage'],
+  // With the device stage's sheet: a playground's figure can be a stage (src/client/playground/schema.ts, stage),
+  // its mode and settings in material's toolbar.
+  'component-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'component-pages', 'scaffold-screens', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'mtrl:toolbar', 'component:playground', 'mtrl:tooltip', 'device-stage'],
   // An add-on's Overview, Develop and Accessibility: a component tab's sheets, with the add-ons' own.
   'addon-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'component-pages', 'scaffold-screens', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'mtrl:list', 'component:playground', 'addons:styles', 'mtrl:tooltip'],
   // A component's specs matrix: the component pages' layout, with the matrix's sheet.

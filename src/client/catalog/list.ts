@@ -1,28 +1,23 @@
-// The list card: <m-list>. In the Overview's task list (src/server/component-properties.ts), each
-// task's trailing checkbox (material's <m-checkbox>, shown only: the row is the option a person
-// chooses, and its selection is what assistive technology reads) follows its selection: checked when done.
+// The list card: <m-list>. The Overview's task list (src/server/task-screens.ts) has a checkbox in each row; the tasks
+// done are counted here, under its title. The header's settings are in settings-app.ts.
 import 'material/elements/css/list';
-import { defineList } from 'material/elements';
-import { symbols } from '../../shared/icons';
-import { runChatApp } from './chat-app';
 import 'material/elements/css/checkbox';
-import { defineCheckbox } from 'material/elements';
-
-const checkboxes = (list: Element & { values?: string[] }): void => {
-  const done = new Set(list.values ?? []);
-  for (const item of list.querySelectorAll<HTMLElement>('m-list-item[value]')) {
-    const icon = done.has(item.getAttribute('value')!) ? symbols.checkBox : symbols.checkBoxOutlineBlank;
-    if (item.getAttribute('trailing-icon') !== icon) item.setAttribute('trailing-icon', icon);
-  }
-};
+import { defineCheckbox, defineList } from 'material/elements';
+import { runSettingsApp } from './settings-app';
 
 export const define = (visual?: Element): void | (() => void) => {
-  defineList();
   defineCheckbox();
-  if (visual?.matches('.catalog-visual--list') && visual.querySelector('[data-chat-app]')) return runChatApp(visual);
-  const list = visual?.querySelector<Element & { values?: string[] }>('.property-tasks m-list');
-  if (!list) return;
-  const update = () => checkboxes(list);
-  list.addEventListener('change', update);
-  return () => list.removeEventListener('change', update);
+  defineList();
+  if (visual?.querySelector('m-icon-button')) void import('./icon-button').then(scene => scene.define());
+  if (visual?.querySelector('m-switch')) void import('./switch').then(scene => scene.define());
+  if (visual?.matches('.catalog-visual--list') && visual.querySelector('[data-settings-app]')) return runSettingsApp(visual);
+  const tasks = visual?.querySelector('[data-tasks]'), list = tasks?.querySelector('m-list'), done = tasks?.querySelector('[data-tasks-done]');
+  if (!list || !done) return;
+  void import('./card').then(scene => scene.define());
+  const count = (event: Event) => {
+    const { values } = (event as CustomEvent<{ values?: string[] }>).detail ?? {};
+    if (values) done.textContent = `${values.length} of ${list.children.length} done`;
+  };
+  list.addEventListener('change', count);
+  return () => list.removeEventListener('change', count);
 };

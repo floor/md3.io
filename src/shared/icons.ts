@@ -12,6 +12,11 @@ import arrowBack from '../../icons/arrow_back.svg' with { type: 'text' };
 import arrowForward from '../../icons/arrow_forward.svg' with { type: 'text' };
 import bookmark from '../../icons/bookmark.svg' with { type: 'text' };
 import brush from '../../icons/brush.svg' with { type: 'text' };
+import batteryFull from '../../icons/battery_full.svg' with { type: 'text' };
+import bookmarkFill from '../../icons/bookmark-fill.svg' with { type: 'text' };
+import downloadDone from '../../icons/download_done.svg' with { type: 'text' };
+import storage from '../../icons/storage.svg' with { type: 'text' };
+import call from '../../icons/call.svg' with { type: 'text' };
 import callEnd from '../../icons/call_end.svg' with { type: 'text' };
 import check from '../../icons/check.svg' with { type: 'text' };
 import checkBox from '../../icons/check_box.svg' with { type: 'text' };
@@ -150,6 +155,8 @@ import skipNext from '../../icons/skip_next.svg' with { type: 'text' };
 import arrowUpward from '../../icons/arrow_upward.svg' with { type: 'text' };
 import arrowDownward from '../../icons/arrow_downward.svg' with { type: 'text' };
 import calendarToday from '../../icons/calendar_today.svg' with { type: 'text' };
+import calendarTodayFill from '../../icons/calendar_today-fill.svg' with { type: 'text' };
+import scheduleFill from '../../icons/schedule-fill.svg' with { type: 'text' };
 import chat from '../../icons/chat.svg' with { type: 'text' };
 import folderShared from '../../icons/folder_shared.svg' with { type: 'text' };
 import forest from '../../icons/forest.svg' with { type: 'text' };
@@ -244,6 +251,11 @@ export const symbols = {
   archive: trim(archive),
   arrowBack: trim(arrowBack),
   arrowForward: trim(arrowForward),
+  batteryFull: trim(batteryFull),
+  bookmarkFill: trim(bookmarkFill),
+  downloadDone: trim(downloadDone),
+  storage: trim(storage),
+  call: trim(call),
   callEnd: trim(callEnd),
   delete: trim(deleteIcon),
   formatColorFill: trim(formatColorFill),
@@ -321,6 +333,8 @@ export const symbols = {
   arrowUpward: trim(arrowUpward),
   arrowDownward: trim(arrowDownward),
   calendarToday: trim(calendarToday),
+  calendarTodayFill: trim(calendarTodayFill),
+  scheduleFill: trim(scheduleFill),
   chat: trim(chat),
   folderShared: trim(folderShared),
   forest: trim(forest),
@@ -421,6 +435,11 @@ const files: Record<keyof typeof symbols, string> = {
   archive: 'archive',
   arrowBack: 'arrow_back',
   arrowForward: 'arrow_forward',
+  batteryFull: 'battery_full',
+  bookmarkFill: 'bookmark-fill',
+  downloadDone: 'download_done',
+  storage: 'storage',
+  call: 'call',
   callEnd: 'call_end',
   delete: 'delete',
   formatColorFill: 'format_color_fill',
@@ -496,6 +515,8 @@ const files: Record<keyof typeof symbols, string> = {
   arrowUpward: 'arrow_upward',
   arrowDownward: 'arrow_downward',
   calendarToday: 'calendar_today',
+  calendarTodayFill: 'calendar_today-fill',
+  scheduleFill: 'schedule-fill',
   chat: 'chat',
   folderShared: 'folder_shared',
   forest: 'forest',

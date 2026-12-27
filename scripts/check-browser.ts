@@ -149,12 +149,12 @@ try {
   await panel.chooseMode(page, 'dark');
   await page.waitForFunction(() => document.querySelector<HTMLIFrameElement>('#preview')?.contentDocument?.documentElement.dataset.theme === 'blue-baseline');
   assert(await page.locator('html').getAttribute('data-theme-mode') === 'dark', 'The site is not in the dark mode it chose');
-  await page.locator('#theme-toggle').click();
+  await panel.switchMode(page, page.locator('#theme-toggle'));
   const lightKeywordColor = await page.locator('#generated-code .hljs-keyword').first().evaluate(element => getComputedStyle(element).color);
   assert(lightKeywordColor !== darkKeywordColor, 'Syntax colors did not follow the site theme');
   await page.waitForFunction(() => document.querySelector<HTMLIFrameElement>('#preview')?.contentDocument?.documentElement.dataset.themeMode === 'light');
   assert(await preview.locator('html').getAttribute('data-theme-mode') === 'light', "The site's mode did not reach the preview");
-  await page.locator('#theme-toggle').click();
+  await panel.switchMode(page, page.locator('#theme-toggle'));
   await page.waitForFunction(() => document.querySelector<HTMLIFrameElement>('#preview')?.contentDocument?.documentElement.dataset.themeMode === 'dark');
   await switchView(true);
   await page.getByRole('button', { name: 'Copy code', exact: true }).click();

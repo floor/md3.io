@@ -42,8 +42,8 @@ const attributes = (named: Record<string, string | true | null>) => Object.entri
 /** The camera's scale as the controls write it, where it is the same on a stage of any size; else the client's. */
 const scaleOf = (camera: Camera | undefined) => typeof camera?.zoom === 'number' && camera.margin === undefined ? `${Math.round(camera.zoom * 100)}%` : '';
 
-/** The controls, drawn on the server, extra small for a mouse (the owner, 2026-12-24); the client makes them small on a
- * touch screen, where 32 px is under a finger's 48. The kinds, material's connected button group with the chosen one
+/** The controls, drawn on the server: material's own, zoomed (device-stage.css; the owner, 2026-12-26), whole on a touch
+ * screen, where the client makes the ones with a text small. The kinds, material's connected button group with the chosen one
  * selected (M3's control for one choice among a few); the model, a button that opens material's dense menu of the
  * kind's models (the client's); its size and window size class; the turn; then the camera's zoom, its scale
  * (the client writes it) and Fit. Only what its devices can use: no model nor size with no device alone, no turn
@@ -52,19 +52,19 @@ const controls = (config: StageConfig, device: Device) => {
   const models = config.devices.some(kind => kind !== 'none'), turnable = config.devices.some(turns);
   return serverRender('<div class="device-stage__controls">'
   + (config.devices.length > 1 || models || turnable ? '<div class="device-stage__choice">' : '')
-  + (config.devices.length > 1 ? `<m-button-group class="device-stage__devices" kind="connected" selection="single" required size="xs" variant="tonal" value="${config.device}" aria-label="Device">`
+  + (config.devices.length > 1 ? `<m-button-group class="device-stage__devices" kind="connected" selection="single" required size="s" variant="tonal" value="${config.device}" aria-label="Device">`
     + config.devices.map(id => `<m-button-group-item value="${id}" icon="${escape(symbols[KINDS[id].icon])}" aria-label="${KINDS[id].label}"></m-button-group-item>`).join('')
     + '</m-button-group>' : '')
   // No device has no model nor size to show.
   + (models ? `<m-button class="device-stage__model"${attributes({ variant: 'text', size: 'xs', icon: symbols.expandMore, 'icon-position': 'end', 'aria-haspopup': 'menu', 'aria-label': `Model: ${device.label}`, hidden: device.kind === 'none' || null })}>${escape(device.label)}</m-button>`
     + `<span class="device-stage__summary"${device.kind === 'none' ? ' hidden' : ''}>${escape(deviceSummary(device))}</span>` : '')
-  + (turnable ? iconButton({ icon: symbols.screenRotation, 'aria-label': 'Landscape', variant: 'standard', size: 'xs', toggle: true, ...(device.landscape ? { selected: true } : {}), 'data-turn': '', ...(turns(device.kind) ? {} : { hidden: true }) }) : '')
+  + (turnable ? iconButton({ icon: symbols.screenRotation, 'aria-label': 'Landscape', variant: 'standard', size: 's', toggle: true, ...(device.landscape ? { selected: true } : {}), 'data-turn': '', ...(turns(device.kind) ? {} : { hidden: true }) }) : '')
   + (config.devices.length > 1 || models || turnable ? '</div>' : '')
   + '<div class="device-stage__camera" role="group" aria-label="Zoom">'
-  + iconButton({ icon: symbols.zoomOut, 'aria-label': 'Zoom out', variant: 'standard', size: 'xs', 'data-zoom': 'out' })
-  + `<button type="button" class="device-stage__scale" aria-label="Real size">${scaleOf(cameraFor(config, device))}</button>`
-  + iconButton({ icon: symbols.zoomIn, 'aria-label': 'Zoom in', variant: 'standard', size: 'xs', 'data-zoom': 'in' })
-  + iconButton({ icon: symbols.fitScreen, 'aria-label': 'Fit the device', variant: 'standard', size: 'xs', 'data-zoom': 'fit' })
+  + iconButton({ icon: symbols.zoomOut, 'aria-label': 'Zoom out', variant: 'standard', size: 's', 'data-zoom': 'out' })
+  + `<m-button class="device-stage__scale" variant="text" size="xs" aria-label="Real size">${scaleOf(cameraFor(config, device))}</m-button>`
+  + iconButton({ icon: symbols.zoomIn, 'aria-label': 'Zoom in', variant: 'standard', size: 's', 'data-zoom': 'in' })
+  + iconButton({ icon: symbols.fitScreen, 'aria-label': 'Fit the device', variant: 'standard', size: 's', 'data-zoom': 'fit' })
   + '</div></div>');
 };
 
@@ -106,7 +106,7 @@ export function deviceStage(config: StageConfig, options: StageOptions = {}): st
       : `<div class="device-stage__viewport" tabindex="0" role="group" aria-roledescription="device stage" aria-label="${escape(label)}: drag the frame to move it, Ctrl and the wheel or a pinch to zoom">`)
     // The display, the bar and the window, rounded as one: a corner is never taller than the bar under it.
     // No device alone has no bar to show.
-    + `<div${attributes({ ...deviceAttributes(device), style: [deviceStyle(device), cameraStyle(device, cameraFor(config, device))].filter(Boolean).join(';') })}><div class="device-stage__display">${config.devices.some(kind => kind !== 'none') ? bar : ''}${screen}</div></div></div>`
+    + `<div${attributes({ ...deviceAttributes(device), style: [deviceStyle(device), cameraStyle(device, cameraFor(config, device), !!config.overlays && !screen.startsWith('<iframe'))].filter(Boolean).join(';') })}><div class="device-stage__display">${config.devices.some(kind => kind !== 'none') ? bar : ''}${screen}</div></div></div>`
     + (config.still ? '' : options.folded ? `<div class="device-stage__settings" data-playground-settings inert><div>${controls(config, device)}</div></div>` : controls(config, device))
     + '</figure>';
 }

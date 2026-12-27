@@ -31,7 +31,7 @@ export const blogPublic = typeof process !== 'undefined' && showsBlog(process.en
 /** The blog's list, a post or the feed. */
 export const isBlogPath = (path: string): boolean => path === '/blog' || path.startsWith('/blog/');
 // The scaffold is a Core guide (the owner, 2026-12-22): its component pages answer 301 to it, and Components
-// lists it with that address (server.ts, playgroundDirectory).
+// does not list it (the owner, 2026-12-26).
 const hiddenComponents: ReadonlySet<string> = new Set(['scaffold']);
 /** A component not published yet: served for review, never listed, linked or indexed. */
 export const isHiddenComponent = (slug: string): boolean => hiddenComponents.has(slug);

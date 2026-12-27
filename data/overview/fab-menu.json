@@ -41,14 +41,15 @@
       "still": true,
       "cameras": {
         "phone": {
-          "zoom": 0.55,
+          "zoom": 0.9,
+          "margin": 56,
           "at": [
             0.5,
             1
           ],
           "on": [
             0.5,
-            0.97
+            0.93
           ]
         }
       }

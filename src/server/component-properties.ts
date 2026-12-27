@@ -6,7 +6,6 @@
 // table (docs/components/<slug>.md).
 import { createHash } from 'node:crypto';
 import { renderScaffold } from 'material/components/scaffold/server';
-import { checkboxMark } from '../shared/list-checkbox';
 import { symbolFile, symbols } from '../shared/icons';
 import { statusBar } from './catalog';
 import { shapeClip, type MaterialShapeName } from 'material/core/shapes';
@@ -33,7 +32,12 @@ import { PICKER_APPS } from './picker-screens';
 import { appBar as smallBar, appScreen } from './app-screen';
 import { MODELS, modelFor } from '../shared/device-stage';
 import { newsApp } from './badge-screens';
-import { badgedApp, chatsApp, type Chat } from './chat-screens';
+import { badgedApp, type Chat } from './chat-screens';
+import { taskList } from './task-screens';
+import { listRows, type ListRow, type ListSpec } from './list-rows';
+import { phoneSettings } from './settings-screens';
+import { authoredHtml } from './authored-html';
+import { isScene, sceneCodes } from './scene-code';
 import { albumApp, composeApp, filesApp, notesApp, notesMenuApp, tripApp } from './fab-screens';
 import { messageApp, noteApp } from './message-screens';
 import { PHOTO_TOOLBAR, SNACKBAR_APPS } from './snackbar-screens';
@@ -70,7 +74,8 @@ export interface PropertySection {
   /** `name` is the legend's wording (the label, capitalised, otherwise). */
   /** `config` is the value as the component's options: the frameworks' code comes from it (codesOf);
    *  `vanilla` writes the vanilla code out where the generator has none. */
-  values: readonly { label: string; markup: string; staged?: 'settings' | 'still'; name?: string; config?: Record<string, unknown>; vanilla?: string; html?: string; tools?: PlaygroundTools; slug?: string; after?: string; items?: { label: string; config: Record<string, unknown>; slug?: string }[]; parent?: { slug: string; config: Record<string, unknown>; childrenKey: string } }[];
+  /** `scene` is what the figure shows, before the server draws it: its code is written from it (scene-code.ts). */
+  values: readonly { label: string; markup: string; scene?: string; staged?: 'settings' | 'still'; name?: string; config?: Record<string, unknown>; vanilla?: string; html?: string; tools?: PlaygroundTools; slug?: string; after?: string; items?: { label: string; config: Record<string, unknown>; slug?: string }[]; parent?: { slug: string; config: Record<string, unknown>; childrenKey: string } }[];
   /** The stage lays the values out in a column (wide or tall values). */
   stack?: boolean; pairs?: boolean; quads?: boolean;
   /** Room above each value for an open menu, and between them. */
@@ -136,7 +141,7 @@ const barApps = {
   library: { title: 'My library', leading: ['menu', 'Open navigation'], actions: [['search', 'Search'], ['moreVert', 'More options']],
     content: () => m('list', { 'aria-label': 'My library', variant: 'segmented', tone: 'surface-container' }, library.map(([song, artist, album, length], index) => m('list-item', { headline: song, selected: index === 1, 'supporting-text': `${artist} · ${album}`, 'leading-image': `https://picsum.photos/id/${covers[album]}/112/112`, 'trailing-text': length })).join('')) },
   article: { title: 'A week on the lake', leading: ['arrowBack', 'Back'], actions: [['bookmark', 'Save the article'], ['share', 'Share']],
-    content: () => `<article class="property-article">${m('carousel', { variant: 'hero', 'item-width': 480, 'aria-label': 'Photos of the lake' },
+    content: () => `<article class="property-article">${m('carousel', { variant: 'hero', 'item-width': 480, style: 'width: 427px; max-width: 100%', 'aria-label': 'Photos of the lake' },
       ([[1011, 'A canoe on the lake'], [873, 'The lake between its mountains'], [594, 'The boathouse at night'], [1015, 'The view from the ridge']] as const).map(([id, alt]) => m('carousel-item', { src: `https://picsum.photos/id/${id}/800/600`, alt })).join(''))}`
       + m('list', { 'aria-label': 'Author', selection: 'none' }, m('list-item', { headline: 'Mia Torres', 'supporting-text': '6 min read', 'leading-avatar': 'M' }))
       + '<p>We had planned five huts in seven days. By the second morning the boat had changed our minds: the shortest way between two points here is over the water, and nobody is in a hurry.</p>'
@@ -174,7 +179,7 @@ const appBarAnatomySection: PropertySection = { key: 'anatomy', title: 'Anatomy'
 // vanilla from the factory, the others from the element's spec). A section may write the vanilla code out
 // (`vanilla`) where the value needs more than its config, as the dialog's radios.
 // A value may be another component's code (a split button's menu), and add to the vanilla code.
-const codesOf = (page: string, value: { config?: Record<string, unknown>; vanilla?: string; html?: string; frameworks?: Record<string, string>; slug?: string; after?: string; items?: { label: string; config: Record<string, unknown>; slug?: string }[]; parent?: { slug: string; config: Record<string, unknown>; childrenKey: string } }): Partial<Record<Framework, string>> => {
+const componentCodes = (page: string, value: { config?: Record<string, unknown>; vanilla?: string; html?: string; frameworks?: Record<string, string>; slug?: string; after?: string; items?: { label: string; config: Record<string, unknown>; slug?: string }[]; parent?: { slug: string; config: Record<string, unknown>; childrenKey: string } }): Partial<Record<Framework, string>> => {
   if (value.items) {
     const parent = value.parent
       ? { code: exampleCode({ slug: value.parent.slug, config: value.parent.config, handlers: [], actions: [] }).code, childrenKey: value.parent.childrenKey }
@@ -206,6 +211,26 @@ const codesOf = (page: string, value: { config?: Record<string, unknown>; vanill
   const written = value.vanilla ? { ...own, vanilla: withOwnStyles(value.vanilla) } : own;
   // A screen written out whole in each framework (a scaffold's tree) replaces the code made from its config.
   return value.frameworks ? { ...written, ...value.frameworks } : written;
+};
+/** Several values' codes in one, each as its own figure is written: a set of scenes, or of rows with parts of their own. */
+const setCodesOf = (page: string, values: PropertySection['values'], on: Record<string, boolean>): Partial<Record<Framework, string>> => {
+  const items = values.flatMap(value => (value.items ?? [{ label: value.label, config: value.config ?? {}, slug: value.slug }]).map(item => ({ ...item, config: withOptionsOn(item.config, on)! })));
+  // Screens with their own HTML (the scaffold's) show it, each in turn.
+  const codes = componentCodes(page, { items, ...(values.every(value => value.html) ? { html: values.map(value => value.html).join('\n') } : {}) });
+  const mixed = values.some(value => value.html) && !values.every(value => value.html);
+  const scene = `<div class="property-examples">${values.map(value => value.scene ?? '').join('')}</div>`;
+  if (!codes.html || values.some(value => !value.scene) || !isScene(scene, codes.html)) return codes;
+  const parts = values.map(value => (value.html ?? componentCodes(page, value).html ?? '').split('<script'));
+  const html = `${parts.map(([markup]) => markup).join('\n')}${parts.flatMap(([, ...scripts]) => scripts).map(script => `<script${script}`).join('\n')}`;
+  return { ...codes, ...sceneCodes({ markup: scene, html, vanilla: mixed ? '' : codes.vanilla ?? '', draw: (slug, config) => elementOf(slug, config).markup }) };
+};
+/** The same, and the whole scene's where the figure shows its component in one (scene-code.ts). */
+const codesOf = (page: string, value: Parameters<typeof componentCodes>[1] & { scene?: string }): Partial<Record<Framework, string>> => {
+  const codes = componentCodes(page, value);
+  if (!value.scene || !codes.html // A tree written out whole has every part already: its figure adds a device's words around it.
+    || !isScene(value.scene, codes.html, !!value.frameworks)) return codes;
+  const target = value.config?.scrollTarget;
+  return { ...codes, ...sceneCodes({ markup: value.scene, html: codes.html, vanilla: value.frameworks ? '' : codes.vanilla ?? '', scrollTarget: typeof target === 'string' ? target : undefined, draw: (slug, config) => elementOf(slug, config).markup }) };
 };
 
 // The full-screen variant: a task with fields to fill in, which M3 gives a full-screen dialog on compact windows only;
@@ -450,9 +475,11 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
     // items out at that width (material/ssr, the carousel's authored-width preview), which is the width it has on a
     // desktop, so the first paint is the upgraded one (the owner, 2026-12-20: the multi-browse items moved on load).
     // Narrower, it takes its strip's width and lays out again. An uncontained strip's items keep one size at any width.
+    // A full-screen one runs down its phone's screen: the 504px left inside the frame of `.property-device`.
     const contained = layout !== 'uncontained' && layout !== 'full-screen';
     const bare = markup.replace(/ style="[^"]*"/, '');
-    const strip = contained ? bare.replace(/<m-carousel(?=[\s>])/, `<m-carousel style="width: ${STRIP_WIDTH}px; max-width: 100%"`) : bare;
+    const strip = contained ? bare.replace(/<m-carousel(?=[\s>])/, `<m-carousel style="width: ${STRIP_WIDTH}px; max-width: 100%"`)
+      : layout === 'full-screen' ? bare.replace(/<m-carousel(?=[\s>])/, '<m-carousel style="height: 504px"') : bare;
     return { config, markup: layout === 'full-screen' ? `<div class="property-device"><div class="property-device__screen">${strip}</div></div>` : `<div class="property-carousel${layout === 'uncontained' ? ' property-carousel--bleed' : ''}">${strip}</div>` };
   },
   // A maps app's saved places (as M3's carousel figure): a carousel of photos over the visitor's lists, each a material
@@ -510,9 +537,12 @@ showAll.on('click', () => {
     });
   },
   // An app's list, filling its screen.
-  'chats-app': (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: chatsApp(markup) }; },
+  'phone-settings': () => phoneSettings(),
   // Tasks to tick (src/client/catalog/list.ts).
-  tasks: (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-tasks"><h3>${escape(String(settings.scene))}</h3>${markup}</div>` }; },
+  // Its codes are its own tree's: a control in a row is an element, which no option holds.
+  tasks: (_, settings) => taskList(String(settings.title), settings.rows as ListRow[]),
+  // A list whose rows have a control of their own (list-rows.ts).
+  'list-rows': (_, { template: _template, ...spec }) => { const { list, ...codes } = listRows(spec as unknown as ListSpec); return { ...codes, markup: `<div class="property-list">${list}</div>` }; },
   // A divider between two rows; or, vertical, between a row's actions.
   between: (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: settings.orientation === 'vertical'
     ? `<div class="property-divider property-divider--row">${([['bold', 'Bold'], ['italic', 'Italic']] as const).map(([icon, label]) => m('icon-button', { icon: symbols[icon], 'aria-label': label })).join('')}${markup}${([['link', 'Link'], ['image', 'Image']] as const).map(([icon, label]) => m('icon-button', { icon: symbols[icon], 'aria-label': label })).join('')}</div>`
@@ -683,9 +713,9 @@ ${scaffoldCode(title, downloadsBar, ['choice.element', '...Object.values(lists).
   // A search bar.
   'search-bar': (slug, settings) => { const { markup, config } = searchElement(slug, settings); return { config, markup: `<div class="property-search">${markup}</div>` }; },
   // An app with its search over its list (search-screens.ts).
-  'search-app': (slug, { app, opened, ...settings }) => {
+  'search-app': (slug, { app, opened, adaptive, ...settings }) => {
     const name = app as keyof typeof SEARCH_APPS, { markup, config } = searchElement(slug, { suggestions: SEARCH_APPS[name].recent.map(text => ({ text, icon: 'schedule', group: 'Recent' })), ...settings });
-    return { config, markup: searchApp(name, markup, { divided: settings.variant === 'divided', opened: opened === true }) };
+    return { config, markup: searchApp(name, markup, { divided: settings.variant === 'divided', opened: opened === true, adaptive: adaptive === true }) };
   },
   // A tooltip shown by its button (src/client/catalog/tooltip.ts), alone or in an app (tooltip-screens.ts).
   tooltip: (slug, settings) => { const { template: _, ...config } = withIcons(settings); return { config, markup: `<div class="playground__tooltip">${figureOf(slug, config)}</div>` }; },
@@ -858,7 +888,7 @@ const figureIn = (slug: string, name: string, stage: PlaygroundStageSpec | undef
 /** A staged figure's block opens its stage's controls with its settings button; a still stage has none. */
 const stagedAs = (stage: PlaygroundStageSpec | undefined) => (stage ? stage.still ? 'still' as const : 'settings' as const : undefined);
 /** Every figure of a component with its code's element, for the check that they are the same (test/playground.test.ts). */
-export function figuresOf(slug: string): { at: string; slug: string; markup: string; html: string; vanilla: string; preview?: PlaygroundValueSpec['preview'] }[] {
+export function figuresOf(slug: string): { at: string; slug: string; markup: string; html: string; vanilla: string; codes: Partial<Record<Framework, string>>; preview?: PlaygroundValueSpec['preview'] }[] {
   const file = resolve(OVERVIEW, `${slug}.json`);
   if (!existsSync(file)) return [];
   const spec = JSON.parse(readFileSync(file, 'utf8')) as PlaygroundPageSpec;
@@ -866,8 +896,8 @@ export function figuresOf(slug: string): { at: string; slug: string; markup: str
   return values.map(([at, value]) => {
     const made = makeValue(slug, value);
     const config = made.config || value.config ? { ...value.config, ...made.config, ...value.config } : undefined;
-    const codes = codesOf(slug, { config, vanilla: value.vanilla ?? made.vanilla, html: made.html, frameworks: made.frameworks, slug: made.slug, after: made.after, items: made.items, parent: made.parent });
-    return { at, slug: made.slug ?? slug, markup: made.markup, html: codes.html ?? '', vanilla: codes.vanilla ?? '', preview: value.preview };
+    const codes = codesOf(slug, { config, vanilla: value.vanilla ?? made.vanilla, html: made.html, frameworks: made.frameworks, slug: made.slug, after: made.after, items: made.items, parent: made.parent, scene: made.markup });
+    return { at, slug: made.slug ?? slug, markup: made.markup, html: codes.html ?? '', vanilla: codes.vanilla ?? '', codes, preview: value.preview };
   });
 }
 /** A component's playground groups from its JSON, validated; a template it names must exist. */
@@ -884,7 +914,7 @@ function playgroundSections(slug: string): PropertySection[] | undefined {
       const made = makeValue(slug, value, stage);
       return {
         label: value.label, name: value.name, tools: value.tools, staged: stagedAs(stage),
-        markup: figureIn(slug, value.name ?? `${slug} ${value.label}`, stage, made.markup),
+        markup: figureIn(slug, value.name ?? `${slug} ${value.label}`, stage, made.markup), scene: made.markup,
         config: made.config || value.config ? { ...value.config, ...made.config, ...value.config } : undefined, vanilla: value.vanilla ?? made.vanilla, html: made.html, frameworks: made.frameworks, slug: made.slug, after: made.after, items: made.items, parent: made.parent,
       };
     }),
@@ -904,7 +934,7 @@ export function playgroundOf(slug: string, value: PlaygroundValueSpec, id: strin
   const config = made.config || value.config ? { ...value.config, ...made.config, ...value.config } : undefined;
   const codes = optionCodes(value.tools, on => {
     const again = Object.keys(on).length && made.vanilla && value.content ? makeValue(slug, { ...value, content: { ...value.content, ...on } }) : made;
-    return codesOf(slug, { config: withOptionsOn(config, on), vanilla: value.vanilla ?? again.vanilla, html: again.html, frameworks: again.frameworks, slug: made.slug, after: made.after, items: made.items, parent: made.parent });
+    return codesOf(slug, { config: withOptionsOn(config, on), vanilla: value.vanilla ?? again.vanilla, html: again.html, frameworks: again.frameworks, slug: made.slug, after: made.after, items: made.items, parent: made.parent, scene: again.markup });
   });
   const payload = codes.length ? registerPlaygroundCode(slug, `${id}-${key}-code`, codes) : null;
   return withDays(renderPlaygrounds({
@@ -1078,7 +1108,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Three recommended sizes: small (1–2 digits), medium (3 digits), and large (4 digits).</li>'
       + '<li>Finite or infinitely looping lists.</li>'
       + '<li>Combine fields side by side to select a value and its unit of measurement.</li></ul>',
-    caption: 'A glass of water: its amount, and the unit beside it.',
+    caption: 'A scroll time picker, inline, sets an alert. Press the date to set it the same way.',
     kind: 'scroll-fields',
   },
   divider: {
@@ -1283,7 +1313,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Each item a headline, with supporting text or an overline, and content before and after it.</li>'
       + '<li>Standard or segmented: the same list, on the surface or as separate tiles.</li>'
       + '<li>Items can act, or be chosen one at a time or several at once; the selected ones are highlighted.</li></ul>',
-    caption: 'A task list: choose the tasks that are done.', kind: 'list',
+    caption: 'A task list: check the tasks that are done.', kind: 'list',
   },
   badge: {
     points: '<ul><li>A small mark on an icon that says something changed there: new messages, a count, a status.</li>'
@@ -1296,7 +1326,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
     points: '<ul><li>The current screen\'s title, a navigation button and its most important actions, at the top.</li>'
       + '<li>Small and centre-aligned bars use one row. Medium and large bars have a second row for the title.</li>'
       + '<li>Medium flexible and large flexible add a subtitle, centred text and an optional image above the title.</li>'
-      + '<li>As the page scrolls, the bar takes its scrolled colour and a level of elevation. Medium, large and flexible bars can compress to one row.</li>'
+      + '<li>As the page scrolls, the bar takes its scrolled colour, without a shadow. Medium, large and flexible bars can compress to one row.</li>'
       + '<li>It follows the window\'s scrolling, or an element\'s, named by <code>scroll-target</code>.</li></ul>',
     caption: 'A large app bar over an article: scroll to read, and its title compresses to one row.', kind: 'app-bar',
     // M3's app bars page, read 2026-12-13: medium flexible and large flexible replace medium and large.
@@ -1380,7 +1410,7 @@ const KNOWN_ISSUES: Partial<Record<string, { missing?: string[]; bugs?: string[]
   ] },
   // Checked against material 3.18.6 and 3.19.0-next.5 on 2026-12-14.
   list: { missing: [
-    'Items with a primary action and secondary actions of their own, such as a bookmark or a menu button.',
+    'A checkbox or a radio button before the text of an <m-list-item>.',
     'Expanding and collapsing an item to show the items under it.',
     'Swiping an item to reveal more actions.',
   ] },
@@ -1521,9 +1551,7 @@ export function propertyOverview(slug: string, links: { playground: string; deve
       ? renderPlaygrounds({
         id, slug, row: section.row, tools: section.tools, frameworks: FRAMEWORK_LOGOS(),
         values: section.set ? (() => {
-          const codes = optionCodes(section.tools, on => codesOf(slug, { items: section.values.flatMap(value => (value.items ?? [{ label: value.label, config: value.config ?? {}, slug: value.slug }]).map(item => ({ ...item, config: withOptionsOn(item.config, on)! }))),
-            // Screens with their own HTML (the scaffold's) show it, each in turn.
-            ...(section.values.every(value => value.html) ? { html: section.values.map(value => value.html).join('\n') } : {}) }));
+          const codes = optionCodes(section.tools, on => setCodesOf(slug, section.values, on));
           const payload = codes.length ? registerPlaygroundCode(slug, `${id}-set-code`, codes) : null;
           return [{
             key: 'set', name: `${section.title.toLowerCase()} ${slug}`,

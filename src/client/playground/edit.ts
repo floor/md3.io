@@ -32,6 +32,7 @@ export function applyEdit(root: Element, original: string, edited: string): bool
   const before = parse(original);
   const after = parse(edited);
   if (!before || !after || before.localName !== after.localName) return false;
+  if (isScene(before)) return applySceneEdit(root, before, after);
   const live = root.querySelector(after.localName);
   if (!live) return false;
   const was = attributesOf(before);
@@ -47,6 +48,7 @@ export function applyEdit(root: Element, original: string, edited: string): bool
  * the live one in its place. One the edit adds has no place in the figure, and one it removes stays.
  */
 export function applySetEdit(root: Element, original: string, edited: string): boolean {
+  if (isSceneCode(original)) return applyEdit(root, original, edited);
   if (normalize(original) === normalize(edited)) return false;
   const elements = (markup: string) => inert(markup).filter(node => node.localName.includes('-'));
   const was = elements(original), now = elements(edited);
@@ -115,6 +117,72 @@ function mapContent(before: Element, after: Element, live: Element): boolean {
     for (const name of was.keys()) if (!now.has(name)) target.removeAttribute(name);
   }
   return true;
+}
+
+/** Whether code is a whole scene's (scene-code.ts): components inside an element of no component. */
+const isScene = (element: Element) => !element.localName.includes('-') && [...element.querySelectorAll('*')].some(node => node.localName.includes('-'));
+export const isSceneCode = (markup: string): boolean => { const element = parse(markup); return !!element && isScene(element); };
+
+/** What tells an element from the others of its tag. */
+const NAMES = ['id', 'value', 'aria-label', 'headline', 'label', 'src'];
+
+/**
+ * A whole scene's edit. The live scene has the site's class names, and its app may have moved on (a list keeps its
+ * rows' buttons, a filter leaves rows out), so each change looks for its own element: by what names it, else by its
+ * place among those of its tag. One that finds none is left out. Its rules and its script are the code's alone.
+ */
+function applySceneEdit(root: Element, before: Element, after: Element): boolean {
+  const name = before.classList[0];
+  const scene = name ? root.querySelector(`.property-${CSS.escape(name)}, .${CSS.escape(name)}`) : null;
+  if (!scene) return false;
+  const liveOf = (element: Element): Element | undefined => {
+    if (element === before) return scene;
+    const alike = [...scene.querySelectorAll(element.localName)];
+    for (const key of NAMES) {
+      const value = element.getAttribute(key);
+      const found = value ? alike.filter(node => node.getAttribute(key) === value) : [];
+      if (found.length === 1) return found[0];
+    }
+    const written = [...before.querySelectorAll(element.localName)];
+    return written.length === alike.length ? alike[written.indexOf(element)] : undefined;
+  };
+  // Found first, all of them, then changed: a change may be to what names the element.
+  const changes: (() => void)[] = [];
+  const compare = (was: Element, now: Element) => {
+    if (was.isEqualNode(now)) return;
+    const old = attributesOf(was), next = attributesOf(now);
+    old.delete('class'); next.delete('class');
+    const set = [...next].filter(([key, value]) => old.get(key) !== value), gone = [...old.keys()].filter(key => !next.has(key));
+    if (set.length || gone.length) {
+      const live = liveOf(was);
+      if (live) changes.push(() => { for (const [key, value] of set) live.setAttribute(key, value); for (const key of gone) live.removeAttribute(key); });
+    }
+    const children = [...was.children], edited = [...now.children];
+    if (children.length === edited.length && children.every((child, index) => child.localName === edited[index]!.localName)) {
+      const own = (element: Element) => [...element.childNodes].filter((node): node is Text => node instanceof Text && !!node.textContent!.trim());
+      const texts = own(was), said = own(now);
+      if (texts.length === said.length) texts.forEach((text, index) => {
+        const from = text.textContent!.trim(), to = said[index]!.textContent!.trim();
+        if (from === to) return;
+        const place = liveOf(was);
+        const target = [...(place ? textsOf(place) : []), ...textsOf(scene)].find(node => node.textContent!.trim() === from);
+        if (target) changes.push(() => { target.textContent = target.textContent!.replace(from, () => to); });
+      });
+      children.forEach((child, index) => compare(child, edited[index]!));
+      return;
+    }
+    // Children added or removed (a list's row): those alone, the others stay.
+    const live = liveOf(was);
+    if (!live || live.children.length !== children.length) return;
+    let start = 0, end = 0;
+    while (start < children.length && start < edited.length && children[start]!.isEqualNode(edited[start]!)) start++;
+    while (end < children.length - start && end < edited.length - start && children.at(-1 - end)!.isEqualNode(edited.at(-1 - end)!)) end++;
+    const removed = [...live.children].slice(start, children.length - end), following = live.children[children.length - end] ?? null;
+    changes.push(() => { for (const node of removed) node.remove(); for (const node of edited.slice(start, edited.length - end)) live.insertBefore(document.importNode(node, true), following); });
+  };
+  compare(before, after);
+  for (const change of changes) change();
+  return changes.length > 0;
 }
 
 const kebab = (name: string) => name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/([A-Z])([A-Z][a-z])/g, '$1-$2').toLowerCase();

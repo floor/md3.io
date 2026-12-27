@@ -3,143 +3,9 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "name": "messages",
+    "name": "phone's settings",
     "content": {
-      "template": "chats-app",
-      "ariaLabel": "Messages",
-      "selection": "single",
-      "items": [
-        {
-          "id": "ada",
-          "headline": "Ada Vale",
-          "supportingText": "Saturday works, I will bring the basil",
-          "leading": {
-            "type": "avatar",
-            "content": "A"
-          },
-          "trailing": {
-            "type": "text",
-            "content": "9:24"
-          }
-        },
-        {
-          "id": "sam",
-          "headline": "Sam Holt",
-          "supportingText": "The photos from the lake are in the album",
-          "leading": {
-            "type": "avatar",
-            "content": "S"
-          },
-          "trailing": {
-            "type": "text",
-            "content": "8:10"
-          }
-        },
-        {
-          "id": "mill",
-          "headline": "The Old Mill",
-          "supportingText": "Your tickets for Waterhouse are ready",
-          "leading": {
-            "type": "avatar",
-            "content": "T"
-          },
-          "trailing": {
-            "type": "text",
-            "content": "Thu"
-          }
-        },
-        {
-          "id": "lib",
-          "headline": "City library",
-          "supportingText": "Two books are due on Friday",
-          "leading": {
-            "type": "avatar",
-            "content": "C"
-          },
-          "trailing": {
-            "type": "text",
-            "content": "Wed"
-          }
-        },
-        {
-          "id": "rosa",
-          "headline": "Rosa Lind",
-          "supportingText": "Can you water the plants this week?",
-          "leading": {
-            "type": "avatar",
-            "content": "R"
-          },
-          "trailing": {
-            "type": "text",
-            "content": "Wed"
-          }
-        },
-        {
-          "id": "lee",
-          "headline": "Lee Chen",
-          "supportingText": "See you at the station at 8:40",
-          "leading": {
-            "type": "avatar",
-            "content": "L"
-          },
-          "trailing": {
-            "type": "text",
-            "content": "Tue"
-          }
-        },
-        {
-          "id": "garden",
-          "headline": "Garden club",
-          "supportingText": "We swap seeds on Sunday, bring yours",
-          "leading": {
-            "type": "avatar",
-            "content": "G"
-          },
-          "trailing": {
-            "type": "text",
-            "content": "Mon"
-          }
-        },
-        {
-          "id": "omar",
-          "headline": "Omar Said",
-          "supportingText": "I left the spare keys with Dana",
-          "leading": {
-            "type": "avatar",
-            "content": "O"
-          },
-          "trailing": {
-            "type": "text",
-            "content": "Mon"
-          }
-        },
-        {
-          "id": "mia",
-          "headline": "Mia Torres",
-          "supportingText": "What was the name of that bakery?",
-          "leading": {
-            "type": "avatar",
-            "content": "M"
-          },
-          "trailing": {
-            "type": "text",
-            "content": "Sun"
-          }
-        },
-        {
-          "id": "tom",
-          "headline": "Tom Berg",
-          "supportingText": "Your bike is ready, new brakes and all",
-          "leading": {
-            "type": "avatar",
-            "content": "T"
-          },
-          "trailing": {
-            "type": "text",
-            "content": "Sat"
-          }
-        }
-      ]
+      "template": "phone-settings"
     },
     "stage": {
       "devices": [
@@ -149,14 +15,14 @@
       "still": true,
       "cameras": {
         "phone": {
-          "zoom": 0.55,
+          "zoom": 0.7,
           "at": [
             0.5,
-            1
+            0
           ],
           "on": [
             0.5,
-            0.97
+            0.12
           ]
         }
       }
@@ -168,51 +34,35 @@
     "name": "task list",
     "content": {
       "template": "tasks",
-      "scene": "Party planning",
-      "variant": "segmented",
-      "selection": "multiple",
-      "ariaLabel": "Party planning",
-      "items": [
+      "title": "Party planning",
+      "rows": [
         {
           "id": "invites",
-          "headline": "Mail out invitations",
+          "headline": "Mail invitations",
           "supportingText": "Due Mon 1 Dec",
-          "leading": {
-            "type": "icon",
-            "content": "mail"
-          },
-          "trailing": {
-            "type": "icon",
-            "content": "checkBox"
-          },
-          "selected": true
+          "icon": "mail",
+          "checkbox": true
         },
         {
           "id": "dessert",
-          "headline": "Order a gluten-free dessert",
+          "headline": "Order the dessert",
           "supportingText": "Due Wed 3 Dec",
-          "leading": {
-            "type": "icon",
-            "content": "restaurant"
-          },
-          "trailing": {
-            "type": "icon",
-            "content": "checkBoxOutlineBlank"
-          }
+          "icon": "restaurant",
+          "checkbox": false
         },
         {
           "id": "karaoke",
-          "headline": "Book the karaoke venue",
+          "headline": "Book the karaoke",
           "supportingText": "Due Thu 4 Dec",
-          "leading": {
-            "type": "icon",
-            "content": "mic"
-          },
-          "trailing": {
-            "type": "icon",
-            "content": "checkBox"
-          },
-          "selected": true
+          "icon": "mic",
+          "checkbox": true
+        },
+        {
+          "id": "drinks",
+          "headline": "Buy the drinks",
+          "supportingText": "Due Fri 5 Dec",
+          "icon": "shoppingCart",
+          "checkbox": false
         }
       ]
     }
@@ -349,95 +199,163 @@
       ]
     },
     {
-      "key": "selection",
-      "title": "Selection",
-      "text": "One mode per list: rows to read, a single choice, or several.",
+      "key": "actions",
+      "title": "Actions",
+      "text": "A row does one thing when it is pressed. It can also have actions of its own at its end, each its own button: here a press plays the song, and the buttons bookmark or download it.",
       "set": true,
       "values": [
         {
-          "label": "none",
-          "name": "None: rows to read",
+          "label": "single-action",
+          "name": "One action: the row",
           "content": {
-            "template": "field",
+            "template": "list-rows",
+            "ariaLabel": "Songs",
             "variant": "segmented",
-            "selection": "none",
-            "ariaLabel": "Files",
-            "items": [
+            "selection": "single",
+            "rows": [
               {
-                "id": "recent",
-                "headline": "Recent",
-                "leading": {
-                  "type": "icon",
-                  "content": "schedule"
-                }
+                "id": "mirror-lake",
+                "headline": "Mirror lake",
+                "supportingText": "Waterhouse",
+                "image": "https://picsum.photos/id/1015/112/112",
+                "selected": true
               },
               {
-                "id": "starred",
-                "headline": "Starred",
-                "leading": {
-                  "type": "icon",
-                  "content": "star"
-                }
+                "id": "northbound",
+                "headline": "Northbound",
+                "supportingText": "Ada Vale",
+                "image": "https://picsum.photos/id/1018/112/112"
               },
               {
-                "id": "shared",
-                "headline": "Shared",
-                "leading": {
-                  "type": "icon",
-                  "content": "folderShared"
-                }
-              },
-              {
-                "id": "trash",
-                "headline": "Trash",
-                "leading": {
-                  "type": "icon",
-                  "content": "delete"
-                }
+                "id": "paper-boats",
+                "headline": "Paper boats",
+                "supportingText": "The Lindens",
+                "image": "https://picsum.photos/id/1016/112/112"
               }
             ]
           }
         },
         {
+          "label": "multi-action",
+          "name": "The row, and actions of its own",
+          "content": {
+            "template": "list-rows",
+            "ariaLabel": "Songs",
+            "variant": "segmented",
+            "selection": "single",
+            "rows": [
+              {
+                "id": "mirror-lake",
+                "headline": "Mirror lake",
+                "supportingText": "Waterhouse",
+                "image": "https://picsum.photos/id/1015/112/112",
+                "selected": true,
+                "actions": [
+                  {
+                    "does": "Bookmark",
+                    "icon": "bookmark",
+                    "done": "bookmarkFill",
+                    "on": true
+                  },
+                  {
+                    "does": "Download",
+                    "icon": "download",
+                    "done": "downloadDone"
+                  }
+                ]
+              },
+              {
+                "id": "northbound",
+                "headline": "Northbound",
+                "supportingText": "Ada Vale",
+                "image": "https://picsum.photos/id/1018/112/112",
+                "actions": [
+                  {
+                    "does": "Bookmark",
+                    "icon": "bookmark",
+                    "done": "bookmarkFill"
+                  },
+                  {
+                    "does": "Download",
+                    "icon": "download",
+                    "done": "downloadDone",
+                    "on": true
+                  }
+                ]
+              },
+              {
+                "id": "paper-boats",
+                "headline": "Paper boats",
+                "supportingText": "The Lindens",
+                "image": "https://picsum.photos/id/1016/112/112",
+                "actions": [
+                  {
+                    "does": "Bookmark",
+                    "icon": "bookmark",
+                    "done": "bookmarkFill"
+                  },
+                  {
+                    "does": "Download",
+                    "icon": "download",
+                    "done": "downloadDone"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "selection",
+      "title": "Selection",
+      "text": "One mode per list: a single choice, or several. A list can also have none, for rows to read.",
+      "set": true,
+      "values": [
+        {
           "label": "single",
-          "name": "Single select",
+          "name": "Single select: a ringtone",
           "content": {
             "template": "field",
             "variant": "segmented",
             "selection": "single",
-            "ariaLabel": "Files",
+            "ariaLabel": "Ringtone",
             "items": [
               {
-                "id": "recent",
-                "headline": "Recent",
+                "id": "morning-light",
+                "headline": "Morning light",
+                "supportingText": "Soft, slow",
                 "leading": {
                   "type": "icon",
-                  "content": "schedule"
+                  "content": "musicNote"
                 }
               },
               {
-                "id": "starred",
-                "headline": "Starred",
+                "id": "clear-bell",
+                "headline": "Clear bell",
+                "supportingText": "Three notes",
                 "leading": {
                   "type": "icon",
-                  "content": "star"
-                }
-              },
-              {
-                "id": "shared",
-                "headline": "Shared",
-                "leading": {
-                  "type": "icon",
-                  "content": "folderShared"
+                  "content": "musicNote"
                 },
                 "selected": true
               },
               {
-                "id": "trash",
-                "headline": "Trash",
+                "id": "old-telephone",
+                "headline": "Old telephone",
+                "supportingText": "Loud",
                 "leading": {
                   "type": "icon",
-                  "content": "delete"
+                  "content": "musicNote"
+                }
+              },
+              {
+                "id": "rain-on-a-roof",
+                "headline": "Rain on a roof",
+                "supportingText": "Soft, long",
+                "leading": {
+                  "type": "icon",
+                  "content": "musicNote"
                 }
               }
             ]
@@ -445,45 +363,49 @@
         },
         {
           "label": "multiple",
-          "name": "Multi-select",
+          "name": "Multi-select: who to share with",
           "content": {
             "template": "field",
             "variant": "segmented",
             "selection": "multiple",
-            "ariaLabel": "Files",
+            "ariaLabel": "Share with",
             "items": [
               {
-                "id": "recent",
-                "headline": "Recent",
+                "id": "ada-vale",
+                "headline": "Ada Vale",
+                "supportingText": "ada@example.com",
                 "leading": {
-                  "type": "icon",
-                  "content": "schedule"
+                  "type": "avatar",
+                  "content": "A"
                 },
                 "selected": true
               },
               {
-                "id": "starred",
-                "headline": "Starred",
+                "id": "ben-okoro",
+                "headline": "Ben Okoro",
+                "supportingText": "ben@example.com",
                 "leading": {
-                  "type": "icon",
-                  "content": "star"
+                  "type": "avatar",
+                  "content": "B"
                 }
               },
               {
-                "id": "shared",
-                "headline": "Shared",
+                "id": "mia-torres",
+                "headline": "Mia Torres",
+                "supportingText": "mia@example.com",
                 "leading": {
-                  "type": "icon",
-                  "content": "folderShared"
+                  "type": "avatar",
+                  "content": "M"
                 },
                 "selected": true
               },
               {
-                "id": "trash",
-                "headline": "Trash",
+                "id": "noah-lindt",
+                "headline": "Noah Lindt",
+                "supportingText": "noah@example.com",
                 "leading": {
-                  "type": "icon",
-                  "content": "delete"
+                  "type": "avatar",
+                  "content": "N"
                 }
               }
             ]
@@ -626,7 +548,7 @@
     {
       "key": "trailing",
       "title": "Trailing content",
-      "text": "A short text, such as a count or a shortcut, or an icon after the text.",
+      "text": "A short text or an icon, or a control of the row's own: a checkbox, a switch, an icon button.",
       "set": true,
       "stack": true,
       "values": [
@@ -641,6 +563,10 @@
                 "id": "item",
                 "headline": "Inbox",
                 "supportingText": "Mail",
+                "leading": {
+                  "type": "icon",
+                  "content": "mail"
+                },
                 "trailing": {
                   "type": "text",
                   "content": "100+"
@@ -660,10 +586,71 @@
                 "id": "item",
                 "headline": "Settings",
                 "supportingText": "Display, sound",
+                "leading": {
+                  "type": "icon",
+                  "content": "settings"
+                },
                 "trailing": {
                   "type": "icon",
                   "content": "chevronRight"
                 }
+              }
+            ]
+          }
+        },
+        {
+          "label": "checkbox",
+          "name": "Checkbox",
+          "content": {
+            "template": "list-rows",
+            "ariaLabel": "Example",
+            "rows": [
+              {
+                "id": "milk",
+                "headline": "Buy the drinks",
+                "supportingText": "Due Friday",
+                "icon": "shoppingCart",
+                "checkbox": true
+              }
+            ]
+          }
+        },
+        {
+          "label": "switch",
+          "name": "Switch",
+          "content": {
+            "template": "list-rows",
+            "ariaLabel": "Example",
+            "rows": [
+              {
+                "id": "wifi",
+                "headline": "Wi-Fi",
+                "supportingText": "Home network",
+                "icon": "wifi",
+                "switch": true
+              }
+            ]
+          }
+        },
+        {
+          "label": "icon-button",
+          "name": "Icon button",
+          "content": {
+            "template": "list-rows",
+            "ariaLabel": "Example",
+            "rows": [
+              {
+                "id": "song",
+                "headline": "Northbound",
+                "supportingText": "Ada Vale",
+                "icon": "musicNote",
+                "actions": [
+                  {
+                    "does": "Bookmark",
+                    "icon": "bookmark",
+                    "done": "bookmarkFill"
+                  }
+                ]
               }
             ]
           }
@@ -673,29 +660,32 @@
     {
       "key": "spacing",
       "title": "Row spacing",
-      "text": "Segmented lists: 10dp above and below every row, or by its lines as in 3.16. It shows where the content is tall.",
+      "text": "Segmented lists: the same space above and below every row, or a space that follows its lines of text, as in 3.16.",
       "set": true,
       "values": [
         {
           "label": "uniform",
-          "name": "Uniform",
+          "name": "Uniform: 10dp on every row",
           "content": {
             "template": "field",
             "variant": "segmented",
             "selection": "single",
-            "ariaLabel": "Photos",
+            "ariaLabel": "Walks",
             "items": [
               {
-                "id": "river",
-                "headline": "River",
+                "id": "fjord",
+                "headline": "Fjord viewpoint",
+                "supportingText": "8 km · 3 h",
                 "leading": {
                   "type": "image",
                   "content": "https://picsum.photos/id/1015/112/112"
                 }
               },
               {
-                "id": "mountains",
-                "headline": "Mountains",
+                "id": "ridge",
+                "overline": "Guided walk",
+                "headline": "Green ridge loop",
+                "supportingText": "Saturday, 8:00",
                 "leading": {
                   "type": "image",
                   "content": "https://picsum.photos/id/1018/112/112"
@@ -703,7 +693,8 @@
               },
               {
                 "id": "canyon",
-                "headline": "Canyon",
+                "headline": "Red canyon trail",
+                "supportingText": "12 km · 4 h 30 min",
                 "leading": {
                   "type": "image",
                   "content": "https://picsum.photos/id/1016/112/112"
@@ -712,7 +703,9 @@
               },
               {
                 "id": "waterfall",
-                "headline": "Waterfall",
+                "overline": "Guided walk",
+                "headline": "Waterfall path",
+                "supportingText": "Sunday, 10:00",
                 "leading": {
                   "type": "image",
                   "content": "https://picsum.photos/id/1039/112/112"
@@ -724,24 +717,27 @@
         },
         {
           "label": "lines",
-          "name": "By lines",
+          "name": "By lines: 8dp on one or two lines, 12dp on three",
           "content": {
             "template": "field",
             "variant": "segmented",
             "selection": "single",
-            "ariaLabel": "Photos",
+            "ariaLabel": "Walks",
             "items": [
               {
-                "id": "river",
-                "headline": "River",
+                "id": "fjord",
+                "headline": "Fjord viewpoint",
+                "supportingText": "8 km · 3 h",
                 "leading": {
                   "type": "image",
                   "content": "https://picsum.photos/id/1015/112/112"
                 }
               },
               {
-                "id": "mountains",
-                "headline": "Mountains",
+                "id": "ridge",
+                "overline": "Guided walk",
+                "headline": "Green ridge loop",
+                "supportingText": "Saturday, 8:00",
                 "leading": {
                   "type": "image",
                   "content": "https://picsum.photos/id/1018/112/112"
@@ -749,7 +745,8 @@
               },
               {
                 "id": "canyon",
-                "headline": "Canyon",
+                "headline": "Red canyon trail",
+                "supportingText": "12 km · 4 h 30 min",
                 "leading": {
                   "type": "image",
                   "content": "https://picsum.photos/id/1016/112/112"
@@ -758,7 +755,9 @@
               },
               {
                 "id": "waterfall",
-                "headline": "Waterfall",
+                "overline": "Guided walk",
+                "headline": "Waterfall path",
+                "supportingText": "Sunday, 10:00",
                 "leading": {
                   "type": "image",
                   "content": "https://picsum.photos/id/1039/112/112"

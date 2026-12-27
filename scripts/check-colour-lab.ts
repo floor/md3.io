@@ -5,6 +5,7 @@ import { applyScheme } from 'material/theme';
 import { createSchemeByName } from 'material/theme/variants';
 import { LAB_DEFAULT, LAB_ROLES, LAB_SEEDS, LAB_VARIANTS, labJavaScript, type LabState } from '../src/shared/colour-lab';
 import { handleRequest } from '../server';
+import { switchMode } from './panel-driver';
 
 const server = Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: handleRequest });
 const browser = await chromium.launch();
@@ -148,7 +149,7 @@ try {
     await page.screenshot({ path: output + '/colour-lab-inspector-' + width + '.png', fullPage: true });
   }
   const isolatedStyle = await stage.getAttribute('style');
-  await page.locator('#theme-toggle').click();
+  await switchMode(page, page.locator('#theme-toggle'));
   assert(await stage.getAttribute('style') === isolatedStyle, 'Site appearance does not overwrite the experimental scheme');
   await page.goto(server.url.origin + '/styles/color/');
   await page.goBack();

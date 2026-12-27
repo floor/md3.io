@@ -7,6 +7,7 @@ import { defineCard, defineDivider, defineList, defineSideSheet } from 'material
 import { STAYS, staysCount, stayShown } from '../../shared/stays';
 import { define as defineButtonCard } from './button';
 import { define as defineCheckboxCard } from './checkbox';
+import { glide } from './motion';
 
 type Box = HTMLElement & { checked?: boolean };
 // The stays app (src/server/sheet-screens.ts): its sheet's filters narrow the places as they are ticked.
@@ -23,7 +24,7 @@ const filterStays = (visual: Element): (() => void) | void => {
   const show = () => {
     const chosen = boxes.filter(box => box.checked).map(box => box.getAttribute('value')!);
     const fits = (place: HTMLElement) => stayShown(STAYS[Number(place.dataset.stay)]!, chosen);
-    for (const place of places) if (!list) place.hidden = !fits(place);
+    if (!list) glide(places, () => { for (const place of places) place.hidden = !fits(place); });
     // A list shows every row it holds, so it is given the ones that fit; a chosen row stays chosen while it is there.
     list?.replaceChildren(...places.filter(fits));
     const left = places.filter(fits).length;

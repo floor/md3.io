@@ -119,7 +119,7 @@ describe('stylesheets', () => {
     const split = (list: string) => { const out: string[] = []; let depth = 0, from = 0; for (let i = 0; i < list.length; i++) { if ('(['.includes(list[i]!)) depth++; else if (')]'.includes(list[i]!)) depth--; else if (list[i] === ',' && !depth) { out.push(list.slice(from, i)); from = i + 1; } } return [...out, list.slice(from)]; };
     const without = [['/', 'home'], ['/components/', 'catalog'], ['/addons/', 'addons-catalog']] as const;
     const dev = devHtml(without.map(([path]) => path));
-    expect(dev[1]).toContain('catalog-scaffold');
+    expect(dev[1]).toContain('component-card');
     for (const [at, [path, bundle]] of without.entries()) for (const page of [await html(path), dev[at]!]) {
       expect(stylesheetBundles[bundle] as readonly string[]).not.toContain('component-pages');
       expect(page, path).toContain(`/dist/css/${bundle}.`);

@@ -1,0 +1,109 @@
+// Every example's code is its whole scene's (the owner, 2026-12-26: "can we see the real code of the whole scene"): each
+// component its figure shows, the rules that place it, and what it does (src/server/scene-code.ts, data/scenes).
+import { treeCodes } from '../src/server/tree-code';
+import { describe, expect, test } from 'bun:test';
+import { readdirSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { figuresOf, playgroundCodePayload, PLAYGROUND_PAGES } from '../src/server/component-properties';
+import { isScene } from '../src/server/scene-code';
+
+const ROOT = resolve(import.meta.dir, '..'), SCENES = resolve(ROOT, 'data/scenes');
+const figures = PLAYGROUND_PAGES.flatMap(slug => figuresOf(slug).map(figure => ({ ...figure, name: `${slug} ${figure.at}` })));
+const scenes = figures.filter(({ html }) => /^<div class="/.test(html));
+const scriptOf = (html: string) => html.split('<script type="module">')[1] ?? '';
+
+describe("an example's code is its whole scene", () => {
+  test('it has every component its figure shows', () => {
+    // One a script draws is counted by the element its code writes: its figure has the scene around it.
+    const short = figures.filter(({ markup, html }) => (markup.includes('<md3-catalog-') ? isScene(markup, html) && !/^<div class="/.test(html) : isScene(markup, html, true)));
+    expect(short.map(({ name }) => name)).toEqual([]);
+    expect(scenes.length).toBeGreaterThan(120);
+  });
+
+  test('a group shown together has every one of its values', () => {
+    const empty: string[] = [];
+    for (const slug of PLAYGROUND_PAGES) {
+      const { groups } = JSON.parse(readFileSync(resolve(ROOT, `data/overview/${slug}.json`), 'utf8')) as { groups: { key: string; set?: boolean }[] };
+      for (const { key } of groups.filter(group => group.set)) {
+        const html = playgroundCodePayload(slug, `property-${key}-set-code`)?.codes.find(code => code.framework === 'html')?.html.replace(/<[^>]*>/g, '') ?? '';
+        if (/&lt;m-list&gt;\s*&lt;\/m-list&gt;/.test(html)) empty.push(`${slug} ${key}`);
+      }
+    }
+    expect(empty).toEqual([]);
+  });
+
+  test("a rule for a component's part is in it", () => {
+    const heating = scenes.filter(({ markup }) => markup.includes('data-fields-app="home"'));
+    expect(heating.length).toBeGreaterThan(0);
+    for (const { codes } of heating) for (const code of Object.values(codes)) expect(code).toContain('m-list::part(trailing)');
+  });
+
+  test('no word of the site is in it', () => {
+    const ours = scenes.filter(({ codes }) => Object.values(codes).some(code => /property-|md3-catalog|data-playground|is-live|shadowrootmode/.test(code)));
+    expect(ours.map(({ name }) => name)).toEqual([]);
+  });
+
+  test('an app that does something has its script, and the script finds its parts', () => {
+    const wrong: string[] = [];
+    for (const { name, markup, html } of scenes) {
+      const app = /data-(?:wait|snack|tip|menu|fields)-app="[^"]*"/.exec(markup)?.[0];
+      if (app && !/^ {2}function /m.test(scriptOf(html))) wrong.push(`${name}: ${app} has no script`);
+      const page = html.split('<style>')[0]!;
+      for (const [, hook] of scriptOf(html).matchAll(/querySelector(?:All)?\('\[(data-[\w-]+)[\]="]/g)) if (!page.includes(hook!)) wrong.push(`${name}: its script looks for ${hook}`);
+      for (const [, key] of scriptOf(html).matchAll(/\bdataset\?\.(\w+)/g)) {
+        const hook = `data-${key!.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`)}`;
+        if (!page.includes(` ${hook}`)) wrong.push(`${name}: its script looks for ${hook}`);
+      }
+    }
+    // Parts only some of the scenes that share a script have, which it allows for.
+    expect(wrong.filter(text => !/data-(stays-(show|left)|fab-field)$/.test(text))).toEqual([]);
+  });
+
+  test('every script is of a scene, and starts with a function on its element', () => {
+    const all = scenes.map(({ html }) => scriptOf(html)).join('\n');
+    for (const file of readdirSync(SCENES)) {
+      const start = /^function (\w+)\(app(?:, signal)?\) \{$/m.exec(readFileSync(resolve(SCENES, file), 'utf8'))?.[1];
+      expect(start, file).toBeDefined();
+      expect(all.includes(`  ${start}(`), `${file} is of no scene`).toBe(true);
+    }
+  });
+
+  test('all a script listens to ends with the signal its framework aborts', () => {
+    for (const file of readdirSync(SCENES)) {
+      const script = readFileSync(resolve(SCENES, file), 'utf8');
+      const listens = script.match(/(?<!signal\?)\.addEventListener\(/g)?.length ?? 0, ends = script.match(/\bsignal \}\)/g)?.length ?? 0;
+      expect(ends, file).toBe(listens);
+      if (/setInterval|new \w+Observer/.test(script)) expect(script, file).toContain("signal?.addEventListener('abort'");
+    }
+  });
+
+  test('photos decoded after their page is gone bring no album back', async () => {
+    const decodes: { album: string; done: () => void }[] = [];
+    const albums = ['Lake', 'Forest'].map(name => ({ dataset: { album: name }, hidden: false, querySelectorAll: () => [{ decode: () => new Promise<void>(done => { decodes.push({ album: name, done }); }) }] }));
+    const rail = Object.assign(new EventTarget(), { value: 'Lake' }), parts: Record<string, unknown> = { 'm-navigation-rail': rail, 'm-app-bar': { setAttribute() {} }, '[data-state="wait"]': { hidden: false } };
+    const app = { querySelector: (selector: string) => parts[selector], querySelectorAll: () => albums };
+    const openAlbums = new Function(`${readFileSync(resolve(SCENES, 'open-albums.js'), 'utf8')}\nreturn openAlbums;`)() as (app: unknown, signal?: AbortSignal) => void;
+    // React's Strict Mode: set up, stopped, set up again; then another album is chosen, and is the first to be ready.
+    const first = new AbortController();
+    openAlbums(app, first.signal);
+    first.abort();
+    openAlbums(app, new AbortController().signal);
+    rail.dispatchEvent(new CustomEvent('change', { detail: { value: 'Forest' } }));
+    for (const album of ['Forest', 'Lake']) {
+      for (const decode of decodes.filter(one => one.album === album)) decode.done();
+      await Bun.sleep(0);
+      expect(albums.filter(one => !one.hidden).map(one => one.dataset.album)).toEqual(['Forest']);
+    }
+    expect(decodes.length).toBe(3);
+  });
+
+  test('a framework starts the script with its signal, and what the reader changes is a starting value', () => {
+    const markup = '<div class="app"><m-switch checked aria-label="Wi-Fi"></m-switch><m-menu anchor="more"></m-menu></div>';
+    const { react, vue } = treeCodes(markup, { page: { css: '', script: 'function count(app, signal) {\n}', calls: ['count'], icons: [] } });
+    expect(react).toContain('count(root.current, stop.signal);\n    return () => stop.abort();');
+    expect(react).toContain('<Switch defaultChecked ariaLabel="Wi-Fi" />');
+    expect(react).toContain('<Menu anchor="more" />');
+    expect(vue).toContain('onBeforeUnmount(() => stop.abort());');
+    expect(vue).toContain('<MSwitch default-checked aria-label="Wi-Fi" />');
+  });
+});

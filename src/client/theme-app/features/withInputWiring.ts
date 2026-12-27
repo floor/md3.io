@@ -1,6 +1,7 @@
 // User actions → handlers, one direction only.
 import type { App } from '../core/foundation';
 import { currentAppearance, setAppearance } from '../../site/appearance';
+import { inStep } from '../../theme/in-step';
 
 export const withInputWiring = () => (app: App) => {
   const { ui, source, copy, image, element } = app;
@@ -8,7 +9,7 @@ export const withInputWiring = () => (app: App) => {
   ui.variant.on('change', (event: { value: string }) => app.variant.setVariant(event.value));
   ui.contrast.on('change', (event: { values: string[] }) => { if (event.values[0] !== undefined) app.variant.setContrast(Number(event.values[0])); });
   // The site's one appearance: the rail's button and this one switch the same mode.
-  ui.mode.on('click', () => setAppearance({ mode: currentAppearance().mode === 'dark' ? 'light' : 'dark' }));
+  ui.mode.on('click', () => inStep(() => setAppearance({ mode: currentAppearance().mode === 'dark' ? 'light' : 'dark' })));
   const onShare = () => copy.link();
   const onCopy = ({ hex, role }: { hex: string; role: string }) => copy.hex(hex, role);
   ui.scheme.on('copy', onCopy);

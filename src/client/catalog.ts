@@ -97,6 +97,8 @@ registerPage('catalog', (content, life) => {
       if (load) load().then(module => {
         if (!life.active) return;
         const cleanup = module.define(entry.target);
+        // From here what an example brings on screen has its transition; what the page came with is there at once.
+        entry.target.classList.add('is-live');
         if (cleanup) life.add(cleanup);
         if (entry.target.querySelector('[data-opener]')) void import('./catalog/opener').then(({ opener }) => opener(entry.target));
         if ((entry.target as HTMLElement).dataset.marks) void import('./catalog/marks').then(({ marks }) => { if (life.active) life.add(marks(entry.target as HTMLElement)); });

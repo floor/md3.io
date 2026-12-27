@@ -1,5 +1,5 @@
 /* The device stage (src/client/device-stage, src/shared/device-stage.ts): a stage that cuts what leaves it, a device
-   on it placed by the camera (a transform from its top-left corner), and the controls under it. The device's sizes
+   on it placed and scaled by the camera (cameraStyle), and the controls under it. The device's sizes
    come from its custom properties (deviceStyle): its window at its real size, the status or title bar over it, the
    bezel on each axis and the screen's corners; its attributes (deviceAttributes) give its turn, its camera cutout and
    its home button, drawn simply: no maker's hardware. The frame's colour is the site's device frame's
@@ -54,11 +54,14 @@
 /* A catalog figure's screen at its real size, its status bar the stage's, above it (src/client/catalog/dialog.ts). */
 .device-stage__screen { --catalog-dialog-zoom: 1; --catalog-status-bar: 0px; }
 /* A playground's figure (src/client/playground/render.ts, staged): the stage fills its block, on the block's own
-   background; a value's number stays beside it in a row, under it otherwise. */
+   background; a value's number floats over it, in the middle of its start edge, in line with the toolbar. */
 .catalog-visual.property-stage.playground.playground--staged { display: flex; align-items: stretch; padding: 0; }
-.playground--staged > .property-value { flex: 1; min-width: 0; grid-template-columns: 2.5em minmax(0, 1fr); justify-items: stretch; align-content: center; gap: 0; padding-inline-start: 12px; }
-@media (max-width: 839px) { .playground--staged > .property-value { grid-template-columns: minmax(0, 1fr); gap: 0 0; padding: 0 0 16px; } }
-.playground--staged > .device-stage, .playground--staged > .property-value > .device-stage { flex: 1; min-width: 0; margin: 0; gap: 0; }
+.playground.playground--staged > .property-value { position: relative; flex: 1; min-width: 0; grid-template-columns: minmax(0, 1fr); justify-items: stretch; align-content: center; gap: 0; margin: 0; }
+.playground.playground--staged > .property-value > figcaption { position: absolute; z-index: 2; inset-block-start: 50%; inset-inline-start: calc(32px * var(--playground-zoom) - 6px); translate: 0 -50%; pointer-events: none; }
+/* The device can reach the block's edges: the stage is cut at the block's corners, its focus ring inside. */
+.playground--staged > .property-value { border-radius: inherit; }
+.playground--staged > .device-stage, .playground--staged > .property-value > .device-stage { flex: 1; min-width: 0; margin: 0; gap: 0; border-radius: inherit; overflow: clip; }
+.playground--staged .device-stage__viewport:focus-visible { outline-offset: -2px; }
 .playground--staged .device-stage__viewport { height: 100%; background: transparent; border-radius: 0; }
 .playground--staged .device-stage__controls { padding: 4px 12px 8px; }
 /* The controls unfold from the block's bottom edge (its settings button, playground's withSettings) inside the stage's
@@ -69,10 +72,11 @@
 .device-stage__settings { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; transition: grid-template-rows var(--settings-motion), opacity var(--settings-motion), visibility 0s 300ms; }
 .device-stage__settings > div { min-height: 0; overflow: hidden; }
 .playground--settings .device-stage__settings { grid-template-rows: 1fr; visibility: visible; opacity: 1; transition: grid-template-rows var(--settings-motion), opacity var(--settings-motion), visibility 0s; }
-.playground--staged > .playground__corner--bottom-start { flex-direction: column; }
+/* Its buttons float over the device: the toolbar's near the edge, the others in line with the toolbar's. */
+.playground--staged:has(> .playground__corner .playground__tool--settings) { --playground-edge: calc(6px + 12px * var(--playground-zoom)); }
+.playground--staged > .playground__corner:has(.playground__tool--settings) { bottom: 6px; inset-inline-start: 6px; }
 .playground--staged > :is(.playground__corner--bottom-start, .playground__corner--bottom-end) { transition: translate var(--settings-motion); }
 .playground--settings > :is(.playground__corner--bottom-start, .playground__corner--bottom-end) { translate: 0 calc(-1 * var(--playground-settings-height, 0px)); }
-.playground--settings .playground__tool--settings.mtrl-icon-button { background: var(--mtrl-sys-color-secondary-container); color: var(--mtrl-sys-color-on-secondary-container); }
 @media (prefers-reduced-motion: reduce) { .device-stage__settings, .playground--settings .device-stage__settings, .playground--staged > :is(.playground__corner--bottom-start, .playground__corner--bottom-end) { transition: none; } }
 /* A phone's and a tablet's status bar (catalog.ts, statusBar). */
 .device-stage__bar .catalog-frame__status { display: flex; justify-content: space-between; align-items: center; height: 100%; box-sizing: border-box; padding: 4px 28px 0; font: 500 14px/20px Roboto, system-ui, sans-serif; }
@@ -115,9 +119,12 @@
 }
 .device-stage__camera { display: flex; align-items: center; gap: 2px; }
 .device-stage__camera { margin-inline-start: auto; }
-.device-stage__scale {
-  min-width: 48px; padding: 6px 4px; border: 0; border-radius: 8px; background: none; color: var(--mtrl-sys-color-on-surface-variant);
-  font: 500 12px/16px Roboto, system-ui, sans-serif; font-variant-numeric: tabular-nums; cursor: pointer;
+/* Material's buttons, zoomed as the playground's are (playground.css; the owner, 2026-12-26): its 40px ones, and its 32px
+   one with a text, which stays 12px, are 28px. Whole under a finger. The model's opens a menu, which material does not
+   place right by a zoomed button yet (floor/material#2298): it is not zoomed. */
+@media not (pointer: coarse) {
+  .device-stage__devices, .device-stage__controls m-icon-button { zoom: 0.7; }
+  .device-stage__scale { zoom: 0.875; }
 }
-.device-stage__scale:hover { background: color-mix(in srgb, var(--mtrl-sys-color-on-surface) 8%, transparent); }
-.device-stage__scale:focus-visible { outline: 2px solid var(--mtrl-sys-color-primary); }
+/* As wide at 5% as at 100%: the buttons beside it stay in place. */
+.device-stage__scale { justify-content: center; min-width: 64px; font-variant-numeric: tabular-nums; }

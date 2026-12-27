@@ -2,6 +2,7 @@
 import 'material/elements/css/scroll-field';
 import { defineScrollField } from 'material/components/scroll-field/element';
 import { SETTINGS_MONTHS, daysInMonth } from '../../shared/content/scroll-fields';
+import { glide } from './motion';
 import { runFieldsApp } from './scroll-app';
 
 export interface ScrollFieldModeHost {
@@ -63,14 +64,14 @@ function wireSettingsCard(card: Element): void {
   const rows = [...card.querySelectorAll<HTMLElement>('[data-settings-row]')];
   const panels = new Map([...card.querySelectorAll<HTMLElement>('[data-settings-panel]')].map(panel => [panel.dataset.settingsPanel!, panel]));
   const rowOf = (key: string) => rows.find(row => row.dataset.settingsRow === key);
-  const open = (key: string | null) => {
+  const open = (key: string | null) => glide(rows.map(row => row.closest<HTMLElement>('m-list') ?? row), () => {
     for (const row of rows) {
       const mine = row.dataset.settingsRow === key;
       if (mine === (row.getAttribute('aria-expanded') === 'true')) continue;
       row.setAttribute('aria-expanded', String(mine));
       panels.get(row.dataset.settingsRow!)!.hidden = !mine;
     }
-  };
+  });
   const activate = (row: HTMLElement) => open(row.getAttribute('aria-expanded') === 'true' ? null : row.dataset.settingsRow ?? null);
   for (const row of rows) {
     row.style.cursor = 'pointer';

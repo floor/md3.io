@@ -9,9 +9,9 @@ export function catalogPhoto(url: string): CatalogPhotoEntry | null {
   return catalogPhotos[`${match[1]}/${match[2]}/${match[3]}`] ?? null;
 }
 
-/** Local hashed WebP URL for a single-URL component slot (e.g. createCarousel). */
+/** The local 2x AVIF for a component that takes one URL (e.g. createCarousel): the file the server draws there. */
 export function localCatalogPhotoUrl(url: string): string {
-  return catalogPhoto(url)?.webp2 ?? url;
+  return catalogPhoto(url)?.avif2 ?? url;
 }
 
 /** Render a local `<picture>` with AVIF + WebP + JPEG 1x/2x sources for a catalog figure. */
