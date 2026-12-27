@@ -36,8 +36,11 @@ function lookup(manifest: PhotoManifest, url: string): PhotoManifestEntry | null
  * - `<img>` becomes `<picture>` with AVIF + WebP + JPEG 1x/2x sources, explicit
  *   `width`/`height`, `decoding="async"`, `fetchpriority="high"` on the first photo
  *   (LCP candidate, no `loading="lazy"`), and `loading="lazy"` on subsequent photos.
- * - `<m-carousel-item image="...">` and `<m-list-item leading-image="...">` point at
- *   local hashed WebP URLs (these material elements only accept a single URL attribute).
+ * - `<m-carousel-item image="...">` and `<m-list-item leading-image="...">` point at the
+ *   local 2x AVIF (these material elements only accept a single URL attribute).
+ * - An `<img>` a component drew itself, in its declarative shadow root, stays the plain
+ *   `<img>` it is, with that same AVIF. The component's script draws the photo again: a
+ *   `<picture>` around the first one moves it, and another format downloads it twice.
  * - `<pre>`, `<script>`, and `<style>` blocks are skipped so copyable code keeps picsum URLs.
  */
 export function rewriteLocalPhotos(html: string, manifest = loadPhotoManifest()): string {
@@ -45,16 +48,26 @@ export function rewriteLocalPhotos(html: string, manifest = loadPhotoManifest())
 
   let lcpAssigned = false;
   let carouselCount = 0;
+  // The open templates, outermost first: whether each is a component's shadow root.
+  const templates: boolean[] = [];
 
   const rewriteSegment = (segment: string): string => {
-    if (!segment.includes('picsum.photos/id/')) return segment;
+    if (!segment.includes('picsum.photos/id/') && !segment.includes('template')) return segment;
 
     // 1. Track <m-carousel> boundaries so below-the-fold carousels don't eagerly load slide 0.
     //    Rewrites <img ...>, <m-carousel ...>, <m-carousel-item ...>, and <m-list-item ...> in document order.
     return segment.replace(
-      /<(img|m-carousel-item|m-carousel|m-list-item|m-search)\b([^>]*?)(\s*\/?)>/gi,
+      /<(img|m-carousel-item|m-carousel|m-list-item|m-search|\/?template)\b([^>]*?)(\s*\/?)>/gi,
       (full, rawTag: string, rawAttrs: string, selfClose: string) => {
         const tag = rawTag.toLowerCase();
+        if (tag === 'template') {
+          templates.push(/\bshadowrootmode=/i.test(rawAttrs));
+          return full;
+        }
+        if (tag === '/template') {
+          templates.pop();
+          return full;
+        }
         if (tag === 'm-carousel') {
           carouselCount++;
           return full;
@@ -65,7 +78,7 @@ export function rewriteLocalPhotos(html: string, manifest = loadPhotoManifest())
           if (!imgAttr) return full;
           const entry = lookup(manifest, imgAttr[2]!);
           if (!entry) return full;
-          let attrs = rawAttrs.replace(/\b(src|image)="[^"]+"/i, `${imgAttr[1]}="${entry.webp2}"`);
+          let attrs = rawAttrs.replace(/\b(src|image)="[^"]+"/i, `${imgAttr[1]}="${entry.avif2}"`);
           // The first carousel keeps default loading (slide 0 eager, slides 1+ lazy);
           // subsequent carousels below the fold default every slide to lazy.
           if (carouselCount > 1 && !/\bloading=/i.test(attrs)) {
@@ -81,14 +94,14 @@ export function rewriteLocalPhotos(html: string, manifest = loadPhotoManifest())
             const entry = lookup(manifest, url);
             if (!entry) return m;
             changed = true;
-            return `leading-image="${entry.webp2}"`;
+            return `leading-image="${entry.avif2}"`;
           });
           if (attrs.includes('picsum.photos/id/')) {
             attrs = attrs.replace(PICSUM_INLINE, (m, id: string, w: string, h: string) => {
               const entry = manifest.slots[`${id}/${w}/${h}`];
               if (!entry) return m;
               changed = true;
-              return entry.webp2;
+              return entry.avif2;
             });
           }
           return changed ? `<${rawTag}${attrs}${selfClose}>` : full;
@@ -122,6 +135,8 @@ export function rewriteLocalPhotos(html: string, manifest = loadPhotoManifest())
           ? ' decoding="async" fetchpriority="high"'
           : ' loading="lazy" decoding="async"';
         lcpAssigned = true;
+
+        if (templates.at(-1)) return `<img${attrs} src="${entry.avif2}"${priority}>`;
 
         return `<picture${slotAttr}>`
           + `<source type="image/avif" srcset="${entry.avif1} 1x, ${entry.avif2} 2x">`

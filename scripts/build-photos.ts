@@ -160,7 +160,7 @@ async function main() {
     }));
   await writeFile(resolve(root, 'dist/photo-catalog-map.json'), JSON.stringify(catalogMap));
 
-  const previewMap = Object.fromEntries(Object.entries(sortedSlots).map(([key, entry]) => [key, entry.webp2]));
+  const previewMap = Object.fromEntries(Object.entries(sortedSlots).map(([key, entry]) => [key, entry.avif2]));
   await writeFile(resolve(root, 'dist/photo-preview-map.json'), JSON.stringify(previewMap));
 
   const elapsed = ((performance.now() - started) / 1000).toFixed(2);
