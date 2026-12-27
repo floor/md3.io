@@ -157,6 +157,10 @@ import arrowDownward from '../../icons/arrow_downward.svg' with { type: 'text' }
 import calendarToday from '../../icons/calendar_today.svg' with { type: 'text' };
 import calendarTodayFill from '../../icons/calendar_today-fill.svg' with { type: 'text' };
 import scheduleFill from '../../icons/schedule-fill.svg' with { type: 'text' };
+import squareFoot from '../../icons/square_foot.svg' with { type: 'text' };
+import scaleFill from '../../icons/scale-fill.svg' with { type: 'text' };
+import straightenFill from '../../icons/straighten-fill.svg' with { type: 'text' };
+import keyboardFill from '../../icons/keyboard-fill.svg' with { type: 'text' };
 import chat from '../../icons/chat.svg' with { type: 'text' };
 import folderShared from '../../icons/folder_shared.svg' with { type: 'text' };
 import forest from '../../icons/forest.svg' with { type: 'text' };
@@ -335,6 +339,10 @@ export const symbols = {
   calendarToday: trim(calendarToday),
   calendarTodayFill: trim(calendarTodayFill),
   scheduleFill: trim(scheduleFill),
+  squareFoot: trim(squareFoot),
+  scaleFill: trim(scaleFill),
+  straightenFill: trim(straightenFill),
+  keyboardFill: trim(keyboardFill),
   chat: trim(chat),
   folderShared: trim(folderShared),
   forest: trim(forest),
@@ -517,6 +525,10 @@ const files: Record<keyof typeof symbols, string> = {
   calendarToday: 'calendar_today',
   calendarTodayFill: 'calendar_today-fill',
   scheduleFill: 'schedule-fill',
+  squareFoot: 'square_foot',
+  scaleFill: 'scale-fill',
+  straightenFill: 'straighten-fill',
+  keyboardFill: 'keyboard-fill',
   chat: 'chat',
   folderShared: 'folder_shared',
   forest: 'forest',

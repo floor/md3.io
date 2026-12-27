@@ -14,7 +14,7 @@ function setAlert(app, signal) {
     for (const part of parts) {
       const shown = part.dataset.part === name && !part.hasAttribute('data-shown');
       part.toggleAttribute('data-shown', shown);
-      part.querySelector('.alert__fields').hidden = !shown;
+      part.querySelector('.setting__fields').hidden = !shown;
       button(part.dataset.part).setAttribute('aria-expanded', shown);
     }
   }, { signal });

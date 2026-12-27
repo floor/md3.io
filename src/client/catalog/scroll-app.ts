@@ -1,5 +1,5 @@
-// The scroll fields page's apps (src/server/scroll-screens.ts): the heating of the room chosen, an alert's date and time, and a camera
-// whose picture shows what its three values do.
+// The scroll fields page's apps (src/server/scroll-screens.ts): the heating of the room chosen, a person's measurements, and a camera
+// whose picture shows what its three values do; and the time picker page's alert.
 import { SETTINGS_MONTHS, daysInMonth } from '../../shared/content/scroll-fields';
 import { $, pressed } from './app-rows';
 import { appear, unfold } from './motion';
@@ -39,29 +39,93 @@ const home = (scene: HTMLElement, [temperature, unit]: Field[], signal: AbortSig
   }, { signal });
 };
 
-const alert = (scene: HTMLElement, [month, day, year]: Field[], signal: AbortSignal) => {
-  const parts = [...scene.querySelectorAll<HTMLElement>('[data-part]')], picker = $<Field>(scene, 'm-timepicker');
-  // A list takes its row's button into its own root.
-  const button = (name: string) => { const list = $(scene, `[data-part="${name}"] > m-list`); return list.querySelector('m-button') ?? list.shadowRoot!.querySelector('m-button')!; };
+/** Rows that open onto their fields, one at a time; gives what is in a row, which its list has taken into its own root. */
+const settings = (scene: HTMLElement, signal: AbortSignal, opened?: (part: HTMLElement) => void) => {
+  const parts = [...scene.querySelectorAll<HTMLElement>('[data-part]')];
+  const inRow = (name: string, selector: string) => { const list = $(scene, `[data-part="${name}"] > m-list`); return list.querySelector<HTMLElement>(selector) ?? list.shadowRoot?.querySelector<HTMLElement>(selector); };
   scene.addEventListener('click', event => {
     const name = pressed(event, '[data-sets]')?.dataset.sets;
     if (!name) return;
-    // One row's fields at a time; its button closes them too.
+    // The open row's button closes it too.
     const changing = parts.filter(part => part.dataset.part === name || part.hasAttribute('data-shown'));
-    for (const part of changing) button(part.dataset.part!).setAttribute('aria-expanded', String(part.toggleAttribute('data-shown')));
-    unfold(changing.map(part => [$(part, '.property-alert__fields'), part.hasAttribute('data-shown')]));
+    for (const part of changing) {
+      const open = part.toggleAttribute('data-shown'), typing = inRow(part.dataset.part!, '[data-types]');
+      inRow(part.dataset.part!, 'm-button')!.setAttribute('aria-expanded', String(open));
+      if (typing) typing.hidden = !open;
+      if (open) opened?.(part);
+    }
+    unfold(changing.map(part => [$(part, '.property-setting__fields'), part.hasAttribute('data-shown')]));
   }, { signal });
+  /** What a row says, and whether that is new: a button whose words are replaced while it is pressed is not clicked. */
+  const say = (name: string, text: string) => {
+    const button = inRow(name, 'm-button')!;
+    if (button.textContent === text) return false;
+    button.textContent = text;
+    return true;
+  };
+  return { say };
+};
+
+const alert = (scene: HTMLElement, [month, day, year]: Field[], signal: AbortSignal) => {
+  const picker = $<Field>(scene, 'm-timepicker'), { say } = settings(scene, signal);
   const setDate = () => {
     const at = SETTINGS_MONTHS.indexOf(String(valueOf(month!))), days = daysInMonth(numberOf(year!), at), chosen = Math.min(numberOf(day!), days);
     day!.values = Array.from({ length: days }, (_, index) => index + 1);
     if (chosen !== numberOf(day!)) set(day!, chosen);
-    button('date').textContent = new Date(numberOf(year!), at, chosen).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+    say('date', new Date(numberOf(year!), at, chosen).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }));
   };
   for (const field of [month!, day!, year!]) field.addEventListener('change', setDate, { signal });
   for (const type of ['input', 'change']) picker.addEventListener(type, () => {
     const [hours, minutes] = String(valueOf(picker)).split(':') as [string, string];
-    button('time').textContent = `${Number(hours) % 12 || 12}:${minutes} ${Number(hours) < 12 ? 'AM' : 'PM'}`;
+    say('time', `${Number(hours) % 12 || 12}:${minutes} ${Number(hours) < 12 ? 'AM' : 'PM'}`);
   }, { signal });
+};
+
+const measurements = (scene: HTMLElement, [pounds, kilograms, feet, inches, centimeters]: Field[], signal: AbortSignal) => {
+  let metric = false, used = feet!;
+  const fields = [pounds!, kilograms!, feet!, inches!, centimeters!], save = $(scene, '[data-save]');
+  const fieldsOf = (part: Element) => [...part.querySelectorAll<Field>(`[data-unit="${metric ? 'metric' : 'imperial'}"] m-scroll-field`)];
+  const { say } = settings(scene, signal, part => { used = fieldsOf(part)[0] ?? used; });
+  const unsaved = () => { if (save.textContent !== 'Save') save.textContent = 'Save'; };
+  scene.addEventListener('input', unsaved, { signal });
+  // Kept in kilograms and centimeters, as chosen: a change of units and back gives the same numbers.
+  let weight = numberOf(pounds!) * 0.45359237, height = (numberOf(feet!) * 12 + numberOf(inches!)) * 2.54;
+  const said = () => {
+    const heavy = say('weight', metric ? `${valueOf(kilograms!)} kg` : `${valueOf(pounds!)} lbs`);
+    const tall = say('height', metric ? `${valueOf(centimeters!)} cm` : `${valueOf(feet!)}' ${valueOf(inches!)}"`);
+    if (heavy || tall) unsaved();
+  };
+  const convert = () => {
+    if (metric) { set(kilograms!, Math.round(weight)); set(centimeters!, Math.round(height)); return; }
+    const tall = Math.round(height / 2.54);
+    set(pounds!, Math.round(weight / 0.45359237));
+    set(feet!, Math.floor(tall / 12));
+    set(inches!, tall % 12);
+  };
+  let converting = false;
+  for (const field of fields) {
+    field.addEventListener('change', () => {
+      if (converting) return;
+      if (field === kilograms) weight = numberOf(field);
+      else if (field === pounds) weight = numberOf(field) * 0.45359237;
+      else height = field === centimeters ? numberOf(field) : (numberOf(feet!) * 12 + numberOf(inches!)) * 2.54;
+      said();
+    }, { signal });
+    for (const type of ['pointerdown', 'focusin']) field.addEventListener(type, () => { used = field; }, { signal });
+  }
+  $(scene, '[data-units]').addEventListener('change', event => {
+    const { value } = (event as CustomEvent<{ value: string | string[] }>).detail;
+    metric = String(value) === 'metric';
+    say('units', metric ? 'Metric' : 'Imperial');
+    for (const row of scene.querySelectorAll<HTMLElement>('[data-unit]')) row.hidden = row.dataset.unit !== (metric ? 'metric' : 'imperial');
+    converting = true;
+    convert();
+    converting = false;
+    said();
+  }, { signal });
+  // The keyboard types in the open row's field, the one used last; the field scrolls again once it is left.
+  scene.addEventListener('click', event => { if (pressed(event, '[data-types]')) { used.mode = 'input'; used.setAttribute('mode', 'input'); } }, { signal });
+  save.addEventListener('click', () => { save.textContent = 'Saved'; }, { signal });
 };
 
 const camera = (scene: HTMLElement, [iso, shutter, aperture]: Field[], signal: AbortSignal) => {
@@ -82,7 +146,7 @@ const camera = (scene: HTMLElement, [iso, shutter, aperture]: Field[], signal: A
   }, { signal });
 };
 
-const APPS: Record<string, (scene: HTMLElement, fields: Field[], signal: AbortSignal) => void> = { home, alert, camera };
+const APPS: Record<string, (scene: HTMLElement, fields: Field[], signal: AbortSignal) => void> = { home, alert, measurements, camera };
 
 /** Runs the app of a figure; returns its undo. */
 export const runFieldsApp = (scene: HTMLElement): (() => void) => {
@@ -90,6 +154,7 @@ export const runFieldsApp = (scene: HTMLElement): (() => void) => {
   void import('./scaffold').then(screen => screen.define(scene));
   if (scene.querySelector('m-app-bar')) void import('./app-bar').then(bar => bar.define());
   if (scene.querySelector('m-switch')) void import('./switch').then(toggle => toggle.define());
+  if (scene.querySelector('m-button-group')) void import('./button-group').then(group => group.define());
   if (scene.querySelector('m-timepicker')) void import('./inline-picker').then(picker => picker.define());
   APPS[scene.dataset.fieldsApp!]!(scene, fields, signal);
   // The button types a value in the field used last; the field scrolls again once it is left.

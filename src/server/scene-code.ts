@@ -133,7 +133,7 @@ const SCRIPTS: readonly [hook: RegExp, file: string][] = [
   [/ data-catalog-open=/, 'open-sheet'], [/ data-stays-filters\b/, 'filter-stays'], [/ data-photo-info\b/, 'caption-photo'], [/ data-mail-settings\b/, 'settle-mail'],
   [/ data-sheet-actions\b/, 'sheet-actions'], [/ data-sheet-people\b/, 'share-photo'], [/ data-map-filters\b/, 'pick-places'],
   [/ data-snack-app="photos"/, 'delete-photos'], [/ data-snack-app="inbox"/, 'archive-messages'], [/ data-snack-app="recipes"/, 'keep-recipes'], [/ data-snack-app="files"/, 'bin-files'], [/ data-snack-app="profile"/, 'save-profile'], [/ data-snack-app="maps"/, 'queue-maps'],
-  [/ data-fields-app="home"/, 'heat-rooms'], [/ data-fields-app="alert"/, 'set-alert'], [/ data-fields-app="camera"/, 'expose-photo'], [/ data-type-value\b/, 'type-value'], [/ data-scroll-toggle-pair\b/, 'toggle-typing'],
+  [/ data-fields-app="home"/, 'heat-rooms'], [/ data-fields-app="alert"/, 'set-alert'], [/ data-fields-app="measurements"/, 'set-measurements'], [/ data-fields-app="camera"/, 'expose-photo'], [/ data-type-value\b/, 'type-value'], [/ data-scroll-toggle-pair\b/, 'toggle-typing'],
   [/ data-search-none\b/, 'search-recipes'], [/ data-search-adaptive\b/, 'fit-search'], [/ data-search-opened\b/, 'open-search'], [/ data-start-scroll\b/, 'start-scrolled'], [/ data-show-all\b/, 'show-all'],
 ];
 const files = new Map<string, string>();
