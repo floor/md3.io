@@ -520,6 +520,7 @@ ${rows.map(([headline, supporting, symbol], at) => `${at ? "    { kind: 'divider
       imports: ['createButton'], parts: ['showAll.element', 'grid'],
       code: `
 const showAll = createButton({ text: ${quoted(action)}, variant: 'text' });
+showAll.element.setAttribute('aria-expanded', 'false');
 
 // Every photo in a grid, in the carousel's place until the button is pressed again.
 const grid = document.createElement('div');
@@ -535,6 +536,7 @@ showAll.on('click', () => {
   grid.style.display = open ? 'grid' : 'none';
   carousel.element.style.display = open ? 'none' : '';
   showAll.setText(!open ? ${quoted(action)} : ${quoted(less)});
+  showAll.element.setAttribute('aria-expanded', String(open));
 });
 `,
     });

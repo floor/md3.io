@@ -6,5 +6,6 @@ function showAll(app, signal) {
     photos.hidden = !photos.hidden;
     carousel.hidden = !photos.hidden;
     button.textContent = photos.hidden ? more : less;
+    button.setAttribute('aria-expanded', String(!photos.hidden));
   }, { signal });
 }
