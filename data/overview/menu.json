@@ -32,7 +32,7 @@
   },
   "glance": {
     "label": "glance",
-    "name": "playlist's menu",
+    "name": "files' menu",
     "background": "none",
     "content": {
       "template": "menu",
@@ -41,10 +41,11 @@
     "stage": {
       "devices": [
         "phone",
-        "tablet"
+        "tablet",
+        "desktop"
       ],
-      "device": "phone",
-      "height": 360,
+      "device": "desktop",
+      "height": 440,
       "cameras": {
         "phone": {
           "zoom": 1,
@@ -69,10 +70,23 @@
             0.5,
             0.07
           ]
+        },
+        "desktop": {
+          "zoom": 1,
+          "margin": -55,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.05
+          ]
         }
       },
       "models": {
-        "tablet": "ipad-mini"
+        "tablet": "ipad-mini",
+        "desktop": "window-1024"
       }
     }
   },
@@ -128,19 +142,19 @@
           }
         },
         {
-          "label": "row",
-          "name": "At a file's own button, one menu for every row. Star a file, duplicate it, or delete it.",
+          "label": "below",
+          "name": "Under its button, at the top of a playlist. Choose another order.",
           "content": {
             "template": "menu",
-            "figure": "placement-row"
+            "figure": "placement-below"
           },
           "stage": {
             "devices": [
-              "tablet",
-              "phone"
+              "phone",
+              "tablet"
             ],
-            "device": "tablet",
-            "height": 440,
+            "device": "phone",
+            "height": 360,
             "cameras": {
               "phone": {
                 "zoom": 1,

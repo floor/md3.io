@@ -641,6 +641,8 @@
 /* The apps with a menu (src/server/menu-screens.ts): it opens over the whole screen, and takes presses alone. */
 .property-app--menu > .property-surface { position: absolute; inset: 0; z-index: 2; display: block; pointer-events: none; }
 .property-app--menu [slot="main"]:has(> :is(.property-photo-view, .property-chat)) { height: 100%; }
+/* In a wide window the files keep to a readable width, their buttons near their names. */
+.property-app--menu[data-menu-app="files"] > m-scaffold { max-width: 776px; margin-inline: auto; }
 .property-photo-view--edit figure { position: relative; container-type: size; overflow: hidden; }
 .property-photo-view--edit img { position: absolute; top: 50%; left: 50%; width: 100cqw; height: 100cqh; translate: -50% -50%; transition: rotate 300ms, filter 300ms; }
 .property-photo-view--edit img.is-across { width: 100cqh; height: 100cqw; }

@@ -1251,7 +1251,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Each item a label, with an icon, a keyboard shortcut or a line of supporting text.</li>'
       + '<li>Dividers or gaps group the items; an item can open a submenu.</li>'
       + '<li>Arrow keys move through it; Escape closes it and returns focus to its button.</li></ul>',
-    caption: 'A playlist, in the order its menu gives it: choose another.', kind: 'menu',
+    caption: 'Files, one menu for every row: star a file, duplicate it, move it to the top, or delete it.', kind: 'menu',
   },
   // The button family at a glance: each in a small scene of its own, a card on the stage.
   button: {

@@ -40,8 +40,8 @@ export const MENU_PROPERTIES: Record<string, { config?: Partial<MenuConfig>; ent
   'color-standard': { config: { color: 'standard' }, entries: vertical('gap'), selected: 'editing' }, 'color-vibrant': { config: { color: 'vibrant' }, entries: vertical('gap'), selected: 'editing' },
   'density-default': { entries: vertical('divider') }, 'density-dense': { config: { dense: true }, entries: vertical('divider') },
   hero: { config: { position: 'bottom-end' }, entries: photo, trigger: 'photo', app: 'photo' },
-  glance: { config: { position: 'bottom-end' }, entries: songs, selected: 'added', trigger: 'sort', app: 'songs' },
-  'placement-above': { config: { position: 'top-start' }, entries: chat, trigger: 'add', app: 'chat' }, 'placement-row': { config: { position: 'bottom-end' }, entries: file, trigger: 'file', app: 'files' },
+  glance: { config: { position: 'bottom-end' }, entries: file, trigger: 'file', app: 'files' },
+  'placement-above': { config: { position: 'top-start' }, entries: chat, trigger: 'add', app: 'chat' }, 'placement-below': { config: { position: 'bottom-end' }, entries: songs, selected: 'added', trigger: 'sort', app: 'songs' },
 };
 /** Each opener as the code's trigger; the split button holds its own menu. */
 export const MENU_TRIGGERS: Record<Exclude<Trigger, 'split'>, Record<string, unknown>> = {
