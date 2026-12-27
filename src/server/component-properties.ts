@@ -43,7 +43,7 @@ import { messageApp, noteApp } from './message-screens';
 import { PHOTO_TOOLBAR, SNACKBAR_APPS } from './snackbar-screens';
 import { MENU_APPS } from './menu-screens';
 import { FORMATTING, TOOLTIP_APPS, TRACKS } from './tooltip-screens';
-import { FIELDS_APPS } from './scroll-screens';
+import { alertWith, FIELDS_APPS } from './scroll-screens';
 import { WAIT_APPS } from './wait-screens';
 import { SEARCH_APPS, searchApp } from './search-screens';
 import { existsSync, readFileSync } from 'node:fs';
@@ -725,6 +725,8 @@ ${scaffoldCode(title, downloadsBar, ['choice.element', '...Object.values(lists).
   // A picker in the app that uses it (picker-screens.ts).
   'picker-app': (slug, { template: _, app, inStage: __, ...options }) => ({ config: { ...options, open: true },
     markup: PICKER_APPS[app as keyof typeof PICKER_APPS](figureOf(slug, options, { in: 'app' }).replace(' class=', ` data-picker="${escape(String(options.value))}" class=`)) }),
+  // The time picker in an alert's page, open under its row (scroll-screens.ts).
+  'alert-app': (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: alertWith(markup) }; },
   // The apps of the snackbar's page, each with its snackbar over it (snackbar-screens.ts). `shut`: it waits for a press.
   'snackbar-app': (slug, { template: _, inStage: __, app, shut, ...config }) => ({ config,
     markup: SNACKBAR_APPS[app as keyof typeof SNACKBAR_APPS](figureOf(slug, config, { shut: shut === true }), app === 'photos' ? elementOf('toolbar', PHOTO_TOOLBAR).markup : '') }),
@@ -1108,7 +1110,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Three recommended sizes: small (1–2 digits), medium (3 digits), and large (4 digits).</li>'
       + '<li>Finite or infinitely looping lists.</li>'
       + '<li>Combine fields side by side to select a value and its unit of measurement.</li></ul>',
-    caption: 'A scroll time picker, inline, sets an alert. Press the date to set it the same way.',
+    caption: 'A person\'s weight and height, each set under its row. Change the units and both follow.',
     kind: 'scroll-fields',
   },
   divider: {
@@ -1139,7 +1141,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Scroll fields in the page, a dial in a dialog, and a toggle to type the time instead.</li>'
       + '<li>12-hour or 24-hour, with seconds where they matter; the value is 24-hour either way.</li>'
       + '<li>Upright, or on its side with the dial beside the time.</li></ul>',
-    caption: 'A clock\'s alarms. Press one to change its time, or the plus to add another.', kind: 'timepicker',
+    caption: 'A scroll time picker, inline, sets an alert: what is around it stays in view.', kind: 'timepicker',
   },
   datepicker: {
     points: '<ul><li>A date, or a start and an end.</li>'

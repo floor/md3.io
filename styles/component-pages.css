@@ -45,8 +45,8 @@
   .property-note__figure > .playground-group > .playground--staged > .device-stage.device-stage { height: 100%; }
   /* The snackbar's, the bottom of its phone, and the carousel's, the top: its photos and their button (the owner, 2026-12-26). */
   .property-note__body:has(> .property-note__figure > .playground-group > .playground--staged :is(.property-app--snack, .property-app--carousel, .property-app--wait, .property-app--menu, .property-app--tips, .property-app--fields, .property-app--places)) { grid-auto-rows: minmax(360px, auto); }
-  /* The scroll fields' alert: its date, its time open and what is under them. */
-  .property-note__body:has(> .property-note__figure > .playground-group .property-app--alert) { grid-auto-rows: minmax(420px, auto); }
+  /* The time picker's alert and the scroll fields' measurements: a row open, and those around it. */
+  .property-note__body:has(> .property-note__figure > .playground-group .property-app--setting) { grid-auto-rows: minmax(420px, auto); }
   /* The list's tasks, large enough to check. */
   .property-note__body:has(> .property-note__figure > .playground-group [data-tasks]) { grid-auto-rows: minmax(440px, auto); }
   /* The segmented button's data usage: its amount and the apps below the period's choice. */
@@ -1034,25 +1034,31 @@
 .property-fields__row > m-scroll-field { flex: 1; width: auto; min-width: 0; }
 .property-camera > .property-fields__row { width: 100%; max-width: 480px; margin: 0 auto; padding: 0 16px; box-sizing: border-box; }
 .property-app--fields [slot="main"]:has(> .property-camera) { height: 100%; }
-/* An alert's settings (as M3's inline scroll time picker): cards in groups, a row over the fields its button opens; the
+/* Values set in place (the alert, the measurements): cards in groups, a row over the fields its button opens; the
    button of the open one is the page's colour. */
-.property-app--alert { transform: translateZ(0); }
-.property-alert { display: grid; gap: 24px; max-width: 560px; margin: 0 auto; padding: 8px 16px 24px; }
-.property-alert__group { display: grid; gap: 2px; }
-.property-alert__part { overflow: hidden; border-radius: 20px; background: var(--mtrl-sys-color-surface-container-low); }
-.property-alert__group > .property-alert__part { border-radius: 4px; }
-.property-alert__group > .property-alert__part:first-child { border-start-start-radius: 20px; border-start-end-radius: 20px; }
-.property-alert__group > .property-alert__part:last-child { border-end-start-radius: 28px; border-end-end-radius: 28px; }
-.property-alert__part > m-list { --mtrl-list-item-container-color: transparent; --mtrl-sys-color-secondary-container: var(--mtrl-sys-color-surface-container-high); --mtrl-sys-color-on-secondary-container: var(--mtrl-sys-color-on-surface); }
-.property-alert__part[data-shown] > m-list { --mtrl-sys-color-secondary-container: var(--mtrl-sys-color-surface); }
-.property-alert__part > m-list::part(list) { padding: 0; }
+.property-app--setting { transform: translateZ(0); }
+.property-setting { display: grid; gap: 24px; max-width: 560px; margin: 0 auto; padding: 8px 16px 24px; }
+.property-setting__group { display: grid; gap: 2px; }
+.property-setting__part { overflow: hidden; border-radius: 20px; background: var(--mtrl-sys-color-surface-container-low); }
+.property-setting__group > .property-setting__part { border-radius: 4px; }
+.property-setting__group > .property-setting__part:first-child { border-start-start-radius: 20px; border-start-end-radius: 20px; }
+.property-setting__group > .property-setting__part:last-child { border-end-start-radius: 28px; border-end-end-radius: 28px; }
+.property-setting__part > m-list { --mtrl-list-item-container-color: transparent; --mtrl-sys-color-secondary-container: var(--mtrl-sys-color-surface-container-high); --mtrl-sys-color-on-secondary-container: var(--mtrl-sys-color-on-surface); }
+.property-setting__part[data-shown] > m-list { --mtrl-sys-color-secondary-container: var(--mtrl-sys-color-surface); }
+.property-setting__part > m-list::part(list) { padding: 0; }
 /* Its room above and below is in it, not its padding, which a height of 0 would keep. */
-.property-alert__fields { padding: 0 16px; }
-.property-alert__fields::before, .property-alert__fields::after { content: ''; display: block; height: 8px; }
-.property-alert__fields::after { height: 20px; }
-.property-alert__fields[hidden] { display: none; }
-.property-alert__fields m-scroll-field { --mtrl-scroll-field-min-width: 0; --mtrl-scroll-field-active-font-size: 36px; --mtrl-scroll-field-active-line-height: 44px; --mtrl-scroll-field-inactive-font-size: 28px; --mtrl-scroll-field-inactive-line-height: 36px; }
-.property-alert__fields m-scroll-field::part(container) { padding-inline: 4px; }
+.property-setting__fields { padding: 0 16px; }
+.property-setting__fields::before, .property-setting__fields::after { content: ''; display: block; height: 8px; }
+.property-setting__fields::after { height: 20px; }
+.property-setting__fields[hidden] { display: none; }
+.property-setting__part[data-part="date"] m-scroll-field { --mtrl-scroll-field-min-width: 0; --mtrl-scroll-field-active-font-size: 36px; --mtrl-scroll-field-active-line-height: 44px; --mtrl-scroll-field-inactive-font-size: 28px; --mtrl-scroll-field-inactive-line-height: 36px; }
+.property-setting__part[data-part="date"] m-scroll-field::part(container) { padding-inline: 4px; }
+.property-setting__fields m-button-group { display: flex; }
+/* The measurements' screen is darker than its cards, and its bar with it; the values are the screen's colour, and the back button a card's. */
+.property-app--measures, .device-stage__display:has(.property-app--measures), .device-stage__display:has(.property-app--measures) > .device-stage__bar { background: var(--mtrl-sys-color-surface-container-high); }
+.property-app--measures m-app-bar::part(top-app-bar) { padding-inline: 16px; background: transparent; }
+.property-app--measures m-app-bar > m-icon-button { --mtrl-sys-color-secondary-container: var(--mtrl-sys-color-surface-container-low); --mtrl-sys-color-on-secondary-container: var(--mtrl-sys-color-on-surface); }
+.property-app--measures .property-setting__part[data-shown] > m-list { --mtrl-sys-color-secondary-container: var(--mtrl-sys-color-surface-container-high); }
 .property-camera { display: grid; grid-template-rows: 1fr auto auto; gap: 20px; height: 100%; padding-bottom: 32px; box-sizing: border-box; }
 /* Three fields side by side: digits that let 800 stand whole on a 360px phone. */
 .property-camera > .property-fields__row { --mtrl-scroll-field-active-font-size: 40px; --mtrl-scroll-field-active-line-height: 48px; --mtrl-scroll-field-inactive-font-size: 32px; --mtrl-scroll-field-inactive-line-height: 40px; }

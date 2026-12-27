@@ -125,7 +125,7 @@ const SCRIPTS: readonly [hook: RegExp, file: string][] = [
   [/ data-wait-app="photos"/, 'upload-photos'], [/ data-wait-app="maps"/, 'download-maps'], [/ data-wait-app="article"/, 'load-article'], [/ data-wait-app="episodes"/, 'download-episodes'],
   [/ data-tracks=/, 'play-tracks'], [/ data-tip-app="photos"/, 'group-photos'], [/ data-tip-app="(?!photos)/, 'name-buttons'], [/ data-next\b/, 'next-message'],
   [/ data-reply[ >](?![\s\S]* data-next\b)(?![\s\S]*tooltip)/, 'read-mail'], [/ data-note[ >]/, 'format-note'],
-  [/ data-picker-days\b/, 'set-alarm'], [/ data-picker-alarms\b/, 'edit-alarms'], [/ data-picker-nights\b/, 'choose-dates'], [/ data-picker-birthday\b/, 'choose-birthday'],
+  [/ data-picker-days\b/, 'set-alarm'], [/ data-picker-nights\b/, 'choose-dates'], [/ data-picker-birthday\b/, 'choose-birthday'],
   [/ data-places\b/, 'show-place'], [/ data-play="/, 'play-one'], [/ data-chat-app\b/, 'open-chat'], [/ data-news-app\b/, 'open-updates'],
   [/ data-fab-additions\b/, 'add-items'], [/ data-fab-editor\b/, 'write-items'], [/<m-extended-fab[\s\S]* data-fab-|data-fab-[\s\S]*<m-extended-fab/, 'shrink-button'],
   [/ data-settings-app\b/, 'open-setting'], [/ data-tasks\b/, 'count-tasks'], [/ data-parent\b/, 'check-all'], [/ data-counted\b/, 'count-checked'], [/ data-edited\b/, 'edit-photo'], [/ data-opens-dialog\b/, 'open-dialog'],
@@ -133,7 +133,7 @@ const SCRIPTS: readonly [hook: RegExp, file: string][] = [
   [/ data-catalog-open=/, 'open-sheet'], [/ data-stays-filters\b/, 'filter-stays'], [/ data-photo-info\b/, 'caption-photo'], [/ data-mail-settings\b/, 'settle-mail'],
   [/ data-sheet-actions\b/, 'sheet-actions'], [/ data-sheet-people\b/, 'share-photo'], [/ data-map-filters\b/, 'pick-places'],
   [/ data-snack-app="photos"/, 'delete-photos'], [/ data-snack-app="inbox"/, 'archive-messages'], [/ data-snack-app="recipes"/, 'keep-recipes'], [/ data-snack-app="files"/, 'bin-files'], [/ data-snack-app="profile"/, 'save-profile'], [/ data-snack-app="maps"/, 'queue-maps'],
-  [/ data-fields-app="home"/, 'heat-rooms'], [/ data-fields-app="alert"/, 'set-alert'], [/ data-fields-app="camera"/, 'expose-photo'], [/ data-type-value\b/, 'type-value'], [/ data-scroll-toggle-pair\b/, 'toggle-typing'],
+  [/ data-fields-app="home"/, 'heat-rooms'], [/ data-fields-app="alert"/, 'set-alert'], [/ data-fields-app="measurements"/, 'set-measurements'], [/ data-fields-app="camera"/, 'expose-photo'], [/ data-type-value\b/, 'type-value'], [/ data-scroll-toggle-pair\b/, 'toggle-typing'],
   [/ data-search-none\b/, 'search-recipes'], [/ data-search-adaptive\b/, 'fit-search'], [/ data-search-opened\b/, 'open-search'], [/ data-start-scroll\b/, 'start-scrolled'], [/ data-show-all\b/, 'show-all'],
 ];
 const files = new Map<string, string>();

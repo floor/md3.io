@@ -27,5 +27,11 @@ export const define = (visual?: Element): void | (() => void) => {
     inPlace(() => createTimePicker({ ...timepickerDefaults, value: '11:00' }) as never));
   // `value: 'now'` (the home's card, server.ts): the reader's own time, from their clock (the owner, 2026-12-05).
   figure('md3-catalog-timepicker-figure', ['progress', 'button', 'icon-button', 'timepicker'], (options, scene) => scene.in === 'app' ? inApp(options) : inPlace(() => createTimePicker((options.value === 'now' ? { ...options, value: currentTime() } : options) as never) as never));
+  // The alert (src/server/scroll-screens.ts): its fields and its picker are elements, which the scroll fields page's script runs.
+  if (visual?.querySelector('[data-fields-app]')) {
+    let stop: void | (() => void), gone = false;
+    void import('./scroll-fields').then(scene => { if (!gone) stop = scene.define(visual); });
+    return () => { gone = true; stop?.(); };
+  }
   return runPickerApp(visual);
 };
