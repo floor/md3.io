@@ -141,7 +141,7 @@ const barApps = {
   library: { title: 'My library', leading: ['menu', 'Open navigation'], actions: [['search', 'Search'], ['moreVert', 'More options']],
     content: () => m('list', { 'aria-label': 'My library', variant: 'segmented', tone: 'surface-container' }, library.map(([song, artist, album, length], index) => m('list-item', { headline: song, selected: index === 1, 'supporting-text': `${artist} · ${album}`, 'leading-image': `https://picsum.photos/id/${covers[album]}/112/112`, 'trailing-text': length })).join('')) },
   article: { title: 'A week on the lake', leading: ['arrowBack', 'Back'], actions: [['bookmark', 'Save the article'], ['share', 'Share']],
-    content: () => `<article class="property-article">${m('carousel', { variant: 'hero', 'item-width': 480, 'aria-label': 'Photos of the lake' },
+    content: () => `<article class="property-article">${m('carousel', { variant: 'hero', 'item-width': 480, style: 'width: 427px; max-width: 100%', 'aria-label': 'Photos of the lake' },
       ([[1011, 'A canoe on the lake'], [873, 'The lake between its mountains'], [594, 'The boathouse at night'], [1015, 'The view from the ridge']] as const).map(([id, alt]) => m('carousel-item', { src: `https://picsum.photos/id/${id}/800/600`, alt })).join(''))}`
       + m('list', { 'aria-label': 'Author', selection: 'none' }, m('list-item', { headline: 'Mia Torres', 'supporting-text': '6 min read', 'leading-avatar': 'M' }))
       + '<p>We had planned five huts in seven days. By the second morning the boat had changed our minds: the shortest way between two points here is over the water, and nobody is in a hurry.</p>'
@@ -475,9 +475,11 @@ const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>
     // items out at that width (material/ssr, the carousel's authored-width preview), which is the width it has on a
     // desktop, so the first paint is the upgraded one (the owner, 2026-12-20: the multi-browse items moved on load).
     // Narrower, it takes its strip's width and lays out again. An uncontained strip's items keep one size at any width.
+    // A full-screen one runs down its phone's screen: the 504px left inside the frame of `.property-device`.
     const contained = layout !== 'uncontained' && layout !== 'full-screen';
     const bare = markup.replace(/ style="[^"]*"/, '');
-    const strip = contained ? bare.replace(/<m-carousel(?=[\s>])/, `<m-carousel style="width: ${STRIP_WIDTH}px; max-width: 100%"`) : bare;
+    const strip = contained ? bare.replace(/<m-carousel(?=[\s>])/, `<m-carousel style="width: ${STRIP_WIDTH}px; max-width: 100%"`)
+      : layout === 'full-screen' ? bare.replace(/<m-carousel(?=[\s>])/, '<m-carousel style="height: 504px"') : bare;
     return { config, markup: layout === 'full-screen' ? `<div class="property-device"><div class="property-device__screen">${strip}</div></div>` : `<div class="property-carousel${layout === 'uncontained' ? ' property-carousel--bleed' : ''}">${strip}</div>` };
   },
   // A maps app's saved places (as M3's carousel figure): a carousel of photos over the visitor's lists, each a material
