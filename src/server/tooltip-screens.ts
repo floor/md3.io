@@ -18,19 +18,25 @@ const LIBRARY = [[1011, 'Lake', 'A canoe on a turquoise lake'], [634, 'Forest', 
 /** A photo library, and a button for what is new in it: the rich tooltip says what it does, and does it. */
 const photosApp = (tooltip: string) => app('photos', 'bottom', appScreen({ top: appBar('Photos'),
   main: `<div class="property-library__bar">${m('button', { variant: 'tonal', icon: symbols.explore, 'data-tip-target': true }, 'Group by place')}</div><div class="property-library" data-library>`
-    + `${['Lake', 'Forest', 'City'].map(place => `<p class="property-library__place" data-heading="${place}" hidden>${place}</p>`).join('')}${LIBRARY.map(([id, place, alt]) => image(id, 240, 240, alt, ` data-place="${place}"`)).join('')}</div>` }), tooltip);
+    + `${['Lake', 'Forest', 'City'].map(place => `<p class="property-library__place" data-heading="${place}" hidden>${place}</p>`).join('')}${LIBRARY.map(([id, place, alt]) => image(id, 240, 240, alt, ` data-place="${place}"`)).join('')}</div>` }), tooltip, ' property-app--library');
 
 /** The music the players hold (the icon button's, src/client/catalog/player.ts, too). */
 export const TRACKS = [{ title: 'One More Time', artist: 'Daft Punk', length: 320, cover: 'https://picsum.photos/id/158/320/320', alt: 'Beams of light over a crowd' },
-  { title: 'Around the World', artist: 'Daft Punk', length: 429, cover: 'https://picsum.photos/id/452/320/320', alt: 'A crowd, arms raised, in front of a lit stage' }] as const;
-/** A player: five buttons without text, so each has a tooltip. */
+  { title: 'Around the World', artist: 'Daft Punk', length: 429, cover: 'https://picsum.photos/id/452/320/320', alt: 'A crowd, arms raised, in front of a lit stage' },
+  { title: 'Digital Love', artist: 'Daft Punk', length: 298, cover: 'https://picsum.photos/id/39/320/320', alt: 'A record on a turntable' },
+  { title: 'Voyager', artist: 'Daft Punk', length: 227, cover: 'https://picsum.photos/id/537/320/320', alt: 'A shooting star in the Milky Way' }] as const;
+const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+/** A player: five buttons without text, so each has a tooltip. In a wide window it is
+ *  a bar under the songs it plays. */
 const playerApp = (tooltip: string) => {
   const [track] = TRACKS, button = (icon: keyof typeof symbols, label: string, rest: Record<string, string | boolean> = {}) => m('icon-button', { icon: symbols[icon], 'aria-label': label, ...rest });
-  return app('player', 'top', appScreen({ main: `<div class="property-now" data-now data-tracks="${JSON.stringify(TRACKS).replaceAll('"', '&quot;')}"><img data-player="cover" src="${track.cover}" width="320" height="320" alt="${track.alt}">`
+  return app('player', 'top', appScreen({ main: `<div class="property-now" data-now data-tracks="${JSON.stringify(TRACKS).replaceAll('"', '&quot;')}"><div class="property-now__queue"><div class="property-now__mix">${image(39, 180, 180, '')}<div><strong>Evening mix</strong><span>4 songs, 21 minutes</span></div></div>`
+    + `${m('list', { 'aria-label': 'Evening mix', selection: 'single', value: '0', 'data-queue': true }, TRACKS.map(({ title, artist, length, cover }, at) => m('list-item', { value: String(at), headline: title, 'supporting-text': artist, 'trailing-text': clock(length), 'leading-image': cover.replace('/320/320', '/112/112'), ...(at ? {} : { selected: true }) })).join(''))}</div>`
+    + `<div class="property-now__bar"><img data-player="cover" src="${track.cover}" width="320" height="320" alt="${track.alt}">`
     + `<div class="property-now__track"><strong data-player="title">${track.title}</strong><span data-player="artist">${track.artist}</span></div>`
     + `<div>${m('slider', { value: 72, min: 0, max: track.length, size: 'XS', 'aria-label': 'Position' })}<div class="property-player__times"><span data-player="time">1:12</span><span data-player="total">5:20</span></div></div>`
     + `<div class="property-now__controls">${button('heart', 'Like', { toggle: true, selected: true, 'selected-icon': symbols.heartFill })}${button('skipPreviousFill', 'Previous')}${button('playArrowFill', 'Play', { variant: 'filled', size: 'm', width: 'wide' })}${button('skipNextFill', 'Next')}`
-    + `${button('playlistAdd', 'Add to playlist', { toggle: true, 'selected-icon': symbols.check, 'data-tip-target': true })}</div></div>` }), tooltip);
+    + `${button('playlistAdd', 'Add to playlist', { toggle: true, 'selected-icon': symbols.check, 'data-tip-target': true })}</div></div></div>` }), tooltip, ' property-app--player');
 };
 
 /** A message, its actions in the app bar: their tooltips stand under them. */

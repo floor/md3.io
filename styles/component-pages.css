@@ -749,6 +749,8 @@
 .property-library img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
 .property-library .property-library__place { grid-column: 1 / -1; margin: 0; padding: 12px 16px 4px; font-size: 16px; line-height: 24px; color: var(--mtrl-sys-color-on-surface); }
 .property-library .property-library__place[hidden] { display: none; }
+.property-app--library { container: library / inline-size; }
+@container library (min-width: 840px) { .property-library { grid-template-columns: repeat(5, 1fr); } }
 .property-app--tips [slot="main"]:has(> .property-now) { height: 100%; }
 .property-now { display: grid; align-content: end; gap: 16px; min-height: 100%; max-width: 440px; margin: 0 auto; padding: 24px 24px 40px; box-sizing: border-box; }
 .property-now img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 28px; }
@@ -757,6 +759,23 @@
 .property-now__track span { font-size: 16px; line-height: 24px; color: var(--mtrl-sys-color-on-surface-variant); }
 .property-now m-slider { display: block; width: 100%; }
 .property-now__controls { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; }
+/* In a wide window the player is a bar under the songs it plays. */
+.property-now__queue { display: none; }
+.property-now__bar { display: contents; }
+.property-app--player { container: player / inline-size; }
+@container player (min-width: 840px) {
+  .property-now { grid-template-rows: minmax(0, 1fr) auto; align-content: stretch; gap: 0; max-width: 776px; padding: 16px; }
+  .property-now__queue { display: grid; align-content: end; padding-bottom: 16px; }
+  .property-now__mix { display: flex; align-items: end; gap: 24px; padding: 0 16px 16px; }
+  .property-now__mix :is(picture, img) { width: 180px; }
+  .property-now__mix > div { display: grid; font-size: 16px; line-height: 24px; color: var(--mtrl-sys-color-on-surface-variant); }
+  .property-now__mix strong { font-size: 45px; line-height: 52px; font-weight: 400; color: var(--mtrl-sys-color-on-surface); }
+  .property-now__bar { display: grid; grid-template-columns: 56px 136px minmax(0, 1fr) auto; align-items: center; column-gap: 16px; padding: 12px 16px; border-radius: 28px; background: var(--mtrl-sys-color-surface-container-high); }
+  .property-now__bar img { border-radius: 12px; }
+  .property-now__track strong { font-size: 16px; line-height: 24px; }
+  .property-now__track span { font-size: 14px; line-height: 20px; }
+  .property-now__controls { gap: 4px; margin: 0; }
+}
 .playground__tooltip { min-height: 140px; display: grid; align-items: end; }
 /* Divider: two rows of a list each, a phone's width; a row of actions for the vertical one. */
 .property-divider { width: 320px; max-width: 100%; background: var(--mtrl-sys-color-surface); border-radius: 16px; overflow: hidden; }

@@ -1,5 +1,6 @@
 // The music player of the icon button's At a glance (src/server/component-properties.ts): play and pause, the seek
-// bar with its times, previous and next between two tracks, the heart kept per track. Nothing plays until asked.
+// bar with its times, previous and next between its tracks, the heart kept per track, and the list of them where there is
+// one (the tooltip page's). Nothing plays until asked.
 import { symbols } from '../../shared/icons';
 import { catalogPhoto } from './photo';
 
@@ -13,6 +14,7 @@ export function player(root: HTMLElement): () => void {
   const part = <T extends HTMLElement>(name: string) => root.querySelector<T>(`[data-player="${name}"]`)!;
   const [title, artist, time, total, cover] = ['title', 'artist', 'time', 'total', 'cover'].map(name => part(name));
   const slider = root.querySelector<HTMLElement & { value: number }>('m-slider')!;
+  const queue = root.querySelector<HTMLElement & { value: string | null }>('[data-queue]');
   const [like, previous, play, next] = [...root.querySelectorAll<HTMLElement & { selected: boolean }>('m-icon-button')];
   const liked = tracks.map((_, index) => index === 0);
   let current = 0, seconds = Number(slider.getAttribute('value')), timer = 0;
@@ -49,6 +51,7 @@ export function player(root: HTMLElement): () => void {
     img.alt = track.alt;
     slider.setAttribute('max', String(track.length));
     like!.selected = liked[current]!;
+    if (queue) queue.value = String(current);
     seek(0);
   };
 
@@ -60,6 +63,8 @@ export function player(root: HTMLElement): () => void {
     [like!, 'change', event => { liked[current] = (event as CustomEvent<{ selected: boolean }>).detail.selected; }],
     [slider, 'input', event => { seconds = Number((event as CustomEvent<{ value: number }>).detail.value); showTime(); }],
   ];
+  // A song is played as it is pressed; pressed again, from its start.
+  if (queue) listeners.push([queue, 'change', event => { show(Number((event as CustomEvent<{ value: string | null }>).detail.value ?? current)); setPlaying(true); }]);
   for (const [target, type, listener] of listeners) target.addEventListener(type, listener);
   return () => { clearInterval(timer); for (const [target, type, listener] of listeners) target.removeEventListener(type, listener); };
 }

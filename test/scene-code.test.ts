@@ -56,7 +56,7 @@ describe("an example's code is its whole scene", () => {
       }
     }
     // Parts only some of the scenes that share a script have, which it allows for.
-    expect(wrong.filter(text => !/data-(stays-(show|left)|fab-field)$/.test(text))).toEqual([]);
+    expect(wrong.filter(text => !/data-(stays-(show|left)|fab-field|queue)$/.test(text))).toEqual([]);
   });
 
   test('every script is of a scene, and starts with a function on its element', () => {
