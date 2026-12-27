@@ -189,7 +189,9 @@ export function sceneCodes({ markup, html, vanilla, scrollTarget, draw }: Scene)
   const names = SCRIPTS.filter(([hook]) => hook.test(markup)).map(([, file]) => file);
   const script = names.map(fileOf).join('\n\n').replace('$PLACES', places.size && names.includes('pick-places') ? placeList() : '[]');
   // The classes and the hooks the script writes or looks for.
-  const literals = [...script.matchAll(/'([^'\n]*)'|`([^`]*)`/g)].map(match => match[1] ?? match[2]!);
+  const literals = [...script.matchAll(/'([^'\n]*)'|`([^`]*)`/g)].map(match => match[1]
+    // What a template computes is code: only the words quoted in it are the scene's.
+    ?? match[2]!.replace(/\$\{([^}]*)\}/g, (_, code: string) => [...code.matchAll(/'([^']*)'/g)].map(word => word[1]).join(' ')));
   const written = new Set(literals.flatMap(text => [...text.matchAll(/(?:^|[\s.])([a-z][\w-]*)/g)].map(match => match[1]!)).filter(name => /^is-|__/.test(name) || literals.some(text => text.includes(`.${name}`))));
   const hooked = (name: string) => {
     const key = name.slice(5).replace(/-(\w)/g, (_, c: string) => c.toUpperCase());
