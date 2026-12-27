@@ -1,13 +1,15 @@
 // The bell opens the updates and loses its badge: they are seen.
 function openUpdates(app, signal) {
   const screen = app.querySelector('m-scaffold'), updates = app.querySelector('[data-updates]');
+  const bell = app.querySelector('[data-opens-updates]'), back = updates.querySelector('[data-updates-back]');
   const show = (shown) => {
     updates.hidden = !shown;
     screen.inert = shown;
+    (shown ? back : bell).focus();
   };
-  app.querySelector('[data-opens-updates]').addEventListener('click', () => {
+  bell.addEventListener('click', () => {
     screen.querySelector('m-badge')?.remove();
     show(true);
   }, { signal });
-  updates.querySelector('[data-updates-back]').addEventListener('click', () => show(false), { signal });
+  back.addEventListener('click', () => show(false), { signal });
 }

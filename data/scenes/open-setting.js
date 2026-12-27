@@ -3,14 +3,18 @@
 function openSetting(app, signal) {
   const screen = app.querySelector('m-scaffold'), opened = app.querySelector('[data-settings-open]');
   const models = [...app.querySelectorAll('template[data-settings-page]')], pages = new Map();
+  let opener;
   const connections = screen.querySelector('m-list[aria-label="Connections"]');
   const show = (shown) => {
     opened.hidden = !shown;
     screen.inert = shown;
+    (shown ? opened.querySelector('[data-settings-back]') : opener).focus();
   };
   app.addEventListener('activate', (event) => {
     const { value } = event.detail, model = models.find((one) => one.dataset.settingsPage === value);
     if (!model) return;
+    // The list keeps its rows' buttons in its own root.
+    opener = event.target.shadowRoot?.activeElement ?? event.target;
     event.target.value = null;
     const page = pages.get(value) ?? (model.content?.firstElementChild ?? model.firstElementChild).cloneNode(true);
     pages.set(value, page);

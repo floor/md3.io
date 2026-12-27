@@ -11,7 +11,7 @@ function archiveMessages(app, signal) {
   const write = (open) => {
     editor.hidden = !open;
     screen.inert = compose.inert = open;
-    if (open) editor.querySelector('m-text-field').focus();
+    (open ? editor.querySelector('m-text-field') : compose).focus();
   };
   list.addEventListener('click', (event) => {
     // The list keeps its rows' buttons in its own root: the one pressed is on the event's path.

@@ -4,11 +4,13 @@ function writeItems(app, signal) {
   const fab = app.querySelector('m-fab, m-extended-fab');
   const list = app.querySelector('[data-fab-items]'), count = app.querySelector('[data-fab-count]');
   const fields = [...editor.querySelectorAll('[data-fab-field]')];
-  let editing, added = 0;
+  let editing, opener, added = 0;
   const show = (shown) => {
     editor.hidden = !shown;
     screen.inert = fab.inert = shown;
-    if (shown) editor.querySelector('m-text-field').focus();
+    // The list keeps its rows' buttons in its own root; a row whose text changed has a new one.
+    if (shown) opener = editing ? list.shadowRoot?.activeElement : fab;
+    (shown ? editor.querySelector('m-text-field') : opener?.isConnected ? opener : list).focus();
   };
   const edit = (row) => {
     editing = row;

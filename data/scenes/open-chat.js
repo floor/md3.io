@@ -3,7 +3,7 @@ function openChat(app, signal) {
   const screen = app.querySelector('m-scaffold'), chat = app.querySelector('[data-chat]');
   const log = chat.querySelector('[data-chat-log]'), answer = chat.querySelector('[data-chat-answer]');
   const said = new Map();
-  let person;
+  let person, opener;
   const line = (text, mine) => {
     const bubble = document.createElement('p');
     bubble.className = mine ? 'chat__line chat__line--mine' : 'chat__line';
@@ -13,6 +13,7 @@ function openChat(app, signal) {
   const show = (shown) => {
     chat.hidden = !shown;
     screen.inert = shown;
+    (shown ? chat.querySelector('[data-chat-back]') : opener.isConnected ? opener : person.closest('m-list')).focus();
   };
   const read = (row) => {
     const list = row.closest('m-list');
@@ -27,6 +28,8 @@ function openChat(app, signal) {
   app.addEventListener('activate', (event) => {
     const list = event.target;
     person = [...list.children].find((row) => row.getAttribute('value') === event.detail.value);
+    // The list keeps its rows' buttons in its own root.
+    opener = list.shadowRoot?.activeElement ?? list;
     list.value = null;
     if (!person) return;
     chat.querySelector('m-app-bar').setAttribute('headline', person.getAttribute('headline'));
