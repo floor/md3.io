@@ -14,6 +14,7 @@ import { blogArt } from './blog-art';
 import { scopedTokens } from './tokens';
 import { renderElement } from 'material/ssr';
 import { renderStyles } from './playground-panel';
+import { serverRender } from './server-render';
 
 /** The visual's class, where mtrl's tokens are set. */
 export const CATALOG_SCOPE = 'catalog-visual';
@@ -191,6 +192,7 @@ export function upcomingCard(slug: string, name: string, summary: string): strin
   return renderElement('m-card', { variant: 'filled', class: 'component-card component-card--upcoming' }, visual + body, renderStyles);
 }
 
+const ART_PLACE = '<span data-art-place=""></span>';
 /** A docs overview card: the same <m-card> as a component's, without the visual. */
 export function docCard({ name, href, summary, kicker, date, hero, art, media }: { name: string; href: string; summary: string; kicker?: string; date?: string; hero?: string; art?: string; media?: string }): string {
   // A blog post's card carries its date over the title.
@@ -200,9 +202,13 @@ export function docCard({ name, href, summary, kicker, date, hero, art, media }:
   // Its own art first (src/server/blog-art.ts), on a catalog stage.
   const own = blogArt(art);
   // Or the media it brings, as the patterns' cards do (src/server/patterns.ts).
-  const visual = media ? media : own ? `<div slot="media" class="${CATALOG_SCOPE} ${CATALOG_SCOPE}--blog-art">${own}</div>`
+  // One that holds a scaffold comes drawn already (scaffold/server), which the card's own drawing refuses: it goes in after.
+  const drawn = !media && own?.includes('<template shadowrootmode') ? serverRender(own) : '';
+  const visual = media ? media : own ? `<div slot="media" class="${CATALOG_SCOPE} ${CATALOG_SCOPE}--blog-art">${drawn ? ART_PLACE : own}</div>`
     : hero && hero in catalogVisuals ? catalogVisuals[hero as ComponentSlug].replace('<div class="', '<div slot="media" class="') : '';
-  return renderElement('m-card', { variant: 'filled', class: visual ? 'doc-card doc-card--post' : 'doc-card' }, visual + body, renderStyles);
+  const card = renderElement('m-card', { variant: 'filled', class: visual ? 'doc-card doc-card--post' : 'doc-card' }, visual + body, renderStyles);
+  if (drawn && !card.includes(ART_PLACE)) throw new Error(`The card of ${name} has no place for its art`);
+  return drawn ? card.replace(ART_PLACE, () => drawn) : card;
 }
 
 /** Every visual, for the checks. */

@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { resolve } from 'node:path';
 import { blogFeed, blogGroups, blogHref, blogPosts, renderPost, type BlogPost } from '../src/server/blog';
+import { docCard } from '../src/server/catalog';
 import { isBlogPath, showsBlog } from '../src/shared/visibility';
 import { siteAnswers } from './blog-harness';
 
@@ -25,6 +26,12 @@ describe('Blog', () => {
     expect(items.map(item => item.href).sort()).toEqual(blogPosts.map(blogHref).sort());
     for (const group of groups) expect(group.items.every(item => item.kicker.endsWith(` · ${group.label}`))).toBe(true);
     expect(groups.map(group => group.id)).toEqual([...new Set(groups.map(group => group.id))]);
+  });
+
+  // The owner, 2026-12-26: 3.23.0's card had no picture.
+  test('every card shows a picture of its post', () => {
+    const bare = blogGroups().flatMap(group => group.items).filter(item => !docCard(item).includes('slot="media"') || docCard(item).includes('data-art-place'));
+    expect(bare.map(item => item.name)).toEqual([]);
   });
 
   test('shows on md3.io, next.md3.io and the dev server', () => {

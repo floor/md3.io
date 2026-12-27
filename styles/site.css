@@ -547,6 +547,9 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 .blog-art__account { display: grid; justify-items: center; gap: 16px; width: 100%; min-width: 0; padding: 0; box-sizing: border-box; }
 .blog-art__title { font: 400 20px/28px var(--mtrl-sys-typescale-title-large-font, "Google Sans", sans-serif); color: var(--mtrl-sys-color-on-surface-variant); }
 .blog-art__account m-text-field-group, .blog-art__account m-text-field { display: block; width: 100%; min-width: 0; }
+/* 3.23.0's card: a tablet from its top, its foot past the card's edge. */
+.blog-art--scaffold { position: absolute; inset: 24px 0 0; box-sizing: border-box; max-width: none; padding-inline: 16px; justify-items: safe center; align-content: start; overflow: clip; }
+.blog-art--scaffold > .property-device { zoom: 0.42; }
 .blog-art--road { display: flex; align-items: center; justify-content: center; gap: 20px; max-width: 460px; }
 .blog-art--road md3-catalog-datepicker-figure { zoom: 0.5; flex: none; }
 .blog-art--road m-chips { flex-direction: column; align-items: flex-start; max-width: 180px; }
