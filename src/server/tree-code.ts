@@ -7,6 +7,8 @@
 // kebab-case attributes, Svelte's components with camelCase props. A slotted child keeps its `slot` attribute
 // (Svelte spreads it, so it reaches the element). Icons are imported from their SVG files (icon-code.ts). The
 // site's own data-* hooks (the playground's scripts) are left out: they are not the reader's code.
+import { describe, elements } from 'material/elements';
+import { segmentedButtonElement } from 'material/components/segmented-button/element';
 import { createIconNamer, type IconNamer } from '../shared/icon-code';
 import { parse, phrase, unescape, VOID, type Element, type Node, type ScenePage } from './authored-html';
 
@@ -30,15 +32,24 @@ const isSvg = (value: string) => unescape(value).trimStart().startsWith('<svg');
 let keepsHooks = false;
 const own = (element: Element) => keepsHooks ? element.attrs : element.attrs.filter(([name]) => !name.startsWith('data-'));
 
+/**
+ * What each component starts with and the reader then changes: as a plain prop it would be held at that (docs/components/react.md,
+ * controlled), so a switch would go back at each press. It takes the `default` prefix; what nobody changes here keeps its name.
+ */
+const FIXED = new Set(['anchor', 'disabled', 'label-position', 'label-align']);
+const STARTS = new Map([...Object.values(elements), segmentedButtonElement].map(({ spec }) => [`${PREFIX}${spec.name}`, new Set([...describe(spec).shadowedBy.keys()].filter(name => !FIXED.has(name)))]));
+
 const NUMBERS = /^-?[\d.]+(,-?[\d.]+)*$/;
 
 function attributes(element: Element, framework: Framework, icons: IconNamer): string {
   const component = isComponent(element.tag);
   return own(element).map(([raw, value]) => {
-    const name = !component
+    const name = STARTS.get(element.tag)?.has(raw) ? framework === 'vue' ? `default-${raw}` : `default${pascal(raw)}` : !component
       ? framework === 'react' ? REACT_NAMES[raw] ?? raw : raw
       : framework === 'vue' || raw === 'slot' || raw === 'class' || raw === 'id' || raw.startsWith('data-') ? raw : camel(raw);
     if (raw === 'slot' && framework === 'svelte' && value !== null) return ` {...{ slot: ${quoteJs(value)} }}`;
+    // React warns of a text it wrote that the reader edits, which is what the scene is for.
+    if (framework === 'react' && raw === 'contenteditable') return ' contentEditable suppressContentEditableWarning';
     if (value === null) return ` ${name}`;
     if (isSvg(value)) {
       const icon = icons.name(unescape(value), raw);

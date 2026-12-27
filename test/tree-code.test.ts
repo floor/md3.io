@@ -18,7 +18,7 @@ describe('treeCodes', () => {
     expect(codes.react).toContain("import { Scaffold } from 'material/react/scaffold';");
     expect(codes.react).toContain("import { Fab, List, ListItem, NavigationRail } from 'material/react';");
     expect(codes.react).toContain("import editIcon from './icons/edit.svg?raw';");
-    expect(codes.react).toContain('<NavigationRail slot="leading" value="inbox" noToggle>');
+    expect(codes.react).toContain('<NavigationRail slot="leading" defaultValue="inbox" noToggle>');
     expect(codes.react).toContain('<Fab slot="header" icon={editIcon} ariaLabel="Compose" />');
     expect(codes.react).toContain('<ListItem value="0" headline="Ali Connors" />');
     expect(codes.react).toContain('<article slot="detail" className="mail">');
