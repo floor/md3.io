@@ -48,6 +48,6 @@ export const eventApp = (picker: string, day: Date) => `<div class="property-app
   main: `<div class="property-event"><div class="property-event__form">${m('text-field', { variant: 'outlined', label: 'Title', value: 'Dinner with Ada', 'data-event-title': true })}${picker}${m('text-field', { variant: 'outlined', label: 'Place', value: 'Chez Luc', 'data-event-place': true })}</div>`
     + `<div class="property-event__plan" data-event-plan><p class="property-event__day" role="status" data-event-day>${day.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</p>`
     + WEEK.map((events, at) => `<div data-weekday="${at}"${at === day.getDay() ? '' : ' hidden'}>${events.length ? m('list', { 'aria-label': 'Already planned', selection: 'none', variant: 'segmented' }, events.map(([icon, name, time]) => row(icon, name, time)).join('')) : '<p class="property-event__free">Nothing else that day</p>'}</div>`).join('')
-    + `${m('list', { 'aria-label': 'New', selection: 'none', variant: 'segmented', class: 'property-event__new' }, row('calendarToday', 'Dinner with Ada', '7:30 PM, Chez Luc', { 'data-event-new': true }))}</div></div>` })}</div>`;
+    + `${m('list', { 'aria-label': 'New', selection: 'none', variant: 'segmented', class: 'property-event__new', 'data-event-dated': true }, row('calendarToday', 'Dinner with Ada', '7:30 PM, Chez Luc', { 'data-event-new': true }))}</div></div>` })}</div>`;
 
 export const PICKER_APPS = { alarm: alarmApp, stay: stayApp };

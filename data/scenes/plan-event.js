@@ -13,6 +13,7 @@ function planEvent(app, signal) {
     const date = picker.value ? new Date(`${picker.value}T00:00`) : null;
     app.querySelector('[data-event-day]').textContent = date?.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) ?? 'No date yet';
     for (const day of app.querySelectorAll('[data-weekday]')) day.hidden = Number(day.dataset.weekday) !== date?.getDay();
+    app.querySelector('[data-event-dated]').hidden = !date;
     save.data = 'Save';
   }, { signal });
   for (const field of [title, place]) {

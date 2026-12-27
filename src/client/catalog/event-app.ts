@@ -60,6 +60,7 @@ export const runEventApp = (app: HTMLElement): (() => void) => {
     const date = picker.value ? new Date(`${picker.value}T00:00`) : null;
     $(app, '[data-event-day]').textContent = date?.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) ?? 'No date yet';
     for (const day of days) day.hidden = Number(day.dataset.weekday) !== date?.getDay();
+    $(app, '[data-event-dated]').hidden = !date;
     appear($(app, '[data-event-plan]'));
     changed();
   }, { signal });
