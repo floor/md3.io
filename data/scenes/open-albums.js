@@ -12,8 +12,8 @@ function openAlbums(app, signal) {
     for (const item of albums) item.hidden = true;
     waiting.hidden = false;
     await Promise.all([...album.querySelectorAll('img')].map((photo) => photo.decode().catch(() => {})));
-    // Another album was chosen meanwhile.
-    if (mine !== asked) return;
+    // Another album was chosen meanwhile, or the page is gone.
+    if (mine !== asked || signal?.aborted) return;
     waiting.hidden = true;
     album.hidden = false;
   };

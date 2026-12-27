@@ -4,7 +4,7 @@ function queueMaps(app, signal) {
   const timers = new Set(), ready = [];
   const buttonOf = (row) => row.querySelector('m-icon-button') ?? list.shadowRoot.querySelector(`[data-row="${row.getAttribute('value')}"]`);
   const next = () => {
-    if (snackbar.open || !ready.length) return;
+    if (signal?.aborted || snackbar.open || !ready.length) return;
     snackbar.setAttribute('message', `${ready.shift()} is ready to use offline`);
     snackbar.show();
   };

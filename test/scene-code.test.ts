@@ -77,6 +77,26 @@ describe("an example's code is its whole scene", () => {
     }
   });
 
+  test('photos decoded after their page is gone bring no album back', async () => {
+    const decodes: { album: string; done: () => void }[] = [];
+    const albums = ['Lake', 'Forest'].map(name => ({ dataset: { album: name }, hidden: false, querySelectorAll: () => [{ decode: () => new Promise<void>(done => { decodes.push({ album: name, done }); }) }] }));
+    const rail = Object.assign(new EventTarget(), { value: 'Lake' }), parts: Record<string, unknown> = { 'm-navigation-rail': rail, 'm-app-bar': { setAttribute() {} }, '[data-state="wait"]': { hidden: false } };
+    const app = { querySelector: (selector: string) => parts[selector], querySelectorAll: () => albums };
+    const openAlbums = new Function(`${readFileSync(resolve(SCENES, 'open-albums.js'), 'utf8')}\nreturn openAlbums;`)() as (app: unknown, signal?: AbortSignal) => void;
+    // React's Strict Mode: set up, stopped, set up again; then another album is chosen, and is the first to be ready.
+    const first = new AbortController();
+    openAlbums(app, first.signal);
+    first.abort();
+    openAlbums(app, new AbortController().signal);
+    rail.dispatchEvent(new CustomEvent('change', { detail: { value: 'Forest' } }));
+    for (const album of ['Forest', 'Lake']) {
+      for (const decode of decodes.filter(one => one.album === album)) decode.done();
+      await Bun.sleep(0);
+      expect(albums.filter(one => !one.hidden).map(one => one.dataset.album)).toEqual(['Forest']);
+    }
+    expect(decodes.length).toBe(3);
+  });
+
   test('a framework starts the script with its signal, and what the reader changes is a starting value', () => {
     const markup = '<div class="app"><m-switch checked aria-label="Wi-Fi"></m-switch><m-menu anchor="more"></m-menu></div>';
     const { react, vue } = treeCodes(markup, { page: { css: '', script: 'function count(app, signal) {\n}', calls: ['count'], icons: [] } });
