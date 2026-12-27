@@ -27,12 +27,24 @@ fi
 
 mode=${1:-legacy}
 sha=${2:-}
+hold_reason=
+hold_until=
 tarball=${MATERIAL_TARBALL:-}
-case "$mode:$#" in
-  legacy:0|rollback:1|prebuild:2|switch:2) ;;
-  *) echo 'Usage: deploy.sh [prebuild <sha> | switch <sha> | rollback]' >&2; exit 1 ;;
-esac
-if [[ "$mode" = prebuild || "$mode" = switch ]]; then
+if [[ "$mode" = rollback ]]; then
+  sha=
+  shift
+  if [[ $# -gt 0 && "$1" != --until-material ]]; then hold_reason=$1; shift; fi
+  if [[ $# -eq 2 && "$1" = --until-material && "$2" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+    hold_until=$2; shift 2
+  fi
+  [[ $# = 0 && ${#hold_reason} -le 1024 && ! "$hold_reason" =~ [[:cntrl:]] ]] || { echo 'Invalid rollback reason or --until-material version.' >&2; exit 1; }
+else
+  case "$mode:$#" in
+    legacy:0|release-hold:1|prebuild:2|switch:2|automatic:2) ;;
+    *) echo 'Usage: deploy.sh [prebuild <sha> | switch <sha> | rollback [reason] [--until-material x.y.z] | release-hold]' >&2; exit 1 ;;
+  esac
+fi
+if [[ "$mode" = prebuild || "$mode" = switch || "$mode" = automatic ]]; then
   [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || { echo 'A full Git commit SHA is required.' >&2; exit 1; }
 fi
 case "${DEPLOY_SITE:-stable}" in
@@ -40,6 +52,7 @@ case "${DEPLOY_SITE:-stable}" in
   next) app=md3.io-next; branch=next; port=4301 ;;
   *) echo 'DEPLOY_SITE must be stable or next.' >&2; exit 1 ;;
 esac
+[[ "$app" = md3.io || "$mode" != release-hold && -z "$hold_until" ]] || { echo 'Stable deploy holds do not apply to next.' >&2; exit 1; }
 [[ "$host" =~ ^[A-Za-z0-9_][A-Za-z0-9_.@:-]*$ ]] || { echo 'Invalid deploy host.' >&2; exit 1; }
 if [[ -n "$tarball" ]]; then
   if [[ "$mode" != prebuild || ! "$tarball" =~ ^/[A-Za-z0-9._/-]+$ || "$tarball" =~ (^|/)\.\.(/|$) ]]; then
@@ -71,6 +84,8 @@ app='@@APP@@'
 branch='@@BRANCH@@'
 port='@@PORT@@'
 tarball='@@TARBALL@@'
+hold_reason=$(python3 -c 'import base64,sys; print(base64.b64decode(sys.argv[1]).decode(), end="")' '@@REASON@@')
+hold_until='@@UNTIL@@'
 fail() { echo "Refusing deploy: $*" >&2; exit 1; }
 
 guard_daemon() {
@@ -164,7 +179,6 @@ exit 1
 }
 REMOTE
 script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
-remote+=$(cat "$script_dir/deploy-release.sh")
 remote=${remote//@@DIR@@/$dir}
 remote=${remote//@@MODE@@/$mode}
 remote=${remote//@@SHA@@/$sha}
@@ -172,6 +186,14 @@ remote=${remote//@@APP@@/$app}
 remote=${remote//@@BRANCH@@/$branch}
 remote=${remote//@@PORT@@/$port}
 remote=${remote//@@TARBALL@@/$tarball}
+reason64=$(printf '%s' "$hold_reason" | base64 | tr -d '\n')
+remote=${remote//@@REASON@@/$reason64}
+remote=${remote//@@UNTIL@@/$hold_until}
+# Only the header has placeholders. Append the larger helpers afterwards so
+# Bash 3.2 does not repeatedly scan their text during dry runs or deployments.
+remote+=$(cat "$script_dir/stable-deploy-hold.sh")
+remote+=$'\n'
+remote+=$(cat "$script_dir/deploy-release.sh")
 
 if [ "${DRY_RUN:-}" = 1 ]; then
   if [ "${DEPLOY_LOCAL:-}" = 1 ]; then echo "host: local (no ssh)"; else echo "host: $host"; fi
