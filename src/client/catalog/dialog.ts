@@ -80,9 +80,10 @@ const dialogSurface = (config: DialogConfig = {}, sized = false) => {
   // As under any modal dialog, the app behind it is out of reach while it is open.
   const behind = (away: boolean) => { for (const part of screen()?.children ?? []) if (!part.contains((host.getRootNode() as ShadowRoot).host ?? host)) (part as HTMLElement).inert = away; };
   const stop = new AbortController(), { signal } = stop;
-  // Whether the press that closes it had the focus in it: material gives the focus back before it says it closed.
+  // Whether the press that closes it was in it, or had the focus in it: material gives the focus back before it says it
+  // closed, and a click does not always focus its button.
   let within = false;
-  const note = () => { within = host.contains((host.getRootNode() as ShadowRoot).activeElement); };
+  const note = (event: Event) => { within = (event.type === 'click' && event.composedPath().includes(host)) || host.contains((host.getRootNode() as ShadowRoot).activeElement); };
   if (config.scene) for (const type of ['click', 'keydown']) window.addEventListener(type, note, { capture: true, signal });
   let wired = false;
   const wire = () => {
