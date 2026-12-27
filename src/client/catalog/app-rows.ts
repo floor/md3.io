@@ -41,8 +41,9 @@ export const intoPane = (element: Element) => {
   const pane = paneOf(element);
   if (!pane) return;
   const box = element.getBoundingClientRect(), room = pane.getBoundingClientRect(), scale = room.height / pane.offsetHeight || 1;
-  // A stage may show the device's top only.
-  const bottom = Math.min(room.bottom, element.closest('.device-stage')?.getBoundingClientRect().bottom ?? Infinity);
-  const by = box.top < room.top ? box.top - room.top - 16 * scale : box.bottom > bottom ? box.bottom - bottom + 16 * scale : 0;
+  // What is seen of the pane: a stage may show a part of its device.
+  const view = element.closest('.device-stage__viewport')?.getBoundingClientRect() ?? room;
+  const top = Math.max(room.top, view.top), bottom = Math.min(room.bottom, view.bottom);
+  const by = box.top < top ? box.top - top - 16 * scale : box.bottom > bottom ? box.bottom - bottom + 16 * scale : 0;
   if (by) pane.scrollBy({ top: by / scale });
 };
