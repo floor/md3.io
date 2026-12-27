@@ -31,6 +31,12 @@ describe("an example's code is its whole scene", () => {
     expect(empty).toEqual([]);
   });
 
+  test("a rule for a component's part is in it", () => {
+    const heating = scenes.filter(({ markup }) => markup.includes('data-fields-app="home"'));
+    expect(heating.length).toBeGreaterThan(0);
+    for (const { codes } of heating) for (const code of Object.values(codes)) expect(code).toContain('m-list::part(trailing)');
+  });
+
   test('no word of the site is in it', () => {
     const ours = scenes.filter(({ codes }) => Object.values(codes).some(code => /property-|md3-catalog|data-playground|is-live|shadowrootmode/.test(code)));
     expect(ours.map(({ name }) => name)).toEqual([]);

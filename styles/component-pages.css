@@ -1023,6 +1023,8 @@
 .property-fields__row { display: flex; align-items: center; gap: 8px; }
 /* The rooms under the fields keep the fields' margins: the chosen one's background lines up with them. */
 .property-fields + m-list { margin: 0 16px 24px; }
+/* A row's temperature or amount is what the fields set: as large as its name, over the list's 11px. */
+.property-app--fields m-list::part(trailing) { font-size: 16px; line-height: 24px; font-weight: 400; }
 .property-fields__row > m-scroll-field { flex: 1; width: auto; min-width: 0; }
 .property-camera > .property-fields__row { width: 100%; max-width: 480px; margin: 0 auto; padding: 0 16px; box-sizing: border-box; }
 .property-app--fields [slot="main"]:has(> .property-fields--end, > .property-camera) { height: 100%; }
