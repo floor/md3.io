@@ -49,7 +49,7 @@ function attributes(element: Element, framework: Framework, icons: IconNamer): s
       : framework === 'vue' || raw === 'slot' || raw === 'class' || raw === 'id' || raw.startsWith('data-') ? raw : camel(raw);
     if (raw === 'slot' && framework === 'svelte' && value !== null) return ` {...{ slot: ${quoteJs(value)} }}`;
     // React warns of a text it wrote that the reader edits, which is what the scene is for.
-    if (framework === 'react' && raw === 'contenteditable') return ' contentEditable suppressContentEditableWarning';
+    if (framework === 'react' && raw === 'contenteditable') return value === 'false' ? ' contentEditable={false}' : ' contentEditable suppressContentEditableWarning';
     if (value === null) return ` ${name}`;
     if (isSvg(value)) {
       const icon = icons.name(unescape(value), raw);
