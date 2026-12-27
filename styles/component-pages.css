@@ -1034,6 +1034,22 @@
 .property-fields__row > m-scroll-field { flex: 1; width: auto; min-width: 0; }
 .property-camera > .property-fields__row { width: 100%; max-width: 480px; margin: 0 auto; padding: 0 16px; box-sizing: border-box; }
 .property-app--fields [slot="main"]:has(> .property-camera) { height: 100%; }
+/* A new event (the date picker's): its form, and beside it, or under it on a phone, the plan of its day. */
+.property-app--event { transform: translateZ(0); }
+.property-event { display: flex; flex-wrap: wrap; gap: 24px 16px; padding: 8px 16px 24px; }
+.property-event__form { display: grid; flex: 1 1 360px; align-content: start; gap: 16px; min-width: 0; }
+.property-event__form > m-text-field, .property-event__form > m-datepicker { display: block; width: 100%; }
+.property-event__plan { display: grid; flex: 1 1 280px; align-content: start; gap: 8px; min-width: 0; }
+.property-event__plan .property-event__day { margin: 0; padding: 12px 16px 4px; font: 500 16px/24px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface); }
+.property-event__plan .property-event__free { margin: 0; padding: 4px 16px 8px; font: 400 14px/20px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-event__form > m-datepicker::part(datepicker) { max-width: none; }
+.property-event__new { --mtrl-list-item-container-color: var(--mtrl-sys-color-secondary-container); }
+/* In a device its dialog is over the screen, not the page: its scrim is the screen's, the status bar's with it. */
+.device-stage__display > .device-stage__screen:has(> .property-app--event), .device-stage__screen > .property-app--event { overflow: visible; }
+.device-stage__screen > .property-app--event::after { content: ''; position: absolute; z-index: 5; inset: calc(-1 * var(--bar)) 0 0; background: color-mix(in srgb, var(--mtrl-sys-color-scrim) 32%, transparent); opacity: 0; visibility: hidden; transition: opacity 150ms linear, visibility 0s 150ms; }
+.device-stage__screen > .property-app--event:has(m-datepicker[variant="modal"][open])::after { opacity: 1; visibility: visible; transition: opacity 500ms linear; }
+.device-stage__screen m-datepicker[variant="modal"]::part(calendar) { z-index: 6; }
+@media (prefers-reduced-motion: reduce) { .device-stage__screen > .property-app--event::after { transition: none; } }
 /* Values set in place (the alert, the measurements): cards in groups, a row over the fields its button opens; the
    button of the open one is the page's colour. */
 .property-app--setting { transform: translateZ(0); }
@@ -1080,3 +1096,39 @@
    2026-12-17: the camera's three fields were cropped). */
 .property-card--form:has(.property-form--scroll-fields) { width: fit-content; min-width: 400px; }
 .property-scroll-days, .property-scroll-toggle { display: flex; align-items: center; gap: 16px; }
+
+/* The select page's apps (src/server/select-screens.ts): a table to book, and a recipe to print. */
+.property-booking__photo { display: block; width: 100%; height: auto; aspect-ratio: 5 / 2; object-fit: cover; }
+.property-booking { display: grid; gap: 16px; padding: 8px 16px 24px; }
+.property-booking__end { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-inline-start: 16px; }
+.property-booking .property-booking__table { margin: 0; font: 400 14px/20px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-print { display: flex; flex-wrap: wrap; gap: 16px; padding: 8px 16px 24px; }
+.property-print > * { flex: 1 1 320px; min-width: 0; }
+.property-print__preview { display: grid; place-items: center; height: 284px; border-radius: 16px; background: var(--mtrl-sys-color-surface-container-high); }
+/* A paper's own size in millimetres, at one scale for all. */
+.property-print__page { position: relative; container-type: size; width: calc(var(--across) * .85px); height: calc(var(--down) * .85px); overflow: hidden; background: #fff; color: #1d1b20; font-family: Roboto, system-ui, sans-serif; box-shadow: var(--mtrl-sys-elevation-level1, 0 1px 3px rgb(0 0 0 / .3)); transition: width 400ms cubic-bezier(.2, 0, 0, 1), height 400ms cubic-bezier(.2, 0, 0, 1), filter 400ms; }
+.property-print__page[data-paper="a4"] { --across: 210; --down: 297; }
+.property-print__page[data-paper="letter"] { --across: 216; --down: 279; }
+.property-print__page[data-paper="a5"] { --across: 148; --down: 210; }
+.property-print__page[data-layout="landscape"] { width: calc(var(--down) * .85px); height: calc(var(--across) * .85px); }
+.property-print__page[data-color="mono"] { filter: grayscale(1); }
+.property-print__page img { position: absolute; inset: 0 auto auto 0; width: 100%; height: 44%; object-fit: cover; transition: width 400ms cubic-bezier(.2, 0, 0, 1), height 400ms cubic-bezier(.2, 0, 0, 1); }
+.property-print__text { position: absolute; inset: 44% 0 0 0; padding: 6cqmin; font-size: 4.6cqmin; line-height: 1.4; transition: inset 400ms cubic-bezier(.2, 0, 0, 1); }
+.property-print__page[data-layout="landscape"] img { width: 44%; height: 100%; }
+.property-print__page[data-layout="landscape"] > .property-print__text { inset: 0 0 0 44%; }
+.property-print__text > .property-print__title { font-size: 8cqmin; font-weight: 500; line-height: 1.25; }
+.property-print__text > div { margin: 0 0 3cqmin; }
+.property-print__text > .property-print__title + span { display: block; margin: -2cqmin 0 3cqmin; }
+@media (prefers-reduced-motion: reduce) { .property-print__page, .property-print__page img, .property-print__text { transition: none; } }
+/* In a wide window (a desktop's, or a tablet's turned sideways), a window over the recipe: by width, as M3's size classes. */
+.property-app--print { container: print / inline-size; }
+.property-recipe { display: none; }
+@container print (min-width: 840px) {
+  .property-app--print > .property-recipe { display: block; position: absolute; inset: 0; overflow: hidden; background: var(--mtrl-sys-color-surface); color: var(--mtrl-sys-color-on-surface); }
+  .property-app--print > .property-recipe::after { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--mtrl-sys-color-scrim) 32%, transparent); }
+  .property-app--print > m-scaffold { position: absolute; inset: 0; width: 720px; height: 396px; margin: auto; overflow: hidden; border-radius: 28px; --mtrl-sys-color-surface: var(--mtrl-sys-color-surface-bright); background: var(--mtrl-sys-color-surface); box-shadow: var(--mtrl-sys-elevation-level3, 0 4px 8px 3px rgb(0 0 0 / .15)); }
+}
+.property-recipe img { display: block; width: 100%; height: 284px; object-fit: cover; }
+.property-recipe__text { display: grid; gap: 16px; max-width: 640px; margin: 0 auto; padding: 32px 24px; font: 400 16px/24px Roboto, system-ui, sans-serif; }
+.property-recipe__title { font-size: 45px; line-height: 52px; }
+.property-recipe__heading { font-size: 22px; line-height: 28px; }

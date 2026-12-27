@@ -147,9 +147,10 @@ export const deviceAttributes = (device: Device): Record<string, string | null> 
  * The device's point `at` (fractions of its width and height) is put on the stage's point `on` (fractions of the
  * stage's): `{ zoom: 0.8, at: [0.5, 0], on: [0.5, 0.08] }` shows a phone's top from near the stage's top edge, its
  * bottom running off the stage. `margin`: the least room, in CSS pixels, at each side of the device; a stage too narrow
- * for it zooms out.
+ * for it zooms out, but not under `least`: from there the device keeps its left edge in view and runs off the other
+ * side, so a tablet on a phone's page can still be read.
  */
-export type Camera = { zoom?: number | 'fit'; margin?: number; at?: readonly [number, number]; on?: readonly [number, number] };
+export type Camera = { zoom?: number | 'fit'; margin?: number; least?: number; at?: readonly [number, number]; on?: readonly [number, number] };
 
 /**
  * A stage: its content, the devices offered and each one's camera. The content is drawn in the page, by the server,
@@ -186,6 +187,8 @@ export const ZOOM_MIN = 0.1;
 export const ZOOM_MAX = 2;
 /** The margin a fitted device keeps from the stage's edges, in CSS pixels. */
 export const FIT_MARGIN = 24;
+/** What stays before a device too wide for its stage (a camera's `least`), in CSS pixels. */
+export const EDGE = 12;
 
 /** The view: the device's scale and where its top-left corner sits in the stage, in CSS pixels. */
 export type View = { zoom: number; x: number; y: number };
@@ -205,10 +208,11 @@ export function fitZoom(device: Device, stage: { width: number; height: number }
 export function cameraView(size: { width: number; height: number }, camera: Camera | undefined, stage: { width: number; height: number }): View {
   const wanted = camera?.zoom === undefined || camera.zoom === 'fit'
     ? Math.min((stage.width - 2 * FIT_MARGIN) / size.width, (stage.height - 2 * FIT_MARGIN) / size.height) : camera.zoom;
-  const zoom = clampZoom(camera?.margin === undefined ? wanted : Math.min(wanted, (stage.width - 2 * camera.margin) / size.width));
+  const zoom = clampZoom(Math.max(camera?.least ?? 0, camera?.margin === undefined ? wanted : Math.min(wanted, (stage.width - 2 * camera.margin) / size.width)));
   const [ax, ay] = camera?.at ?? [0.5, 0.5];
   const [ox, oy] = camera?.on ?? [0.5, 0.5];
-  return { zoom, x: ox * stage.width - ax * size.width * zoom, y: oy * stage.height - ay * size.height * zoom };
+  const x = ox * stage.width - ax * size.width * zoom;
+  return { zoom, x: camera?.least === undefined ? x : Math.max(EDGE, x), y: oy * stage.height - ay * size.height * zoom };
 }
 
 /**
@@ -265,13 +269,15 @@ export function cameraStyle(device: Device, camera: Camera | undefined, zoomed =
   const width = none ? '100cqw' : `${size.width}px`, height = none ? '100cqh' : `${size.height}px`;
   const ratio = (length: string, room: number, of: string) => `tan(atan2(${length} - ${2 * room}px, ${of}))`;
   const fits = camera?.zoom === undefined || camera.zoom === 'fit';
-  const wanted = fits ? `${ratio('100cqw', FIT_MARGIN, width)}, ${ratio('100cqh', FIT_MARGIN, height)}` : String(clampZoom(camera.zoom as number));
+  const wanted = fits ? `${ratio('100cqw', FIT_MARGIN, width)}, ${ratio('100cqh', FIT_MARGIN, height)}` : String(clampZoom(Math.max(camera.least ?? 0, camera.zoom as number)));
   const bounds = camera?.margin === undefined ? wanted : `${wanted}, ${ratio('100cqw', camera.margin, width)}`;
-  const zoom = bounds.includes(',') ? `clamp(${ZOOM_MIN}, min(${bounds}), ${ZOOM_MAX})` : bounds;
+  const zoom = bounds.includes(',') ? `clamp(${clampZoom(camera?.least ?? 0)}, min(${bounds}), ${ZOOM_MAX})` : bounds;
   const [ax, ay] = camera?.at ?? [0.5, 0.5], [ox, oy] = camera?.on ?? [0.5, 0.5];
   if (zoomed) {
     const place = (on: number, at: number, length: number) => `calc(${on * 100}% - ${none ? `${at * 100}% * var(--camera-zoom)` : `${at * length}px`})`;
-    return `--camera-zoom:${zoom};zoom:var(--camera-zoom);left:${place(ox, ax, size.width)};top:${place(oy, ay, size.height)}`;
+    const left = place(ox, ax, size.width);
+    return `--camera-zoom:${zoom};zoom:var(--camera-zoom);left:${camera?.least === undefined ? left : `max(${EDGE}px / var(--camera-zoom), ${left})`};top:${place(oy, ay, size.height)}`;
   }
-  return `--camera-zoom:${zoom};transform:translate(calc(${ox} * 100cqw - ${ax} * ${width} * var(--camera-zoom)), calc(${oy} * 100cqh - ${ay} * ${height} * var(--camera-zoom))) scale(var(--camera-zoom))`;
+  const across = `calc(${ox} * 100cqw - ${ax} * ${width} * var(--camera-zoom))`;
+  return `--camera-zoom:${zoom};transform:translate(${camera?.least === undefined ? across : `max(${EDGE}px, ${across})`}, calc(${oy} * 100cqh - ${ay} * ${height} * var(--camera-zoom))) scale(var(--camera-zoom))`;
 }

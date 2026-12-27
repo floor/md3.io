@@ -29,5 +29,11 @@ export const define = (visual?: Element): void | (() => void) => {
   surface('md3-catalog-datepicker', ['progress', 'button', 'icon-button', 'datepicker'], () =>
     inPlace(() => createDatePicker({ variant: 'modal', selectionMode: 'range', value: [fromToday(7), fromToday(13)], label: 'Select dates', animate: false }) as never));
   figure('md3-catalog-datepicker-figure', ['progress', 'button', 'icon-button', 'datepicker'], (options, scene) => scene.in === 'app' ? inApp(options) : inPlace(() => createDatePicker({ animate: false, ...options } as never) as never));
+  const event = visual?.querySelector<HTMLElement>('[data-event-app]');
+  if (event) {
+    let stopped = false, stop: (() => void) | undefined;
+    void import('./event-app').then(({ runEventApp }) => { if (!stopped) stop = runEventApp(event); });
+    return () => { stopped = true; stop?.(); };
+  }
   return runPickerApp(visual);
 };

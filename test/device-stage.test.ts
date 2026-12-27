@@ -59,21 +59,21 @@ describe('device stage camera', () => {
   });
   test('the camera as CSS, which the server writes, is the client\'s view on a stage of any size', () => {
     // The CSS's own arithmetic, its container units and lengths as numbers.
-    const evaluate = (css: string, stage: { width: number; height: number }, zoom = 0): number => new Function('zoom', 'tan', 'atan2', 'min', 'clamp', 'calc',
+    const evaluate = (css: string, stage: { width: number; height: number }, zoom = 0): number => new Function('zoom', 'tan', 'atan2', 'min', 'max', 'clamp', 'calc',
       `return ${css.replaceAll('100cqw', `${stage.width}`).replaceAll('100cqh', `${stage.height}`).replaceAll('px', '').replaceAll('var(--camera-zoom)', 'zoom')}`)(
-      zoom, Math.tan, Math.atan2, Math.min, (low: number, value: number, high: number) => Math.max(low, Math.min(high, value)), (value: number) => value);
-    const cameras = [undefined, { zoom: 0.8, at: [0.5, 1], on: [0.5, 0.96] }, { zoom: 'fit' }, { margin: 44 }, { zoom: 1, margin: 44, at: [0.1, 0], on: [0, 0.2] }, { zoom: 99 }] as const;
+      zoom, Math.tan, Math.atan2, Math.min, Math.max, (low: number, value: number, high: number) => Math.max(low, Math.min(high, value)), (value: number) => value);
+    const cameras = [undefined, { zoom: 0.8, at: [0.5, 1], on: [0.5, 0.96] }, { zoom: 'fit' }, { margin: 44 }, { zoom: 1, margin: 44, at: [0.1, 0], on: [0, 0.2] }, { zoom: 99 }, { zoom: 0.4, least: 0.62 }, { least: 0.62 }, { least: 3 }, { zoom: 1, margin: 44, least: 3 }, { zoom: 1, margin: 40, least: 0.62, at: [0.5, 0.045], on: [0.5, 0] }] as const;
     for (const stage of [{ width: 288, height: 360 }, { width: 960, height: 480 }, { width: 1800, height: 700 }]) for (const camera of cameras) for (const device of [phone, desktop, deviceOf('none')]) {
       const style = cameraStyle(device, camera as never, true), size = device.kind === 'none' ? stage : deviceSize(device), view = cameraView(size, camera as never, stage);
       // Zoomed, for what opens in the top layer: percentages are the stage's, its pixels are the device's.
-      const [, zoomCss, left, top] = style.match(/^--camera-zoom:(.*);zoom:var\(--camera-zoom\);left:(calc\(.*\));top:(calc\(.*\))$/)!;
+      const [, zoomCss, left, top] = style.match(/^--camera-zoom:(.*);zoom:var\(--camera-zoom\);left:((?:calc|max)\(.*\));top:(calc\(.*\))$/)!;
       const zoom = evaluate(zoomCss!, stage);
       expect(zoom).toBeCloseTo(view.zoom);
       const onStage = (css: string, length: number) => evaluate(css.replace(/([\d.]+)%/g, (_, part) => `(${part} * ${length / 100})`).replace(/([\d.]+)px/g, '($1 * zoom)'), stage, zoom);
       expect(onStage(left!, stage.width)).toBeCloseTo(view.x);
       expect(onStage(top!, stage.height)).toBeCloseTo(view.y);
       // Scaled, any other.
-      const [, scale, x, y] = cameraStyle(device, camera as never).match(/^--camera-zoom:(.*);transform:translate\((calc\(.*\)), (calc\(.*\))\) scale\(var\(--camera-zoom\)\)$/)!;
+      const [, scale, x, y] = cameraStyle(device, camera as never).match(/^--camera-zoom:(.*);transform:translate\(((?:calc|max)\(.*\)), (calc\(100cqh.*\)|calc\([\d.]+ \* 100cqh.*\))\) scale\(var\(--camera-zoom\)\)$/)!;
       expect(scale).toBe(zoomCss!);
       expect(evaluate(x!, stage, zoom)).toBeCloseTo(view.x);
       expect(evaluate(y!, stage, zoom)).toBeCloseTo(view.y);
@@ -232,6 +232,15 @@ test("a camera's margin keeps room at each side: a narrow stage zooms out, a wid
   expect(cameraView(size, camera, { width: 600, height: 400 }).zoom).toBe(0.7);
   expect(cameraView(size, camera, { width: 288, height: 400 }).zoom).toBeCloseTo(0.5);
   expect(cameraView(size, { zoom: 0.7 }, { width: 288, height: 400 }).zoom).toBe(0.7);
+});
+
+test("a camera's least scale: a stage too narrow for it keeps the device's left edge in view", () => {
+  const size = { width: 766, height: 1155 }, camera = { zoom: 1, margin: 40, least: 0.62, at: [0.5, 0], on: [0.5, 0] } as const;
+  const wide = cameraView(size, camera, { width: 700, height: 500 });
+  expect(wide.zoom).toBeCloseTo(620 / 766);
+  expect(wide.x).toBeCloseTo(40);
+  expect(cameraView(size, camera, { width: 340, height: 500 })).toMatchObject({ zoom: 0.62, x: 12 });
+  expect(cameraView(size, { ...camera, least: undefined }, { width: 340, height: 500 }).zoom).toBeCloseTo(260 / 766);
 });
 
 test("a playground's stage starts with its controls folded, out of the keyboard's way; a page's own shows them", () => {

@@ -82,8 +82,8 @@ const declarations = (body: string, head: string) => body.split(/;(?![^(]*\))/).
 function styleLines(rules: readonly Rule[], named: Named, pad = ''): string[] {
   return rules.flatMap(rule => {
     if (rule.rules) {
-      // A block's own size is the page's concern.
-      if (/^@container\b/.test(rule.head)) return [];
+      // A block's own size is the page's concern; a container with a name is the scene's.
+      if (/^@container\s*\(/.test(rule.head)) return [];
       const inner = styleLines(rule.rules, named, `${pad}  `);
       return inner.length ? [`${pad}${rule.head} {`, ...inner, `${pad}}`] : [];
     }
@@ -125,7 +125,7 @@ const SCRIPTS: readonly [hook: RegExp, file: string][] = [
   [/ data-wait-app="photos"/, 'upload-photos'], [/ data-wait-app="maps"/, 'download-maps'], [/ data-wait-app="article"/, 'load-article'], [/ data-wait-app="episodes"/, 'download-episodes'],
   [/ data-tracks=/, 'play-tracks'], [/ data-tip-app="photos"/, 'group-photos'], [/ data-tip-app="(?!photos)/, 'name-buttons'], [/ data-next\b/, 'next-message'],
   [/ data-reply[ >](?![\s\S]* data-next\b)(?![\s\S]*tooltip)/, 'read-mail'], [/ data-note[ >]/, 'format-note'],
-  [/ data-picker-days\b/, 'set-alarm'], [/ data-picker-nights\b/, 'choose-dates'], [/ data-picker-birthday\b/, 'choose-birthday'],
+  [/ data-picker-days\b/, 'set-alarm'], [/ data-picker-nights\b/, 'choose-dates'], [/ data-event-app\b/, 'plan-event'], [/ data-select-app="booking"/, 'book-dinner'], [/ data-select-app="print"/, 'preview-print'],
   [/ data-places\b/, 'show-place'], [/ data-play="/, 'play-one'], [/ data-chat-app\b/, 'open-chat'], [/ data-news-app\b/, 'open-updates'],
   [/ data-fab-additions\b/, 'add-items'], [/ data-fab-editor\b/, 'write-items'], [/<m-extended-fab[\s\S]* data-fab-|data-fab-[\s\S]*<m-extended-fab/, 'shrink-button'],
   [/ data-settings-app\b/, 'open-setting'], [/ data-tasks\b/, 'count-tasks'], [/ data-parent\b/, 'check-all'], [/ data-counted\b/, 'count-checked'], [/ data-edited\b/, 'edit-photo'], [/ data-opens-dialog\b/, 'open-dialog'],
@@ -189,7 +189,9 @@ export function sceneCodes({ markup, html, vanilla, scrollTarget, draw }: Scene)
   const names = SCRIPTS.filter(([hook]) => hook.test(markup)).map(([, file]) => file);
   const script = names.map(fileOf).join('\n\n').replace('$PLACES', places.size && names.includes('pick-places') ? placeList() : '[]');
   // The classes and the hooks the script writes or looks for.
-  const literals = [...script.matchAll(/'([^'\n]*)'|`([^`]*)`/g)].map(match => match[1] ?? match[2]!);
+  const literals = [...script.matchAll(/'([^'\n]*)'|`([^`]*)`/g)].map(match => match[1]
+    // What a template computes is code: only the words quoted in it are the scene's.
+    ?? match[2]!.replace(/\$\{([^}]*)\}/g, (_, code: string) => [...code.matchAll(/'([^']*)'/g)].map(word => word[1]).join(' ')));
   const written = new Set(literals.flatMap(text => [...text.matchAll(/(?:^|[\s.])([a-z][\w-]*)/g)].map(match => match[1]!)).filter(name => /^is-|__/.test(name) || literals.some(text => text.includes(`.${name}`))));
   const hooked = (name: string) => {
     const key = name.slice(5).replace(/-(\w)/g, (_, c: string) => c.toUpperCase());

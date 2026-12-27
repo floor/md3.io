@@ -15,11 +15,12 @@ export const RENDERED = new Set(['m-button', 'm-icon-button', 'm-button-group', 
   // checked on Overview, Develop and Accessibility.
   'm-scroll-field',
   // material 3.22 draws connected text-field groups on the server with inner corner custom properties.
-  'm-text-field-group']);
+  'm-text-field-group',
+  // A date picker's field (2026-12-27); its calendar opens with the script.
+  'm-datepicker']);
 
 /** Renderable tags intentionally skipped by serverRender(), with the reason each waits or renders elsewhere. */
 export const NOT_DRAWN: Readonly<Record<string, string>> = {
-  'm-datepicker': 'Calendar overlay and picker dialog; figures wait for client upgrade.',
   'm-dialog': 'Modal overlay opened on demand; figures wait for client upgrade.',
   'm-menu': 'Anchored popover overlay opened on demand; figures wait for client upgrade.',
   'm-scaffold': 'Drawn directly by material/components/scaffold/server (renderScaffold) rather than renderElement.',

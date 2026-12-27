@@ -159,6 +159,9 @@ import calendarTodayFill from '../../icons/calendar_today-fill.svg' with { type:
 import scheduleFill from '../../icons/schedule-fill.svg' with { type: 'text' };
 import squareFoot from '../../icons/square_foot.svg' with { type: 'text' };
 import scaleFill from '../../icons/scale-fill.svg' with { type: 'text' };
+import print from '../../icons/print.svg' with { type: 'text' };
+import printDisabled from '../../icons/print_disabled.svg' with { type: 'text' };
+import pictureAsPdf from '../../icons/picture_as_pdf.svg' with { type: 'text' };
 import straightenFill from '../../icons/straighten-fill.svg' with { type: 'text' };
 import keyboardFill from '../../icons/keyboard-fill.svg' with { type: 'text' };
 import chat from '../../icons/chat.svg' with { type: 'text' };
@@ -342,6 +345,9 @@ export const symbols = {
   squareFoot: trim(squareFoot),
   scaleFill: trim(scaleFill),
   straightenFill: trim(straightenFill),
+  print: trim(print),
+  printDisabled: trim(printDisabled),
+  pictureAsPdf: trim(pictureAsPdf),
   keyboardFill: trim(keyboardFill),
   chat: trim(chat),
   folderShared: trim(folderShared),
@@ -528,6 +534,9 @@ const files: Record<keyof typeof symbols, string> = {
   squareFoot: 'square_foot',
   scaleFill: 'scale-fill',
   straightenFill: 'straighten-fill',
+  print: 'print',
+  printDisabled: 'print_disabled',
+  pictureAsPdf: 'picture_as_pdf',
   keyboardFill: 'keyboard-fill',
   chat: 'chat',
   folderShared: 'folder_shared',
