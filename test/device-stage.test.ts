@@ -62,7 +62,7 @@ describe('device stage camera', () => {
     const evaluate = (css: string, stage: { width: number; height: number }, zoom = 0): number => new Function('zoom', 'tan', 'atan2', 'min', 'max', 'clamp', 'calc',
       `return ${css.replaceAll('100cqw', `${stage.width}`).replaceAll('100cqh', `${stage.height}`).replaceAll('px', '').replaceAll('var(--camera-zoom)', 'zoom')}`)(
       zoom, Math.tan, Math.atan2, Math.min, Math.max, (low: number, value: number, high: number) => Math.max(low, Math.min(high, value)), (value: number) => value);
-    const cameras = [undefined, { zoom: 0.8, at: [0.5, 1], on: [0.5, 0.96] }, { zoom: 'fit' }, { margin: 44 }, { zoom: 1, margin: 44, at: [0.1, 0], on: [0, 0.2] }, { zoom: 99 }, { zoom: 1, margin: 40, least: 0.62, at: [0.5, 0.045], on: [0.5, 0] }] as const;
+    const cameras = [undefined, { zoom: 0.8, at: [0.5, 1], on: [0.5, 0.96] }, { zoom: 'fit' }, { margin: 44 }, { zoom: 1, margin: 44, at: [0.1, 0], on: [0, 0.2] }, { zoom: 99 }, { zoom: 0.4, least: 0.62 }, { least: 0.62 }, { zoom: 1, margin: 40, least: 0.62, at: [0.5, 0.045], on: [0.5, 0] }] as const;
     for (const stage of [{ width: 288, height: 360 }, { width: 960, height: 480 }, { width: 1800, height: 700 }]) for (const camera of cameras) for (const device of [phone, desktop, deviceOf('none')]) {
       const style = cameraStyle(device, camera as never, true), size = device.kind === 'none' ? stage : deviceSize(device), view = cameraView(size, camera as never, stage);
       // Zoomed, for what opens in the top layer: percentages are the stage's, its pixels are the device's.
