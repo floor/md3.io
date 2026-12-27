@@ -33,7 +33,7 @@ export const DEFAULT_WEBHOOK_ROUTES: readonly WebhookRoute[] = [
     repo: 'floor/md3.io',
     branch: 'main',
     site: 'md3.io',
-    command: ['/bin/bash', '/home/floor/md3.io/scripts/deploy-stable.sh'],
+    command: ['/bin/bash', '/home/floor/md3io-webhook/current/scripts/deploy-stable-guard.sh'],
     passSha: true,
   },
   {

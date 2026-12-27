@@ -10,8 +10,8 @@ if [[ -x /home/floor/md3.io-next/scripts/preview-next.sh ]] || [[ -f /home/floor
   /bin/bash /home/floor/md3.io-next/scripts/preview-next.sh || status=1
 fi
 
-if [[ -x /home/floor/md3.io/scripts/deploy-stable.sh ]] || [[ -f /home/floor/md3.io/scripts/deploy-stable.sh ]]; then
-  /bin/bash /home/floor/md3.io/scripts/deploy-stable.sh || status=1
-fi
+# The installed guard survives a rollback to scripts that do not know holds.
+# A missing installation is an error, never a fallback to an unguarded deploy.
+/bin/bash /home/floor/md3io-webhook/current/scripts/deploy-stable-guard.sh || status=1
 
 exit "$status"

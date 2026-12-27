@@ -9,7 +9,7 @@ module.exports = {
     {
       name: "md3.io-webhook",
       script: "bun",
-      args: "/home/floor/md3.io/scripts/webhook-listener.ts",
+      args: "/home/floor/md3io-webhook/current/scripts/webhook-listener.ts",
       interpreter: "none",
       cwd: "/home/floor/md3.io",
       env: {
@@ -27,7 +27,7 @@ module.exports = {
     {
       name: "md3.io-hourly-check",
       script: "/bin/bash",
-      args: ["-c", "while :; do /bin/bash /home/floor/md3.io/scripts/webhook-hourly-check.sh; sleep 3600; done"],
+      args: ["-c", "while :; do /bin/bash /home/floor/md3io-webhook/current/scripts/webhook-hourly-check.sh; sleep 3600; done"],
       interpreter: "none",
       cwd: "/home/floor/md3.io",
       autorestart: true,
