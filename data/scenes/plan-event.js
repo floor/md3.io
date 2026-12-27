@@ -9,10 +9,10 @@ function planEvent(app, signal) {
   // A button's text itself is changed: one whose text is replaced while it is pressed is not clicked.
   const row = app.querySelector('[data-event-new]'), save = app.querySelector('[data-save]').firstChild;
   picker.addEventListener('change', () => {
-    if (!picker.value) return;
-    const date = new Date(`${picker.value}T00:00`);
-    app.querySelector('[data-event-day]').textContent = date.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
-    for (const day of app.querySelectorAll('[data-weekday]')) day.hidden = Number(day.dataset.weekday) !== date.getDay();
+    // A field cleared has no day.
+    const date = picker.value ? new Date(`${picker.value}T00:00`) : null;
+    app.querySelector('[data-event-day]').textContent = date?.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) ?? 'No date yet';
+    for (const day of app.querySelectorAll('[data-weekday]')) day.hidden = Number(day.dataset.weekday) !== date?.getDay();
     save.data = 'Save';
   }, { signal });
   for (const field of [title, place]) {

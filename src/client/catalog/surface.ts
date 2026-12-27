@@ -63,6 +63,14 @@ export const keepInPlace = (root: ParentNode) => {
   }
 };
 
+/** Opens what no press opened, and leaves the focus where it is: a dialog's `show` takes it away even when inert. */
+export const keepFocus = (open: () => void) => {
+  let held = document.activeElement;
+  while (held?.shadowRoot?.activeElement) held = held.shadowRoot.activeElement;
+  open();
+  if (held instanceof HTMLElement && held !== document.body && !held.matches(':focus')) held.focus({ preventScroll: true });
+};
+
 /**
  * A picker shown open in its card, live, instead of over the page: its dialog opens in
  * place rather than in the top layer. It is inert while opening, so it cannot take
@@ -92,7 +100,7 @@ export function inPlace(build: () => InPlacePicker): ElementComponent {
     // The picker also locks its own document just before announcing that it opened.
     next.on('open', () => { document.body.style.overflow = overflow; requestAnimationFrame(settle); });
     next.on('close', () => { if (picker === next && settled) queueMicrotask(mount); });
-    next.open();
+    keepFocus(() => next.open());
     setTimeout(settle, 1000);
   };
   // Opened outside the page, a dialog skips showModal but still locks the page's scroll,
@@ -151,7 +159,8 @@ export function overApp(build: (value?: string, asked?: boolean) => InPlacePicke
       closed(true);
       if (inside || asked) opener?.focus({ preventScroll: true });
     });
-    next.open();
+    if (asked) next.open();
+    else keepFocus(() => next.open());
   };
   element.addEventListener('click', event => { if (event.target === element) picker?.close(); });
   const whenConnected = () => {
