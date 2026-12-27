@@ -283,7 +283,7 @@ if [[ "$app" = md3.io ]]; then
   exec 9<"$site_dir"
   flock -x 9
   if [[ "$mode" = release-hold ]]; then release_stable_hold; exit 0; fi
-  if [[ "$mode" != rollback ]]; then
+  if [[ "$mode" != rollback && "$mode" != prebuild ]]; then
     held=0
     check_stable_hold "$sha" "$mode" || held=$?
     if [[ "$held" != 0 ]]; then

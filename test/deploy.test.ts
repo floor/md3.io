@@ -315,7 +315,7 @@ describe('stable rollback holds', () => {
     const fixture = createDeployFixture();
     try {
       writeFileSync(holdOf(fixture.dir), 'until material 3.23.12\n');
-      for (const args of [[], ['prebuild', fixture.siteOrigin], ['switch', fixture.siteOrigin]]) {
+      for (const args of [[], ['switch', fixture.siteOrigin]]) {
         const result = runRemote(fixture, { args });
         expect(result.status).toBe(1);
         expect(result.stderr).toContain('run deploy.sh release-hold first');
@@ -330,6 +330,25 @@ describe('stable rollback holds', () => {
       expect(revision(fixture.site)).toBe(fixture.siteOrigin);
     } finally { trashFixture(fixture); }
   }, 30_000);
+
+  test('a held prebuild completes without moving the live link or changing the hold', () => {
+    const fixture = createDeployFixture();
+    try {
+      const active = join(fixture.root, 'active');
+      expect(spawnSync('mv', [fixture.site, active]).status).toBe(0);
+      symlinkSync(active, fixture.site);
+      const hold = 'until material 3.23.12\n';
+      writeFileSync(holdOf(fixture.dir), hold);
+      const result = runRemote(fixture, { args: ['prebuild', fixture.siteOrigin], exerciseRelease: true });
+      expect(result.status).toBe(0);
+      expect(result.stderr).toBe('');
+      expect(result.stdout).toContain(`Pre-built: ${fixture.siteOrigin}`);
+      expect(readlinkSync(fixture.site)).toBe(active);
+      expect(revision(fixture.site)).toBe(fixture.siteLocal);
+      expect(readFileSync(holdOf(fixture.dir), 'utf8')).toBe(hold);
+      expect(readStubLog(fixture)).not.toContain('pm2 ');
+    } finally { trashFixture(fixture); }
+  });
 
   test('a stale webhook SHA cannot clear a hold for a different main tip', () => {
     const fixture = createDeployFixture();
