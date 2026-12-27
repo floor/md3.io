@@ -1108,7 +1108,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Three recommended sizes: small (1–2 digits), medium (3 digits), and large (4 digits).</li>'
       + '<li>Finite or infinitely looping lists.</li>'
       + '<li>Combine fields side by side to select a value and its unit of measurement.</li></ul>',
-    caption: 'A glass of water: its amount, and the unit beside it.',
+    caption: 'A scroll time picker, inline, sets an alert. Press the date to set it the same way.',
     kind: 'scroll-fields',
   },
   divider: {

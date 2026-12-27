@@ -20,3 +20,29 @@ export const glide = (items: Iterable<HTMLElement>, change: () => void) => {
 export const appear = (...elements: Element[]) => {
   if (!still()) for (const element of elements) element.animate({ opacity: [0, 1] }, { duration: 350 });
 };
+
+/**
+ * Opens or closes parts of a card together, one in the other's place: their heights change at one pace, so what stands
+ * under them moves once, one way; what closes is gone before what opens is seen. Closed, a part is hidden at the end.
+ */
+export const unfold = (parts: Iterable<readonly [part: HTMLElement, open: boolean]>) => {
+  const changing = [...parts].map(([part, open]) => {
+    // Where it is, when it is still on its way.
+    const style = getComputedStyle(part), from = part.hidden ? { height: 0, opacity: 0 } : { height: parseFloat(style.height), opacity: Number(style.opacity) };
+    return { part, open, from };
+  });
+  for (const { part, open } of changing) {
+    for (const running of part.getAnimations()) running.cancel();
+    part.hidden = false;
+    part.inert = !open;
+  }
+  const to = changing.map(({ part, open }) => (open ? parseFloat(getComputedStyle(part).height) : 0));
+  changing.forEach(({ part, open, from }, index) => {
+    if (still()) { part.hidden = !open; return; }
+    part.animate({ opacity: [from.opacity, open ? 1 : 0] }, open ? { duration: 250, delay: 150, fill: 'backwards', easing: 'linear' } : { duration: 150, fill: 'forwards', easing: 'linear' });
+    part.animate({ height: [`${from.height}px`, `${to[index]}px`], overflow: ['hidden', 'hidden'] }, { duration: 400, easing: 'cubic-bezier(.4, 0, .2, 1)' }).onfinish = () => {
+      part.hidden = !open;
+      for (const done of part.getAnimations()) done.cancel();
+    };
+  });
+};

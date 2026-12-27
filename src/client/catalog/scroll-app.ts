@@ -1,13 +1,13 @@
-// The scroll fields page's apps (src/server/scroll-screens.ts): the heating of the room chosen, a day's water, and a camera
+// The scroll fields page's apps (src/server/scroll-screens.ts): the heating of the room chosen, an alert's date and time, and a camera
 // whose picture shows what its three values do.
-import { appear } from './motion';
-import { $ } from './app-rows';
+import { SETTINGS_MONTHS, daysInMonth } from '../../shared/content/scroll-fields';
+import { $, pressed } from './app-rows';
+import { appear, unfold } from './motion';
 
 type Field = HTMLElement & { value?: unknown; values?: unknown; mode?: string };
 const valueOf = (field: Field) => field.value ?? field.getAttribute('value');
 const numberOf = (field: Field) => Number(valueOf(field));
 const set = (field: Field, value: number) => { field.value = value; field.setAttribute('value', String(value)); };
-const range = (from: number, to: number, step = 1) => Array.from({ length: (to - from) / step + 1 }, (_, index) => from + index * step);
 
 const home = (scene: HTMLElement, [temperature, unit]: Field[], signal: AbortSignal) => {
   const list = $(scene, 'm-list'), rows = [...list.children] as HTMLElement[];
@@ -39,35 +39,28 @@ const home = (scene: HTMLElement, [temperature, unit]: Field[], signal: AbortSig
   }, { signal });
 };
 
-/** One ounce, in ml. */
-const OUNCE = 29.5735;
-const water = (scene: HTMLElement, [amount, unit]: Field[], signal: AbortSignal) => {
-  const list = $(scene, 'm-list'), progress = $<HTMLElement & { value: number }>(scene, 'm-progress'), goal = Number(progress.getAttribute('max'));
-  let ounces = false, added = 0;
-  const text = (ml: number) => Math.round(ounces ? ml / OUNCE : ml);
-  const show = () => {
-    const rows = [...list.children] as HTMLElement[], total = rows.reduce((sum, row) => sum + Number(row.dataset.ml), 0), name = ounces ? 'oz' : 'ml';
-    for (const row of rows) row.setAttribute('trailing-text', `${text(Number(row.dataset.ml))} ${name}`);
-    $(scene, '[data-total]').textContent = total < goal ? `${text(total)} of ${text(goal)} ${name}` : `${text(total)} ${name}, today's goal reached`;
-    progress.value = Math.min(total, goal);
-  };
-  unit!.addEventListener('change', () => {
-    if (ounces === (valueOf(unit!) === 'oz')) return;
-    const value = numberOf(amount!);
-    ounces = !ounces;
-    amount!.values = ounces ? range(2, 34) : range(50, 1000, 50);
-    set(amount!, ounces ? Math.max(2, Math.round(value / OUNCE)) : Math.max(50, Math.round(value * OUNCE / 50) * 50));
-    show();
+const alert = (scene: HTMLElement, [month, day, year]: Field[], signal: AbortSignal) => {
+  const parts = [...scene.querySelectorAll<HTMLElement>('[data-part]')], picker = $<Field>(scene, 'm-timepicker');
+  // A list takes its row's button into its own root.
+  const button = (name: string) => { const list = $(scene, `[data-part="${name}"] > m-list`); return list.querySelector('m-button') ?? list.shadowRoot!.querySelector('m-button')!; };
+  scene.addEventListener('click', event => {
+    const name = pressed(event, '[data-sets]')?.dataset.sets;
+    if (!name) return;
+    // One row's fields at a time; its button closes them too.
+    const changing = parts.filter(part => part.dataset.part === name || part.hasAttribute('data-shown'));
+    for (const part of changing) button(part.dataset.part!).setAttribute('aria-expanded', String(part.toggleAttribute('data-shown')));
+    unfold(changing.map(part => [$(part, '.property-alert__fields'), part.hasAttribute('data-shown')]));
   }, { signal });
-  $(scene, '[data-add]').addEventListener('click', () => {
-    const row = document.createElement('m-list-item'), time = new Date();
-    // A list knows its rows by their value: two glasses in a minute are two rows.
-    row.setAttribute('value', `added-${++added}`);
-    row.setAttribute('headline', 'Water');
-    row.setAttribute('supporting-text', `${time.getHours()}:${String(time.getMinutes()).padStart(2, '0')}`);
-    row.dataset.ml = String(numberOf(amount!) * (ounces ? OUNCE : 1));
-    list.prepend(row);
-    show();
+  const setDate = () => {
+    const at = SETTINGS_MONTHS.indexOf(String(valueOf(month!))), days = daysInMonth(numberOf(year!), at), chosen = Math.min(numberOf(day!), days);
+    day!.values = Array.from({ length: days }, (_, index) => index + 1);
+    if (chosen !== numberOf(day!)) set(day!, chosen);
+    button('date').textContent = new Date(numberOf(year!), at, chosen).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+  };
+  for (const field of [month!, day!, year!]) field.addEventListener('change', setDate, { signal });
+  for (const type of ['input', 'change']) picker.addEventListener(type, () => {
+    const [hours, minutes] = String(valueOf(picker)).split(':') as [string, string];
+    button('time').textContent = `${Number(hours) % 12 || 12}:${minutes} ${Number(hours) < 12 ? 'AM' : 'PM'}`;
   }, { signal });
 };
 
@@ -89,18 +82,19 @@ const camera = (scene: HTMLElement, [iso, shutter, aperture]: Field[], signal: A
   }, { signal });
 };
 
-const APPS: Record<string, (scene: HTMLElement, fields: Field[], signal: AbortSignal) => void> = { home, water, camera };
+const APPS: Record<string, (scene: HTMLElement, fields: Field[], signal: AbortSignal) => void> = { home, alert, camera };
 
 /** Runs the app of a figure; returns its undo. */
 export const runFieldsApp = (scene: HTMLElement): (() => void) => {
   const stop = new AbortController(), { signal } = stop, fields = [...scene.querySelectorAll<Field>('m-scroll-field')];
   void import('./scaffold').then(screen => screen.define(scene));
   if (scene.querySelector('m-app-bar')) void import('./app-bar').then(bar => bar.define());
-  if (scene.querySelector('m-progress')) void import('./progress').then(progress => progress.define());
+  if (scene.querySelector('m-switch')) void import('./switch').then(toggle => toggle.define());
+  if (scene.querySelector('m-timepicker')) void import('./inline-picker').then(picker => picker.define());
   APPS[scene.dataset.fieldsApp!]!(scene, fields, signal);
   // The button types a value in the field used last; the field scrolls again once it is left.
   let used = fields[0]!;
   for (const field of fields) for (const type of ['pointerdown', 'focusin']) field.addEventListener(type, () => { used = field; }, { signal });
-  $(scene, '[data-type-value]').addEventListener('click', () => { used.mode = 'input'; used.setAttribute('mode', 'input'); }, { signal });
+  scene.querySelector('[data-type-value]')?.addEventListener('click', () => { used.mode = 'input'; used.setAttribute('mode', 'input'); }, { signal });
   return () => stop.abort();
 };
