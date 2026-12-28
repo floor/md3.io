@@ -32,7 +32,7 @@ import { deleteApp } from './dialog-screens';
 import { PICKER_APPS, eventApp } from './picker-screens';
 import { SELECT_APPS } from './select-screens';
 import { eatsApp } from './chip-screens';
-import { callApp, inviteApp, listenApp, requestApp, tripsApp } from './action-screens';
+import { albumsApp, callApp, inviteApp, listenApp, requestApp } from './action-screens';
 import { deliveryApp, displayApp, recipeApp, bowlApp, switchesApp } from './control-screens';
 import { TEXT_APPS } from './text-screens';
 import { appBar as smallBar, appScreen } from './app-screen';
@@ -448,7 +448,7 @@ type AppItems = ReturnType<typeof elementsOf>;
 const written = (app: (elements: readonly string[]) => string) => (items: AppItems) => app(items.map(item => item.markup));
 const GLANCE_APPS = {
   switches: written(switchesApp), bowl: bowlApp, delivery: written(deliveryApp), recipe: written(recipeApp), display: written(displayApp),
-  request: written(requestApp), listen: written(listenApp), invite: (items: AppItems) => inviteApp(items[0]!.markup), trips: tripsApp,
+  request: written(requestApp), listen: written(listenApp), invite: (items: AppItems) => inviteApp(items[0]!.markup), albums: albumsApp,
 };
 /** A template: what it shows, from its settings and the value's options, which the code is written from too. */
 const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>, options: Record<string, unknown>) => Made> = {
@@ -1358,7 +1358,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>The card puts its sections in M3\'s order: media, header, content, then actions.</li>'
       + '<li>Elevated, filled or outlined, by how much it should stand out.</li>'
       + '<li>The whole card can be one button when it leads to one place.</li></ul>',
-    caption: 'Saved places, a card each: its photo, its name and where it is. Press one to open it.', kind: 'card',
+    caption: 'A music app: each card is one album. Press one, and its photo grows into the album’s page; Back returns it.', kind: 'card',
   },
   tabs: {
     points: '<ul><li>Related content at one level, a tab for each: choosing one shows its panel.</li>'

@@ -33,65 +33,79 @@
   "glance": {
     "label": "glance",
     "background": "none",
-    "name": "saved places",
+    "name": "music home",
     "content": {
       "template": "app",
-      "app": "trips",
+      "app": "albums",
       "elements": [
         {
-          "id": "peaks",
+          "id": "souls",
           "variant": "elevated",
           "clickable": true,
           "header": {
-            "title": "Himalayan Peaks",
-            "subtitle": "Nepal",
+            "title": "Listen to Glass Souls",
+            "subtitle": "From your recent favourites",
             "headingLevel": 2
           },
           "media": {
-            "src": "https://picsum.photos/id/29/824/464",
-            "alt": "Snowy peaks of the Himalaya under a blue sky"
+            "src": "https://picsum.photos/id/452/824/550",
+            "alt": "A crowd, arms raised, in front of a lit stage"
           }
         },
         {
-          "id": "lake",
-          "variant": "elevated",
+          "id": "side",
+          "variant": "filled",
           "clickable": true,
           "header": {
-            "title": "Mountain Reflection",
-            "subtitle": "Dolomites, Italy",
+            "title": "Side B",
+            "subtitle": "The Needles",
             "headingLevel": 2
           },
           "media": {
-            "src": "https://picsum.photos/id/873/824/464",
-            "alt": "A lake between snowy mountains"
+            "src": "https://picsum.photos/id/39/824/550",
+            "alt": "A record on a turntable"
           }
         },
         {
-          "id": "stacks",
-          "variant": "elevated",
+          "id": "drive",
+          "variant": "filled",
           "clickable": true,
           "header": {
-            "title": "Sea Stacks",
-            "subtitle": "Oregon, United States",
+            "title": "Night Drive",
+            "subtitle": "Marlow Grey",
             "headingLevel": 2
           },
           "media": {
-            "src": "https://picsum.photos/id/1050/824/464",
-            "alt": "Rocks standing in the sea"
+            "src": "https://picsum.photos/id/84/824/550",
+            "alt": "A lit bridge at night"
           }
         },
         {
-          "id": "village",
-          "variant": "elevated",
+          "id": "field",
+          "variant": "filled",
           "clickable": true,
           "header": {
-            "title": "Santorini Village",
-            "subtitle": "Greece",
+            "title": "Golden Field",
+            "subtitle": "June Harper",
             "headingLevel": 2
           },
           "media": {
-            "src": "https://picsum.photos/id/49/824/464",
-            "alt": "White houses above the sea"
+            "src": "https://picsum.photos/id/65/824/550",
+            "alt": "Long hair in the evening sun"
+          }
+        },
+        {
+          "id": "stars",
+          "variant": "filled",
+          "clickable": true,
+          "header": {
+            "title": "Star Trails",
+            "subtitle": "Aster",
+            "headingLevel": 2
+          },
+          "media": {
+            "src": "https://picsum.photos/id/825/824/550",
+            "alt": "Stars turning over dark hills"
           }
         }
       ]
@@ -112,11 +126,11 @@
           "margin": 20,
           "at": [
             0.5,
-            0.046
+            0
           ],
           "on": [
             0.5,
-            0
+            0.055
           ]
         },
         "tablet": {
@@ -124,11 +138,11 @@
           "margin": 40,
           "at": [
             0.5,
-            0.045
+            0
           ],
           "on": [
             0.5,
-            0
+            0.055
           ]
         }
       }

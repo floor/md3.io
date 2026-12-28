@@ -47,8 +47,8 @@
   .property-note__body:has(> .property-note__figure > .playground-group > .playground--staged :is(.property-app--snack, .property-app--carousel, .property-app--wait, .property-app--menu, .property-app--tips, .property-app--fields, .property-app--places)) { grid-auto-rows: minmax(360px, auto); }
   /* The time picker's alert and the scroll fields' measurements: a row open, and those around it. */
   .property-note__body:has(> .property-note__figure > .playground-group .property-app--setting) { grid-auto-rows: minmax(420px, auto); }
-  /* The bowl, the checkout, the display, the call, the player, the invitation and the places, down to what a choice changes. */
-  .property-note__body:has(> .property-note__figure > .playground-group :is([data-bowl-app], [data-delivery-app], [data-display-app], [data-invite-app], [data-call-app], [data-trips-app], .property-app--listen)) { grid-auto-rows: minmax(580px, auto); }
+  /* The bowl, the checkout, the display, the call, the player, the invitation and the albums, down to what a choice changes. */
+  .property-note__body:has(> .property-note__figure > .playground-group :is([data-bowl-app], [data-delivery-app], [data-display-app], [data-invite-app], [data-call-app], [data-grow-app], .property-app--listen)) { grid-auto-rows: minmax(580px, auto); }
   /* The list's tasks, large enough to check. */
   .property-note__body:has(> .property-note__figure > .playground-group [data-tasks]) { grid-auto-rows: minmax(440px, auto); }
   /* The segmented button's data usage: its amount and the apps below the period's choice. */
@@ -1211,14 +1211,6 @@
 .property-invite > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .property-duo .property-invite p, .md .property-duo .property-invite p { font-weight: 500; color: var(--mtrl-sys-color-on-surface); }
 .property-app--invite .property-duo > div:last-child > p + p { padding-top: 8px; }
-.property-app--trips { container: trips / inline-size; }
-.property-trips { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 4px 16px 24px; }
-.property-trips m-card { display: block; width: 100%; }
-.property-trip[hidden] { display: none; }
-.property-trip img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-.property-trip p, .md .property-trip p { margin: 0; padding: 0 16px; font: 400 14px/20px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface-variant); }
-.property-trip .property-duo__title, .md .property-trip .property-duo__title { padding-top: 16px; font-size: 24px; line-height: 32px; color: var(--mtrl-sys-color-on-surface); }
-.property-trip .property-trip__about, .md .property-trip .property-trip__about { padding-block: 12px 16px; font-size: 16px; line-height: 24px; color: var(--mtrl-sys-color-on-surface); }
 .property-trip__action { padding: 0 16px 24px; }
 @container duo (min-width: 700px) {
   .property-duo { grid-template-columns: 1fr 1fr; padding: 8px 24px 24px; }
@@ -1233,4 +1225,31 @@
   .property-duo--recipe > m-divider:not([orientation]) { display: none; }
   .property-duo--recipe > m-divider[orientation="vertical"] { display: block; }
 }
-@container trips (min-width: 600px) { .property-trips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* An app drawn to the screen's edges, under the status bar, which takes the colour of what it lies on. */
+.property-app--edge { --inset-top: env(safe-area-inset-top, 0px); }
+.device-stage__screen .property-app--edge { --inset-top: var(--bar, 0px); }
+.device-stage__display:has(.property-app--edge) > .device-stage__bar { position: absolute; z-index: 1; inset: 0 0 auto; background: none; pointer-events: none; transition: color 150ms linear 100ms; }
+.device-stage__display:has(.property-app--edge) .device-stage__screen { height: calc(var(--window-height) + var(--bar, 0px)); }
+.device-stage__display:has(.property-app--edge > [data-album-page]:not([hidden])) > .device-stage__bar { color: #fff; }
+.property-app--edge > m-scaffold { box-sizing: border-box; padding-top: var(--inset-top); }
+/* The music home, and the album its card grows into (data/scenes/grow-card.js). */
+.property-records { container: records / inline-size; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 4px 16px 24px; }
+.property-records m-card { display: block; width: 100%; }
+.property-records m-card img { display: block; width: 100%; height: auto; aspect-ratio: 21 / 8; object-fit: cover; border-radius: 12px; }
+.property-records__label, .md .property-records__label { margin: 8px 0 -4px; font: 400 16px/24px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface); }
+.property-records__row { display: grid; grid-auto-flow: column; grid-auto-columns: 148px; gap: 8px; margin-inline: -16px; padding-inline: 16px; overflow-x: auto; scrollbar-width: none; }
+.property-records__row m-card img { aspect-ratio: 1; }
+.property-records__page { position: absolute; inset: 0; z-index: 2; background: var(--mtrl-sys-color-surface); }
+.property-records__page[hidden], .property-record[hidden] { display: none; }
+.property-records__page > m-scaffold { display: block; height: 100%; background: none; --mtrl-sys-color-surface: transparent; --mtrl-scaffold-margin-leading: 0px; --mtrl-scaffold-margin-trailing: 0px; }
+.property-records__back { position: absolute; inset-block-start: 0; inset-inline: 0; padding: var(--inset-top) 4px 32px; background: linear-gradient(rgb(0 0 0 / .35), transparent); pointer-events: none; --mtrl-sys-color-on-surface-variant: #fff; }
+.property-records__back m-icon-button { pointer-events: auto; }
+.property-record img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; clip-path: inset(0 round 0 0 24px 24px); }
+.property-record__about { padding: 16px 0 24px; }
+.property-record__head { display: flex; align-items: center; gap: 8px; padding: 0 24px 8px; }
+.property-record m-list { margin-inline: 8px; }
+/* M3's figure keeps both light, whatever their state: the heart when liked, Play before it is pressed. */
+.property-record__head m-icon-button { --mtrl-sys-color-secondary: var(--mtrl-sys-color-secondary-container); --mtrl-sys-color-on-secondary: var(--mtrl-sys-color-on-secondary-container); }
+.property-record__head m-icon-button[data-listen] { --mtrl-sys-color-surface-container: var(--mtrl-sys-color-primary-container); --mtrl-sys-color-on-surface-variant: var(--mtrl-sys-color-on-primary-container); }
+.property-record__head p, .md .property-record__head p { flex: 1; text-wrap: balance; margin: 0; font: 400 24px/32px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface); }
+@container records (min-width: 600px) { .property-records__row { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); } }

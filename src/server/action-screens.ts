@@ -38,18 +38,26 @@ export const inviteApp = (yes: string): string => duoApp('data-invite-app', appB
   `<p class="property-duo__title">Design review</p>${m('list', { 'aria-label': 'Details', selection: 'none' }, DETAILS.map(([icon, headline, text]) => m('list-item', { headline, 'supporting-text': text, 'leading-icon': symbols[icon] })).join(''))}`,
   `<p>Hi everyone, we look at the new checkout together and choose what ships first. Bring one thing you would remove.</p><p>Rosa</p><div class="property-invite"><p role="status" data-said>Going?</p><div>${yes}${m('button', { variant: 'tonal' }, 'No')}${m('button', { variant: 'tonal' }, 'Maybe')}</div></div>`, ' property-app--invite');
 
-const TRIPS: Record<string, string> = {
-  'Himalayan Peaks': 'Twelve days on foot between villages, with a guide. The passes are clear from March to May, and again in October.',
-  'Mountain Reflection': 'A lake to walk around in two hours, and rowing boats until dusk. The first bus arrives at eight, before the crowds.',
-  'Sea Stacks': 'A path along the cliffs, and a beach at low tide. Bring a warm layer: the wind comes with the afternoon.',
-  'Santorini Village': 'White lanes above the sea, best before breakfast. The boat from Athens takes five hours, and the last one leaves at three.',
+/** An album, by its card's title: its name, its artist and its songs. */
+const ALBUMS: Record<string, readonly [title: string, artist: string, songs: readonly (readonly [string, number])[]]> = {
+  'Listen to Glass Souls': ['Glass Souls’ Biggest Hits', 'Glass Souls', [['Fragile', 214], ['Paper Moons', 242], ['Northern Line', 178], ['All the Balloons', 311], ['Slow Daylight', 227]]],
+  'Side B': ['Side B', 'The Needles', [['Run-in', 96], ['Dust and Static', 251], ['Forty-five', 203], ['Lift', 188]]],
+  'Night Drive': ['Night Drive', 'Marlow Grey', [['Toll Road', 236], ['Last Exit', 199], ['Sodium Lights', 274], ['Home by Four', 305]]],
+  'Golden Field': ['Golden Field', 'June Harper', [['Long Grass', 221], ['Half Past August', 258], ['Barley', 173], ['Stay a While', 290]]],
+  'Star Trails': ['Star Trails', 'Aster', [['Polaris', 312], ['Slow Rotation', 401], ['First Light', 247], ['Dew Point', 219]]],
 };
-/** Each card one place, pressed whole (https://m3.material.io/components/cards/guidelines). */
-export const tripsApp = (cards: readonly { markup: string; config: Record<string, unknown> }[]): string => {
-  const pages = cards.map(({ config }) => {
-    const { title, subtitle } = config.header as { title: string; subtitle: string }, { src, alt } = config.media as { src: string; alt: string };
-    return `<div class="property-trip" data-trip="${title}" hidden><img src="${src}" alt="${alt}" width="824" height="464" loading="lazy"><p class="property-duo__title">${title}</p><p>${subtitle}</p><p class="property-trip__about">${TRIPS[title]}</p></div>`;
-  }).join('');
-  return `<div class="property-app property-app--scaffold property-app--trips" data-playground-set data-trips-app>${appScreen({ top: appBar('Saved places', undefined, [['search', 'Search'], ['moreVert', 'More options']]), main: `<div class="property-trips">${cards.map(card => card.markup).join('')}</div>` })}`
-    + `<div class="property-saved property-app--scaffold" data-trip-page hidden>${appScreen({ top: appBar(' ', ['arrowBack', 'Saved places']), main: `${pages}<div class="property-trip__action">${m('button', { variant: 'filled', size: 'm', 'data-plan': true }, 'Plan a trip')}</div>` })}</div></div>`;
+type CardItem = { markup: string; config: Record<string, unknown> };
+/** A card that grows into what it is about (https://m3.material.io/components/cards/guidelines, Expanding). */
+export const albumsApp = (cards: readonly CardItem[]): string => {
+  const album = ({ config }: CardItem) => {
+    const [title, artist, songs] = ALBUMS[(config.header as { title: string }).title]!, { src, alt } = config.media as { src: string; alt: string };
+    return `<div class="property-record" data-record hidden><img src="${src}" alt="${alt}" width="824" height="550"><div class="property-record__about" data-fades><div class="property-record__head"><p>${title}</p>`
+      + `${m('icon-button', { variant: 'tonal', size: 'm', shape: 'square', toggle: true, selected: true, icon: symbols.heart, 'selected-icon': symbols.heartFill, 'aria-label': 'Like' })}`
+      + `${m('icon-button', { variant: 'filled', size: 'm', width: 'wide', toggle: true, icon: symbols.playArrowFill, 'selected-icon': symbols.pauseFill, 'aria-label': 'Play', 'data-listen': true })}</div>`
+      + `${m('list', { 'aria-label': title, selection: 'single' }, songs.map(([headline, length], at) => m('list-item', { value: String(at), headline, 'supporting-text': artist, 'trailing-text': clock(length) })).join(''))}</div></div>`;
+  };
+  const [first, ...others] = cards.map(card => card.markup);
+  return `<div class="property-app property-app--scaffold property-app--edge" data-playground-set data-grow-app>${appScreen({ top: appBar('Welcome back', undefined, [['menu', 'Menu']]),
+    main: `<div class="property-records">${first}<p class="property-records__label">Recommended for you</p><div class="property-records__row">${others.join('')}</div></div>` })}`
+    + `<div class="property-records__page" data-album-page hidden>${appScreen({ main: cards.map(album).join('') })}<div class="property-records__back" data-fades>${m('icon-button', { icon: symbols.arrowBack, 'aria-label': 'Back', 'data-back': true })}</div></div></div>`;
 };
