@@ -837,8 +837,8 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
   else if (path === designTokensPath) response = page(path, 'Design tokens — material', isComposeShown() ? 'How closely the material library follows the Material 3 guidelines and Compose Material 3, component by component.' : 'How closely the material library follows the Material 3 guidelines, component by component.', 'specs', (() => { const specs = specsIndex(playgroundDirectory.sections); return { specs, toc: specs.toc, header: specsHeader('overview') }; })());
   else if (path === `${designTokensPath}coverage/`) response = page(path, 'Design tokens coverage — material', isComposeShown() ? 'Every Compose Material 3 component token, and whether the material library\'s specs matrix measures it.' : 'How many of each component\'s Material 3 tokens the material library measures.', 'specs', { specs: specsCoverage(), header: specsHeader('coverage') });
   else if (path === `${designTokensPath}reference/`) response = page(path, 'Design tokens reference — material', isComposeShown() ? 'Compare Material Design 3 tokens and component specs across material and Compose Material 3, grouped by component.' : 'Every Material Design 3 token and its value in material, grouped by component.', 'specs', { specs: specsList(), header: specsHeader('matrix') });
-  // The list's pages, for vlist's data plugin; hidden with the page until the owner approves it.
-  // The specs API (hidden with the pages until the owner approves them). ?version=<material version>, default the
+  // The list's pages, for vlist's data plugin.
+  // The specs API. ?version=<material version>, default the
   // latest vendored release; a version's answer never changes, so it is cached for good.
   else if (path === '/api/specs/coverage/') {
     const body = specsCoverageRows(url.searchParams);

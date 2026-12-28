@@ -10,7 +10,7 @@ import { GET_STARTED_HREF, getStartedSections } from './get-started';
 import MiniSearch, { type SearchResult as Hit } from 'minisearch';
 import { Marked, type Token } from 'marked';
 import { componentFamilyOf } from './component-directory';
-import { componentName, isGuide, docSlugs, documentSource, headingIds, docHref, isStylesGuide, isStartGuide, coreOrder, startOrder, stylesGuides } from './content';
+import { componentName, designTokensPages, isGuide, docSlugs, documentSource, headingIds, docHref, isStylesGuide, isStartGuide, coreOrder, startOrder, stylesGuides } from './content';
 /** The guides' reading order, Get started's then Core's: the earlier of two guides is the more primary. */
 // Styles' CSS guides read after Core, in their drawer's order (Stylesheets, Custom properties, Tailwind CSS).
 const readingOrder = new Map([...startOrder, ...coreOrder, ...stylesGuides].map((item, index) => [item.href, index]));
@@ -21,7 +21,7 @@ import { elementMeta } from './elements-meta';
 import { isHiddenComponent } from '../shared/visibility';
 import { components, componentDeprecations, componentSlugs, isComponent } from '../shared/components';
 import { addonSlugs, addonsPublic, isAddon, isAddonPath, isListedAddon, isUnlistedAddonPath, playgroundHref } from '../shared/addons';
-import { stylesPublic } from '../shared/visibility';
+import { specsPublic, stylesPublic } from '../shared/visibility';
 import { isOptionalAddonAvailable } from '../shared/addon-availability';
 import { stylePages } from './styles';
 import { colorGroups, shapeScale, typescale } from './tokens';
@@ -179,9 +179,17 @@ function styleDocuments(): IndexDocument[] {
   }));
 }
 
+/** Core's Design tokens: its overview, Reference and Coverage, each found by the section's name too. */
+function tokenDocuments(): IndexDocument[] {
+  return designTokensPages.map(({ slug, name, href, summary }) => ({
+    id: `core:${slug}`, section: 'Core', title: name.startsWith('Design tokens') ? name : `Design tokens ${name.toLowerCase()}`, heading: '', group: 'Docs',
+    description: summary, tags: 'design tokens token specs conformance', api: '', body: '', url: href, page: href,
+  }));
+}
+
 const started = performance.now();
 const startDocument: IndexDocument = { id: 'get-started', section: 'Get started', title: 'Get started', heading: '', group: 'Get started', description: 'Install material, choose your framework and theme the components.', tags: 'installation npm bun pnpm yarn', api: '', body: getStartedSections.map(section => `${section.title} ${section.text} ${section.cards.map(card => card.name).join(' ')}`).join(' '), url: GET_STARTED_HREF, page: GET_STARTED_HREF };
-const documents = [startDocument, ...componentDocuments(), ...(stylesPublic ? styleDocuments() : []), ...docDocuments()];
+const documents = [startDocument, ...componentDocuments(), ...(stylesPublic ? styleDocuments() : []), ...(specsPublic ? tokenDocuments() : []), ...docDocuments()];
 const titles = new Map(documents.filter(document => document.title).map(document => [document.page, document.title]));
 
 const index = new MiniSearch<IndexDocument>({
