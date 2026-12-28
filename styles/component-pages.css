@@ -47,10 +47,12 @@
   .property-note__body:has(> .property-note__figure > .playground-group > .playground--staged :is(.property-app--snack, .property-app--carousel, .property-app--wait, .property-app--menu, .property-app--tips, .property-app--fields, .property-app--places)) { grid-auto-rows: minmax(360px, auto); }
   /* The time picker's alert and the scroll fields' measurements: a row open, and those around it. */
   .property-note__body:has(> .property-note__figure > .playground-group .property-app--setting) { grid-auto-rows: minmax(420px, auto); }
-  /* The bowl, the checkout, the display, the call, the player and the invitation, down to what a choice changes. */
-  .property-note__body:has(> .property-note__figure > .playground-group :is([data-bowl-app], [data-delivery-app], [data-display-app], [data-invite-app], [data-call-app], .property-app--listen)) { grid-auto-rows: minmax(580px, auto); }
+  /* The bowl, the checkout, the display, the player and the invitation, down to what a choice changes. */
+  .property-note__body:has(> .property-note__figure > .playground-group :is([data-bowl-app], [data-delivery-app], [data-display-app], [data-invite-app], .property-app--listen)) { grid-auto-rows: minmax(580px, auto); }
   /* The card's music home, to the top of its covers; its album, to the first song (the owner, 2026-12-28). */
   .property-note__body:has(> .property-note__figure > .playground-group [data-grow-app]) { grid-auto-rows: minmax(500px, auto); }
+  /* The button group's call: the caller's face, its controls, and room under the phone (the owner, 2026-12-28). */
+  .property-note__body:has(> .property-note__figure > .playground-group [data-call-app]) { grid-auto-rows: minmax(460px, auto); }
   /* The list's tasks, large enough to check. */
   .property-note__body:has(> .property-note__figure > .playground-group [data-tasks]) { grid-auto-rows: minmax(440px, auto); }
   /* The segmented button's data usage: its amount and the apps below the period's choice. */

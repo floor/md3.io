@@ -88,13 +88,13 @@
         "tablet"
       ],
       "device": "phone",
-      "height": 520,
+      "height": 460,
       "models": {
         "tablet": "ipad-mini"
       },
       "cameras": {
         "phone": {
-          "zoom": 0.75,
+          "zoom": 0.7,
           "margin": 20,
           "at": [
             0.5,
@@ -102,11 +102,11 @@
           ],
           "on": [
             0.5,
-            1
+            0.93
           ]
         },
         "tablet": {
-          "zoom": 0.75,
+          "zoom": 0.7,
           "margin": 40,
           "at": [
             0.5,
@@ -114,7 +114,7 @@
           ],
           "on": [
             0.5,
-            1
+            0.93
           ]
         }
       }
