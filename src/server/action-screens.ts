@@ -53,7 +53,7 @@ export const albumsApp = (cards: readonly CardItem[]): string => {
     const [title, artist, songs] = ALBUMS[(config.header as { title: string }).title]!, { src, alt } = config.media as { src: string; alt: string };
     return `<div class="property-record" data-record hidden><img src="${src}" alt="${alt}" width="824" height="550"><div class="property-record__about" data-fades><div class="property-record__head"><p>${title}</p>`
       + `${m('icon-button', { variant: 'tonal', size: 'm', shape: 'square', toggle: true, selected: true, icon: symbols.heart, 'selected-icon': symbols.heartFill, 'aria-label': 'Like' })}`
-      + `${m('icon-button', { variant: 'filled', size: 'm', width: 'wide', toggle: true, icon: symbols.playArrowFill, 'selected-icon': symbols.pauseFill, 'aria-label': 'Play', 'data-listen': true })}</div>`
+      + `${m('icon-button', { variant: 'filled', size: 'm', width: 'wide', toggle: true, icon: symbols.playArrow, 'selected-icon': symbols.pauseFill, 'aria-label': 'Play', 'data-listen': true })}</div>`
       + `${m('list', { 'aria-label': title, selection: 'single' }, songs.map(([headline, length], at) => m('list-item', { value: String(at), headline, 'supporting-text': artist, 'trailing-text': clock(length) })).join(''))}</div></div>`;
   };
   const [first, ...others] = cards.map(card => card.markup);

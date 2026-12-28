@@ -47,8 +47,10 @@
   .property-note__body:has(> .property-note__figure > .playground-group > .playground--staged :is(.property-app--snack, .property-app--carousel, .property-app--wait, .property-app--menu, .property-app--tips, .property-app--fields, .property-app--places)) { grid-auto-rows: minmax(360px, auto); }
   /* The time picker's alert and the scroll fields' measurements: a row open, and those around it. */
   .property-note__body:has(> .property-note__figure > .playground-group .property-app--setting) { grid-auto-rows: minmax(420px, auto); }
-  /* The bowl, the checkout, the display, the call, the player, the invitation and the albums, down to what a choice changes. */
-  .property-note__body:has(> .property-note__figure > .playground-group :is([data-bowl-app], [data-delivery-app], [data-display-app], [data-invite-app], [data-call-app], [data-grow-app], .property-app--listen)) { grid-auto-rows: minmax(580px, auto); }
+  /* The bowl, the checkout, the display, the call, the player and the invitation, down to what a choice changes. */
+  .property-note__body:has(> .property-note__figure > .playground-group :is([data-bowl-app], [data-delivery-app], [data-display-app], [data-invite-app], [data-call-app], .property-app--listen)) { grid-auto-rows: minmax(580px, auto); }
+  /* The card's music home, to the top of its covers; its album, to the first song (the owner, 2026-12-28). */
+  .property-note__body:has(> .property-note__figure > .playground-group [data-grow-app]) { grid-auto-rows: minmax(500px, auto); }
   /* The list's tasks, large enough to check. */
   .property-note__body:has(> .property-note__figure > .playground-group [data-tasks]) { grid-auto-rows: minmax(440px, auto); }
   /* The segmented button's data usage: its amount and the apps below the period's choice. */
@@ -1228,9 +1230,10 @@
 /* An app drawn to the screen's edges, under the status bar, which takes the colour of what it lies on. */
 .property-app--edge { --inset-top: env(safe-area-inset-top, 0px); }
 .device-stage__screen .property-app--edge { --inset-top: var(--bar, 0px); }
-.device-stage__display:has(.property-app--edge) > .device-stage__bar { position: absolute; z-index: 1; inset: 0 0 auto; background: none; pointer-events: none; transition: color 150ms linear 100ms; }
+.device-stage__display:has(.property-app--edge) > .device-stage__bar { position: absolute; z-index: 4; inset: 0 0 auto; background: none; pointer-events: none; transition: color 100ms linear; }
 .device-stage__display:has(.property-app--edge) .device-stage__screen { height: calc(var(--window-height) + var(--bar, 0px)); }
-.device-stage__display:has(.property-app--edge > [data-album-page]:not([hidden])) > .device-stage__bar { color: #fff; }
+/* The home is inert from the press that opens the album to the one that leaves it. */
+.device-stage__display:has(.property-app--edge > m-scaffold[inert]) > .device-stage__bar { color: #fff; transition: color 100ms linear 80ms; }
 .property-app--edge > m-scaffold { box-sizing: border-box; padding-top: var(--inset-top); }
 /* The music home, and the album its card grows into (data/scenes/grow-card.js). */
 .property-records { container: records / inline-size; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 4px 16px 24px; }
@@ -1251,5 +1254,6 @@
 /* M3's figure keeps both light, whatever their state: the heart when liked, Play before it is pressed. */
 .property-record__head m-icon-button { --mtrl-sys-color-secondary: var(--mtrl-sys-color-secondary-container); --mtrl-sys-color-on-secondary: var(--mtrl-sys-color-on-secondary-container); }
 .property-record__head m-icon-button[data-listen] { --mtrl-sys-color-surface-container: var(--mtrl-sys-color-primary-container); --mtrl-sys-color-on-surface-variant: var(--mtrl-sys-color-on-primary-container); }
+.property-record__head m-icon-button[data-listen]::part(icon-button) { width: 128px; }
 .property-record__head p, .md .property-record__head p { flex: 1; text-wrap: balance; margin: 0; font: 400 24px/32px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface); }
 @container records (min-width: 600px) { .property-records__row { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); } }
