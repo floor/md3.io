@@ -125,7 +125,9 @@ const SCRIPTS: readonly [hook: RegExp, file: string][] = [
   [/ data-wait-app="photos"/, 'upload-photos'], [/ data-wait-app="maps"/, 'download-maps'], [/ data-wait-app="article"/, 'load-article'], [/ data-wait-app="episodes"/, 'download-episodes'],
   [/ data-tracks=/, 'play-tracks'], [/ data-tip-app="photos"/, 'group-photos'], [/ data-tip-app="(?!photos)/, 'name-buttons'], [/ data-next\b/, 'next-message'],
   [/ data-reply[ >](?![\s\S]* data-next\b)(?![\s\S]*tooltip)/, 'read-mail'], [/ data-note[ >]/, 'format-note'],
-  [/ data-picker-days\b/, 'set-alarm'], [/ data-picker-nights\b/, 'choose-dates'], [/ data-event-app\b/, 'plan-event'], [/ data-select-app="booking"/, 'book-dinner'], [/ data-eats-app\b/, 'filter-places'], [/ data-select-app="print"/, 'preview-print'], [/ data-text-app="signup"/, 'create-account'], [/ data-text-app="checkout"/, 'place-order'],
+  [/ data-picker-days\b/, 'set-alarm'], [/ data-picker-nights\b/, 'choose-dates'], [/ data-event-app\b/, 'plan-event'], [/ data-select-app="booking"/, 'book-dinner'], [/ data-eats-app\b/, 'filter-places'], [/ data-switch-app\b/, 'switch-settings'], [/ data-bowl-app\b/, 'add-up'],
+  [/ data-delivery-app\b/, 'choose-delivery'], [/ data-recipe-app\b/, 'scale-recipe'], [/ data-display-app\b/, 'tune-display'], [/ data-request-app\b/, 'answer-request'],
+  [/ data-call-app\b/, 'join-call'], [/ data-invite-app\b/, 'answer-invite'], [/ data-trips-app\b/, 'open-trip'], [/ data-select-app="print"/, 'preview-print'], [/ data-text-app="signup"/, 'create-account'], [/ data-text-app="checkout"/, 'place-order'],
   [/ data-places\b/, 'show-place'], [/ data-play="/, 'play-one'], [/ data-chat-app\b/, 'open-chat'], [/ data-news-app\b/, 'open-updates'],
   [/ data-fab-additions\b/, 'add-items'], [/ data-fab-editor\b/, 'write-items'], [/<m-extended-fab[\s\S]* data-fab-|data-fab-[\s\S]*<m-extended-fab/, 'shrink-button'],
   [/ data-settings-app\b/, 'open-setting'], [/ data-tasks\b/, 'count-tasks'], [/ data-parent\b/, 'check-all'], [/ data-counted\b/, 'count-checked'], [/ data-edited\b/, 'edit-photo'], [/ data-opens-dialog\b/, 'open-dialog'], [/ data-delete-app\b/, 'delete-for-good'],
@@ -137,7 +139,7 @@ const SCRIPTS: readonly [hook: RegExp, file: string][] = [
   [/ data-search-none\b/, 'search-recipes'], [/ data-search-adaptive\b/, 'fit-search'], [/ data-search-opened\b/, 'open-search'], [/ data-start-scroll\b/, 'start-scrolled'], [/ data-show-all\b/, 'show-all'],
 ];
 const files = new Map<string, string>();
-const fileOf = (name: string) => files.get(name) ?? files.set(name, readFileSync(resolve(ROOT, `data/scenes/${name}.js`), 'utf8').trim()).get(name)!;
+const fileOf = (name: string) => files.get(name) ?? files.set(name, readFileSync(resolve(ROOT, `data/scenes/${name}.js`), 'utf8').trim().replace(/^export /gm, '')).get(name)!;
 /** The map's restaurants, as its script has them. */
 const placeList = () => `[\n${PLACES.map(place => `    ${JSON.stringify({ name: place.name, rating: ratingOf(place), hours: hoursOf(place), about: place.about, photos: place.photos.map(([id, alt]) => [`https://picsum.photos/id/${id}/320/240`, alt]), details: detailsOf(place).map(([headline, text]) => [headline, text]) })},`).join('\n')}\n  ]`;
 /** A script's icons (`pauseIcon`), by the constant it names them with. */
@@ -223,13 +225,15 @@ export function sceneCodes({ markup, html, vanilla, scrollTarget, draw }: Scene)
     vanilla: vanilla.includes('createScaffold(') ? withStyles(vanilla) : sceneVanilla(nodes, tree, ours, places, vanilla, page), html: authoredHtml(tree, '', page) };
 }
 
-/** Where the scene has each of the component's own elements: by what they say, else in order. */
+/** Where the scene has each of the component's own elements: by what they say and their options, else in order. */
 function placesOf(ours: readonly Element[], inScene: readonly Element[]): Map<Element, number> {
   const places = new Map<Element, number>();
   const says = (element: Element) => attr(element, 'aria-label') ?? element.children.filter((child): child is string => typeof child === 'string').join('').trim();
   for (const [index, one] of ours.entries()) {
     const free = inScene.filter(element => element.tag === one.tag && !places.has(element));
-    const place = free.find(element => says(element) === says(one)) ?? free[0];
+    const named = free.filter(element => says(element) === says(one));
+    // Of several that say the same, or nothing, the one written with the same options.
+    const place = named.find(element => one.attrs.every(([name, value]) => attr(element, name) === value)) ?? named[0] ?? free[0];
     if (place) places.set(place, index);
   }
   return places;

@@ -4,6 +4,8 @@ import 'material/elements/css/card';
 import { defineCard } from 'material/elements';
 import { define as defineButtonCard } from './button';
 import { anatomy } from './anatomy';
+import { openTrip } from '../../../data/scenes/open-trip.js';
+import { runScene } from './scene-app';
 
 export const define = (visual?: Element): void | (() => void) => {
   defineButtonCard();
@@ -11,5 +13,5 @@ export const define = (visual?: Element): void | (() => void) => {
   if (visual?.querySelector('m-scaffold')) {
     void Promise.all([import('material/elements/css/scaffold'), import('material/components/scaffold/element')]).then(([, { defineScaffold }]) => defineScaffold());
   }
-  return visual ? anatomy(visual) : undefined;
+  return runScene(visual, 'data-trips-app', openTrip) ?? (visual ? anatomy(visual) : undefined);
 };

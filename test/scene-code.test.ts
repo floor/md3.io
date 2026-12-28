@@ -62,7 +62,7 @@ describe("an example's code is its whole scene", () => {
   test('every script is of a scene, and starts with a function on its element', () => {
     const all = scenes.map(({ html }) => scriptOf(html)).join('\n');
     for (const file of readdirSync(SCENES)) {
-      const start = /^function (\w+)\(app(?:, signal)?\) \{$/m.exec(readFileSync(resolve(SCENES, file), 'utf8'))?.[1];
+      const start = /^(?:export )?function (\w+)\(app(?:, signal)?\) \{$/m.exec(readFileSync(resolve(SCENES, file), 'utf8'))?.[1];
       expect(start, file).toBeDefined();
       expect(all.includes(`  ${start}(`), `${file} is of no scene`).toBe(true);
     }

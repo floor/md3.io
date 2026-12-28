@@ -32,6 +32,8 @@ import { deleteApp } from './dialog-screens';
 import { PICKER_APPS, eventApp } from './picker-screens';
 import { SELECT_APPS } from './select-screens';
 import { eatsApp } from './chip-screens';
+import { callApp, inviteApp, listenApp, requestApp, tripsApp } from './action-screens';
+import { deliveryApp, displayApp, recipeApp, bowlApp, switchesApp } from './control-screens';
 import { TEXT_APPS } from './text-screens';
 import { appBar as smallBar, appScreen } from './app-screen';
 import { MODELS, modelFor } from '../shared/device-stage';
@@ -442,6 +444,12 @@ const sheetElement = (slug: string, options: Record<string, unknown>, content: s
   const open = /^<m-[^>]*>/.exec(elementOf(slug, { ...options, content: '<p></p>' }).markup)![0];
   return `${open.slice(0, -1)} data-playground-surface="attribute">${content}</m-${slug}>`;
 };
+type AppItems = ReturnType<typeof elementsOf>;
+const written = (app: (elements: readonly string[]) => string) => (items: AppItems) => app(items.map(item => item.markup));
+const GLANCE_APPS = {
+  switches: written(switchesApp), bowl: bowlApp, delivery: written(deliveryApp), recipe: written(recipeApp), display: written(displayApp),
+  request: written(requestApp), listen: written(listenApp), invite: (items: AppItems) => inviteApp(items[0]!.markup), trips: tripsApp,
+};
 /** A template: what it shows, from its settings and the value's options, which the code is written from too. */
 const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>, options: Record<string, unknown>) => Made> = {
   // The component as it is, its options the settings: one, or several in a row.
@@ -556,8 +564,6 @@ showAll.on('click', () => {
   // An order's summary: what it adds up to, under a line.
   'order-summary': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-card property-card--form" data-playground-set>${m('card', { variant: 'outlined', headline: 'Order 2041', subhead: 'Arrives tomorrow' },
     `<div class="property-summary">${summaryRows([['Guji, whole beans', '€28'], ['Paper filters', '€6']])}${items[0]!.markup}${summaryRows([['Delivery', '€9']])}${items[1]!.markup}${summaryRows([['Total', '€43']])}</div>`)}</div>` }; },
-  // A phone's settings in two groups: insets within each, a full line between them.
-  'divided-settings': (slug, settings) => { const items = elementsOf(slug, settings), [inset, full] = items.map(item => item.markup); return { items, markup: `<div class="property-scene property-scene--divided" data-playground-set>${dividedRow('Wi-Fi', 'Home network', 'wifi')}${inset}${dividedRow('Bluetooth', 'Off', 'bluetooth')}${full}${dividedRow('Bedtime mode', 'From 22:00', 'bedtime')}</div>` }; },
   // An app's destinations and their lists, the current one shown (src/client/catalog/glance.ts): a bar under them, a
   // rail or a drawer beside them, tabs over them.
   places: (slug, settings) => {
@@ -779,8 +785,6 @@ ${scaffoldCode(title, downloadsBar, ['choice.element', '...Object.values(lists).
   // What to pack: a list to tick.
   'packing-card': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-card property-card--form" data-playground-set data-count="packed">${m('card', { variant: 'elevated', headline: 'Weekend at the lake', subhead: 'What to pack' },
     `<div class="property-checks">${items.map(item => item.markup).join('')}</div><p class="property-card__label" data-counted>${items.filter(item => item.config.checked).length} of ${items.length} packed</p>`)}</div>` }; },
-  // A pizza's toppings under a parent that stands for them (src/client/catalog/checkbox.ts).
-  toppings: (slug, settings) => { const items = elementsOf(slug, settings), [parent, ...children] = items.map(item => item.markup); return { items, markup: `<div class="property-scene property-scene--checks" data-playground-set><h3>Toppings</h3><p>Choose any, for a large pizza.</p><div class="property-checks">${parent!.replace('<m-checkbox', '<m-checkbox data-parent')}<div class="property-checks__group">${children.map(child => child.replace('<m-checkbox', '<m-checkbox data-child')).join('')}</div></div></div>` }; },
   // A form or a settings panel under its title; in a card when it names a photo.
   panel: (slug, settings) => { const items = elementsOf(slug, settings), body = items.map(item => item.markup).join(''), action = settings.action ? `<div class="property-scene__actions">${m('button', { variant: 'filled' }, String(settings.action))}</div>` : '';
     return { items, markup: settings.photo
@@ -788,6 +792,10 @@ ${scaffoldCode(title, downloadsBar, ['choice.element', '...Object.values(lists).
       : `<div class="property-scene property-scene--settings" data-playground-set><h3>${escape(String(settings.scene))}</h3>${body}${action}</div>` }; },
   // A message, its people as chips, and quick replies.
   message: (slug, settings) => { const [to, replies] = elementsOf(slug, settings); return { items: [to!, replies!], markup: `<div class="property-card property-card--form" data-playground-set>${m('card', { variant: 'elevated', headline: 'Saturday at the lake' }, `<p class="property-card__label">To</p>${to!.markup}<p class="property-message">Shall we leave at nine? I can drive, and bring the kayak.</p>${replies!.markup}`)}</div>` }; },
+  // The apps at a glance of the selection controls, the slider and the divider (control-screens.ts), and of the buttons and
+  // the card (action-screens.ts).
+  app: (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: GLANCE_APPS[settings.app as keyof typeof GLANCE_APPS](items) }; },
+  call: (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: callApp(markup) }; },
   // A town's restaurants: filters over the list, and what to do with the one open (chip-screens.ts).
   restaurants: (slug, settings) => {
     const items = elementsOf(slug, settings), [filters, actions] = items, chips = filters!.config.chips as { value: string; selected?: boolean }[];
@@ -813,28 +821,14 @@ ${scaffoldCode(title, downloadsBar, ['choice.element', '...Object.values(lists).
   'photo-post': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-card property-card--post" data-playground-set>${m('card', { variant: 'elevated', headline: 'Base camp', subhead: 'Ada Vale · 2 hours ago' },
     '<img slot="media" src="https://picsum.photos/id/1036/720/360" width="720" height="360" alt="Tents beside a stone wall in a snowy valley">'
     + `<div class="property-card__row">${items.map(item => item.markup).join('')}</div>`)}</div>` }; },
-  // A music player: its track, the heart beside it, the seek bar, then its controls (src/client/catalog/player.ts).
-  player: (slug, settings) => {
-    const items = elementsOf(slug, settings), [like, ...controls] = items;
-    const [track] = TRACKS;
-    return { items, markup: `<div class="property-player" data-playground-set data-tracks="${escape(JSON.stringify(TRACKS))}">${m('card', { variant: 'elevated' },
-      `<div class="property-player__body"><img data-player="cover" src="${track.cover}" width="160" height="160" alt="${track.alt}"><div class="property-player__side">`
-      + `<div class="property-player__track"><div><strong data-player="title">${track.title}</strong><span data-player="artist">${track.artist}</span></div>${like!.markup}</div>`
-      + `<div class="property-player__seek">${m('slider', { value: 72, min: 0, max: track.length, size: 'XS', 'aria-label': 'Position' })}<div class="property-player__times"><span data-player="time">1:12</span><span data-player="total">5:20</span></div></div>`
-      + `<div class="property-player__controls">${controls.map(item => item.markup).join('')}</div></div></div>`)}</div>` };
-  },
   // A bag of coffee to buy.
   'product-card': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-card property-card--concert" data-playground-set>${m('card', { variant: 'elevated', headline: 'Guji, whole beans', subhead: '250 g · €14' },
     '<img slot="media" src="https://picsum.photos/id/766/720/360" width="720" height="360" alt="Roasted coffee beans">'
     + `<div class="property-scene__actions">${items.map(item => item.markup).join('')}</div>`)}</div>` }; },
-  // A reply, ready to send.
-  'reply-card': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-scene" data-playground-set><h3>Reply to Ada</h3><p>Thanks, Saturday works. I will bring the basil.</p><div class="property-scene__actions">${items.map(item => item.markup).join('')}</div></div>` }; },
   // A coffee to order: each choice a group under its name.
   'coffee-card': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-card property-card--order" data-playground-set>${m('card', { variant: 'elevated', headline: 'Filter coffee', subhead: 'Ethiopia, Guji' },
     '<img slot="media" src="https://picsum.photos/id/1060/720/270" width="720" height="270" alt="Water poured from a kettle over a paper filter">'
     + items.map(item => `<p class="property-card__label">${String(item.config.ariaLabel)}</p>${item.markup}`).join(''))}</div>` }; },
-  // An app's welcome screen, its first step between accessibility and language (as M3's figure).
-  welcome: (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-welcome"><div class="property-welcome__screen"><p class="property-scene__hello">Welcome</p><div class="property-scene__row">${markup}</div><div class="property-phone__home" aria-hidden="true"><span></span></div></div></div>` }; },
   // A scroll field with its keyboard-input toggle beside it (src/client/catalog/scroll-fields.ts wires the pair).
   'scroll-toggle': (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-scroll-toggle" data-scroll-toggle-pair>${markup}${m('icon-button', { variant: 'standard', icon: symbols.keyboard, 'aria-label': 'Type a value', toggle: true, 'data-scroll-mode-toggle': '' })}</div>` }; },
   // A scroll field beside the days it repeats on: scroll fields alongside other controls.
@@ -844,8 +838,6 @@ ${scaffoldCode(title, downloadsBar, ['choice.element', '...Object.values(lists).
   'concert-card': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-card property-card--concert" data-playground-set>${m('card', { variant: 'elevated', headline: 'Waterhouse, live', subhead: 'Saturday 12 December, 20:00 · The Old Mill' },
     '<img slot="media" src="https://picsum.photos/id/452/720/360" width="720" height="360" alt="A crowd, arms raised, in front of a lit stage">'
     + items.map(item => item.markup.replace('<m-button', '<m-button slot="actions"')).join(''))}</div>` }; },
-  // An order's card: its actions, the quieter first.
-  'order-card': (slug, settings) => { const items = elementsOf(slug, settings); return { markup: `<div class="property-scene" data-playground-set><h3>Your order is on its way</h3><p>Order 2041 left the shop at 9:12 and arrives between 11:00 and 11:30.</p><div class="property-scene__actions">${items.map(item => item.markup).join('')}</div></div>`, items }; },
   // The alarm sound dialog, open in place, with the one option that shows the value.
   'alarm-dialog': (slug, settings) => { const made = alarmDialog(settings.option as Record<string, unknown>); return { markup: figureOf(slug, made.config, { sized: settings.sized === true }), ...made }; },
   // The dialog stays open in a figure that documents its parts. The separate keyboard example opens a real modal.
@@ -1138,7 +1130,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Full width between groups; inset between the items of one group.</li>'
       + '<li>Horizontal between rows, vertical between items in a row.</li>'
       + '<li>Decorative: it is hidden from assistive technology unless it separates real sections.</li></ul>',
-    caption: 'Settings in two groups: an inset divider within the first, a full-width one between them.', kind: 'divider',
+    caption: 'A recipe: inset dividers between its lines, a full-width one between its parts, a vertical one between its columns on a tablet.', kind: 'divider',
   },
   progress: {
     points: '<ul><li>How far a task has come, or that it goes on: an upload, a download, a page loading.</li>'
@@ -1210,7 +1202,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>For two to five options; a select for longer lists.</li>'
       + '<li>The whole row, label included, is the target; the arrow keys move the choice.</li>'
       + '<li>A real form value: <code>name</code>, <code>value</code>, <code>required</code>.</li></ul>',
-    caption: 'A checkout\'s delivery choice: one of three.', kind: 'radios',
+    caption: 'A checkout: one place and one delivery, each chosen from a few. The total and the day follow.', kind: 'radios',
   },
   chips: {
     points: '<ul><li>Compact elements for an action, a filter, an entry or a suggestion.</li>'
@@ -1224,14 +1216,14 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Standard, centred or range; five sizes, from XS to XL.</li>'
       + '<li>From size M, an icon inside the track; with a step, it snaps to set values.</li>'
       + '<li>The arrow keys move it, Page Up and Down by larger steps, Home and End to the ends.</li></ul>',
-    caption: 'A phone\'s volume and brightness, size M with their icons.', kind: 'slider',
+    caption: 'A display\'s settings, each seen as it moves: the light, the text\'s size in five steps, the warmth.', kind: 'slider',
   },
   switch: {
     points: '<ul><li>Turns one setting on or off, at once: no save button.</li>'
       + '<li>For a choice that applies immediately; a checkbox for one confirmed later, in a form.</li>'
-      + '<li>On, its handle shows a check, or an icon of your own; a line of supporting text says what it does.</li>'
+      + '<li>On, its handle shows a check; a line of supporting text says what it does.</li>'
       + '<li>A real form control: <code>name</code>, <code>value</code>, <code>required</code>.</li></ul>',
-    caption: 'A phone\'s settings: each switch takes effect as it is turned.', kind: 'switch',
+    caption: 'A phone\'s settings, each taking effect as it is turned: airplane mode turns the connections off, Dark theme turns the phone dark.', kind: 'switch',
   },
   'text-field': {
     points: '<ul><li>Text a person types: a name, an email, an amount, a search.</li>'
@@ -1253,7 +1245,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>The whole row, label included, is the target.</li>'
       + '<li>It joins a form like a native checkbox: <code>name</code>, <code>value</code>, <code>required</code>.</li></ul>',
     // A pizza order: All toppings checks or clears the four, and shows when some of them are chosen.
-    caption: 'A parent checkbox over four toppings: indeterminate while some are chosen.', kind: 'checkbox',
+    caption: 'A breakfast bowl\'s additions under their parent, indeterminate while some are chosen. The price follows.', kind: 'checkbox',
   },
   menu: {
     points: '<ul><li>A short list of actions or choices, opened from a button and closed once one is chosen.</li>'
@@ -1268,7 +1260,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Five variants by emphasis: filled for the one main action, then tonal, elevated, outlined and text.</li>'
       + '<li>A label, with an icon before or after it; five sizes, round or square.</li>'
       + '<li>A toggle button keeps its selected state.</li></ul>',
-    caption: 'One main action, filled; a second, quieter one, as text.', kind: 'button',
+    caption: 'One main action, filled; two quieter ones, tonal and text.', kind: 'button',
   },
   'icon-button': {
     points: '<ul><li>One action shown as an icon alone, where the icon says enough: play, skip, like.</li>'
@@ -1283,7 +1275,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Plain actions, or a choice: one at a time, or several.</li>'
       + '<li>One variant, size and shape for every button in it.</li></ul>',
     // As M3's figure: an app's welcome screen, its first step between accessibility and language.
-    caption: 'An app\'s welcome screen: Get started, between accessibility and language. Press one: it widens and its neighbours narrow.', kind: 'button-group',
+    caption: 'A call\'s controls, each on or off. Press one: it widens and its neighbours narrow.', kind: 'button-group',
   },
   // https://m3.material.io/components/segmented-buttons/overview and /guidelines (read 2026-12-03); its note:
   // "Segmented buttons are no longer recommended in the Material 3 expressive update".
@@ -1299,7 +1291,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>The leading half does the action; the trailing half opens the menu.</li>'
       + '<li>Filled, tonal, outlined or elevated, shared by both halves.</li>'
       + '<li>Five sizes, from XS to XL.</li></ul>',
-    caption: 'Send now, or open the menu to schedule it.', kind: 'split-button',
+    caption: 'Yes, or open the menu to say how you will be there.', kind: 'split-button',
   },
   fab: {
     points: '<ul><li>The screen\'s most important action, always within reach.</li>'
@@ -1366,7 +1358,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>The card puts its sections in M3\'s order: media, header, content, then actions.</li>'
       + '<li>Elevated, filled or outlined, by how much it should stand out.</li>'
       + '<li>The whole card can be one button when it leads to one place.</li></ul>',
-    caption: 'A card about one place: its photo, its name, and the one thing to do next.', kind: 'card',
+    caption: 'Saved places, a card each: its photo, its name and where it is. Press one to open it.', kind: 'card',
   },
   tabs: {
     points: '<ul><li>Related content at one level, a tab for each: choosing one shows its panel.</li>'

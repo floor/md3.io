@@ -36,31 +36,62 @@
   "glance": {
     "label": "glance",
     "background": "none",
-    "name": "phone's sound and display",
+    "name": "display's settings",
     "content": {
-      "template": "panel",
-      "scene": "Sound & display",
+      "template": "app",
+      "app": "display",
       "elements": [
         {
-          "id": "volume",
-          "label": "Media volume",
+          "id": "brightness",
+          "ariaLabel": "Brightness",
           "size": "M",
           "min": 0,
           "max": 100,
-          "value": 60,
-          "insetIcon": "volumeUp",
-          "insetIconAtMin": "volumeOff"
+          "value": 80,
+          "insetIcon": "lightMode"
         },
         {
-          "id": "brightness",
-          "label": "Brightness",
+          "id": "text",
+          "ariaLabel": "Text size",
+          "size": "M",
+          "min": 0,
+          "max": 4,
+          "step": 1,
+          "ticks": true,
+          "value": 1,
+          "showValue": false
+        },
+        {
+          "id": "warmth",
+          "ariaLabel": "Night light",
           "size": "M",
           "min": 0,
           "max": 100,
-          "value": 75,
-          "insetIcon": "lightMode"
+          "value": 0,
+          "insetIcon": "bedtime"
         }
       ]
+    },
+    "stage": {
+      "devices": [
+        "phone"
+      ],
+      "device": "phone",
+      "height": 520,
+      "cameras": {
+        "phone": {
+          "zoom": 1,
+          "margin": 20,
+          "at": [
+            0.5,
+            0.046
+          ],
+          "on": [
+            0.5,
+            0
+          ]
+        }
+      }
     }
   },
   "groups": [
