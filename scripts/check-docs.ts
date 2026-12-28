@@ -591,12 +591,15 @@ window.__run = async (id, source) => {
   // Material's modules load in this time too, each on its own, on a machine that runs other checks: the limit is for an
   // example that never ends, not for a slow one.
   let stood;
+  const answered = new Set();
   while (!settled && took() < 20000) {
     await Promise.race([done, wait(250)]);
     if (settled || took() < 1000) continue;
-    // An example awaiting the user, as dialog.confirm() does: answer the dialog it opened, once it has stood a moment
+    // An example awaiting the user, as dialog.confirm() does: answer the dialog it opened, when it has stood a moment, and
+    // once: a button is pressed again only if it went away and came back
+    for (const pressed of answered) if (!pressed.offsetParent) answered.delete(pressed);
     const button = [...document.querySelectorAll('[role="dialog"] button, [role="alertdialog"] button')].filter(button => button.offsetParent).at(-1);
-    if (button && button === stood) button.click();
+    if (button && button === stood && !answered.has(button)) { answered.add(button); button.click(); }
     stood = button;
   }
   if (!settled) throw new Error('did not finish in 20s');
