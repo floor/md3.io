@@ -8,7 +8,8 @@
 #
 # Override the host with DEPLOY_HOST, the directory with DEPLOY_DIR.
 # DEPLOY_SITE=next selects next.md3.io for release modes. Its updater (scripts/preview-next.sh) already builds each merge, so
-# this is refused while next is a plain checkout; DEPLOY_NEXT_RELEASE=1 hands next over to releases on purpose.
+# this is refused while next is a plain checkout; DEPLOY_NEXT_RELEASE=1 hands next over to releases on purpose, and the
+# mode to-updater makes it a plain checkout again.
 # MATERIAL_TARBALL is an absolute path on the deployment host (prebuild only).
 # DEPLOY_LOCAL=1 runs directly on the deployment host without opening ssh.
 # DRY_RUN=1 prints the remote script and does not open ssh.
@@ -41,8 +42,8 @@ if [[ "$mode" = rollback ]]; then
   [[ $# = 0 && ${#hold_reason} -le 1024 && ! "$hold_reason" =~ [[:cntrl:]] ]] || { echo 'Invalid rollback reason or --until-material version.' >&2; exit 1; }
 else
   case "$mode:$#" in
-    legacy:0|release-hold:1|prebuild:2|switch:2|automatic:2) ;;
-    *) echo 'Usage: deploy.sh [prebuild <sha> | switch <sha> | rollback [reason] [--until-material x.y.z] | release-hold]' >&2; exit 1 ;;
+    legacy:0|release-hold:1|to-updater:1|prebuild:2|switch:2|automatic:2) ;;
+    *) echo 'Usage: deploy.sh [prebuild <sha> | switch <sha> | rollback [reason] [--until-material x.y.z] | release-hold | to-updater]' >&2; exit 1 ;;
   esac
 fi
 if [[ "$mode" = prebuild || "$mode" = switch || "$mode" = automatic ]]; then
@@ -54,8 +55,12 @@ case "${DEPLOY_SITE:-stable}" in
   *) echo 'DEPLOY_SITE must be stable or next.' >&2; exit 1 ;;
 esac
 [[ "$app" = md3.io || "$mode" != release-hold && -z "$hold_until" ]] || { echo 'Stable deploy holds do not apply to next.' >&2; exit 1; }
-next_release=${DEPLOY_NEXT_RELEASE:-}
-[[ -z "$next_release" || "$next_release" = 1 ]] || { echo 'DEPLOY_NEXT_RELEASE must be 1 or unset.' >&2; exit 1; }
+[[ "$app" = md3.io-next || "$mode" != to-updater ]] || { echo 'Only next has an updater to return to: set DEPLOY_SITE=next.' >&2; exit 1; }
+next_release=
+if [[ "$app" = md3.io-next ]]; then
+  next_release=${DEPLOY_NEXT_RELEASE:-}
+  [[ -z "$next_release" || "$next_release" = 1 ]] || { echo 'DEPLOY_NEXT_RELEASE must be 1 or unset.' >&2; exit 1; }
+fi
 [[ "$host" =~ ^[A-Za-z0-9_][A-Za-z0-9_.@:-]*$ ]] || { echo 'Invalid deploy host.' >&2; exit 1; }
 if [[ -n "$tarball" ]]; then
   if [[ "$mode" != prebuild || ! "$tarball" =~ ^/[A-Za-z0-9._/-]+$ || "$tarball" =~ (^|/)\.\.(/|$) ]]; then

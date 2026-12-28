@@ -589,29 +589,68 @@ describe('pre-built deployments', () => {
     } finally { trashFixture(fixture); }
   }, 30_000);
 
-  test('the README returns a managed preview to its updater, and puts the link back if it cannot', () => {
-    const block = readFileSync('README.md', 'utf8').split('<!-- preview:return -->')[1]!.split('```')[1]!.replace(/^sh\n/, '');
-    for (const whole of [true, false]) {
-      const fixture = createDeployFixture();
-      try {
-        const live = join(fixture.dir, 'md3.io-next'), release = join(fixture.dir, 'md3.io-next-releases', fixture.siteLocal);
-        cpSync(fixture.site, release, { recursive: true });
-        for (const path of ['dist', 'node_modules', 'scripts']) mkdirSync(join(release, path));
-        writeFileSync(join(release, 'scripts/preview-next.sh'), 'echo "updater, waits: $PREVIEW_LOCK_WAIT"\n');
+  // The rename that exchanges two paths is Linux's.
+  test.skipIf(process.platform !== 'linux')('a managed preview returns to its updater, and the release it ran from stays whole', () => {
+    const fixture = createDeployFixture();
+    try {
+      const live = join(fixture.dir, 'md3.io-next'), releases = join(fixture.dir, 'md3.io-next-releases');
+      const release = join(releases, fixture.siteLocal), marker = join(releases, `.${fixture.siteLocal}.ready`);
+      cpSync(fixture.site, release, { recursive: true });
+      for (const path of ['dist', 'node_modules']) mkdirSync(join(release, path));
+      writeFileSync(join(release, 'dist/asset'), 'served\n');
+      symlinkSync(release, live);
+      const back = () => runRemote(fixture, { args: ['to-updater'], site: 'next' });
+      // Not a release this script made: refused, and the link stays.
+      const unknown = back();
+      expect(unknown.status).toBe(1);
+      expect(unknown.stderr).toContain('not a known release');
+      expect(readlinkSync(live)).toBe(release);
+
+      writeFileSync(marker, 'built\n');
+      const done = back();
+      expect(done.stderr).toBe('');
+      expect(done.status).toBe(0);
+      expect(lstatSync(live).isDirectory()).toBe(true);
+      for (const path of [live, release]) {
+        expect(revision(path)).toBe(fixture.siteLocal);
+        expect(readFileSync(join(path, 'dist/asset'), 'utf8')).toBe('served\n');
+      }
+      expect(readdirSync(releases).filter(name => name.startsWith('.plain'))).toEqual([]);
+      expect(readStubLog(fixture)).not.toContain('pm2 ');
+      expect(back().stdout).toContain('a plain checkout already');
+      expect(runRemote(fixture, { args: ['switch', fixture.siteLocal], site: 'next' }).stderr).toContain('next.md3.io is a plain checkout');
+    } finally { trashFixture(fixture); }
+  }, 30_000);
+
+  test('a switch that waited for the lock looks at the preview again', () => {
+    const fixture = createDeployFixture();
+    try {
+      const live = join(fixture.dir, 'md3.io-next'), release = join(fixture.dir, 'md3.io-next-releases', fixture.siteOrigin);
+      mkdirSync(release, { recursive: true });
+      symlinkSync(release, live);
+      // While it waits, the preview becomes a plain checkout.
+      for (const args of [['prebuild', fixture.siteOrigin], ['switch', fixture.siteOrigin]]) {
+        const refused = runRemote(fixture, { args, site: 'next', whileLocked: `rm "$live"; mkdir "$live"` });
+        expect(refused.status).toBe(1);
+        expect(refused.stderr).toContain('next.md3.io is a plain checkout');
+        rmdirSync(live);
         symlinkSync(release, live);
-        // Neither command is on every system the tests run on.
-        writeFileSync(join(fixture.bin, 'flock'), '#!/bin/sh\nexit 0\n', { mode: 0o755 });
-        writeFileSync(join(fixture.bin, 'mv'), whole ? '#!/bin/sh\n[ "$1 $2" = "-T --" ] && [ ! -e "$4" ] && [ ! -L "$4" ] && exec /bin/mv "$3" "$4"\n' : '#!/bin/sh\nexit 1\n', { mode: 0o755 });
-        const run = () => spawnSync('bash', ['-c', block.replaceAll('/home/floor', fixture.dir)], { encoding: 'utf8', env: { ...process.env, PATH: `${fixture.bin}:${process.env.PATH}` } });
-        const first = run();
-        expect(first.status).toBe(whole ? 0 : 1);
-        expect(lstatSync(live).isSymbolicLink()).toBe(!whole);
-        expect(revision(live)).toBe(fixture.siteLocal);
-        expect(existsSync(join(live, 'dist'))).toBe(true);
-        expect(first.stdout).toBe(whole ? 'updater, waits: 1\n' : '');
-        if (whole) expect(run().stdout).toBe('The preview is a plain checkout already.\nupdater, waits: 1\n');
-      } finally { trashFixture(fixture); }
+      }
+      expect(readStubLog(fixture)).not.toMatch(/bun run build|pm2 /);
+    } finally { trashFixture(fixture); }
+  }, 30_000);
+
+  test('what is meant for next leaves md3.io alone', () => {
+    const run = (site: string, args: string[], release?: string) => spawnSync('bash', ['scripts/deploy.sh', ...args], { encoding: 'utf8', env: { ...process.env, DRY_RUN: '1', DEPLOY_SITE: site, DEPLOY_NEXT_RELEASE: release } });
+    const sha = 'a'.repeat(40);
+    for (const release of [undefined, '1', 'yes', "'; echo x; '"]) {
+      const stable = run('stable', ['switch', sha], release);
+      expect(stable.status).toBe(0);
+      expect(stable.stdout).toContain("\nnext_release=''\n");
     }
+    expect(run('next', ['switch', sha], '1').stdout).toContain("\nnext_release='1'\n");
+    expect(run('next', ['switch', sha], "'; echo x; '").status).toBe(1);
+    expect(run('stable', ['to-updater']).status).toBe(1);
   }, 30_000);
 
   test('refuses to follow a preview lock symlink or change its target', () => {

@@ -267,10 +267,25 @@ activate() (
 
 # A plain preview checkout belongs to its updater, which builds each merge with
 # material from source. A release would be a second build, with material from
-# npm, and once it is live the updater stops. Refused before any lock or write.
-if [[ "$app" = md3.io-next && "$next_release" != 1 && -d "$live" && ! -L "$live" ]]; then
+# npm, and once it is live the updater stops.
+refuse_plain_next() {
+  [[ "$app" = md3.io-next && "$mode" != to-updater && "$next_release" != 1 && -d "$live" && ! -L "$live" ]] || return 0
   fail 'next.md3.io is a plain checkout, and scripts/preview-next.sh builds each merge into next. Nothing was built or changed. To hand it over to releases on purpose, set DEPLOY_NEXT_RELEASE=1; the README says how to return.'
-fi
+}
+# The live release becomes a plain checkout again, for the updater. It is
+# copied, and the copy takes the link's place in one rename: the process that
+# runs keeps serving from the release folder until the updater reloads it.
+return_to_updater() (
+  local release
+  [[ -L "$live" ]] || { [[ -d "$live" ]] || fail 'live checkout is missing.'; echo 'next.md3.io is a plain checkout already.'; return; }
+  release=$(readlink "$live")
+  [[ "$release" = "$releases/${release##*/}" ]] && ready "${release##*/}" rollback || fail 'live path is not a known release.'
+  stage=$(mktemp -d "$releases/.plain.XXXXXX")
+  trap 'result=$?; trap - EXIT; trash_release "$stage" || true; exit "$result"' EXIT
+  cp -a --reflink=auto -- "$release" "$stage/checkout"
+  exchange_paths "$live" "$stage/checkout"
+  echo "next.md3.io is a plain checkout at ${release##*/}. Its updater builds the current next at the next push or hourly check."
+)
 
 # Stable activation and the in-place fallback share a read-only lock on the
 # existing parent. The fallback can check PM2 and the checkout without writes.
@@ -312,13 +327,18 @@ if [[ "$app" = md3.io ]]; then
   if [[ "$mode" = legacy && ! -L "$live" ]]; then
     legacy_deploy
   fi
-elif [[ "$mode" != prebuild ]]; then
+else
   # The preview updater uses this lock for its in-place changes. Acquire it
-  # before activation and never open a symlink.
+  # before activation and never open a symlink. Refuse at once if that is clear
+  # already, and again under the lock, when nothing else can change the path.
+  refuse_plain_next
   preview_lock="$site_dir/.md3io-next-preview.lock"
   [[ ! -L "$preview_lock" ]] || fail 'preview update lock must not be a symlink.'
   exec 8<>"$preview_lock"
   flock -x 8
+  refuse_plain_next
+  # A prebuild does not touch the live path: the updater need not wait for it.
+  if [[ "$mode" = prebuild ]]; then exec 8>&-; fi
 fi
 [[ -x "$bun" ]] || fail "Bun runtime is not executable: $bun"
 [[ ! -L "$releases" ]] || fail 'release directory must not be a symlink.'
@@ -332,6 +352,7 @@ case "$mode" in
   automatic) prebuild "$sha"; activate "$sha" switch ;;
   prebuild) prebuild "$sha" ;;
   switch) activate "$sha" switch ;;
+  to-updater) return_to_updater ;;
   rollback)
     [[ -f "$releases/PREVIOUS" && ! -L "$releases/PREVIOUS" ]] || fail 'no previous release is recorded.'
     previous=$(cat "$releases/PREVIOUS")

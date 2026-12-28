@@ -222,7 +222,7 @@ export type DeployOptions = {
   missingRuntime?: boolean; missingPM2?: boolean; loseDaemon?: boolean;
   pm2PidAfterBuild?: string | number; missingCheckout?: boolean; failSeq?: boolean;
   changeDaemonBeforeRecheck?: boolean;
-  args?: string[]; site?: 'next'; nextRelease?: string; exerciseRelease?: boolean; badRelease?: string;
+  args?: string[]; site?: 'next'; nextRelease?: string; /** Shell run while the preview's lock is awaited. */ whileLocked?: string; exerciseRelease?: boolean; badRelease?: string;
   /** TERM right after the rollback link is made, or after PREVIOUS is written. */
   signalAfter?: 'link' | 'previous';
   /** Emit the prepared remote script for invocation by a real installed guard. */
@@ -264,6 +264,7 @@ export function runRemote(fixture: DeployFixture, options: DeployOptions = {}): 
     .replaceAll('/home/admin/.pm2', fixture.pm2Home)
     .replace('origin=https://github.com/floor/md3.io.git', `origin='${join(fixture.root, 'md3.io.git')}'`)
     .replaceAll('flock -x 9', process.platform === 'linux' ? 'flock -x 9' : ': # flock is Linux-only')
+    .replace('  flock -x 8\n  refuse_plain_next', all => options.whileLocked ? `  ${options.whileLocked}\n${all}` : all)
     .replaceAll('flock -x 8', process.platform === 'linux' ? 'flock -x 8' : ': # flock is Linux-only')
     .replaceAll('flock -x 7', process.platform === 'linux' ? 'flock -x 7' : ': # flock is Linux-only')
     .replace('live="$site_dir/$app"', `live="$site_dir/$app"

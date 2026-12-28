@@ -131,22 +131,7 @@ A failure after reset can leave the running process reading changed files, even 
 - `--until-material 3.23.12` adds a conditional second line, `until material 3.23.12`. A hold containing only that line is also supported. The installed guard permits a candidate only when its SHA pins an exact stable material version at least that new (numeric major/minor/patch comparison). It keeps the hold through prebuild and activation, then removes it only after the candidate is confirmed live and the hold still matches the exact bytes judged before deployment. Failed builds or activations preserve the hold for another attempt; edits made during deployment are preserved too. Ranges and prereleases do not qualify. Unreadable, malformed or unknown holds stay held; symlinked holds and locks are refused. `release-hold` is stable-only. Next deploys retain their existing behavior.
 - **next.md3.io needs no deploy command.** The merge into `next` starts its updater; the page's `md3-preview` meta names the commit it serves. With `DEPLOY_SITE=next`, every mode of `deploy.sh` is refused while the preview is a plain checkout: it would build the merge a second time, with material from npm, and once such a release is live the updater stops following material's and material-addons' `next`.
 - `DEPLOY_NEXT_RELEASE=1 DEPLOY_SITE=next bash scripts/deploy.sh …` hands the preview over to releases on purpose. It then has its own release directory and follows only this repository's `next`, at each deploy command. Use `DRY_RUN=1` to see the remote script.
-- **To return the preview to its updater**, run this on the server, as the account that deploys. The release that is live becomes the plain checkout again, in one short pause, and keeps serving. The updater then builds and checks the current `next`, and only then puts it live. If the release cannot be moved, the link is put back and nothing changes.
-
-  <!-- preview:return -->
-  ```sh
-  (
-    set -euo pipefail
-    cd /home/floor
-    exec 9<>.md3io-next-preview.lock
-    flock -x 9
-    [[ -L md3.io-next ]] || { echo 'The preview is a plain checkout already.'; exit 0; }
-    release=$(readlink md3.io-next)
-    [[ -d "$release/.git" && -d "$release/dist" && -d "$release/node_modules" ]] || { echo "Not a whole release: $release" >&2; exit 1; }
-    unlink md3.io-next
-    mv -T -- "$release" md3.io-next || { ln -s -- "$release" md3.io-next; exit 1; }
-  ) && PREVIEW_LOCK_WAIT=1 bash /home/floor/md3.io-next/scripts/preview-next.sh
-  ```
+- `DEPLOY_SITE=next bash scripts/deploy.sh to-updater` returns the preview to its updater. The live release is copied, and the copy takes the link's place in one rename, so the running process keeps serving from the release folder. The updater then builds the current `next` at the next push or hourly check, and reloads only once that build is healthy. To start it at once, run `PREVIEW_LOCK_WAIT=1 bash /home/floor/md3.io-next/scripts/preview-next.sh` on the server. Keep the old release folder until the page names the new commit.
 
 ### Signed GitHub webhooks
 
