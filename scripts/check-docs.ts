@@ -587,10 +587,21 @@ window.__run = async (id, source) => {
   const done = import('/unit/' + id + '.js');
   let settled = false;
   done.then(() => { settled = true; }, () => { settled = true; });
-  await Promise.race([done, wait(1000)]);
-  // An example awaiting the user, as dialog.confirm() does: answer the dialog it opened
-  if (!settled) [...document.querySelectorAll('[role="dialog"] button, [role="alertdialog"] button')].filter(button => button.offsetParent).at(-1)?.click();
-  await Promise.race([done, wait(2000).then(() => { throw new Error('did not finish in 3s'); })]);
+  const began = performance.now(), took = () => performance.now() - began;
+  // Material's modules load in this time too, each on its own, on a machine that runs other checks: the limit is for an
+  // example that never ends, not for a slow one.
+  let stood;
+  while (!settled && took() < 20000) {
+    await Promise.race([done, wait(250)]);
+    if (settled || took() < 1000) continue;
+    // An example awaiting the user, as dialog.confirm() does: answer the dialog it opened, once it has stood a moment
+    const button = [...document.querySelectorAll('[role="dialog"] button, [role="alertdialog"] button')].filter(button => button.offsetParent).at(-1);
+    if (button && button === stood) button.click();
+    stood = button;
+  }
+  if (!settled) throw new Error('did not finish in 20s');
+  await done;
+  const time = took();
   await wait(50);
   // Every listener, even one already called: a cascade from another may carry less
   for (const record of listeners) await trigger(record);
@@ -599,7 +610,7 @@ window.__run = async (id, source) => {
   const listens = listeners.map(({ event, fields, line, calls, config }) => ({ event, fields, line, config, calls: calls.map(payload => payload == null ? null : Object.fromEntries(fields.map(field => [field, field in Object(payload)]))) }));
   // and what the elements carry at the end, markup parsed from strings included
   note([document.documentElement, ...created].flatMap(element => [element, ...element.querySelectorAll('[class]')]).flatMap(element => [...element.classList]));
-  return { listens, classes: [...seen], boxes: cardBoxes('.mtrl-card') };
+  return { listens, classes: [...seen], boxes: cardBoxes('.mtrl-card'), time };
 };
 window.__ready = true;
 </script></body></html>`;
@@ -680,7 +691,7 @@ async function checkBehaviour() {
     },
   });
   const browser = await chromium.launch();
-  const stats = { units: 0, listeners: 0, exercised: 0, configUncalled: 0, untriggered: [] as string[], classes: new Set<string>(), elements: 0, elementListeners: 0 };
+  const stats = { units: 0, listeners: 0, exercised: 0, configUncalled: 0, untriggered: [] as string[], slowest: { time: 0, name: '' }, classes: new Set<string>(), elements: 0, elementListeners: 0 };
   type Box = { x: number; y: number; width: number; height: number };
   const vanillaBoxes = new Map<string, Box[]>();
   try {
@@ -696,9 +707,10 @@ async function checkBehaviour() {
         try {
           await page.goto(`${server.url}`);
           await page.waitForFunction(() => (window as unknown as { __ready?: boolean }).__ready);
-          type Result = { listens: { event: string; fields: string[]; line: number; config?: boolean; calls: (Record<string, boolean> | null)[] }[]; classes: string[]; boxes: Box[] };
-          const { listens: results, classes, boxes } = await page.evaluate(([id, source]) => (window as unknown as { __run: (id: string, source: string) => Promise<Result> }).__run(id!, source!), [unit.id, unit.source]);
+          type Result = { listens: { event: string; fields: string[]; line: number; config?: boolean; calls: (Record<string, boolean> | null)[] }[]; classes: string[]; boxes: Box[]; time: number };
+          const { listens: results, classes, boxes, time } = await page.evaluate(([id, source]) => (window as unknown as { __run: (id: string, source: string) => Promise<Result> }).__run(id!, source!), [unit.id, unit.source]);
           vanillaBoxes.set(unit.id, boxes);
+          if (time > stats.slowest.time) stats.slowest = { time, name: `${unit.page}.md:${unit.line}` };
           classes.forEach(name => stats.classes.add(name));
           for (const result of results) {
             stats.listeners++;
@@ -841,7 +853,7 @@ if (run('types')) { checkTypes(); summary.push(`types: ${units.length} units fro
 if (run('behaviour')) {
   const stats = await checkBehaviour();
   rendered = stats.classes;
-  summary.push(`behaviour: ${stats.units} units run, ${stats.exercised}/${stats.listeners} event handlers exercised (${stats.configUncalled} config handlers not reached); ${stats.elements} web component renderings, ${stats.elementListeners} listeners`);
+  summary.push(`behaviour: ${stats.units} units run, the slowest in ${(stats.slowest.time / 1000).toFixed(1)}s (${stats.slowest.name}), ${stats.exercised}/${stats.listeners} event handlers exercised (${stats.configUncalled} config handlers not reached); ${stats.elements} web component renderings, ${stats.elementListeners} listeners`);
   if (stats.untriggered.length) summary.push(`  untriggered by comment: ${stats.untriggered.join('; ')}`);
 }
 if (run('classes')) summary.push(`classes: ${checkClasses(rendered)} class names in ${blocks.filter(block => block.lang !== 'javascript' && block.lang !== 'typescript').length} css and html blocks, and the scripts`);
