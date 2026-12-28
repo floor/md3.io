@@ -28,8 +28,10 @@ import { deviceStage } from './device-stage';
 import { scaffoldScreen, type ScaffoldScreen } from './scaffold-screens';
 import { INFO_CODE, SETTINGS_CODE, infoApp, settingsApp, mapApp, PHOTO_CODE, photoApp, PLACE_CODE, SHARE_CODE, shareApp, SONG_CODE, songApp, staysApp, staysCode } from './sheet-screens';
 import { alarmApp, alarmsApp } from './alarm-screens';
+import { deleteApp } from './dialog-screens';
 import { PICKER_APPS, eventApp } from './picker-screens';
 import { SELECT_APPS } from './select-screens';
+import { TEXT_APPS } from './text-screens';
 import { appBar as smallBar, appScreen } from './app-screen';
 import { MODELS, modelFor } from '../shared/device-stage';
 import { newsApp } from './badge-screens';
@@ -518,6 +520,7 @@ ${rows.map(([headline, supporting, symbol], at) => `${at ? "    { kind: 'divider
       imports: ['createButton'], parts: ['showAll.element', 'grid'],
       code: `
 const showAll = createButton({ text: ${quoted(action)}, variant: 'text' });
+showAll.element.setAttribute('aria-expanded', 'false');
 
 // Every photo in a grid, in the carousel's place until the button is pressed again.
 const grid = document.createElement('div');
@@ -533,6 +536,7 @@ showAll.on('click', () => {
   grid.style.display = open ? 'grid' : 'none';
   carousel.element.style.display = open ? 'none' : '';
   showAll.setText(!open ? ${quoted(action)} : ${quoted(less)});
+  showAll.element.setAttribute('aria-expanded', String(open));
 });
 `,
     });
@@ -713,6 +717,8 @@ ${scaffoldCode(title, downloadsBar, ['choice.element', '...Object.values(lists).
   'fields-app': (slug, { app, inStage: _, ...settings }) => { const items = elementsOf(slug, settings); return { items, markup: FIELDS_APPS[app as keyof typeof FIELDS_APPS](items.map(item => item.markup)) }; },
   // Connected selects in the app they set (select-screens.ts).
   'select-app': (slug, { app, inStage: _, ...settings }) => { const items = elementsOf(slug, settings); return { items, markup: SELECT_APPS[app as keyof typeof SELECT_APPS](items.map(item => item.markup)) }; },
+  // Text fields in the form they make (text-screens.ts).
+  'text-app': (slug, { app, inStage: _, ...settings }) => { const items = elementsOf(slug, settings); return { items, markup: TEXT_APPS[app as keyof typeof TEXT_APPS](items.map(item => item.markup)) }; },
   // A search bar.
   'search-bar': (slug, settings) => { const { markup, config } = searchElement(slug, settings); return { config, markup: `<div class="property-search">${markup}</div>` }; },
   // An app with its search over its list (search-screens.ts).
@@ -741,6 +747,8 @@ ${scaffoldCode(title, downloadsBar, ['choice.element', '...Object.values(lists).
   // A clock's alarm settings, the dialog over them.
   // The screen alone: the stage draws the phone.
   'alarm-screen': (_, settings) => { const made = alarmDialog(settings.option as Record<string, unknown>); return { markup: alarmApp(figureOf('dialog', made.config, { in: 'alarm' })), ...made }; },
+  // Photos picked in a library, the dialog over them.
+  'delete-screen': (_, { template: __, inStage: ___, ...settings }) => { const config = { ...settings, open: true }; return { config, markup: deleteApp(figureOf('dialog', config, { in: 'alarm' })) }; },
   'new-alarm-screen': () => { const made = newAlarmDialog(); return { markup: alarmsApp(figureOf('dialog', made.config, { in: 'alarm' })), ...made }; },
   'scaffold-screen': (_, settings) => scaffoldScreen(settings as ScaffoldScreen),
   // A control at its width.
@@ -1226,7 +1234,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Filled or outlined; a label that moves up when the field has a value.</li>'
       + '<li>Icons, a prefix or a suffix, and a line of supporting text or a character count under it.</li>'
       + '<li>A real input in a form: <code>name</code>, <code>type</code>, <code>required</code>, <code>pattern</code>, <code>autocomplete</code>.</li></ul>',
-    caption: 'A delivery form: a name, and a note with a character count.', kind: 'text-field',
+    caption: 'A checkout: connected fields for a contact and an address, and a note with a character count.', kind: 'text-field',
   },
   select: {
     points: '<ul><li>One choice from a short list, shown in a field: a size, a time, a country.</li>'
@@ -1248,7 +1256,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Each item a label, with an icon, a keyboard shortcut or a line of supporting text.</li>'
       + '<li>Dividers or gaps group the items; an item can open a submenu.</li>'
       + '<li>Arrow keys move through it; Escape closes it and returns focus to its button.</li></ul>',
-    caption: 'A playlist, in the order its menu gives it: choose another.', kind: 'menu',
+    caption: 'Files, one menu for every row: star a file, duplicate it, move it to the top, or delete it.', kind: 'menu',
   },
   // The button family at a glance: each in a small scene of its own, a card on the stage.
   button: {
@@ -1316,7 +1324,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>A title, content such as a message or a few choices, and the actions at the end.</li>'
       + '<li>A scrim dims the page behind it; keyboard focus stays inside until it closes.</li>'
       + '<li>Two variants: a basic dialog, small or medium, and a full-screen one on a phone.</li></ul>',
-    caption: 'An alarm\'s sound, chosen in a dialog: OK keeps the choice, Cancel leaves it.', kind: 'dialog',
+    caption: 'Photos picked in a library: the dialog asks before they go for good.', kind: 'dialog',
   },
   list: {
     points: '<ul><li>Rows of related items to scan, find one, and act on it.</li>'
@@ -1347,7 +1355,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Its items change size as they scroll, and settle into place.</li>'
       + '<li>Five layouts: multi-browse, uncontained, hero, centred hero and full-screen.</li>'
       + '<li>Scrolling settles on an item by default; an uncontained carousel scrolls freely.</li></ul>',
-    caption: 'Places to explore in the hero layout: one large photo, the next one narrow, and a button to show them all. Drag or scroll it.', kind: 'carousel',
+    caption: 'Places to explore in the hero layout: one large photo on a phone, more on a tablet, the next one narrow, and a button to show them all. Drag or scroll it.', kind: 'carousel',
   },
   card: {
     points: '<ul><li>One subject on one surface: its media, a title, supporting text and its actions.</li>'

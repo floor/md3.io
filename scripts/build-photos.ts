@@ -7,7 +7,9 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { cpus } from 'node:os';
 import { resolve } from 'node:path';
 import sharp from 'sharp';
+import { carouselPlaces, picsum } from '../src/shared/carousel-places';
 import { collectPhotoSlots, photoSlotKey, type PhotoSlot } from '../src/server/photo-inventory';
+import { TRACKS } from '../src/server/tooltip-screens';
 
 const root = resolve(import.meta.dir, '..');
 const sourceDir = resolve(root, 'assets/photos');
@@ -147,13 +149,12 @@ async function main() {
   const sortedSlots = Object.fromEntries(Object.entries(nextSlots).sort(([a], [b]) => a.localeCompare(b)));
   await writeFile(manifestPath, JSON.stringify({ version: ENCODER_VERSION, slots: sortedSlots }, null, 2));
 
-  // Compact client maps bundled into catalog.js (9 slots, <1 KB) and preview.js (playground iframe only).
-  const catalogKeys = [
-    '29/400/296', '49/400/296', '62/400/296', '122/400/296', '506/400/296', '984/400/296', '1043/400/296',
-    '1036/720/480', '338/96/96', '158/320/320', '452/320/320',
-  ];
+  // Compact client maps bundled into catalog.js (the photos its scripts change to) and preview.js (playground iframe only).
+  const catalogKeys = [...carouselPlaces.map(({ id }) => picsum(id)), ...TRACKS.map(({ cover }) => cover)].map(url => url.split('/id/')[1]!);
+  // Without its entry, a photo changed to would stay the one before.
+  const absent = catalogKeys.filter(key => !sortedSlots[key]);
+  if (absent.length) throw new Error(`No photo built for ${absent.join(', ')}`);
   const catalogMap = Object.fromEntries(catalogKeys
-    .filter(key => sortedSlots[key])
     .map(key => {
       const { srcHash: _, ...rest } = sortedSlots[key]!;
       return [key, rest];

@@ -211,6 +211,13 @@ try {
       await playing.getByRole('button', { name: 'Next', exact: true }).hover();
       await opacity('m-tooltip[text="Next"]', '1');
       await opacity('md3-catalog-tooltip-figure', '0');
+      // Each song has its own cover.
+      const covers = new Set<string>(), songs = await playing.locator('m-list-item').count();
+      for (let song = 0; song < songs; song++) {
+        covers.add(await playing.locator('[data-player="cover"]').evaluate(async node => { const image = node as HTMLImageElement; await image.decode(); return image.currentSrc; }));
+        await playing.getByRole('button', { name: 'Next', exact: true }).click();
+      }
+      assert(songs > 0 && covers.size === songs, `${songs} songs show ${covers.size} covers`);
       await page.goto(`${server.url}components/tooltip/playground/`);
       await frame.locator('#stage > *').first().waitFor();
       const target = frame.getByRole('button', { name: 'Favorite', exact: true });

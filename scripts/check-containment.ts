@@ -211,6 +211,19 @@ try {
       await open(slug);
       await frame.getByRole('dialog').or(frame.getByRole('alertdialog')).press('Escape');
       await frame.getByRole('dialog').or(frame.getByRole('alertdialog')).waitFor({ state: 'hidden' });
+      // At a glance, a dialog over its app: nothing behind it can be reached, and it deletes as many photos as it names.
+      await page.goto(`${server.url}components/dialog/`);
+      const library = page.locator('[data-delete-app]');
+      await library.scrollIntoViewIfNeeded();
+      const ask = library.getByRole('dialog').or(library.getByRole('alertdialog')).first();
+      await ask.waitFor();
+      const before = await library.locator('[data-pick]').count(), named = Number((await ask.innerText()).match(/Delete (\d+) photos/)?.[1]);
+      assert(await library.locator('m-scaffold').evaluate(node => (node as HTMLElement).inert), 'The app behind an open dialog can be reached');
+      await ask.getByRole('button', { name: 'Delete', exact: true }).click();
+      await page.waitForFunction(count => document.querySelectorAll('[data-delete-app] [data-pick]').length === count, before - named);
+      assert(!await library.locator('m-scaffold').evaluate(node => (node as HTMLElement).inert), 'The app stays out of reach once its dialog has closed');
+      await page.goto(`${server.url}components/dialog/playground/`);
+      await frame.locator('#stage > *').first().waitFor();
     } else if (slug === 'bottom-sheet') {
       await open(slug);
       await valueIs('initialState', 'expanded');

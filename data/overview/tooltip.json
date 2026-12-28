@@ -31,14 +31,17 @@
     },
     "stage": {
       "devices": [
-        "phone"
+        "desktop"
       ],
-      "device": "phone",
+      "device": "desktop",
       "still": true,
+      "models": {
+        "desktop": "window-1024"
+      },
       "cameras": {
-        "phone": {
-          "zoom": 1,
-          "margin": 40,
+        "desktop": {
+          "zoom": 0.85,
+          "least": 0.85,
           "at": [
             0.5,
             0
@@ -71,10 +74,11 @@
       "overlays": true,
       "devices": [
         "phone",
-        "tablet"
+        "tablet",
+        "desktop"
       ],
-      "device": "phone",
-      "height": 360,
+      "device": "desktop",
+      "height": 440,
       "cameras": {
         "phone": {
           "zoom": 1,
@@ -99,10 +103,16 @@
             0.5,
             0.93
           ]
+        },
+        "desktop": {
+          "zoom": 1,
+          "margin": -55,
+          "at": [0.5, 1], "on": [0.5, 0.96]
         }
       },
       "models": {
-        "tablet": "ipad-mini"
+        "tablet": "ipad-mini",
+        "desktop": "window-1024"
       }
     }
   },

@@ -303,6 +303,11 @@
 .property-account { display: grid; justify-items: center; gap: 24px; width: 100%; padding: 36px 24px 24px; box-sizing: border-box; }
 .property-account__photo { display: block; width: 112px; height: 112px; object-fit: cover; }
 .property-account__title { margin: 0 0 12px; font: 400 24px/32px var(--mtrl-sys-typescale-headline-small-font, "Google Sans", sans-serif); color: var(--mtrl-sys-color-on-surface-variant); text-align: center; }
+.property-account[hidden] { display: none; }
+.property-account > .property-account__text { margin: -20px 0 0; font: 400 16px/24px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface-variant); text-align: center; text-wrap: balance; }
+.property-account > .property-account__title:focus { outline: none; }
+.property-account > :is(m-text-field-group, m-button) { display: block; width: 100%; }
+.property-account > m-button::part(button) { width: 100%; }
 .property-account .property-text-field-group { width: 100%; }
 .property-account m-text-field-group > m-text-field { display: block; width: 100%; }
 .property-text-field-group--row { width: 440px; max-width: 100%; }
@@ -396,6 +401,8 @@
 .property-app--scaffold m-toolbar[slot="bottom"] { display: block; }
 .property-note__text { min-height: 100%; box-sizing: border-box; padding: 0 8px 24px; outline: none; cursor: text; -webkit-user-select: text; user-select: text; }
 .property-note__text .property-note__title { font-size: 24px; line-height: 32px; }
+.property-note__photos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px 16px; cursor: default; }
+.property-note__photos img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; }
 /* The snackbar clears what stands under it: the FAB (16 + 56 + 16dp), the docked toolbar, the navigation bar; beside a rail,
    it is over the content only. What scrolls ends above both. */
 .property-app--snack { --snack-over: 0px; }
@@ -569,6 +576,8 @@
    Two that met at the bar showed a line where the zoom put their edge between two pixels. */
 .device-stage__display > .device-stage__screen:has(> .property-dialog-screen--scrim), .device-stage__screen > .property-dialog-screen--scrim { overflow: visible; }
 .catalog-visual .device-stage__screen > .property-dialog-screen--scrim > .property-surface { inset-block-start: calc(-1 * var(--bar)); }
+/* A page's scrim stops at its window: the browser's own bar stays clear. */
+.catalog-visual .device-stage__device--desktop .property-dialog-screen--scrim > .property-surface { inset-block-start: 0; }
 .property-dialog-screen.is-dialog-closed > .property-surface { pointer-events: none; }
 /* The apps around the pickers (src/server/picker-screens.ts). The alarm's picker arrives with its script: its place is kept. */
 .property-alarm { display: grid; gap: 16px; justify-items: center; padding: 16px 16px 8px; }
@@ -576,6 +585,18 @@
 .property-alarm__rings, .md .property-alarm__rings { margin: 0; font: 400 16px/24px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface-variant); }
 .property-alarm m-button-group { width: 100%; }
 .property-stay__photo { display: block; width: 100%; height: auto; aspect-ratio: 2; object-fit: cover; }
+/* Photos picked in a library (src/server/dialog-screens.ts): a picked one steps back from its place, its box on it. */
+.property-app--picks { container: picks / inline-size; }
+.property-picks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 0 4px 4px; }
+.property-picks__photo { position: relative; aspect-ratio: 1; background: var(--mtrl-sys-color-surface-container-high); cursor: pointer; }
+.property-picks__photo img { display: block; width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; transition: scale 200ms, border-radius 200ms; }
+.property-picks__photo.is-picked img { scale: 0.84; border-radius: 16px; }
+.property-picks__photo m-checkbox { position: absolute; top: 0; left: 0; }
+.property-picks__photo:not(.is-picked) m-checkbox { --mtrl-sys-color-on-surface-variant: #fff; filter: drop-shadow(0 0 2px rgb(0 0 0 / 60%)); }
+@container picks (min-width: 840px) {
+  .property-picks { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { .property-picks__photo img { transition: none; } }
 .property-dialog-screen__fab { position: absolute; inset-block-end: 16px; inset-inline-end: 16px; }
 .catalog-visual--dialog.property-note__stage { height: auto; padding: 32px 16px 0; display: grid; place-items: end center; overflow: hidden; }
 /* A list in a flex row shrinks to its content (material, being fixed): fill the box. */
@@ -636,6 +657,8 @@
 /* The apps with a menu (src/server/menu-screens.ts): it opens over the whole screen, and takes presses alone. */
 .property-app--menu > .property-surface { position: absolute; inset: 0; z-index: 2; display: block; pointer-events: none; }
 .property-app--menu [slot="main"]:has(> :is(.property-photo-view, .property-chat)) { height: 100%; }
+/* In a wide window the files keep to a readable width, their buttons near their names. */
+:is(.property-app--menu[data-menu-app="files"], .property-app--picks) > m-scaffold { max-width: 776px; margin-inline: auto; }
 .property-photo-view--edit figure { position: relative; container-type: size; overflow: hidden; }
 .property-photo-view--edit img { position: absolute; top: 50%; left: 50%; width: 100cqw; height: 100cqh; translate: -50% -50%; transition: rotate 300ms, filter 300ms; }
 .property-photo-view--edit img.is-across { width: 100cqh; height: 100cqw; }
@@ -744,6 +767,8 @@
 .property-library img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
 .property-library .property-library__place { grid-column: 1 / -1; margin: 0; padding: 12px 16px 4px; font-size: 16px; line-height: 24px; color: var(--mtrl-sys-color-on-surface); }
 .property-library .property-library__place[hidden] { display: none; }
+.property-app--library { container: library / inline-size; }
+@container library (min-width: 840px) { .property-library { grid-template-columns: repeat(5, 1fr); } }
 .property-app--tips [slot="main"]:has(> .property-now) { height: 100%; }
 .property-now { display: grid; align-content: end; gap: 16px; min-height: 100%; max-width: 440px; margin: 0 auto; padding: 24px 24px 40px; box-sizing: border-box; }
 .property-now img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 28px; }
@@ -752,6 +777,23 @@
 .property-now__track span { font-size: 16px; line-height: 24px; color: var(--mtrl-sys-color-on-surface-variant); }
 .property-now m-slider { display: block; width: 100%; }
 .property-now__controls { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; }
+/* In a wide window the player is a bar under the songs it plays. */
+.property-now__queue { display: none; }
+.property-now__bar { display: contents; }
+.property-app--player { container: player / inline-size; }
+@container player (min-width: 840px) {
+  .property-now { grid-template-rows: minmax(0, 1fr) auto; align-content: stretch; gap: 0; max-width: 776px; padding: 16px; }
+  .property-now__queue { display: grid; align-content: end; padding-bottom: 16px; }
+  .property-now__mix { display: flex; align-items: end; gap: 24px; padding: 0 16px 16px; }
+  .property-now__mix :is(picture, img) { width: 180px; }
+  .property-now__mix > div { display: grid; font-size: 16px; line-height: 24px; color: var(--mtrl-sys-color-on-surface-variant); }
+  .property-now__mix strong { font-size: 45px; line-height: 52px; font-weight: 400; color: var(--mtrl-sys-color-on-surface); }
+  .property-now__bar { display: grid; grid-template-columns: 56px 136px minmax(0, 1fr) auto; align-items: center; column-gap: 16px; padding: 12px 16px; border-radius: 28px; background: var(--mtrl-sys-color-surface-container-high); }
+  .property-now__bar img { border-radius: 12px; }
+  .property-now__track strong { font-size: 16px; line-height: 24px; }
+  .property-now__track span { font-size: 14px; line-height: 20px; }
+  .property-now__controls { gap: 4px; margin: 0; }
+}
 .playground__tooltip { min-height: 140px; display: grid; align-items: end; }
 /* Divider: two rows of a list each, a phone's width; a row of actions for the vertical one. */
 .property-divider { width: 320px; max-width: 100%; background: var(--mtrl-sys-color-surface); border-radius: 16px; overflow: hidden; }
@@ -1067,8 +1109,7 @@
 .property-setting__fields::before, .property-setting__fields::after { content: ''; display: block; height: 8px; }
 .property-setting__fields::after { height: 20px; }
 .property-setting__fields[hidden] { display: none; }
-.property-setting__part[data-part="date"] m-scroll-field { --mtrl-scroll-field-min-width: 0; --mtrl-scroll-field-active-font-size: 36px; --mtrl-scroll-field-active-line-height: 44px; --mtrl-scroll-field-inactive-font-size: 28px; --mtrl-scroll-field-inactive-line-height: 36px; }
-.property-setting__part[data-part="date"] m-scroll-field::part(container) { padding-inline: 4px; }
+.property-setting__part[data-part="date"] m-scroll-field { --mtrl-scroll-field-min-width: 0; --mtrl-scroll-field-padding-inline: 4px; --mtrl-scroll-field-active-font-size: 36px; --mtrl-scroll-field-active-line-height: 44px; --mtrl-scroll-field-inactive-font-size: 28px; --mtrl-scroll-field-inactive-line-height: 36px; }
 .property-setting__fields m-button-group { display: flex; }
 /* The measurements' screen is darker than its cards, and its bar with it; the values are the screen's colour, and the back button a card's. */
 .property-app--measures, .device-stage__display:has(.property-app--measures), .device-stage__display:has(.property-app--measures) > .device-stage__bar { background: var(--mtrl-sys-color-surface-container-high); }
@@ -1120,6 +1161,25 @@
 .property-print__text > div { margin: 0 0 3cqmin; }
 .property-print__text > .property-print__title + span { display: block; margin: -2cqmin 0 3cqmin; }
 @media (prefers-reduced-motion: reduce) { .property-print__page, .property-print__page img, .property-print__text { transition: none; } }
+/* The text field page's checkout (src/server/text-screens.ts): the order is a line under the fields, and a list beside them where there is room. */
+.property-app--checkout { container: checkout / inline-size; }
+/* A checkout keeps to a column in a wide window, its bar with it. */
+.property-app--checkout > m-scaffold { max-width: 776px; margin-inline: auto; }
+.property-checkout { display: grid; gap: 8px 32px; padding: 0 16px 24px; }
+.property-checkout__fields, .property-checkout__order { display: grid; align-content: start; min-width: 0; }
+.property-checkout__fields :is(m-text-field-group, m-text-field) { display: block; width: 100%; }
+.property-checkout__fields > m-text-field { margin-top: 20px; }
+.property-checkout .property-checkout__label { margin: 0; padding: 12px 0 8px; font: 500 14px/20px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-checkout__order > :is(m-list, .property-checkout__label) { display: none; }
+.property-checkout__order > m-list { margin-inline: -16px; }
+.property-checkout__order > m-button { display: block; width: 100%; }
+.property-checkout__order > m-button::part(button) { width: 100%; }
+.property-checkout .property-checkout__total { display: flex; justify-content: space-between; margin: 0; padding: 8px 0 16px; font: 400 16px/24px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface); }
+.property-checkout .property-checkout__when { margin: 12px 0 0; font: 400 14px/20px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface-variant); text-align: center; }
+@container checkout (min-width: 600px) {
+  .property-checkout { grid-template-columns: minmax(0, 1fr) minmax(0, 300px); }
+  .property-checkout__order > :is(m-list, .property-checkout__label) { display: block; }
+}
 /* In a wide window (a desktop's, or a tablet's turned sideways), a window over the recipe: by width, as M3's size classes. */
 .property-app--print { container: print / inline-size; }
 .property-recipe { display: none; }

@@ -16,7 +16,7 @@ type Framework = 'react' | 'solid' | 'vue' | 'svelte';
 const PREFIX = 'm-';
 /** A component with its own entry (material/<framework>/<entry>); the others come from material/<framework>. */
 /** HTML's own attributes React spells its way. */
-const REACT_NAMES: Record<string, string> = { class: 'className', for: 'htmlFor', tabindex: 'tabIndex', contenteditable: 'contentEditable', spellcheck: 'spellCheck', autocomplete: 'autoComplete', maxlength: 'maxLength', readonly: 'readOnly' };
+const REACT_NAMES: Record<string, string> = { class: 'className', for: 'htmlFor', tabindex: 'tabIndex', contenteditable: 'contentEditable', spellcheck: 'spellCheck', autocomplete: 'autoComplete', maxlength: 'maxLength', readonly: 'readOnly', novalidate: 'noValidate' };
 const ENTRIES = new Map([['scaffold', 'scaffold'], ['segmented-button', 'segmented-button'], ['segment', 'segmented-button']]);
 /** The panes and bars the scaffold places; the factory takes them as options, not as slotted children. */
 const REGIONS = new Set(['top', 'bottom', 'leading', 'trailing', 'top-rail', 'bottom-rail']);
@@ -49,7 +49,7 @@ function attributes(element: Element, framework: Framework, icons: IconNamer): s
       : framework === 'vue' || raw === 'slot' || raw === 'class' || raw === 'id' || raw.startsWith('data-') ? raw : camel(raw);
     if (raw === 'slot' && framework === 'svelte' && value !== null) return ` {...{ slot: ${quoteJs(value)} }}`;
     // React warns of a text it wrote that the reader edits, which is what the scene is for.
-    if (framework === 'react' && raw === 'contenteditable') return ' contentEditable suppressContentEditableWarning';
+    if (framework === 'react' && raw === 'contenteditable') return value === 'false' ? ' contentEditable={false}' : ' contentEditable suppressContentEditableWarning';
     if (value === null) return ` ${name}`;
     if (isSvg(value)) {
       const icon = icons.name(unescape(value), raw);

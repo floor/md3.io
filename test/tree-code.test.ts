@@ -14,6 +14,12 @@ const markup = `<m-scaffold layout="list-detail" list-label="Inbox" detail-label
 const codes = treeCodes(markup);
 
 describe('treeCodes', () => {
+  test('React keeps a part that is not edited inside one that is', () => {
+    const { react } = treeCodes('<div contenteditable="true"><p>Text</p><div contenteditable="false"><img src="a.jpg" alt="A"></div></div>');
+    expect(react).toContain('<div contentEditable suppressContentEditableWarning>');
+    expect(react).toContain('<div contentEditable={false}>');
+  });
+
   test('React writes the whole tree, its components imported and its icons from their files', () => {
     expect(codes.react).toContain("import { Scaffold } from 'material/react/scaffold';");
     expect(codes.react).toContain("import { Fab, List, ListItem, NavigationRail } from 'material/react';");
