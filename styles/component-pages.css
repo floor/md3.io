@@ -668,8 +668,9 @@
 @media (prefers-reduced-motion: reduce) { .property-photo-view--edit img { transition: none; } }
 .property-chat__answer--add { display: flex; align-items: center; gap: 4px; padding-inline: 8px; }
 .property-chat__answer--add m-text-field { flex: 1; width: auto; }
-.property-chat .property-chat__line:has(> img) { padding: 4px; }
-.property-chat__line > img { display: block; width: 220px; height: 140px; object-fit: cover; border-radius: 16px 16px 2px; }
+/* A photo fills its bubble, whose corners cut it. The server puts it in a <picture>. */
+.property-chat .property-chat__line:has(img) { padding: 0; overflow: hidden; }
+.property-chat__line img { display: block; width: 240px; max-width: 100%; height: auto; aspect-ratio: 11 / 7; object-fit: cover; }
 .property-chat__sent { display: flex; align-items: center; gap: 8px; }
 .property-scene--photo { padding: 0; overflow: visible; }
 .property-scene--photo img { display: block; width: 100%; height: auto; border-radius: 28px 28px 0 0; }
