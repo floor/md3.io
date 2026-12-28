@@ -5,10 +5,10 @@
 // a deploy sets to the live site's: its release folder starts empty, and encoding every photo took 157 s). It must come
 // from the same source file, by the same encoder and settings, and its files must hold what their names say.
 import { createHash } from 'node:crypto';
-import { constants, existsSync } from 'node:fs';
-import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { cpus } from 'node:os';
-import { basename, resolve } from 'node:path';
+import { resolve } from 'node:path';
 import sharp from 'sharp';
 import { carouselPlaces, picsum } from '../src/shared/carousel-places';
 import { collectPhotoSlots, photoSlotKey, type PhotoSlot } from '../src/server/photo-inventory';
@@ -73,25 +73,37 @@ async function encodeAndWrite(
 }
 
 /** The photos of a build's dist folder, if this encoder made them. */
-export async function encodedPhotos(dist: string, version = ENCODER_VERSION): Promise<Record<string, PhotoManifestEntry>> {
+export async function encodedPhotos(dist: string, version = ENCODER_VERSION): Promise<Record<string, unknown>> {
   try {
-    const manifest = JSON.parse(await readFile(resolve(dist, 'photo-manifest.json'), 'utf8')) as PhotoManifest;
-    return manifest.version === version ? manifest.slots : {};
+    const manifest = JSON.parse(await readFile(resolve(dist, 'photo-manifest.json'), 'utf8')) as Partial<PhotoManifest> | null;
+    return manifest?.version === version && manifest.slots && typeof manifest.slots === 'object' ? manifest.slots : {};
   } catch {
     return {};
   }
 }
 
-/** Takes an encoded photo's six files over from a build's photos folder: false, and it is encoded again, if one is missing or
- *  does not hold what its name says. */
-export async function takeOver(entry: PhotoManifestEntry, from: string, to: string): Promise<boolean> {
+/** A slot's two sizes: it is asked for at 2x. */
+const sizesOf = ({ width, height }: PhotoSlot) => ({ w1: Math.max(1, Math.round(width / 2)), h1: Math.max(1, Math.round(height / 2)), w2: width, h2: height });
+
+/** Takes a slot's six files over from a build's photos folder. That build's manifest gives only the hashes: the names are the
+ *  slot's own, and what is written is what was checked. Null, and it is encoded again, if anything is not as it should be. */
+export async function takeOver(slot: PhotoSlot, srcHash: string, found: unknown, from: string, to: string): Promise<PhotoManifestEntry | null> {
+  const entry = found as Partial<PhotoManifestEntry> | null | undefined;
+  if (entry?.srcHash !== srcHash) return null;
+  const sizes = sizesOf(slot);
   try {
-    const names = [entry.avif1, entry.avif2, entry.webp1, entry.webp2, entry.jpg1, entry.jpg2].map(url => basename(url));
-    for (const name of names) if (shortHash(await readFile(resolve(from, name))) !== name.split('.')[1]) return false;
-    if (from !== to) for (const name of names) await copyFile(resolve(from, name), resolve(to, name), constants.COPYFILE_FICLONE);
-    return true;
+    const files = await Promise.all((['avif1', 'avif2', 'webp1', 'webp2', 'jpg1', 'jpg2'] as const).map(async kind => {
+      const size = kind.endsWith('1') ? `${sizes.w1}x${sizes.h1}` : `${sizes.w2}x${sizes.h2}`, extension = kind.slice(0, -1);
+      const hash = /\.([0-9a-f]{10})\.\w+$/.exec(entry[kind]!)![1]!, name = `${slot.id}-${size}.${hash}.${extension}`;
+      if (entry[kind] !== `/dist/photos/${name}`) throw new Error(`not the slot's: ${entry[kind]}`);
+      const bytes = await readFile(resolve(from, name));
+      if (shortHash(bytes) !== hash) throw new Error(`not what it was: ${name}`);
+      return { kind, name, bytes };
+    }));
+    if (from !== to) await Promise.all(files.map(({ name, bytes }) => writeFile(resolve(to, name), bytes)));
+    return { srcHash, ...sizes, ...Object.fromEntries(files.map(({ kind, name }) => [kind, `/dist/photos/${name}`])) } as unknown as PhotoManifestEntry;
   } catch {
-    return false;
+    return null;
   }
 }
 
@@ -128,11 +140,8 @@ async function main() {
   await each(slots, 32, async slot => {
     const key = photoSlotKey(slot.id, slot.width, slot.height);
     const srcHash = sourceCache.get(slot.id)!.hash;
-    let found: PhotoManifestEntry | undefined;
-    for (const { photos, slots: encoded } of builds) {
-      const entry = encoded[key];
-      if (entry?.srcHash === srcHash && await takeOver(entry, photos, outDir)) { found = entry; break; }
-    }
+    let found: PhotoManifestEntry | null = null;
+    for (const { photos, slots: encoded } of builds) if (found ??= await takeOver(slot, srcHash, encoded[key], photos, outDir)) break;
     if (found) {
       nextSlots[key] = found;
       reused++;
@@ -145,10 +154,7 @@ async function main() {
   await each(toBuild, concurrency, async slot => {
     const key = photoSlotKey(slot.id, slot.width, slot.height);
     const { buf, hash } = sourceCache.get(slot.id)!;
-    const w2 = slot.width;
-    const h2 = slot.height;
-    const w1 = Math.max(1, Math.round(w2 / 2));
-    const h1 = Math.max(1, Math.round(h2 / 2));
+    const { w1, h1, w2, h2 } = sizesOf(slot);
 
     const [one, two] = await Promise.all([
       encodeAndWrite(buf, slot.id, w1, h1, 1),
