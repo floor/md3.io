@@ -265,6 +265,13 @@ activate() (
   echo "$app serves $rev. Previous: $old"
 )
 
+# A plain preview checkout belongs to its updater, which builds each merge with
+# material from source. A release would be a second build, with material from
+# npm, and once it is live the updater stops. Refused before any lock or write.
+if [[ "$app" = md3.io-next && "$next_release" != 1 && -d "$live" && ! -L "$live" ]]; then
+  fail 'next.md3.io is a plain checkout, and scripts/preview-next.sh builds each merge into next. Nothing was built or changed. To hand it over to releases on purpose, set DEPLOY_NEXT_RELEASE=1; the README says how to return.'
+fi
+
 # Stable activation and the in-place fallback share a read-only lock on the
 # existing parent. The fallback can check PM2 and the checkout without writes.
 if [[ "$app" = md3.io ]]; then

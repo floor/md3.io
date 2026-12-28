@@ -7,7 +7,8 @@
 # running process can read the newly changed files even without a reload.
 #
 # Override the host with DEPLOY_HOST, the directory with DEPLOY_DIR.
-# DEPLOY_SITE=next selects next.md3.io for release modes.
+# DEPLOY_SITE=next selects next.md3.io for release modes. Its updater (scripts/preview-next.sh) already builds each merge, so
+# this is refused while next is a plain checkout; DEPLOY_NEXT_RELEASE=1 hands next over to releases on purpose.
 # MATERIAL_TARBALL is an absolute path on the deployment host (prebuild only).
 # DEPLOY_LOCAL=1 runs directly on the deployment host without opening ssh.
 # DRY_RUN=1 prints the remote script and does not open ssh.
@@ -53,6 +54,8 @@ case "${DEPLOY_SITE:-stable}" in
   *) echo 'DEPLOY_SITE must be stable or next.' >&2; exit 1 ;;
 esac
 [[ "$app" = md3.io || "$mode" != release-hold && -z "$hold_until" ]] || { echo 'Stable deploy holds do not apply to next.' >&2; exit 1; }
+next_release=${DEPLOY_NEXT_RELEASE:-}
+[[ -z "$next_release" || "$next_release" = 1 ]] || { echo 'DEPLOY_NEXT_RELEASE must be 1 or unset.' >&2; exit 1; }
 [[ "$host" =~ ^[A-Za-z0-9_][A-Za-z0-9_.@:-]*$ ]] || { echo 'Invalid deploy host.' >&2; exit 1; }
 if [[ -n "$tarball" ]]; then
   if [[ "$mode" != prebuild || ! "$tarball" =~ ^/[A-Za-z0-9._/-]+$ || "$tarball" =~ (^|/)\.\.(/|$) ]]; then
@@ -84,6 +87,7 @@ app='@@APP@@'
 branch='@@BRANCH@@'
 port='@@PORT@@'
 tarball='@@TARBALL@@'
+next_release='@@NEXT_RELEASE@@'
 hold_reason=$(python3 -c 'import base64,sys; print(base64.b64decode(sys.argv[1]).decode(), end="")' '@@REASON@@')
 hold_until='@@UNTIL@@'
 fail() { echo "Refusing deploy: $*" >&2; exit 1; }
@@ -186,6 +190,7 @@ remote=${remote//@@APP@@/$app}
 remote=${remote//@@BRANCH@@/$branch}
 remote=${remote//@@PORT@@/$port}
 remote=${remote//@@TARBALL@@/$tarball}
+remote=${remote//@@NEXT_RELEASE@@/$next_release}
 reason64=$(printf '%s' "$hold_reason" | base64 | tr -d '\n')
 remote=${remote//@@REASON@@/$reason64}
 remote=${remote//@@UNTIL@@/$hold_until}

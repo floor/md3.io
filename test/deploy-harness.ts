@@ -222,7 +222,7 @@ export type DeployOptions = {
   missingRuntime?: boolean; missingPM2?: boolean; loseDaemon?: boolean;
   pm2PidAfterBuild?: string | number; missingCheckout?: boolean; failSeq?: boolean;
   changeDaemonBeforeRecheck?: boolean;
-  args?: string[]; site?: 'next'; exerciseRelease?: boolean; badRelease?: string;
+  args?: string[]; site?: 'next'; nextRelease?: string; exerciseRelease?: boolean; badRelease?: string;
   /** TERM right after the rollback link is made, or after PREVIOUS is written. */
   signalAfter?: 'link' | 'previous';
   /** Emit the prepared remote script for invocation by a real installed guard. */
@@ -235,6 +235,7 @@ export function runRemote(fixture: DeployFixture, options: DeployOptions = {}): 
     ...process.env,
     DRY_RUN: '1',
     DEPLOY_SITE: options.site ?? 'stable',
+    DEPLOY_NEXT_RELEASE: options.nextRelease,
     DEPLOY_DIR: options.missingCheckout ? join(fixture.root, 'missing') : fixture.dir,
     PATH: path,
     GIT_TERMINAL_PROMPT: '0',

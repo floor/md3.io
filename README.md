@@ -111,7 +111,7 @@ The preview serves the site's `next` branch with material built from the current
 - For a source gate, run `bash scripts/material-source-gates.sh <material-sha> <material-clone> [<addons-sha> <addons-clone>]` after a frozen install in a disposable gate checkout. The command installs material first, then optional add-ons, and restores the repository's registry pins before the gates. Set `MD3_MATERIAL_GATE_CLONE` to the material clone for the theme parity test to read the generator at the installed source commit.
 - nginx uses `next.md3.io.conf` and a separate TLS certificate, renewed with the others.
 - The repository owner runs `ops/next-preview-root.sh` for setup and `ops/next-preview-root-undo.sh` for undo, each once as root using a single command that verifies the script's SHA-256 at the reviewed merge commit before executing it.
-- The preview updater manages the standalone clone until its first release switch. Once its live path becomes a release symlink, the updater defers to release switching.
+- The preview updater manages the standalone clone, and `deploy.sh` leaves it alone. Only a release switch asked for by name turns the live path into a release symlink; the updater then defers to release switching. [Pre-built releases](#pre-built-releases) says how to return.
 
 md3.io runs on **floor-vps** behind Cloudflare: nginx (`deploy/nginx/md3.io.conf`) proxies to the `md3.io` PM2 process (`ecosystem.production.config.cjs`, port 4300). After the approved main commit is pushed, the operator runs `bash scripts/deploy.sh`. `DEPLOY_HOST` defaults to `admin@46.226.104.226`; `DEPLOY_DIR` defaults to `/home/floor`, containing the `md3.io` checkout. `DRY_RUN=1 bash scripts/deploy.sh` prints the exact remote script without opening SSH. The access log appends `rt=` (request time) and `urt=` (upstream time) to the combined fields; a change to `deploy/nginx/md3.io.conf` is applied on the server with `nginx -t` and then a reload.
 
@@ -129,7 +129,24 @@ A failure after reset can leave the running process reading changed files, even 
 - `bash scripts/deploy.sh rollback [reason] [--until-material x.y.z]` activates `PREVIOUS`, including the original checkout after the first switch. Before switching stable it writes `/home/floor/.md3io-stable-deploy.hold`, recording UTC time, the release being left, and the optional reason. It uses the same reload and health checks; a failed activation leaves the hold in place. Preview rollback does not write a stable hold.
 - While held, automatic stable deploys emit `held: <first line>; main <sha> not deployed` and exit successfully without building or switching. Explicit stable activation commands (`switch` and a no-argument deploy) are refused: run `bash scripts/deploy.sh release-hold` to resume them. `prebuild <sha>` remains available so the publication workflow can prepare the candidate that ends a version hold; it changes neither the live path nor the hold. Holds are independent of release folders and survive rollback to older scripts. Use the reviewed deploy tooling for manual operations, even when the live release predates holds.
 - `--until-material 3.23.12` adds a conditional second line, `until material 3.23.12`. A hold containing only that line is also supported. The installed guard permits a candidate only when its SHA pins an exact stable material version at least that new (numeric major/minor/patch comparison). It keeps the hold through prebuild and activation, then removes it only after the candidate is confirmed live and the hold still matches the exact bytes judged before deployment. Failed builds or activations preserve the hold for another attempt; edits made during deployment are preserved too. Ranges and prereleases do not qualify. Unreadable, malformed or unknown holds stay held; symlinked holds and locks are refused. `release-hold` is stable-only. Next deploys retain their existing behavior.
-- Set `DEPLOY_SITE=next` for the preview app, its own release directory, and the `next` branch. With no arguments after conversion, deploy prebuilds and switches to the selected branch tip. Use `DRY_RUN=1` to see the remote script.
+- **next.md3.io needs no deploy command.** The merge into `next` starts its updater; the page's `md3-preview` meta names the commit it serves. With `DEPLOY_SITE=next`, every mode of `deploy.sh` is refused while the preview is a plain checkout: it would build the merge a second time, with material from npm, and once such a release is live the updater stops following material's and material-addons' `next`.
+- `DEPLOY_NEXT_RELEASE=1 DEPLOY_SITE=next bash scripts/deploy.sh …` hands the preview over to releases on purpose. It then has its own release directory and follows only this repository's `next`, at each deploy command. Use `DRY_RUN=1` to see the remote script.
+- **To return the preview to its updater**, run this on the server, as the account that deploys. The release that is live becomes the plain checkout again, in one short pause, and keeps serving. The updater then builds and checks the current `next`, and only then puts it live. If the release cannot be moved, the link is put back and nothing changes.
+
+  <!-- preview:return -->
+  ```sh
+  (
+    set -euo pipefail
+    cd /home/floor
+    exec 9<>.md3io-next-preview.lock
+    flock -x 9
+    [[ -L md3.io-next ]] || { echo 'The preview is a plain checkout already.'; exit 0; }
+    release=$(readlink md3.io-next)
+    [[ -d "$release/.git" && -d "$release/dist" && -d "$release/node_modules" ]] || { echo "Not a whole release: $release" >&2; exit 1; }
+    unlink md3.io-next
+    mv -T -- "$release" md3.io-next || { ln -s -- "$release" md3.io-next; exit 1; }
+  ) && PREVIEW_LOCK_WAIT=1 bash /home/floor/md3.io-next/scripts/preview-next.sh
+  ```
 
 ### Signed GitHub webhooks
 
