@@ -52,7 +52,6 @@ export const runFabApp = (visual?: Element): void | (() => void) => {
       for (const field of kept) row.setAttribute(field.dataset.fabField!, field.value.trim() || (field.dataset.fabField === 'headline' ? 'Untitled' : ''));
       if (!editing) add(row);
     }
-    if (!kept.length && count) count.textContent = 'Message sent';
     show(false);
   };
   editor?.querySelector('[data-fab-close]')?.addEventListener('click', () => show(false), { signal });

@@ -9,7 +9,6 @@ export const INBOX = [
   ['Jordan Price', 'Weekend hike', 'Thu'], ['Mia Torres', 'Holiday photos', 'Wed'], ['Priya Nair', 'Book club, chapter nine', 'Tue'], ['Omar Said', 'The spare keys', 'Mon'], ['Dana Kim', 'Concert on the 12th', 'Mon'],
   ['Rosa Lind', 'Plants while we’re away', 'Sun'], ['Tom Berg', 'Your bike is ready', 'Sat'], ['Ines Moreau', 'Notes from the choir', 'Fri'],
 ] as const;
-export const inboxRow = ([from, subject, time]: readonly [string, string, string]) => m('list-item', { value: from, headline: from, 'supporting-text': subject, 'trailing-text': time, 'leading-avatar': from.charAt(0) });
 
 const photo = (id: number, width: number, height: number, alt: string) => `<img src="https://picsum.photos/id/${id}/${width}/${height}" alt="${alt}" width="${width}" height="${height}">`;
 const MESSAGES = [

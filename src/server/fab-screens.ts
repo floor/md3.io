@@ -1,10 +1,10 @@
 // The apps behind the FAB, the extended FAB and the FAB menu in a device stage, each on material's scaffold with the button
-// over it: an album, notes, a day of a trip, an inbox and files. The button does its work: it adds what the app's template
+// over it: an album, notes, a day of a trip, mail and files. The button does its work: it adds what the app's template
 // holds, or opens the editor. What a press does is in src/client/catalog/fab-app.ts.
 import { symbols } from '../shared/icons';
 import { m } from '../shared/markup';
 import { appBar, appScreen } from './app-screen';
-import { INBOX, inboxRow } from './message-screens';
+import { INBOX } from './message-screens';
 
 type Icon = keyof typeof symbols;
 interface FabScreen {
@@ -51,9 +51,24 @@ const NEW_STOPS = [['Botanical garden', 'The glasshouse is open', 'landscape', '
 /** A stop added takes its place by its time. */
 export const tripApp = (button: string) => screen({ title: 'Day 2', leading: ['arrowBack', 'The trip'], unit: ['stop', 'stops'], count: STOPS.length, items: list('Stops', STOPS.map(stop).join(''), { 'data-fab-sorted': true }), additions: NEW_STOPS.map(stop).join('') }, button);
 
-/** The button opens a message; it is a FAB while the inbox scrolls down, and has its label again on the way up. */
-export const composeApp = (button: string) => screen({ title: 'Inbox', leading: ['menu', 'Open navigation'], unit: ['message', 'messages'], count: INBOX.length, items: list('Messages', INBOX.map(inboxRow).join('')),
-  editor: editor('New message', ['send', 'Send'], m('text-field', { label: 'To', type: 'email' }) + m('text-field', { label: 'Subject' }) + m('text-field', { label: 'Message', type: 'multiline', rows: 6 })) }, button);
+/** What each message of the inbox says first. */
+const FIRST = ['The place by the canal opens at ten, shall I book for four?', 'Booked: four seats together, by the window, with a table for the cards.', 'I found the lamp Sam was looking at, in green. Shall we take it?', 'Lemons, not limes, and twice the ginger it says.',
+  'The upper trail is dry again. We could start early and be back for lunch.', 'All of them are in the shared album now, the boat ones too.', 'I was thinking that we would start with the last page and work back.', 'They are with the neighbours, who are in all week.',
+  'Doors at seven. I made a reservation at the place across the street.', 'The ferns need water twice, the cactus not at all. The key is under the pot.', 'New brake pads, and we trued the front wheel. Open until six.', 'The second half was a little fast, the ending was lovely.'];
+const CHATS = [['Lee Chen', 'On my way, five minutes', '12:20'], ['Book club', 'Priya: who has the last chapter?', '11:48'], ['Trevor Hansen', 'Platform six, near the front', '9:31'], ['Mia Torres', 'You: that one, yes', 'Thu'], ['Weekend hike', 'Jordan: boots, not trainers', 'Thu'], ['Rosa Lind', 'The ferns look happy', 'Wed'],
+  ['Omar Said', 'You: thank you!', 'Tue'], ['Choir', 'Ines: bring the blue folder', 'Tue'], ['Dana Kim', 'Two tickets left', 'Mon'], ['Ali Connors', 'Same table as last time?', 'Mon'], ['Tom Berg', 'Ready after four', 'Sun'], ['Britta Holt', 'It fits in the box', 'Sat']] as const;
+const CALLS = [['Design review', 'With Rosa and 5 others', '14:00'], ['Lee Chen', '12 minutes', '11:05'], ['Choir committee', '48 minutes', 'Thu'], ['Mia Torres', '26 minutes', 'Thu'], ['Garden plans', '31 minutes', 'Wed'], ['Ali Connors', 'Missed', 'Tue'], ['Book club', '1 hour, 10 minutes', 'Tue'],
+  ['Omar Said', '4 minutes', 'Mon'], ['Weekend hike', '18 minutes', 'Sun'], ['Trevor Hansen', '9 minutes', 'Sat'], ['Dana Kim', '22 minutes', 'Sat'], ['Britta Holt', 'Missed', 'Fri']] as const;
+const person = ([name, text, time]: readonly [string, string, string]) => row(name, text, { 'leading-avatar': name.charAt(0), 'trailing-text': time });
+/** The main action of each destination, above the navigation bar (https://m3.material.io/components/extended-fab/guidelines); it opens the sheet. */
+export const composeApp = (button: string) => {
+  const place = (value: string, title: string, action: string, create: string, rows: string) => `<div data-place="${value}" data-title="${title}" data-action="${action}" data-new="${create}"${value === 'mail' ? '' : ' hidden'}>${m('list', { 'aria-label': title, selection: 'none' }, rows)}</div>`;
+  return `<div class="property-app property-app--scaffold property-app--sheet property-app--fab property-app--mailbox" data-playground-set data-compose-app>${appScreen({ top: appBar('Inbox', ['menu', 'Open navigation'], [['search', 'Search']]),
+    main: place('mail', 'Inbox', 'Compose', 'New message', INBOX.map(([from, subject, time], at) => person([from, `${subject}\n${FIRST[at]}`, time])).join('')) + place('chat', 'Chat', 'New chat', 'New chat', CHATS.map(person).join('')) + place('meet', 'Meet', 'New meeting', 'New meeting', CALLS.map(person).join('')),
+    bottom: m('navigation-bar', { value: 'mail', 'aria-label': 'Main' }, ([['mail', 'Mail', 'mailFilled'], ['chat', 'Chat', 'chatBubble'], ['meet', 'Meet', 'videocam']] as const).map(([value, text, icon]) => m('navigation-bar-item', { value, icon: symbols[icon] }, text)).join('')) })}${button}`
+    + m('bottom-sheet', { headline: 'New message' }, `<div class="property-write" data-state="write">${m('text-field', { variant: 'outlined', label: 'To' })}${m('text-field', { variant: 'outlined', label: 'Message' })}<div class="property-app__save">${m('button', { variant: 'text', 'data-discard': true }, 'Discard')}${m('button', { variant: 'filled', 'data-send': true }, 'Send')}</div></div>`
+      + `<div class="property-write" data-state="sent" hidden><p role="status">Sent</p><div class="property-app__save">${m('button', { variant: 'text', 'data-undo': true }, 'Undo')}</div></div>`) + '</div>';
+};
 
 const file = (headline: string, text: string, icon: Icon, rest: Record<string, unknown> = {}) => row(headline, text, { 'leading-icon': symbols[icon], ...rest });
 export const filesApp = (button: string) => screen({ title: 'Files', leading: ['menu', 'Open navigation'], unit: ['item', 'items'], count: 9,

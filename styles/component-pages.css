@@ -44,7 +44,7 @@
   .property-note__figure > .playground-group > .playground--staged { padding-bottom: 0; }
   .property-note__figure > .playground-group > .playground--staged > .device-stage.device-stage { height: 100%; }
   /* The snackbar's, the bottom of its phone, and the carousel's, the top: its photos and their button (the owner, 2026-12-26). */
-  .property-note__body:has(> .property-note__figure > .playground-group > .playground--staged :is(.property-app--snack, .property-app--carousel, .property-app--wait, .property-app--menu, .property-app--tips, .property-app--fields, .property-app--places)) { grid-auto-rows: minmax(360px, auto); }
+  .property-note__body:has(> .property-note__figure > .playground-group > .playground--staged :is(.property-app--snack, .property-app--carousel, .property-app--wait, .property-app--menu, .property-app--tips, .property-app--fields, .property-app--places, .property-app--mailbox)) { grid-auto-rows: minmax(360px, auto); }
   /* The time picker's alert and the scroll fields' measurements: a row open, and those around it. */
   .property-note__body:has(> .property-note__figure > .playground-group .property-app--setting) { grid-auto-rows: minmax(420px, auto); }
   /* The bowl, the checkout, the display, the player and the invitation, down to what a choice changes. */
@@ -1259,3 +1259,14 @@
 .property-record__head m-icon-button[data-listen]::part(icon-button) { width: 128px; }
 .property-record__head p, .md .property-record__head p { flex: 1; text-wrap: balance; margin: 0; font: 400 24px/32px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface); }
 @container records (min-width: 600px) { .property-records__row { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* The extended FAB's mail app, after M3's figure: a message on three lines, its subject first; the button over the bar. */
+.property-app--mailbox [data-place][hidden], .property-write[hidden] { display: none; }
+.property-app--mailbox [data-place="mail"] m-list::part(supporting) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; white-space: pre-line; }
+.property-app--mailbox [data-place="mail"] m-list::part(supporting)::first-line { font-weight: 500; color: var(--mtrl-sys-color-on-surface); }
+.property-app--mailbox > m-extended-fab { bottom: 96px; transition: opacity 150ms linear; }
+.property-app--mailbox > m-extended-fab[inert] { opacity: 0; }
+.property-app--mailbox [slot="main"] { padding-bottom: 88px; }
+.property-app--mailbox m-bottom-sheet { position: relative; z-index: 3; }
+.property-write { display: grid; gap: 12px; }
+.property-write m-text-field { display: block; width: 100%; }
+.property-write p, .md .property-write p { margin: 0; font: 400 16px/24px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface); }

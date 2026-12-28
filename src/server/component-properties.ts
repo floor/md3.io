@@ -1305,7 +1305,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Clearer than a FAB when the icon alone could be read two ways.</li>'
       + '<li>Expressive and baseline sizes; the icon before the label or after it.</li>'
       + '<li>A container colour, or the colour itself.</li></ul>',
-    caption: 'A mail app: Compose, named so it cannot be mistaken.', kind: 'extended-fab',
+    caption: 'A mail app: Compose, above the navigation bar. Chat and Meet each name their own action.', kind: 'extended-fab',
   },
   'fab-menu': {
     points: '<ul><li>A FAB that opens a few related actions, two to six.</li>'

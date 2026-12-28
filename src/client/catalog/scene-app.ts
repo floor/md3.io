@@ -4,6 +4,7 @@ type Module = { define: (visual?: Element) => unknown };
 const PARTS: Record<string, () => Promise<Module>> = {
   'm-scaffold': () => import('./scaffold'), 'm-app-bar': () => import('./app-bar'), 'm-icon-button': () => import('./icon-button'),
   'm-button': () => import('./button'), 'm-list': () => import('./list'), 'm-slider': () => import('./slider'),
+  'm-navigation-bar': () => import('./navigation-bar'), 'm-bottom-sheet': () => import('./bottom-sheet'), 'm-text-field': () => import('./text-field'),
 };
 
 /** Starts the script of the figure's app, found by its hook; returns its undo. */

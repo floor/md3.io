@@ -25,8 +25,6 @@ function writeItems(app, signal) {
   editor.querySelector('[data-fab-close]').addEventListener('click', () => show(false), { signal });
   editor.querySelector('[data-fab-keep]').addEventListener('click', () => {
     show(false);
-    // A message is sent; a note goes to the list.
-    if (!fields.length) return void (count.textContent = 'Message sent');
     if (!fields.some((field) => field.value.trim())) return;
     const row = editing ?? document.createElement('m-list-item');
     for (const field of fields) row.setAttribute(field.dataset.fabField, field.value.trim() || 'Untitled');
