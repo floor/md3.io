@@ -293,3 +293,6 @@
 /styles/stylesheets/
 /styles/tailwind/
 /styles/custom-properties/
+/core/design-tokens/
+/core/design-tokens/reference/
+/core/design-tokens/coverage/

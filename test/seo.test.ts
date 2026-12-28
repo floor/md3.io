@@ -30,6 +30,7 @@ describe('sitemap and robots', () => {
     // Hidden sections (src/shared/visibility.ts) are left out of the sitemap.
     const expected = ['/', '/get-started/', '/components/', ...(addonsPublic ? ['/addons/'] : []), '/core/', '/styles/', '/privacy/', '/credits/',
       ...[...componentSlugs.filter(slug => !isHiddenComponent(slug)), ...(addonsPublic ? addonSlugs.filter(isListedAddon) : [])].map(playgroundHref), ...(playgroundPublic ? componentSlugs.map(slug => `/components/${slug}/playground/`) : []), ...docSlugs.map(docHref).filter(href => addonsPublic || !href.startsWith('/addons/')),
+      '/core/design-tokens/', '/core/design-tokens/reference/', '/core/design-tokens/coverage/',
       ...(stylesPublic ? stylePages.map(page => page.href) : []), ...(blogPublic ? ['/blog/', ...blogPosts.map(blogHref)] : [])];
     expect([...paths].sort()).toEqual([...new Set(expected)].sort());
     expect(paths.filter(path => /^\/(preview|api)\/|\/frame\//.test(path))).toEqual([]);

@@ -39,15 +39,15 @@ async function withServer(extra: Record<string, string | undefined>, run: (origi
 }
 
 describe('component specs visibility', () => {
-  test('production hides the section but shows a component Specs tab', () => {
-    expect(specsPublic).toBe(false);
+  test('production shows Core\'s Design tokens and a component Specs tab', () => {
+    expect(specsPublic).toBe(true);
     expect(componentSpecsPublic).toBe(true);
     expect(isSpecsPath('/core/design-tokens/')).toBe(true);
     expect(isSpecsPath('/specs/')).toBe(true);
     expect(isComponentSpecsPath('/components/button/specs/')).toBe(true);
     expect(isSpecsPath('/components/button/specs/')).toBe(true);
-    expect(isHiddenPath('/core/design-tokens/')).toBe(true);
-    expect(isHiddenPath('/core/design-tokens/reference/')).toBe(true);
+    expect(isHiddenPath('/core/design-tokens/')).toBe(false);
+    expect(isHiddenPath('/core/design-tokens/reference/')).toBe(false);
     expect(isHiddenPath('/components/button/specs/')).toBe(false);
     expect(isHiddenPath('/components/button/')).toBe(false);
   });
@@ -58,21 +58,20 @@ describe('component specs visibility', () => {
       expect(component.status).toBe(200);
       const componentHtml = await component.text();
       expect(componentHtml).toContain('href="/components/button/specs/"');
-      expect(componentHtml).not.toContain('value="/core/design-tokens/"');
       const specs = await fetch(`${origin}/components/button/specs/`);
       expect(specs.status).toBe(200);
       expect(specs.headers.get('X-Robots-Tag')).toBe('noindex');
       const specsHtml = await specs.text();
       expect(specsHtml).not.toContain('<meta name="robots" content="noindex" />');
       expect(specsHtml).toContain('href="/components/button/specs/"');
-      expect(specsHtml).not.toContain('href="/core/design-tokens/"');
+      expect(specsHtml).toContain('href="/core/design-tokens/"');
       const section = await fetch(`${origin}/core/design-tokens/`);
       expect(section.status).toBe(200);
-      expect(await section.text()).toContain('<meta name="robots" content="noindex" />');
+      expect(await section.text()).not.toContain('<meta name="robots" content="noindex" />');
     });
   }, 60_000);
 
-  test('a component on the stable server shows its Specs tab, and nothing links to /specs/', async () => {
+  test('the stable server shows a component\'s Specs tab, and Design tokens in Core\'s menu, its search and its sitemap', async () => {
     await withServer({ MD3_PREVIEW: undefined, MD3_LIVE_RELOAD_PORT: undefined }, async origin => {
       const componentHtml = await (await fetch(`${origin}/components/button/`)).text();
       expect(componentHtml).toContain('href="/components/button/specs/"');
@@ -80,7 +79,16 @@ describe('component specs visibility', () => {
       expect(specs.status).toBe(200);
       const specsHtml = await specs.text();
       expect(specsHtml).not.toContain('<meta name="robots" content="noindex" />');
-      expect(specsHtml).not.toContain('href="/core/design-tokens/"');
+      expect(specsHtml).toContain('href="/core/design-tokens/"');
+      const [core, sitemap, search] = await Promise.all(['/core/', '/sitemap.xml', '/api/search?q=design+tokens'].map(async path => (await fetch(`${origin}${path}`)).text()));
+      for (const path of ['/core/design-tokens/', '/core/design-tokens/reference/', '/core/design-tokens/coverage/']) {
+        expect(core).toContain(`href="${path}"`);
+        expect(sitemap).toContain(`<loc>https://md3.io${path}</loc>`);
+        expect(search).toContain(`"${path}"`);
+        const page = await fetch(`${origin}${path}`);
+        expect(page.status).toBe(200);
+        expect(await page.text()).not.toContain('<meta name="robots" content="noindex" />');
+      }
     });
   }, 60_000);
 

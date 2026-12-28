@@ -262,8 +262,8 @@ const menuOrder = (menu: GuideRow[]) => menu.flatMap(item => 'items' in item ? [
 const menuGroups = (menu: GuideRow[]) => menu.map(item => 'items' in item
   ? { label: item.name, items: [...item.overview ? [item.overview] : [], ...item.items] } : { label: item.name, items: [item] });
 export const coreOverview = { name: 'Core overview', href: '/core/' };
-/** Design tokens: material's tokens measured against M3's, once the Specs section (the owner, 2026-12-23). Dev-only
- *  while the owner reviews it, as Specs was (src/shared/visibility.ts). */
+/** Design tokens: material's tokens measured against M3's, once the Specs section (the owner, 2026-12-23).
+ *  Published 2026-12-28 (src/shared/visibility.ts). */
 export const designTokensPath = '/core/design-tokens/';
 const tokenPage = (slug: string, name: string, href: string, summary: string) => ({ slug, name, href, summary });
 const designTokensRow = {
@@ -274,6 +274,8 @@ const designTokensRow = {
     tokenPage('design-tokens-coverage', 'Coverage', `${designTokensPath}coverage/`, 'How many of each component\'s Material 3 tokens material measures.'),
   ],
 };
+/** The three pages, for the search and the sitemap: they are drawn from data, not from a document. */
+export const designTokensPages = [designTokensRow.overview, ...designTokensRow.items];
 const coreMenu = guideMenu(CORE).flatMap(item => 'id' in item && item.id === 'frameworks' && specsPublic ? [item, designTokensRow] : [item]);
 export const coreDrawer = [coreOverview, ...coreMenu];
 export const coreOrder = [coreOverview, ...menuOrder(coreMenu)];

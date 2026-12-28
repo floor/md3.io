@@ -17,8 +17,10 @@ export const stylesPublic = typeof process !== 'undefined' && !!process.env?.MD3
 // components visible in next.md3.io?" — a component's Specs tab also shows on the next preview
 // (MD3_PREVIEW=next); the /specs/ section (Overview, Matrix, Coverage) stays dev-only for the owner's review.
 // The owner, 2026-12-11: "stop hiding the components specs page ... but not the main specs in the main rail
-// navigation": a component's Specs tab shows on md3.io too; the /specs/ section stays dev-only.
-export const specsPublic = typeof process !== 'undefined' && !!process.env?.MD3_LIVE_RELOAD_PORT;
+// navigation": a component's Specs tab shows on md3.io too.
+// The owner, 2026-12-28: "please make sure the design token core menu is visible": the section, Core's Design tokens
+// since 2026-12-23, is published.
+export const specsPublic: boolean = true;
 export const componentSpecsPublic = true;
 // The component playgrounds are not finished (the owner, 2026-11-27): no tab, link or sitemap entry points at them.
 // Their pages stay served, unlinked and noindex, for review.
