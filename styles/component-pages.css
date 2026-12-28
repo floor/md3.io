@@ -53,6 +53,8 @@
   .property-note__body:has(> .property-note__figure > .playground-group [data-grow-app]) { grid-auto-rows: minmax(500px, auto); }
   /* The button group's call: the caller's face, its controls, and room under the phone (the owner, 2026-12-28). */
   .property-note__body:has(> .property-note__figure > .playground-group [data-call-app]) { grid-auto-rows: minmax(460px, auto); }
+  /* The FAB's notes, and the FAB menu's library: its three items open over the covers. */
+  .property-note__body:has(> .property-note__figure > .playground-group :is([data-notes-app], [data-library-app])) { grid-auto-rows: minmax(400px, auto); }
   /* The list's tasks, large enough to check. */
   .property-note__body:has(> .property-note__figure > .playground-group [data-tasks]) { grid-auto-rows: minmax(440px, auto); }
   /* The segmented button's data usage: its amount and the apps below the period's choice. */
@@ -463,7 +465,6 @@
    what scrolls. */
 .property-app--fab > :is(m-fab, m-extended-fab, m-fab-menu) { position: absolute; inset-inline-end: 16px; bottom: 16px; z-index: 2; }
 .property-app--fab [slot="main"] { padding-bottom: 96px; }
-.property-app--fab [data-fab-editor] [slot="main"] { padding-bottom: 0; }
 .property-app__count, .md .property-app__count { margin: 0; padding: 4px 16px 8px; font-size: 14px; line-height: 20px; color: var(--mtrl-sys-color-on-surface-variant); }
 /* A conversation (src/server/chat-screens.ts): what was said on one side, the answers on the other. */
 .property-chat { display: grid; box-sizing: border-box; min-height: 100%; align-content: end; gap: 8px; max-width: 640px; padding: 8px 16px 24px; }
@@ -1263,10 +1264,28 @@
 .property-app--mailbox [data-place][hidden], .property-write[hidden] { display: none; }
 .property-app--mailbox [data-place="mail"] m-list::part(supporting) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; white-space: pre-line; }
 .property-app--mailbox [data-place="mail"] m-list::part(supporting)::first-line { font-weight: 500; color: var(--mtrl-sys-color-on-surface); }
-.property-app--mailbox > m-extended-fab { bottom: 96px; transition: opacity 150ms linear; }
-.property-app--mailbox > m-extended-fab[inert] { opacity: 0; }
+.property-app--mailbox > m-extended-fab { bottom: 96px; }
+.property-app--fab.property-app--sheet > :is(m-fab, m-extended-fab, m-fab-menu) { transition: opacity 150ms linear; }
+.property-app--fab.property-app--sheet > :is(m-fab, m-extended-fab, m-fab-menu)[inert] { opacity: 0; }
 .property-app--mailbox [slot="main"] { padding-bottom: 88px; }
-.property-app--mailbox m-bottom-sheet { position: relative; z-index: 3; }
+.property-app--fab m-bottom-sheet { position: relative; z-index: 3; }
+/* The FAB's notes: pinned, then the others, in two columns. */
+.property-notes { padding: 0 16px; }
+.property-notes__label, .md .property-notes__label { margin: 0; padding: 8px 8px 12px; font: 500 14px/20px Roboto, system-ui, sans-serif; letter-spacing: .1px; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-notes__columns + .property-notes__label { padding-top: 24px; }
+.property-notes__columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.property-notes__columns > div { display: grid; align-content: start; gap: 8px; }
+.property-notes p, .md .property-notes p { margin: 0; font: 400 14px/20px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface-variant); }
+:is(.property-notes, .property-library) m-card::part(header-title) { font: 500 16px/24px Roboto, system-ui, sans-serif; letter-spacing: .15px; }
+.property-notes img { display: block; width: 100%; height: auto; }
+.property-notes__checks { display: grid; margin: -8px -8px -8px 0; }
+/* The FAB menu's library, after M3's figure: plain covers, a name under each. */
+.property-library m-card::part(card) { background: none; }
+.property-library m-card::part(header) { padding: 8px 4px 12px; }
+.property-library { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; padding: 4px 16px 0; }
+.property-library [slot="media"] { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.property-library div[slot="media"] { display: grid; place-items: center; background: var(--mtrl-sys-color-tertiary-container); color: var(--mtrl-sys-color-on-tertiary-container); }
+.property-library div[slot="media"] svg { width: 64px; height: 64px; }
 .property-write { display: grid; gap: 12px; }
 .property-write m-text-field { display: block; width: 100%; }
 .property-write p, .md .property-write p { margin: 0; font: 400 16px/24px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface); }

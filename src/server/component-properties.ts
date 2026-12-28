@@ -44,7 +44,7 @@ import { listRows, type ListRow, type ListSpec } from './list-rows';
 import { phoneSettings } from './settings-screens';
 import { authoredHtml } from './authored-html';
 import { isScene, sceneCodes } from './scene-code';
-import { albumApp, composeApp, filesApp, notesApp, notesMenuApp, tripApp } from './fab-screens';
+import { albumApp, composeApp, filesApp, libraryApp, notesApp, tripApp } from './fab-screens';
 import { messageApp, noteApp } from './message-screens';
 import { PHOTO_TOOLBAR, SNACKBAR_APPS } from './snackbar-screens';
 import { MENU_APPS } from './menu-screens';
@@ -816,7 +816,7 @@ ${scaffoldCode(title, downloadsBar, ['choice.element', '...Object.values(lists).
   'trip-app': (slug, settings) => fabScreen(tripApp, slug, settings),
   'compose-app': (slug, settings) => fabScreen(composeApp, slug, settings),
   'files-app': (slug, settings) => fabScreen(filesApp, slug, settings),
-  'notes-menu-app': (slug, settings) => fabScreen(notesMenuApp, slug, settings),
+  'library-app': (slug, settings) => fabScreen(libraryApp, slug, settings),
   // A photo someone shared, and what to do with it; the last action at the end.
   'photo-post': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-card property-card--post" data-playground-set>${m('card', { variant: 'elevated', headline: 'Base camp', subhead: 'Ada Vale · 2 hours ago' },
     '<img slot="media" src="https://picsum.photos/id/1036/720/360" width="720" height="360" alt="Tents beside a stone wall in a snowy valley">'
@@ -1298,7 +1298,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Placed at the end of the screen, above the content.</li>'
       + '<li>A container colour, or the colour itself, in Expressive and baseline sizes.</li>'
       + '<li>An icon alone: give it an <code>aria-label</code>.</li></ul>',
-    caption: 'A notes app: the FAB adds a note.', kind: 'fab',
+    caption: 'A notes app: the FAB opens a sheet for a new note, which comes first under the pinned ones.', kind: 'fab',
   },
   'extended-fab': {
     points: '<ul><li>The screen\'s most important action, with its name beside the icon.</li>'
@@ -1312,7 +1312,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>The FAB turns into a close button while the menu is open.</li>'
       + '<li>Primary, secondary or tertiary colours, in three sizes.</li>'
       + '<li>Each item an icon and a label.</li></ul>',
-    caption: 'A notes app: open the menu to choose what to create.', kind: 'fab-menu',
+    caption: 'A music library: the menu makes a playlist, a collection or a station, and it takes its place among the albums.', kind: 'fab-menu',
   },
 
   dialog: {
