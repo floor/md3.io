@@ -125,7 +125,7 @@ const SCRIPTS: readonly [hook: RegExp, file: string][] = [
   [/ data-wait-app="photos"/, 'upload-photos'], [/ data-wait-app="maps"/, 'download-maps'], [/ data-wait-app="article"/, 'load-article'], [/ data-wait-app="episodes"/, 'download-episodes'],
   [/ data-tracks=/, 'play-tracks'], [/ data-tip-app="photos"/, 'group-photos'], [/ data-tip-app="(?!photos)/, 'name-buttons'], [/ data-next\b/, 'next-message'],
   [/ data-reply[ >](?![\s\S]* data-next\b)(?![\s\S]*tooltip)/, 'read-mail'], [/ data-note[ >]/, 'format-note'],
-  [/ data-picker-days\b/, 'set-alarm'], [/ data-picker-nights\b/, 'choose-dates'], [/ data-event-app\b/, 'plan-event'], [/ data-select-app="booking"/, 'book-dinner'], [/ data-select-app="print"/, 'preview-print'], [/ data-text-app="signup"/, 'create-account'], [/ data-text-app="checkout"/, 'place-order'],
+  [/ data-picker-days\b/, 'set-alarm'], [/ data-picker-nights\b/, 'choose-dates'], [/ data-event-app\b/, 'plan-event'], [/ data-select-app="booking"/, 'book-dinner'], [/ data-eats-app\b/, 'filter-places'], [/ data-select-app="print"/, 'preview-print'], [/ data-text-app="signup"/, 'create-account'], [/ data-text-app="checkout"/, 'place-order'],
   [/ data-places\b/, 'show-place'], [/ data-play="/, 'play-one'], [/ data-chat-app\b/, 'open-chat'], [/ data-news-app\b/, 'open-updates'],
   [/ data-fab-additions\b/, 'add-items'], [/ data-fab-editor\b/, 'write-items'], [/<m-extended-fab[\s\S]* data-fab-|data-fab-[\s\S]*<m-extended-fab/, 'shrink-button'],
   [/ data-settings-app\b/, 'open-setting'], [/ data-tasks\b/, 'count-tasks'], [/ data-parent\b/, 'check-all'], [/ data-counted\b/, 'count-checked'], [/ data-edited\b/, 'edit-photo'], [/ data-opens-dialog\b/, 'open-dialog'], [/ data-delete-app\b/, 'delete-for-good'],

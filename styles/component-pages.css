@@ -269,10 +269,9 @@
 .property-editor img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
 .property-editor m-slider { display: block; width: 100%; }
 @media (max-width: 599px) { .property-card--editor { width: 320px; } .property-editor { grid-template-columns: 1fr; gap: 12px; } .property-editor img { aspect-ratio: 2 / 1; } }
-.property-scene--chips m-list { margin: 0 -16px; }
 /* A panel at a glance is wide and low, as its tile. */
 @media (min-width: 900px) {
-  .property-note__figure .property-scene:is(.property-scene--settings, .property-scene--checks, .property-scene--chips) { width: 480px; }
+  .property-note__figure .property-scene:is(.property-scene--settings, .property-scene--checks) { width: 480px; }
   .property-note__figure .property-scene--settings { gap: 4px; }
   .property-note__figure .property-scene--settings .property-scene__actions { position: absolute; inset-inline-end: 24px; bottom: 24px; }
   .property-note__figure .property-scene--checks > p { margin-bottom: 8px; }
@@ -707,8 +706,6 @@
 .property-radios { width: 280px; max-width: 100%; }
 .property-radios--row { width: auto; }
 .property-chips { max-width: 100%; }
-.property-scene--chips { display: grid; gap: 12px; }
-.property-scene--chips .property-phone__list { margin: 0 -24px; }
 /* Search: a bar at a phone's width; an open view's stage tall enough for its suggestions. */
 .property-search { width: 360px; max-width: 100%; }
 .property-search > * { display: block; width: 100%; }
@@ -1193,3 +1190,16 @@
 .property-recipe__text { display: grid; gap: 16px; max-width: 640px; margin: 0 auto; padding: 32px 24px; font: 400 16px/24px Roboto, system-ui, sans-serif; }
 .property-recipe__title { font-size: 45px; line-height: 52px; }
 .property-recipe__heading { font-size: 22px; line-height: 28px; }
+/* The chips page's restaurants (src/server/chip-screens.ts): the filters over the list, and the place open with what to do. */
+.property-app--eats .property-eats__list { height: 100%; overflow-y: auto; scrollbar-width: none; background: var(--mtrl-sys-color-surface); }
+.property-eats__list > m-chips { display: block; padding: 4px 16px 0; }
+.property-app--eats .property-eats__count { margin: 0; padding: 12px 16px 4px; font: 500 14px/20px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-app--eats .property-eats__detail { position: relative; height: 100%; overflow-y: auto; scrollbar-width: none; background: var(--mtrl-sys-color-surface); }
+.property-eats__detail > m-icon-button { position: absolute; top: 12px; inset-inline-start: 12px; z-index: 1; }
+.property-eats__detail > [hidden] { display: none; }
+.property-eats__detail img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 2; object-fit: cover; }
+.property-eats__detail p, .md .property-eats__detail p { margin: 0; padding: 0 16px; font: 400 14px/20px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-eats__detail .property-eats__name, .md .property-eats__detail .property-eats__name { padding: 16px 16px 4px; font-size: 24px; line-height: 32px; color: var(--mtrl-sys-color-on-surface); }
+.property-eats__detail .property-eats__about, .md .property-eats__detail .property-eats__about { padding-top: 12px; font-size: 16px; line-height: 24px; color: var(--mtrl-sys-color-on-surface); }
+.property-eats__detail > m-chips { display: block; padding: 16px 16px 0; }
+.property-eats__detail .property-eats__done, .md .property-eats__detail .property-eats__done { min-height: 20px; padding-block: 12px 16px; }

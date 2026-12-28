@@ -31,6 +31,7 @@ import { alarmApp, alarmsApp } from './alarm-screens';
 import { deleteApp } from './dialog-screens';
 import { PICKER_APPS, eventApp } from './picker-screens';
 import { SELECT_APPS } from './select-screens';
+import { eatsApp } from './chip-screens';
 import { TEXT_APPS } from './text-screens';
 import { appBar as smallBar, appScreen } from './app-screen';
 import { MODELS, modelFor } from '../shared/device-stage';
@@ -787,8 +788,11 @@ ${scaffoldCode(title, downloadsBar, ['choice.element', '...Object.values(lists).
       : `<div class="property-scene property-scene--settings" data-playground-set><h3>${escape(String(settings.scene))}</h3>${body}${action}</div>` }; },
   // A message, its people as chips, and quick replies.
   message: (slug, settings) => { const [to, replies] = elementsOf(slug, settings); return { items: [to!, replies!], markup: `<div class="property-card property-card--form" data-playground-set>${m('card', { variant: 'elevated', headline: 'Saturday at the lake' }, `<p class="property-card__label">To</p>${to!.markup}<p class="property-message">Shall we leave at nine? I can drive, and bring the kayak.</p>${replies!.markup}`)}</div>` }; },
-  // Restaurants nearby: filters, the list, what to do next.
-  restaurants: (slug, settings) => { const [filters, actions] = elementsOf(slug, settings); return { items: [filters!, actions!], markup: `<div class="property-scene property-scene--chips" data-playground-set><h3>Restaurants nearby</h3>${filters!.markup}${m('list', { 'aria-label': 'Restaurants' }, m('list-item', { headline: 'Ristorante Lumen', 'supporting-text': 'Italian · 400 m', 'trailing-text': '4.6' }))}${actions!.markup}</div>` }; },
+  // A town's restaurants: filters over the list, and what to do with the one open (chip-screens.ts).
+  restaurants: (slug, settings) => {
+    const items = elementsOf(slug, settings), [filters, actions] = items, chips = filters!.config.chips as { value: string; selected?: boolean }[];
+    return { items, markup: eatsApp(filters!.markup, actions!.markup, chips.filter(chip => chip.selected).map(chip => chip.value)) };
+  },
   // A photo and its adjustments, shown on it as they move (src/client/catalog/slider.ts).
   'photo-editor': (slug, settings) => { const items = elementsOf(slug, settings); const [light, contrast, warmth] = items.map(item => Number(item.config.value)); return { items, markup: `<div class="property-card property-card--editor" data-playground-set>${m('card', { variant: 'elevated' }, `<div class="property-editor"><img src="https://picsum.photos/id/1018/480/480" width="200" height="200" alt="A mountain valley" data-edited style="filter: ${photoFilter(light!, contrast!, warmth!)}"><div class="property-scene--settings">${items.map(item => item.markup).join('')}</div></div>`)}</div>` }; },
   // A cup's size, chosen among three.
@@ -1213,7 +1217,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Four types: assist, filter, input and suggestion.</li>'
       + '<li>A group of filter chips allows one choice, or several.</li>'
       + '<li>Arrow keys move along a group; Delete removes an input chip.</li></ul>',
-    caption: 'Filters over a restaurant, and assist chips for what to do next.', kind: 'chips',
+    caption: 'Filters narrow a list of restaurants; open one, and assist chips book it, lead there or share it.', kind: 'chips',
   },
   slider: {
     points: '<ul><li>A value, or a range, picked along a track: volume, brightness, a price.</li>'
