@@ -25,6 +25,11 @@ describe('specs coverage', () => {
     expect(figures.length).toBe(37);
     // An introduction instead of the heading and the two cards (the owner, 2026-12-17).
     expect(html).toContain('<p class="specs-intro">Coverage counts, for each component, how many of its M3 tokens');
+    // The version it measured, as Reference says it.
+    const measured = /<p class="matrix-coverage">(material \d+\.\d+\.\d+ [\s\S]*?measured \d+ \w+ \d{4})/;
+    const reference = await (await get('/core/design-tokens/reference/')).text();
+    expect(measured.exec(html)?.[1]).toBeDefined();
+    expect(measured.exec(html)?.[1]).toBe(measured.exec(reference)?.[1]!);
     expect(html).not.toContain('matrix-impl-card');
     expect(html).toContain('matrix--component-coverage matrix--scripted');
     expect(html).toContain(`of ${figures.length} components shown`);
