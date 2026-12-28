@@ -121,6 +121,7 @@ const keys: Record<string, Record<string, ConfigKey>> = {
   card: {
     'header.title': { attribute: 'headline' },
     'header.subtitle': { attribute: 'subhead' },
+    'header.headingLevel': { attribute: 'heading-level' },
     'content.text': { text: true },
     ripple: { attribute: 'no-ripple', values: { false: true }, ignore: [true] },
     // A clickable card is interactive.
