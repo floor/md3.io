@@ -1,8 +1,7 @@
-import { applyScheme, createScheme } from 'material/theme';
+import { applyScheme, createScheme, vibrant } from 'material/theme';
 
-const seed = '#6750A4';
-
-export function applyTheme(dark) {
-  applyScheme(createScheme(seed, { mode: dark ? 'dark' : 'light' }));
-  document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+export function applyTheme(seed, dark) {
+  const mode = dark ? 'dark' : 'light';
+  applyScheme(createScheme(seed, { mode, variant: vibrant }));
+  document.documentElement.style.colorScheme = mode;
 }
