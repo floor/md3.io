@@ -143,6 +143,7 @@ if [ "$1" = --bun ]; then
   exec "$@"
 fi
 if [ "$1" = run ] && [ "$2" = build ] && [ -n "\${DEPLOY_EXPECT_HOLD:-}" ]; then cmp "$DEPLOY_DIR/.md3io-stable-deploy.hold" "$DEPLOY_EXPECT_HOLD" || exit 95; fi
+if [ "$1" = run ] && [ "$2" = build ]; then printf 'photos from %s\\n' "\${MD3_PHOTOS_FROM:-}" >> "$DEPLOY_STUB_LOG"; fi
 if [ "\${DEPLOY_FAIL_BUILD:-}" = 1 ] && [ "$1" = run ] && [ "$2" = build ]; then exit 1; fi
 if [ "\${DEPLOY_FIXTURE_RELEASE:-}" = 1 ] && [ "$1" = run ] && [ "$2" = build ]; then mkdir -p dist node_modules; fi
 exit 0

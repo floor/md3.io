@@ -1,11 +1,14 @@
 // Build content-hashed 1x and 2x AVIF, WebP, and JPEG variants into dist/photos/
 // from committed sources in assets/photos/, and write dist/photo-manifest.json.
 // Never fetches from the network at build time.
+// A photo already encoded is taken over, from this dist/ or from another build's (MD3_PHOTOS_FROM=<its dist folder>, which
+// a deploy sets to the live site's: its release folder starts empty, and encoding every photo took 157 s). It must come
+// from the same source file, by the same encoder and settings, and its files must hold what their names say.
 import { createHash } from 'node:crypto';
-import { existsSync } from 'node:fs';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { constants, existsSync } from 'node:fs';
+import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { cpus } from 'node:os';
-import { resolve } from 'node:path';
+import { basename, resolve } from 'node:path';
 import sharp from 'sharp';
 import { carouselPlaces, picsum } from '../src/shared/carousel-places';
 import { collectPhotoSlots, photoSlotKey, type PhotoSlot } from '../src/server/photo-inventory';
@@ -16,8 +19,8 @@ const sourceDir = resolve(root, 'assets/photos');
 const outDir = resolve(root, 'dist/photos');
 const manifestPath = resolve(root, 'dist/photo-manifest.json');
 
-// Bump if encoder quality/effort settings change so cached dist/photos/ files rebuild.
-const ENCODER_VERSION = 'v2-avif45-webp66-jpg74-e3';
+// Bump if encoder quality/effort settings change so photos already encoded are encoded again; a new encoder does it itself.
+const ENCODER_VERSION = ['v2-avif45-webp66-jpg74-e3', ...(['vips', 'aom', 'webp', 'mozjpeg'] as const).map(name => `${name}-${sharp.versions[name]}`)].join(' ');
 
 export interface PhotoManifestEntry {
   srcHash: string;
@@ -57,8 +60,7 @@ async function encodeAndWrite(
 
   const writeOne = async (buf: Buffer, ext: 'avif' | 'webp' | 'jpg'): Promise<string> => {
     const filename = `${id}-${width}x${height}.${shortHash(buf)}.${ext}`;
-    const full = resolve(outDir, filename);
-    if (!existsSync(full)) await writeFile(full, buf);
+    await writeFile(resolve(outDir, filename), buf);
     return `/dist/photos/${filename}`;
   };
 
@@ -70,9 +72,27 @@ async function encodeAndWrite(
   return { avif, webp, jpg };
 }
 
-function entryFilesExist(entry: PhotoManifestEntry): boolean {
-  return [entry.avif1, entry.avif2, entry.webp1, entry.webp2, entry.jpg1, entry.jpg2]
-    .every(url => existsSync(resolve(root, url.slice(1))));
+/** The photos of a build's dist folder, if this encoder made them. */
+export async function encodedPhotos(dist: string, version = ENCODER_VERSION): Promise<Record<string, PhotoManifestEntry>> {
+  try {
+    const manifest = JSON.parse(await readFile(resolve(dist, 'photo-manifest.json'), 'utf8')) as PhotoManifest;
+    return manifest.version === version ? manifest.slots : {};
+  } catch {
+    return {};
+  }
+}
+
+/** Takes an encoded photo's six files over from a build's photos folder: false, and it is encoded again, if one is missing or
+ *  does not hold what its name says. */
+export async function takeOver(entry: PhotoManifestEntry, from: string, to: string): Promise<boolean> {
+  try {
+    const names = [entry.avif1, entry.avif2, entry.webp1, entry.webp2, entry.jpg1, entry.jpg2].map(url => basename(url));
+    for (const name of names) if (shortHash(await readFile(resolve(from, name))) !== name.split('.')[1]) return false;
+    if (from !== to) for (const name of names) await copyFile(resolve(from, name), resolve(to, name), constants.COPYFILE_FICLONE);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 async function main() {
@@ -80,15 +100,8 @@ async function main() {
   await mkdir(outDir, { recursive: true });
 
   const slots = collectPhotoSlots();
-  let previous: PhotoManifest | null = null;
-  if (existsSync(manifestPath)) {
-    try {
-      const parsed = JSON.parse(await readFile(manifestPath, 'utf8')) as PhotoManifest;
-      if (parsed.version === ENCODER_VERSION) previous = parsed;
-    } catch {
-      previous = null;
-    }
-  }
+  const builds = await Promise.all([resolve(root, 'dist'), ...(process.env.MD3_PHOTOS_FROM ? [resolve(process.env.MD3_PHOTOS_FROM)] : [])]
+    .map(async dist => ({ photos: resolve(dist, 'photos'), slots: await encodedPhotos(dist) })));
 
   // Load each unique source JPEG once and hash it.
   const sourceCache = new Map<number, { buf: Buffer; hash: string }>();
@@ -107,44 +120,49 @@ async function main() {
   let reused = 0;
 
   const toBuild: PhotoSlot[] = [];
-  for (const slot of slots) {
+  /** Runs `work` on every slot, a few at a time. */
+  const each = (list: readonly PhotoSlot[], atOnce: number, work: (slot: PhotoSlot) => Promise<void>) => {
+    let cursor = 0;
+    return Promise.all(Array.from({ length: Math.min(atOnce, list.length) }, async () => { while (cursor < list.length) await work(list[cursor++]!); }));
+  };
+  await each(slots, 32, async slot => {
     const key = photoSlotKey(slot.id, slot.width, slot.height);
     const srcHash = sourceCache.get(slot.id)!.hash;
-    const prev = previous?.slots[key];
-    if (prev && prev.srcHash === srcHash && entryFilesExist(prev)) {
-      nextSlots[key] = prev;
+    let found: PhotoManifestEntry | undefined;
+    for (const { photos, slots: encoded } of builds) {
+      const entry = encoded[key];
+      if (entry?.srcHash === srcHash && await takeOver(entry, photos, outDir)) { found = entry; break; }
+    }
+    if (found) {
+      nextSlots[key] = found;
       reused++;
     } else {
       toBuild.push(slot);
     }
-  }
+  });
 
   const concurrency = Math.max(2, Math.min(8, cpus().length));
-  let cursor = 0;
-  await Promise.all(Array.from({ length: Math.min(concurrency, toBuild.length) }, async () => {
-    while (cursor < toBuild.length) {
-      const slot = toBuild[cursor++]!;
-      const key = photoSlotKey(slot.id, slot.width, slot.height);
-      const { buf, hash } = sourceCache.get(slot.id)!;
-      const w2 = slot.width;
-      const h2 = slot.height;
-      const w1 = Math.max(1, Math.round(w2 / 2));
-      const h1 = Math.max(1, Math.round(h2 / 2));
+  await each(toBuild, concurrency, async slot => {
+    const key = photoSlotKey(slot.id, slot.width, slot.height);
+    const { buf, hash } = sourceCache.get(slot.id)!;
+    const w2 = slot.width;
+    const h2 = slot.height;
+    const w1 = Math.max(1, Math.round(w2 / 2));
+    const h1 = Math.max(1, Math.round(h2 / 2));
 
-      const [one, two] = await Promise.all([
-        encodeAndWrite(buf, slot.id, w1, h1, 1),
-        encodeAndWrite(buf, slot.id, w2, h2, 2),
-      ]);
-      nextSlots[key] = {
-        srcHash: hash,
-        w1, h1, w2, h2,
-        avif1: one.avif, avif2: two.avif,
-        webp1: one.webp, webp2: two.webp,
-        jpg1: one.jpg, jpg2: two.jpg,
-      };
-      built++;
-    }
-  }));
+    const [one, two] = await Promise.all([
+      encodeAndWrite(buf, slot.id, w1, h1, 1),
+      encodeAndWrite(buf, slot.id, w2, h2, 2),
+    ]);
+    nextSlots[key] = {
+      srcHash: hash,
+      w1, h1, w2, h2,
+      avif1: one.avif, avif2: two.avif,
+      webp1: one.webp, webp2: two.webp,
+      jpg1: one.jpg, jpg2: two.jpg,
+    };
+    built++;
+  });
 
   const sortedSlots = Object.fromEntries(Object.entries(nextSlots).sort(([a], [b]) => a.localeCompare(b)));
   await writeFile(manifestPath, JSON.stringify({ version: ENCODER_VERSION, slots: sortedSlots }, null, 2));
@@ -168,4 +186,4 @@ async function main() {
   console.log(`Photos: ${slots.length} slots (${built} encoded, ${reused} cached) in ${elapsed}s.`);
 }
 
-await main();
+if (import.meta.main) await main();

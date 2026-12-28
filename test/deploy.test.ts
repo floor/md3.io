@@ -582,6 +582,8 @@ describe('pre-built deployments', () => {
       expect(prebuild.stderr).toBe('');
       expect(prebuild.status).toBe(0);
       expect(readStubLog(fixture)).not.toContain('pm2 ');
+      // The build may take the live site's encoded photos over.
+      expect(readStubLog(fixture)).toContain(`photos from ${join(fixture.site, 'dist')}\n`);
       expect(revision(fixture.site)).toBe(fixture.siteLocal);
       const failed = deploy(['switch', fixture.siteOrigin], fixture.siteOrigin);
       expect(failed.status).toBe(1);

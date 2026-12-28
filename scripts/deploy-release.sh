@@ -99,7 +99,8 @@ prebuild() (
   fi
   if [[ ! -d "$candidate/dist" ]]; then
     install_candidate "$candidate"
-    (cd "$candidate" && "$bun" run build)
+    # The photos the live site has encoded are taken over; the build checks each one.
+    (cd "$candidate" && MD3_PHOTOS_FROM="$live/dist" "$bun" run build)
   fi
   [[ -d "$candidate/dist" && -d "$candidate/node_modules" ]] || fail 'build did not produce the release files.'
   git -C "$candidate" diff --quiet "$rev" -- || fail 'build changed tracked release files.'
