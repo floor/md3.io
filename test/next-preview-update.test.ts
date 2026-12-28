@@ -308,6 +308,15 @@ test('the preview probes build inputs independently and only records a healthy c
   expect(script.indexOf(`printf '%s\\n' "$addons_commit" >> "$version_file"`, health)).toBeGreaterThan(health);
 });
 
+test('the candidate is built with the photos the live preview has encoded', () => {
+  const script = readFileSync('scripts/preview-next.sh', 'utf8'), start = script.indexOf('build_and_probe() {');
+  const run = Bun.spawnSync(['bash', '-c', `${script.slice(start, script.indexOf('\n}\n', start) + 3)}
+bun() { echo "$PWD: $* with $MD3_PHOTOS_FROM"; return 1; }
+bun=bun version=1 built_short=2 stage=/usr dir='/a preview'
+build_and_probe || echo refused`]);
+  expect(run.stdout.toString()).toBe('/usr: run build with /a preview/dist\nrefused\n');
+});
+
 test('reset, provenance, lock validation and healthy state recording use the selected inputs', () => {
   const source = readFileSync('scripts/preview-next.sh', 'utf8');
   expect(source).toContain('git fetch origin next');
