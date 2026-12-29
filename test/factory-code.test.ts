@@ -19,6 +19,16 @@ const known = { ...material, createScaffold, createScrollField, createSegmentedB
 const pages = new Map(readdirSync(resolve(import.meta.dir, '../data/overview')).map(file => file.replace('.json', ''))
   .map(slug => [slug, figuresOf(slug).map(figure => [figure.at, figure.codes?.vanilla ?? ''] as const).filter(([, code]) => code.includes('const app = html`'))] as const));
 
+test('two scripts share a list: one takes the components, the other their elements', () => {
+  const chats = figuresOf('badge').map(({ codes }) => codes.vanilla!).filter(code => code.includes('function openChat('));
+  expect(chats.length).toBe(3);
+  for (const code of chats) {
+    expect(code).toMatch(/const lists = \[list, list2, list3(, list4)?\];/);
+    expect(code).toContain('showPlace({ destinations, pages: lists.map(({ element }) => element) });');
+    expect(code).toContain('openChat({ lists, destinations,');
+  }
+});
+
 test.each([...pages].filter(([, scenes]) => scenes.length))('%s: every component of its scenes comes from its factory', (_, scenes) => {
   for (const [at, code] of scenes) {
     // No element of material's is left, in the markup, the rules or the script.
@@ -32,7 +42,7 @@ test.each([...pages].filter(([, scenes]) => scenes.length))('%s: every component
     const names = [...code.matchAll(/^const (\w+) = /gm)].map(match => match[1]!);
     expect(names.length, at).toBe(new Set(names).size);
     for (const [, given] of code.matchAll(/^\w+\(\{ (.+) \}\);$/gm)) for (const part of given!.split(', ')) {
-      const name = part.split(': ').at(-1)!.replace(/\[\d+\]$/, '');
+      const name = part.split(': ').at(-1)!.replace(/\[\d+\]$|\.map\(\(\{ element \}\) => element\)$/, '');
       if (name !== '[]') expect(names, `${at}: ${part}`).toContain(name);
     }
     // A script's data stands in it.
