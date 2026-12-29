@@ -236,10 +236,11 @@ export async function checkPageLayout(browser: Browser, base: string, output: st
         try {
           const response = await page.goto(url(entry.path), { waitUntil: 'commit' });
           assert.equal(response?.status(), entry.name === 'not-found' ? 404 : 200, label);
-          const heading = page.getByRole('heading', { level: 1 });
+          // The page's own: material's app bar in an example has an <h1> of its own, `part="headline"`.
+          const heading = page.getByRole('heading', { level: 1 }).and(page.locator('h1:not([part])'));
           await heading.waitFor();
           assert(await heading.textContent(), `${label}: main heading has a name`);
-          assert.equal(await page.getByRole('main').getByRole('heading', { level: 1 }).count(), 1, label);
+          assert.equal(await page.getByRole('main').getByRole('heading', { level: 1 }).and(page.locator('h1:not([part])')).count(), 1, label);
           if (entry.frame) await page.locator(entry.frame).waitFor();
           await page.waitForFunction(() => document.fonts.status === 'loading');
           const cold = await geometry(page);
