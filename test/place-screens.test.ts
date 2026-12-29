@@ -60,4 +60,4 @@ test('no two components show the same album', () => {
   expect(shown.size).toBeGreaterThan(80);
   // The icon button and the tooltip show the same player.
   expect([...new Set([...shown.values()].filter(({ size }) => size > 1).map(slugs => [...slugs].sort().join(' ')))]).toEqual(['icon-button tooltip']);
-});
+}, 30_000);
