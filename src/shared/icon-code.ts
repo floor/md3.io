@@ -6,8 +6,8 @@ import { symbolFile } from './icons';
 const camel = (name: string): string => name.replace(/[-_]([a-z])/g, (_, c: string) => c.toUpperCase());
 
 export interface IconNamer {
-  /** The constant for this SVG; `fallback` names it when it is not a known symbol. */
-  name: (svg: string, fallback: string) => string;
+  /** The constant for this SVG; `fallback` names it when it is not a known symbol; `drawing`, one of ours, is its file (`rome-map`). */
+  name: (svg: string, fallback: string, drawing?: string) => string;
   /** The icon imports, as `import` lines; empty without symbols. */
   imports: (indent?: string) => string;
   /** Constants for SVGs that are not symbols; empty without them. */
@@ -21,28 +21,30 @@ export function createIconNamer(): IconNamer {
   const imported = new Map<string, string>();
   const constants = new Map<string, string>();
   const used = new Set<string>();
-  const unique = (base: string): string => {
+  const unique = (base: string, end = '-icon'): string => {
     // The suffix is appended, not hyphenated: a hyphen before a digit survives
     // `camel` and is not a valid identifier (`contentIcon-2`).
-    const stem = camel(`${base}-icon`);
+    const stem = camel(`${base}${end}`);
     let name = stem;
     for (let n = 2; used.has(name); n++) name = `${stem}${n}`;
     used.add(name);
     return name;
   };
   return {
-    name(svg, fallback) {
+    name(svg, fallback, drawing) {
       const known = bySvg.get(svg);
       if (known) return known;
-      const file = symbolFile(svg);
-      const name = unique(file ?? fallback);
-      if (file) imported.set(name, file); else constants.set(name, svg);
+      const file = drawing ? undefined : symbolFile(svg);
+      const name = drawing ? unique(drawing, '') : unique(file ?? fallback);
+      if (drawing) imported.set(name, `./${drawing}.svg?raw'; // https://md3.io/assets/playground/${drawing}.svg`);
+      else if (file) imported.set(name, `./icons/${file}.svg?raw';`);
+      else constants.set(name, svg);
       bySvg.set(svg, name);
       return name;
     },
     imports(indent = '') {
       if (!imported.size) return '';
-      return [...imported].map(([name, file]) => `${indent}import ${name} from './icons/${file}.svg?raw';\n`).join('');
+      return [...imported].map(([name, file]) => `${indent}import ${name} from '${file}\n`).join('');
     },
     declarations(indent = '') {
       return [...constants].map(([name, svg]) => `${indent}const ${name} = ${JSON.stringify(svg)};\n`).join('');

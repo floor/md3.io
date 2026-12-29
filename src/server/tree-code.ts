@@ -10,7 +10,8 @@
 import { describe, elements } from 'material/elements';
 import { segmentedButtonElement } from 'material/components/segmented-button/element';
 import { createIconNamer, type IconNamer } from '../shared/icon-code';
-import { parse, phrase, unescape, VOID, type Element, type Node, type ScenePage } from './authored-html';
+import { drawingsIn } from './drawings';
+import { oneLine, parse, phrase, unescape, VOID, type Element, type Node, type ScenePage } from './authored-html';
 
 type Framework = 'react' | 'solid' | 'vue' | 'svelte';
 const PREFIX = 'm-';
@@ -26,7 +27,7 @@ const camel = (name: string) => name.replace(/-([a-z])/g, (_, c: string) => c.to
 const pascal = (name: string) => camel(name).replace(/^./, c => c.toUpperCase());
 const isComponent = (tag: string) => tag.startsWith(PREFIX);
 const componentName = (tag: string, framework: Framework) => `${framework === 'vue' ? 'M' : ''}${pascal(tag.slice(PREFIX.length))}`;
-const quoteJs = (value: string) => `'${value.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
+const quoteJs = (value: string) => `'${value.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, '\\n')}'`;
 const isSvg = (value: string) => unescape(value).trimStart().startsWith('<svg');
 /** A scene keeps the hooks its script or its rules name (scene-code.ts leaves the others out). */
 let keepsHooks = false;
@@ -65,7 +66,7 @@ function attributes(element: Element, framework: Framework, icons: IconNamer): s
     }
     // JSX and Svelte read braces in a quoted value; Vue's attribute is HTML.
     if (framework !== 'vue' && /["{}]/.test(text)) return ` ${name}={${quoteJs(text)}}`;
-    return ` ${name}="${framework === 'vue' ? value : text}"`;
+    return ` ${name}="${oneLine(framework === 'vue' ? value : text)}"`;
   }).join('');
 }
 
@@ -82,9 +83,19 @@ function writeTree(nodes: readonly Node[], framework: Framework, icons: IconName
     used.add(element.tag);
     return componentName(element.tag, framework);
   };
-  const flat = (element: Element): boolean => element.children.every(child => typeof child === 'string' || (INLINE.has(child.tag) && flat(child)));
+  // An element that holds drawings only takes them from their files, each framework in its way.
+  const filled = (element: Element): string | null => {
+    const drawings = drawingsIn(element, icons);
+    if (!drawings) return null;
+    const open = `${element.tag}${attributes(element, framework, icons)}`;
+    return framework === 'react' ? `<${open} dangerouslySetInnerHTML={{ __html: ${drawings} }} />` : framework === 'solid' ? `<${open} innerHTML={${drawings}} />`
+      : framework === 'vue' ? `<${open} v-html="${drawings}"></${element.tag}>` : `<${open}>{@html ${drawings}}</${element.tag}>`;
+  };
+  const flat = (element: Element): boolean => element.children.every(child => typeof child === 'string' || (INLINE.has(child.tag) && (flat(child) || !!drawingsIn(child, icons))));
   const inline = (node: Node): string => {
     if (typeof node === 'string') return escapeText(node.trim(), framework);
+    const drawn = filled(node);
+    if (drawn) return drawn;
     const tag = tagOf(node);
     const attrs = attributes(node, framework, icons);
     const body = node.children.map((child, index) => typeof child === 'string' ? escapeText(phrase(child, index, node.children), framework) : inline(child)).join('');
@@ -95,7 +106,7 @@ function writeTree(nodes: readonly Node[], framework: Framework, icons: IconName
   const pad = '  '.repeat(depth);
   return nodes.flatMap(node => {
     if (typeof node === 'string') return [pad + escapeText(node.trim(), framework)];
-    if (VOID.has(node.tag) || flat(node)) return [pad + inline(node)];
+    if (VOID.has(node.tag) || flat(node) || drawingsIn(node, icons)) return [pad + inline(node)];
     const tag = tagOf(node);
     return [`${pad}<${tag}${attributes(node, framework, icons)}>`, ...writeTree(node.children, framework, icons, depth + 1, used), `${pad}</${tag}>`];
   });

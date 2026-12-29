@@ -5,7 +5,7 @@ import { symbols } from '../shared/icons';
 import { escape, m } from '../shared/markup';
 import { appBar, appScreen } from './app-screen';
 import { detailsOf, hoursOf, PLACE_ACTIONS, PLACES, placeSheet, ratingOf, type Place } from '../shared/town-places';
-import { TOWN, townCredit, townMap } from './town-map';
+import { townCredit, townMap, townPin, townSpot } from './town-map';
 import { STAY_FILTERS, STAYS, STAYS_CHOSEN, staysCount, stayShown } from '../shared/stays';
 
 const photo = (id: number, width: number, height: number, alt = '') => `<img src="https://picsum.photos/id/${id}/${width}/${height}" alt="${escape(alt)}" width="${width}" height="${height}">`;
@@ -22,8 +22,8 @@ const FIRST = PLACES[0]!;
 export const PLACE_CODE = `<div><p>${ratingOf(FIRST)}</p><p>${hoursOf(FIRST)}</p><div>${PLACE_ACTIONS.map(([variant, , text]) => `<m-button variant="${variant}">${text}</m-button>`).join('')}</div>`
   + `<p>${FIRST.about}</p><m-list>${detailsOf(FIRST).map(([headline, supporting]) => `<m-list-item headline="${headline}" supporting-text="${supporting}"></m-list-item>`).join('')}</m-list></div>`;
 // A marker is a button of the map's own, which material has none for: a pin with its name, its tip on the place.
-const marker = (place: Place, index: number) => `<button type="button" class="property-town__marker" style="left:${place.at[0] / TOWN.width * 100}%;top:${place.at[1] / TOWN.height * 100}%" data-place="${index}" data-fits="${[place.until && 'open', Number(place.score) >= 4.5 && 'top', place.price === '€' && 'budget'].filter(Boolean).join(' ')}" aria-pressed="${index === 0}" aria-label="${place.name}, ${place.kind}, rated ${place.score}">`
-  + `<span class="property-town__pin" aria-hidden="true"><svg viewBox="0 0 28 36"><path d="M14 36C10 28 1 22 1 13.5a13 13 0 0 1 26 0C27 22 18 28 14 36Z"/></svg>${symbols.restaurant}</span><span class="property-town__name" aria-hidden="true">${place.name}</span></button>`;
+const marker = (place: Place, index: number) => `<button type="button" class="property-town__marker" style="${townSpot(place.at)}" data-place="${index}" data-fits="${[place.until && 'open', Number(place.score) >= 4.5 && 'top', place.price === '€' && 'budget'].filter(Boolean).join(' ')}" aria-pressed="${index === 0}" aria-label="${place.name}, ${place.kind}, rated ${place.score}">`
+  + `${townPin(symbols.restaurant)}<span class="property-town__name" aria-hidden="true">${place.name}</span></button>`;
 const mapPage = `<div class="property-map-page"><div class="property-town">${townMap}<div role="group" aria-label="Restaurants on the map">${PLACES.map(marker).join('')}</div></div><div class="property-map-page__chips">${m('chips', { 'aria-label': 'Restaurants that are', 'data-map-filters': true },
   ([['open', 'schedule', 'Open now'], ['top', 'star', 'Top rated'], ['budget', 'payments', 'Budget']] as const).map(([value, icon, text]) => m('chip', { variant: 'filter', value, icon: symbols[icon] }, text)).join(''))}</div>${townCredit}</div>`;
 export const mapApp = (modal: boolean, sheet: (content: string) => string) => app('map', mapPage, modal, sheet(placeSheet(FIRST)));

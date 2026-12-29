@@ -301,6 +301,6 @@ function authoredParts(tree: string, extra: readonly string[]): { markup: string
   const lines = script.replace(/\n<\/script>\n?$/, '').split('\n').map(line => line.replace(/^ {2}/, ''));
   const imports = lines.filter(line => line.includes('?raw') || /^const \w+ = "/.test(line)).join('\n');
   const root = /^const (\w+) = document\.querySelector/m.exec(lines.join('\n'))?.[1];
-  const icons = lines.filter(line => line.includes('.setAttribute(')).map(line => root ? line.replace(new RegExp(`\\b${root}\\.querySelector`), '$$ROOT.querySelector') : line).join('\n');
+  const icons = lines.filter(line => line.includes('.setAttribute(') || line.includes('.innerHTML = ')).map(line => root ? line.replace(new RegExp(`\\b${root}\\.querySelector`), '$$ROOT.querySelector') : line).join('\n');
   return { markup: markup.trimEnd(), imports, icons: icons && `${icons}\n` };
 }

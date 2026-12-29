@@ -651,6 +651,8 @@
 /* A photo fills its bubble, whose corners cut it. The server puts it in a <picture>. */
 .property-chat .property-chat__line:has(img) { padding: 0; overflow: hidden; }
 .property-chat__line img { display: block; width: 240px; max-width: 100%; height: auto; aspect-ratio: 11 / 7; object-fit: cover; }
+/* An icon beside a text, in an element of its own that the code fills; the icon is laid out with the text. */
+.property-symbol { display: contents; }
 .property-chat__sent { display: flex; align-items: center; gap: 8px; }
 .property-scene--photo { padding: 0; overflow: visible; }
 .property-scene--photo img { display: block; width: 100%; height: auto; border-radius: 28px 28px 0 0; }
@@ -803,7 +805,8 @@
 }
 [data-preview-mode="dark"] .property-town { --town-street: var(--mtrl-sys-color-surface-container-highest); --town-ground: var(--mtrl-sys-color-surface-container-low); --town-avenue: color-mix(in srgb, #ffc107 22%, var(--town-street)); }
 .property-town[data-dragging] { cursor: grabbing; transition: none; }
-.property-town__map { display: block; width: 100%; height: 100%; }
+.property-town__map, .property-town__map > svg { display: block; width: 100%; height: 100%; }
+.property-town__ground { fill: var(--town-ground); }
 .property-town__park { fill: color-mix(in srgb, #4caf50 30%, var(--town-ground)); }
 .property-town__water { fill: color-mix(in srgb, #2196f3 38%, var(--town-ground)); fill-rule: evenodd; }
 .property-town__square { fill: var(--town-street); }

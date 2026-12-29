@@ -1,8 +1,9 @@
 // Every example's code is its whole scene's (the owner, 2026-12-26: "can we see the real code of the whole scene"): each
 // component its figure shows, the rules that place it, and what it does (src/server/scene-code.ts, data/scenes).
+import { authoredHtml } from '../src/server/authored-html';
 import { treeCodes } from '../src/server/tree-code';
 import { describe, expect, test } from 'bun:test';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { figuresOf, playgroundCodePayload, PLAYGROUND_PAGES } from '../src/server/component-properties';
 import { isScene } from '../src/server/scene-code';
@@ -41,6 +42,30 @@ describe("an example's code is its whole scene", () => {
   test('no word of the site is in it', () => {
     const ours = scenes.filter(({ codes }) => Object.values(codes).some(code => /property-|md3-catalog|data-playground|is-live|shadowrootmode/.test(code)));
     expect(ours.map(({ name }) => name)).toEqual([]);
+  });
+
+  test('its drawings and its icons come from their files, which are there to download', () => {
+    const inside = figures.filter(({ codes }) => Object.values(codes).some(code => /<svg|="[^"\n]*\n[^"]*"/.test(code)));
+    expect(inside.map(({ name }) => name)).toEqual([]);
+    const maps = scenes.filter(({ markup }) => markup.includes('class="property-town"'));
+    expect(maps.length).toBeGreaterThan(1);
+    for (const { name, codes } of maps) for (const code of Object.values(codes)) {
+      expect(code, name).toContain("import romeMap from './rome-map.svg?raw'; // https://md3.io/assets/playground/rome-map.svg\n");
+      for (const [, file] of code.matchAll(/ from '\.\/([\w/-]+\.svg)\?raw'/g)) expect(existsSync(resolve(ROOT, file!.startsWith('icons/') ? '' : 'assets/playground', file!)), file!).toBe(true);
+    }
+  });
+
+  test('an element of drawings only is filled as its framework does, one line for all that share them', () => {
+    const pin = '<span class="pin"><svg viewBox="0 0 28 36"><path d="M14 36C10 28 1 22 1 13.5a13 13 0 0 1 26 0C27 22 18 28 14 36Z"/></svg></span>';
+    const markup = `<div class="app"><div data-pins="bars">${pin}${pin}</div><p title="One\nTwo">Two bars</p></div>`;
+    const page = { css: '', script: '', calls: [], icons: [] };
+    const { react, solid, vue, svelte } = treeCodes(markup, { page });
+    expect(authoredHtml(markup, '', page)).toContain("for (const element of app.querySelectorAll('.pin')) element.innerHTML = mapPin;");
+    expect(react).toContain('<span className="pin" dangerouslySetInnerHTML={{ __html: mapPin }} />');
+    expect(solid).toContain('<span class="pin" innerHTML={mapPin} />');
+    expect(vue).toContain('<span class="pin" v-html="mapPin"></span>');
+    expect(svelte).toContain('<span class="pin">{@html mapPin}</span>');
+    expect(react).toContain('title="One&#10;Two"');
   });
 
   test('an app that does something has its script, and the script finds its parts', () => {

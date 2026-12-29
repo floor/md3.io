@@ -8,7 +8,7 @@ import { escape, m } from '../shared/markup';
 import { PLACES } from '../shared/town-places';
 import { appBar } from './app-screen';
 import { scaffoldStyles } from './element-styles';
-import { TOWN, townCredit, townMap } from './town-map';
+import { townCredit, townMap, townPin, townSpot } from './town-map';
 
 type Icon = keyof typeof symbols;
 /** A place: its name, where it is in the town's units, what it is, a line about it, and its photo or, for a sight, its icon. */
@@ -50,9 +50,8 @@ const row = ([name, , facts, about, picture]: Spot) => m('list-item', { value: n
   ...(typeof picture === 'number' ? { 'leading-image': `https://picsum.photos/id/${picture}/112/112` } : { 'leading-icon': symbols[picture] }) },
 m('icon-button', { slot: 'trailing', toggle: true, icon: symbols.heart, 'selected-icon': symbols.heartFill, 'aria-label': `Save ${name}` }));
 // The town's own names stand by its sights: their pins bring none.
-const pin = (icon: Icon, named: boolean) => ([name, [x, y]]: Spot) => `<button type="button" class="property-town__marker" style="left:${x / TOWN.width * 100}%;top:${y / TOWN.height * 100}%" data-pin="${escape(name)}" aria-pressed="false" aria-label="${escape(name)}">`
-  + `<span class="property-town__pin" aria-hidden="true"><svg viewBox="0 0 28 36"><path d="M14 36C10 28 1 22 1 13.5a13 13 0 0 1 26 0C27 22 18 28 14 36Z"/></svg>${symbols[icon]}</span>`
-  + `${named ? `<span class="property-town__name" aria-hidden="true">${escape(name)}</span>` : ''}</button>`;
+const pin = (icon: Icon, named: boolean) => ([name, at]: Spot) => `<button type="button" class="property-town__marker" style="${townSpot(at)}" data-pin="${escape(name)}" aria-pressed="false" aria-label="${escape(name)}">`
+  + `${townPin(symbols[icon])}${named ? `<span class="property-town__name" aria-hidden="true">${escape(name)}</span>` : ''}</button>`;
 const hidden = (is: boolean) => (is ? ' hidden' : '');
 
 /** `button` is the page's own segmented button, which chooses between the first destination's lists. */

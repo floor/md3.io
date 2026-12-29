@@ -15,7 +15,7 @@ function pickPlaces(app, signal) {
     const place = places[marker.dataset.place];
     for (const one of markers) one.setAttribute('aria-pressed', one === marker);
     sheet.setAttribute('headline', place.name);
-    rating.querySelector('span').textContent = place.rating;
+    rating.lastElementChild.textContent = place.rating;
     hours.textContent = place.hours;
     about.textContent = place.about;
     photos.replaceChildren(...place.photos.map(([src, alt]) => {

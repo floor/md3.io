@@ -32,7 +32,7 @@ export const hoursOf = (place: Place) => `${place.until ? `Open until ${place.un
 export const detailsOf = (place: Place): [string, string, keyof typeof symbols][] => [[place.address, place.where, 'explore'], [place.meals, place.closed, 'schedule'], [place.site, 'Menu and bookings', 'language']];
 export const PLACE_ACTIONS = [['filled', 'schedule', 'Book'], ['tonal', 'nearMe', 'Directions'], ['tonal', 'share', 'Share']] as const;
 /** The sheet's content; the browser gives its photos their local files. */
-export const placeSheet = (place: Place, file = (url: string) => url) => `<p class="property-sheet__text property-place__rating">${symbols.star}<span>${ratingOf(place)}</span></p><p class="property-sheet__text">${hoursOf(place)}</p>`
+export const placeSheet = (place: Place, file = (url: string) => url) => `<p class="property-sheet__text property-place__rating"><span class="property-symbol">${symbols.star}</span><span>${ratingOf(place)}</span></p><p class="property-sheet__text">${hoursOf(place)}</p>`
   + `<div class="property-map__actions">${PLACE_ACTIONS.map(([variant, icon, text]) => m('button', { variant, icon: symbols[icon] }, text)).join('')}</div>`
   // The width the server lays the photos out for: the phone's, edge to edge over the sheet's 24px.
   + m('carousel', { class: 'property-place__photos', style: 'width: 427px; max-width: calc(100% + 48px)', 'item-width': 160, padding: 24, 'corner-radius': 16, 'aria-label': `Photos of ${place.name}` },
