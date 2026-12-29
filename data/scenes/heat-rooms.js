@@ -30,6 +30,8 @@ function heatRooms(app, signal) {
     show();
   }, { signal });
   list.addEventListener('activate', (event) => {
+    // The room pressed again stays the one chosen.
+    list.value = event.detail.value;
     room = rooms.find((row) => row.getAttribute('value') === event.detail.value);
     fill();
     show();
