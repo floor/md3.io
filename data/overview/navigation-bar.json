@@ -11,14 +11,15 @@
       "still": true,
       "cameras": {
         "phone": {
-          "zoom": 0.8,
+          "zoom": 0.9,
+          "margin": 56,
           "at": [
             0.5,
             1
           ],
           "on": [
             0.5,
-            0.92
+            0.93
           ]
         }
       }
@@ -51,148 +52,153 @@
       "lists": {
         "recipes": [
           [
-            "Raspberry jam",
+            "Strawberry jam",
             "Four jars",
-            "40 min"
+            "40 min",
+            1080
           ],
           [
-            "Lemon pasta",
+            "Red onion soup",
+            "Four people",
+            "50 min",
+            292
+          ],
+          [
+            "Lemon broth",
             "Two people",
-            "20 min"
+            "25 min",
+            326
           ],
           [
-            "Lentil soup",
-            "Six bowls",
-            "50 min"
-          ],
-          [
-            "Flat bread",
-            "Eight pieces",
-            "90 min"
-          ],
-          [
-            "Tomato tart",
-            "Six slices",
-            "55 min"
-          ],
-          [
-            "Mushroom risotto",
+            "Red cabbage salad",
             "Four people",
-            "45 min"
+            "15 min",
+            488
           ],
           [
-            "Green salad",
-            "Two bowls",
-            "10 min"
+            "Raspberry tart",
+            "Eight slices",
+            "70 min",
+            429
           ],
           [
-            "Apple crumble",
-            "Six bowls",
-            "50 min"
-          ],
-          [
-            "Chickpea curry",
+            "Garlic green beans",
             "Four people",
-            "35 min"
+            "20 min",
+            627
           ],
           [
-            "Onion soup",
-            "Four bowls",
-            "70 min"
+            "Lemon oat biscuits",
+            "Twelve biscuits",
+            "30 min",
+            835
           ],
           [
-            "Banana bread",
-            "Ten slices",
-            "65 min"
+            "Strawberry muesli",
+            "One bowl",
+            "5 min",
+            493
           ],
           [
-            "Potato gratin",
-            "Six people",
-            "80 min"
+            "Honey dressing",
+            "One jar",
+            "5 min",
+            312
+          ],
+          [
+            "Grape focaccia",
+            "Eight slices",
+            "150 min",
+            674
+          ],
+          [
+            "Pineapple chutney",
+            "Two jars",
+            "45 min",
+            824
+          ],
+          [
+            "Fig and almond porridge",
+            "One bowl",
+            "15 min",
+            999
           ]
         ],
         "saved": [
           [
-            "Lemon pasta",
+            "Raspberry tart",
             "Saved on Monday",
-            "20 min"
+            "70 min",
+            429
           ],
           [
-            "Flat bread",
+            "Lemon broth",
             "Saved last week",
-            "90 min"
+            "25 min",
+            326
           ],
           [
-            "Tomato tart",
+            "Grape focaccia",
             "Saved last week",
-            "55 min"
+            "150 min",
+            674
           ],
           [
-            "Onion soup",
+            "Red onion soup",
             "Saved last week",
-            "70 min"
+            "50 min",
+            292
           ],
           [
-            "Apple crumble",
+            "Honey dressing",
             "Saved in May",
-            "50 min"
+            "5 min",
+            312
           ],
           [
-            "Mushroom risotto",
+            "Red cabbage salad",
             "Saved in May",
-            "45 min"
+            "15 min",
+            488
           ],
           [
-            "Raspberry jam",
-            "Saved in May",
-            "40 min"
-          ],
-          [
-            "Chickpea curry",
+            "Fig and almond porridge",
             "Saved in April",
-            "35 min"
+            "15 min",
+            999
           ],
           [
-            "Potato gratin",
-            "Saved in April",
-            "80 min"
-          ],
-          [
-            "Green salad",
-            "Saved in April",
-            "10 min"
-          ],
-          [
-            "Banana bread",
+            "Strawberry jam",
             "Saved in March",
-            "65 min"
-          ],
-          [
-            "Lentil soup",
-            "Saved in March",
-            "50 min"
+            "40 min",
+            1080
           ]
         ],
         "shopping": [
           [
-            "Raspberries",
+            "Strawberries",
             "For the jam",
             "1 kg"
           ],
           [
             "Lemons",
-            "For the jam and the pasta",
+            "For the broth and the biscuits",
+            "6"
+          ],
+          [
+            "Red onions",
+            "For the soup",
             "4"
           ],
           [
-            "Red lentils",
-            "For the soup",
+            "Raspberries",
+            "For the tart",
             "500 g"
           ],
           [
-            "Flour",
-            "For the bread",
-            "1 kg"
+            "Oats",
+            "For the biscuits",
+            "500 g"
           ],
           [
             "Sugar",
@@ -200,34 +206,29 @@
             "1 kg"
           ],
           [
-            "Spaghetti",
-            "For the pasta",
+            "Butter",
+            "For the tart",
             "250 g"
           ],
           [
-            "Carrots",
-            "For the soup",
-            "3"
+            "Honey",
+            "For the dressing",
+            "1 jar"
           ],
           [
-            "Onions",
-            "For the soup",
-            "2"
+            "Black grapes",
+            "For the focaccia",
+            "300 g"
           ],
           [
             "Yeast",
-            "For the bread",
+            "For the focaccia",
             "1 sachet"
           ],
           [
             "Olive oil",
-            "For the pasta",
+            "For the focaccia",
             "1 bottle"
-          ],
-          [
-            "Parmesan",
-            "For the pasta",
-            "100 g"
           ],
           [
             "Jam jars",
@@ -235,7 +236,8 @@
             "4"
           ]
         ]
-      }
+      },
+      "title": "Recipes"
     }
   },
   "glance": {
@@ -247,18 +249,18 @@
         "tablet"
       ],
       "device": "phone",
-      "height": 420,
+      "height": 440,
       "cameras": {
         "phone": {
-          "zoom": 0.7,
-          "margin": 44,
+          "zoom": 1,
+          "margin": 20,
           "at": [
             0.5,
             1
           ],
           "on": [
             0.5,
-            0.94
+            0.93
           ]
         },
         "tablet": {
@@ -303,238 +305,287 @@
         }
       ],
       "lists": {
-        "home": [
-          [
-            "Morning mix",
-            "Made for you",
-            "25 songs"
+        "home": {
+          "cards": [
+            [
+              "Morning mix",
+              "Made for you · 25 songs",
+              "",
+              1060
+            ],
+            [
+              "Focus",
+              "40 songs",
+              "",
+              1021
+            ],
+            [
+              "Road trip",
+              "58 songs",
+              "",
+              314
+            ],
+            [
+              "Late night",
+              "31 songs",
+              "",
+              84
+            ],
+            [
+              "New this week",
+              "30 songs",
+              "",
+              158
+            ],
+            [
+              "Rainy day",
+              "36 songs",
+              "",
+              123
+            ],
+            [
+              "Kitchen radio",
+              "72 songs",
+              "",
+              292
+            ],
+            [
+              "Deep sleep",
+              "18 songs",
+              "",
+              1069
+            ],
+            [
+              "Running",
+              "44 songs",
+              "",
+              103
+            ],
+            [
+              "Sunday vinyl",
+              "27 songs",
+              "",
+              39
+            ],
+            [
+              "Old favourites",
+              "50 songs",
+              "",
+              403
+            ],
+            [
+              "Piano",
+              "22 songs",
+              "",
+              1068
+            ],
+            [
+              "Summer evenings",
+              "41 songs",
+              "",
+              110
+            ],
+            [
+              "Film scores",
+              "33 songs",
+              "",
+              1040
+            ],
+            [
+              "First coffee",
+              "20 songs",
+              "",
+              766
+            ]
           ],
-          [
-            "Focus",
-            "Instrumental, calm",
-            "40 songs"
-          ],
-          [
-            "Road trip",
-            "Your playlist",
-            "58 songs"
-          ],
-          [
-            "Late night",
-            "Slow and low",
-            "31 songs"
-          ],
-          [
-            "New this week",
-            "Picked for you",
-            "30 songs"
-          ],
-          [
-            "Rainy day",
-            "Soft and warm",
-            "36 songs"
-          ],
-          [
-            "Kitchen radio",
-            "Your playlist",
-            "72 songs"
-          ],
-          [
-            "Deep sleep",
-            "Ambient",
-            "18 songs"
-          ],
-          [
-            "Running",
-            "Fast and steady",
-            "44 songs"
-          ],
-          [
-            "Sunday vinyl",
-            "Your playlist",
-            "27 songs"
-          ],
-          [
-            "Old favourites",
-            "Played often",
-            "50 songs"
-          ],
-          [
-            "Piano",
-            "Solo pieces",
-            "22 songs"
-          ],
-          [
-            "Summer evenings",
-            "Your playlist",
-            "41 songs"
-          ],
-          [
-            "Film scores",
-            "Orchestral",
-            "33 songs"
-          ],
-          [
-            "First coffee",
-            "Slow start",
-            "20 songs"
-          ]
-        ],
+          "featured": true
+        },
         "music": [
           [
             "Honeydew",
-            "Waterhouse",
-            "3:25"
+            "Waterhouse · Mirror lake",
+            "3:25",
+            1015
           ],
           [
             "Paper boats",
-            "The Lindens",
-            "3:58"
+            "The Lindens · Glasshouse",
+            "3:58",
+            530
           ],
           [
             "Slow river",
-            "Ada Vale",
-            "5:01"
+            "Ada Vale · Open water",
+            "5:01",
+            1011
           ],
           [
             "Small hours",
-            "Waterhouse",
-            "3:39"
+            "Waterhouse · Mirror lake",
+            "3:39",
+            1015
           ],
           [
             "Open window",
-            "The Lindens",
-            "4:12"
+            "The Lindens · Paper streets",
+            "4:12",
+            1059
           ],
           [
             "Northbound",
-            "Ada Vale",
-            "3:46"
+            "Ada Vale · Northern line",
+            "3:46",
+            1016
           ],
           [
             "Glass garden",
-            "Marlow",
-            "4:33"
+            "Marlow · Slow tide",
+            "4:33",
+            1043
           ],
           [
             "First train",
-            "The Lindens",
-            "2:58"
+            "The Lindens · Paper streets",
+            "2:58",
+            1059
           ],
           [
             "Salt air",
-            "Marlow",
-            "3:31"
+            "Marlow · Slow tide",
+            "3:31",
+            1043
           ],
           [
             "Lanterns",
-            "Waterhouse",
-            "4:05"
+            "Waterhouse · Winter garden",
+            "4:05",
+            1036
           ],
           [
             "Half awake",
-            "Ada Vale",
-            "3:17"
+            "Ada Vale · Field notes",
+            "3:17",
+            1039
           ],
           [
             "Long way down",
-            "Marlow",
-            "5:22"
+            "Marlow · Low light",
+            "5:22",
+            1018
           ],
           [
             "Small maps",
-            "Waterhouse",
-            "3:52"
+            "Waterhouse · Mirror lake",
+            "3:52",
+            1015
           ],
           [
             "Harbour lights",
-            "The Lindens",
-            "4:44"
+            "The Lindens · Glasshouse",
+            "4:44",
+            530
           ],
           [
             "Winter coat",
-            "Ada Vale",
-            "3:09"
+            "Ada Vale · Northern line",
+            "3:09",
+            1016
           ]
         ],
         "podcasts": [
           [
             "How cities grow",
             "Urban Notes, episode 42",
-            "38 min"
+            "38 min",
+            1067
           ],
           [
             "Night sky in winter",
             "Look Up, episode 9",
-            "27 min"
+            "27 min",
+            537
           ],
           [
             "Small engines",
             "Workshop, episode 71",
-            "33 min"
+            "33 min",
+            145
           ],
           [
             "The first maps",
             "Far Places, episode 18",
-            "41 min"
+            "41 min",
+            1018
           ],
           [
             "Bread and salt",
             "Table Talk, episode 60",
-            "29 min"
+            "29 min",
+            999
           ],
           [
             "Bridges",
             "Urban Notes, episode 41",
-            "35 min"
+            "35 min",
+            1067
           ],
           [
             "A comet returns",
             "Look Up, episode 8",
-            "24 min"
+            "24 min",
+            537
           ],
           [
             "Bicycle gears",
             "Workshop, episode 70",
-            "31 min"
+            "31 min",
+            145
           ],
           [
             "Island ferries",
             "Far Places, episode 17",
-            "44 min"
+            "44 min",
+            1018
           ],
           [
             "The tea trade",
             "Table Talk, episode 59",
-            "37 min"
+            "37 min",
+            999
           ],
           [
             "Street trees",
             "Urban Notes, episode 40",
-            "33 min"
+            "33 min",
+            1067
           ],
           [
             "Reading the moon",
             "Look Up, episode 7",
-            "26 min"
+            "26 min",
+            537
           ],
           [
             "Clock repair",
             "Workshop, episode 69",
-            "36 min"
+            "36 min",
+            145
           ],
           [
             "Mountain huts",
             "Far Places, episode 16",
-            "39 min"
+            "39 min",
+            1018
           ],
           [
             "Pepper",
             "Table Talk, episode 58",
-            "28 min"
+            "28 min",
+            999
           ]
         ]
-      }
+      },
+      "title": "Music"
     }
   },
   "groups": [

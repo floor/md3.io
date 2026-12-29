@@ -35,7 +35,8 @@ import { eatsApp } from './chip-screens';
 import { albumsApp, callApp, inviteApp, listenApp, requestApp } from './action-screens';
 import { deliveryApp, displayApp, recipeApp, bowlApp, switchesApp } from './control-screens';
 import { TEXT_APPS } from './text-screens';
-import { appBar as smallBar, appScreen } from './app-screen';
+import { appBar as smallBar, appScreen, inSlot } from './app-screen';
+import { placeContent, type Place } from './place-screens';
 import { MODELS, modelFor } from '../shared/device-stage';
 import { newsApp } from './badge-screens';
 import { badgedApp, type Chat } from './chat-screens';
@@ -565,20 +566,17 @@ showAll.on('click', () => {
   // An order's summary: what it adds up to, under a line.
   'order-summary': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-card property-card--form" data-playground-set>${m('card', { variant: 'outlined', headline: 'Order 2041', subhead: 'Arrives tomorrow' },
     `<div class="property-summary">${summaryRows([['Guji, whole beans', '€28'], ['Paper filters', '€6']])}${items[0]!.markup}${summaryRows([['Delivery', '€9']])}${items[1]!.markup}${summaryRows([['Total', '€43']])}</div>`)}</div>` }; },
-  // An app's destinations and their lists, the current one shown (src/client/catalog/glance.ts): a bar under them, a
-  // rail or a drawer beside them, tabs over them.
+  // An app's destinations and what each shows (place-screens.ts), the current one shown (src/client/catalog/glance.ts): a
+  // bar under them, a rail or a drawer beside them, tabs over them.
   places: (slug, settings) => {
-    const { lists, frame, title, ...options } = settings as { lists: Record<string, string[][]>; frame: 'bar' | 'side' | 'tabs'; title?: string };
+    const { lists, frame, title, inStage: __, ...options } = settings as { lists: Record<string, Place>; frame: 'bar' | 'side' | 'tabs'; title?: string; inStage?: boolean; items?: { id?: string; label?: string }[]; tabs?: { value: string; text: string }[] };
     const { markup, config } = elementOf(slug, options);
-    const shown = Object.entries(lists).map(([place, rows], at) => m('list', { 'aria-label': place, selection: 'none', 'data-for': place, ...(at ? { hidden: true } : {}) },
-      rows.map(([headline, supporting, trailing]) => m('list-item', { headline: headline!, 'supporting-text': supporting!, ...(trailing ? { 'trailing-text': trailing } : {}) })).join(''))).join('');
-    const content = `<div class="property-app__lists">${shown}</div>`;
+    const names = Object.fromEntries([...(options.items ?? []).map(({ id, label }) => [id, label]), ...(options.tabs ?? []).map(({ value, text }) => [value, text])]);
+    const shown = Object.entries(lists).map(([name, place], at) => placeContent(name, names[name] ?? name, place, at > 0)).join('');
     // Material's scaffold holds the screen (the owner, 2026-11-30: for small pieces of UI too), drawn on the server: a bar
-    // at its bottom, and in a device stage a rail or a drawer along its leading side, or tabs under its app bar.
-    const slot = frame === 'bar' ? 'bottom' : !settings.inStage ? undefined : frame === 'side' ? 'leading' : 'top';
-    const bar = (name?: string) => m('app-bar', { ...(name ? { slot: name } : {}), headline: title!, 'no-scroll': true }, m('icon-button', { slot: 'leading', icon: symbols.arrowBack, 'aria-label': 'Back' }));
-    if (slot) return { config, markup: `<div class="property-app property-app--scaffold" data-places>${renderScaffold({ layout: 'single-pane' }, `${frame === 'tabs' ? bar(slot) : ''}<div slot="main">${shown}</div>${markup.replace(`<m-${slug}`, `<m-${slug} slot="${slot}"`)}`, scaffoldStyles)}</div>` };
-    return { config, markup: `<div class="property-app property-app--${frame}" data-places>${frame === 'side' ? markup + content : bar() + markup + content}</div>` };
+    // at its bottom, a rail or a drawer along its leading side, or tabs under its app bar.
+    const top = title ? smallBar(title, frame === 'tabs' ? ['arrowBack', 'Back'] : undefined, [['search', 'Search']]) : '';
+    return { config, markup: `<div class="property-app property-app--scaffold" data-places>${appScreen({ top: frame === 'tabs' ? top + inSlot('top', markup) : top, main: shown, ...(frame === 'bar' ? { bottom: markup } : frame === 'side' ? { leading: markup } : {}) })}</div>` };
   },
   // A music app's downloads, as M3's segmented button figure: a title, the choice of what to show, and the list.
   // The travel app on its map (travel-screens.ts).
@@ -1265,7 +1263,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Primary, for a page\'s main destinations; secondary, within a section.</li>'
       + '<li>A label, an icon, or both: with both, the icon sits above the label and the row is 64dp tall.</li>'
       + '<li>A badge on any tab: a count or a short text, four characters at most.</li></ul>',
-    caption: 'A music library in three tabs: choose one to see its list.', kind: 'tabs',
+    caption: 'A music library in three tabs: album covers, songs and artists.', kind: 'tabs',
   },
   toolbar: {
     points: '<ul><li>The actions of the current page, together in one bar.</li>'
@@ -1295,7 +1293,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>The icon above its label, or beside it: <code>itemLayout: \'auto\'</code> switches at 600px wide.</li>'
       + '<li>A badge on any destination: a count, a short text, or a dot.</li>'
       + '<li>It can hide as the page scrolls down, and come back on the way up.</li></ul>',
-    caption: 'Three destinations at the bottom of a music app: choose one to see its list.',
+    caption: 'Three destinations at the bottom of a music app: playlists, songs and podcasts.',
   },
 };
 const expressiveNote = (slug: string): string => {

@@ -47,162 +47,196 @@
           [
             "Garden plan",
             "Edited by you",
-            "9:24"
+            "9:24",
+            "article"
           ],
           [
             "Budget 2027",
             "Edited by Sam Holt",
-            "Thu"
+            "Thu",
+            "barChart"
           ],
           [
             "Travel notes",
             "Edited by you",
-            "Nov 22"
+            "Nov 22",
+            "article"
           ],
           [
             "Recipes",
             "14 files",
-            "Nov 15"
+            "Nov 15",
+            "folder"
           ],
           [
             "Reading list",
             "Edited by you",
-            "Nov 12"
+            "Nov 12",
+            "article"
           ],
           [
             "House photos",
             "86 files",
-            "Nov 9"
+            "Nov 9",
+            "folder"
           ],
           [
             "Insurance",
             "5 files",
-            "Nov 3"
+            "Nov 3",
+            "folder"
           ],
           [
             "Piano scores",
             "22 files",
-            "Oct 28"
+            "Oct 28",
+            "folder"
           ],
           [
             "Bike repairs",
             "Edited by you",
-            "Oct 21"
+            "Oct 21",
+            "article"
           ],
           [
             "Letters",
             "9 files",
-            "Oct 14"
+            "Oct 14",
+            "folder"
           ]
         ],
         "shared": [
           [
             "Photos from the lake",
             "From Sam Holt",
-            "New"
+            "New",
+            "photoLibrary"
           ],
           [
             "Meeting notes",
             "From Dana Kim",
-            "New"
+            "New",
+            "article"
           ],
           [
             "Team calendar",
             "From Omar Said",
-            "Nov 20"
+            "Nov 20",
+            "calendarToday"
           ],
           [
             "Hiking routes",
             "From Mia Torres",
-            "Nov 17"
+            "Nov 17",
+            "explore"
           ],
           [
             "Choir recordings",
             "From Jordan Reyes",
-            "Nov 11"
+            "Nov 11",
+            "musicNote"
           ],
           [
             "Moving checklist",
             "From Felix Braun",
-            "Nov 2"
+            "Nov 2",
+            "checkBox"
           ],
           [
             "Book club notes",
             "From Grace Kim",
-            "Oct 26"
+            "Oct 26",
+            "article"
           ]
         ],
         "recent": [
           [
             "Garden plan",
             "Opened today",
-            "9:24"
+            "9:24",
+            "article"
           ],
           [
             "Travel notes",
             "Opened yesterday",
-            "18:02"
+            "18:02",
+            "article"
           ],
           [
             "Recipes",
             "Opened yesterday",
-            "12:40"
+            "12:40",
+            "folder"
           ],
           [
             "Budget 2027",
             "Opened Thursday",
-            "16:15"
+            "16:15",
+            "barChart"
           ],
           [
             "Choir recordings",
             "Opened Tuesday",
-            "20:31"
+            "20:31",
+            "musicNote"
           ],
           [
             "Reading list",
             "Opened Monday",
-            "8:12"
+            "8:12",
+            "article"
           ],
           [
             "Hiking routes",
             "Opened last week",
-            "Nov 20"
+            "Nov 20",
+            "explore"
           ]
         ],
         "starred": [
           [
             "Garden plan",
             "Edited by you",
-            "9:24"
+            "9:24",
+            "article"
           ],
           [
             "Recipes",
             "14 files",
-            "Nov 15"
+            "Nov 15",
+            "folder"
           ],
           [
             "Hiking routes",
             "From Mia Torres",
-            "Nov 17"
+            "Nov 17",
+            "explore"
           ],
           [
             "Insurance",
             "5 files",
-            "Nov 3"
+            "Nov 3",
+            "folder"
           ]
         ],
         "bin": [
           [
             "Old draft",
-            "Deleted in 12 days"
+            "Deleted in 12 days",
+            "",
+            "article"
           ],
           [
             "Packing list, summer",
-            "Deleted in 19 days"
+            "Deleted in 19 days",
+            "",
+            "checkBox"
           ],
           [
             "Untitled",
-            "Deleted in 26 days"
+            "Deleted in 26 days",
+            "",
+            "article"
           ]
         ]
       }
@@ -276,216 +310,226 @@
         }
       ],
       "lists": {
-        "inbox": [
-          [
-            "Ali Connors",
-            "Brunch this weekend?",
-            "10:12"
-          ],
-          [
-            "Sandra Adams",
-            "Summer barbecue",
-            "9:41"
-          ],
-          [
-            "Trevor Hansen",
-            "The train tickets",
-            "Thu"
-          ],
-          [
-            "Britta Holt",
-            "Birthday gift",
-            "Wed"
-          ],
-          [
-            "Lee Chen",
-            "Recipe to try",
-            "Mon"
-          ],
-          [
-            "Mia Torres",
-            "Holiday photos",
-            "Sun"
-          ],
-          [
-            "Jordan Reyes",
-            "Choir on Thursday",
-            "Sat"
-          ],
-          [
-            "Priya Nair",
-            "Keys to the studio",
-            "Sat"
-          ],
-          [
-            "Sam Holt",
-            "The boat is booked",
-            "Fri"
-          ],
-          [
-            "Noah Berg",
-            "Chess, same time?",
-            "Dec 4"
-          ],
-          [
-            "Elena Rossi",
-            "Bread starter, day five",
-            "Dec 3"
-          ],
-          [
-            "Omar Haddad",
-            "Notes from the talk",
-            "Dec 2"
-          ],
-          [
-            "Grace Kim",
-            "A spare ticket",
-            "Dec 1"
-          ],
-          [
-            "Felix Braun",
-            "Moving day",
-            "Nov 29"
-          ],
-          [
-            "Lucia Marin",
-            "Garden plans",
-            "Nov 28"
-          ],
-          [
-            "Tom Baker",
-            "Lost umbrella",
-            "Nov 27"
+        "inbox": {
+          "people": [
+            [
+              "Ali Connors",
+              "Brunch this weekend?",
+              "10:12"
+            ],
+            [
+              "Sandra Adams",
+              "Summer barbecue",
+              "9:41"
+            ],
+            [
+              "Trevor Hansen",
+              "The train tickets",
+              "Thu"
+            ],
+            [
+              "Britta Holt",
+              "Birthday gift",
+              "Wed"
+            ],
+            [
+              "Lee Chen",
+              "Recipe to try",
+              "Mon"
+            ],
+            [
+              "Mia Torres",
+              "Holiday photos",
+              "Sun"
+            ],
+            [
+              "Jordan Reyes",
+              "Choir on Thursday",
+              "Sat"
+            ],
+            [
+              "Priya Nair",
+              "Keys to the studio",
+              "Sat"
+            ],
+            [
+              "Sam Holt",
+              "The boat is booked",
+              "Fri"
+            ],
+            [
+              "Noah Berg",
+              "Chess, same time?",
+              "Dec 4"
+            ],
+            [
+              "Elena Rossi",
+              "Bread starter, day five",
+              "Dec 3"
+            ],
+            [
+              "Omar Haddad",
+              "Notes from the talk",
+              "Dec 2"
+            ],
+            [
+              "Grace Kim",
+              "A spare ticket",
+              "Dec 1"
+            ],
+            [
+              "Felix Braun",
+              "Moving day",
+              "Nov 29"
+            ],
+            [
+              "Lucia Marin",
+              "Garden plans",
+              "Nov 28"
+            ],
+            [
+              "Tom Baker",
+              "Lost umbrella",
+              "Nov 27"
+            ]
           ]
-        ],
-        "outbox": [
-          [
-            "To Ali Connors",
-            "Re: Brunch this weekend?",
-            "Sending"
-          ],
-          [
-            "To the team",
-            "Notes from Friday",
-            "Sending"
-          ],
-          [
-            "To Grace Kim",
-            "Re: A spare ticket",
-            "Sending"
+        },
+        "outbox": {
+          "people": [
+            [
+              "To Ali Connors",
+              "Re: Brunch this weekend?",
+              "Sending"
+            ],
+            [
+              "To the team",
+              "Notes from Friday",
+              "Sending"
+            ],
+            [
+              "To Grace Kim",
+              "Re: A spare ticket",
+              "Sending"
+            ]
           ]
-        ],
-        "favorites": [
-          [
-            "Sandra Adams",
-            "Summer barbecue",
-            "9:41"
-          ],
-          [
-            "Mia Torres",
-            "Holiday photos",
-            "Oct 28"
-          ],
-          [
-            "Elena Rossi",
-            "Bread starter, day five",
-            "Dec 3"
-          ],
-          [
-            "Lucia Marin",
-            "Garden plans",
-            "Nov 28"
-          ],
-          [
-            "Priya Nair",
-            "Map of the studio",
-            "Nov 15"
-          ],
-          [
-            "Lee Chen",
-            "Dumplings, step by step",
-            "Nov 2"
-          ],
-          [
-            "Sam Holt",
-            "Lake cabin address",
-            "Sep 30"
+        },
+        "favorites": {
+          "people": [
+            [
+              "Sandra Adams",
+              "Summer barbecue",
+              "9:41"
+            ],
+            [
+              "Mia Torres",
+              "Holiday photos",
+              "Oct 28"
+            ],
+            [
+              "Elena Rossi",
+              "Bread starter, day five",
+              "Dec 3"
+            ],
+            [
+              "Lucia Marin",
+              "Garden plans",
+              "Nov 28"
+            ],
+            [
+              "Priya Nair",
+              "Map of the studio",
+              "Nov 15"
+            ],
+            [
+              "Lee Chen",
+              "Dumplings, step by step",
+              "Nov 2"
+            ],
+            [
+              "Sam Holt",
+              "Lake cabin address",
+              "Sep 30"
+            ]
           ]
-        ],
-        "trash": [
-          [
-            "Newsletter",
-            "This week in gardening",
-            "Tue"
-          ],
-          [
-            "Store",
-            "Your receipt",
-            "Oct 27"
-          ],
-          [
-            "Cinema",
-            "This week's programme",
-            "Oct 24"
-          ],
-          [
-            "Garden club",
-            "Bulbs to plant now",
-            "Oct 20"
-          ],
-          [
-            "Library",
-            "Your loan ends soon",
-            "Oct 16"
-          ],
-          [
-            "Shoe shop",
-            "A parcel is on its way",
-            "Oct 12"
+        },
+        "trash": {
+          "people": [
+            [
+              "Newsletter",
+              "This week in gardening",
+              "Tue"
+            ],
+            [
+              "Store",
+              "Your receipt",
+              "Oct 27"
+            ],
+            [
+              "Cinema",
+              "This week's programme",
+              "Oct 24"
+            ],
+            [
+              "Garden club",
+              "Bulbs to plant now",
+              "Oct 20"
+            ],
+            [
+              "Library",
+              "Your loan ends soon",
+              "Oct 16"
+            ],
+            [
+              "Shoe shop",
+              "A parcel is on its way",
+              "Oct 12"
+            ]
           ]
-        ],
-        "work": [
-          [
-            "Dana Kim",
-            "Quarterly plan",
-            "11:02"
-          ],
-          [
-            "Omar Said",
-            "Design review notes",
-            "Mon"
-          ],
-          [
-            "Elena Rossi",
-            "Slides for Tuesday",
-            "Mon"
-          ],
-          [
-            "Noah Berg",
-            "Travel expenses",
-            "Fri"
-          ],
-          [
-            "Priya Nair",
-            "Studio booking",
-            "Thu"
-          ],
-          [
-            "Tom Baker",
-            "Print proofs",
-            "Dec 9"
-          ],
-          [
-            "Lucia Marin",
-            "Interview schedule",
-            "Dec 8"
-          ],
-          [
-            "Felix Braun",
-            "New desk layout",
-            "Dec 4"
+        },
+        "work": {
+          "people": [
+            [
+              "Dana Kim",
+              "Quarterly plan",
+              "11:02"
+            ],
+            [
+              "Omar Said",
+              "Design review notes",
+              "Mon"
+            ],
+            [
+              "Elena Rossi",
+              "Slides for Tuesday",
+              "Mon"
+            ],
+            [
+              "Noah Berg",
+              "Travel expenses",
+              "Fri"
+            ],
+            [
+              "Priya Nair",
+              "Studio booking",
+              "Thu"
+            ],
+            [
+              "Tom Baker",
+              "Print proofs",
+              "Dec 9"
+            ],
+            [
+              "Lucia Marin",
+              "Interview schedule",
+              "Dec 8"
+            ],
+            [
+              "Felix Braun",
+              "New desk layout",
+              "Dec 4"
+            ]
           ]
-        ]
+        }
       }
     },
     "stage": {

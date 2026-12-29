@@ -32,106 +32,126 @@
           [
             "Geneva to Lisbon",
             "Fri 14 May, seat 12A",
-            "8:05"
+            "8:05",
+            "flight"
           ],
           [
             "Lisbon to Geneva",
             "Mon 17 May, seat 9C",
-            "19:40"
+            "19:40",
+            "flight"
           ],
           [
             "Cabin bag",
             "8 kg, both ways",
-            "Included"
+            "Included",
+            "luggage"
           ],
           [
             "Checked bag",
             "23 kg, both ways",
-            "€60"
+            "€60",
+            "luggage"
           ],
           [
             "Online check-in",
             "Opens Thu 13 May",
-            "8:05"
+            "8:05",
+            "smartphone"
           ],
           [
             "Airport train",
             "Red line to Saldanha",
-            "25 min"
+            "25 min",
+            "nearMe"
           ],
           [
             "Change or cancel",
             "Until Wed 12 May",
-            "€35"
+            "€35",
+            "calendarToday"
           ]
         ],
         "stays": [
           [
             "Casa do Rio",
             "Alfama, three nights",
-            "€420"
+            "€420",
+            "hotel"
           ],
           [
             "Late check-out",
             "Monday until 14:00",
-            "Free"
+            "Free",
+            "schedule"
           ],
           [
             "Breakfast",
             "On the terrace, from 8:00",
-            "Included"
+            "Included",
+            "restaurant"
           ],
           [
             "Check-in",
             "Friday from 15:00",
-            "Code"
+            "Code",
+            "home"
           ],
           [
             "City tax",
             "Paid at the desk",
-            "€12"
+            "€12",
+            "payments"
           ],
           [
             "Luggage room",
             "Open day and night",
-            "Free"
+            "Free",
+            "luggage"
           ]
         ],
         "places": [
           [
             "Tile museum",
             "Saturday morning",
-            "10:00"
+            "10:00",
+            508
           ],
           [
             "Tram 28",
             "From Martim Moniz",
-            "14:30"
+            "14:30",
+            670
           ],
           [
             "Ristorante Lumen",
             "Dinner for two",
-            "20:00"
+            "20:00",
+            835
           ],
           [
             "Castle walk",
             "Before the heat",
-            "Sunday"
+            "Sunday",
+            1040
           ],
           [
             "Alfama market",
             "Tuesday and Saturday",
-            "9:00"
+            "9:00",
+            1080
           ],
           [
             "Pastry class",
             "Belém, two hours",
-            "15:00"
+            "15:00",
+            999
           ],
           [
             "River ferry",
             "To Cacilhas",
-            "18:10"
+            "18:10",
+            271
           ]
         ]
       }
@@ -144,7 +164,8 @@
       "still": true,
       "cameras": {
         "phone": {
-          "zoom": 0.8,
+          "zoom": 0.9,
+          "margin": 40,
           "at": [
             0.5,
             0
@@ -183,218 +204,252 @@
         }
       ],
       "lists": {
-        "albums": [
-          [
-            "Glasshouse",
-            "The Lindens",
-            "2024"
-          ],
-          [
-            "Open water",
-            "Ada Vale",
-            "2025"
-          ],
-          [
-            "Mirror lake",
-            "Waterhouse",
-            "2026"
-          ],
-          [
-            "Northern line",
-            "Ada Vale",
-            "2023"
-          ],
-          [
-            "Slow tide",
-            "Marlow",
-            "2025"
-          ],
-          [
-            "Paper streets",
-            "The Lindens",
-            "2022"
-          ],
-          [
-            "Quiet hours",
-            "Waterhouse",
-            "2024"
-          ],
-          [
-            "Field notes",
-            "Ada Vale",
-            "2021"
-          ],
-          [
-            "Late trains",
-            "Marlow",
-            "2023"
-          ],
-          [
-            "Winter garden",
-            "Waterhouse",
-            "2020"
-          ],
-          [
-            "Two rooms",
-            "The Lindens",
-            "2026"
-          ],
-          [
-            "Low light",
-            "Marlow",
-            "2021"
-          ],
-          [
-            "Homeward",
-            "Ada Vale",
-            "2019"
-          ],
-          [
-            "Salt and pine",
-            "Waterhouse",
-            "2018"
-          ],
-          [
-            "Long summer",
-            "The Lindens",
-            "2020"
+        "albums": {
+          "cards": [
+            [
+              "Glasshouse",
+              "The Lindens",
+              "2024",
+              530
+            ],
+            [
+              "Open water",
+              "Ada Vale",
+              "2025",
+              1011
+            ],
+            [
+              "Mirror lake",
+              "Waterhouse",
+              "2026",
+              1015
+            ],
+            [
+              "Northern line",
+              "Ada Vale",
+              "2023",
+              1016
+            ],
+            [
+              "Slow tide",
+              "Marlow",
+              "2025",
+              1043
+            ],
+            [
+              "Paper streets",
+              "The Lindens",
+              "2022",
+              1059
+            ],
+            [
+              "Quiet hours",
+              "Waterhouse",
+              "2024",
+              1051
+            ],
+            [
+              "Field notes",
+              "Ada Vale",
+              "2021",
+              1039
+            ],
+            [
+              "Late trains",
+              "Marlow",
+              "2023",
+              1026
+            ],
+            [
+              "Winter garden",
+              "Waterhouse",
+              "2020",
+              1036
+            ],
+            [
+              "Two rooms",
+              "The Lindens",
+              "2026",
+              78
+            ],
+            [
+              "Low light",
+              "Marlow",
+              "2021",
+              1018
+            ],
+            [
+              "Homeward",
+              "Ada Vale",
+              "2019",
+              191
+            ],
+            [
+              "Salt and pine",
+              "Waterhouse",
+              "2018",
+              10
+            ],
+            [
+              "Long summer",
+              "The Lindens",
+              "2020",
+              824
+            ]
           ]
-        ],
+        },
         "songs": [
           [
             "Honeydew",
-            "Waterhouse",
-            "3:25"
+            "Waterhouse · Mirror lake",
+            "3:25",
+            1015
           ],
           [
             "Paper boats",
-            "The Lindens",
-            "3:58"
+            "The Lindens · Glasshouse",
+            "3:58",
+            530
           ],
           [
             "Slow river",
-            "Ada Vale",
-            "5:01"
+            "Ada Vale · Open water",
+            "5:01",
+            1011
           ],
           [
             "Small hours",
-            "Waterhouse",
-            "3:39"
+            "Waterhouse · Mirror lake",
+            "3:39",
+            1015
           ],
           [
             "Open window",
-            "The Lindens",
-            "4:12"
+            "The Lindens · Paper streets",
+            "4:12",
+            1059
           ],
           [
             "Northbound",
-            "Ada Vale",
-            "3:46"
+            "Ada Vale · Northern line",
+            "3:46",
+            1016
           ],
           [
             "Glass garden",
-            "Marlow",
-            "4:33"
+            "Marlow · Slow tide",
+            "4:33",
+            1043
           ],
           [
             "First train",
-            "The Lindens",
-            "2:58"
+            "The Lindens · Paper streets",
+            "2:58",
+            1059
           ],
           [
             "Salt air",
-            "Marlow",
-            "3:31"
+            "Marlow · Slow tide",
+            "3:31",
+            1043
           ],
           [
             "Lanterns",
-            "Waterhouse",
-            "4:05"
+            "Waterhouse · Winter garden",
+            "4:05",
+            1036
           ],
           [
             "Half awake",
-            "Ada Vale",
-            "3:17"
+            "Ada Vale · Field notes",
+            "3:17",
+            1039
           ],
           [
             "Long way down",
-            "Marlow",
-            "5:22"
+            "Marlow · Low light",
+            "5:22",
+            1018
           ],
           [
             "Small maps",
-            "Waterhouse",
-            "3:52"
+            "Waterhouse · Mirror lake",
+            "3:52",
+            1015
           ],
           [
             "Harbour lights",
-            "The Lindens",
-            "4:44"
+            "The Lindens · Glasshouse",
+            "4:44",
+            530
           ],
           [
             "Winter coat",
-            "Ada Vale",
-            "3:09"
+            "Ada Vale · Northern line",
+            "3:09",
+            1016
           ]
         ],
-        "artists": [
-          [
-            "Ada Vale",
-            "4 albums"
-          ],
-          [
-            "The Lindens",
-            "3 albums"
-          ],
-          [
-            "Waterhouse",
-            "5 albums"
-          ],
-          [
-            "Harbour lights",
-            "2 albums"
-          ],
-          [
-            "Marlow",
-            "4 albums"
-          ],
-          [
-            "Nora Quill",
-            "1 album"
-          ],
-          [
-            "The Night Post",
-            "3 albums"
-          ],
-          [
-            "Isle of Pines",
-            "2 albums"
-          ],
-          [
-            "Juniper Road",
-            "6 albums"
-          ],
-          [
-            "Otto Lang",
-            "2 albums"
-          ],
-          [
-            "Paper Moon Trio",
-            "1 album"
-          ],
-          [
-            "Sol Arden",
-            "3 albums"
-          ],
-          [
-            "Tall Ships",
-            "5 albums"
-          ],
-          [
-            "Vera Lund",
-            "2 albums"
+        "artists": {
+          "people": [
+            [
+              "Ada Vale",
+              "4 albums"
+            ],
+            [
+              "The Lindens",
+              "3 albums"
+            ],
+            [
+              "Waterhouse",
+              "5 albums"
+            ],
+            [
+              "Harbour lights",
+              "2 albums"
+            ],
+            [
+              "Marlow",
+              "4 albums"
+            ],
+            [
+              "Nora Quill",
+              "1 album"
+            ],
+            [
+              "The Night Post",
+              "3 albums"
+            ],
+            [
+              "Isle of Pines",
+              "2 albums"
+            ],
+            [
+              "Juniper Road",
+              "6 albums"
+            ],
+            [
+              "Otto Lang",
+              "2 albums"
+            ],
+            [
+              "Paper Moon Trio",
+              "1 album"
+            ],
+            [
+              "Sol Arden",
+              "3 albums"
+            ],
+            [
+              "Tall Ships",
+              "5 albums"
+            ],
+            [
+              "Vera Lund",
+              "2 albums"
+            ]
           ]
-        ]
+        }
       }
     },
     "stage": {
@@ -403,18 +458,18 @@
         "tablet"
       ],
       "device": "phone",
-      "height": 420,
+      "height": 500,
       "cameras": {
         "phone": {
-          "zoom": 0.7,
-          "margin": 44,
+          "zoom": 1,
+          "margin": 20,
           "at": [
             0.5,
             0
           ],
           "on": [
             0.5,
-            0.08
+            0.064
           ]
         },
         "tablet": {

@@ -24,10 +24,10 @@ const table = (name: string, about: string, photo: number): Spot => {
 const DESTINATIONS: readonly Destination[] = [
   { value: 'dining', title: 'Dining', within: 'Within a 15 min walk · €–€€€', icon: 'restaurant', choices: [
     { value: 'restaurants', text: 'Restaurants', icon: 'restaurant', spots: [
-      table('Trattoria Tigli', 'Fresh from the market', 488), table('Ristorante Lumen', 'Pasta made by hand', 835), table('Pizzeria Nove', 'Nine pizzas and one oven', 42),
+      table('Trattoria Tigli', 'Fresh from the market', 488), table('Ristorante Lumen', 'Pasta made by hand', 835), table('Pizzeria Nove', 'Nine pizzas and one oven', 163),
       table('Forno Aurora', 'Warm focaccia at eleven', 999), table('Osteria Ponte', 'The catch of the day', 326), table('La Vecchia Torre', 'Wood fire, old tower', 292)] },
     { value: 'bars', text: 'Bars', icon: 'localBar', spots: [
-      ['Enoteca Vite', [604, 236], '4.8 ★ · Wine bar · €€', 'Forty wines by the glass', 75], ['Il Cortile', [250, 700], '4.5 ★ · Cocktails · €€', 'Tables in a courtyard', 163],
+      ['Enoteca Vite', [604, 236], '4.8 ★ · Wine bar · €€', 'Forty wines by the glass', 75], ['Il Cortile', [250, 700], '4.5 ★ · Cocktails · €€', 'Tables in a courtyard', 42],
       ['Goccia', [462, 250], '4.7 ★ · Coffee · €', 'And vermouth from six', 1060], ['Cantina Blu', [520, 430], '4.4 ★ · Live music · €€', 'A band most nights', 453],
       ['Bar Mezzo', [660, 470], '4.3 ★ · Aperitivo · €', 'One long table outside', 882]] }] },
   { value: 'sights', title: 'Sights', within: 'Within a 15 min walk', icon: 'accountBalance', choices: [

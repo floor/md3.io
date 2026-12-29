@@ -375,6 +375,15 @@
 .property-saved__grid[hidden] { display: none; }
 .property-saved__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); align-content: start; gap: 4px; padding: 4px; }
 .property-saved__grid img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 4px; }
+/* An app's destinations (src/server/place-screens.ts): album cards, and photos day by day. */
+.property-covers { display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); align-content: start; gap: 8px; padding: 8px 16px 16px; }
+.property-covers m-card { display: block; width: 100%; }
+.property-covers m-card img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+.property-covers--featured m-card:first-child { grid-column: 1 / -1; }
+.property-covers--featured m-card:first-child img { aspect-ratio: 3; }
+.property-days { padding-bottom: 16px; }
+.property-days__day, .md .property-days__day { margin: 0; padding: 12px 16px 8px; font-size: 14px; font-weight: 500; line-height: 20px; color: var(--mtrl-sys-color-on-surface); }
+.property-days .property-saved__grid { padding-block: 0; }
 .property-mail__message { max-width: 640px; padding-bottom: 8px; }
 .property-mail__message p, .property-note__text p { margin: 0; padding: 8px 16px; font-size: 16px; line-height: 24px; color: var(--mtrl-sys-color-on-surface); }
 .property-mail__message .property-mail__subject { padding-block: 4px 8px; font-size: 24px; line-height: 32px; }
@@ -420,11 +429,6 @@
 .property-app [data-for][hidden] { display: none; }
 /* An app without a device around it. */
 .playground > .property-app { width: 400px; max-width: 100%; height: 320px; border-radius: 16px; }
-/* Short enough to stand at its size in At a glance, as tall as its points. */
-.property-app__lists { flex: 1; min-width: 0; min-height: 0; overflow-y: auto; scrollbar-width: none; }
-.property-app__lists > m-list { display: block; }
-.property-app--side, .property-app--tabs { display: flex; }
-.property-app--tabs { flex-direction: column; }
 /* A carousel under its app's bar (carouselScreen): as wide as the pane, its height the screen's setting, on the element. */
 .property-app--carousel m-carousel { display: block; max-width: 100%; }
 .property-app--no-bar > m-scaffold [slot="main"] { padding-top: 16px; }
@@ -459,9 +463,6 @@
   translate: clamp(100cqw - 100%, 50cqw - var(--at-x), 0px) clamp(100cqh - 100%, 50cqh - var(--at-y), 0px);
 }
 .property-travel .property-town__credit { bottom: 8px; }
-.property-app--tabs > m-app-bar { position: relative; display: block; flex: none; height: 64px; }
-.property-app--tabs > m-tabs { flex: none; }
-.property-app--side > :is(m-navigation-rail, m-navigation-drawer) { flex: none; height: 100%; }
 /* A playground's rail is its own size, as its lists (the overview's card shrinks its rail). */
 .catalog-visual--navigation-rail.playground m-navigation-rail { zoom: 1; height: 100%; }
 /* Its drawers show all their destinations. */
@@ -475,9 +476,6 @@
 .property-app--barred [slot="main"], .property-app__scroller { height: 100%; }
 .property-app__scroller { box-sizing: border-box; overflow-y: auto; padding: 8px 16px 24px; }
 .device-stage__display:has(.property-app--barred.is-scrolled), .device-stage__display:has(.property-app--barred.is-scrolled) > .device-stage__bar { background: var(--mtrl-sys-color-surface-container); }
-.property-app--bar { display: flex; flex-direction: column; }
-.property-app--bar > m-list { flex: 1; min-height: 0; overflow: hidden; }
-.property-app--bar > m-navigation-bar { flex: none; }
 .property-app { position: relative; height: 100%; overflow: hidden; background: var(--mtrl-sys-color-surface); }
 /* The apps under a FAB (src/server/fab-screens.ts): the button over the app, 16dp from its edges, and room for it under
    what scrolls. */

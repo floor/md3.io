@@ -27,10 +27,10 @@ const bookingApp = (indicator: string) => app('booking', appScreen({ top: appBar
   + state('off', title('No table yet') + line('Ristorante Lumen, four people') + button('Find a table', 'start', 'filled'))
   + '</div>' }));
 
-const TABLES = [['Ristorante Lumen', 'Italian, 400 m', '19:30'], ['The Old Mill', 'Grill, 1.2 km', '20:00'], ['Chez Mado', 'French, 650 m', 'Full'], ['Kaze', 'Japanese, 900 m', '19:15'], ['Green Fork', 'Vegetarian, 300 m', '20:45'], ['Taverna Eleni', 'Greek, 1.5 km', '19:00'], ['Casa Pilar', 'Tapas, 750 m', 'Full'], ['The Pantry', 'Bistro, 1 km', '20:15'], ['Saffron', 'Indian, 1.1 km', '19:45'], ['Harbour House', 'Seafood, 2 km', '21:00']] as const;
+const TABLES = [['Ristorante Lumen', 'Italian, 400 m', '19:30', 835], ['The Old Mill', 'Grill, 1.2 km', '20:00', 292], ['Chez Mado', 'French, 650 m', 'Full', 999], ['Kaze', 'Japanese, 900 m', '19:15', 326], ['Green Fork', 'Vegetarian, 300 m', '20:45', 627], ['Taverna Eleni', 'Greek, 1.5 km', '19:00', 49], ['Casa Pilar', 'Tapas, 750 m', 'Full', 488], ['The Pantry', 'Bistro, 1 km', '20:15', 42], ['Saffron', 'Indian, 1.1 km', '19:45', 312], ['Harbour House', 'Seafood, 2 km', '21:00', 1050]] as const;
 /** Tables tonight, read again from the app bar: the indicator over the list, on its container. */
 const tablesApp = (indicator: string) => app('tables', appScreen({ top: appBar('Tables tonight', undefined, [refresh]),
-  main: m('list', { 'aria-label': 'Tables tonight', selection: 'none' }, TABLES.map(([headline, text, time]) => m('list-item', { value: headline, headline, 'supporting-text': text, 'trailing-text': time })).join('')) }),
+  main: m('list', { 'aria-label': 'Tables tonight', selection: 'none' }, TABLES.map(([headline, text, time, id]) => m('list-item', { value: headline, headline, 'supporting-text': text, 'trailing-text': time, 'leading-image': `https://picsum.photos/id/${id}/112/112` })).join('')) }),
 state('wait', indicator, true, ' class="property-wait__over"'));
 
 /** The recipes that fill the screen; the rest come where the indicator is, once the list's end is reached. */
