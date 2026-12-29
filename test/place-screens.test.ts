@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { placeContent, type Place } from '../src/server/place-screens';
+import { albumPage, placeContent, type Place } from '../src/server/place-screens';
 
 const overview = (slug: string) => JSON.parse(readFileSync(resolve(import.meta.dir, `../data/overview/${slug}.json`), 'utf8'));
 
@@ -30,4 +30,17 @@ test('the navigation pages show no bare rows of text where an app has photos, fa
       expect(place.filter(row => row[3] === undefined).map(row => `${slug} ${part} ${name}: ${row[0]}`)).toEqual([]);
     }
   }
+});
+
+test('each album of the tabs page opens on its own songs, and the songs tab lists the same', () => {
+  const lists = overview('tabs').glance.content.lists as { albums: { cards: string[][]; songs: Record<string, [string, string][]> }; songs: string[][] };
+  const { data, page } = albumPage(Object.values(lists) as unknown as Place[]);
+  const albums = JSON.parse(data.slice(' data-library="'.length, -1).replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&amp;', '&')) as { title: string; songs: [string, string][] }[];
+  expect(albums.map(({ title }) => title)).toEqual(lists.albums.cards.map(([title]) => title!));
+  expect(albums.filter(({ songs }) => !songs?.length)).toEqual([]);
+  for (const [song, about, length] of lists.songs) expect(lists.albums.songs[about!.split(' · ')[1]!]).toContainEqual([song!, length!]);
+  expect(page).toContain('data-album-page hidden');
+  // Without songs, cards are only seen: none says it can be pressed.
+  expect(albumPage([{ cards: [['Focus', '40 songs', '', 1021]] }])).toEqual({ data: '', page: '' });
+  expect(placeContent('home', 'Home', { cards: [['Focus', '40 songs', '', 1021]] }, false)).not.toContain('clickable');
 });

@@ -36,7 +36,7 @@ import { albumsApp, callApp, inviteApp, listenApp, requestApp } from './action-s
 import { deliveryApp, displayApp, recipeApp, bowlApp, switchesApp } from './control-screens';
 import { TEXT_APPS } from './text-screens';
 import { appBar as smallBar, appScreen, inSlot } from './app-screen';
-import { placeContent, type Place } from './place-screens';
+import { albumPage, placeContent, type Place } from './place-screens';
 import { MODELS, modelFor } from '../shared/device-stage';
 import { newsApp } from './badge-screens';
 import { badgedApp, type Chat } from './chat-screens';
@@ -575,8 +575,9 @@ showAll.on('click', () => {
     const shown = Object.entries(lists).map(([name, place], at) => placeContent(name, names[name] ?? name, place, at > 0)).join('');
     // Material's scaffold holds the screen (the owner, 2026-11-30: for small pieces of UI too), drawn on the server: a bar
     // at its bottom, a rail or a drawer along its leading side, or tabs under its app bar.
+    const album = albumPage(Object.values(lists));
     const top = title ? smallBar(title, frame === 'tabs' ? ['arrowBack', 'Back'] : undefined, [['search', 'Search']]) : '';
-    return { config, markup: `<div class="property-app property-app--scaffold" data-places>${appScreen({ top: frame === 'tabs' ? top + inSlot('top', markup) : top, main: shown, ...(frame === 'bar' ? { bottom: markup } : frame === 'side' ? { leading: markup } : {}) })}</div>` };
+    return { config, markup: `<div class="property-app property-app--scaffold" data-places${album.data}>${appScreen({ top: frame === 'tabs' ? top + inSlot('top', markup) : top, main: shown, ...(frame === 'bar' ? { bottom: markup } : frame === 'side' ? { leading: markup } : {}) })}${album.page}</div>` };
   },
   // A music app's downloads, as M3's segmented button figure: a title, the choice of what to show, and the list.
   // The travel app on its map (travel-screens.ts).
@@ -1263,7 +1264,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Primary, for a page\'s main destinations; secondary, within a section.</li>'
       + '<li>A label, an icon, or both: with both, the icon sits above the label and the row is 64dp tall.</li>'
       + '<li>A badge on any tab: a count or a short text, four characters at most.</li></ul>',
-    caption: 'A music library in three tabs: album covers, songs and artists.', kind: 'tabs',
+    caption: 'A music library in three tabs: albums, songs and artists. Press an album to open it.', kind: 'tabs',
   },
   toolbar: {
     points: '<ul><li>The actions of the current page, together in one bar.</li>'

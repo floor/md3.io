@@ -296,7 +296,279 @@
               "2020",
               824
             ]
-          ]
+          ],
+          "songs": {
+            "Glasshouse": [
+              [
+                "Paper boats",
+                "3:58"
+              ],
+              [
+                "Harbour lights",
+                "4:44"
+              ],
+              [
+                "Greenhouse",
+                "3:12"
+              ],
+              [
+                "Condensation",
+                "2:51"
+              ]
+            ],
+            "Open water": [
+              [
+                "Slow river",
+                "5:01"
+              ],
+              [
+                "High tide",
+                "4:20"
+              ],
+              [
+                "Oars",
+                "3:06"
+              ],
+              [
+                "Far shore",
+                "4:38"
+              ]
+            ],
+            "Mirror lake": [
+              [
+                "Honeydew",
+                "3:25"
+              ],
+              [
+                "Small hours",
+                "3:39"
+              ],
+              [
+                "Small maps",
+                "3:52"
+              ],
+              [
+                "Still",
+                "2:47"
+              ]
+            ],
+            "Northern line": [
+              [
+                "Northbound",
+                "3:46"
+              ],
+              [
+                "Winter coat",
+                "3:09"
+              ],
+              [
+                "Last platform",
+                "4:15"
+              ],
+              [
+                "Snow on the wires",
+                "3:33"
+              ]
+            ],
+            "Slow tide": [
+              [
+                "Glass garden",
+                "4:33"
+              ],
+              [
+                "Salt air",
+                "3:31"
+              ],
+              [
+                "Undertow",
+                "5:08"
+              ],
+              [
+                "Low water",
+                "3:20"
+              ]
+            ],
+            "Paper streets": [
+              [
+                "Open window",
+                "4:12"
+              ],
+              [
+                "First train",
+                "2:58"
+              ],
+              [
+                "Folded corners",
+                "3:27"
+              ],
+              [
+                "Night bakery",
+                "3:44"
+              ]
+            ],
+            "Quiet hours": [
+              [
+                "Lamplight",
+                "3:18"
+              ],
+              [
+                "Soft shoes",
+                "2:56"
+              ],
+              [
+                "The long hall",
+                "4:26"
+              ],
+              [
+                "Before six",
+                "3:02"
+              ]
+            ],
+            "Field notes": [
+              [
+                "Half awake",
+                "3:17"
+              ],
+              [
+                "Letters home",
+                "4:01"
+              ],
+              [
+                "Blue ink",
+                "2:49"
+              ],
+              [
+                "Moss",
+                "3:36"
+              ]
+            ],
+            "Late trains": [
+              [
+                "Platform nine",
+                "3:41"
+              ],
+              [
+                "Timetable",
+                "3:05"
+              ],
+              [
+                "Window seat",
+                "4:18"
+              ],
+              [
+                "Terminus",
+                "5:12"
+              ]
+            ],
+            "Winter garden": [
+              [
+                "Lanterns",
+                "4:05"
+              ],
+              [
+                "Late bloom",
+                "3:48"
+              ],
+              [
+                "Frost",
+                "2:38"
+              ],
+              [
+                "Evergreen",
+                "3:59"
+              ]
+            ],
+            "Two rooms": [
+              [
+                "The door between",
+                "3:23"
+              ],
+              [
+                "Wallpaper",
+                "2:54"
+              ],
+              [
+                "Kitchen light",
+                "3:37"
+              ],
+              [
+                "Moving boxes",
+                "4:09"
+              ]
+            ],
+            "Low light": [
+              [
+                "Long way down",
+                "5:22"
+              ],
+              [
+                "Quiet engine",
+                "3:55"
+              ],
+              [
+                "Embers",
+                "3:14"
+              ],
+              [
+                "Dusk",
+                "4:31"
+              ]
+            ],
+            "Homeward": [
+              [
+                "Long curve",
+                "4:03"
+              ],
+              [
+                "Letterbox",
+                "2:59"
+              ],
+              [
+                "Porch light",
+                "3:28"
+              ],
+              [
+                "Stay for tea",
+                "3:50"
+              ]
+            ],
+            "Salt and pine": [
+              [
+                "Resin",
+                "3:11"
+              ],
+              [
+                "Cove",
+                "4:22"
+              ],
+              [
+                "Dry stone",
+                "3:34"
+              ],
+              [
+                "Gulls",
+                "2:45"
+              ]
+            ],
+            "Long summer": [
+              [
+                "Pineapple",
+                "3:00"
+              ],
+              [
+                "Open doors",
+                "3:42"
+              ],
+              [
+                "August",
+                "4:17"
+              ],
+              [
+                "Last ferry",
+                "3:56"
+              ]
+            ]
+          }
         },
         "songs": [
           [
@@ -398,55 +670,55 @@
             ],
             [
               "The Lindens",
-              "3 albums"
-            ],
-            [
-              "Waterhouse",
-              "5 albums"
-            ],
-            [
-              "Harbour lights",
-              "2 albums"
-            ],
-            [
-              "Marlow",
               "4 albums"
             ],
             [
+              "Waterhouse",
+              "4 albums"
+            ],
+            [
+              "Harbour lights",
+              "2 songs"
+            ],
+            [
+              "Marlow",
+              "3 albums"
+            ],
+            [
               "Nora Quill",
-              "1 album"
+              "1 song"
             ],
             [
               "The Night Post",
-              "3 albums"
+              "3 songs"
             ],
             [
               "Isle of Pines",
-              "2 albums"
+              "2 songs"
             ],
             [
               "Juniper Road",
-              "6 albums"
+              "6 songs"
             ],
             [
               "Otto Lang",
-              "2 albums"
+              "2 songs"
             ],
             [
               "Paper Moon Trio",
-              "1 album"
+              "1 song"
             ],
             [
               "Sol Arden",
-              "3 albums"
+              "3 songs"
             ],
             [
               "Tall Ships",
-              "5 albums"
+              "5 songs"
             ],
             [
               "Vera Lund",
-              "2 albums"
+              "2 songs"
             ]
           ]
         }
