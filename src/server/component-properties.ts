@@ -1180,7 +1180,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
   // https://m3.material.io/components/segmented-buttons/overview and /guidelines (read 2026-12-03); its note:
   // "Segmented buttons are no longer recommended in the Material 3 expressive update".
   'segmented-button': {
-    advice: '<strong>Deprecated.</strong> M3 Expressive no longer recommends segmented buttons, and material 3.17 deprecates them: use the <a class="text-link" href="/components/button-group/">connected button group</a>, which does most of the same with the expressive look. <a class="text-link" href="https://m3.material.io/components/segmented-buttons/overview">M3\'s note</a>',
+    endNote: '<strong>Deprecated.</strong> M3 Expressive no longer recommends segmented buttons, and material 3.17 deprecates them: use the <a class="text-link" href="/components/button-group/">connected button group</a>, which does most of the same with the expressive look. <a class="text-link" href="https://m3.material.io/components/segmented-buttons/overview">M3\'s note</a>',
     points: '<ul><li>Two to five options side by side, to choose an option, switch views or sort.</li>'
       + '<li>Single-select keeps one chosen; multi-select allows any number, none included.</li>'
       + '<li>Text, or an icon beside it; a check mark shows what is selected.</li></ul>',

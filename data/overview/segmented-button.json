@@ -169,7 +169,7 @@
         "desktop"
       ],
       "device": "desktop",
-      "height": 440,
+      "height": 340,
       "address": "travelr.example",
       "cameras": {
         "phone": {

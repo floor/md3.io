@@ -58,7 +58,7 @@
   /* The list's tasks, large enough to check. */
   .property-note__body:has(> .property-note__figure > .playground-group [data-tasks]) { grid-auto-rows: minmax(440px, auto); }
   /* The segmented button's travel app: its choice, and a few of the places it leaves. */
-  .property-note__body:has(> .property-note__figure > .playground-group [data-travel-app]) { grid-auto-rows: minmax(440px, auto); }
+  .property-note__body:has(> .property-note__figure > .playground-group [data-travel-app]) { grid-auto-rows: minmax(340px, auto); }
   .property-note__figure:has(> .playground-group) > figcaption { position: absolute; top: 100%; inset-inline-start: 0; inset-inline-end: 0; }
 }
 /* At a glance's tile, drawn on the block from the theme's tokens, so it follows the block's own mode. */
@@ -226,7 +226,7 @@
 .catalog-visual.property-note__stage:has(.property-phone--bleed) { height: 360px; }
 /* A note before At a glance, such as a component M3 no longer recommends. */
 .property-advice { margin: 0 0 8px; padding: 16px 20px; border-radius: 12px; background: var(--mtrl-sys-color-secondary-container); color: var(--mtrl-sys-color-on-secondary-container); }
-.property-advice a { font-size: inherit; }
+.property-advice a, p[role="note"] > .text-link { font-size: inherit; }
 /* Unread messages: the sender and subject in bold, a dot by the time. */
 .property-phone__list li.is-unread strong { font-weight: 600; }
 .property-phone__list li.is-unread > span:first-child > span { color: var(--mtrl-sys-color-on-surface); font-weight: 500; }
