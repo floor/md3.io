@@ -136,7 +136,7 @@ export function authoredHtml(markup: string, note = '', page?: ScenePage): strin
   };
   const inline = (node: Node): string => typeof node === 'string' ? node.trim() : `${open(node)}${node.children.map((child, index) => typeof child === 'string' ? phrase(child, index, node.children) : inline(child)).join('')}${VOID.has(node.tag) ? '' : `</${node.tag}>`}`;
   // An element holding only text and inline tags (a paragraph, a heading) stays on one line.
-  const INLINE = new Set(['span', 'strong', 'em', 'b', 'i', 'small', 'a', 'code', 'br', 'abbr', 'time']);
+  const INLINE = new Set(['span', 'strong', 'em', 'b', 'i', 'small', 'a', 'code', 'br', 'abbr', 'time', 'u', 's', 'mark', 'kbd', 'sub', 'sup']);
   const flat = (element: Element): boolean => element.children.every(child => typeof child === 'string' || (INLINE.has(child.tag) && flat(child)));
   const print = (node: Node, depth: number): string[] => {
     const pad = '  '.repeat(depth);

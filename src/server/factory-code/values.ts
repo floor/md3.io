@@ -16,7 +16,7 @@ export const code = (text: string, list = false): Code => ({ kind: 'code', code:
 export const isList = (value: Value) => isCode(value) && !!value.list;
 export const call = (factory: string, options: Options, element = true): Call => ({ kind: 'call', factory, options, element });
 const VOID = new Set(['br', 'hr', 'img', 'input']);
-const INLINE = new Set(['span', 'strong', 'em', 'b', 'i', 'small', 'a', 'code', 'br', 'abbr', 'time']);
+const INLINE = new Set(['span', 'strong', 'em', 'b', 'i', 'small', 'a', 'code', 'br', 'abbr', 'time', 'u', 's', 'mark', 'kbd', 'sub', 'sup']);
 const WIDTH = 120;
 
 type Kind = Exclude<Value, string | number | boolean | Value[]>;

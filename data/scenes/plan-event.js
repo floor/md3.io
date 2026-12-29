@@ -7,7 +7,8 @@ function planEvent(app, signal) {
 
   const title = app.querySelector('[data-event-title]'), place = app.querySelector('[data-event-place]');
   // A button's text itself is changed: one whose text is replaced while it is pressed is not clicked.
-  const row = app.querySelector('[data-event-new]'), save = app.querySelector('[data-save]').firstChild;
+  const row = app.querySelector('[data-event-new]'), button = app.querySelector('[data-save]');
+  const save = [...button.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.data.trim());
   picker.addEventListener('change', () => {
     // A field cleared has no day.
     const date = picker.value ? new Date(`${picker.value}T00:00`) : null;
@@ -23,5 +24,5 @@ function planEvent(app, signal) {
       save.data = 'Save';
     }, { signal });
   }
-  app.querySelector('[data-save]').addEventListener('click', () => { save.data = 'Saved'; }, { signal });
+  button.addEventListener('click', () => { save.data = 'Saved'; }, { signal });
 }

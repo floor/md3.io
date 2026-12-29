@@ -106,7 +106,7 @@ function written(scene: FactoryScene): string {
   const ids = new Map(elements.flatMap(element => attr(element, 'id') ? [[attr(element, 'id')!, element] as const] : []));
   // A menu whose script names its opener at each press starts at the first that opens it.
   const opener = elements.find(element => attr(element, 'data-opens') !== undefined);
-  if (opener) for (const element of elements) { const id = attr(element, 'anchor'); if (id && !ids.has(id)) ids.set(id, opener); }
+  if (opener) for (const element of elements) { if (element.tag === 'm-menu' && attr(element, 'anchor') === undefined) element.attrs = [...element.attrs, ['anchor', 'menu-trigger']]; const id = attr(element, 'anchor'); if (id && !ids.has(id)) ids.set(id, opener); }
   const pointed = new Set(elements.flatMap(element => [attr(element, 'for'), attr(element, 'anchor')]).filter(id => id !== undefined));
   const isPointed = (element: Element) => [...pointed].some(id => ids.get(id) === element);
   // A hook stays when the script, or a rule of the scene's own, reads it.

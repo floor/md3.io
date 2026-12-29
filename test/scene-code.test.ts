@@ -102,6 +102,31 @@ describe("an example's code is its whole scene", () => {
     }
   });
 
+  test('Solid keeps what waits in a hidden element, and starts the script once its components are there', () => {
+    const waiting = scenes.filter(({ html }) => /<template[ >]/.test(html.split('<script')[0]!));
+    expect(waiting.length).toBeGreaterThan(4);
+    for (const { name, codes } of waiting) {
+      expect(codes.solid, name).not.toMatch(/<\/?template/);
+      expect(codes.solid, name).toMatch(/<div hidden[ >]/);
+      expect(codes.react, name).toMatch(/<template[ >]/);
+    }
+    for (const { name, codes } of scenes) if (codes.solid!.includes('onMount(')) expect(codes.solid, name).toContain('onMount(() => queueMicrotask(() => {');
+  });
+
+  test("a script finds a button's words by themselves: a framework may write marks of its own before them", () => {
+    for (const file of readdirSync(SCENES).filter(name => name.endsWith('.js'))) expect(readFileSync(resolve(SCENES, file), 'utf8'), file).not.toMatch(/\.firstChild\b/);
+  });
+
+  test('a menu names an opener the scene has, or none', () => {
+    const lost = scenes.filter(({ html }) => { const id = /<m-menu[^>]* anchor="([^"]+)"/.exec(html)?.[1]; return id && !html.includes(` id="${id}"`); });
+    expect(lost.map(({ name }) => name)).toEqual([]);
+  });
+
+  test("a sentence keeps the spaces around its marked words", () => {
+    const { codes } = scenes.find(({ html }) => html.includes('<u>Go before nine</u>'))!;
+    for (const code of Object.values(codes)) expect(code).toContain('Fish from the harbour on Saturday morning. <u>Go before nine</u>, it is gone by ten.');
+  });
+
   test('photos decoded after their page is gone bring no album back', async () => {
     const decodes: { album: string; done: () => void }[] = [];
     const albums = ['Lake', 'Forest'].map(name => ({ dataset: { album: name }, hidden: false, querySelectorAll: () => [{ decode: () => new Promise<void>(done => { decodes.push({ album: name, done }); }) }] }));

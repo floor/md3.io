@@ -20,7 +20,7 @@ const PREFIX = 'm-';
 /** HTML's own attributes React spells its way. */
 const REACT_NAMES: Record<string, string> = { class: 'className', for: 'htmlFor', tabindex: 'tabIndex', contenteditable: 'contentEditable', spellcheck: 'spellCheck', autocomplete: 'autoComplete', maxlength: 'maxLength', readonly: 'readOnly', novalidate: 'noValidate' };
 const ENTRIES = new Map([['scaffold', 'scaffold'], ['segmented-button', 'segmented-button'], ['segment', 'segmented-button']]);
-const INLINE = new Set(['span', 'strong', 'em', 'b', 'i', 'small', 'a', 'code', 'br', 'abbr', 'time']);
+const INLINE = new Set(['span', 'strong', 'em', 'b', 'i', 'small', 'a', 'code', 'br', 'abbr', 'time', 'u', 's', 'mark', 'kbd', 'sub', 'sup']);
 
 const camel = (name: string) => name.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase());
 const pascal = (name: string) => camel(name).replace(/^./, c => c.toUpperCase());
@@ -78,6 +78,8 @@ const escapeText = (text: string, framework: Framework) => {
 
 function writeTree(nodes: readonly Node[], framework: Framework, icons: IconNamer, depth: number, used: Set<string>): string[] {
   const tagOf = (element: Element) => {
+    // Solid makes a template's content apart, where its components have no place: hidden, it waits as well.
+    if (framework === 'solid' && element.tag === 'template') return 'div hidden';
     if (!isComponent(element.tag)) return element.tag;
     used.add(element.tag);
     return componentName(element.tag, framework);
@@ -100,14 +102,14 @@ function writeTree(nodes: readonly Node[], framework: Framework, icons: IconName
     const body = node.children.map((child, index) => typeof child === 'string' ? escapeText(phrase(child, index, node.children), framework) : inline(child)).join('');
     // JSX closes an empty element on itself; Vue and Svelte too for components, not for HTML's own.
     if (!body && (framework === 'react' || framework === 'solid' || isComponent(node.tag) || VOID.has(node.tag))) return `<${tag}${attrs} />`;
-    return `<${tag}${attrs}>${body}</${tag}>`;
+    return `<${tag}${attrs}>${body}</${tag.split(' ')[0]}>`;
   };
   const pad = '  '.repeat(depth);
   return nodes.flatMap(node => {
     if (typeof node === 'string') return [pad + escapeText(node.trim(), framework)];
     if (VOID.has(node.tag) || flat(node) || drawingsIn(node, icons)) return [pad + inline(node)];
     const tag = tagOf(node);
-    return [`${pad}<${tag}${attributes(node, framework, icons)}>`, ...writeTree(node.children, framework, icons, depth + 1, used), `${pad}</${tag}>`];
+    return [`${pad}<${tag}${attributes(node, framework, icons)}>`, ...writeTree(node.children, framework, icons, depth + 1, used), `${pad}</${tag.split(' ')[0]}>`];
   });
 }
 
@@ -183,7 +185,7 @@ function pageCodes(nodes: readonly Node[], { css, script, calls, icons: extra }:
     const { head, tree } = written(framework, css ? 3 : 2, '');
     const from = framework === 'react' ? "import { useEffect, useRef } from 'react';\n" : `import { ${stops ? 'onCleanup, ' : ''}onMount } from 'solid-js';\n`;
     const hooks = framework === 'react' ? `  const root = useRef(null);\n  useEffect(${start('root.current')}, []);\n`
-      : `  let root;\n  onMount(() => {\n${stops ? `    ${made}\n` : ''}${run('root', '    ')}${stops ? '    onCleanup(() => stop.abort());\n' : ''}  });\n`;
+      : `  let root;\n${stops ? `  ${made}\n` : ''}  // Solid mounts the app before its components: it starts once they are there.\n  onMount(() => queueMicrotask(() => {\n${run('root', '    ')}  }));\n${stops ? '  onCleanup(() => stop.abort());\n' : ''}`;
     const body = css ? `    <>\n${tree}\n      <style>{styles}</style>\n    </>` : tree;
     return `${script ? from : ''}${head}\nexport function Example() {\n${script ? hooks : ''}  return (\n${body}\n  );\n}\n`
       + (script ? `\n${script}\n` : '') + (css ? `\nconst styles = \`\n${indented(css.replace(/\\/g, '\\\\').replace(/`/g, '\\`'))}\n\`;\n` : '');
