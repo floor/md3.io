@@ -3,6 +3,7 @@
 // choice does is in src/client/catalog/menu-app.ts. Where a menu opens follows
 // https://m3.material.io/components/menus/guidelines (read 2026-12-26): below what opens it, or above it at the bottom of
 // the screen.
+import { clock, trackOf } from '../shared/albums';
 import { symbols } from '../shared/icons';
 import { m } from '../shared/markup';
 import { appBar, appScreen } from './app-screen';
@@ -18,11 +19,10 @@ const photoApp = (menu: string) => app('photo', appScreen({
 }), menu);
 
 // Newest first: the order they were added in.
-const SONGS = [['Paper boats', 'Mara Lind', '3:42'], ['North of here', 'The Harbour Lights', '5:08'], ['Slow train', 'Ada and Sam', '2:57'], ['Cinnamon', 'Priya Nair', '4:16'], ['Window seat', 'The Harbour Lights', '3:20'],
-  ['August again', 'Tom Berg', '4:51'], ['Little machine', 'Ines Moreau', '2:38'], ['Evening ferry', 'Mara Lind', '6:02'], ['Kites', 'Dana Kim', '3:33'], ['Blue enamel', 'Omar Said', '4:04']] as const;
+const SONGS = ([['Time in a Bottle', "You Don't Mess Around with Jim"], ['Light My Fire', 'Ananda Shankar'], ["She's a Rainbow", 'Their Satanic Majesties Request'], ['Sunday Morning', 'The Velvet Underground & Nico'], ['Wangaratta Wahine', 'Wangaratta Wahine'], ['Baron Samedi', 'Sheet Music'], ['Check My Machine', 'McCartney II'], ['The Magnificent Seven', 'Sandinista!'], ['Do You Feel It?', 'Scraps'], ['Rainbow Chaser', 'Songs of Love and Praise']] as const).map(([song, album]) => trackOf(song, album));
 /** A playlist, in the order its menu gives it. */
 const songsApp = (menu: string) => app('songs', appScreen({ top: appBar('Road trip', undefined, [['filterList', 'Sort', { 'data-opens': true }]]),
-  main: m('list', { 'aria-label': 'Songs', selection: 'none' }, SONGS.map(([title, artist, length]) => m('list-item', { value: title, headline: title, 'supporting-text': artist, 'trailing-text': length, 'leading-icon': symbols.musicNote })).join('')) }), menu);
+  main: m('list', { 'aria-label': 'Songs', selection: 'none' }, SONGS.map(({ title, artist, length, small }) => m('list-item', { value: title, headline: title, 'supporting-text': artist, 'trailing-text': clock(length), 'leading-image': small })).join('')) }), menu);
 
 /** A chat: the menu of its add button opens upwards, and sends what is chosen. */
 const chatApp = (menu: string) => app('chat', appScreen({ top: appBar('Ada Vale'),

@@ -15,7 +15,7 @@ const COVER_SIZES = { small: 140, large: 400 } as const;
 /** A cover's address, from its own path: country, decade and file. */
 export const coverUrl = (path: string, size: keyof typeof COVER_SIZES = 'large') => `${COVERS}${path.replace(/[^/]+$/, `${size}/$&`)}`;
 
-export const PHOTO_URLS = /https:\/\/(?:picsum\.photos\/id\/(\d+)\/(\d+)\/(\d+)|asset\.radiooooo\.com\/cover\/[A-Z]+\/\d+\/(small|large)\/([\w-]+)\.jpe?g)/g;
+export const PHOTO_URLS = /https:\/\/(?:picsum\.photos\/id\/(\d+)\/(\d+)\/(\d+)|asset\.radiooooo\.com\/cover\/[A-Z]+\/\d+\/(small|large)\/([\w-]+)\.(?:jpe?g|png|webp))/g;
 export const hasPhoto = (text: string) => text.includes('picsum.photos/id/') || text.includes(COVERS);
 export const photoSlotKey = (id: number | string, width: number, height: number): string => `${id}/${width}/${height}`;
 

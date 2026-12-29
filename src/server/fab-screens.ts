@@ -1,6 +1,7 @@
 // The apps behind the FAB, the extended FAB and the FAB menu in a device stage, each on material's scaffold with the button
 // over it: an album, notes, a day of a trip, mail, files and a music library. The button does its work: it adds what the app's
 // template holds (src/client/catalog/fab-app.ts), or opens a sheet (data/scenes).
+import { albumOf } from '../shared/albums';
 import { symbols } from '../shared/icons';
 import { m } from '../shared/markup';
 import { appBar, appScreen } from './app-screen';
@@ -50,12 +51,10 @@ export const notesApp = (button: string) => `<div class="property-app property-a
   ], true)}</div>` })}${button}`
   + `${writeSheet('New note', m('text-field', { variant: 'outlined', label: 'Title' }) + m('text-field', { variant: 'outlined', label: 'Note', type: 'multiline', rows: 2 }), ['Save', { 'data-save': true }])}</div>`;
 
-const RECORDS = [['Acoustic Hours', 'June Harper', 145, 'The head of a guitar'], ['Back Alley', 'Marlow Grey', 1047, 'A narrow street between brick walls'], ['Blue Room', 'Aster', 1068, 'A vase on a blue table'], ['Concrete', 'The Needles', 1081, 'The corner of a tall white building'],
-  ['Deep Water', 'Glass Souls', 1069, 'An orange jellyfish in blue water'], ['First Leaves', 'June Harper', 167, 'Yellow autumn leaves'], ['Half Past Seven', 'The Needles', 175, 'A clock\u2019s face'], ['Live at the Hall', 'Glass Souls', 158, 'A crowd under a stage\u2019s lights'],
-  ['Mirror Lake', 'Ada Vale', 1011, 'A canoe on a blue lake'], ['Old Town', 'Marlow Grey', 188, 'Snow on the roofs of a town'], ['Red Rocks', 'Ada Vale', 1016, 'Red cliffs at sunset'], ['Towers', 'Aster', 1048, 'Skyscrapers seen from the street']] as const;
+const RECORDS = ['America', 'Björk', 'Cantar', 'Father of the Bride', 'Garra', 'Kadriko', 'Mr. Blue', 'On', 'Peperina', 'Plant Music', 'Ram', 'Taaritt'].map(albumOf);
 /** After M3's figure (https://m3.material.io/components/fab-menu/guidelines): the menu makes a playlist, a collection or a station. */
 export const libraryApp = (button: string) => `<div class="property-app property-app--scaffold property-app--sheet property-app--fab" data-playground-set data-library-app>${appScreen({ top: appBar('Library', ['menu', 'Open navigation'], [['search', 'Search']]),
-  main: `<div class="property-library" data-library>${RECORDS.map(([headline, subhead, id, alt]) => m('card', { variant: 'filled', headline, subhead, 'heading-level': 2 }, `<img slot="media" src="https://picsum.photos/id/${id}/372/372" alt="${alt}" width="372" height="372">`)).join('')}</div>` })}${button}`
+  main: `<div class="property-library" data-library>${RECORDS.map(({ title, artist, large }) => m('card', { variant: 'filled', headline: title, subhead: artist, 'heading-level': 2 }, `<img slot="media" src="${large}" alt="" width="400" height="400">`)).join('')}</div>` })}${button}`
   + `${writeSheet('New playlist', m('text-field', { variant: 'outlined', label: 'Name' }), ['Create', { 'data-create': true }])}</div>`;
 
 const stop = ([headline, text, icon, time]: readonly [string, string, Icon, string]) => row(headline, text, { 'leading-icon': symbols[icon], 'trailing-text': time });

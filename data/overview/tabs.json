@@ -205,487 +205,90 @@
       ],
       "lists": {
         "albums": {
-          "cards": [
-            [
-              "Abbey Road",
-              "The Beatles",
-              "1969",
-              "GBR/1960/a469adfb-495e-4881-8405-a4572b924a7e.jpeg"
-            ],
-            [
-              "Plantasia",
-              "Mort Garson",
-              "1976",
-              "CAN/1970/18f2742e-e816-405d-9ed0-26e77422bfa0.jpg"
-            ],
-            [
-              "At Last!",
-              "Etta James",
-              "1960",
-              "USA/1960/af18561f-1660-459e-aac2-f4587545c142.jpg"
-            ],
-            [
-              "Cyclorama",
-              "Polo & Pan",
-              "2021",
-              "FRA/2020/d53efc93-4b78-4333-8732-0362cf8dbb6e.jpg"
-            ],
-            [
-              "Thriller",
-              "Michael Jackson",
-              "1982",
-              "USA/1980/4c06b3d1-ffbb-4616-9b34-3758a64a51f9.jpg"
-            ],
-            [
-              "Tropical Dandy",
-              "Haruomi Hosono",
-              "1975",
-              "JPN/1970/a6c0bbc9-ef0d-402f-afda-acb0c1d50205.jpg"
-            ],
-            [
-              "Discovery",
-              "Daft Punk",
-              "2001",
-              "FRA/2000/388a4ee8-8045-46cf-9e02-4e504934d350.jpeg"
-            ],
-            [
-              "Bryter Layter",
-              "Nick Drake",
-              "1971",
-              "GBR/1970/8f03737f-609e-49fa-8c98-e782bce6ca06.jpg"
-            ],
-            [
-              "Ziggy Stardust",
-              "David Bowie",
-              "1972",
-              "GBR/1970/952c9976-1137-4b4f-96da-e0b10cde33d6.jpeg"
-            ],
-            [
-              "Miriam Makeba",
-              "Miriam Makeba",
-              "1960",
-              "ZAF/1960/5bd91b92-0c33-46bd-b77b-e4616752b4a0.jpg"
-            ],
-            [
-              "The Reminder",
-              "Feist",
-              "2007",
-              "CAN/2000/23bfa668-b24c-4a03-84ff-e9935dc8e8ae.jpg"
-            ],
-            [
-              "Nuova Napoli",
-              "Nu Guinea",
-              "2018",
-              "ITA/2010/07632486-38c1-45f7-b0e0-65046e3476d3.jpg"
-            ],
-            [
-              "Let's Dance",
-              "David Bowie",
-              "1983",
-              "GBR/1980/5e34aef2-b533-4e48-9c96-9d8f196c629c.jpeg"
-            ],
-            [
-              "Tom Tom Club",
-              "Tom Tom Club",
-              "1981",
-              "USA/1980/cddacfaf-2e3e-43b3-987a-0e3417fca7f8.jpeg"
-            ],
-            [
-              "Solo Piano",
-              "Gonzales",
-              "2004",
-              "CAN/2000/e68c9b4a-33c9-49df-8978-fdbc9387db10.jpeg"
-            ],
-            [
-              "Moon Safari",
-              "Air",
-              "1998",
-              "FRA/1990/95515412-aa85-4671-8aba-b6d08fd2694a.jpg"
-            ]
+          "albums": [
+            "Abbey Road",
+            "Plantasia",
+            "At Last!",
+            "Cyclorama",
+            "Thriller",
+            "Tropical Dandy",
+            "Discovery",
+            "Bryter Layter",
+            "Ziggy Stardust",
+            "Miriam Makeba",
+            "The Reminder",
+            "Nuova Napoli",
+            "Let's Dance",
+            "Tom Tom Club",
+            "Solo Piano",
+            "Moon Safari"
           ],
-          "songs": {
-            "Abbey Road": [
-              [
-                "Come Together",
-                "4:15"
-              ],
-              [
-                "Something",
-                "2:59"
-              ],
-              [
-                "Octopus's Garden",
-                "2:48"
-              ],
-              [
-                "Here Comes the Sun",
-                "3:11"
-              ]
-            ],
-            "Plantasia": [
-              [
-                "Symphony for a Spider Plant",
-                "2:41"
-              ],
-              [
-                "Baby's Tears Blues",
-                "3:01"
-              ],
-              [
-                "Ode to an African Violet",
-                "3:58"
-              ],
-              [
-                "Rhapsody in Green",
-                "3:25"
-              ]
-            ],
-            "At Last!": [
-              [
-                "A Sunday Kind of Love",
-                "3:14"
-              ],
-              [
-                "I Just Want to Make Love to You",
-                "3:05"
-              ],
-              [
-                "At Last",
-                "2:58"
-              ],
-              [
-                "Stormy Weather",
-                "3:07"
-              ]
-            ],
-            "Cyclorama": [
-              [
-                "Magic",
-                "6:48"
-              ],
-              [
-                "Bilboquet",
-                "3:15"
-              ],
-              [
-                "Artemis",
-                "2:36"
-              ],
-              [
-                "Peter Pan",
-                "3:58"
-              ]
-            ],
-            "Thriller": [
-              [
-                "Baby Be Mine",
-                "4:20"
-              ],
-              [
-                "The Girl Is Mine",
-                "3:41"
-              ],
-              [
-                "Billie Jean",
-                "4:52"
-              ],
-              [
-                "P.Y.T.",
-                "3:59"
-              ]
-            ],
-            "Tropical Dandy": [
-              [
-                "Hurricane Dorothy",
-                "5:36"
-              ],
-              [
-                "Pekin Duck",
-                "3:07"
-              ],
-              [
-                "Hyō Ryū Ki",
-                "3:06"
-              ],
-              [
-                "Honey Moon",
-                "2:33"
-              ]
-            ],
-            "Discovery": [
-              [
-                "One More Time",
-                "5:20"
-              ],
-              [
-                "Aerodynamic",
-                "3:27"
-              ],
-              [
-                "Harder, Better, Faster, Stronger",
-                "3:44"
-              ],
-              [
-                "Something About Us",
-                "3:52"
-              ]
-            ],
-            "Bryter Layter": [
-              [
-                "Hazey Jane II",
-                "3:46"
-              ],
-              [
-                "Bryter Layter",
-                "3:24"
-              ],
-              [
-                "Fly",
-                "2:58"
-              ],
-              [
-                "Poor Boy",
-                "6:07"
-              ]
-            ],
-            "Ziggy Stardust": [
-              [
-                "Moonage Daydream",
-                "4:40"
-              ],
-              [
-                "Starman",
-                "4:14"
-              ],
-              [
-                "Lady Stardust",
-                "3:21"
-              ],
-              [
-                "Ziggy Stardust",
-                "3:13"
-              ]
-            ],
-            "Miriam Makeba": [
-              [
-                "The Retreat Song",
-                "2:36"
-              ],
-              [
-                "The Click Song",
-                "2:37"
-              ],
-              [
-                "House of the Rising Sun",
-                "2:00"
-              ],
-              [
-                "One More Dance",
-                "2:43"
-              ]
-            ],
-            "The Reminder": [
-              [
-                "I Feel It All",
-                "3:39"
-              ],
-              [
-                "My Moon My Man",
-                "3:48"
-              ],
-              [
-                "The Limit to Your Love",
-                "4:21"
-              ],
-              [
-                "1234",
-                "3:03"
-              ]
-            ],
-            "Nuova Napoli": [
-              [
-                "Je Vulesse",
-                "4:48"
-              ],
-              [
-                "Disco Sole",
-                "4:23"
-              ],
-              [
-                "Dodje Facce",
-                "4:22"
-              ],
-              [
-                "Parev' Ajere",
-                "4:33"
-              ]
-            ],
-            "Let's Dance": [
-              [
-                "Modern Love",
-                "3:59"
-              ],
-              [
-                "China Girl",
-                "4:18"
-              ],
-              [
-                "Let's Dance",
-                "4:10"
-              ],
-              [
-                "Shake It",
-                "3:47"
-              ]
-            ],
-            "Tom Tom Club": [
-              [
-                "Wordy Rappinghood",
-                "6:27"
-              ],
-              [
-                "Genius of Love",
-                "5:34"
-              ],
-              [
-                "As Above, So Below",
-                "5:23"
-              ],
-              [
-                "Under the Boardwalk",
-                "5:46"
-              ]
-            ],
-            "Solo Piano": [
-              [
-                "Manifesto",
-                "3:08"
-              ],
-              [
-                "Oregano",
-                "1:24"
-              ],
-              [
-                "Basmati",
-                "1:30"
-              ],
-              [
-                "Salon Salloon",
-                "2:05"
-              ]
-            ],
-            "Moon Safari": [
-              [
-                "La femme d'argent",
-                "7:09"
-              ],
-              [
-                "Sexy Boy",
-                "4:58"
-              ],
-              [
-                "Remember",
-                "2:34"
-              ],
-              [
-                "Kelly Watch the Stars",
-                "3:45"
-              ]
-            ]
-          }
+          "open": true
         },
-        "songs": [
-          [
-            "Something About Us",
-            "Daft Punk · Discovery",
-            "3:52",
-            "FRA/2000/388a4ee8-8045-46cf-9e02-4e504934d350.jpeg"
-          ],
-          [
-            "Here Comes the Sun",
-            "The Beatles · Abbey Road",
-            "3:11",
-            "GBR/1960/a469adfb-495e-4881-8405-a4572b924a7e.jpeg"
-          ],
-          [
-            "La femme d'argent",
-            "Air · Moon Safari",
-            "7:09",
-            "FRA/1990/95515412-aa85-4671-8aba-b6d08fd2694a.jpg"
-          ],
-          [
-            "At Last",
-            "Etta James · At Last!",
-            "2:58",
-            "USA/1960/af18561f-1660-459e-aac2-f4587545c142.jpg"
-          ],
-          [
-            "Genius of Love",
-            "Tom Tom Club · Tom Tom Club",
-            "5:34",
-            "USA/1980/cddacfaf-2e3e-43b3-987a-0e3417fca7f8.jpeg"
-          ],
-          [
-            "Honey Moon",
-            "Haruomi Hosono · Tropical Dandy",
-            "2:33",
-            "JPN/1970/a6c0bbc9-ef0d-402f-afda-acb0c1d50205.jpg"
-          ],
-          [
-            "Starman",
-            "David Bowie · Ziggy Stardust",
-            "4:14",
-            "GBR/1970/952c9976-1137-4b4f-96da-e0b10cde33d6.jpeg"
-          ],
-          [
-            "Artemis",
-            "Polo & Pan · Cyclorama",
-            "2:36",
-            "FRA/2020/d53efc93-4b78-4333-8732-0362cf8dbb6e.jpg"
-          ],
-          [
-            "Billie Jean",
-            "Michael Jackson · Thriller",
-            "4:52",
-            "USA/1980/4c06b3d1-ffbb-4616-9b34-3758a64a51f9.jpg"
-          ],
-          [
-            "The Click Song",
-            "Miriam Makeba · Miriam Makeba",
-            "2:37",
-            "ZAF/1960/5bd91b92-0c33-46bd-b77b-e4616752b4a0.jpg"
-          ],
-          [
-            "Je Vulesse",
-            "Nu Guinea · Nuova Napoli",
-            "4:48",
-            "ITA/2010/07632486-38c1-45f7-b0e0-65046e3476d3.jpg"
-          ],
-          [
-            "1234",
-            "Feist · The Reminder",
-            "3:03",
-            "CAN/2000/23bfa668-b24c-4a03-84ff-e9935dc8e8ae.jpg"
-          ],
-          [
-            "Fly",
-            "Nick Drake · Bryter Layter",
-            "2:58",
-            "GBR/1970/8f03737f-609e-49fa-8c98-e782bce6ca06.jpg"
-          ],
-          [
-            "Baby's Tears Blues",
-            "Mort Garson · Plantasia",
-            "3:01",
-            "CAN/1970/18f2742e-e816-405d-9ed0-26e77422bfa0.jpg"
-          ],
-          [
-            "Modern Love",
-            "David Bowie · Let's Dance",
-            "3:59",
-            "GBR/1980/5e34aef2-b533-4e48-9c96-9d8f196c629c.jpeg"
+        "songs": {
+          "tracks": [
+            [
+              "Something About Us",
+              "Discovery"
+            ],
+            [
+              "Here Comes the Sun",
+              "Abbey Road"
+            ],
+            [
+              "La femme d'argent",
+              "Moon Safari"
+            ],
+            [
+              "At Last",
+              "At Last!"
+            ],
+            [
+              "Genius of Love",
+              "Tom Tom Club"
+            ],
+            [
+              "Honey Moon",
+              "Tropical Dandy"
+            ],
+            [
+              "Starman",
+              "Ziggy Stardust"
+            ],
+            [
+              "Artemis",
+              "Cyclorama"
+            ],
+            [
+              "Billie Jean",
+              "Thriller"
+            ],
+            [
+              "The Click Song",
+              "Miriam Makeba"
+            ],
+            [
+              "Je Vulesse",
+              "Nuova Napoli"
+            ],
+            [
+              "1234",
+              "The Reminder"
+            ],
+            [
+              "Fly",
+              "Bryter Layter"
+            ],
+            [
+              "Baby's Tears Blues",
+              "Plantasia"
+            ],
+            [
+              "Modern Love",
+              "Let's Dance"
+            ]
           ]
-        ],
+        },
         "artists": {
           "people": [
             [

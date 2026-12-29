@@ -11,6 +11,7 @@ import { cpus } from 'node:os';
 import { resolve } from 'node:path';
 import sharp from 'sharp';
 import { carouselPlaces, picsum } from '../src/shared/carousel-places';
+import { photoKeyOf } from '../src/shared/photo-urls';
 import { collectPhotoSlots, photoSlotKey, type PhotoSlot } from '../src/server/photo-inventory';
 import { TRACKS } from '../src/server/tooltip-screens';
 
@@ -174,7 +175,7 @@ async function main() {
   await writeFile(manifestPath, JSON.stringify({ version: ENCODER_VERSION, slots: sortedSlots }, null, 2));
 
   // Compact client maps bundled into catalog.js (the photos its scripts change to) and preview.js (playground iframe only).
-  const catalogKeys = [...carouselPlaces.map(({ id }) => picsum(id)), ...TRACKS.map(({ cover }) => cover)].map(url => url.split('/id/')[1]!);
+  const catalogKeys = [...carouselPlaces.map(({ id }) => picsum(id)), ...TRACKS.map(({ cover }) => cover)].map(url => photoKeyOf(url)!);
   // Without its entry, a photo changed to would stay the one before.
   const absent = catalogKeys.filter(key => !sortedSlots[key]);
   if (absent.length) throw new Error(`No photo built for ${absent.join(', ')}`);

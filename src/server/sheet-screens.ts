@@ -1,6 +1,7 @@
 // The apps behind the sheets in a device stage: a map with a restaurant's bottom sheet, a photo with its actions, and a
 // stays search with its filters in a side sheet. Each sheet's content is here twice, as the figure draws it and as its
 // code writes it, so the code stays what the figure shows (the owner, 2026-11-28).
+import { clock, trackOf } from '../shared/albums';
 import { symbols } from '../shared/icons';
 import { escape, m } from '../shared/markup';
 import { appBar, appScreen } from './app-screen';
@@ -34,12 +35,13 @@ const actionList = (label: string, rows: readonly (readonly [string, keyof typeo
 const actionCode = (rows: readonly (readonly [string, string])[]) => `<m-list variant="segmented" tone="surface-container">${rows.map(([headline]) => `<m-list-item headline="${headline}"></m-list-item>`).join('')}</m-list>`;
 
 // A song playing, and its actions under its name.
+const SONG = trackOf('Água Viva', 'Krishnanda');
 const SONG_ACTIONS = [['Add to playlist', 'playlistAdd'], ['Go to album', 'album'], ['Go to artist', 'personSearch'], ['Sleep timer', 'bedtime']] as const;
-export const SONG_CODE = `<div><m-list selection="none"><m-list-item headline="Northbound" supporting-text="Ada Vale"></m-list-item></m-list><m-divider></m-divider>${actionCode(SONG_ACTIONS)}</div>`;
+export const SONG_CODE = `<div><m-list selection="none"><m-list-item headline="${SONG.title}" supporting-text="${SONG.artist}"></m-list-item></m-list><m-divider></m-divider>${actionCode(SONG_ACTIONS)}</div>`;
 export const songApp = (modal: boolean, sheet: (content: string) => string) => app('song',
-  `<div class="property-song">${photo(1016, 480, 480, 'The album Northern line')}<p class="property-song__title">Northbound</p><p>Ada Vale · Northern line</p>${m('progress', { value: 38, 'aria-label': 'Northbound, 1:26 of 3:46' })}<div class="property-song__controls">`
+  `<div class="property-song"><img src="${SONG.large}" alt="The cover of ${SONG.album}" width="400" height="400"><p class="property-song__title">${SONG.title}</p><p>${SONG.artist} · ${SONG.album}</p>${m('progress', { value: 38, 'aria-label': `${SONG.title}, ${clock(Math.round(SONG.length * .38))} of ${clock(SONG.length)}` })}<div class="property-song__controls">`
   + `${m('icon-button', { icon: symbols.skipPrevious, 'aria-label': 'Previous' })}${m('icon-button', { variant: 'filled', size: 'm', icon: symbols.pause, 'aria-label': 'Pause' })}${m('icon-button', { icon: symbols.skipNext, 'aria-label': 'Next' })}${m('icon-button', { icon: symbols.moreVert, 'aria-label': 'Song actions', 'data-catalog-open': 'bottom-sheet' })}</div></div>`,
-  modal, sheet(m('list', { 'aria-label': 'Song', selection: 'none', class: 'property-sheet-list' }, m('list-item', { headline: 'Northbound', 'supporting-text': 'Ada Vale', 'leading-image': 'https://picsum.photos/id/1016/112/112', 'trailing-text': '3:46' }))
+  modal, sheet(m('list', { 'aria-label': 'Song', selection: 'none', class: 'property-sheet-list' }, m('list-item', { headline: SONG.title, 'supporting-text': SONG.artist, 'leading-image': SONG.small, 'trailing-text': clock(SONG.length) }))
     + m('divider', { class: 'property-sheet-divider' }) + actionList('Song actions', SONG_ACTIONS)), appBar('Now playing', ['arrowBack', 'Back']));
 
 // A photo open in a gallery, and what can be done with it.

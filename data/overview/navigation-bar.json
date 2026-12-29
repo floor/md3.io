@@ -306,192 +306,93 @@
       ],
       "lists": {
         "home": {
-          "cards": [
-            [
-              "Morning mix",
-              "Made for you · 25 songs",
-              "",
-              1060
-            ],
-            [
-              "Focus",
-              "40 songs",
-              "",
-              1021
-            ],
-            [
-              "Road trip",
-              "58 songs",
-              "",
-              314
-            ],
-            [
-              "Late night",
-              "31 songs",
-              "",
-              84
-            ],
-            [
-              "New this week",
-              "30 songs",
-              "",
-              158
-            ],
-            [
-              "Rainy day",
-              "36 songs",
-              "",
-              123
-            ],
-            [
-              "Kitchen radio",
-              "72 songs",
-              "",
-              292
-            ],
-            [
-              "Deep sleep",
-              "18 songs",
-              "",
-              1069
-            ],
-            [
-              "Running",
-              "44 songs",
-              "",
-              103
-            ],
-            [
-              "Sunday vinyl",
-              "27 songs",
-              "",
-              39
-            ],
-            [
-              "Old favourites",
-              "50 songs",
-              "",
-              403
-            ],
-            [
-              "Piano",
-              "22 songs",
-              "",
-              1068
-            ],
-            [
-              "Summer evenings",
-              "41 songs",
-              "",
-              110
-            ],
-            [
-              "Film scores",
-              "33 songs",
-              "",
-              1040
-            ],
-            [
-              "First coffee",
-              "20 songs",
-              "",
-              766
-            ]
-          ],
-          "featured": true
-        },
-        "music": [
-          [
-            "Honeydew",
-            "Waterhouse · Mirror lake",
-            "3:25",
-            1015
-          ],
-          [
-            "Paper boats",
-            "The Lindens · Glasshouse",
-            "3:58",
-            530
-          ],
-          [
-            "Slow river",
-            "Ada Vale · Open water",
-            "5:01",
-            1011
-          ],
-          [
-            "Small hours",
-            "Waterhouse · Mirror lake",
-            "3:39",
-            1015
-          ],
-          [
-            "Open window",
-            "The Lindens · Paper streets",
-            "4:12",
-            1059
-          ],
-          [
-            "Northbound",
-            "Ada Vale · Northern line",
-            "3:46",
-            1016
-          ],
-          [
-            "Glass garden",
-            "Marlow · Slow tide",
-            "4:33",
-            1043
-          ],
-          [
-            "First train",
-            "The Lindens · Paper streets",
-            "2:58",
-            1059
-          ],
-          [
-            "Salt air",
-            "Marlow · Slow tide",
-            "3:31",
-            1043
-          ],
-          [
-            "Lanterns",
-            "Waterhouse · Winter garden",
-            "4:05",
-            1036
-          ],
-          [
-            "Half awake",
-            "Ada Vale · Field notes",
-            "3:17",
-            1039
-          ],
-          [
-            "Long way down",
-            "Marlow · Low light",
-            "5:22",
-            1018
-          ],
-          [
-            "Small maps",
-            "Waterhouse · Mirror lake",
-            "3:52",
-            1015
-          ],
-          [
-            "Harbour lights",
-            "The Lindens · Glasshouse",
-            "4:44",
-            530
-          ],
-          [
-            "Winter coat",
-            "Ada Vale · Northern line",
-            "3:09",
-            1016
+          "albums": [
+            "Rubber Soul",
+            "Os Mutantes",
+            "Hunky Dory",
+            "Super Biton",
+            "Homework",
+            "Las Mosquitas",
+            "Talkie Walkie",
+            "Room on Fire",
+            "Rules",
+            "Cold Fact",
+            "Gal Costa",
+            "Step in the Arena",
+            "From Nubia to Cairo",
+            "Expreso Rítmico",
+            "Previsão do Tempo",
+            "Sound of Silver"
           ]
-        ],
+        },
+        "music": {
+          "tracks": [
+            [
+              "Changes",
+              "Hunky Dory"
+            ],
+            [
+              "Sugar Man",
+              "Cold Fact"
+            ],
+            [
+              "Michelle",
+              "Rubber Soul"
+            ],
+            [
+              "Alone in Kyoto",
+              "Talkie Walkie"
+            ],
+            [
+              "A Minha Menina",
+              "Os Mutantes"
+            ],
+            [
+              "Around the World",
+              "Homework"
+            ],
+            [
+              "Tembleque",
+              "Las Mosquitas"
+            ],
+            [
+              "Someone Great",
+              "Sound of Silver"
+            ],
+            [
+              "Não Identificado",
+              "Gal Costa"
+            ],
+            [
+              "12:51",
+              "Room on Fire"
+            ],
+            [
+              "Este Tumbao",
+              "Expreso Rítmico"
+            ],
+            [
+              "Courage",
+              "Rules"
+            ],
+            [
+              "Mabruk",
+              "From Nubia to Cairo"
+            ],
+            [
+              "Check the Technique",
+              "Step in the Arena"
+            ],
+            [
+              "Mentira",
+              "Previsão do Tempo"
+            ],
+            [
+              "Nyeleni",
+              "Super Biton"
+            ]
+          ]
+        },
         "podcasts": [
           [
             "How cities grow",

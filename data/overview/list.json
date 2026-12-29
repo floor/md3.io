@@ -214,23 +214,23 @@
             "selection": "single",
             "rows": [
               {
-                "id": "mirror-lake",
-                "headline": "Mirror lake",
-                "supportingText": "Waterhouse",
-                "image": "https://picsum.photos/id/1015/112/112",
+                "id": "cest-si-bon",
+                "headline": "C'est Si Bon",
+                "supportingText": "Eartha Kitt",
+                "image": "https://asset.radiooooo.com/cover/USA/1950/small/2dcab123-5817-4f5b-8ab5-49ee5898adb6.jpeg",
                 "selected": true
               },
               {
-                "id": "northbound",
-                "headline": "Northbound",
-                "supportingText": "Ada Vale",
-                "image": "https://picsum.photos/id/1018/112/112"
+                "id": "callate-nina",
+                "headline": "Cállate Niña",
+                "supportingText": "Pic-Nic",
+                "image": "https://asset.radiooooo.com/cover/ESP/1960/small/18aeaada-846b-4378-bc62-bddb4013cec9.jpg"
               },
               {
-                "id": "paper-boats",
-                "headline": "Paper boats",
-                "supportingText": "The Lindens",
-                "image": "https://picsum.photos/id/1016/112/112"
+                "id": "uro",
+                "headline": "Uro",
+                "supportingText": "Sume",
+                "image": "https://asset.radiooooo.com/cover/GRL/1970/small/70b4c35c-b92b-4412-8ce3-7bdc10660983.jpeg"
               }
             ]
           }
@@ -245,10 +245,10 @@
             "selection": "single",
             "rows": [
               {
-                "id": "mirror-lake",
-                "headline": "Mirror lake",
-                "supportingText": "Waterhouse",
-                "image": "https://picsum.photos/id/1015/112/112",
+                "id": "cest-si-bon",
+                "headline": "C'est Si Bon",
+                "supportingText": "Eartha Kitt",
+                "image": "https://asset.radiooooo.com/cover/USA/1950/small/2dcab123-5817-4f5b-8ab5-49ee5898adb6.jpeg",
                 "selected": true,
                 "actions": [
                   {
@@ -265,10 +265,10 @@
                 ]
               },
               {
-                "id": "northbound",
-                "headline": "Northbound",
-                "supportingText": "Ada Vale",
-                "image": "https://picsum.photos/id/1018/112/112",
+                "id": "callate-nina",
+                "headline": "Cállate Niña",
+                "supportingText": "Pic-Nic",
+                "image": "https://asset.radiooooo.com/cover/ESP/1960/small/18aeaada-846b-4378-bc62-bddb4013cec9.jpg",
                 "actions": [
                   {
                     "does": "Bookmark",
@@ -284,10 +284,10 @@
                 ]
               },
               {
-                "id": "paper-boats",
-                "headline": "Paper boats",
-                "supportingText": "The Lindens",
-                "image": "https://picsum.photos/id/1016/112/112",
+                "id": "uro",
+                "headline": "Uro",
+                "supportingText": "Sume",
+                "image": "https://asset.radiooooo.com/cover/GRL/1970/small/70b4c35c-b92b-4412-8ce3-7bdc10660983.jpeg",
                 "actions": [
                   {
                     "does": "Bookmark",
@@ -429,7 +429,7 @@
             "items": [
               {
                 "id": "item",
-                "headline": "Mirror lake",
+                "headline": "C'est Si Bon",
                 "leading": {
                   "type": "icon",
                   "content": "libraryMusic"
@@ -447,8 +447,8 @@
             "items": [
               {
                 "id": "item",
-                "headline": "Mirror lake",
-                "supportingText": "Waterhouse",
+                "headline": "C'est Si Bon",
+                "supportingText": "Eartha Kitt",
                 "leading": {
                   "type": "icon",
                   "content": "libraryMusic"
@@ -467,8 +467,8 @@
               {
                 "id": "item",
                 "overline": "Now playing",
-                "headline": "Mirror lake",
-                "supportingText": "Waterhouse",
+                "headline": "C'est Si Bon",
+                "supportingText": "Eartha Kitt",
                 "leading": {
                   "type": "icon",
                   "content": "libraryMusic"
@@ -533,11 +533,11 @@
             "items": [
               {
                 "id": "item",
-                "headline": "Paper boats",
-                "supportingText": "The Lindens",
+                "headline": "Uro",
+                "supportingText": "Sume",
                 "leading": {
                   "type": "image",
-                  "content": "https://picsum.photos/id/1015/112/112"
+                  "content": "https://asset.radiooooo.com/cover/GRL/1970/small/70b4c35c-b92b-4412-8ce3-7bdc10660983.jpeg"
                 }
               }
             ]
@@ -641,8 +641,8 @@
             "rows": [
               {
                 "id": "song",
-                "headline": "Northbound",
-                "supportingText": "Ada Vale",
+                "headline": "Cállate Niña",
+                "supportingText": "Pic-Nic",
                 "icon": "musicNote",
                 "actions": [
                   {

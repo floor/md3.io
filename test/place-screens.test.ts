@@ -1,7 +1,11 @@
 import { expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { hasPropertyOverview, playgroundHero, propertyOverview } from '../src/server/component-properties';
 import { albumPage, placeContent, type Place } from '../src/server/place-screens';
+import { albumOf } from '../src/shared/albums';
+import { componentSlugs } from '../src/shared/components';
+import { PHOTO_URLS, photosIn } from '../src/shared/photo-urls';
 
 const overview = (slug: string) => JSON.parse(readFileSync(resolve(import.meta.dir, `../data/overview/${slug}.json`), 'utf8'));
 
@@ -32,15 +36,28 @@ test('the navigation pages show no bare rows of text where an app has photos, fa
   }
 });
 
-test('each album of the tabs page opens on its own songs, and the songs tab lists the same', () => {
-  const lists = overview('tabs').glance.content.lists as { albums: { cards: string[][]; songs: Record<string, [string, string][]> }; songs: string[][] };
+test('each album of the tabs page opens on its own songs, and albums that only show are not pressed', () => {
+  const lists = overview('tabs').glance.content.lists as { albums: { albums: string[] }; songs: { tracks: [string, string][] }; artists: { people: string[][] } };
   const { data, page } = albumPage(Object.values(lists) as unknown as Place[]);
-  const albums = JSON.parse(data.slice(' data-library="'.length, -1).replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&amp;', '&')) as { title: string; songs: [string, string][] }[];
-  expect(albums.map(({ title }) => title)).toEqual(lists.albums.cards.map(([title]) => title!));
-  expect(albums.filter(({ songs }) => !songs?.length)).toEqual([]);
-  for (const [song, about, length] of lists.songs) expect(lists.albums.songs[about!.split(' · ')[1]!]).toContainEqual([song!, length!]);
+  const library = JSON.parse(data.slice(' data-library="'.length, -1).replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&amp;', '&')) as { title: string; songs: [string, string][] }[];
+  expect(library.map(({ title }) => title)).toEqual(lists.albums.albums);
+  expect(library.filter(({ songs }) => songs.length !== 4)).toEqual([]);
+  // The songs and the artists of the other tabs are those albums'.
+  expect(lists.songs.tracks.filter(([, on]) => !lists.albums.albums.includes(on))).toEqual([]);
+  expect(lists.artists.people.map(([artist]) => artist!).sort()).toEqual([...new Set(lists.albums.albums.map(title => albumOf(title).artist))].sort());
   expect(page).toContain('data-album-page hidden');
-  // Without songs, cards are only seen: none says it can be pressed.
-  expect(albumPage([{ cards: [['Focus', '40 songs', '', 1021]] }])).toEqual({ data: '', page: '' });
-  expect(placeContent('home', 'Home', { cards: [['Focus', '40 songs', '', 1021]] }, false)).not.toContain('clickable');
+  expect(albumPage([{ albums: ['Rubber Soul'] }])).toEqual({ data: '', page: '' });
+  expect(placeContent('home', 'Home', { albums: ['Rubber Soul'] }, false)).not.toContain('clickable');
+});
+
+test('no two components show the same album', () => {
+  const shown = new Map<string, Set<string>>();
+  for (const slug of componentSlugs.filter(hasPropertyOverview)) {
+    const html = (playgroundHero(slug) ?? '') + propertyOverview(slug, { playground: '', develop: '', codeIcon: '', playIcon: '' }, slug).html;
+    expect(html.replace(PHOTO_URLS, '')).not.toContain('radiooooo');
+    for (const { id, url } of photosIn(html)) if (url) shown.set(String(id), (shown.get(String(id)) ?? new Set()).add(slug));
+  }
+  expect(shown.size).toBeGreaterThan(80);
+  // The icon button and the tooltip show the same player.
+  expect([...new Set([...shown.values()].filter(({ size }) => size > 1).map(slugs => [...slugs].sort().join(' ')))]).toEqual(['icon-button tooltip']);
 });

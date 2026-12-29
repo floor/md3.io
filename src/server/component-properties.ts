@@ -4,6 +4,7 @@
 // the catalog script upgrades as it scrolls into view (src/client/catalog.ts), as the
 // overview cards and the component heroes are. The sentences follow the component's API
 // table (docs/components/<slug>.md).
+import { clock, trackOf } from '../shared/albums';
 import { createHash } from 'node:crypto';
 import { renderScaffold } from 'material/components/scaffold/server';
 import { symbolFile, symbols } from '../shared/icons';
@@ -136,18 +137,11 @@ const appBar = (type: string) => screen(m('app-bar', { type, headline: 'My libra
 // The top of a phone: an app bar over a list that scrolls under it. With `scrollTarget` the bar follows
 // that list (its scrolled state, and a medium or large bar compresses), as the app bar's document says.
 // A music library: each song with its album's cover.
-const covers = { 'Mirror lake': 1015, Glasshouse: 1060, 'Northern line': 1016, 'Open water': 1011, 'Slow tide': 1043, 'Paper streets': 1059, 'Winter garden': 1036, 'Field notes': 1039, 'Low light': 1018 } as const;
-const library: readonly [song: string, artist: string, album: keyof typeof covers, length: string][] = [
-  ['Honeydew', 'Waterhouse', 'Mirror lake', '3:25'], ['Paper boats', 'The Lindens', 'Glasshouse', '3:58'], ['Slow river', 'Ada Vale', 'Open water', '5:01'], ['Small hours', 'Waterhouse', 'Mirror lake', '3:39'],
-  ['Northbound', 'Ada Vale', 'Northern line', '3:46'], ['Glass garden', 'Marlow', 'Slow tide', '4:33'], ['First train', 'The Lindens', 'Paper streets', '2:58'], ['Lanterns', 'Waterhouse', 'Winter garden', '4:05'],
-  ['Half awake', 'Ada Vale', 'Field notes', '3:17'], ['Long way down', 'Marlow', 'Low light', '5:22'], ['Small maps', 'Waterhouse', 'Mirror lake', '3:52'], ['Harbour lights', 'The Lindens', 'Glasshouse', '4:44'],
-  ['Winter coat', 'Ada Vale', 'Northern line', '3:09'], ['Salt air', 'Marlow', 'Slow tide', '3:31'], ['Open window', 'The Lindens', 'Paper streets', '4:12'], ['Late bloom', 'Waterhouse', 'Winter garden', '3:48'],
-  ['High tide', 'Ada Vale', 'Open water', '4:20'], ['Quiet engine', 'Marlow', 'Low light', '3:55'], ['Greenhouse', 'The Lindens', 'Glasshouse', '3:12'], ['Letters home', 'Ada Vale', 'Field notes', '4:01'],
-];
+const library = ([['Imagine', 'Imagine'], ['Caboclo', 'Arthur Verocai'], ['Day by Day', "Mensah's African Rhythms"], ['Andromeda', 'Origin of Forms'], ['Rosinha', 'É Proibido Fumar'], ['Sahara', 'Indo Arabic Variations'], ['Helpless', 'Déjà Vu'], ['Grilos', 'Sonhos e Memórias'], ['The Waiter', 'Chinese Banquet'], ['Call Me', 'Goodnight Vienna'], ['Na Boca do Sol', 'Arthur Verocai'], ['Señorita', "Mensah's African Rhythms"], ['Jealous Guy', 'Imagine'], ['Lahore', 'Indo Arabic Variations'], ['Gurami', 'Origin of Forms'], ['O Calhambeque', 'É Proibido Fumar'], ['Carry On', 'Déjà Vu'], ['Sunglasses', 'Chinese Banquet'], ['Meu Mar', 'Sonhos e Memórias'], ['No No Song', 'Goodnight Vienna']] as const).map(([song, album]) => trackOf(song, album));
 /** The apps under a phone's app bar: its title, its buttons, and what scrolls under it. */
 const barApps = {
   library: { title: 'My library', leading: ['menu', 'Open navigation'], actions: [['search', 'Search'], ['moreVert', 'More options']],
-    content: () => m('list', { 'aria-label': 'My library', variant: 'segmented', tone: 'surface-container' }, library.map(([song, artist, album, length], index) => m('list-item', { headline: song, selected: index === 1, 'supporting-text': `${artist} · ${album}`, 'leading-image': `https://picsum.photos/id/${covers[album]}/112/112`, 'trailing-text': length })).join('')) },
+    content: () => m('list', { 'aria-label': 'My library', variant: 'segmented', tone: 'surface-container' }, library.map(({ title, artist, album, length, small }, index) => m('list-item', { headline: title, selected: index === 1, 'supporting-text': `${artist} · ${album}`, 'leading-image': small, 'trailing-text': clock(length) })).join('')) },
   article: { title: 'A week on the lake', leading: ['arrowBack', 'Back'], actions: [['bookmark', 'Save the article'], ['share', 'Share']],
     content: () => `<article class="property-article">${m('carousel', { variant: 'hero', 'item-width': 480, style: 'width: 427px; max-width: 100%', 'aria-label': 'Photos of the lake' },
       ([[1011, 'A canoe on the lake'], [873, 'The lake between its mountains'], [594, 'The boathouse at night'], [1015, 'The view from the ridge']] as const).map(([id, alt]) => m('carousel-item', { src: `https://picsum.photos/id/${id}/800/600`, alt })).join(''))}`
@@ -1000,8 +994,8 @@ export interface ExpressiveNote { points: string; /** An add-on's figure (addon-
 // shown; choosing a destination shows its list (src/client/catalog/navigation-bar.ts).
 const destinationsOfPhone = [{ value: 'home', label: 'Home', icon: symbols.home }, { value: 'music', label: 'Music', icon: symbols.libraryMusic }, { value: 'podcasts', label: 'Podcasts', icon: symbols.podcasts }];
 const shelves: Record<string, string[][]> = {
-  home: [['Morning mix', 'Made for you', '25 songs'], ['Focus', 'Instrumental, calm', '40 songs'], ['Recently played', 'Mirror lake and 11 more', '12 songs'], ['Road trip', 'Your playlist', '58 songs'], ['New releases', 'From artists you follow', '18 songs'], ['Late night', 'Slow and low', '31 songs']],
-  music: [['Mirror lake', 'Waterhouse', '2:44'], ['Honeydew', 'Waterhouse', '3:25'], ['Paper boats', 'The Lindens', '3:58'], ['Northern line', 'Ada Vale', '4:12'], ['Glasshouse', 'The Lindens', '3:07'], ['Slow river', 'Ada Vale', '5:01'], ['Small hours', 'Waterhouse', '3:39']],
+  home: [['Morning mix', 'Made for you', '25 songs'], ['Focus', 'Instrumental, calm', '40 songs'], ['Recently played', 'Imagine and 11 more', '12 songs'], ['Road trip', 'Your playlist', '58 songs'], ['New releases', 'From artists you follow', '18 songs'], ['Late night', 'Slow and low', '31 songs']],
+  music: [['Imagine', 'John Lennon', '3:04'], ['Caboclo', 'Arthur Verocai', '2:52'], ['Day by Day', 'E.T. Mensah', '2:45'], ['Andromeda', 'The Diasonics', '3:20'], ['Rosinha', 'Roberto Carlos', '2:45'], ['Sahara', 'Baligh Hamdi & Magid Khan', '4:56'], ['Helpless', 'Crosby, Stills, Nash & Young', '3:37']],
   podcasts: [['How cities grow', 'Urban Notes, episode 42', '38 min'], ['The kitchen table', 'Food Talk, episode 117', '52 min'], ['Night sky in winter', 'Look Up, episode 9', '27 min'], ['Learning to listen', 'Quiet Hours, episode 3', '44 min'], ['Small engines', 'Workshop, episode 71', '33 min']],
 };
 const labels: Record<string, string> = { home: 'Home', music: 'Music', podcasts: 'Podcasts' };
@@ -1294,7 +1288,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>The icon above its label, or beside it: <code>itemLayout: \'auto\'</code> switches at 600px wide.</li>'
       + '<li>A badge on any destination: a count, a short text, or a dot.</li>'
       + '<li>It can hide as the page scrolls down, and come back on the way up.</li></ul>',
-    caption: 'Three destinations at the bottom of a music app: playlists, songs and podcasts.',
+    caption: 'Three destinations at the bottom of a music app: albums, songs and podcasts.',
   },
 };
 const expressiveNote = (slug: string): string => {
