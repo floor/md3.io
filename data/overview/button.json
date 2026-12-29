@@ -4,7 +4,6 @@
     "label": "hero",
     "name": "concert's buttons",
     "background": "none",
-    "layout": "stage",
     "content": {
       "template": "concert-card",
       "elements": [
@@ -25,24 +24,49 @@
   },
   "glance": {
     "label": "glance",
-    "name": "order's buttons",
+    "name": "request's buttons",
     "background": "none",
-    "layout": "stage",
     "content": {
-      "template": "order-card",
+      "template": "app",
+      "app": "request",
       "elements": [
         {
-          "id": "details",
-          "text": "Details",
+          "id": "decline",
+          "text": "Decline",
           "variant": "text"
         },
         {
-          "id": "track",
-          "text": "Track order",
-          "variant": "filled",
-          "icon": "schedule"
+          "id": "later",
+          "text": "Later",
+          "variant": "tonal"
+        },
+        {
+          "id": "pay",
+          "text": "Pay €24.60",
+          "variant": "filled"
         }
       ]
+    },
+    "stage": {
+      "devices": [
+        "phone"
+      ],
+      "device": "phone",
+      "height": 520,
+      "cameras": {
+        "phone": {
+          "zoom": 1,
+          "margin": 20,
+          "at": [
+            0.5,
+            0.046
+          ],
+          "on": [
+            0.5,
+            0
+          ]
+        }
+      }
     }
   },
   "groups": [
@@ -50,7 +74,6 @@
       "key": "variant",
       "title": "Variant",
       "text": "Five, from most to least emphasis: filled for the one main action, tonal, elevated, outlined, and text for the least.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -99,7 +122,6 @@
       "key": "size",
       "title": "Size",
       "text": "From xs to xl.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -158,7 +180,6 @@
       "key": "shape",
       "title": "Shape",
       "text": "Round or square.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -185,7 +206,6 @@
       "key": "icon",
       "title": "Icon",
       "text": "An icon before the label, or after it.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -221,7 +241,6 @@
       "key": "toggle",
       "title": "Toggle",
       "text": "A toggle button keeps its selected state, and changes its colours with it.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -252,7 +271,6 @@
       "key": "disabled",
       "title": "State",
       "text": "Disabled, a button stays visible but takes no press.",
-      "layout": "stage",
       "set": true,
       "values": [
         {

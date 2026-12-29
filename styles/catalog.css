@@ -23,8 +23,8 @@
   font-family: "Roboto", sans-serif;
 }
 /* Tonal controls standing on a catalog card's stage need a step more colour than it. A playground has the theme's own
-   colors: its preview is what its code gives (the owner, 2026-11-30). */
-.catalog-visual:not(.playground, .property-stage, :has(> .catalog-frame)) {
+   colors: its preview is what its code gives (the owner, 2026-11-30), and so has a device stage's screen. */
+.catalog-visual:not(.playground, .property-stage, .device-stage__screen, :has(> .catalog-frame)) {
   --mtrl-sys-color-primary-container: color-mix(in srgb, var(--mtrl-sys-color-primary) 34%, var(--mtrl-sys-color-surface));
   --mtrl-sys-color-secondary-container: color-mix(in srgb, var(--mtrl-sys-color-primary) 34%, var(--mtrl-sys-color-surface));
   --mtrl-sys-color-tertiary-container: color-mix(in srgb, var(--mtrl-sys-color-tertiary) 42%, var(--mtrl-sys-color-surface));
@@ -89,7 +89,7 @@
 .catalog-stack--progress m-progress:first-child { flex: 0 1 200px; }
 
 .catalog-visual--tabs md3-catalog-tabs { width: 320px; zoom: 0.85; }
-.catalog-visual--text-field m-text-field, .catalog-visual--select m-select, .catalog-visual--datepicker m-datepicker { width: min(100%, 280px); }
+.catalog-visual--text-field m-text-field, .catalog-visual--select m-select:not(m-text-field-group > *), .catalog-visual--datepicker m-datepicker { width: min(100%, 280px); }
 .catalog-visual--search m-search { flex: 1; width: 100%; min-width: 0; max-width: 100%; }
 .catalog-visual--search m-search::part(search) { min-width: 0; width: 100%; }
 .catalog-visual--tabs .catalog-frame__screen { padding: 4px 0 0; }

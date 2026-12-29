@@ -13,6 +13,8 @@ export function fitFigure(block: HTMLElement): HTMLElement | null {
   // The figure's content, not its number: the number stays its size beside it.
   const content = value ? value.querySelector<HTMLElement>(':scope > :not(figcaption)') : block.querySelector<HTMLElement>(':scope > :not(.playground__corner):not(.playground__code)');
   if (!content) return null;
+  // A device stage places its device itself, by its camera (src/shared/device-stage.ts): nothing to fit.
+  if (content.classList.contains('device-stage')) return content;
   content.style.zoom = '';
   const style = getComputedStyle(block);
   const box = content.getBoundingClientRect();
@@ -53,7 +55,9 @@ export function firstFit(block: HTMLElement, fit: (block: HTMLElement) => unknow
   // A photo already in the frame, with nothing undrawn except a catalog placeholder, does not need the module graph.
   // A drawn component's photos are in its shadow root (a carousel's slides): they are in the frame as well.
   const photo = !!block.querySelector('img') || components.some(node => !!node.shadowRoot?.querySelector('img'));
-  const photoReady = photo && undrawn.every(node => node.localName.startsWith('md3-catalog-'));
+  // A device stage's screen shows without what its script draws over it (a snackbar, a dialog).
+  const staged = block.classList.contains('playground--staged');
+  const photoReady = (photo || staged) && undrawn.every(node => node.localName.startsWith('md3-catalog-'));
   if (undrawn.length && !photoReady) return;
   // A scaffold the server drew is whole: its panes are laid out by its stylesheet, and no script measures it again.
   // Its screen shows as a photo does, as soon as its sheets are in, not after the rest of a long page is parsed.
@@ -66,11 +70,12 @@ export function firstFit(block: HTMLElement, fit: (block: HTMLElement) => unknow
     // A picker has no photo. Waiting on a frame would measure it on every frame until its script finished.
     if (!photoReady && !drawnScaffold && document.readyState === 'loading') { document.addEventListener('readystatechange', look, { once: true }); return; }
     const pageSheets = [...document.querySelectorAll<HTMLLinkElement>('head link[rel="stylesheet"]')];
-    const pending = block.clientWidth === 0
+    // A stage is placed by its own CSS: it is not measured, which would lay out the page while it is parsed.
+    const pending = (!staged && block.clientWidth === 0)
       || sheets.some(link => link.isConnected && !link.sheet)
       || pageSheets.some(link => link.isConnected && !link.sheet);
     if (performance.now() < until && pending) { requestAnimationFrame(look); return; }
-    fit(block);
+    if (!staged) fit(block);
     block.dataset.playgroundFitted = '';
   };
   look();

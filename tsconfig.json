@@ -8,6 +8,7 @@
     "esModuleInterop": true,
     "allowImportingTsExtensions": true,
     "noEmit": true,
+    "allowJs": true,
     "types": ["bun"],
     "lib": ["ESNext", "DOM", "DOM.Iterable"],
     "jsx": "preserve",

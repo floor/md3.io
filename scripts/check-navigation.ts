@@ -245,8 +245,9 @@ try {
         console.error('Back destination:', fallback, kind, exit.url(), await exit.locator('h1').allTextContents());
         throw error;
       });
-      await exit.locator('#content h1').waitFor({ state: 'visible' });
-      assert.equal(await exit.locator('#content h1').evaluate(node => !!node.closest('[inert], [aria-hidden="true"]')), false, `${kind}: restored heading is accessible`);
+      // The page's own title, not the one of an example's app bar (`part="headline"`).
+      await exit.locator('#content h1:not([part])').waitFor({ state: 'visible' });
+      assert.equal(await exit.locator('#content h1:not([part])').evaluate(node => !!node.closest('[inert], [aria-hidden="true"]')), false, `${kind}: restored heading is accessible`);
       assert.equal(new URL(exit.url()).pathname, '/components/button/', `${kind}: Back returns to the page left behind`);
       await exit.unrouteAll({ behavior: 'wait' });
     }
@@ -340,7 +341,7 @@ try {
   const noScriptPaths = ['/components/button/', '/core/frameworks/', reactGuide, '/styles/color/', '/styles/shape/', '/styles/typography/', '/get-started/', '/why/', '/get-started/installation/', '/get-started/upgrading/'];
   for (const path of noScriptPaths) {
     await plain.goto(href(path));
-    assert.ok(await plain.locator('#content h1').textContent(), `${path}: complete server page with JS off`);
+    assert.ok(await plain.locator('#content h1:not([part])').textContent(), `${path}: complete server page with JS off`);
     await plain.locator('#site-primary-rail a[href="/core/"]').click();
     assert.equal(new URL(plain.url()).pathname, '/core/');
   }

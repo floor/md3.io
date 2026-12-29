@@ -1,5 +1,5 @@
 // A screen's tree in every framework (src/server/tree-code.ts): the whole tree, each framework's names and slots,
-// its icons imported, the site's data-* hooks left out, and Vanilla built from the factory with material elements.
+// its icons imported, the site's data-* hooks left out, and Vanilla made with the factories.
 import { describe, expect, test } from 'bun:test';
 import { LIST_DETAIL_NOTE, treeCodes } from '../src/server/tree-code';
 import { renderTree } from '../src/server/content';
@@ -14,11 +14,17 @@ const markup = `<m-scaffold layout="list-detail" list-label="Inbox" detail-label
 const codes = treeCodes(markup);
 
 describe('treeCodes', () => {
+  test('React keeps a part that is not edited inside one that is', () => {
+    const { react } = treeCodes('<div contenteditable="true"><p>Text</p><div contenteditable="false"><img src="a.jpg" alt="A"></div></div>');
+    expect(react).toContain('<div contentEditable suppressContentEditableWarning>');
+    expect(react).toContain('<div contentEditable={false}>');
+  });
+
   test('React writes the whole tree, its components imported and its icons from their files', () => {
     expect(codes.react).toContain("import { Scaffold } from 'material/react/scaffold';");
     expect(codes.react).toContain("import { Fab, List, ListItem, NavigationRail } from 'material/react';");
     expect(codes.react).toContain("import editIcon from './icons/edit.svg?raw';");
-    expect(codes.react).toContain('<NavigationRail slot="leading" value="inbox" noToggle>');
+    expect(codes.react).toContain('<NavigationRail slot="leading" defaultValue="inbox" noToggle>');
     expect(codes.react).toContain('<Fab slot="header" icon={editIcon} ariaLabel="Compose" />');
     expect(codes.react).toContain('<ListItem value="0" headline="Ali Connors" />');
     expect(codes.react).toContain('<article slot="detail" className="mail">');
@@ -37,13 +43,13 @@ describe('treeCodes', () => {
     expect(codes.svelte).toContain("<List {...{ slot: 'list' }} ariaLabel=\"Inbox\">");
     expect(codes.svelte).toContain("<article {...{ slot: 'detail' }} class=\"mail\">");
   });
-  test('Vanilla builds each pane from material elements and gives the factory its panes, labels and rail', () => {
-    expect(codes.vanilla).toContain("import { createScaffold } from 'material/components/scaffold';");
-    expect(codes.vanilla).toContain('defineAll();');
-    expect(codes.vanilla).toContain('const list = html(`\n  <m-list aria-label="Inbox">');
-    expect(codes.vanilla).not.toContain("createElement('div')");
-    expect(codes.vanilla).toContain("navigationRail.querySelector('m-fab[aria-label=\"Compose\"]').setAttribute('icon', editIcon);");
-    expect(codes.vanilla).toContain("  panes: { list, detail },\n  labels: { list: 'Inbox', detail: 'Message' },\n  leading: navigationRail,\n");
+  test('Vanilla makes each pane, its labels and the rail from the factories', () => {
+    expect(codes.vanilla).toContain("import { createFab, createList, createNavigationRail } from 'material';\nimport { createScaffold } from 'material/components/scaffold';");
+    expect(codes.vanilla).not.toMatch(/<m-|defineAll|querySelector\(|createElement\('div'\)/);
+    expect(codes.vanilla).toContain("header: createFab({ icon: editIcon, ariaLabel: 'Compose' }).element,");
+    expect(codes.vanilla).toMatch(/createList\(\{\s+ariaLabel: 'Inbox',/);
+    expect(codes.vanilla).toContain("  labels: { list: 'Inbox', detail: 'Message' },\n");
+    expect(codes.vanilla).toContain('document.body.append(scaffold.element);');
   });
 });
 

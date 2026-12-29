@@ -3,10 +3,26 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": {
-      "name": "phone-bottom",
-      "height": 400,
-      "homeBar": false
+    "stage": {
+      "devices": [
+        "phone"
+      ],
+      "device": "phone",
+      "still": true,
+      "cameras": {
+        "phone": {
+          "zoom": 0.9,
+          "margin": 56,
+          "at": [
+            0.5,
+            1
+          ],
+          "on": [
+            0.5,
+            0.93
+          ]
+        }
+      }
     },
     "name": "recipe app's bar",
     "content": {
@@ -36,71 +52,233 @@
       "lists": {
         "recipes": [
           [
-            "Raspberry jam",
+            "Strawberry jam",
             "Four jars",
-            "40 min"
+            "40 min",
+            1080
           ],
           [
-            "Lemon pasta",
+            "Red onion soup",
+            "Four people",
+            "50 min",
+            292
+          ],
+          [
+            "Lemon broth",
             "Two people",
-            "20 min"
+            "25 min",
+            326
           ],
           [
-            "Lentil soup",
-            "Six bowls",
-            "50 min"
+            "Red cabbage salad",
+            "Four people",
+            "15 min",
+            488
           ],
           [
-            "Flat bread",
-            "Eight pieces",
-            "90 min"
+            "Raspberry tart",
+            "Eight slices",
+            "70 min",
+            429
+          ],
+          [
+            "Garlic green beans",
+            "Four people",
+            "20 min",
+            627
+          ],
+          [
+            "Lemon oat biscuits",
+            "Twelve biscuits",
+            "30 min",
+            835
+          ],
+          [
+            "Strawberry muesli",
+            "One bowl",
+            "5 min",
+            493
+          ],
+          [
+            "Honey dressing",
+            "One jar",
+            "5 min",
+            312
+          ],
+          [
+            "Grape focaccia",
+            "Eight slices",
+            "150 min",
+            674
+          ],
+          [
+            "Pineapple chutney",
+            "Two jars",
+            "45 min",
+            824
+          ],
+          [
+            "Fig and almond porridge",
+            "One bowl",
+            "15 min",
+            999
           ]
         ],
         "saved": [
           [
-            "Lemon pasta",
+            "Raspberry tart",
             "Saved on Monday",
-            "20 min"
+            "70 min",
+            429
           ],
           [
-            "Flat bread",
+            "Lemon broth",
             "Saved last week",
-            "90 min"
+            "25 min",
+            326
+          ],
+          [
+            "Grape focaccia",
+            "Saved last week",
+            "150 min",
+            674
+          ],
+          [
+            "Red onion soup",
+            "Saved last week",
+            "50 min",
+            292
+          ],
+          [
+            "Honey dressing",
+            "Saved in May",
+            "5 min",
+            312
+          ],
+          [
+            "Red cabbage salad",
+            "Saved in May",
+            "15 min",
+            488
+          ],
+          [
+            "Fig and almond porridge",
+            "Saved in April",
+            "15 min",
+            999
+          ],
+          [
+            "Strawberry jam",
+            "Saved in March",
+            "40 min",
+            1080
           ]
         ],
         "shopping": [
           [
-            "Raspberries",
+            "Strawberries",
             "For the jam",
             "1 kg"
           ],
           [
             "Lemons",
-            "For the jam and the pasta",
+            "For the broth and the biscuits",
+            "6"
+          ],
+          [
+            "Red onions",
+            "For the soup",
             "4"
           ],
           [
-            "Red lentils",
-            "For the soup",
+            "Raspberries",
+            "For the tart",
             "500 g"
           ],
           [
-            "Flour",
-            "For the bread",
+            "Oats",
+            "For the biscuits",
+            "500 g"
+          ],
+          [
+            "Sugar",
+            "For the jam",
             "1 kg"
+          ],
+          [
+            "Butter",
+            "For the tart",
+            "250 g"
+          ],
+          [
+            "Honey",
+            "For the dressing",
+            "1 jar"
+          ],
+          [
+            "Black grapes",
+            "For the focaccia",
+            "300 g"
+          ],
+          [
+            "Yeast",
+            "For the focaccia",
+            "1 sachet"
+          ],
+          [
+            "Olive oil",
+            "For the focaccia",
+            "1 bottle"
+          ],
+          [
+            "Jam jars",
+            "For the jam",
+            "4"
           ]
         ]
-      }
+      },
+      "title": "Recipes"
     }
   },
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": {
-      "name": "phone-bottom",
-      "width": 420,
-      "height": 400,
-      "homeBar": false
+    "stage": {
+      "devices": [
+        "phone",
+        "tablet"
+      ],
+      "device": "phone",
+      "height": 440,
+      "cameras": {
+        "phone": {
+          "zoom": 1,
+          "margin": 20,
+          "at": [
+            0.5,
+            1
+          ],
+          "on": [
+            0.5,
+            0.93
+          ]
+        },
+        "tablet": {
+          "zoom": 0.55,
+          "margin": 44,
+          "at": [
+            0.5,
+            1
+          ],
+          "on": [
+            0.5,
+            0.94
+          ]
+        }
+      },
+      "models": {
+        "tablet": "ipad-mini"
+      }
     },
     "name": "music app's bar",
     "content": {
@@ -127,68 +305,188 @@
         }
       ],
       "lists": {
-        "home": [
-          [
-            "Morning mix",
-            "Made for you",
-            "25 songs"
-          ],
-          [
-            "Focus",
-            "Instrumental, calm",
-            "40 songs"
-          ],
-          [
-            "Road trip",
-            "Your playlist",
-            "58 songs"
-          ],
-          [
-            "Late night",
-            "Slow and low",
-            "31 songs"
+        "home": {
+          "albums": [
+            "Rubber Soul",
+            "Os Mutantes",
+            "Hunky Dory",
+            "Super Biton",
+            "Homework",
+            "Las Mosquitas",
+            "Talkie Walkie",
+            "Room on Fire",
+            "Rules",
+            "Cold Fact",
+            "Gal Costa",
+            "Step in the Arena",
+            "From Nubia to Cairo",
+            "Expreso Rítmico",
+            "Previsão do Tempo",
+            "Sound of Silver"
           ]
-        ],
-        "music": [
-          [
-            "Honeydew",
-            "Waterhouse",
-            "3:25"
-          ],
-          [
-            "Paper boats",
-            "The Lindens",
-            "3:58"
-          ],
-          [
-            "Slow river",
-            "Ada Vale",
-            "5:01"
-          ],
-          [
-            "Small hours",
-            "Waterhouse",
-            "3:39"
+        },
+        "music": {
+          "tracks": [
+            [
+              "Changes",
+              "Hunky Dory"
+            ],
+            [
+              "Sugar Man",
+              "Cold Fact"
+            ],
+            [
+              "Michelle",
+              "Rubber Soul"
+            ],
+            [
+              "Alone in Kyoto",
+              "Talkie Walkie"
+            ],
+            [
+              "A Minha Menina",
+              "Os Mutantes"
+            ],
+            [
+              "Around the World",
+              "Homework"
+            ],
+            [
+              "Tembleque",
+              "Las Mosquitas"
+            ],
+            [
+              "Someone Great",
+              "Sound of Silver"
+            ],
+            [
+              "Não Identificado",
+              "Gal Costa"
+            ],
+            [
+              "12:51",
+              "Room on Fire"
+            ],
+            [
+              "Este Tumbao",
+              "Expreso Rítmico"
+            ],
+            [
+              "Courage",
+              "Rules"
+            ],
+            [
+              "Mabruk",
+              "From Nubia to Cairo"
+            ],
+            [
+              "Check the Technique",
+              "Step in the Arena"
+            ],
+            [
+              "Mentira",
+              "Previsão do Tempo"
+            ],
+            [
+              "Nyeleni",
+              "Super Biton"
+            ]
           ]
-        ],
+        },
         "podcasts": [
           [
             "How cities grow",
             "Urban Notes, episode 42",
-            "38 min"
+            "38 min",
+            1067
           ],
           [
             "Night sky in winter",
             "Look Up, episode 9",
-            "27 min"
+            "27 min",
+            537
           ],
           [
             "Small engines",
             "Workshop, episode 71",
-            "33 min"
+            "33 min",
+            145
+          ],
+          [
+            "The first maps",
+            "Far Places, episode 18",
+            "41 min",
+            1018
+          ],
+          [
+            "Bread and salt",
+            "Table Talk, episode 60",
+            "29 min",
+            999
+          ],
+          [
+            "Bridges",
+            "Urban Notes, episode 41",
+            "35 min",
+            1067
+          ],
+          [
+            "A comet returns",
+            "Look Up, episode 8",
+            "24 min",
+            537
+          ],
+          [
+            "Bicycle gears",
+            "Workshop, episode 70",
+            "31 min",
+            145
+          ],
+          [
+            "Island ferries",
+            "Far Places, episode 17",
+            "44 min",
+            1018
+          ],
+          [
+            "The tea trade",
+            "Table Talk, episode 59",
+            "37 min",
+            999
+          ],
+          [
+            "Street trees",
+            "Urban Notes, episode 40",
+            "33 min",
+            1067
+          ],
+          [
+            "Reading the moon",
+            "Look Up, episode 7",
+            "26 min",
+            537
+          ],
+          [
+            "Clock repair",
+            "Workshop, episode 69",
+            "36 min",
+            145
+          ],
+          [
+            "Mountain huts",
+            "Far Places, episode 16",
+            "39 min",
+            1018
+          ],
+          [
+            "Pepper",
+            "Table Talk, episode 58",
+            "28 min",
+            999
           ]
         ]
-      }
+      },
+      "title": "Music"
     }
   },
   "groups": [
@@ -196,7 +494,6 @@
       "key": "item-layout",
       "title": "Item layout",
       "text": "The icon above the label, or beside it.",
-      "layout": "stage",
       "set": true,
       "stack": true,
       "values": [
@@ -264,7 +561,6 @@
       "key": "badges",
       "title": "Badges",
       "text": "A destination can carry a badge, a count or a dot.",
-      "layout": "stage",
       "set": true,
       "stack": true,
       "values": [

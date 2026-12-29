@@ -3,45 +3,298 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": {
-      "name": "phone-bottom",
-      "height": 380,
-      "homeBar": false
-    },
-    "name": "saved photo's snackbar",
+    "name": "photo's snackbar",
     "tools": {
       "open": "notifications"
     },
     "content": {
-      "template": "photo-snackbar",
-      "message": "Photo saved to your album",
-      "action": "View"
+      "template": "snackbar-app",
+      "app": "photos",
+      "message": "Photo moved to the bin",
+      "action": "Undo"
+    },
+    "stage": {
+      "devices": [
+        "phone"
+      ],
+      "device": "phone",
+      "still": true,
+      "cameras": {
+        "phone": {
+          "zoom": 1,
+          "margin": 40,
+          "at": [
+            0.5,
+            1
+          ],
+          "on": [
+            0.5,
+            0.93
+          ]
+        }
+      }
     }
   },
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": {
-      "name": "phone-bottom",
-      "height": 300,
-      "homeBar": false
-    },
-    "name": "archived message's snackbar",
+    "name": "inbox's snackbar",
     "tools": {
       "open": "notifications"
     },
     "content": {
-      "template": "mail-snackbar",
-      "message": "Email archived",
+      "template": "snackbar-app",
+      "app": "inbox",
+      "message": "Message archived",
       "action": "Undo"
+    },
+    "stage": {
+      "devices": [
+        "phone",
+        "tablet"
+      ],
+      "device": "phone",
+      "height": 360,
+      "cameras": {
+        "phone": {
+          "zoom": 1,
+          "margin": 20,
+          "at": [
+            0.5,
+            1
+          ],
+          "on": [
+            0.5,
+            0.93
+          ]
+        },
+        "tablet": {
+          "zoom": 1,
+          "margin": 20,
+          "at": [
+            0.5,
+            1
+          ],
+          "on": [
+            0.5,
+            0.93
+          ]
+        }
+      },
+      "models": {
+        "tablet": "ipad-mini"
+      }
     }
   },
   "groups": [
     {
+      "key": "placement",
+      "title": "Placement",
+      "text": "At the bottom of the screen, over the content and above what people press there: a FAB, a toolbar, a navigation bar. On a wide screen it can stand at the start instead of the centre, always in the same place.",
+      "values": [
+        {
+          "label": "bar",
+          "name": "Above a navigation bar. Give a recipe a heart, then View it.",
+          "content": {
+            "template": "snackbar-app",
+            "app": "recipes",
+            "message": "Added to favorites",
+            "action": "View"
+          },
+          "stage": {
+            "devices": [
+              "phone",
+              "tablet"
+            ],
+            "device": "phone",
+            "height": 360,
+            "cameras": {
+              "phone": {
+                "zoom": 1,
+                "margin": 20,
+                "at": [
+                  0.5,
+                  1
+                ],
+                "on": [
+                  0.5,
+                  0.93
+                ]
+              },
+              "tablet": {
+                "zoom": 1,
+                "margin": 20,
+                "at": [
+                  0.5,
+                  1
+                ],
+                "on": [
+                  0.5,
+                  0.93
+                ]
+              }
+            },
+            "models": {
+              "tablet": "ipad-mini"
+            }
+          }
+        },
+        {
+          "label": "start",
+          "name": "At the start of a wide screen, beside the rail. Delete a file, then look in the bin.",
+          "content": {
+            "template": "snackbar-app",
+            "app": "files",
+            "message": "Old lease moved to the bin",
+            "action": "Undo",
+            "position": "start"
+          },
+          "stage": {
+            "devices": [
+              "tablet",
+              "desktop"
+            ],
+            "device": "tablet",
+            "landscape": true,
+            "height": 360,
+            "models": {
+              "tablet": "ipad-mini",
+              "desktop": "window-1024"
+            },
+            "cameras": {
+              "tablet": {
+                "zoom": 0.7,
+                "at": [
+                  0.046,
+                  1
+                ],
+                "on": [
+                  0.1215,
+                  0.93
+                ]
+              },
+              "desktop": {
+                "zoom": 0.64,
+                "at": [
+                  0.118,
+                  1
+                ],
+                "on": [
+                  0.241,
+                  0.93
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "behavior",
+      "title": "Behavior",
+      "text": "With an action, it stays until it is used or dismissed. Without one it goes after a few seconds, so what was pressed says it too. One shows at a time: the next waits its turn.",
+      "row": true,
+      "values": [
+        {
+          "label": "short",
+          "name": "Press Save: the snackbar goes by itself, and the button says Saved.",
+          "content": {
+            "template": "snackbar-app",
+            "app": "profile",
+            "shut": true,
+            "message": "Profile saved"
+          },
+          "stage": {
+            "devices": [
+              "phone",
+              "tablet"
+            ],
+            "device": "phone",
+            "height": 360,
+            "cameras": {
+              "phone": {
+                "zoom": 1,
+                "margin": 20,
+                "at": [
+                  0.5,
+                  1
+                ],
+                "on": [
+                  0.5,
+                  0.93
+                ]
+              },
+              "tablet": {
+                "zoom": 1,
+                "margin": 20,
+                "at": [
+                  0.5,
+                  1
+                ],
+                "on": [
+                  0.5,
+                  0.93
+                ]
+              }
+            },
+            "models": {
+              "tablet": "ipad-mini"
+            }
+          }
+        },
+        {
+          "label": "queue",
+          "name": "Download all: the maps come together, their snackbars one after the other.",
+          "content": {
+            "template": "snackbar-app",
+            "app": "maps",
+            "shut": true,
+            "message": "Annecy is ready to use offline"
+          },
+          "stage": {
+            "devices": [
+              "phone",
+              "tablet"
+            ],
+            "device": "phone",
+            "height": 360,
+            "cameras": {
+              "phone": {
+                "zoom": 1,
+                "margin": 20,
+                "at": [
+                  0.5,
+                  1
+                ],
+                "on": [
+                  0.5,
+                  0.93
+                ]
+              },
+              "tablet": {
+                "zoom": 1,
+                "margin": 20,
+                "at": [
+                  0.5,
+                  1
+                ],
+                "on": [
+                  0.5,
+                  0.93
+                ]
+              }
+            },
+            "models": {
+              "tablet": "ipad-mini"
+            }
+          }
+        }
+      ]
+    },
+    {
       "key": "content",
       "title": "Content",
       "text": "A short message; one action at most, such as Undo; a close button where it stays until dismissed; and a longer message on two lines.",
-      "layout": "stage",
       "tools": {
         "open": "notifications"
       },
@@ -93,7 +346,6 @@
       "key": "close",
       "title": "Close button",
       "text": "A 48dp target, or the 40dp one of 3.16.",
-      "layout": "stage",
       "values": [
         {
           "label": "default",

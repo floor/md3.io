@@ -235,6 +235,9 @@ registerPage('site-content', (content, life) => {
   // A screen's code in every framework (a post's `tree` block): the playgrounds' framework menu on it.
   if (content.querySelector('[data-doc-code]')) void import('./code-frameworks').then(({ mountCodeFrameworks }) => { if (life.active) life.add(mountCodeFrameworks(content)); });
 
+  // A device stage: its devices, its camera, and its window kept in the site's theme (src/client/device-stage).
+  if (content.querySelector('[data-device-stage]')) void import('../device-stage').then(({ mountDeviceStages }) => { if (life.active) life.add(mountDeviceStages(content)); });
+
   // The Overview's property blocks (playground): their icon buttons, code view and own mode.
   const blocks = content.querySelectorAll<HTMLElement>('.playground:not(.playground--material)');
   if (blocks.length) void Promise.all([import('../playground/index'), import('./site-playground')]).then(([{ createPlayground }, { sitePlayground }]) => {

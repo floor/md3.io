@@ -168,6 +168,12 @@ function materialProvenance(provenance: ExportProvenance | undefined, measured: 
   const ref = commitLink ?? escape(shortCommit(measured?.version || fallbackVersion));
   return { title: `material ${ref}`, subtitle: dateLabel, inline: `material ${ref} · ${dateLabel}` };
 }
+/** What the token export measured: material's version, the export's date and the latest measurement's. */
+function exportProvenance(owners: readonly { measured: { version: string; date: string } | null; provenance?: ExportProvenance }[]): ReturnType<typeof materialProvenance> {
+  const matrix = load(), meta = exportSummary()?.meta;
+  const latest = owners.map(owner => owner.measured).filter((m): m is NonNullable<typeof m> => !!m).sort((a, b) => b.date.localeCompare(a.date))[0] ?? null;
+  return materialProvenance(meta ? { commit: meta.commit, materialVersion: meta.version, generatedAt: meta.generatedAt } : owners[0]?.provenance, latest, matrix.material, matrix.measured);
+}
 
 export const implementationCards = (matrix: Matrix, rows: Row[], count: CoverageCount | null, m3?: { count: number; read: string; tokens: Token[]; measured: { version: string; date: string } | null; headline?: LiveHeadCounts | null; summary?: ExportSummary | null; provenance?: ExportProvenance; sharedNote?: string; overview?: boolean }, flutter = false) => {
   // Each card as the components overview's (the owner, 2026-12-06): its media on top (the figure, what it counts, its
@@ -705,14 +711,8 @@ function tokenMatrixList(tokens: NonNullable<ReturnType<typeof matrixTokens>>): 
   const total = ownedEntries.length;
   const head = liveHead();
   const rev = head ? `${LIST_REV}-${head.material.commit.slice(0, 7)}-${Date.parse(head.generatedAt) || 0}` : LIST_REV;
-  const matrix = load();
   const summary = exportSummary();
-  const ownList = [...tokens.owners.values()];
-  const latestMeasured = ownList.map(o => o.measured).filter((m): m is NonNullable<typeof m> => !!m).sort((a, b) => b.date.localeCompare(a.date))[0] ?? null;
-  const prov = materialProvenance(
-    summary?.meta ? { commit: summary.meta.commit, materialVersion: summary.meta.version, generatedAt: summary.meta.generatedAt } : ownList[0]?.provenance,
-    latestMeasured, matrix.material, matrix.measured,
-  );
+  const prov = exportProvenance([...tokens.owners.values()]);
   const n = (x: number) => x.toLocaleString('en');
   const tokenLine = summary
     ? `<p class="matrix-coverage">${prov.inline} · <strong>${n(summary.material.denominator)} tokens</strong> (${n(summary.material.match)} match · ${n(summary.material.differs)} differ · ${n(summary.material.candidate)} unconfirmed${summary.material.notYetMeasured ? ` · ${n(summary.material.notYetMeasured)} unmeasured` : ''} · ${n(summary.material.notMeasurable)} not measurable · ${n(summary.material.acceptedDeviation)} accepted · ${n(summary.material.notImplemented)} not implemented; ${n(summary.material.notApplicable)} not applicable · ${n(summary.material.noValue)} no value${showCompose && summary.compose ? ` · Compose ${n(summary.compose.match)} match · ${n(summary.compose.declared)} not compared` : ''})</p>`
@@ -805,7 +805,6 @@ export function specsCoverageRows(params: URLSearchParams): { items: { id: strin
 }
 
 function componentCoveragePage(figures: ReturnType<typeof componentTokenCoverage>): { html: string } {
-  const matrix = load();
   const showCompose = isComposeShown();
   const sortOptions = showCompose
     ? [['name', 'Name'], ['material', 'material coverage'], ['compose', 'Compose Material 3 coverage']]
@@ -826,7 +825,8 @@ function componentCoveragePage(figures: ReturnType<typeof componentTokenCoverage
   // No cards on Coverage either (the owner, 2026-12-17): one introduction, then the list.
   const head = `<p class="specs-intro">${showCompose
     ? "Coverage counts, for each component, how many of its M3 tokens each implementation has a value for: measured in material's browser runs, declared in Compose Material 3's token files."
-    : "Coverage counts, for each component, how many of its M3 tokens material has measured in the browser, whether the value matches or not."} Whether those values conform is on the <a href="/core/design-tokens/">Overview</a>. Tokens that don't apply to material are left out of each count. Sort, search, or filter the list by full, partial or no coverage.</p>`;
+    : "Coverage counts, for each component, how many of its M3 tokens material has measured in the browser, whether the value matches or not."} Whether those values conform is on the <a href="/core/design-tokens/">Overview</a>. Tokens that don't apply to material are left out of each count. Sort, search, or filter the list by full, partial or no coverage.</p>`
+    + `<p class="matrix-coverage">${exportProvenance([...matrixTokens()?.owners.values() ?? []]).inline}</p>`;
   const cards = '';
   return { html: serverRender(`<div class="matrix matrix--tokens matrix--component-coverage matrix--scripted" data-impls="${showCompose ? 2 : 1}">${liveBanner()}${head}${cards}<div class="matrix-panel token-table matrix-token-table">${toolbar}${filters}<p class="matrix-footer" role="status"><strong data-matrix-count>${figures.length}</strong> of ${figures.length} components shown</p><div class="component-coverage__head" aria-hidden="true"><span>Component</span><span>M3 tokens</span><span>material</span>${showCompose ? '<span>Compose Material 3</span>' : ''}</div><ul class="component-coverage__rows">${rows}</ul><p class="matrix-empty" hidden>No component matches</p></div></div>`, ['m-card', 'm-progress', 'm-select', 'm-select-option', 'm-search', 'm-chips']) };
 }

@@ -32,7 +32,7 @@ app-bar:
 ### A large flexible bar that compresses
 
 Past `scrollThreshold` pixels of window scroll, the bar takes its scrolled state:
-`surface-container` and one level of elevation. A medium, large or flexible bar compresses
+`surface-container`, without a shadow. A medium, large or flexible bar compresses
 to 64dp, moving the title into the top row. Use `compressible: false` to keep its height.
 
 ```example

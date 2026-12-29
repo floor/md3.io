@@ -19,7 +19,7 @@ const destinations = ['Get started', 'Core', 'Styles', 'Components', ...(addonsP
 const widths = [360, 390, 412, 700, 840, 1024, 1440];
 const frameworkPaths = ['react', 'vue', 'svelte', 'solid'].map(name => `/core/frameworks/${name}/`);
 // Develop left the rail (the owner, 2026-12-22): Get started holds the guides for a project, Core the library's own.
-// The owner, 2026-12-23: the framework guides are Core's Frameworks, Specs is Core's Design tokens (dev only),
+// The owner, 2026-12-23: the framework guides are Core's Frameworks, Specs is Core's Design tokens (published 2026-12-28),
 // and the old Theming page is Styles' Custom properties, in its Stylesheets group (the owner's name, 2026-12-23).
 // Styling's guides are Styles' Stylesheets group (the owner, 2026-12-23): Get started has no group left.
 const startLinks = ['/get-started/', '/get-started/installation/', '/get-started/bundle-size/', '/get-started/performance/', '/get-started/upgrading/'];

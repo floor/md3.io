@@ -3,10 +3,10 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": "stage",
-    "name": "date range picker",
+    "name": "stay's date range picker",
     "content": {
-      "template": "picker",
+      "template": "picker-app",
+      "app": "stay",
       "label": "Select dates",
       "variant": "modal",
       "selectionMode": "range",
@@ -14,18 +14,58 @@
         "{day+7}",
         "{day+13}"
       ]
+    },
+    "stage": {
+      "devices": [
+        "phone"
+      ],
+      "device": "phone",
+      "still": true,
+      "cameras": {
+        "phone": {
+          "zoom": 0.75,
+          "at": [0.5, 0.5],
+          "on": [0.5, 0.5]
+        }
+      }
     }
   },
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": "stage",
-    "name": "date entry",
+    "name": "a new event's date picker",
     "content": {
-      "template": "picker",
-      "label": "Select date",
-      "variant": "modal-input",
-      "value": "{day+7}"
+      "template": "event-app",
+      "label": "Date",
+      "variant": "docked",
+      "value": "{day+7}",
+      "closeOnSelect": true
+    },
+    "stage": {
+      "devices": [
+        "phone",
+        "tablet"
+      ],
+      "device": "tablet",
+      "height": 520,
+      "cameras": {
+        "phone": {
+          "zoom": 0.7,
+          "margin": 20,
+          "at": [0.5, 0.5],
+          "on": [0.5, 0.48]
+        },
+        "tablet": {
+          "zoom": 1,
+          "margin": 40,
+          "least": 0.62,
+          "at": [0.5, 0.045],
+          "on": [0.5, 0]
+        }
+      },
+      "models": {
+        "tablet": "ipad-mini"
+      }
     }
   },
   "groups": [
@@ -33,7 +73,6 @@
       "key": "variant",
       "title": "Variant",
       "text": "The form: inline under the field, a dialog, or a dialog opened on date entry.",
-      "layout": "stage",
       "row": true,
       "values": [
         {
@@ -70,7 +109,6 @@
       "key": "selection",
       "title": "Selection",
       "text": "One date, or a start and an end.",
-      "layout": "stage",
       "row": true,
       "values": [
         {
@@ -101,7 +139,6 @@
       "key": "view",
       "title": "Initial view",
       "text": "The calendar opens on the days, the months or the years.",
-      "layout": "stage",
       "row": true,
       "values": [
         {

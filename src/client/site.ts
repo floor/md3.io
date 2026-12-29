@@ -3,6 +3,7 @@ import './site/client-navigation';
 import './site/release-toolbar';
 import { startClocks } from './site/clock';
 import { applyTheme } from './theme/theme-sheets';
+import { inStep } from './theme/in-step';
 import { currentAppearance, onAppearance, setAppearance } from './site/appearance';
 const root = document.documentElement;
 // The mode button is material's icon button (base.eta): its label goes on the host and,
@@ -22,7 +23,7 @@ void customElements.whenDefined('m-top-app-bar').then(() => {
 // the Themes menu and the mode from the moon. appearance.ts is its only writer; the
 // header, like every other place, applies the `md3:appearance` event it dispatches.
 themeToggle?.addEventListener('click', () => {
-  setAppearance({ mode: currentAppearance().mode === 'dark' ? 'light' : 'dark' });
+  inStep(() => setAppearance({ mode: currentAppearance().mode === 'dark' ? 'light' : 'dark' }));
 });
 
 // The header's Themes control (base.eta): material's icon button, server-rendered and

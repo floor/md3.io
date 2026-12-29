@@ -70,10 +70,13 @@ export function componentTabMarkdown(slug: string, tab: 'develop' | 'accessibili
 
 const INTRO = 'material is an independent Material Design 3 component library for the web, with M3 Expressive components: plain JavaScript factories (`createButton()`), web components (`<m-button>`), and React, Vue, Svelte and Solid wrappers, in TypeScript, with no runtime dependencies. Install it with `npm install material`. md3.io is its site: a live playground for every component, its API, and guides.';
 
+// The guides that are documents: Core's Design tokens are tables drawn from data, with no Markdown to give.
+const documentGroups = guideGroups.map(group => ({ ...group, items: group.items.filter(item => isGuide(item.slug)) }));
+
 /** /llms.txt: the library in a paragraph, then every page as Markdown, grouped. */
 export function llmsTxt(): string {
   const line = (name: string, href: string, note = '') => `- [${name}](${SITE}${href})${note ? `: ${note}` : ''}`;
-  const guides = guideGroups.map(group => `## ${group.label}\n\n${group.items.map(item => line(item.name, markdownHref(item.slug), item.summary)).join('\n')}`).join('\n\n');
+  const guides = documentGroups.map(group => `## ${group.label}\n\n${group.items.map(item => line(item.name, markdownHref(item.slug), item.summary)).join('\n')}`).join('\n\n');
   const list = [...componentSlugs].filter(slug => isComponentDoc(slug) && !isHiddenComponent(slug)).sort((a, b) => components[a].name.localeCompare(components[b].name, 'en'));
   // A component's accessibility notes are listed when its document has them.
   const componentLines = list.map(slug => line(`${components[slug].name}`, markdownHref(slug), `${components[slug].description}${componentTabMarkdown(slug, 'accessibility') ? ` Accessibility: ${SITE}${markdownHref(slug, 'accessibility')}` : ''}`));
@@ -82,7 +85,7 @@ export function llmsTxt(): string {
 
 /** /llms-full.txt: every guide, then every component, whole. */
 export function llmsFullTxt(): string {
-  const guides = guideGroups.flatMap(group => group.items.map(item => item.slug));
+  const guides = documentGroups.flatMap(group => group.items.map(item => item.slug));
   const list = [...componentSlugs].filter(slug => isComponentDoc(slug) && !isHiddenComponent(slug)).sort((a, b) => components[a].name.localeCompare(components[b].name, 'en'));
   const part = (slug: string) => `<!-- ${SITE}${markdownHref(slug)} -->\n\n${documentMarkdown(slug)}`;
   return `# md3.io: material, Material 3 Expressive components for the web\n\n> ${INTRO}\n\n${getStartedMarkdown()}\n---\n\n${[...guides, ...list].map(part).join('\n---\n\n')}`;

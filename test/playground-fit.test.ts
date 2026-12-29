@@ -13,7 +13,7 @@ afterEach(() => {
 });
 
 /** A server-drawn playground: one custom element, its shadow sheets, and the page sheets in the head. */
-function page(options: { width: number; shadow: Link[] | null; head: Link[]; name?: string; photo?: boolean; shadowPhoto?: boolean }) {
+function page(options: { width: number; shadow: Link[] | null; head: Link[]; name?: string; photo?: boolean; shadowPhoto?: boolean; staged?: boolean }) {
   const frames: FrameRequestCallback[] = [];
   const ready: (() => void)[] = [];
   const element = {
@@ -23,6 +23,7 @@ function page(options: { width: number; shadow: Link[] | null; head: Link[]; nam
   const dataset: Record<string, string | undefined> = {};
   const block = {
     dataset,
+    classList: { contains: (name: string) => name === 'playground--staged' && !!options.staged },
     isConnected: true,
     clientWidth: options.width,
     querySelectorAll: () => [element],
@@ -152,6 +153,19 @@ describe('first fit', () => {
     expect(fitted).toBe(1);
     expect(dataset.playgroundFitted).toBe('');
     expect(frames).toHaveLength(0);
+    expect(ready).toHaveLength(0);
+  });
+
+  test('shows a device stage as soon as its sheets are in, without measuring it: its own CSS places it', () => {
+    const sheet: Link = { isConnected: true, sheet: null };
+    const { block, frames, dataset, ready } = page({ width: 0, staged: true, shadow: [sheet], head: [{ isConnected: true, sheet: {} }] });
+    let fitted = 0;
+    firstFit(block as unknown as HTMLElement, () => { fitted++; });
+    expect(dataset.playgroundFitted).toBeUndefined();
+    sheet.sheet = {};
+    frames.shift()!(0);
+    expect(dataset.playgroundFitted).toBe('');
+    expect(fitted).toBe(0);
     expect(ready).toHaveLength(0);
   });
 

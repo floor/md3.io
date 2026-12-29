@@ -338,7 +338,8 @@ restore_registry_addons() {
 build_and_probe() {
   local probe_url= attempt
   phase=candidate-build
-  (cd "$stage" && "$bun" run build) || return 1
+  # The photos the live preview has encoded are taken over; the build checks each one.
+  (cd "$stage" && MD3_PHOTOS_FROM="$dir/dist" "$bun" run build) || return 1
   marker="<meta name=\"md3-preview\" content=\"material $version${addons_version:+; material-addons $addons_version}; next $built_short\">"
   phase=candidate-health
   (cd "$stage" && exec env HOST=127.0.0.1 PORT=0 MD3_PREVIEW=next "$bun" server.ts) > "$stage/.probe.log" 2>&1 &

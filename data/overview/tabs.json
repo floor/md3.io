@@ -3,10 +3,6 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": {
-      "name": "phone-top",
-      "height": 400
-    },
     "name": "trip's tabs",
     "content": {
       "template": "places",
@@ -36,50 +32,155 @@
           [
             "Geneva to Lisbon",
             "Fri 14 May, seat 12A",
-            "8:05"
+            "8:05",
+            "flight"
           ],
           [
             "Lisbon to Geneva",
             "Mon 17 May, seat 9C",
-            "19:40"
+            "19:40",
+            "flight"
+          ],
+          [
+            "Cabin bag",
+            "8 kg, both ways",
+            "Included",
+            "luggage"
+          ],
+          [
+            "Checked bag",
+            "23 kg, both ways",
+            "€60",
+            "luggage"
+          ],
+          [
+            "Online check-in",
+            "Opens Thu 13 May",
+            "8:05",
+            "smartphone"
+          ],
+          [
+            "Airport train",
+            "Red line to Saldanha",
+            "25 min",
+            "nearMe"
+          ],
+          [
+            "Change or cancel",
+            "Until Wed 12 May",
+            "€35",
+            "calendarToday"
           ]
         ],
         "stays": [
           [
             "Casa do Rio",
             "Alfama, three nights",
-            "€420"
+            "€420",
+            "hotel"
           ],
           [
             "Late check-out",
             "Monday until 14:00",
-            "Free"
+            "Free",
+            "schedule"
+          ],
+          [
+            "Breakfast",
+            "On the terrace, from 8:00",
+            "Included",
+            "restaurant"
+          ],
+          [
+            "Check-in",
+            "Friday from 15:00",
+            "Code",
+            "home"
+          ],
+          [
+            "City tax",
+            "Paid at the desk",
+            "€12",
+            "payments"
+          ],
+          [
+            "Luggage room",
+            "Open day and night",
+            "Free",
+            "luggage"
           ]
         ],
         "places": [
           [
             "Tile museum",
             "Saturday morning",
-            "10:00"
+            "10:00",
+            508
           ],
           [
             "Tram 28",
             "From Martim Moniz",
-            "14:30"
+            "14:30",
+            670
           ],
           [
             "Ristorante Lumen",
             "Dinner for two",
-            "20:00"
+            "20:00",
+            835
+          ],
+          [
+            "Castle walk",
+            "Before the heat",
+            "Sunday",
+            1040
+          ],
+          [
+            "Alfama market",
+            "Tuesday and Saturday",
+            "9:00",
+            1080
+          ],
+          [
+            "Pastry class",
+            "Belém, two hours",
+            "15:00",
+            999
+          ],
+          [
+            "River ferry",
+            "To Cacilhas",
+            "18:10",
+            271
           ]
         ]
+      }
+    },
+    "stage": {
+      "devices": [
+        "phone"
+      ],
+      "device": "phone",
+      "still": true,
+      "cameras": {
+        "phone": {
+          "zoom": 0.9,
+          "margin": 40,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.1
+          ]
+        }
       }
     }
   },
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": "stage",
     "name": "music library's tabs",
     "content": {
       "template": "places",
@@ -103,68 +204,192 @@
         }
       ],
       "lists": {
-        "albums": [
-          [
-            "Glasshouse",
-            "The Lindens",
-            "2024"
+        "albums": {
+          "albums": [
+            "Abbey Road",
+            "Plantasia",
+            "At Last!",
+            "Cyclorama",
+            "Thriller",
+            "Tropical Dandy",
+            "Discovery",
+            "Bryter Layter",
+            "Ziggy Stardust",
+            "Miriam Makeba",
+            "The Reminder",
+            "Nuova Napoli",
+            "Let's Dance",
+            "Tom Tom Club",
+            "Solo Piano",
+            "Moon Safari"
           ],
-          [
-            "Open water",
-            "Ada Vale",
-            "2025"
-          ],
-          [
-            "Mirror lake",
-            "Waterhouse",
-            "2026"
-          ],
-          [
-            "Northern line",
-            "Ada Vale",
-            "2023"
+          "open": true
+        },
+        "songs": {
+          "tracks": [
+            [
+              "Something About Us",
+              "Discovery"
+            ],
+            [
+              "Here Comes the Sun",
+              "Abbey Road"
+            ],
+            [
+              "La femme d'argent",
+              "Moon Safari"
+            ],
+            [
+              "At Last",
+              "At Last!"
+            ],
+            [
+              "Genius of Love",
+              "Tom Tom Club"
+            ],
+            [
+              "Honey Moon",
+              "Tropical Dandy"
+            ],
+            [
+              "Starman",
+              "Ziggy Stardust"
+            ],
+            [
+              "Artemis",
+              "Cyclorama"
+            ],
+            [
+              "Billie Jean",
+              "Thriller"
+            ],
+            [
+              "The Click Song",
+              "Miriam Makeba"
+            ],
+            [
+              "Je Vulesse",
+              "Nuova Napoli"
+            ],
+            [
+              "1234",
+              "The Reminder"
+            ],
+            [
+              "Fly",
+              "Bryter Layter"
+            ],
+            [
+              "Baby's Tears Blues",
+              "Plantasia"
+            ],
+            [
+              "Modern Love",
+              "Let's Dance"
+            ]
           ]
-        ],
-        "songs": [
-          [
-            "Honeydew",
-            "Waterhouse",
-            "3:25"
-          ],
-          [
-            "Paper boats",
-            "The Lindens",
-            "3:58"
-          ],
-          [
-            "Slow river",
-            "Ada Vale",
-            "5:01"
-          ],
-          [
-            "Small hours",
-            "Waterhouse",
-            "3:39"
+        },
+        "artists": {
+          "people": [
+            [
+              "Air",
+              "1 album"
+            ],
+            [
+              "The Beatles",
+              "1 album"
+            ],
+            [
+              "Daft Punk",
+              "1 album"
+            ],
+            [
+              "David Bowie",
+              "2 albums"
+            ],
+            [
+              "Etta James",
+              "1 album"
+            ],
+            [
+              "Feist",
+              "1 album"
+            ],
+            [
+              "Gonzales",
+              "1 album"
+            ],
+            [
+              "Haruomi Hosono",
+              "1 album"
+            ],
+            [
+              "Michael Jackson",
+              "1 album"
+            ],
+            [
+              "Miriam Makeba",
+              "1 album"
+            ],
+            [
+              "Mort Garson",
+              "1 album"
+            ],
+            [
+              "Nick Drake",
+              "1 album"
+            ],
+            [
+              "Nu Guinea",
+              "1 album"
+            ],
+            [
+              "Polo & Pan",
+              "1 album"
+            ],
+            [
+              "Tom Tom Club",
+              "1 album"
+            ]
           ]
-        ],
-        "artists": [
-          [
-            "Ada Vale",
-            "4 albums"
+        }
+      }
+    },
+    "stage": {
+      "devices": [
+        "phone",
+        "tablet"
+      ],
+      "device": "phone",
+      "height": 500,
+      "cameras": {
+        "phone": {
+          "zoom": 1,
+          "margin": 20,
+          "at": [
+            0.5,
+            0
           ],
-          [
-            "The Lindens",
-            "3 albums"
-          ],
-          [
-            "Waterhouse",
-            "5 albums"
-          ],
-          [
-            "Harbour lights",
-            "2 albums"
+          "on": [
+            0.5,
+            0.064
           ]
-        ]
+        },
+        "tablet": {
+          "zoom": 0.62,
+          "margin": 44,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.08
+          ]
+        }
+      },
+      "models": {
+        "tablet": "ipad-mini"
       }
     }
   },
@@ -173,7 +398,6 @@
       "key": "variant",
       "title": "Variant",
       "text": "Primary tabs, for a page's main destinations, or secondary tabs, within a section.",
-      "layout": "stage",
       "set": true,
       "stack": true,
       "values": [
@@ -231,7 +455,6 @@
       "key": "icons",
       "title": "Icons",
       "text": "A label alone, an icon above the label, or an icon alone, with a name for screen readers.",
-      "layout": "stage",
       "set": true,
       "stack": true,
       "values": [
@@ -319,7 +542,6 @@
       "key": "badge",
       "title": "Badge",
       "text": "A tab can carry a badge: a count or a short text.",
-      "layout": "stage",
       "set": true,
       "single": true,
       "values": [

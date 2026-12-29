@@ -1,17 +1,15 @@
 // Local content-hashed photo helpers for client-rendered catalog figures.
+import { photoKeyOf } from '../../shared/photo-urls';
 import catalogPhotos, { type CatalogPhotoEntry } from './photo-catalog-map';
 
-const PICSUM_URL = /^https:\/\/picsum\.photos\/id\/(\d+)\/(\d+)\/(\d+)$/;
-
 export function catalogPhoto(url: string): CatalogPhotoEntry | null {
-  const match = PICSUM_URL.exec(url);
-  if (!match) return null;
-  return catalogPhotos[`${match[1]}/${match[2]}/${match[3]}`] ?? null;
+  const key = photoKeyOf(url);
+  return key ? catalogPhotos[key] ?? null : null;
 }
 
-/** Local hashed WebP URL for a single-URL component slot (e.g. createCarousel). */
+/** The local 2x AVIF for a component that takes one URL (e.g. createCarousel): the file the server draws there. */
 export function localCatalogPhotoUrl(url: string): string {
-  return catalogPhoto(url)?.webp2 ?? url;
+  return catalogPhoto(url)?.avif2 ?? url;
 }
 
 /** Render a local `<picture>` with AVIF + WebP + JPEG 1x/2x sources for a catalog figure. */

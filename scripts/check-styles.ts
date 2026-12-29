@@ -15,6 +15,7 @@ import { THEME_ROLES, argbFromRgba, seedsFromPixels, themeColors, type VariantNa
 import { contrastRatio } from '../src/shared/color';
 import { checkedThemeRoles, INHERITED_FIXED_ROLES } from './theme-css-expectations';
 import { THEME_COLORS } from '../src/shared/theme-choice';
+import { switchMode } from './panel-driver';
 
 const server = process.env.BASE_URL ? null : Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: (await import('../server')).handleRequest });
 const base = (process.env.BASE_URL ?? server!.url.href).replace(/\/$/, '');
@@ -333,7 +334,7 @@ try {
   const appColor = () => page.locator('.theme-app').evaluate(element => getComputedStyle(element).color);
   const siteMode = () => page.evaluate(() => document.documentElement.dataset.themeMode);
   const primaryFor = (mode: string | undefined) => (mode === 'light' ? orangePrimary : orangeDarkPrimary);
-  const toggleSite = () => page.locator('#theme-toggle').click();
+  const toggleSite = () => switchMode(page, page.locator('#theme-toggle'));
   const card = page.locator('.md3-scheme-card');
   const cardBefore = await card.elementHandle();
   await until(() => lightPrimary.getAttribute('data-hex'), primaryFor(await siteMode()), 'The card is in the site\'s mode');

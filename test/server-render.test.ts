@@ -58,6 +58,11 @@ describe('serverRender allow-list and figure SSR guard', () => {
     expect(unlisted, `Unlisted renderable tags in component figures: ${unlisted.join(', ')}`).toEqual([]);
   }, 30000);
 
+  test('a time picker in the page is drawn on the server, its dialog is not', () => {
+    expect(serverRender('<m-timepicker inline type="scroll" value="07:00"></m-timepicker>')).toContain('<template shadowrootmode');
+    expect(serverRender('<m-timepicker type="scroll" value="07:00" title="Inline time"></m-timepicker>')).not.toContain('<template shadowrootmode');
+  });
+
   test('scroll-fields Overview, Develop, and Accessibility render every m-scroll-field on the server', async () => {
     for (const [path, minCount] of [
       // Usage, Anatomy and Behavior are hidden while Usage is redone (the owner, 2026-12-18).
@@ -77,7 +82,7 @@ describe('serverRender allow-list and figure SSR guard', () => {
     }
   });
 
-  test('text-field Overview server-renders all three connected m-text-field-group figures', async () => {
+  test('text-field Overview server-renders all six connected m-text-field-groups', async () => {
     const res = await handleRequest(new Request('http://127.0.0.1/components/text-field/'));
     expect(res.status).toBe(200);
     const html = await res.text();
@@ -85,8 +90,8 @@ describe('serverRender allow-list and figure SSR guard', () => {
     const main = stripCodeBlocks(start >= 0 ? html.slice(start) : html);
     const total = (main.match(/<m-text-field-group[\s>]/g) ?? []).length;
     const drawn = (main.match(/<m-text-field-group[^>]*><template shadowrootmode/g) ?? []).length;
-    expect(total).toBe(3);
-    expect(drawn).toBe(3);
+    expect(total).toBe(6);
+    expect(drawn).toBe(6);
     expect(main).toContain('--mtrl-text-field-corner-es:');
     expect(main).toContain('mtrl-text-field-group--horizontal');
   });

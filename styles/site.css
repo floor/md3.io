@@ -523,9 +523,10 @@ m-drawer::part(section-label) { color: var(--mtrl-sys-color-primary); font-weigh
 /* A post's header playground (the owner, 2026-12-22: "remove the outer frame"): its phone on the pattern, no card. */
 .blog-hero__art > .blog-hero__playground { background: none; border-radius: 0; box-shadow: none; padding: 0; min-height: 0; width: min(100%, 440px); }
 .blog-hero__playground .catalog-visual.property-stage.playground { padding: 0; background: none; min-height: 0; }
-/* A phone cut at the bottom stands on the tile's bottom edge; a whole phone is centred in the tile (the owner, 2026-12-24). */
-.blog-hero__art:has(> .blog-hero__playground .playground__frame--crop-top) { padding-bottom: 0; }
-.blog-hero__art > .blog-hero__playground:has(.playground__frame--crop-top) { align-self: end; }
+/* A device stage fills the tile, which cuts its device; a phone drawn whole is centred in the tile (the owner, 2026-12-24). */
+.blog-hero__art:has(> .blog-hero__playground .device-stage) { padding: 0; }
+.blog-hero__art > .blog-hero__playground:has(.device-stage) { align-self: stretch; justify-self: stretch; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); width: auto; min-height: 480px; }
+.blog-hero__playground:has(.device-stage) > .playground-group { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
 /* The Blog's shapes (src/client/patterns/shapes.ts) fill the tile, under a post's own art. */
 .pattern-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .blog-hero__art > :not(.pattern-canvas, .mtrl-pattern__svg) { position: relative; z-index: 1; }

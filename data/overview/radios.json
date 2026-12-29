@@ -3,7 +3,6 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": "stage",
     "name": "ticket choice",
     "content": {
       "template": "panel",
@@ -39,34 +38,85 @@
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": "stage",
     "name": "checkout's delivery",
     "content": {
-      "template": "panel",
-      "scene": "Delivery",
-      "action": "Continue",
+      "template": "app",
+      "app": "delivery",
       "elements": [
+        {
+          "id": "place",
+          "name": "place",
+          "ariaLabel": "Ship to",
+          "value": "home",
+          "options": [
+            {
+              "value": "home",
+              "label": "Home"
+            },
+            {
+              "value": "office",
+              "label": "Office"
+            }
+          ]
+        },
         {
           "id": "delivery",
           "name": "delivery",
           "ariaLabel": "Delivery",
-          "value": "express",
+          "value": "tomorrow",
           "options": [
             {
               "value": "standard",
               "label": "Standard, 3 to 5 days · free"
             },
             {
-              "value": "express",
-              "label": "Express, next day · €9"
+              "value": "tomorrow",
+              "label": "Express, tomorrow · €4"
             },
             {
-              "value": "pickup",
-              "label": "Pick up in store · free"
+              "value": "tonight",
+              "label": "Tonight, 6 to 9 PM · €9"
             }
           ]
         }
       ]
+    },
+    "stage": {
+      "devices": [
+        "phone",
+        "tablet"
+      ],
+      "device": "phone",
+      "height": 600,
+      "models": {
+        "tablet": "ipad-mini"
+      },
+      "cameras": {
+        "phone": {
+          "zoom": 1,
+          "margin": 20,
+          "at": [
+            0.5,
+            0.046
+          ],
+          "on": [
+            0.5,
+            0
+          ]
+        },
+        "tablet": {
+          "zoom": 1,
+          "margin": 40,
+          "at": [
+            0.5,
+            0.045
+          ],
+          "on": [
+            0.5,
+            0
+          ]
+        }
+      }
     }
   },
   "groups": [
@@ -74,7 +124,6 @@
       "key": "selection",
       "title": "Selection",
       "text": "One option of a set, at most: none chosen yet, or one.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -130,8 +179,7 @@
     {
       "key": "direction",
       "title": "Direction",
-      "text": "A column, or a row for two or three short options.",
-      "layout": "stage",
+      "text": "A column, easier to read down; a row only for two or three very short options.",
       "set": true,
       "values": [
         {
@@ -190,7 +238,6 @@
       "key": "disabled",
       "title": "Disabled",
       "text": "One option out of reach, or the whole group.",
-      "layout": "stage",
       "set": true,
       "values": [
         {

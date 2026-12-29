@@ -1,6 +1,8 @@
 // The checkbox card: <m-checkbox>.
 import 'material/elements/css/checkbox';
 import { defineCheckbox } from 'material/elements';
+import { addUp } from '../../../data/scenes/add-up.js';
+import { runScene } from './scene-app';
 
 type Box = HTMLElement & { checked?: boolean; indeterminate?: boolean };
 // The At a glance group: the parent follows its four children (all, some, none), and sets them all.
@@ -39,6 +41,6 @@ export const define = (visual?: Element): void | (() => void) => {
   // A figure's scene may hold one.
   if (visual?.querySelector('m-card')) void import('./card').then(scene => scene.define());
   if (!visual) return;
-  const undo = [parentOf(visual), counted(visual)];
+  const undo = [parentOf(visual), counted(visual), runScene(visual, 'data-bowl-app', addUp)];
   return () => { for (const stop of undo) stop?.(); };
 };

@@ -17,8 +17,10 @@ export const stylesPublic = typeof process !== 'undefined' && !!process.env?.MD3
 // components visible in next.md3.io?" — a component's Specs tab also shows on the next preview
 // (MD3_PREVIEW=next); the /specs/ section (Overview, Matrix, Coverage) stays dev-only for the owner's review.
 // The owner, 2026-12-11: "stop hiding the components specs page ... but not the main specs in the main rail
-// navigation": a component's Specs tab shows on md3.io too; the /specs/ section stays dev-only.
-export const specsPublic = typeof process !== 'undefined' && !!process.env?.MD3_LIVE_RELOAD_PORT;
+// navigation": a component's Specs tab shows on md3.io too.
+// The owner, 2026-12-28: "please make sure the design token core menu is visible": the section, Core's Design tokens
+// since 2026-12-23, is published.
+export const specsPublic: boolean = true;
 export const componentSpecsPublic = true;
 // The component playgrounds are not finished (the owner, 2026-11-27): no tab, link or sitemap entry points at them.
 // Their pages stay served, unlinked and noindex, for review.
@@ -31,7 +33,7 @@ export const blogPublic = typeof process !== 'undefined' && showsBlog(process.en
 /** The blog's list, a post or the feed. */
 export const isBlogPath = (path: string): boolean => path === '/blog' || path.startsWith('/blog/');
 // The scaffold is a Core guide (the owner, 2026-12-22): its component pages answer 301 to it, and Components
-// lists it with that address (server.ts, playgroundDirectory).
+// does not list it (the owner, 2026-12-26).
 const hiddenComponents: ReadonlySet<string> = new Set(['scaffold']);
 /** A component not published yet: served for review, never listed, linked or indexed. */
 export const isHiddenComponent = (slug: string): boolean => hiddenComponents.has(slug);
@@ -42,7 +44,13 @@ export const isAddonPath = (path: string): boolean => path.startsWith('/addons/'
 // accordeon, the avatar", then "the stepper and the color picker", "and the form"). The others stay served for review,
 // never listed, linked or indexed, even under `bun run dev`. A slug here without a page yet is listed once it has one.
 const listedAddons: ReadonlySet<string> = new Set(['accordion', 'avatar', 'colorpicker', 'form', 'stepper', 'virtual-list']);
-export const isListedAddon = (slug: string): boolean => listedAddons.has(slug);
+// The device stage (the owner, 2026-12-24: "we keep this only for the next as the component is not in the add-ons
+// yet"): an add-on's pages under `bun run dev` and on next.md3.io (MD3_PREVIEW=next), listed with the add-ons there;
+// md3.io answers 404 and names it nowhere. On next it is reached by its address, as the Add-ons section is hidden.
+export const showsDeviceStage = (env: Record<string, string | undefined>): boolean => env.MD3_PREVIEW === 'next' || !!env.MD3_LIVE_RELOAD_PORT;
+export const deviceStagePublic = typeof process !== 'undefined' && showsDeviceStage(process.env);
+export const DEVICE_STAGE_SLUG = 'device-stage';
+export const isListedAddon = (slug: string): boolean => listedAddons.has(slug) || (slug === DEVICE_STAGE_SLUG && deviceStagePublic);
 /** An add-on's page, any tab, whose add-on is not listed. */
 export const isUnlistedAddonPath = (path: string): boolean => {
   const slug = /^\/addons\/([a-z-]+)\//.exec(path)?.[1];

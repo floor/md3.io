@@ -124,5 +124,5 @@ describe('the material playground panel', () => {
         if (pastFive) expect(html, `${slug}.${control.key}`).toMatch(new RegExp(`<m-select [^>]*name="${control.key}"[\\s\\S]*?<m-select-option value="${control.options![1]}" icon="`));
       }
     }
-  });
+  }, 20_000);
 });

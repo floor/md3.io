@@ -3,11 +3,6 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": {
-      "name": "tablet-side",
-      "width": 600,
-      "height": 420
-    },
     "name": "photo app's rail",
     "content": {
       "template": "places",
@@ -34,65 +29,267 @@
         }
       ],
       "lists": {
-        "photos": [
-          [
-            "Saturday at the lake",
-            "24 photos",
-            "Today"
-          ],
-          [
-            "Strawberry market",
-            "9 photos",
-            "Yesterday"
-          ],
-          [
-            "Old town walk",
-            "41 photos",
-            "Nov 22"
-          ],
-          [
-            "Mountain cabin",
-            "63 photos",
-            "Nov 15"
+        "photos": {
+          "photos": [
+            [
+              "Today, at the lake",
+              [
+                [
+                  1011,
+                  "A canoe on a turquoise lake"
+                ],
+                [
+                  873,
+                  "A lake between snowy mountains"
+                ],
+                [
+                  1015,
+                  "A fjord seen from its cliff"
+                ],
+                [
+                  1043,
+                  "A river under tall pines"
+                ],
+                [
+                  1051,
+                  "A wooden jetty on a misty lake"
+                ],
+                [
+                  412,
+                  "Trees reflected in still water"
+                ],
+                [
+                  1039,
+                  "A waterfall in a green valley"
+                ],
+                [
+                  634,
+                  "Pines in the mist"
+                ]
+              ]
+            ],
+            [
+              "Yesterday, at the market",
+              [
+                [
+                  1080,
+                  "Strawberries"
+                ],
+                [
+                  429,
+                  "A bowl of raspberries"
+                ],
+                [
+                  674,
+                  "Hands full of blue grapes"
+                ],
+                [
+                  292,
+                  "Red onions and garlic"
+                ]
+              ]
+            ],
+            [
+              "22 November, old town",
+              [
+                [
+                  57,
+                  "An empty street between brick houses"
+                ],
+                [
+                  1047,
+                  "A narrow lane"
+                ],
+                [
+                  670,
+                  "A red tram in a busy street"
+                ],
+                [
+                  76,
+                  "A green bicycle by a wooden wall"
+                ],
+                [
+                  78,
+                  "An old wooden door"
+                ],
+                [
+                  188,
+                  "Roofs under a grey sky"
+                ],
+                [
+                  428,
+                  "A yellow house"
+                ],
+                [
+                  690,
+                  "A red bus at a crossing"
+                ]
+              ]
+            ],
+            [
+              "15 November, the cabin",
+              [
+                [
+                  1036,
+                  "Yellow tents in the snow"
+                ],
+                [
+                  29,
+                  "Snow on a mountain valley"
+                ],
+                [
+                  260,
+                  "Firs in front of a white mountain"
+                ],
+                [
+                  296,
+                  "A white ridge under a blue sky"
+                ]
+              ]
+            ]
           ]
-        ],
-        "explore": [
-          [
-            "Mountains",
-            "212 photos"
-          ],
-          [
-            "Food",
-            "98 photos"
-          ],
-          [
-            "Water",
-            "156 photos"
+        },
+        "explore": {
+          "cards": [
+            [
+              "Mountains",
+              "212 photos",
+              "",
+              29
+            ],
+            [
+              "Food",
+              "98 photos",
+              "",
+              493
+            ],
+            [
+              "Water",
+              "156 photos",
+              "",
+              912
+            ],
+            [
+              "Animals",
+              "74 photos",
+              "",
+              593
+            ],
+            [
+              "Architecture",
+              "121 photos",
+              "",
+              1081
+            ],
+            [
+              "Sunsets",
+              "67 photos",
+              "",
+              110
+            ],
+            [
+              "Flowers",
+              "89 photos",
+              "",
+              82
+            ],
+            [
+              "Snow",
+              "52 photos",
+              "",
+              726
+            ],
+            [
+              "Cities",
+              "203 photos",
+              "",
+              1067
+            ],
+            [
+              "Beaches",
+              "118 photos",
+              "",
+              638
+            ],
+            [
+              "Forests",
+              "95 photos",
+              "",
+              634
+            ],
+            [
+              "Trains",
+              "23 photos",
+              "",
+              1026
+            ]
           ]
-        ],
-        "sharing": [
-          [
-            "Sam Holt",
-            "Shared Photos from the lake",
-            "New"
-          ],
-          [
-            "Family",
-            "18 people",
-            "Nov 20"
+        },
+        "sharing": {
+          "people": [
+            [
+              "Sam Holt",
+              "Shared Photos from the lake",
+              "New"
+            ],
+            [
+              "Family",
+              "18 people",
+              "Nov 20"
+            ],
+            [
+              "Hiking group",
+              "7 people",
+              "Nov 12"
+            ],
+            [
+              "Mia Torres",
+              "Shared Holiday photos",
+              "Oct 28"
+            ],
+            [
+              "Neighbours",
+              "12 people",
+              "Oct 5"
+            ],
+            [
+              "Book club",
+              "9 people",
+              "Sep 18"
+            ]
           ]
-        ]
+        }
+      },
+      "title": "Photos"
+    },
+    "stage": {
+      "devices": [
+        "tablet"
+      ],
+      "device": "tablet",
+      "still": true,
+      "cameras": {
+        "tablet": {
+          "zoom": 0.78,
+          "margin": 24,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.2
+          ]
+        }
+      },
+      "models": {
+        "tablet": "ipad-mini"
       }
     }
   },
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": {
-      "name": "tablet-side",
-      "width": 640,
-      "height": 440
-    },
     "name": "mail app's rail",
     "content": {
       "template": "places",
@@ -128,69 +325,221 @@
         }
       ],
       "lists": {
-        "inbox": [
-          [
-            "Ali Connors",
-            "Brunch this weekend?",
-            "10:12"
-          ],
-          [
-            "Sandra Adams",
-            "Summer barbecue",
-            "9:41"
-          ],
-          [
-            "Trevor Hansen",
-            "The train tickets",
-            "Thu"
-          ],
-          [
-            "Britta Holt",
-            "Birthday gift",
-            "Wed"
-          ],
-          [
-            "Lee Chen",
-            "Recipe to try",
-            "Mon"
+        "inbox": {
+          "people": [
+            [
+              "Ali Connors",
+              "Brunch this weekend?",
+              "10:12"
+            ],
+            [
+              "Sandra Adams",
+              "Summer barbecue",
+              "9:41"
+            ],
+            [
+              "Trevor Hansen",
+              "The train tickets",
+              "Thu"
+            ],
+            [
+              "Britta Holt",
+              "Birthday gift",
+              "Wed"
+            ],
+            [
+              "Lee Chen",
+              "Recipe to try",
+              "Mon"
+            ],
+            [
+              "Mia Torres",
+              "Holiday photos",
+              "Sun"
+            ],
+            [
+              "Jordan Reyes",
+              "Choir on Thursday",
+              "Sat"
+            ],
+            [
+              "Priya Nair",
+              "Keys to the studio",
+              "Sat"
+            ],
+            [
+              "Sam Holt",
+              "The boat is booked",
+              "Fri"
+            ],
+            [
+              "Noah Berg",
+              "Chess, same time?",
+              "Dec 4"
+            ],
+            [
+              "Elena Rossi",
+              "Bread starter, day five",
+              "Dec 3"
+            ],
+            [
+              "Omar Haddad",
+              "Notes from the talk",
+              "Dec 2"
+            ],
+            [
+              "Grace Kim",
+              "A spare ticket",
+              "Dec 1"
+            ],
+            [
+              "Felix Braun",
+              "Moving day",
+              "Nov 29"
+            ],
+            [
+              "Lucia Marin",
+              "Garden plans",
+              "Nov 28"
+            ],
+            [
+              "Tom Baker",
+              "Lost umbrella",
+              "Nov 27"
+            ]
           ]
-        ],
-        "outbox": [
-          [
-            "To Ali Connors",
-            "Re: Brunch this weekend?",
-            "Sending"
-          ],
-          [
-            "To the team",
-            "Notes from Friday",
-            "Sending"
+        },
+        "outbox": {
+          "people": [
+            [
+              "To Ali Connors",
+              "Re: Brunch this weekend?",
+              "Sending"
+            ],
+            [
+              "To the team",
+              "Notes from Friday",
+              "Sending"
+            ],
+            [
+              "To Grace Kim",
+              "Re: A spare ticket",
+              "Sending"
+            ]
           ]
-        ],
-        "favorites": [
-          [
-            "Sandra Adams",
-            "Summer barbecue",
-            "9:41"
-          ],
-          [
-            "Mia Torres",
-            "Holiday photos",
-            "Oct 28"
+        },
+        "favorites": {
+          "people": [
+            [
+              "Sandra Adams",
+              "Summer barbecue",
+              "9:41"
+            ],
+            [
+              "Mia Torres",
+              "Holiday photos",
+              "Oct 28"
+            ],
+            [
+              "Elena Rossi",
+              "Bread starter, day five",
+              "Dec 3"
+            ],
+            [
+              "Lucia Marin",
+              "Garden plans",
+              "Nov 28"
+            ],
+            [
+              "Priya Nair",
+              "Map of the studio",
+              "Nov 15"
+            ],
+            [
+              "Lee Chen",
+              "Dumplings, step by step",
+              "Nov 2"
+            ],
+            [
+              "Sam Holt",
+              "Lake cabin address",
+              "Sep 30"
+            ]
           ]
-        ],
-        "trash": [
-          [
-            "Newsletter",
-            "This week in gardening",
-            "Tue"
-          ],
-          [
-            "Store",
-            "Your receipt",
-            "Oct 27"
+        },
+        "trash": {
+          "people": [
+            [
+              "Newsletter",
+              "This week in gardening",
+              "Tue"
+            ],
+            [
+              "Store",
+              "Your receipt",
+              "Oct 27"
+            ],
+            [
+              "Cinema",
+              "This week's programme",
+              "Oct 24"
+            ],
+            [
+              "Garden club",
+              "Bulbs to plant now",
+              "Oct 20"
+            ],
+            [
+              "Library",
+              "Your loan ends soon",
+              "Oct 16"
+            ],
+            [
+              "Shoe shop",
+              "A parcel is on its way",
+              "Oct 12"
+            ]
           ]
-        ]
+        }
+      },
+      "title": "Mail"
+    },
+    "stage": {
+      "devices": [
+        "tablet",
+        "desktop"
+      ],
+      "device": "tablet",
+      "height": 420,
+      "cameras": {
+        "tablet": {
+          "zoom": 0.62,
+          "margin": 44,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.08
+          ]
+        },
+        "desktop": {
+          "zoom": 0.47,
+          "margin": 44,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.08
+          ]
+        }
+      },
+      "models": {
+        "tablet": "ipad-mini",
+        "desktop": "window-1024"
       }
     }
   },
@@ -199,7 +548,6 @@
       "key": "expanded",
       "title": "Expanded",
       "text": "Collapsed, its labels under the icons, or expanded, with the labels beside them.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -270,7 +618,6 @@
       "key": "fab",
       "title": "FAB",
       "text": "An extended FAB at its top holds the main action: its icon while the rail is collapsed, its label too once the menu button expands it.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -316,7 +663,6 @@
       "key": "badges",
       "title": "Badges",
       "text": "A destination can carry a badge, a count or a dot.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -389,7 +735,6 @@
       "key": "toggle",
       "title": "Menu button",
       "text": "Its menu button expands and collapses it; a rail can go without.",
-      "layout": "stage",
       "set": true,
       "values": [
         {

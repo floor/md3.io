@@ -15,18 +15,21 @@ export const RENDERED = new Set(['m-button', 'm-icon-button', 'm-button-group', 
   // checked on Overview, Develop and Accessibility.
   'm-scroll-field',
   // material 3.22 draws connected text-field groups on the server with inner corner custom properties.
-  'm-text-field-group']);
+  'm-text-field-group',
+  // A date picker's field (2026-12-27); its calendar opens with the script.
+  'm-datepicker']);
 
 /** Renderable tags intentionally skipped by serverRender(), with the reason each waits or renders elsewhere. */
 export const NOT_DRAWN: Readonly<Record<string, string>> = {
-  'm-datepicker': 'Calendar overlay and picker dialog; figures wait for client upgrade.',
   'm-dialog': 'Modal overlay opened on demand; figures wait for client upgrade.',
   'm-menu': 'Anchored popover overlay opened on demand; figures wait for client upgrade.',
   'm-scaffold': 'Drawn directly by material/components/scaffold/server (renderScaffold) rather than renderElement.',
   'm-snackbar': 'Transient overlay shown on demand; figures wait for client upgrade.',
-  'm-timepicker': 'Clock dial overlay and inline picker; figures wait for client upgrade.',
+  'm-timepicker': 'Its dialog is an overlay opened on demand; one in the page (inline) is drawn (INLINE).',
   'm-tooltip': 'Hover/focus overlay anchored to a trigger; figures wait for client upgrade.',
 };
+/** An overlay's element that stands in the page with `inline` has a first state to draw. */
+const INLINE = (tag: string, attributes: string) => tag === 'm-timepicker' && /\sinline(?=[\s=]|$)/.test(attributes);
 const refused = new Set<string>();
 
 const unescape = (text: string) => text.replace(/&(lt|gt|quot|#39|#x27|amp);/g, (_, name: string) => ({ lt: '<', gt: '>', quot: '"', '#39': "'", '#x27': "'", amp: '&' })[name]!);
@@ -55,7 +58,7 @@ export function serverRender(markup: string, also: readonly string[] = []): stri
     // A state no attribute carries would be drawn wrong: its figure waits for the script. A checkbox's mixed state has
     // been markup since material 3.17.1 (`indeterminate`); the page marks it data-indeterminate for its own script.
     const mixed = tag === 'm-checkbox' && attributes.includes(' data-indeterminate');
-    if (!drawn(tag) || (attributes.includes(' data-indeterminate') && !mixed)) continue;
+    if (!(drawn(tag) || INLINE(tag, attributes)) || (attributes.includes(' data-indeterminate') && !mixed)) continue;
     const start = match.index + whole.length, close = closeOf(markup, tag, start);
     if (!close) continue;
     const inner = markup.slice(start, close[0]);

@@ -4,11 +4,6 @@
     "label": "hero",
     "name": "music app's downloads",
     "background": "none",
-    "layout": {
-      "name": "phone-top",
-      "width": 400,
-      "height": 400
-    },
     "content": {
       "template": "downloads",
       "title": "Your downloads",
@@ -31,41 +26,71 @@
       "lists": {
         "songs": [
           [
-            "Harbour Lights",
-            "Mara Quinn · 3:42",
-            "https://picsum.photos/id/1025/112/112"
+            "No Surprises",
+            "Radiohead · 3:49",
+            "https://asset.radiooooo.com/cover/GBR/1990/small/f0196a53-8b46-4640-af3e-ca62adb3816d.jpeg"
           ],
           [
-            "Night Bus",
-            "The Lanterns · 4:15",
-            "https://picsum.photos/id/1062/112/112"
+            "Coconut",
+            "Harry Nilsson · 3:49",
+            "https://asset.radiooooo.com/cover/USA/1970/small/a016b07b-2dd9-4e32-bf95-7e30380c2fe3.jpeg"
           ],
           [
-            "Low Tide",
-            "Elio Park · 2:58",
-            "https://picsum.photos/id/1011/112/112"
+            "Billie Bossa Nova",
+            "Billie Eilish · 3:16",
+            "https://asset.radiooooo.com/cover/USA/2020/small/8cd9044d-27fe-4631-a58d-ebaad0044a0b.jpg"
           ],
           [
-            "Paper Planes",
-            "June Avery · 3:21",
-            "https://picsum.photos/id/1074/112/112"
+            "Pentecost Hotel",
+            "Nirvana · 3:08",
+            "https://asset.radiooooo.com/cover/GBR/1960/small/558cafd7-3272-4fbb-ab78-ff482d6854d6.jpg"
+          ],
+          [
+            "Cherish",
+            "Nina Simone · 3:21",
+            "https://asset.radiooooo.com/cover/USA/1960/small/27b02211-511c-403e-9e4f-71942cbc7c6a.jpg"
+          ],
+          [
+            "Cannock Chase",
+            "Labi Siffre · 4:03",
+            "https://asset.radiooooo.com/cover/GBR/1970/small/bc90d241-05a2-4f69-9386-7fce734dddf2.jpg"
+          ],
+          [
+            "Natural Blues",
+            "Moby · 3:02",
+            "https://asset.radiooooo.com/cover/USA/1990/small/0207d74a-6265-49eb-b44a-2b3e793767dc.jpg"
+          ],
+          [
+            "Intergalactic",
+            "Beastie Boys · 3:51",
+            "https://asset.radiooooo.com/cover/USA/1990/small/5b4e63fa-4881-4bce-ae81-c4e99fedbd35.jpeg"
           ]
         ],
         "albums": [
           [
-            "Coastlines",
-            "Mara Quinn · 12 songs, 46 min",
-            "https://picsum.photos/id/1043/112/112"
+            "Les Demoiselles de Rochefort",
+            "Michel Legrand · 1967",
+            "https://asset.radiooooo.com/cover/FRA/1960/small/71f8edcd-4829-4460-a1e6-5e4054a3a98a.jpg"
           ],
           [
-            "After Hours",
-            "The Lanterns · 9 songs, 38 min",
-            "https://picsum.photos/id/1060/112/112"
+            "Gift of the Tortoise",
+            "Ladysmith Black Mambazo · 1994",
+            "https://asset.radiooooo.com/cover/ZAF/1990/small/e49a6908-0eed-452a-9ada-37dfc2bbe6ec_1.jpg"
           ],
           [
-            "Slow Weather",
-            "Elio Park · 11 songs, 42 min",
-            "https://picsum.photos/id/1036/112/112"
+            "Urban Hymns",
+            "The Verve · 1997",
+            "https://asset.radiooooo.com/cover/GBR/1990/small/538a92a6-e5a0-4bb5-9fdb-a5f40cbfc901.jpeg"
+          ],
+          [
+            "Debut",
+            "Björk · 1993",
+            "https://asset.radiooooo.com/cover/ISL/1990/small/9451eb39-2734-42b1-bf4c-d61ea5d3ff03.jpg"
+          ],
+          [
+            "Goodbye Yellow Brick Road",
+            "Elton John · 1973",
+            "https://asset.radiooooo.com/cover/GBR/1970/small/e0c6e8d9-2b92-4042-9584-81e1f42337f8.jpeg"
           ]
         ],
         "podcasts": [
@@ -83,92 +108,109 @@
             "Small Kitchen",
             "Ep. 102 · 24 min",
             "https://picsum.photos/id/1080/112/112"
+          ],
+          [
+            "Slow Travel",
+            "Ep. 58 · 36 min",
+            "https://picsum.photos/id/191/112/112"
+          ],
+          [
+            "The Reading Room",
+            "Ep. 19 · 52 min",
+            "https://picsum.photos/id/1033/112/112"
           ]
         ]
+      }
+    },
+    "stage": {
+      "devices": [
+        "phone"
+      ],
+      "device": "phone",
+      "still": true,
+      "cameras": {
+        "phone": {
+          "zoom": 0.9,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.07
+          ]
+        }
       }
     }
   },
   "glance": {
     "label": "glance",
-    "name": "data usage",
+    "name": "travel app's places",
     "background": "none",
-    "layout": {
-      "name": "phone-top",
-      "width": 380,
-      "height": 380
-    },
     "content": {
-      "template": "data-usage",
-      "title": "Data usage",
-      "ariaLabel": "Period",
+      "template": "travel",
+      "ariaLabel": "Dining",
       "segments": [
         {
-          "value": "overall",
-          "text": "Overall",
+          "value": "restaurants",
+          "text": "Restaurants",
           "selected": true
         },
         {
-          "value": "daily",
-          "text": "Daily"
+          "value": "bars",
+          "text": "Bars"
         }
+      ]
+    },
+    "stage": {
+      "devices": [
+        "phone",
+        "tablet",
+        "desktop"
       ],
-      "periods": {
-        "overall": {
-          "used": "8.94",
-          "unit": "GB",
-          "of": "of 15 GB this month",
-          "value": 60,
-          "apps": [
-            [
-              "Video",
-              "3.42 GB",
-              "videocam"
-            ],
-            [
-              "Maps",
-              "2.18 GB",
-              "explore"
-            ],
-            [
-              "Music",
-              "1.96 GB",
-              "libraryMusic"
-            ],
-            [
-              "Browser",
-              "1.38 GB",
-              "language"
-            ]
+      "device": "desktop",
+      "height": 340,
+      "address": "travelr.example",
+      "cameras": {
+        "phone": {
+          "zoom": 0.8,
+          "margin": 20,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.08
           ]
         },
-        "daily": {
-          "used": "412",
-          "unit": "MB",
-          "of": "of 500 MB a day",
-          "value": 82,
-          "apps": [
-            [
-              "Video",
-              "168 MB",
-              "videocam"
-            ],
-            [
-              "Maps",
-              "104 MB",
-              "explore"
-            ],
-            [
-              "Music",
-              "86 MB",
-              "libraryMusic"
-            ],
-            [
-              "Browser",
-              "54 MB",
-              "language"
-            ]
+        "tablet": {
+          "zoom": 0.62,
+          "margin": 44,
+          "at": [
+            0,
+            0
+          ],
+          "on": [
+            0.09,
+            0.1
+          ]
+        },
+        "desktop": {
+          "zoom": 0.6,
+          "at": [
+            0,
+            0
+          ],
+          "on": [
+            0.09,
+            0.1
           ]
         }
+      },
+      "models": {
+        "tablet": "ipad-mini",
+        "desktop": "window-1024"
       }
     }
   },
@@ -177,7 +219,6 @@
       "key": "mode",
       "title": "Selection",
       "text": "Single-select keeps one segment chosen, as radio buttons do; multi-select lets people choose any number, none included, as checkboxes do.",
-      "layout": "stage",
       "row": true,
       "values": [
         {
@@ -234,7 +275,6 @@
       "key": "icons",
       "title": "Icons",
       "text": "Text, or an icon beside the text. A selected segment shows a check mark in place of its icon.",
-      "layout": "stage",
       "row": true,
       "values": [
         {
@@ -292,7 +332,6 @@
       "key": "density",
       "title": "Density",
       "text": "Each step down takes 4px from the height: 40, 36 and 32px. Only the height changes.",
-      "layout": "stage",
       "values": [
         {
           "label": "default",

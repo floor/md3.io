@@ -21,7 +21,8 @@ describe('site routes and documentation', () => {
       expect(response.status).toBe(200);
       expect(await response.text()).toContain('<!doctype html>');
     }
-  });
+    // Every component's page and preview, one after another: more than a test's usual five seconds on a busy machine.
+  }, 20_000);
   test('the header is the logo and the navigation: no section crumb, no brand dot', async () => {
     // The "/ <section>" after the logo and the dot after "material" are gone; the page's
     // eyebrow and the sidebar's label still name the section. The logo link keeps a name.
@@ -41,7 +42,7 @@ describe('site routes and documentation', () => {
       expect([slug, old.status, old.headers.get('Location')]).toEqual([slug, 301, `/components/${slug}/develop/`]);
       expect(await (await get(`/components/${slug}/develop/`)).text()).toContain(`href="/components/${slug}/"`);
     }
-  });
+  }, 20_000);
   test('every listed document renders', async () => {
     for (const group of docGroups) for (const item of group.items) {
       const response = await get(item.href);

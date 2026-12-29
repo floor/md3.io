@@ -143,6 +143,7 @@ if [ "$1" = --bun ]; then
   exec "$@"
 fi
 if [ "$1" = run ] && [ "$2" = build ] && [ -n "\${DEPLOY_EXPECT_HOLD:-}" ]; then cmp "$DEPLOY_DIR/.md3io-stable-deploy.hold" "$DEPLOY_EXPECT_HOLD" || exit 95; fi
+if [ "$1" = run ] && [ "$2" = build ]; then printf 'photos from %s\\n' "\${MD3_PHOTOS_FROM:-}" >> "$DEPLOY_STUB_LOG"; fi
 if [ "\${DEPLOY_FAIL_BUILD:-}" = 1 ] && [ "$1" = run ] && [ "$2" = build ]; then exit 1; fi
 if [ "\${DEPLOY_FIXTURE_RELEASE:-}" = 1 ] && [ "$1" = run ] && [ "$2" = build ]; then mkdir -p dist node_modules; fi
 exit 0
@@ -221,7 +222,7 @@ export type DeployOptions = {
   missingRuntime?: boolean; missingPM2?: boolean; loseDaemon?: boolean;
   pm2PidAfterBuild?: string | number; missingCheckout?: boolean; failSeq?: boolean;
   changeDaemonBeforeRecheck?: boolean;
-  args?: string[]; site?: 'next'; exerciseRelease?: boolean; badRelease?: string;
+  args?: string[]; site?: 'next'; nextRelease?: string; /** Shell run while the preview's lock is awaited. */ whileLocked?: string; exerciseRelease?: boolean; badRelease?: string;
   /** TERM right after the rollback link is made, or after PREVIOUS is written. */
   signalAfter?: 'link' | 'previous';
   /** Emit the prepared remote script for invocation by a real installed guard. */
@@ -234,6 +235,7 @@ export function runRemote(fixture: DeployFixture, options: DeployOptions = {}): 
     ...process.env,
     DRY_RUN: '1',
     DEPLOY_SITE: options.site ?? 'stable',
+    DEPLOY_NEXT_RELEASE: options.nextRelease,
     DEPLOY_DIR: options.missingCheckout ? join(fixture.root, 'missing') : fixture.dir,
     PATH: path,
     GIT_TERMINAL_PROMPT: '0',
@@ -262,6 +264,7 @@ export function runRemote(fixture: DeployFixture, options: DeployOptions = {}): 
     .replaceAll('/home/admin/.pm2', fixture.pm2Home)
     .replace('origin=https://github.com/floor/md3.io.git', `origin='${join(fixture.root, 'md3.io.git')}'`)
     .replaceAll('flock -x 9', process.platform === 'linux' ? 'flock -x 9' : ': # flock is Linux-only')
+    .replace('  flock -x 8\n  refuse_plain_next', all => options.whileLocked ? `  ${options.whileLocked}\n${all}` : all)
     .replaceAll('flock -x 8', process.platform === 'linux' ? 'flock -x 8' : ': # flock is Linux-only')
     .replaceAll('flock -x 7', process.platform === 'linux' ? 'flock -x 7' : ': # flock is Linux-only')
     .replace('live="$site_dir/$app"', `live="$site_dir/$app"

@@ -1,11 +1,11 @@
 // The property block's server markup (src/client/playground/render.ts) and the dialog's
 // Overview built on it (src/server/component-properties.ts).
 import { describe, expect, test } from 'bun:test';
-import { renderPlaygrounds } from '../src/client/playground/render';
+import { renderPlayground, renderPlaygrounds } from '../src/client/playground/render';
 import { playgroundCodePayload, propertyOverview } from '../src/server/component-properties';
 
 const links = { playground: '', develop: '', codeIcon: '', playIcon: '' };
-const blocksOf = (html: string) => html.split('class="catalog-visual catalog-visual--').slice(1).filter(part => /^[a-z-]+ property-stage playground"/.test(part));
+const blocksOf = (html: string) => html.split('class="catalog-visual catalog-visual--').slice(1).filter(part => /^[a-z-]+ property-stage playground( playground--staged)?"/.test(part));
 
 describe('renderPlaygrounds', () => {
   const html = renderPlaygrounds({
@@ -66,7 +66,7 @@ describe("the dialog's Overview", () => {
   });
 
   test("writes out the size it shows in each framework's code", () => {
-    const small = blocks[0]!;
+    const small = blocks.find(block => block.includes('/playground-code/dialog/property-size-small-code.'))!;
     const match = small.match(/data-code-url="\/api\/playground-code\/dialog\/([a-z0-9-]+)\.([a-f0-9]{10})\.json"/)!;
     const payload = playgroundCodePayload('dialog', match[1]!)!;
     const combined = payload.codes.map(code => code.html).join('\n');
@@ -92,10 +92,9 @@ describe('the playgrounds\' JSON (data/overview, playground/schema.ts)', () => {
 
   test('a broken spec names what is wrong and where', async () => {
     const { validatePlaygroundPage } = await import('../src/client/playground/schema');
-    const errors = validatePlaygroundPage({ component: 'x', groups: [{ key: 'k', title: 't', text: 'x', layout: 'nowhere', tools: { open: { icon: 'a', at: 'middle' } },
+    const errors = validatePlaygroundPage({ component: 'x', groups: [{ key: 'k', title: 't', text: 'x', tools: { open: { icon: 'a', at: 'middle' } },
       values: [{ label: 'a' }, { label: 'a', config: 3 }] }] });
     expect(errors).toEqual([
-      'groups[0].layout: "nowhere" is not a layout (stage, screen, phone-top, phone-bottom, phone, tablet-side)',
       'groups[0].tools.open.at: "middle" is not a corner',
       'groups[0].values[1].label: a twice in the group',
       'groups[0].values[1].config: an object',
@@ -218,7 +217,8 @@ describe('a picker figure and its code', () => {
 
 describe('the preview is what its code says (the owner, 2026-11-30)', () => {
   type Attributes = Record<string, string>;
-  const tagsOf = (markup: string, name: string): Attributes[] => [...markup.replace(/<script[\s\S]*?<\/script>/g, '').matchAll(new RegExp(`<${name}((?:\\s[^>]*)?)>`, 'g'))]
+  // What a template holds is not shown: a script takes it from there (the lists' settings pages).
+  const tagsOf = (markup: string, name: string): Attributes[] => [...markup.replace(/<(script|template)\b[\s\S]*?<\/\1>/g, '').matchAll(new RegExp(`<${name}((?:\\s[^>]*)?)>`, 'g'))]
     .map(([, source]) => Object.fromEntries([...`${source} `.matchAll(/([a-z][\w-]*)(?:="([^"]*)")?(?=[\s>])/g)].map(([, key, value]) => [key!, value ?? ''])));
   // Page-only: hooks and classes; the app bar's scroll target, an id the page makes unique.
   const pageOnly = (name: string) => /^(class|style|id|slot|scroll-target|data-.*)$/.test(name);
@@ -238,7 +238,12 @@ describe('the preview is what its code says (the owner, 2026-11-30)', () => {
         if (given) {
           const options = JSON.parse(given.replaceAll('&quot;', '"').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&')) as Record<string, unknown>;
           const written = [options, { ...options, open: true }].map(config => { try { return exampleCode({ slug: own, config, handlers: [], actions: [] }).code.html; } catch { return null; } });
-          if (!written.includes(html)) wrong.push(`${slug} ${at}: its code is not what its figure is given`);
+          // In an app, whose whole code it is part of (scene-code.ts), the element has them.
+          const same = (code: string | null | undefined) => {
+            const [mine, theirs] = [html, code ?? ''].map(source => Object.entries(tagsOf(source, names[0]!)[0] ?? { none: '' }).filter(([key]) => !pageOnly(key) && !['anchor', 'for', 'open'].includes(key)).sort().join('|'));
+            return mine === theirs;
+          };
+          if (!written.includes(html) && !(html.includes('<m-scaffold') && written.some(same))) wrong.push(`${slug} ${at}: its code is not what its figure is given`);
           drawn++;
           continue;
         }
@@ -262,7 +267,7 @@ describe('the preview is what its code says (the owner, 2026-11-30)', () => {
       }
     }
     expect(wrong).toEqual([]);
-    expect(drawn).toBe(63);
+    expect(drawn).toBe(69);
     expect(compared).toBeGreaterThan(340);
   });
 
@@ -272,4 +277,13 @@ describe('the preview is what its code says (the owner, 2026-11-30)', () => {
     expect(validatePlaygroundPage(page({ set: { variant: 'standard' }, because: 'It opens over the page.' }))).toEqual([]);
     for (const bad of [{ set: { variant: 'standard' } }, { set: {}, because: 'x' }, { because: 'x' }, 'x']) expect(validatePlaygroundPage(page(bad)).length).toBe(1);
   });
+});
+
+test("a stage's settings button is under the mode's in the bottom corner; a still stage has none", () => {
+  const block = (staged: 'settings' | 'still') => renderPlayground({ id: 'p', slug: 'button', values: [] }, { key: 'k', name: 'n', figure: '<i></i>', staged });
+  const corner = (html: string) => /playground__corner--bottom-start">(.*?)<\/div>/.exec(html)?.[1] ?? '';
+  expect(corner(block('settings'))).toMatch(/playground__tool--mode.*playground__tool--settings/);
+  expect(corner(block('settings'))).toContain('aria-expanded="false"');
+  expect(corner(block('still'))).toContain('playground__tool--mode');
+  expect(block('still')).not.toContain('playground__tool--settings');
 });

@@ -3,7 +3,6 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": "stage",
     "name": "room's switches",
     "content": {
       "template": "panel",
@@ -34,30 +33,62 @@
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": "stage",
     "name": "phone's settings",
     "content": {
-      "template": "panel",
-      "scene": "Connections",
+      "template": "app",
+      "app": "switches",
       "elements": [
         {
           "id": "wifi",
           "label": "Wi-Fi",
-          "checked": true
+          "checked": true,
+          "supportingText": "Home network"
         },
         {
           "id": "bluetooth",
           "label": "Bluetooth",
+          "checked": true,
+          "supportingText": "Headphones, 82%"
+        },
+        {
+          "id": "airplane",
+          "label": "Airplane mode",
+          "checked": false,
+          "supportingText": "Calls and networks are on"
+        },
+        {
+          "id": "dark",
+          "label": "Dark theme",
           "checked": false
         },
         {
-          "id": "bedtime",
-          "label": "Bedtime mode",
-          "checked": true,
-          "icon": "bedtime",
-          "supportingText": "Dims the screen and silences calls from 22:00"
+          "id": "quiet",
+          "label": "Do not disturb",
+          "checked": false,
+          "supportingText": "Calls and messages ring"
         }
       ]
+    },
+    "stage": {
+      "devices": [
+        "phone"
+      ],
+      "device": "phone",
+      "height": 520,
+      "cameras": {
+        "phone": {
+          "zoom": 1,
+          "margin": 20,
+          "at": [
+            0.5,
+            0.046
+          ],
+          "on": [
+            0.5,
+            0
+          ]
+        }
+      }
     }
   },
   "groups": [
@@ -65,7 +96,6 @@
       "key": "state",
       "title": "State",
       "text": "Off or on: the change takes effect at once, without a save.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -91,8 +121,7 @@
     {
       "key": "icon",
       "title": "Icon",
-      "text": "On, the handle shows a check; an icon of your own can say what the setting is.",
-      "layout": "stage",
+      "text": "On, the handle shows a check, which tells the state without the colour. It can also go without.",
       "set": true,
       "values": [
         {
@@ -105,13 +134,13 @@
           }
         },
         {
-          "label": "icon",
-          "name": "An icon of your own",
+          "label": "none",
+          "name": "No icon",
           "content": {
             "template": "field",
-            "label": "Bedtime mode",
+            "label": "Location",
             "checked": true,
-            "icon": "bedtime"
+            "icon": "none"
           }
         }
       ]
@@ -120,7 +149,6 @@
       "key": "supporting",
       "title": "Supporting text",
       "text": "A line under the label says what the setting does.",
-      "layout": "stage",
       "set": true,
       "single": true,
       "values": [
@@ -140,7 +168,6 @@
       "key": "error",
       "title": "Error",
       "text": "An error shows that a required setting is missing.",
-      "layout": "stage",
       "set": true,
       "single": true,
       "values": [
@@ -161,7 +188,6 @@
       "key": "disabled",
       "title": "Disabled",
       "text": "Disabled, it keeps its state but takes no input.",
-      "layout": "stage",
       "set": true,
       "values": [
         {

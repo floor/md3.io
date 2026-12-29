@@ -1,9 +1,10 @@
-// Rewrite rendered preview photos from https://picsum.photos/id/<id>/<w>/<h> to
+// Rewrite rendered preview photos (src/shared/photo-urls.ts: Lorem Picsum's, and album covers) to
 // local content-hashed AVIF/WebP/JPEG variants built by scripts/build-photos.ts.
 // Copyable code blocks (<pre>, <script>, <style>) are left untouched so copied
-// snippets keep working picsum.photos URLs anywhere.
+// snippets keep working URLs anywhere.
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { hasPhoto, PHOTO_URLS, photoKeyOf } from '../shared/photo-urls';
 import type { PhotoManifest, PhotoManifestEntry } from '../../scripts/build-photos';
 
 const root = resolve(import.meta.dir, '../..');
@@ -22,13 +23,10 @@ export function loadPhotoManifest(): PhotoManifest | null {
 }
 
 const SKIP_BLOCKS = /(<pre\b[\s\S]*?<\/pre>|<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>)/gi;
-const PICSUM_EXACT = /^https:\/\/picsum\.photos\/id\/(\d+)\/(\d+)\/(\d+)$/;
-const PICSUM_INLINE = /https:\/\/picsum\.photos\/id\/(\d+)\/(\d+)\/(\d+)/g;
 
 function lookup(manifest: PhotoManifest, url: string): PhotoManifestEntry | null {
-  const match = PICSUM_EXACT.exec(url);
-  if (!match) return null;
-  return manifest.slots[`${match[1]}/${match[2]}/${match[3]}`] ?? null;
+  const key = photoKeyOf(url);
+  return key ? manifest.slots[key] ?? null : null;
 }
 
 /**
@@ -36,25 +34,38 @@ function lookup(manifest: PhotoManifest, url: string): PhotoManifestEntry | null
  * - `<img>` becomes `<picture>` with AVIF + WebP + JPEG 1x/2x sources, explicit
  *   `width`/`height`, `decoding="async"`, `fetchpriority="high"` on the first photo
  *   (LCP candidate, no `loading="lazy"`), and `loading="lazy"` on subsequent photos.
- * - `<m-carousel-item image="...">` and `<m-list-item leading-image="...">` point at
- *   local hashed WebP URLs (these material elements only accept a single URL attribute).
- * - `<pre>`, `<script>`, and `<style>` blocks are skipped so copyable code keeps picsum URLs.
+ * - `<m-carousel-item image="...">` and `<m-list-item leading-image="...">` point at the
+ *   local 2x AVIF (these material elements only accept a single URL attribute).
+ * - An `<img>` a component drew itself, in its declarative shadow root, stays the plain
+ *   `<img>` it is, with that same AVIF. The component's script draws the photo again: a
+ *   `<picture>` around the first one moves it, and another format downloads it twice.
+ * - `<pre>`, `<script>`, and `<style>` blocks are skipped so copyable code keeps the public URLs.
  */
 export function rewriteLocalPhotos(html: string, manifest = loadPhotoManifest()): string {
-  if (!manifest || !html.includes('picsum.photos/id/')) return html;
+  if (!manifest || !hasPhoto(html)) return html;
 
   let lcpAssigned = false;
   let carouselCount = 0;
+  // The open templates, outermost first: whether each is a component's shadow root.
+  const templates: boolean[] = [];
 
   const rewriteSegment = (segment: string): string => {
-    if (!segment.includes('picsum.photos/id/')) return segment;
+    if (!hasPhoto(segment) && !segment.includes('template')) return segment;
 
     // 1. Track <m-carousel> boundaries so below-the-fold carousels don't eagerly load slide 0.
     //    Rewrites <img ...>, <m-carousel ...>, <m-carousel-item ...>, and <m-list-item ...> in document order.
     return segment.replace(
-      /<(img|m-carousel-item|m-carousel|m-list-item|m-search)\b([^>]*?)(\s*\/?)>/gi,
+      /<(img|m-carousel-item|m-carousel|m-list-item|m-search|\/?template)\b([^>]*?)(\s*\/?)>/gi,
       (full, rawTag: string, rawAttrs: string, selfClose: string) => {
         const tag = rawTag.toLowerCase();
+        if (tag === 'template') {
+          templates.push(/\bshadowrootmode=/i.test(rawAttrs));
+          return full;
+        }
+        if (tag === '/template') {
+          templates.pop();
+          return full;
+        }
         if (tag === 'm-carousel') {
           carouselCount++;
           return full;
@@ -65,7 +76,7 @@ export function rewriteLocalPhotos(html: string, manifest = loadPhotoManifest())
           if (!imgAttr) return full;
           const entry = lookup(manifest, imgAttr[2]!);
           if (!entry) return full;
-          let attrs = rawAttrs.replace(/\b(src|image)="[^"]+"/i, `${imgAttr[1]}="${entry.webp2}"`);
+          let attrs = rawAttrs.replace(/\b(src|image)="[^"]+"/i, `${imgAttr[1]}="${entry.avif2}"`);
           // The first carousel keeps default loading (slide 0 eager, slides 1+ lazy);
           // subsequent carousels below the fold default every slide to lazy.
           if (carouselCount > 1 && !/\bloading=/i.test(attrs)) {
@@ -81,14 +92,14 @@ export function rewriteLocalPhotos(html: string, manifest = loadPhotoManifest())
             const entry = lookup(manifest, url);
             if (!entry) return m;
             changed = true;
-            return `leading-image="${entry.webp2}"`;
+            return `leading-image="${entry.avif2}"`;
           });
-          if (attrs.includes('picsum.photos/id/')) {
-            attrs = attrs.replace(PICSUM_INLINE, (m, id: string, w: string, h: string) => {
-              const entry = manifest.slots[`${id}/${w}/${h}`];
-              if (!entry) return m;
+          if (hasPhoto(attrs)) {
+            attrs = attrs.replace(PHOTO_URLS, url => {
+              const entry = lookup(manifest, url);
+              if (!entry) return url;
               changed = true;
-              return entry.webp2;
+              return entry.avif2;
             });
           }
           return changed ? `<${rawTag}${attrs}${selfClose}>` : full;
@@ -122,6 +133,8 @@ export function rewriteLocalPhotos(html: string, manifest = loadPhotoManifest())
           ? ' decoding="async" fetchpriority="high"'
           : ' loading="lazy" decoding="async"';
         lcpAssigned = true;
+
+        if (templates.at(-1)) return `<img${attrs} src="${entry.avif2}"${priority}>`;
 
         return `<picture${slotAttr}>`
           + `<source type="image/avif" srcset="${entry.avif1} 1x, ${entry.avif2} 2x">`

@@ -3,7 +3,6 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": "stage",
     "name": "post's icon buttons",
     "content": {
       "template": "photo-post",
@@ -39,10 +38,10 @@
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": "stage",
     "name": "player's icon buttons",
     "content": {
-      "template": "player",
+      "template": "app",
+      "app": "listen",
       "elements": [
         {
           "id": "like",
@@ -76,6 +75,43 @@
           "ariaLabel": "Add to playlist"
         }
       ]
+    },
+    "stage": {
+      "devices": [
+        "phone",
+        "tablet"
+      ],
+      "device": "phone",
+      "height": 520,
+      "models": {
+        "tablet": "ipad-mini"
+      },
+      "cameras": {
+        "phone": {
+          "zoom": 1,
+          "margin": 20,
+          "at": [
+            0.5,
+            0.046
+          ],
+          "on": [
+            0.5,
+            0
+          ]
+        },
+        "tablet": {
+          "zoom": 1,
+          "margin": 40,
+          "at": [
+            0.5,
+            0.045
+          ],
+          "on": [
+            0.5,
+            0
+          ]
+        }
+      }
     }
   },
   "groups": [
@@ -83,7 +119,6 @@
       "key": "variant",
       "title": "Variant",
       "text": "Four, in descending order of emphasis.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -128,7 +163,6 @@
       "key": "size",
       "title": "Size",
       "text": "From xs to xl: the size of its container.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -192,7 +226,6 @@
       "key": "width",
       "title": "Width",
       "text": "Narrow, default or wide, relative to the size's container.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -234,7 +267,6 @@
       "key": "shape",
       "title": "Shape",
       "text": "Round or square.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -265,7 +297,6 @@
       "key": "toggle",
       "title": "Toggle",
       "text": "A toggle icon button keeps its selected state, and can swap its icon with it.",
-      "layout": "stage",
       "set": true,
       "values": [
         {

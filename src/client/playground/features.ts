@@ -2,12 +2,13 @@ import type { BaseComponent, ElementComponent } from 'material/core/compose';
 import createButton from 'material/components/button';
 import createIconButton from 'material/components/icon-button';
 import createMenu from 'material/components/menu';
+import createToolbar from 'material/components/toolbar';
 import createTooltip from 'material/components/tooltip';
 import { PLAYGROUND_CLASSES as C, SURFACE_EVENTS, type SurfaceEdit, type SurfaceState } from './constants';
 import type { PlaygroundConfig, ResolvedPlaygroundConfig } from './config';
 import type { BlockMode } from './types';
 import type { PlaygroundStep } from './render';
-import { applyEdit, applySetEdit, componentMarkup} from './edit';
+import { applyEdit, applySetEdit, componentMarkup, isSceneCode } from './edit';
 import { factoryMarkup, type FactoryCode } from './factory-edit';
 import type { ElementMeta } from '../../shared/frameworks';
 import { fitFigure } from './fit';
@@ -16,7 +17,7 @@ type IconButton = ReturnType<typeof createIconButton>;
 /** What the features share: the element, what to undo on destroy, and the block's icon buttons by kind. */
 export interface Parts extends ElementComponent {
   cleanups: (() => void)[];
-  tools: Partial<Record<'open' | 'code' | 'mode' | 'turn', IconButton>>;
+  tools: Partial<Record<'open' | 'code' | 'mode' | 'turn' | 'settings', IconButton>>;
   emit?: (event: string, data?: unknown) => void;
   on?: (event: 'code', handler: (data: { shown: boolean }) => void) => unknown;
 }
@@ -35,16 +36,21 @@ export const withAdoptedElement = (config: PlaygroundConfig) => <T extends BaseC
  * The block's icon buttons, made material's standard icon buttons from the server's placeholders
  * (<button class="playground__tool …" data-icon>): the open button at the top left, the code at the top right,
  * the mode at the bottom left. The open button starts off when the server says so (its value shows open).
+ * Over a figure that fills the block (a device stage, with settings), they float: the code's button is tonal, as the
+ * open button, and the mode's and the settings' are in material's floating toolbar.
  */
 export const withTools = (config: ResolvedPlaygroundConfig) => <T extends Parts>(component: T): T => {
+  const floats = component.element.querySelector(`:scope > .${C.CORNER} > .${C.SETTINGS}`) !== null;
   for (const placeholder of component.element.querySelectorAll<HTMLButtonElement>(`:scope > .${C.CORNER} > button.${C.TOOL}`)) {
     const kind = placeholder.classList.contains(C.OPEN) ? 'open' : placeholder.classList.contains(C.CODE) ? 'code' : placeholder.classList.contains(C.TURN) ? 'turn'
-      : placeholder.classList.contains(C.OPTION) ? 'option' : 'mode';
+      : placeholder.classList.contains(C.OPTION) ? 'option' : placeholder.classList.contains(C.SETTINGS) ? 'settings' : 'mode';
     const button = createIconButton({
       icon: config.icons[placeholder.dataset.icon ?? ''] ?? '', ariaLabel: placeholder.getAttribute('aria-label') ?? '',
       // The open button is the block's main action: tonal (the owner, 2026-11-28); an option's, filled, so on and
       // off read apart on any stage (M3's filled toggle: primary when on); the others standard.
-      variant: kind === 'open' ? 'tonal' : kind === 'option' ? 'filled' : 'standard', size: config.buttonSize, toggle: kind === 'code' || kind === 'turn' || kind === 'option', class: placeholder.className, disabled: placeholder.disabled,
+      variant: kind === 'open' || (kind === 'code' && floats) ? 'tonal' : kind === 'option' ? 'filled' : 'standard', size: config.buttonSize,
+      // The settings' button is on while they are open: withSettings says when, not a press.
+      toggle: kind === 'turn' || kind === 'option' || kind === 'settings', toggleOnClick: kind !== 'settings', class: placeholder.className, disabled: placeholder.disabled,
     });
     for (const name of ['aria-controls', 'aria-expanded', 'aria-pressed', 'data-playground-steps', 'data-playground-option', 'data-playground-target']) {
       const value = placeholder.getAttribute(name);
@@ -54,6 +60,12 @@ export const withTools = (config: ResolvedPlaygroundConfig) => <T extends Parts>
     // A block has several option buttons: withOptions finds them by their class.
     if (kind !== 'option') component.tools[kind] = button;
     component.cleanups.push(() => button.destroy());
+  }
+  const corner = component.tools.settings?.element.parentElement;
+  if (corner) {
+    const toolbar = createToolbar({ variant: 'floating', orientation: 'vertical', elevated: false, ariaLabel: 'Playground', class: C.REVEAL, items: [...corner.children] as HTMLElement[] });
+    corner.append(toolbar.element);
+    component.cleanups.push(() => toolbar.destroy());
   }
   return component;
 };
@@ -100,6 +112,43 @@ export const withOptions = <T extends Parts>(component: T): T => {
   });
   return component;
 };
+
+/**
+ * The settings button (render.ts, `staged: 'settings'`): it unfolds the figure's settings along the block's bottom
+ * edge, and folds them again. The block has their height as --playground-settings-height, so its corner's buttons
+ * move above them; folded, they are inert, out of the keyboard's way.
+ */
+export const withSettings = <T extends Parts>(component: T): T => {
+  const block = component.element;
+  const tool = component.tools.settings;
+  const button = tool?.element;
+  const panel = block.querySelector<HTMLElement>(`[${C.SETTINGS_PANEL}]`);
+  const content = panel?.firstElementChild as HTMLElement | null | undefined;
+  if (!tool || !button || !panel || !content) return component;
+  panel.id ||= `playground-settings-${++settingsPanels}`;
+  button.setAttribute('aria-controls', panel.id);
+  const show = (open: boolean) => {
+    block.classList.toggle(C.IS_SETTINGS, open);
+    panel.inert = !open;
+    button.setAttribute('aria-expanded', String(open));
+    if (open) tool.select(); else tool.deselect();
+  };
+  const onClick = () => show(!block.classList.contains(C.IS_SETTINGS));
+  // Escape in the settings folds them, focus back on their button; a menu open over them takes its own Escape first.
+  const onKey = (event: KeyboardEvent) => {
+    if (event.key !== 'Escape' || event.defaultPrevented || panel.querySelector('[aria-expanded="true"]')) return;
+    show(false);
+    button.focus({ preventScroll: true });
+  };
+  // Their height at their own width: a narrow block's take two rows.
+  const measured = new ResizeObserver(() => block.style.setProperty('--playground-settings-height', `${content.scrollHeight}px`));
+  measured.observe(content.firstElementChild ?? content);
+  button.addEventListener('click', onClick);
+  panel.addEventListener('keydown', onKey);
+  component.cleanups.push(() => { measured.disconnect(); button.removeEventListener('click', onClick); panel.removeEventListener('keydown', onKey); });
+  return component;
+};
+let settingsPanels = 0;
 
 /** Material's icon button reads its state from the attribute and from its class: both, or the look stays. */
 const setDisabled = (button: IconButton | undefined, disabled: boolean) => {
@@ -290,7 +339,8 @@ export const withMode = (config: ResolvedPlaygroundConfig) => <T extends Parts>(
     show();
     component.emit?.('mode', { mode: block.dataset.themeMode ? mode : null });
   };
-  const onClick = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
+  const toggle = () => setMode(getMode() === 'dark' ? 'light' : 'dark');
+  const onClick = () => { if (appearance.switch) appearance.switch(toggle); else toggle(); };
   button?.element.addEventListener('click', onClick);
   component.cleanups.push(appearance.subscribe(show), () => button?.element.removeEventListener('click', onClick));
   show();
@@ -513,7 +563,8 @@ export const withCodeView = (config: ResolvedPlaygroundConfig) => <T extends Par
     } else {
       refused = null;
     }
-    if (!shown && pre && !offer(pre) && before != null) {
+    // A surface takes its own component's edit; the scene around it, the rest.
+    if (!shown && pre && (!offer(pre) || (before != null && isSceneCode(before))) && before != null) {
       const edited = markupOf(pre, pre.textContent ?? '');
       const figure = [...block.children].find(child => child !== view && !child.classList.contains(C.CORNER));
       // Applied, the edit becomes this framework's baseline: a further edit applies only what changes then.
@@ -600,7 +651,7 @@ export const withFrameworkMenu = (config: ResolvedPlaygroundConfig) => <T extend
     .map(logo => [logo.dataset.framework!, { label: logo.dataset.label!, svg: logo.innerHTML
       || document.querySelector(`.${C.FRAMEWORKS} > [data-framework="${logo.dataset.framework}"]:not(:empty)`)?.innerHTML || '' }]));
   const current = () => (logos.has(framework.get()) ? framework.get() : [...logos.keys()][0] ?? '');
-  const button = createIconButton({ icon: logos.get(current())?.svg ?? '', ariaLabel: 'Framework', variant: 'standard', size: config.buttonSize, class: placeholder.className });
+  const button = createIconButton({ icon: logos.get(current())?.svg ?? '', ariaLabel: 'Framework', variant: 'standard', size: config.menuButtonSize, class: placeholder.className });
   button.element.setAttribute('aria-haspopup', 'menu');
   placeholder.replaceWith(button.element);
   const menu = createMenu({ opener: button.element, class: 'playground__framework-menu', items: [...logos].map(([id, { label, svg }]) => ({ id, text: label, icon: svg })), position: 'bottom-start', dense: true } as never);

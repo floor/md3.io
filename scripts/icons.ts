@@ -17,6 +17,7 @@ const names = [
   'check',
   'check_box_outline_blank',
   'play_arrow',
+  'pause_circle',
   'more_vert',
   'notifications',
   'expand_more',
@@ -55,6 +56,8 @@ const names = [
   'stars',
   'wifi',
   'close',
+  // The apps that load again (src/server/wait-screens.ts).
+  'refresh',
   'download',
   'edit',
   'favorite',
@@ -94,10 +97,23 @@ const names = [
   // The chips playground's named sets (src/shared/content/chips.ts).
   'add_a_photo',
   'restaurant',
+  // The segmented button's travel app: its bars, its rooms and its sights.
+  'local_bar',
+  'hotel',
+  'account_balance',
+  'church',
+  'museum',
+  'park',
   // The toolbar playground's action sets (src/shared/content/toolbar.ts).
   'archive',
   'arrow_back',
   'arrow_forward',
+  // A phone's settings, in the lists' header.
+  'battery_full',
+  // A song kept and downloaded, in the lists' rows.
+  'download_done',
+  'storage',
+  'call',
   'call_end',
   'delete',
   'format_color_fill',
@@ -193,6 +209,9 @@ const names = [
   // A pattern playground's controls (src/server/patterns.ts): kind, scale, a new seed and the layers' settings.
   'category',
   'zoom_in',
+  // The device stage's camera (src/client/device-stage): zoom out and fit the device.
+  'zoom_out',
+  'fit_screen',
   'casino',
   'waves',
   'scatter_plot',

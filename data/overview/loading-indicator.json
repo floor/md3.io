@@ -3,42 +3,191 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "layout": "stage",
     "name": "booking's wait",
     "content": {
-      "template": "in-card",
-      "card": {
-        "headline": "Finding a table",
-        "subhead": "Ristorante Lumen, four people",
-        "actions": [
-          [
-            "text",
-            "Cancel"
-          ]
-        ]
-      },
+      "template": "wait-app",
+      "app": "booking",
       "size": 96,
       "ariaLabel": "Finding a table"
+    },
+    "stage": {
+      "devices": [
+        "phone"
+      ],
+      "device": "phone",
+      "still": true,
+      "cameras": {
+        "phone": {
+          "zoom": 0.64,
+          "margin": 40,
+          "at": [
+            0.5,
+            0.55
+          ],
+          "on": [
+            0.5,
+            0.65
+          ]
+        }
+      }
     }
   },
   "glance": {
     "label": "glance",
     "background": "none",
-    "layout": "stage",
     "name": "refreshing list",
     "content": {
-      "template": "refresh",
+      "template": "wait-app",
+      "app": "tables",
       "contained": true,
       "size": 48,
       "ariaLabel": "Refreshing"
+    },
+    "stage": {
+      "devices": [
+        "phone",
+        "tablet"
+      ],
+      "device": "phone",
+      "height": 360,
+      "cameras": {
+        "phone": {
+          "zoom": 1,
+          "margin": 20,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.07
+          ]
+        },
+        "tablet": {
+          "zoom": 1,
+          "margin": 20,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.07
+          ]
+        }
+      },
+      "models": {
+        "tablet": "ipad-mini"
+      }
     }
   },
   "groups": [
     {
+      "key": "placement",
+      "title": "Placement",
+      "text": "Where the content will be: in the middle of a page that opens, or in the empty space at the end of a list. Over content that stays, it is contained. It grows with the window.",
+      "values": [
+        {
+          "label": "page",
+          "name": "In the middle of a page, larger on a tablet. Open another album from the rail.",
+          "content": {
+            "template": "wait-app",
+            "app": "albums",
+            "size": 120,
+            "ariaLabel": "Opening the album"
+          },
+          "stage": {
+            "devices": [
+              "tablet",
+              "desktop"
+            ],
+            "device": "tablet",
+            "landscape": true,
+            "height": 400,
+            "cameras": {
+              "tablet": {
+                "zoom": 0.5,
+                "at": [
+                  0.5,
+                  0.5
+                ],
+                "on": [
+                  0.5,
+                  0.5
+                ],
+                "margin": 20
+              },
+              "desktop": {
+                "zoom": 0.4,
+                "at": [
+                  0.5,
+                  0.5
+                ],
+                "on": [
+                  0.5,
+                  0.5
+                ],
+                "margin": 20
+              }
+            },
+            "models": {
+              "tablet": "ipad-mini"
+            }
+          }
+        },
+        {
+          "label": "end",
+          "name": "At the end of a list, where the next recipes come.",
+          "content": {
+            "template": "wait-app",
+            "app": "recipes",
+            "size": 48,
+            "ariaLabel": "Loading more recipes"
+          },
+          "stage": {
+            "devices": [
+              "phone",
+              "tablet"
+            ],
+            "device": "phone",
+            "height": 360,
+            "cameras": {
+              "phone": {
+                "zoom": 1,
+                "margin": 20,
+                "at": [
+                  0.5,
+                  1
+                ],
+                "on": [
+                  0.5,
+                  0.93
+                ]
+              },
+              "tablet": {
+                "zoom": 1,
+                "margin": 20,
+                "at": [
+                  0.5,
+                  1
+                ],
+                "on": [
+                  0.5,
+                  0.93
+                ]
+              }
+            },
+            "models": {
+              "tablet": "ipad-mini"
+            }
+          }
+        }
+      ]
+    },
+    {
       "key": "contained",
       "title": "Contained",
       "text": "Bare, or on a primary-container circle for contrast over content.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -66,7 +215,6 @@
       "key": "value",
       "title": "Type",
       "text": "It loops while the wait is open-ended, or shows a value from 0 to 1.",
-      "layout": "stage",
       "set": true,
       "values": [
         {
@@ -94,7 +242,6 @@
       "key": "size",
       "title": "Size",
       "text": "Its width and height, from 24 to 240 pixels: 48 by default.",
-      "layout": "stage",
       "set": true,
       "values": [
         {

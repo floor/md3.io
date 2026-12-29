@@ -47,6 +47,12 @@
     background: color-mix(in srgb, var(--mtrl-sys-color-scrim, #000) 64%, transparent);
 }
 
+/* It fades in as material's own does (its search.css: 500ms, linear). */
+@media (prefers-reduced-motion: no-preference) {
+    .search-overlay[open]::backdrop { animation: search-overlay-scrim 500ms linear; }
+}
+@keyframes search-overlay-scrim { from { opacity: 0; } }
+
 /* Where the bar stands; under 600px the view takes the whole window. */
 .search-overlay .search-overlay__place {
     width: min(640px, 100% - 32px);

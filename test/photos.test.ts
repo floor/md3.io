@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { handleRequest } from '../server';
 import { IMMUTABLE_CACHE } from '../src/server/assets';
+import { coverUrl, photoKeyOf } from '../src/shared/photo-urls';
 import { loadPhotoManifest, rewriteLocalPhotos } from '../src/server/photos';
 
 describe('local AVIF/WebP/JPEG photos', () => {
@@ -31,6 +32,44 @@ describe('local AVIF/WebP/JPEG photos', () => {
 
     // Copyable code inside <pre> keeps the picsum.photos URL.
     expect(rewritten).toContain('<pre class="playground__source"><code>&lt;img src=&quot;https://picsum.photos/id/29/600/338&quot;&gt;</code></pre>');
+  });
+
+  test('a photo a component drew itself keeps its plain <img>, with the file its attribute names', () => {
+    const url = 'https://picsum.photos/id/1015/112/112';
+    const list = `<m-list><template shadowrootmode="open"><style>img { width: 56px }</style><div><img alt="" src="${url}"></div></template>`
+      + `<m-list-item headline="Honeydew" leading-image="${url}"></m-list-item></m-list>`;
+    const rewritten = rewriteLocalPhotos(`${list}<img alt="Lake" src="${url}"><template data-sends="photo"><img alt="Lake" src="${url}"></template>`);
+    const [component, page] = rewritten.split('</m-list>');
+
+    expect(component).not.toContain('<picture');
+    const drawn = /<img[^>]* src="([^"]+)"/.exec(component!)![1]!;
+    expect(drawn).toEndWith('.avif');
+    expect(component).toContain(`leading-image="${drawn}"`);
+    // Outside a component, and in a page's own template, the picture keeps its three formats.
+    expect(page!.match(/<picture/g)).toHaveLength(2);
+  });
+
+  test('an album cover is served by the site too, small in a row and large on a card', () => {
+    const file = 'a469adfb-495e-4881-8405-a4572b924a7e', cover = (size: 'small' | 'large') => coverUrl(`GBR/1960/${file}.jpeg`, size);
+    const [row, card] = rewriteLocalPhotos(`<m-list-item leading-image="${cover('small')}"></m-list-item>|<img src="${cover('large')}" alt="">`).split('|');
+    expect(row).toMatch(new RegExp(`leading-image="/dist/photos/${file}-140x140\\.[a-f0-9]{10}\\.avif"`));
+    expect(card).toContain(`/dist/photos/${file}-400x400.`);
+    expect(row! + card!).not.toContain('radiooooo');
+    expect(photoKeyOf(`${cover('large')}?v=2`)).toBeNull();
+  });
+
+  test('no server-drawn component wraps its photos, on any page that shows them', async () => {
+    for (const path of ['/components/app-bar/', '/components/carousel/', '/components/list/', '/components/search/', '/components/side-sheet/']) {
+      const html = await (await handleRequest(new Request(`http://localhost${path}`))).text();
+      const open: boolean[] = [];
+      let drawn = 0;
+      for (const [tag] of html.matchAll(/<\/?template\b[^>]*>|<picture\b|<img\b/g)) {
+        if (tag.startsWith('</')) open.pop();
+        else if (tag.startsWith('<template')) open.push(tag.includes('shadowrootmode'));
+        else if (open.at(-1)) { expect(`${path} ${tag}`).toBe(`${path} <img`); drawn++; }
+      }
+      expect(drawn).toBeGreaterThan(0);
+    }
   });
 
   test('rendered component pages serve local photos in previews while keeping picsum.photos in copyable code', async () => {

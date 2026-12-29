@@ -9,6 +9,7 @@ import { registerStyles } from 'material/elements';
 import createDialog from 'material/components/dialog';
 import createRadios from 'material/components/radios';
 import { keepFocusInCard } from './card-focus';
+import { DIALOG_CLOSED, runDeleteApp } from './dialog-app';
 import { figure, surface } from './surface';
 import { SETTLE_STYLES, surfaceKit } from '../playground/surface';
 import { define as defineSwitch } from './switch';
@@ -30,11 +31,15 @@ registerStyles({
     // closes with material's own transitions.
     + '.catalog-dialog--scene{position:absolute;inset:0;display:block}'
     + '.catalog-dialog--scene .mtrl-dialog__overlay{position:absolute;padding:16px}'
-    + '.catalog-dialog--scene .mtrl-dialog{width:280px;min-width:0;zoom:0.85}'
+    // Drawn smaller in the site's drawn phone; a device stage's screen is at its real size, and sets these to 1 and 0
+    // (styles/device-stage.css), as the custom properties reach into this root.
+    + '.catalog-dialog--scene .mtrl-dialog{width:280px;min-width:0;outline:none;zoom:var(--catalog-dialog-zoom,0.85)}'
+    // In a wide window, material's small width, in the middle: material looks at the page's window, which may be a phone's.
+    + '.catalog-dialog--wide .mtrl-dialog__overlay{align-items:center}.catalog-dialog--wide .mtrl-dialog{width:360px;margin:auto}'
     // The full-screen variant fills the whole screen, with no scrim: nothing is left to dim. Its container runs up
     // under the status bar, which the screen draws over it (styles/catalog.css), as M3's figures show.
     + '.catalog-dialog--scene .mtrl-dialog__overlay:has(.mtrl-dialog--fullscreen){padding:0;background:none}'
-    + '.catalog-dialog--scene .mtrl-dialog--fullscreen{width:100%;height:100%;zoom:1;padding-top:33px;box-sizing:border-box}'
+    + '.catalog-dialog--scene .mtrl-dialog--fullscreen{width:100%;height:100%;zoom:1;padding-top:var(--catalog-status-bar,33px);box-sizing:border-box}'
     + '.new-alarm{display:flex;flex-direction:column;gap:16px}.new-alarm>*{width:100%}'
     + '.catalog-dialog .mtrl-radios{padding-block:8px}.catalog-dialog m-radios{display:block;padding-block:8px}'
     // A property section's dialog takes material's own width for its size, out of a 760px block: small and
@@ -72,17 +77,54 @@ const dialogSurface = (config: DialogConfig = {}, sized = false) => {
     const root = host.getRootNode();
     return (root instanceof ShadowRoot ? root.host : host).closest<HTMLElement>('.property-dialog-screen');
   };
+  // As under any modal dialog, the app behind it is out of reach while it is open.
+  const behind = (away: boolean) => { for (const part of screen()?.children ?? []) if (!part.contains((host.getRootNode() as ShadowRoot).host ?? host)) (part as HTMLElement).inert = away; };
+  const stop = new AbortController(), { signal } = stop;
+  // Whether the press that closes it was in it, or had the focus in it: material gives the focus back before it says it
+  // closed, and a click does not always focus its button.
+  let within = false;
+  const note = (event: Event) => { within = (event.type === 'click' && event.composedPath().includes(host)) || host.contains((host.getRootNode() as ShadowRoot).activeElement); };
+  if (config.scene) for (const type of ['click', 'keydown']) window.addEventListener(type, note, { capture: true, signal });
   let wired = false;
   const wire = () => {
-    const row = screen()?.querySelector<HTMLButtonElement>('.property-dialog-screen__open');
-    if (wired || !row) return;
+    const opener = screen()?.querySelector<HTMLElement>('[data-opens-dialog], [data-asks]');
+    if (wired || !opener) return;
     wired = true;
-    row.addEventListener('click', () => { if (screen()?.classList.contains('is-dialog-closed')) open(); });
+    // Opened by a press, it takes the focus: material shows it some frames later, and until then nothing in it can have it.
+    const reopen = () => {
+      if (!screen()?.classList.contains('is-dialog-closed')) return;
+      open();
+      const dialog = host.querySelector<HTMLElement>('.mtrl-dialog');
+      if (!dialog) return;
+      dialog.tabIndex = -1;
+      let frames = 30;
+      const take = () => {
+        const { activeElement } = document;
+        if (!dialog.isConnected || (activeElement && activeElement !== document.body && !screen()?.contains(activeElement))) return;
+        if (dialog.contains((host.getRootNode() as ShadowRoot).activeElement)) return;
+        dialog.focus({ preventScroll: true });
+        if (frames--) requestAnimationFrame(take);
+      };
+      take();
+    };
+    const list = opener.closest('m-list');
+    if (!list) return opener.addEventListener('click', reopen, { signal });
+    // A row of settings acts; it is not a choice that stays.
+    list.addEventListener('activate', event => {
+      (list as HTMLElement & { value: string | null }).value = null;
+      if ((event as CustomEvent<{ value: string }>).detail?.value === opener.getAttribute('value')) reopen();
+    }, { signal });
   };
   const open = () => {
     if (!active) return;
     current?.destroy();
-    if (config.scene) { wire(); screen()?.classList.remove('is-dialog-closed'); }
+    if (config.scene) {
+      wire();
+      screen()?.classList.remove('is-dialog-closed');
+      behind(true);
+      // The device's status bar takes a full-screen dialog's colour (styles/component-pages.css).
+      if (config.options?.size === 'fullscreen') screen()?.classList.add('is-dialog-full');
+    }
     closed = false;
     if (config.section) kit.announce(true);
     // The figure's options are its code's (the radios in its content too); the card, which has no code, has its own:
@@ -90,15 +132,17 @@ const dialogSurface = (config: DialogConfig = {}, sized = false) => {
     const own = config.options ?? { title: 'Alarm sound', size: 'small', divider: true, buttons: [{ text: 'Cancel', variant: 'text', closeDialog: true }, { text: 'OK', variant: 'text', closeDialog: true, attributes: { disabled: true } }] };
     const cardRadios = config.options ? undefined : createRadios({ name: 'alarm-sound', options: choices, direction: 'vertical' });
     const buttons = own.buttons as Record<string, unknown>[];
+    let confirmed = false;
     const dialog = createDialog({
-      ...own, open: false,
+      // An app may name what it asks about.
+      ...own, title: screen()?.dataset.dialogTitle ?? own.title, open: false,
       // Always open in the page, so keyboard users Tab on past it: no focus trap.
       modal: false, autofocus: false, trapFocus: false, closeOnOverlayClick: false, container: host,
       buttons: buttons.map((button, index) => index < buttons.length - 1 ? button : { ...button, onClick: () => {
+        confirmed = true;
         if (!radios()) return;
         chosen = radios()?.value ?? null;
-        const shown = screen()?.querySelector('[data-alarm-sound]');
-        if (config.scene && shown) shown.textContent = labelOf(chosen);
+        if (config.scene) screen()?.querySelector('m-list-item[data-opens-dialog]')?.setAttribute('supporting-text', labelOf(chosen));
       } }),
     } as never);
     const radios = () => dialog.getContentElement()?.querySelector<HTMLElement & { value: string | null }>('m-radios');
@@ -111,22 +155,33 @@ const dialogSurface = (config: DialogConfig = {}, sized = false) => {
       if (config.section) { closed = true; kit.announce(false); return; }
       if (!config.scene) { timer = window.setTimeout(open, 1500); return; }
       const shell = screen();
-      const hadFocus = !!shell && shell.contains(document.activeElement);
+      const hadFocus = within || !!shell?.contains(document.activeElement);
+      within = false;
+      behind(false);
       shell?.classList.add('is-dialog-closed');
+      shell?.classList.remove('is-dialog-full');
       // Focus goes back to what opened it, as a dialog returns it.
-      if (hadFocus) shell?.querySelector<HTMLElement>('.property-dialog-screen__open')?.focus({ preventScroll: true });
+      const opener = hadFocus ? shell?.querySelector<HTMLElement>('[data-opens-dialog], [data-asks]') : undefined;
+      (opener?.closest<HTMLElement>('m-list') ?? opener)?.focus({ preventScroll: true });
+      shell?.dispatchEvent(new CustomEvent(DIALOG_CLOSED, { detail: confirmed }));
     });
     dialog.open();
     current = { destroy: () => { cardRadios?.destroy(); dialog.destroy(); } };
   };
   keepFocusInCard(host);
+  const room = new ResizeObserver(() => host.classList.toggle('catalog-dialog--wide', !!config.scene && host.offsetWidth >= 600));
+  room.observe(host);
   // The page loads with it open: the transitions are for what people do.
   const frame = requestAnimationFrame(() => kit.settle(open));
-  return { element: host, destroy: () => { active = false; cancelAnimationFrame(frame); clearTimeout(timer); current?.destroy(); } };
+  return { element: host, destroy: () => { active = false; cancelAnimationFrame(frame); clearTimeout(timer); room.disconnect(); stop.abort(); behind(false); current?.destroy(); } };
 };
 
 const styles = ['progress', 'button', 'icon-button', 'divider', 'dialog', 'radios', 'text-field', 'select', 'catalog-dialog', SETTLE_STYLES];
-export const define = (): void => {
+export const define = (visual?: Element): void | (() => void) => {
+  // The app under the dialog, on material's scaffold.
+  if (visual?.querySelector('m-scaffold')) void import('./scaffold').then(scene => scene.define());
+  if (visual?.querySelector('m-app-bar')) void import('./app-bar').then(scene => scene.define());
+  if (visual?.querySelector('m-list')) void import('./list').then(scene => scene.define());
   // The glance's alarm screen has a switch (Snooze); the dialog's content, radios.
   defineSwitch();
   defineRadios();
@@ -136,4 +191,9 @@ export const define = (): void => {
   defineSelect();
   surface('md3-catalog-dialog', styles, () => dialogSurface());
   figure('md3-catalog-dialog-figure', styles, (options, scene) => dialogSurface({ options, scene: scene.in === 'alarm', section: scene.in !== 'alarm' && scene.in !== 'marks' }, scene.sized === true));
+  const picks = visual?.querySelector<HTMLElement>('[data-delete-app]');
+  if (!picks) return;
+  void import('./checkbox').then(scene => scene.define());
+  void import('./icon-button').then(scene => scene.define(picks));
+  return runDeleteApp(picks);
 };

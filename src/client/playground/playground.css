@@ -16,16 +16,31 @@
   .playground-group--row > .catalog-visual.property-stage:last-child { border-radius: 0 var(--property-corner) var(--property-corner) 0; }
   .playground-group--row > .catalog-visual.property-stage:only-child { border-radius: var(--property-corner); }
   .playground-group--row > .playground .property-value { grid-template-columns: 2.5em auto; }
+  /* Four values: two rows of two. */
+  .playground-group--row:has(> .playground:nth-child(4)) { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .playground-group--row:has(> .playground:nth-child(4)) > .catalog-visual.property-stage:nth-child(1) { border-radius: var(--property-corner) 0 0 0; }
+  .playground-group--row:has(> .playground:nth-child(4)) > .catalog-visual.property-stage:nth-child(2) { border-radius: 0 var(--property-corner) 0 0; }
+  .playground-group--row:has(> .playground:nth-child(4)) > .catalog-visual.property-stage:nth-child(3) { border-radius: 0 0 0 var(--property-corner); }
+  .playground-group--row:has(> .playground:nth-child(4)) > .catalog-visual.property-stage:nth-child(4) { border-radius: 0 0 var(--property-corner) 0; }
 }
 .playground { position: relative; min-width: 0;
   /* The code view's font size (the owner, 2026-11-28): a page sets its own here. */
   --playground-code-size: 13px;
   /* How far the buttons sit from the block's edges (the owner, 2026-11-28: on the edge). */
   --playground-edge: 6px;
-  /* The buttons' size (the owner, 2026-11-28: slightly smaller than material's smallest, 32px). */
-  --playground-button-size: 28px; }
-.playground :is(.playground__tool, .playground__copy).mtrl-icon-button { width: var(--playground-button-size); height: var(--playground-button-size); min-width: 0; min-height: 0; padding: 0; }
-.playground :is(.playground__tool, .playground__copy).mtrl-icon-button :is(.mtrl-icon, svg) { width: calc(var(--playground-button-size) * 0.64); height: calc(var(--playground-button-size) * 0.64); }
+  /* The buttons and their toolbar are material's own, zoomed whole (the owner, 2026-12-26): its 40px button is 28px
+     (the owner, 2026-11-28: slightly smaller than material's smallest, 32px). */
+  --playground-zoom: 0.7;
+  --playground-button-size: calc(40px * var(--playground-zoom)); }
+/* Under a finger, nearer their own size. */
+@media (hover: none) { .playground { --playground-zoom: 0.85; } }
+/* Not a button that opens a menu: material places a menu by its button's zoom, though the menu itself is on the page and
+   not zoomed (floor/material#2298). It is material's smallest, 32px, until that is fixed there. */
+.playground__corner > :is(.playground__tool:not(.playground__tool--control), .mtrl-toolbar), .playground__code > .playground__copy { zoom: var(--playground-zoom); }
+/* The toolbar's buttons alone show, with no shadow (features.ts) and no container (the owner, 2026-12-26). */
+.playground .mtrl-toolbar { --mtrl-toolbar-container: transparent; }
+/* The site's reset strips paddings: material's own again. */
+.playground .mtrl-toolbar__bar { padding: revert-layer; }
 .playground > [hidden] { display: none !important; }
 /* The number beside the value. */
 .playground .property-value { grid-template-columns: 6em auto; align-items: center; justify-items: start; gap: 16px; }
@@ -67,25 +82,20 @@
    buttons' 48px targets, past its edge, made it scroll by 4px (the owner, 2026-11-30). */
 .catalog-visual.property-stage.playground { overflow: visible; justify-content: safe center; }
 .catalog-visual.property-stage.playground[data-playground-wide] { overflow: auto hidden; }
-/* An option's button is a filled toggle: material colours its icon, on and off. */
-.playground .playground__tool:not(.playground__tool--option) { color: var(--mtrl-sys-color-on-surface-variant); }
 /* It stays round when on, as the block's other buttons (the owner, 2026-12-04): material's selected shape token. */
 .playground .playground__tool--option { --mtrl-icon-button-shape-selected: var(--mtrl-sys-shape-corner-full, 9999px); }
 .playground .playground__tool .mtrl-icon { position: relative; z-index: 1; }
-/* Disabled (the open button while its component is open): material's 38%. */
-.playground .playground__tool:disabled { opacity: 0.38; }
 /* They show when the pointer enters the block or keyboard focus reaches it; a click leaves focus on a button,
    which is not keyboard focus, so they still go when the pointer leaves. A touch screen keeps them shown. */
 @media (hover: hover) {
   .playground .playground__reveal, .playground .playground__reveal:disabled { opacity: 0; transition: opacity 150ms linear; }
   .playground:is(:hover, :has(:focus-visible), [data-playground-menu]) .playground__reveal { opacity: 1; }
-  .playground:is(:hover, :has(:focus-visible), [data-playground-menu]) .playground__reveal:disabled { opacity: 0.38; }
 }
 @media (hover: hover) and (prefers-reduced-motion: reduce) { .playground .playground__reveal { transition: none; } }
 
 /* ─── Code view: the code in the value's place, filling the block, in the site's mode ───── */
 .playground.playground--code { overflow: hidden; }
-.playground.playground--code > :not(.playground__corner, .playground__code), .playground.playground--code .playground__corner > :is(.playground__tool--open, .playground__tool--mode, .playground__tool--option) { display: none; }
+.playground.playground--code > :not(.playground__corner, .playground__code), .playground.playground--code .playground__corner > :is(.playground__tool--open, .playground__tool--mode, .playground__tool--option, .mtrl-toolbar) { display: none; }
 .playground > .playground__code { position: absolute; inset: 0; display: flex; border-radius: inherit; }
 /* One pre per framework; the block shows the site's (features.ts). Long lines wrap: nothing runs off. */
 .playground__code > .playground__source { flex: 1; min-width: 0; height: 100%; box-sizing: border-box; margin: 0; overflow-y: auto; overflow-x: hidden;
@@ -94,14 +104,13 @@
 .playground__code > .playground__source code { white-space: inherit; font-size: inherit !important; }
 .playground__code > .playground__status-message { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; padding: 44px 16px 16px; border-radius: inherit; background: var(--bg-code); color: var(--mtrl-sys-color-on-surface-variant); font-size: 13px; line-height: 1.5; }
 .playground__code > .playground__status-message--error { color: var(--mtrl-sys-color-error, #b3261e); }
-.playground__code > .playground__copy.mtrl-icon-button { position: absolute; top: var(--playground-edge); right: calc(var(--playground-edge) + var(--playground-button-size) + 4px); z-index: 2; }
+.playground__code > .playground__copy.mtrl-icon-button { position: absolute; top: calc(var(--playground-edge) / var(--playground-zoom)); inset-inline-end: calc((var(--playground-edge) + var(--playground-button-size) + 4px) / var(--playground-zoom)); z-index: 2; }
 /* The copy's acknowledgement: a check in the success colour (a page sets --playground-success), a cross in the error colour. */
 .playground__copy[data-state="copied"], .playground__copy[data-state="copied"] .mtrl-icon { color: var(--playground-success, #1b873f); }
 .playground__copy[data-state="failed"], .playground__copy[data-state="failed"] .mtrl-icon { color: var(--mtrl-sys-color-error, #b3261e); }
 .playground__copy[data-state] svg { fill: currentColor; }
 /* At the code's start, away from copy and close (the owner, 2026-11-29). */
-.playground__code > .playground__tool--framework { position: absolute; top: var(--playground-edge); inset-inline-start: var(--playground-edge); z-index: 2; }
-.playground__code > .playground__tool--framework svg { width: 20px; height: 20px; }
+.playground__code > .playground__tool--framework { position: absolute; top: calc(var(--playground-edge) - 2px); inset-inline-start: calc(var(--playground-edge) - 2px); z-index: 2; }
 
 /* ─── The framework menu (features.ts): material's dense menu, logo and name ──────────── */
 /* A page's reset (* { padding: 0; margin: 0 }) would win over material's layered styles: its own values again. */
@@ -109,19 +118,6 @@
 .playground__framework-menu, .playground__framework-menu *, .playground__control-menu, .playground__control-menu * { padding: revert-layer; margin: revert-layer; }
 .playground__framework-menu .mtrl-menu__item-icon { display: grid; place-items: center; width: 20px; height: 20px; }
 .playground__framework-menu .mtrl-menu__item-icon svg { width: 20px; height: 20px; }
-
-/* ─── Frames (layouts.ts): a plain window, or a device's outline, whole or cropped ─────── */
-.playground__frame { position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: var(--playground-frame-width, auto); height: var(--playground-frame-height, auto); overflow: hidden; background: var(--mtrl-sys-color-surface); color: var(--mtrl-sys-color-on-surface); text-align: start; }
-.playground__screen { position: relative; flex: 1; min-height: 0; overflow: hidden; transform: translateZ(0); }
-.playground__frame--screen { border-radius: 12px; box-shadow: 0 0 0 1px var(--mtrl-sys-color-outline-variant); }
-.playground__frame--phone, .playground__frame--tablet { --playground-device-radius: 24px; border: 8px solid color-mix(in srgb, var(--mtrl-sys-color-outline) 70%, transparent); border-radius: var(--playground-device-radius); }
-.playground__frame--tablet { --playground-device-radius: 28px; }
-.playground__frame--crop-top { border-bottom: 0; border-radius: var(--playground-device-radius) var(--playground-device-radius) 0 0; }
-.playground__frame--crop-bottom { border-top: 0; border-radius: 0 0 var(--playground-device-radius) var(--playground-device-radius); }
-.playground__status { display: flex; justify-content: space-between; align-items: center; flex: none; height: 32px; padding: 0 20px; font: 500 13px/1 Roboto, sans-serif; color: var(--mtrl-sys-color-on-surface); background: var(--mtrl-sys-color-surface); }
-.playground__status .status-icons { height: 14px; width: auto; }
-.playground__home { position: absolute; inset-inline: 0; bottom: 8px; display: flex; justify-content: center; z-index: 100; pointer-events: none; }
-.playground__home span { width: 108px; height: 4px; border-radius: 2px; background: var(--mtrl-sys-color-on-surface); }
 
 /* ─── A scene (render.ts): its items in the page's flat layout ─────────────────────────── */
 .playground--scene { position: relative; overflow: hidden; }
@@ -138,10 +134,6 @@
 .playground__note-measure { stroke: var(--playground-note); stroke-width: 1.5; }
 .playground__note-tick { stroke: var(--mtrl-sys-color-outline); stroke-width: 1; }
 .playground__note-label { fill: var(--playground-note); font: 500 10px/1 Roboto, sans-serif; text-anchor: middle; }
-/* A device cropped at one edge runs off the block there, as M3's figures: a phone's bottom half sticks to the
-   block's top (the owner, 2026-11-28), a phone's top half to its bottom. */
-.playground:has(> .property-value .playground__frame--crop-bottom, > .playground__frame--crop-bottom) { padding-top: 0; align-items: flex-start; }
-.playground:has(> .property-value .playground__frame--crop-top, > .playground__frame--crop-top) { padding-bottom: 0; align-items: flex-end; }
 /* A figure's images are part of its screen: they are not dragged out (features.ts stops it in Firefox). */
 .playground img { -webkit-user-drag: none; user-select: none; }
 /* No background of its own (render.ts, background: 'none'): the place it stands in keeps its own. */

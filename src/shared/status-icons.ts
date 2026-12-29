@@ -1,0 +1,5 @@
+// The status bar's icons on every phone and tablet the site draws (the catalog's frames, the playgrounds', the device
+// stage's): the signal's four bars, Wi-Fi's three bands from a point, and the battery, its case, its charge and its
+// tip, side by side as the owner's reference shows them (2026-12-24). Drawn on a 12-unit grid; the frames' sheets give
+// them their height, the width following.
+export const STATUS_ICONS = '<svg class="status-icons" viewBox="0 0 64 12" width="64" height="12" fill="currentColor"><rect x="0" y="7.9" width="3" height="3.6" rx=".6"/><rect x="4.6" y="5.6" width="3" height="5.9" rx=".6"/><rect x="9.2" y="3.2" width="3" height="8.3" rx=".6"/><rect x="13.8" y="0.5" width="3" height="11" rx=".6"/><path d="M27.6 11.5L25.32 8.97A3.4 3.4 0 0 1 29.88 8.97z"/><path d="M22.85 6.22A7.1 7.1 0 0 1 32.35 6.22L30.54 8.23A4.4 4.4 0 0 0 24.66 8.23z"/><path d="M20.24 3.33A11 11 0 0 1 34.96 3.33L33.02 5.48A8.1 8.1 0 0 0 22.18 5.48z"/><rect x="38.5" y="1" width="22.5" height="10.5" rx="3.2" fill="none" stroke="currentColor"/><rect x="40.5" y="3" width="18.5" height="6.5" rx="1.6"/><path d="M62.2 4.4c1 .3 1.6 1 1.6 1.85s-.6 1.55-1.6 1.85z"/></svg>';

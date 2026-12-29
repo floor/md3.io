@@ -141,7 +141,7 @@ function html(pieces: { label: string; text: string }[], parentText?: string): s
   if (!tag) return `${markup}\n`;
   // The icons its script sets, imported once.
   const lines = pieces.flatMap(({ text }) => text.split('\n').map(line => line.trim()));
-  const icons = unique(lines.filter(line => /^import \w+ from '.*\?raw';$/.test(line)));
+  const icons = unique(lines.filter(line => /^import \w+ from '.*\?raw';(?: \/\/ .*)?$/.test(line)));
   const imports = icons.length ? `${icons.map(line => `  ${line}\n`).join('')}\n` : '';
   const variable = parts.find(part => part.name)!.name!;
   const same = parts.every(part => part.statements.join() === parts[0]!.statements.join());

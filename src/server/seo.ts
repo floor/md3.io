@@ -3,11 +3,11 @@
 // routes serve, so a new component, document, style page or example is listed at once.
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { root, componentName, docSlugs, docHref, documentFile, frameworksPath, isGuide } from './content';
+import { root, componentName, designTokensPages, docSlugs, docHref, documentFile, frameworksPath, isGuide } from './content';
 import { componentSlugs } from '../shared/components';
 import { isHiddenComponent } from '../shared/visibility';
 import { addonSlugs, addonsPublic, isAddonPath, isListedAddon, isUnlistedAddonPath, playgroundHref } from '../shared/addons';
-import { blogPublic, playgroundPublic, stylesPublic } from '../shared/visibility';
+import { blogPublic, playgroundPublic, specsPublic, stylesPublic } from '../shared/visibility';
 import { blogHref, blogPosts } from './blog';
 import { isOptionalAddonAvailable } from '../shared/addon-availability';
 import { stylePages } from './styles';
@@ -75,6 +75,7 @@ export function sitemapPages(): SitemapPage[] {
   add('/styles/', '0.8', shell('docs'));
   // Guides first, then the component references; docHref gives each its one URL.
   for (const slug of [...docSlugs].filter(slug => (addonsPublic || !isAddonPath(docHref(slug))) && !isUnlistedAddonPath(docHref(slug)) && (!isAddonPath(docHref(slug)) || isOptionalAddonAvailable(slug))).sort((a, b) => Number(isGuide(b)) - Number(isGuide(a)))) add(docHref(slug), isGuide(slug) ? '0.8' : '0.7', documentFile(slug));
+  if (specsPublic) for (const { href } of designTokensPages) add(href, '0.7', 'data/specs/', 'src/server/specs.ts');
   if (stylesPublic) for (const { href } of stylePages) add(href, '0.7', shell(STYLE_SHELLS[href] ?? 'styles-overview'), 'src/server/tokens.ts');
   if (blogPublic) {
     add('/blog/', '0.7', 'docs/blog/');
