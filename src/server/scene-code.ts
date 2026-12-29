@@ -126,12 +126,12 @@ const SCRIPTS: readonly [hook: RegExp, file: string][] = [
   [/ data-wait-app="photos"/, 'upload-photos'], [/ data-wait-app="maps"/, 'download-maps'], [/ data-wait-app="article"/, 'load-article'], [/ data-wait-app="episodes"/, 'download-episodes'],
   [/ data-tracks=/, 'play-tracks'], [/ data-tip-app="photos"/, 'group-photos'], [/ data-tip-app="(?!photos)/, 'name-buttons'], [/ data-next\b/, 'next-message'],
   [/ data-reply[ >](?![\s\S]* data-next\b)(?![\s\S]*tooltip)/, 'read-mail'], [/ data-note[ >]/, 'format-note'],
-  [/ data-picker-days\b/, 'set-alarm'], [/ data-picker-nights\b/, 'choose-dates'], [/ data-event-app\b/, 'plan-event'], [/ data-select-app="booking"/, 'book-dinner'], [/ data-eats-app\b/, 'filter-places'], [/ data-switch-app\b/, 'switch-settings'], [/ data-bowl-app\b/, 'add-up'],
+  [/ data-picker-days\b/, 'set-alarm'], [/ data-picker-nights\b/, 'choose-dates'], [/ data-event-app\b/, 'plan-event'], [/ data-select-app="booking"/, 'book-dinner'], [/ data-eats-app\b/, 'filter-places'], [/ data-switch-app\b/, 'switch-settings'], [/ data-parent\b/, 'check-all'], [/ data-bowl-app\b/, 'add-up'],
   [/ data-delivery-app\b/, 'choose-delivery'], [/ data-recipe-app\b/, 'scale-recipe'], [/ data-display-app\b/, 'tune-display'], [/ data-request-app\b/, 'answer-request'],
   [/ data-call-app\b/, 'join-call'], [/ data-invite-app\b/, 'answer-invite'], [/ data-grow-app\b/, 'grow-card'], [/ data-compose-app\b/, 'compose-message'], [/ data-notes-app\b/, 'write-note'], [/ data-library-app\b/, 'add-to-library'], [/ data-travel-app\b/, 'find-places'], [/ data-select-app="print"/, 'preview-print'], [/ data-text-app="signup"/, 'create-account'], [/ data-text-app="checkout"/, 'place-order'],
   [/ data-places\b/, 'show-place'], [/ data-play="/, 'play-one'], [/ data-chat-app\b/, 'open-chat'], [/ data-news-app\b/, 'open-updates'],
   [/ data-fab-additions\b/, 'add-items'], [/<m-extended-fab[\s\S]* data-fab-|data-fab-[\s\S]*<m-extended-fab/, 'shrink-button'],
-  [/ data-settings-app\b/, 'open-setting'], [/ data-tasks\b/, 'count-tasks'], [/ data-parent\b/, 'check-all'], [/ data-counted\b/, 'count-checked'], [/ data-edited\b/, 'edit-photo'], [/ data-opens-dialog\b/, 'open-dialog'], [/ data-delete-app\b/, 'delete-for-good'],
+  [/ data-settings-app\b/, 'open-setting'], [/ data-tasks\b/, 'count-tasks'], [/ data-counted\b/, 'count-checked'], [/ data-edited\b/, 'edit-photo'], [/ data-opens-dialog\b/, 'open-dialog'], [/ data-delete-app\b/, 'delete-for-good'],
   [/ data-menu-app="photo"/, 'edit-in-menu'], [/ data-menu-app="songs"/, 'sort-songs'], [/ data-menu-app="chat"/, 'send-from-menu'], [/ data-menu-app="files"/, 'file-options'],
   [/ data-catalog-open=/, 'open-sheet'], [/ data-stays-filters\b/, 'filter-stays'], [/ data-photo-info\b/, 'caption-photo'], [/ data-mail-settings\b/, 'settle-mail'],
   [/ data-sheet-actions\b/, 'sheet-actions'], [/ data-sheet-people\b/, 'share-photo'], [/ data-map-filters\b/, 'pick-places'],
@@ -223,7 +223,7 @@ export function sceneCodes({ markup, html, vanilla, scrollTarget, draw }: Scene)
   const icons = [...new Set([...script.matchAll(/\b(\w+Icon)\b/g)].map(match => match[1]!))].map(name => ICONS.get(name)).filter(svg => svg !== undefined);
   const page: ScenePage = { css: `body { margin: 0; }\n${/ hidden[ >=]/.test(tree) || /\bhidden\b/.test(script) ? '[hidden] { display: none !important; }\n' : ''}${css}`, script, calls: startsOf(script), icons };
   return { ...treeCodes(tree, { page }), // Written out by hand around the factories, it is whole already.
-    vanilla: vanilla.includes('createScaffold(') ? withStyles(vanilla) : factoryCode({ nodes, css: page.css, scripts: names, iconOf: name => ICONS.get(name) }) ?? sceneVanilla(nodes, tree, ours, places, vanilla, page), html: authoredHtml(tree, '', page) };
+    vanilla: vanilla.includes('createScaffold(') ? withStyles(vanilla) : factoryCode({ nodes, css: page.css, scripts: names, data: { $PLACES: placeList() }, iconOf: name => ICONS.get(name) }) ?? sceneVanilla(nodes, tree, ours, places, vanilla, page), html: authoredHtml(tree, '', page) };
 }
 
 /** Where the scene has each of the component's own elements: by what they say and their options, else in order. */

@@ -1,8 +1,8 @@
 // What a factory's code is made of, as data: options, calls and markup, written as code the way a person would. Several
 // alike beside each other (a library's albums) become one list of what differs, and one `map` of what they share.
 
-/** A name or an expression, written as it is. */
-export interface Code { kind: 'code'; code: string }
+/** A name or an expression, written as it is; `list` when it stands for several. */
+export interface Code { kind: 'code'; code: string; list?: boolean }
 /** A factory's call: the component, or its element where one is placed. */
 export interface Call { kind: 'call'; factory: string; options: Options; element: boolean }
 /** An element of the page's own, with what stands in it. */
@@ -12,7 +12,8 @@ export interface Repeated { kind: 'repeated'; rows: Options[]; names: string[]; 
 export interface Options { [name: string]: Value | undefined }
 export type Value = string | number | boolean | Code | Call | Markup | Repeated | Value[] | Options;
 
-export const code = (text: string): Code => ({ kind: 'code', code: text });
+export const code = (text: string, list = false): Code => ({ kind: 'code', code: text, ...(list ? { list } : {}) });
+export const isList = (value: Value) => isCode(value) && !!value.list;
 export const call = (factory: string, options: Options, element = true): Call => ({ kind: 'call', factory, options, element });
 const VOID = new Set(['br', 'hr', 'img', 'input']);
 const INLINE = new Set(['span', 'strong', 'em', 'b', 'i', 'small', 'a', 'code', 'br', 'abbr', 'time']);
@@ -23,8 +24,8 @@ const isObject = (value: Value): value is Kind => typeof value === 'object' && !
 const kindOf = (value: Value): string => !isObject(value) ? Array.isArray(value) ? 'list' : typeof value : typeof value.kind === 'string' ? value.kind : 'options';
 export const isMarkup = (value: Value): value is Markup => kindOf(value) === 'markup';
 export const isCall = (value: Value): value is Call => kindOf(value) === 'call';
-const isCode = (value: Value): value is Code => kindOf(value) === 'code';
-const isRepeated = (value: Value): value is Repeated => kindOf(value) === 'repeated';
+export const isCode = (value: Value): value is Code => kindOf(value) === 'code';
+export const isRepeated = (value: Value): value is Repeated => kindOf(value) === 'repeated';
 const entries = (options: Options) => Object.entries(options).filter((entry): entry is [string, Value] => entry[1] !== undefined);
 
 // ---- Several alike ----
@@ -38,14 +39,22 @@ function shared(values: readonly Value[], name: string, rows: Options[], around 
     if (texts.every(text => text === texts[0])) return first;
     // What two options have in common is named once.
     const known = Object.keys(rows[0]!).find(key => rows.every((row, at) => write(row[key]!) === texts[at]));
-    const taken = (key: string) => key in rows[0]!;
-    const key = known ?? (!taken(name) ? name : `${around}${name[0]!.toUpperCase()}${name.slice(1)}`);
+    // One of a list (`songs[0].element`) is named for it.
+    const one = isCode(first) ? /^(\w+?)s?\[\d+\](?:\.element)?$/.exec(first.code)?.[1] : undefined;
+    if (one) name = one;
+    // `class` and `for` are words of the language.
+    if (name === 'class' || name === 'for') name = name === 'class' ? 'className' : 'htmlFor';
+    const longer = `${around}${name[0]!.toUpperCase()}${name.slice(1)}`;
+    let key = known ?? (name in rows[0]! ? longer : name);
+    for (let n = 2; !known && key in rows[0]!; n++) key = `${longer}${n}`;
     if (!known) rows.forEach((row, at) => { row[key] = values[at]!; });
     return code(key);
   };
   if (kind !== 'options' && kind !== 'call' && kind !== 'markup' && kind !== 'list') return isRepeated(first) ? null : leaf(write);
   if (kind === 'list') {
     const lists = values as Value[][];
+    // Words or numbers are one thing each has, not a thing of each.
+    if (lists.every(list => list.length && list.every(item => typeof item === 'string' || typeof item === 'number'))) return leaf(write);
     if (lists.some(list => list.length !== lists[0]!.length)) return null;
     const items = lists[0]!.map((_, at) => shared(lists.map(list => list[at]!), name, rows, around));
     return items.includes(null) ? null : items as Value[];
@@ -92,6 +101,8 @@ export function gathered(list: readonly Value[], name = 'item', least = 3): Valu
     }
     // Names alone are a list already.
     if (best && isCode(best.each)) best = null;
+    // Nor do plain words, a paragraph each, gain from being data.
+    if (best && isMarkup(best.each) && !best.each.attrs.length && best.each.children.every(child => typeof child === 'string' || isCode(child))) best = null;
     const flat = best && kindOf(best.each) === 'options' && !entries(best.each as Options).some(([, value]) => nested(value));
     if (best && best.rows.length >= least && best.names.length && !flat) { out.push(best); at += best.rows.length; } else out.push(list[at++]!);
   }
@@ -113,10 +124,24 @@ function group(open: string, items: readonly string[], close: string, space = ''
 }
 const option = ([name, value]: [string, Value]) => isCode(value) && value.code === name ? name : `${key(name)}: ${write(value)}`;
 
+/** Numbers that follow one another are counted, not listed. */
+const counted = (values: readonly Value[]) => {
+  const [from] = values;
+  if (typeof from !== 'number' || values.length < 13 || values.some((value, at) => value !== from + at)) return null;
+  return `Array.from({ length: ${values.length} }, (_, index) => ${from ? `${from} + ` : ''}index)`;
+};
+/** Many short words or numbers fill their lines. */
+const packed = (values: readonly Value[]) => {
+  if (values.length < 13 || values.some(value => typeof value !== 'string' && typeof value !== 'number')) return null;
+  const lines = [''];
+  for (const one of values.map(write)) lines.at(-1)!.length + one.length > WIDTH - 24 ? lines.push(`${one}, `) : lines[lines.length - 1] += `${one}, `;
+  return `[\n${lines.map(line => `  ${line.trimEnd()}\n`).join('')}]`;
+};
+
 export function write(value: Value): string {
   if (typeof value === 'string') return text(value);
   if (typeof value !== 'object') return String(value);
-  if (Array.isArray(value)) return value.length === 1 && isRepeated(value[0]!) ? write(value[0]!) : group('[', value.map(item => isRepeated(item) ? `...${write(item)}` : write(item)), ']');
+  if (Array.isArray(value)) return counted(value) ?? packed(value) ?? (value.length === 1 && (isRepeated(value[0]!) || isList(value[0]!)) ? write(value[0]!) : group('[', value.map(item => isRepeated(item) || isList(item) ? `...${write(item)}` : write(item)), ']'));
   if (isCode(value)) return value.code;
   if (isCall(value)) return `${value.factory}(${write(value.options)})${value.element ? '.element' : ''}`;
   if (isMarkup(value)) return `html\`${markupLines(value).length > 1 ? `\n  ${markupLines(value).join('\n  ')}\n` : markupLines(value)[0]}\``;

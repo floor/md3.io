@@ -36,7 +36,7 @@ describe("an example's code is its whole scene", () => {
   test("a rule for a component's part is in it", () => {
     const heating = scenes.filter(({ markup }) => markup.includes('data-fields-app="home"'));
     expect(heating.length).toBeGreaterThan(0);
-    for (const { codes } of heating) for (const code of Object.values(codes)) expect(code).toContain('m-list::part(trailing)');
+    for (const { codes } of heating) for (const [framework, code] of Object.entries(codes)) expect(code).toContain(framework === 'vanilla' ? '.mtrl-list .mtrl-list__trailing' : 'm-list::part(trailing)');
   });
 
   test('no word of the site is in it', () => {

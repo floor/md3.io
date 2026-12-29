@@ -1,45 +1,14 @@
 // A scene's Vanilla code with every component from its factory (the owner, 2026-12-29: "the whole scene uses factories"):
-// its markup becomes calls (recipes.ts) and elements (values.ts), its rules classes (rules.ts), and what it does is a script
-// written for factories (data/scenes/factories). Null while one of its components or its script has none yet: the scene's
-// code is then its elements', as before (scene-code.ts).
-import { readdirSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+// its markup becomes calls (recipes) and elements (values.ts), its rules classes (rules.ts), and what it does is a script
+// written for factories (scripts.ts, data/scenes/factories). Null while one of its components or its script has none yet: the
+// scene's code is then its elements', as before (scene-code.ts).
 import { createIconNamer } from '../../shared/icon-code';
 import { unescape, type Element, type Node } from '../authored-html';
 import { drawingsIn } from '../drawings';
-import { attr, listItem, NoFactoryYet, RECIPES, type Maker } from './recipes';
+import { attr, camel, DECLARED, isElement, listItem, NoFactoryYet, passedOn, RECIPES, type Maker } from './recipes';
 import { factoryRules } from './rules';
-import { call, code, gathered, isCall, isMarkup, write, type Markup, type Value } from './values';
-
-const DIR = resolve(import.meta.dir, '../../../data/scenes/factories');
-const isElement = (node: Node): node is Element => typeof node !== 'string';
-const all = (nodes: readonly Node[]): Element[] => nodes.filter(isElement).flatMap(element => [element, ...all(element.children)]);
-
-// ---- What it does ----
-
-/** A script: the parts it takes, by the name it gives each, and the function that starts it. */
-interface Script { parts: Record<string, string>; name: string; code: string }
-let scripts: Map<string, Script[]> | undefined;
-/** The scripts for factories, by the elements' script they stand for: `add-items.list.js` is one of `add-items`. */
-const factoryScripts = () => scripts ??= readdirSync(DIR).filter(file => file.endsWith('.js')).sort().reduce((map, file) => {
-  const source = readFileSync(resolve(DIR, file), 'utf8').trim();
-  const [declared = '', body] = /export const parts = (\{[\s\S]*?\n?\});\n+/.exec(source) ?? [];
-  const script: Script = {
-    parts: Object.fromEntries([...(body ?? '').matchAll(/(\w+): '([^']+)'/g)].map(([, name, selector]) => [name!, selector!])),
-    name: /^export function (\w+)\(/m.exec(source)![1]!, code: source.replace(declared, '').replace(/^export /gm, ''),
-  };
-  const key = file.split('.')[0]!;
-  return map.set(key, [...map.get(key) ?? [], script]);
-}, new Map<string, Script[]>());
-
-/** Whether an element is the one a part names: a tag, a class and attributes. */
-const matches = (element: Element, selector: string) => {
-  const [, tag, classes = '', attributes = ''] = /^([\w-]*)((?:\.[\w-]+)*)((?:\[[^\]]+\])*)$/.exec(selector) ?? [];
-  return (!tag || element.tag === tag) && classes.split('.').filter(Boolean).every(name => (attr(element, 'class') ?? '').split(' ').includes(name))
-    && [...attributes.matchAll(/\[([\w-]+)(?:="([^"]*)")?\]/g)].every(([, name, value]) => { const has = attr(element, name!); return has !== undefined && (value === undefined || has === value); });
-};
-
-// ---- The scene ----
+import { factoryScripts, matches, type Part } from './scripts';
+import { call, code, gathered, isCall, isCode, isList, isMarkup, isRepeated, write, type Markup, type Options, type Value } from './values';
 
 const HELPER = `// Markup with elements in it: each leaves its place, and takes it once the markup is parsed.
 const html = (strings, ...values) => {
@@ -52,102 +21,232 @@ const html = (strings, ...values) => {
 };`;
 /** Declarations of a line each stand together; a longer one has a line around it. */
 const together = (made: readonly string[]) => made.reduce((text, one, at) => `${text}${!at ? '' : one.includes('\n') || made[at - 1]!.includes('\n') ? '\n\n' : '\n'}${one}`, '');
-const camel = (name: string) => name.replace(/[-_]+(\w)/g, (_, letter: string) => letter.toUpperCase());
+const plural = (name: string) => `${name}${/(x|s|ch)$/.test(name) ? 'es' : 's'}`;
 
-export interface FactoryScene { nodes: readonly Node[]; css: string; scripts: readonly string[]; iconOf: (name: string) => string | undefined }
+/** Every element of a tree, with those it stands in. */
+const withAround = (nodes: readonly Node[], around: readonly Element[] = []): [Element, readonly Element[]][] =>
+  nodes.filter(isElement).flatMap(element => [[element, around] as [Element, readonly Element[]], ...withAround(element.children, [...around, element])]);
+
+export interface FactoryScene {
+  nodes: readonly Node[];
+  css: string;
+  scripts: readonly string[];
+  /** A script's data, by the word that stands for it (`$PLACES`). */
+  data?: Readonly<Record<string, string>>;
+  iconOf: (name: string) => string | undefined;
+}
 
 /** The scene's code; null when a component or a script of it has no factory version yet. */
 export function factoryCode(scene: FactoryScene): string | null {
-  try { return written(scene); } catch (error) { if (error instanceof NoFactoryYet) return null; throw error; }
+  try { return written(scene); } catch (error) {
+    if (!(error instanceof NoFactoryYet)) throw error;
+    if (process.env.FACTORY_CODE_WHY) console.log(`  why: ${error.message}`);
+    return null;
+  }
 }
 
-function written(scene: FactoryScene): string | null {
-  const elements = all(scene.nodes);
-  if (elements.some(element => element.tag.startsWith('m-') && !RECIPES[element.tag] && !/-item$/.test(element.tag))) return null;
-  // Each script with its parts, all found; one of several versions is the first whose parts the scene has.
-  const bound = scene.scripts.map(file => {
+/** Each script with its parts, all found; of several versions, the first whose parts the scene has. */
+function bind(files: readonly string[], elements: readonly [Element, readonly Element[]][]) {
+  return files.map(file => {
+    const missed: string[] = [];
     for (const script of factoryScripts().get(file) ?? []) {
-      const found = Object.entries(script.parts).map(([name, selector]) => [name, selector.split('@'), elements.find(element => matches(element, selector.split('@')[0]!))] as const);
-      if (found.every(([, , element]) => element)) return { script, found };
+      const parts = script.parts.map((part): Part & { elements: Element[] } => ({ ...part, elements: elements.filter(([element, around]) => matches(element, around, part.selector)).map(([element]) => element) }));
+      const missing = parts.filter(part => !part.elements.length && !part.optional && !part.every && part.name !== 'app');
+      if (!missing.length) return { script, parts };
+      missed.push(missing.map(part => part.selector).join(', '));
     }
-    return null;
+    throw new NoFactoryYet(`script ${file}${missed.length ? `: no ${missed.join(' / ')}` : ''}`);
   });
-  if (bound.includes(null)) return null;
-  const used = new Set(['html', 'app']), names = new Map<Element, string>(), options = new Map<Element, [option: string, name: string][]>();
-  for (const { found } of bound.filter(one => one !== null)) for (const [name, [, option], element] of found) {
-    used.add(name);
-    if (option) options.set(element!, [...options.get(element!) ?? [], [option, name]]); else names.set(element!, name);
+}
+
+/** These pass their own `aria-` attributes on, or take them as options. */
+const NAMED = new Set(['m-scaffold', 'm-slider', 'm-toolbar', 'm-dialog', 'm-menu', 'm-bottom-sheet', 'm-side-sheet']);
+
+function written(scene: FactoryScene): string {
+  const placed = withAround(scene.nodes), elements = placed.map(([element]) => element);
+  const unknown = elements.find(element => element.tag.startsWith('m-') && !RECIPES[element.tag] && !DECLARED.test(element.tag));
+  if (unknown) throw new NoFactoryYet(`component ${unknown.tag}`);
+  const filled = (text: string) => text.replace(/\$[A-Z]+\b/g, word => scene.data?.[word] ?? word);
+  const bound = bind(scene.scripts, placed).map(({ script, parts }) => ({ script: { ...script, code: filled(script.code) }, parts })), behaviour = bound.map(({ script }) => script.code).join('\n');
+
+  // The names the scripts give: to one element, to all of a kind, to an option.
+  const asElement = new Set<Element>();
+  const used = new Set(['html', 'app']), names = new Map<Element, string>(), groups = new Map<Element, { name: string; members: Element[]; elements: boolean }>(), options = new Map<Element, [option: string, name: string][]>();
+  // Where two scripts take the same one, it has the first's name; `given` is what each script is handed, by its own.
+  const given = new Map<Part, string>(), late: { name: string; members: Element[] }[] = [];
+  const unique = (base: string) => { let name = base; for (let n = 2; used.has(name); n++) name = `${base}${n}`; used.add(name); return name; };
+  for (const { parts } of bound) for (const part of parts) {
+    const { option, every, elements: found } = part, [only] = found, elementOnly = option === 'element';
+    if (part.name === 'app' || !only) continue;
+    const shares = (!option || elementOnly) && (every ? found.every(element => groups.get(element)?.members.length === found.length) : names.has(only) || groups.has(only));
+    // Another script may call something else by the same name.
+    const name = shares ? part.name : unique(part.name);
+    if (name !== part.name) given.set(part, name);
+    if (option && !elementOnly) options.set(only, [...options.get(only) ?? [], [option, name]]);
+    else if (every) {
+      const same = found.every(element => groups.get(element)?.members.length === found.length) && groups.get(only)!;
+      if (same) given.set(part, same.name);
+      else if (found.some(element => names.has(element) || groups.has(element))) late.push({ name, members: found });
+      else for (const element of found) groups.set(element, { name, members: found, elements: elementOnly });
+    } else if (names.has(only)) given.set(part, names.get(only)!);
+    else if (groups.has(only)) given.set(part, `${groups.get(only)!.name}[${groups.get(only)!.members.indexOf(only)}]`);
+    else { names.set(only, name); if (elementOnly) asElement.add(only); }
   }
 
-  const icons = createIconNamer(), modules = new Map<string, Set<string>>(), made: string[] = [], opening: string[] = [];
-  const unique = (base: string) => { let name = base; for (let n = 2; used.has(name); n++) name = `${base}${n}`; used.add(name); return name; };
+  // The classes an imported drawing has: a map's roads and names.
+  const drawn = new Set<string>();
+  const icons = createIconNamer(), modules = new Map<string, Set<string>>(), made: string[] = [], opening: string[] = [], known = new Map<Element, Value>(), floating = new Set<Element>();
+  for (const { members } of late) for (const member of members) if (!names.has(member) && !groups.has(member)) names.set(member, unique(camel(member.tag.replace(/^m-/, ''))));
   const take = (name: string, from = 'material') => modules.set(from, (modules.get(from) ?? new Set()).add(name));
   const declare = (name: string, value: Value) => { made.push(`const ${name} = ${write(value)};`); return code(name); };
   const slots = new Set([...scene.css.matchAll(/\[slot="([\w-]+)"\]/g)].map(match => match[1]!));
-  // A hook stays when a rule of the scene's own reads it, not one of the page around it.
+  // What another component points at by its id is made first, by a name of its own.
+  const ids = new Map(elements.flatMap(element => attr(element, 'id') ? [[attr(element, 'id')!, element] as const] : []));
+  // A menu whose script names its opener at each press starts at the first that opens it.
+  const opener = elements.find(element => attr(element, 'data-opens') !== undefined);
+  if (opener) for (const element of elements) { const id = attr(element, 'anchor'); if (id && !ids.has(id)) ids.set(id, opener); }
+  const pointed = new Set(elements.flatMap(element => [attr(element, 'for'), attr(element, 'anchor')]).filter(id => id !== undefined));
+  const isPointed = (element: Element) => [...pointed].some(id => ids.get(id) === element);
+  // A hook stays when the script, or a rule of the scene's own, reads it.
   const classes = new Set(elements.flatMap(element => (attr(element, 'class') ?? '').split(' ')));
-  const hooks = (name: string) => scene.css.split('\n').some(line => new RegExp(`\\[${name}(?![\\w-])`).test(line) && [...line.matchAll(/\.([a-z][\w-]*)/g)].every(([, one]) => classes.has(one!)));
+  const hooks = (name: string) => new RegExp(`dataset\\.${camel(name.slice(5))}\\b|\\[${name}(?![\\w-])`).test(behaviour)
+    || scene.css.split('\n').some(line => new RegExp(`\\[${name}(?![\\w-])`).test(line) && [...line.matchAll(/\.([a-z][\w-]*)/g)].every(([, one]) => classes.has(one!)));
 
+  /** What a component is beside its factory's options: lines on it once it is made. */
+  const beside = (element: Element, classless = false): string[] => element.attrs.flatMap(([key, raw]) => {
+    const value = raw === null ? '' : unescape(raw);
+    if (key === 'hidden') return ['$.element.hidden = true;'];
+    // One by one: a component keeps properties of its own there.
+    if (key === 'style') return value.split(';').filter(one => one.trim()).map(one => {
+      const [property, ...set] = one.split(':'), name = property!.trim(), to = write(set.join(':').trim());
+      return name.startsWith('--') ? `$.element.style.setProperty(${write(name)}, ${to});` : `$.element.style.${camel(name)} = ${to};`;
+    });
+    if (key === 'class' && classless) return [`$.element.classList.add(${value.split(' ').map(one => write(one)).join(', ')});`];
+    if (key.startsWith('data-') && hooks(key)) return [`$.element.dataset.${camel(key.slice(5))} = ${write(value)};`];
+    return passedOn(element, key) && !NAMED.has(element.tag) ? [`$.element.setAttribute(${write(key)}, ${write(value)});`] : [];
+  });
   const component = (element: Element): Value => {
     const recipe = RECIPES[element.tag]!, { options: config, then = [], shown = [] } = recipe.make(element, maker);
     take(recipe.factory, recipe.from);
     // What a script asks of its options is a list of its own, by the name it gives it.
-    for (const [option, name] of options.get(element) ?? []) { declare(name, config[option]!); config[option] = code(name); }
-    const style = attr(element, 'style'), kept = names.get(element);
-    if (!kept && !then.length && !shown.length && !style) return call(recipe.factory, config);
+    for (const [option, name] of options.get(element) ?? []) { declare(name, config[option] ?? []); config[option] = code(name); }
+    if (attr(element, 'class') && !recipe.classless) config.class = attr(element, 'class')!;
+    if (recipe.floats) floating.add(element);
+    const kept = names.get(element), lines = beside(element, recipe.classless);
+    if (!kept && !then.length && !shown.length && !lines.length && !isPointed(element) && !recipe.floats) return call(recipe.factory, config);
     const name = kept ?? unique(camel(element.tag.slice(2)));
-    const lines = [...then.map(([method, value]) => `${name}.${method}(${Array.isArray(value) && !value.length ? '' : write(value)});`), ...(style ? [`${name}.element.style.cssText = ${write(style)};`] : [])];
-    made.push([`const ${name} = ${write(call(recipe.factory, config, false))};`, ...lines].join('\n'));
+    // A script that takes its element alone has it by that name.
+    if (asElement.has(element) && !then.length && !shown.length && !lines.length) return declare(name, call(recipe.factory, config));
+    const after = [...then.map(([line, value]) => line.replace('#', () => value === undefined ? '' : write(value))), ...lines].map(line => line.replace('$', () => name));
+    made.push([`const ${name} = ${write(call(recipe.factory, config, false))};`, ...after].join('\n'));
     opening.push(...shown.map(method => `${name}.${method}();`));
     return code(`${name}.element`);
   };
   const markup = (element: Element): Value => {
-    const slot = attr(element, 'slot'), attrs = element.attrs.filter(([name]) => name !== 'slot' && (!name.startsWith('data-') || hooks(name))).map(([name, value]): [string, Value | null] => [name, value === null ? null : unescape(value)]);
+    const slot = attr(element, 'slot');
+    // What a script reads of its data (`data-tracks`) is a list of its own.
+    for (const [option, name] of options.get(element) ?? []) declare(name, JSON.parse(attr(element, `data-${option}`)!) as Value);
+    const data = new Set((options.get(element) ?? []).map(([option]) => `data-${option}`));
+    const attrs = element.attrs.filter(([name]) => name !== 'slot' && (name !== 'id' || !isPointed(element) || scene.css.includes(`#${attr(element, 'id')}`)) && (!name.startsWith('data-') || (hooks(name) && !data.has(name))))
+      .map(([name, value]): [string, Value | null] => [name, value === null ? null : unescape(value)]);
     if (slot && slots.has(slot)) { const own = attrs.find(([name]) => name === 'class'); if (own) own[1] = `${own[1] as string} ${slot}`; else attrs.unshift(['class', slot]); }
     const drawings = drawingsIn(element, icons);
+    if (drawings) for (const [inside] of withAround(element.children)) (attr(inside, 'class') ?? '').split(' ').forEach(one => drawn.add(one));
     const value: Markup = { kind: 'markup', tag: element.tag, attrs, children: drawings ? [code(drawings)] : maker.placed(element.children) };
-    const name = names.get(element);
+    const name = names.get(element) ?? (isPointed(element) ? unique(element.tag === 'button' ? 'button' : 'opener') : undefined);
     return name ? declare(name, value) : value;
   };
-  /** Nodes as values, one each. */
+  /** One element, made once; a member of a group by its place in it, all of the group made at the first. */
+  const make = (element: Element): Value => {
+    if (known.has(element)) return known.get(element)!;
+    const build = (one: Element) => RECIPES[one.tag] ? component(one) : markup(one), group = groups.get(element);
+    if (!group || names.has(element)) { const value = build(element); known.set(element, value); return value; }
+    // The script takes components as they are, elements as elements.
+    const parts = group.members.map(member => {
+      const part = build(member);
+      if (group.elements) return part;
+      return isCall(part) ? { ...part, element: false } : RECIPES[member.tag] && isCode(part) ? code(part.code.replace(/\.element$/, '')) : part;
+    });
+    declare(group.name, gathered(parts));
+    group.members.forEach((member, at) => known.set(member, code(`${group.name}[${at}]${RECIPES[member.tag] && !group.elements ? '.element' : ''}`)));
+    return known.get(element)!;
+  };
+  /** Nodes as values, one each; what attaches itself to the page stands nowhere. */
   const values = (nodes: readonly Node[]): Value[] => nodes.flatMap((node): Value[] => {
     if (typeof node === 'string') return node.trim() ? [unescape(node).replace(/\s+/g, ' ')] : [];
-    if (node.tag !== 'template') return [RECIPES[node.tag] ? component(node) : markup(node)];
+    if (node.tag !== 'template') { const value = make(node); return floating.has(node) ? [] : [value]; }
     // A template holds what a script adds: rows as a list takes them, or elements.
-    const name = names.get(node);
-    if (name) declare(name, gathered(all(node.children).some(child => child.tag === 'm-list-item') ? node.children.filter(isElement).map(item => listItem(item, maker)) : values(node.children)));
+    const name = names.get(node), group = groups.get(node);
+    const held = (template: Element) => {
+      const inside = template.children.filter(isElement);
+      return gathered(inside.some(child => child.tag === 'm-list-item') ? inside.map(item => listItem(item, maker)) : values(template.children));
+    };
+    if (name) declare(name, held(node));
+    else if (group && !known.has(node)) {
+      declare(group.name, group.members.map(held));
+      for (const member of group.members) known.set(member, code(group.name));
+    }
     return [];
   });
   const maker: Maker = {
     value: text => text.trimStart().startsWith('<svg') ? code(icons.name(text, 'icon')) : text,
-    placed: nodes => gathered(values(nodes)).map(value => {
-      // Several alike are a list of their own, by what they are.
-      if (typeof value !== 'object' || Array.isArray(value) || value.kind !== 'repeated') return value;
-      const each = (value as { each: Value }).each, of = isCall(each) ? each.factory.replace(/^create/, '') : isMarkup(each) ? each.tag === 'img' ? 'photo' : each.tag : 'item';
-      return declare(unique(`${of[0]!.toLowerCase()}${of.slice(1)}${/(x|s|ch)$/.test(of) ? 'es' : 's'}`), value);
-    }),
-    one(nodes, name) {
-      const [only, ...rest] = maker.placed(nodes);
-      const value: Value = rest.length ? { kind: 'markup', tag: 'div', attrs: [], children: [only!, ...rest] } : only!;
+    placed(nodes) {
+      const all = values(nodes), own = nodes.filter(isElement), group = own[0] && groups.get(own[0]);
+      // A whole group, side by side: the script's own array.
+      if (group && all.length === group.members.length && own.length === all.length && own.every((node, at) => group.members[at] === node))
+        return [code(RECIPES[own[0]!.tag] && !group.elements ? `${group.name}.map(({ element }) => element)` : group.name, true)];
+      return gathered(all).map(value => {
+        // Several alike are a list of their own, by what they are.
+        if (!isRepeated(value)) return value;
+        const { each } = value, of = isCall(each) ? each.factory.replace(/^create/, '') : isMarkup(each) ? each.tag === 'img' ? 'photo' : each.tag : 'item';
+        return code(declare(unique(plural(`${of[0]!.toLowerCase()}${of.slice(1)}`)), value).code, true);
+      });
+    },
+    one(nodes, name, attrs = []) {
+      const parts = maker.placed(nodes), [only] = parts;
+      const value: Value = parts.length !== 1 || only === undefined || typeof only === 'string' || isList(only) ? { kind: 'markup', tag: 'div', attrs, children: parts } : only;
       // A pane or a sheet's content of several lines reads best by its own name.
       return isMarkup(value) && write(value).includes('\n') ? declare(unique(name), value) : value;
     },
+    byId(id) {
+      const element = ids.get(id), value = element && known.get(element);
+      if (!element) return undefined;
+      if (!value || !isCode(value)) throw new NoFactoryYet(`#${id} is made after what points at it`);
+      return value;
+    },
+    facts: element => Object.fromEntries(element.attrs.filter(([name]) => name.startsWith('data-') && new RegExp(`\\b${camel(name.slice(5))}\\b`).test(behaviour)).map(([name, value]): [string, Value] => {
+      const text = value === null ? '' : unescape(value);
+      return [camel(name.slice(5)), value === null ? true : /^-?\d+(\.\d+)?$/.test(text) ? Number(text) : text];
+    })) as Options,
   };
 
-  const root = scene.nodes.find(isElement)!;
-  if (!isElement(root) || root.tag.startsWith('m-')) return null;
+  const root = scene.nodes.find(isElement);
+  if (!root || root.tag.startsWith('m-')) throw new NoFactoryYet(`a scene that is ${root?.tag} alone`);
   declare('app', markup(root));
-  const does = bound.filter(one => one !== null).map(({ script, found }) => ({ script, call: `${script.name}({ ${found.map(([name]) => name).join(', ')} });` }));
-  for (const { script } of does) {
-    for (const [, name] of script.code.matchAll(/(?<![.\w])(create[A-Z]\w*)\(/g)) if (!new RegExp(`function ${name}\\b`).test(script.code)) take(name!);
-    for (const [, name] of script.code.matchAll(/\b(\w+Icon)\b/g)) { const svg = scene.iconOf(name!); if (svg) icons.name(svg, 'icon'); }
-  }
+  // What stands beside the scene's root: a dialog, a snackbar, what a script adds.
+  values(scene.nodes.filter(node => node !== root));
+  for (const { name, members } of late) made.push(`const ${name} = [${members.map(member => names.get(member) ?? `${groups.get(member)!.name}[${groups.get(member)!.members.indexOf(member)}]`).join(', ')}];`);
+  for (const { parts } of bound) for (const part of parts) if (part.every && !part.elements.length) given.set(part, '[]');
+  const does = bound.map(({ script, parts }) => {
+    const handed = parts.filter(part => part.elements.length || part.every || part.name === 'app').map(part => { const as = given.get(part); return as && as !== part.name ? `${part.name}: ${as}` : part.name; });
+    return { script, call: `${script.name}(${handed.length ? `{ ${handed.join(', ')} }` : ''});` };
+  });
+  for (const [, name] of behaviour.matchAll(/(?<![.\w])(create[A-Z]\w*)\(/g)) if (!new RegExp(`function ${name}\\b|const ${name} =`).test(behaviour)) take(name!);
+  for (const [, name] of behaviour.matchAll(/\b(\w+Icon)\b/g)) { const svg = scene.iconOf(name!); if (svg) icons.name(svg, 'icon'); }
 
-  const text = `${made.join('\n')}\n${does.map(({ script }) => script.code).join('\n')}`;
-  const named = new Set([...text.matchAll(/\bclass(?:Name)?(?: = |=)(["'])(.*?)\1/g)].flatMap(match => match[2]!.split(' ')));
-  const css = factoryRules(scene.css, selector => {
+  const text = `${made.join('\n')}\n${behaviour}`;
+  const named = new Set([
+    ...drawn,
+    ...[...text.matchAll(/\bclass(?:Name)?(?: = |=|: )(["'])(.*?)\1/g)].flatMap(match => match[2]!.split(' ')),
+    ...text.split('\n').filter(line => /class(Name|List)/.test(line)).flatMap(line => [...line.matchAll(/'([\w -]+)'/g)].flatMap(one => one[1]!.split(' '))),
+  ]);
+  // All of material's styles set a paragraph's type and margins, the elements' do not: a scene's are its own.
+  const plainText = ['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'].filter(tag => elements.some(element => element.tag === tag) || (tag === 'p' && /createElement\('p'\)/.test(behaviour)));
+  const reset = plainText.length ? `${plainText.join(', ')} { margin: 0; font: inherit; letter-spacing: inherit; }\n` : '';
+  const css = reset + factoryRules(scene.css, selector => {
     const plain = selector.replace(/:not\([^)]*\)/g, '');
-    return [...plain.matchAll(/\.([\w-]+)/g)].every(([, name]) => name!.startsWith('mtrl-') || named.has(name!)) && [...plain.matchAll(/\[(data-[\w-]+)/g)].every(([, name]) => text.includes(` ${name}`));
+    return [...plain.matchAll(/\.([a-zA-Z][\w-]*)/g)].every(([, name]) => name!.startsWith('mtrl-') || named.has(name!))
+      && [...plain.matchAll(/\[(data-[\w-]+)/g)].every(([, name]) => text.includes(` ${name}`) || text.includes(`dataset.${camel(name!.slice(5))}`));
   });
   const main = [...modules.get('material') ?? []].sort(), others = [...modules].filter(([from]) => from !== 'material');
   const imports = [
