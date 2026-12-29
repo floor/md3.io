@@ -70,7 +70,7 @@ const controls = (config: StageConfig, device: Device) => {
 
 /** The bar over the window: a phone's and a tablet's status bar, a desktop's browser title bar; the frame's camera
  * cutout and home button are the sheet's, from the device's attributes. */
-const bar = `<div class="device-stage__bar" aria-hidden="true">${statusBar}<div class="device-stage__titlebar"><span></span><span></span><span></span><span class="device-stage__address">md3.io</span></div></div>`;
+const bar = (address = 'md3.io') => `<div class="device-stage__bar" aria-hidden="true">${statusBar}<div class="device-stage__titlebar"><span></span><span></span><span></span><span class="device-stage__address">${escape(address)}</span></div></div>`;
 
 /**
  * How a stage is drawn, beyond its configuration: the document of its real window (`window: true`), or, in place of a
@@ -106,7 +106,7 @@ export function deviceStage(config: StageConfig, options: StageOptions = {}): st
       : `<div class="device-stage__viewport" tabindex="0" role="group" aria-roledescription="device stage" aria-label="${escape(label)}: drag the frame to move it, Ctrl and the wheel or a pinch to zoom">`)
     // The display, the bar and the window, rounded as one: a corner is never taller than the bar under it.
     // No device alone has no bar to show.
-    + `<div${attributes({ ...deviceAttributes(device), style: [deviceStyle(device), cameraStyle(device, cameraFor(config, device), !!config.overlays && !screen.startsWith('<iframe'))].filter(Boolean).join(';') })}><div class="device-stage__display">${config.devices.some(kind => kind !== 'none') ? bar : ''}${screen}</div></div></div>`
+    + `<div${attributes({ ...deviceAttributes(device), style: [deviceStyle(device), cameraStyle(device, cameraFor(config, device), !!config.overlays && !screen.startsWith('<iframe'))].filter(Boolean).join(';') })}><div class="device-stage__display">${config.devices.some(kind => kind !== 'none') ? bar(config.address) : ''}${screen}</div></div></div>`
     + (config.still ? '' : options.folded ? `<div class="device-stage__settings" data-playground-settings inert><div>${controls(config, device)}</div></div>` : controls(config, device))
     + '</figure>';
 }

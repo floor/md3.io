@@ -57,8 +57,8 @@
   .property-note__body:has(> .property-note__figure > .playground-group :is([data-notes-app], [data-library-app])) { grid-auto-rows: minmax(400px, auto); }
   /* The list's tasks, large enough to check. */
   .property-note__body:has(> .property-note__figure > .playground-group [data-tasks]) { grid-auto-rows: minmax(440px, auto); }
-  /* The segmented button's data usage: its amount and the apps below the period's choice. */
-  .property-note__body:has(> .property-note__figure .property-app--usage) { grid-auto-rows: minmax(420px, auto); }
+  /* The segmented button's travel app: its choice, and a few of the places it leaves. */
+  .property-note__body:has(> .property-note__figure > .playground-group [data-travel-app]) { grid-auto-rows: minmax(440px, auto); }
   .property-note__figure:has(> .playground-group) > figcaption { position: absolute; top: 100%; inset-inline-start: 0; inset-inline-end: 0; }
 }
 /* At a glance's tile, drawn on the block from the theme's tokens, so it follows the block's own mode. */
@@ -435,11 +435,30 @@
 .property-choice { display: grid; gap: 16px; max-width: 640px; padding: 8px 16px 24px; }
 .property-choice > m-segmented-button { display: grid; }
 .property-choice > [hidden] { display: none; }
-.property-usage { display: flex; flex-direction: column; gap: 12px; padding-top: 8px; }
-.property-usage[hidden] { display: none; }
-.property-usage__amount { display: flex; align-items: baseline; gap: 4px; margin: 0; font: 400 16px/24px var(--font-sans); color: var(--mtrl-sys-color-on-surface); }
-.property-usage__amount > strong { font: 400 45px/52px var(--font-sans); }
-.property-usage__amount > span { margin-inline-start: 8px; color: var(--mtrl-sys-color-on-surface-variant); font-size: 14px; }
+/* The downloads, after M3's figure (https://m3.material.io/components/segmented-buttons/guidelines, read 2026-12-29): each
+   row a tile of its own, its cover as tall as the tile and flush with its edge (the owner, 2026-12-29). */
+.property-app--covers m-list { --mtrl-list-segmented-gap: 8px; --mtrl-list-item-shape: 16px; --mtrl-list-item-shape-hover: 16px; }
+.property-app--covers m-list::part(list) { padding: 0; }
+.property-app--covers m-list::part(item) { padding-block: 0; padding-inline-start: 0; }
+.property-app--covers m-list::part(leading) { width: 72px; height: 72px; border-radius: 16px; }
+/* The travel app (src/server/travel-screens.ts): what there is to choose from, and the town it is in. */
+.property-travel__list { box-sizing: border-box; height: 100%; padding: 16px 0 8px; overflow-y: auto; scrollbar-width: none; background: var(--mtrl-sys-color-surface); }
+.property-travel__list > [hidden], .property-travel__list m-list[hidden] { display: none; }
+.property-travel__list h2, .md .property-travel__list h2 { margin: 0; padding: 0; border: 0; font: 400 24px/32px var(--font-sans); text-align: center; color: var(--mtrl-sys-color-on-surface); }
+.property-travel__list p, .md .property-travel__list p { margin: 0 0 16px; font: 400 14px/20px var(--font-sans); text-align: center; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-travel__list m-segmented-button { display: grid; width: 280px; max-width: calc(100% - 32px); margin: 0 auto 8px; }
+.property-travel__list m-list::part(supporting) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; white-space: pre-line; }
+.property-travel { container: travel / inline-size; }
+.property-travel__map { position: relative; container-type: size; height: 100%; overflow: hidden; }
+@container travel (min-width: 700px) { .property-travel__map { height: calc(100% - 16px); margin-inline-end: 16px; border-radius: 24px; } }
+.property-travel__map > m-icon-button { position: absolute; top: 12px; inset-inline-start: 12px; }
+.property-travel__map > m-icon-button[hidden] { display: none; }
+/* `--at-x` and `--at-y`: the point of the town in the middle of the map, kept within its edges. */
+.property-travel .property-town {
+  --at-x: 44%; --at-y: 48%; left: 0; width: max(680px, 100cqw, 100cqh * 8 / 9); height: auto; touch-action: none;
+  translate: clamp(100cqw - 100%, 50cqw - var(--at-x), 0px) clamp(100cqh - 100%, 50cqh - var(--at-y), 0px);
+}
+.property-travel .property-town__credit { bottom: 8px; }
 .property-app--tabs > m-app-bar { position: relative; display: block; flex: none; height: 64px; }
 .property-app--tabs > m-tabs { flex: none; }
 .property-app--side > :is(m-navigation-rail, m-navigation-drawer) { flex: none; height: 100%; }

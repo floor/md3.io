@@ -17,6 +17,7 @@ const names = [
   'check',
   'check_box_outline_blank',
   'play_arrow',
+  'pause_circle',
   'more_vert',
   'notifications',
   'expand_more',
@@ -96,6 +97,13 @@ const names = [
   // The chips playground's named sets (src/shared/content/chips.ts).
   'add_a_photo',
   'restaurant',
+  // The segmented button's travel app: its bars, its rooms and its sights.
+  'local_bar',
+  'hotel',
+  'account_balance',
+  'church',
+  'museum',
+  'park',
   // The toolbar playground's action sets (src/shared/content/toolbar.ts).
   'archive',
   'arrow_back',

@@ -127,7 +127,7 @@ const SCRIPTS: readonly [hook: RegExp, file: string][] = [
   [/ data-reply[ >](?![\s\S]* data-next\b)(?![\s\S]*tooltip)/, 'read-mail'], [/ data-note[ >]/, 'format-note'],
   [/ data-picker-days\b/, 'set-alarm'], [/ data-picker-nights\b/, 'choose-dates'], [/ data-event-app\b/, 'plan-event'], [/ data-select-app="booking"/, 'book-dinner'], [/ data-eats-app\b/, 'filter-places'], [/ data-switch-app\b/, 'switch-settings'], [/ data-bowl-app\b/, 'add-up'],
   [/ data-delivery-app\b/, 'choose-delivery'], [/ data-recipe-app\b/, 'scale-recipe'], [/ data-display-app\b/, 'tune-display'], [/ data-request-app\b/, 'answer-request'],
-  [/ data-call-app\b/, 'join-call'], [/ data-invite-app\b/, 'answer-invite'], [/ data-grow-app\b/, 'grow-card'], [/ data-compose-app\b/, 'compose-message'], [/ data-notes-app\b/, 'write-note'], [/ data-library-app\b/, 'add-to-library'], [/ data-select-app="print"/, 'preview-print'], [/ data-text-app="signup"/, 'create-account'], [/ data-text-app="checkout"/, 'place-order'],
+  [/ data-call-app\b/, 'join-call'], [/ data-invite-app\b/, 'answer-invite'], [/ data-grow-app\b/, 'grow-card'], [/ data-compose-app\b/, 'compose-message'], [/ data-notes-app\b/, 'write-note'], [/ data-library-app\b/, 'add-to-library'], [/ data-travel-app\b/, 'find-places'], [/ data-select-app="print"/, 'preview-print'], [/ data-text-app="signup"/, 'create-account'], [/ data-text-app="checkout"/, 'place-order'],
   [/ data-places\b/, 'show-place'], [/ data-play="/, 'play-one'], [/ data-chat-app\b/, 'open-chat'], [/ data-news-app\b/, 'open-updates'],
   [/ data-fab-additions\b/, 'add-items'], [/<m-extended-fab[\s\S]* data-fab-|data-fab-[\s\S]*<m-extended-fab/, 'shrink-button'],
   [/ data-settings-app\b/, 'open-setting'], [/ data-tasks\b/, 'count-tasks'], [/ data-parent\b/, 'check-all'], [/ data-counted\b/, 'count-checked'], [/ data-edited\b/, 'edit-photo'], [/ data-opens-dialog\b/, 'open-dialog'], [/ data-delete-app\b/, 'delete-for-good'],
@@ -242,10 +242,11 @@ function placesOf(ours: readonly Element[], inScene: readonly Element[]): Map<El
 /** The factories' own styles, which code written for one component leaves to its app. */
 const withStyles = (code: string) => code.replace(/^import 'material\/styles\//m, "import 'material/styles';\n$&");
 
-// What a factory calls the choice of one of its parts: tabs change, a bar, a rail or a drawer selects.
-const choice = (code: string, name: string): [string, string][] => {
+// What a factory calls the choice of one of its parts: tabs change, a bar, a rail or a drawer selects; a segmented button
+// gives a list, of one here.
+const choice = (code: string, name: string): [string, string, string?][] => {
   const made = new RegExp(`\\bconst ${name} = create(\\w+)\\(`).exec(code)?.[1] ?? '';
-  return made === 'Tabs' ? [[name, 'change']] : /^(NavigationBar|NavigationRail|(Navigation)?Drawer)$/.test(made) ? [[name, 'select']] : [];
+  return made === 'Tabs' ? [[name, 'change']] : made === 'SegmentedButton' ? [[name, 'change', '{ value: [value] }']] : /^(NavigationBar|NavigationRail|(Navigation)?Drawer)$/.test(made) ? [[name, 'select']] : [];
 };
 
 /** Vanilla: the scene from its markup, with the page's own component from its factory, put in its place. */
@@ -290,7 +291,7 @@ function sceneVanilla(nodes: readonly Node[], tree: string, ours: readonly Eleme
     + (rules ? `\ndocument.head.append(html(\`\n  <style>\n${indent(literal(rules), '    ')}\n  </style>\n\`));\n` : '')
     + `\ndocument.body.append(${name});\n`
     // A factory's choice goes to its own listeners: the app's script hears it as it hears an element's change.
-    + (factories && /app\.addEventListener\('change'/.test(script) ? `\n// The app hears a choice as it hears an element's change.\n${makes.flatMap(make => choice(generated, make)).map(([make, event]) => `${make}.on('${event}', ({ value }) => ${make}.element.dispatchEvent(new CustomEvent('change', { detail: { value }, bubbles: true })));\n`).join('')}` : '')
+    + (factories && /app\.addEventListener\('change'/.test(script) ? `\n// The app hears a choice as it hears an element's change.\n${makes.flatMap(make => choice(generated, make)).map(([make, event, chosen = '{ value }']) => `${make}.on('${event}', (${chosen}) => ${make}.element.dispatchEvent(new CustomEvent('change', { detail: { value }, bubbles: true })));\n`).join('')}` : '')
     + (script ? `\n${script}\n\n${calls.map(call => `${call}(${name});\n`).join('')}` : '');
 }
 
