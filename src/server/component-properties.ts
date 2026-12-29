@@ -1491,6 +1491,6 @@ export function propertyOverview(slug: string, links: { playground: string; deve
   const note = expressiveNote(slug);
   const issues = knownIssues(slug);
   const endNote = NOTES[slug]?.endNote;
-  const end = endNote ? `<p role="note">${endNote}</p>` : '';
+  const end = endNote ? `<p class="property-end-note" role="note">${endNote}</p>` : '';
   return { html: withDays(`<div class="property-sections">${note}${html}${issues}${end}</div>`), toc: [...sections.map(section => ({ id: `property-${section.key}`, title: section.title })), ...(issues ? [{ id: 'property-known-issues', title: 'Known issues' }] : [])] };
 }
