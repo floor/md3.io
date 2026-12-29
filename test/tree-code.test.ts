@@ -1,5 +1,5 @@
 // A screen's tree in every framework (src/server/tree-code.ts): the whole tree, each framework's names and slots,
-// its icons imported, the site's data-* hooks left out, and Vanilla built from the factory with material elements.
+// its icons imported, the site's data-* hooks left out, and Vanilla made with the factories.
 import { describe, expect, test } from 'bun:test';
 import { LIST_DETAIL_NOTE, treeCodes } from '../src/server/tree-code';
 import { renderTree } from '../src/server/content';
@@ -43,13 +43,13 @@ describe('treeCodes', () => {
     expect(codes.svelte).toContain("<List {...{ slot: 'list' }} ariaLabel=\"Inbox\">");
     expect(codes.svelte).toContain("<article {...{ slot: 'detail' }} class=\"mail\">");
   });
-  test('Vanilla builds each pane from material elements and gives the factory its panes, labels and rail', () => {
-    expect(codes.vanilla).toContain("import { createScaffold } from 'material/components/scaffold';");
-    expect(codes.vanilla).toContain('defineAll();');
-    expect(codes.vanilla).toContain('const list = html(`\n  <m-list aria-label="Inbox">');
-    expect(codes.vanilla).not.toContain("createElement('div')");
-    expect(codes.vanilla).toContain("navigationRail.querySelector('m-fab[aria-label=\"Compose\"]').setAttribute('icon', editIcon);");
-    expect(codes.vanilla).toContain("  panes: { list, detail },\n  labels: { list: 'Inbox', detail: 'Message' },\n  leading: navigationRail,\n");
+  test('Vanilla makes each pane, its labels and the rail from the factories', () => {
+    expect(codes.vanilla).toContain("import { createFab, createList, createNavigationRail } from 'material';\nimport { createScaffold } from 'material/components/scaffold';");
+    expect(codes.vanilla).not.toMatch(/<m-|defineAll|querySelector\(|createElement\('div'\)/);
+    expect(codes.vanilla).toContain("header: createFab({ icon: editIcon, ariaLabel: 'Compose' }).element,");
+    expect(codes.vanilla).toMatch(/createList\(\{\s+ariaLabel: 'Inbox',/);
+    expect(codes.vanilla).toContain("  labels: { list: 'Inbox', detail: 'Message' },\n");
+    expect(codes.vanilla).toContain('document.body.append(scaffold.element);');
   });
 });
 

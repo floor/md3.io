@@ -21,6 +21,8 @@ const html = (strings, ...values) => {
 };`;
 /** Declarations of a line each stand together; a longer one has a line around it. */
 const together = (made: readonly string[]) => made.reduce((text, one, at) => `${text}${!at ? '' : one.includes('\n') || made[at - 1]!.includes('\n') ? '\n\n' : '\n'}${one}`, '');
+/** An element's own word, the last of its class: `mail-comment` is a comment. */
+const wordOf = ({ attrs }: Markup) => { const own = attrs.find(([name]) => name === 'class')?.[1]; return typeof own === 'string' ? /([a-z]+)(--[\w-]+)?( |$)/.exec(own)?.[1] : undefined; };
 const plural = (name: string) => `${name}${/(x|s|ch)$/.test(name) ? 'es' : 's'}`;
 
 /** Every element of a tree, with those it stands in. */
@@ -198,7 +200,7 @@ function written(scene: FactoryScene): string {
       return gathered(all).map(value => {
         // Several alike are a list of their own, by what they are.
         if (!isRepeated(value)) return value;
-        const { each } = value, of = isCall(each) ? each.factory.replace(/^create/, '') : isMarkup(each) ? each.tag === 'img' ? 'photo' : each.tag : 'item';
+        const { each } = value, of = isCall(each) ? each.factory.replace(/^create/, '') : isMarkup(each) ? each.tag === 'img' ? 'photo' : wordOf(each) ?? each.tag : 'item';
         return code(declare(unique(plural(`${of[0]!.toLowerCase()}${of.slice(1)}`)), value).code, true);
       });
     },
@@ -220,9 +222,11 @@ function written(scene: FactoryScene): string {
     })) as Options,
   };
 
+  // A scene is an app's element, or a component alone: a scaffold, which has the whole window.
   const root = scene.nodes.find(isElement);
-  if (!root || root.tag.startsWith('m-')) throw new NoFactoryYet(`a scene that is ${root?.tag} alone`);
-  declare('app', markup(root));
+  if (!root) throw new NoFactoryYet('a scene without an element');
+  const alone = root.tag.startsWith('m-') ? unique(camel(root.tag.slice(2))) : undefined;
+  if (alone) { names.set(root, alone); make(root); } else declare('app', markup(root));
   // What stands beside the scene's root: a dialog, a snackbar, what a script adds.
   values(scene.nodes.filter(node => node !== root));
   for (const { name, members } of late) made.push(`const ${name} = [${members.map(member => names.get(member) ?? `${groups.get(member)!.name}[${groups.get(member)!.members.indexOf(member)}]`).join(', ')}];`);
@@ -243,7 +247,7 @@ function written(scene: FactoryScene): string {
   // All of material's styles set a paragraph's type and margins, the elements' do not: a scene's are its own.
   const plainText = ['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'].filter(tag => elements.some(element => element.tag === tag) || (tag === 'p' && /createElement\('p'\)/.test(behaviour)));
   const reset = plainText.length ? `${plainText.join(', ')} { margin: 0; font: inherit; letter-spacing: inherit; }\n` : '';
-  const css = reset + factoryRules(scene.css, selector => {
+  const css = scene.css && reset + factoryRules(scene.css, selector => {
     const plain = selector.replace(/:not\([^)]*\)/g, '');
     return [...plain.matchAll(/\.([a-zA-Z][\w-]*)/g)].every(([, name]) => name!.startsWith('mtrl-') || named.has(name!))
       && [...plain.matchAll(/\[(data-[\w-]+)/g)].every(([, name]) => text.includes(` ${name}`) || text.includes(`dataset.${camel(name!.slice(5))}`));
@@ -255,9 +259,9 @@ function written(scene: FactoryScene): string {
     "import 'material/styles';", ...others.map(([from]) => `import 'material/styles/${from.split('/').at(-1)}';`),
   ].map(line => line.length <= 120 ? line : line.replace('{ ', '{\n  ').replace(' }', ',\n}').replace(/, (?=create)/g, ',\n  '));
   return [
-    imports.join('\n'), icons.imports().trimEnd() + (icons.declarations() ? `\n${icons.declarations().trimEnd()}` : ''), HELPER,
+    imports.join('\n'), icons.imports().trimEnd() + (icons.declarations() ? `\n${icons.declarations().trimEnd()}` : ''), text.includes('html`') || css ? HELPER : '',
     `// The scene: its components, and the page they stand in.\n${together(made)}`,
-    `// Its styles.\ndocument.head.append(html\`\n  <style>\n${css.replace(/^(?=.)/gm, '    ').replace(/\\/g, '\\\\').replace(/`/g, '\\`')}\n  </style>\n\`);`,
-    ['document.body.append(app);', ...opening].join('\n'), ...does.flatMap(({ script, call: start }) => [script.code, start]),
+    css && `// Its styles.\ndocument.head.append(html\`\n  <style>\n${css.replace(/^(?=.)/gm, '    ').replace(/\\/g, '\\\\').replace(/`/g, '\\`')}\n  </style>\n\`);`,
+    [`document.body.append(${alone ? `${alone}.element` : 'app'});`, ...opening].join('\n'), ...does.flatMap(({ script, call: start }) => [script.code, start]),
   ].filter(Boolean).join('\n\n') + '\n';
 }

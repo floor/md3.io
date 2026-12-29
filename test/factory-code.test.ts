@@ -19,7 +19,7 @@ const known = { ...material, createScaffold, createScrollField, createSegmentedB
 const pages = new Map(readdirSync(resolve(import.meta.dir, '../data/overview')).map(file => file.replace('.json', ''))
   .map(slug => [slug, figuresOf(slug).map(figure => [figure.at, figure.codes?.vanilla ?? ''] as const).filter(([, code]) => code.includes('const app = html`'))] as const));
 
-test.each([...pages].filter(([slug, scenes]) => scenes.length && slug !== 'scaffold'))('%s: every component of its scenes comes from its factory', (_, scenes) => {
+test.each([...pages].filter(([, scenes]) => scenes.length))('%s: every component of its scenes comes from its factory', (_, scenes) => {
   for (const [at, code] of scenes) {
     // No element of material's is left, in the markup, the rules or the script.
     expect(code, at).not.toMatch(/<\/?m-|\bm-[a-z]+(?:::part|\s*[{,>])|::part\(/);

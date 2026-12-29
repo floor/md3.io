@@ -102,7 +102,7 @@ export function gathered(list: readonly Value[], name = 'item', least = 3): Valu
     // Names alone are a list already.
     if (best && isCode(best.each)) best = null;
     // Nor do plain words, a paragraph each, gain from being data.
-    if (best && isMarkup(best.each) && !best.each.attrs.length && best.each.children.every(child => typeof child === 'string' || isCode(child))) best = null;
+    if (best && isMarkup(best.each) && (!best.each.attrs.length || (/^(p|h\d)$/.test(best.each.tag) && best.each.attrs.every(([name]) => name === 'class'))) && best.each.children.every(child => typeof child === 'string' || isCode(child))) best = null;
     const flat = best && kindOf(best.each) === 'options' && !entries(best.each as Options).some(([, value]) => nested(value));
     if (best && best.rows.length >= least && best.names.length && !flat) { out.push(best); at += best.rows.length; } else out.push(list[at++]!);
   }

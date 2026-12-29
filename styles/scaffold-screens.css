@@ -34,10 +34,15 @@
 .scaffold-feed__line { margin: 0 4px 8px; font-size: 14px; line-height: 20px; color: var(--mtrl-sys-color-on-surface-variant); }
 /* A device stage's app, in its page or in a window of its own: in a compact window the one pane is the screen itself,
    from edge to edge (the owner, 2026-12-26). */
-.device-stage__window:has(> m-scaffold), .device-frame { container: stage-window / inline-size; }
+.device-stage__window:has(> m-scaffold), .device-frame, .property-window { container: stage-window / inline-size; }
+/* The app alone in a window, as a playground's code has it (src/server/scaffold-screens.ts): no figure wears this. */
+.property-window { height: 100dvh; font: 400 14px/20px Roboto, system-ui, sans-serif; background: var(--mtrl-sys-color-surface-container); color: var(--mtrl-sys-color-on-surface); }
+.property-window > m-scaffold { display: block; box-sizing: border-box; height: 100%; padding-block-end: 16px; }
+@container stage-window (min-width: 600px) { .property-window :is(m-navigation-rail, m-app-bar) { --mtrl-sys-color-surface: var(--mtrl-sys-color-surface-container); } }
 @container stage-window (max-width: 599.98px) {
   .device-stage__window > m-scaffold, .device-frame > m-scaffold { --mtrl-scaffold-margin-leading: 0px; --mtrl-scaffold-margin-trailing: 0px; }
-  :is(.device-stage__window, .device-frame) .scaffold-pane { border-radius: 0; }
-  :is(.device-stage__window, .device-frame) .scaffold-inbox { padding-top: 0; }
-  :is(.device-stage__window, .device-frame) .scaffold-detail { padding-inline: 16px; }
+  .property-window > m-scaffold { padding-block-end: 0; --mtrl-scaffold-margin-leading: 0px; --mtrl-scaffold-margin-trailing: 0px; }
+  :is(.device-stage__window, .device-frame, .property-window) .scaffold-pane { border-radius: 0; }
+  :is(.device-stage__window, .device-frame, .property-window) .scaffold-inbox { padding-top: 0; }
+  :is(.device-stage__window, .device-frame, .property-window) .scaffold-detail { padding-inline: 16px; }
 }

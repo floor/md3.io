@@ -3,11 +3,10 @@
 // draw their stages as they load, so the stage cannot wait for them.
 import { renderScaffold } from 'material/components/scaffold/server';
 import { symbols } from '../shared/icons';
-import { authoredHtml } from './authored-html';
 import { statusBar } from './catalog';
 import type { Made } from './component-properties';
 import { scaffoldStyles } from './element-styles';
-import { LIST_DETAIL_NOTE, treeCodes } from './tree-code';
+import { sceneCodes } from './scene-code';
 
 type Attributes = Record<string, string | number | boolean | undefined>;
 const escape = (text: string) => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -83,14 +82,14 @@ export const scaffoldScreen = (settings: ScaffoldScreen): Made => {
     + (leading ? m('navigation-rail', { slot: 'leading', value: 'inbox', 'aria-label': 'Main', ...(expanded ? { expanded: true, 'expanded-width': 220 } : { 'no-toggle': true }) },
       (expanded ? m('extended-fab', { slot: 'header', icon: symbols.add, size: 'medium', variant: 'tertiary' }, layout === 'list-detail' ? 'Compose' : 'New trip')
         : m('fab', { slot: 'header', icon: layout === 'list-detail' ? symbols.edit : symbols.add, 'aria-label': layout === 'list-detail' ? 'Compose' : 'New trip', variant: 'tertiary' })) + places.map(([value, label, icon]) => m('navigation-rail-item', { value, icon }, label)).join('')) : '');
-  const children = regions + scaffoldPanes(layout, device !== 'tablet', { alone: device !== 'tablet', mail: device === 'phone' ? SCAFFOLD_MAIL_LONG : SCAFFOLD_MAIL });
+  const mail = device === 'phone' ? SCAFFOLD_MAIL_LONG : SCAFFOLD_MAIL, children = regions + scaffoldPanes(layout, device !== 'tablet', { alone: device !== 'tablet', mail });
   // Its stylesheet linked, as every element's is (element-styles.ts): a page of nine scaffolds carried nine copies.
   const scaffold = renderScaffold({ layout, ...labels[layout], ...(pane ? { pane } : {}) }, children, scaffoldStyles);
-  // Its code is the same tree, as written: the scaffold with its bars, rails and panes.
-  const html = authoredHtml(`<m-scaffold${attributes({ layout, ...labels[layout], ...(pane ? { pane } : {}) })}>${children}</m-scaffold>`);
-  // Every framework's code is the same tree (the owner, 2026-12-24: "all the code"), its icons imported.
-  const frameworks = treeCodes(`<m-scaffold${attributes({ layout, ...labels[layout], ...(pane ? { pane } : {}) })}>${children}</m-scaffold>`,
-    layout === 'list-detail' ? { note: LIST_DETAIL_NOTE } : {});
+  // Its code is the same app alone in a window (the owner, 2026-12-24: "all the code"; 2026-12-29: "a complete example"):
+  // the scaffold with its bars, rails and panes, their rules, and a message that opens. A window of any size may show it,
+  // so its message always has Back, which is hidden while the list is beside it.
+  const tree = `<m-scaffold${attributes({ layout, ...labels[layout], ...(pane ? { pane } : {}) })}>${regions + scaffoldPanes(layout, true, { mail })}</m-scaffold>`;
+  const { html, ...frameworks } = sceneCodes({ markup: `<div class="property-window">${tree}</div>`, html: tree, vanilla: '', draw: () => '' });
   const camelLabels = Object.fromEntries(Object.entries(labels[layout]!).map(([name, value]) => [name.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase()), value]));
   return { config: { layout, ...camelLabels, ...(pane ? { pane } : {}) }, markup: `<div class="property-device property-device--scaffold property-device--${device}${near ? ' property-device--near' : ''}${small ? ' property-device--small' : ''}${wide ? ' property-device--wide' : ''}"><div class="property-device__screen scaffold-screen">${statusBar}${scaffold}</div></div>`, html, frameworks };
 };
