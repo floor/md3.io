@@ -46,7 +46,7 @@ const shortHash = (bytes: Buffer | Uint8Array): string =>
 
 async function encodeAndWrite(
   source: Buffer,
-  id: number,
+  id: number | string,
   width: number,
   height: number,
   density: 1 | 2,
@@ -116,7 +116,7 @@ async function main() {
     .map(async dist => ({ photos: resolve(dist, 'photos'), slots: await encodedPhotos(dist) })));
 
   // Load each unique source JPEG once and hash it.
-  const sourceCache = new Map<number, { buf: Buffer; hash: string }>();
+  const sourceCache = new Map<number | string, { buf: Buffer; hash: string }>();
   const uniqueIds = [...new Set(slots.map(slot => slot.id))];
   for (const id of uniqueIds) {
     const file = resolve(sourceDir, `${id}.jpg`);

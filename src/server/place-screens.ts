@@ -4,11 +4,14 @@
 // https://m3.material.io/components/navigation-bar/guidelines, captured 2026-12-17).
 import { symbols } from '../shared/icons';
 import { escape, m } from '../shared/markup';
+import { coverUrl } from '../shared/photo-urls';
 import { appScreen } from './app-screen';
 
 type Icon = keyof typeof symbols;
-/** A headline, a line about it, what ends the row, and the photo (its number) or the icon it leads with. */
-export type Row = readonly [headline: string, text: string, end?: string, picture?: number | Icon];
+type Cover = `${string}/${string}`;
+type Picture = number | Cover | Icon;
+/** A headline, a line about it, what ends the row, and the photo (its number), the album cover (its path) or the icon it leads with. */
+export type Row = readonly [headline: string, text: string, end?: string, picture?: Picture];
 /** A day, and its photos: each its number and what it shows. */
 type Day = readonly [day: string, photos: readonly (readonly [id: number, alt: string])[]];
 /** A song of an album, and how long it is. */
@@ -18,7 +21,9 @@ type Song = readonly [title: string, length: string];
 export type Place = readonly Row[] | { people: readonly Row[] } | { cards: readonly Row[]; featured?: boolean; songs?: Record<string, readonly Song[]> } | { photos: readonly Day[] };
 
 const picsum = (id: number, width: number, height = width) => `https://picsum.photos/id/${id}/${width}/${height}`;
-const leading = (picture?: number | Icon): Record<string, string> => (picture === undefined ? {} : typeof picture === 'number' ? { 'leading-image': picsum(picture, 112) } : { 'leading-icon': symbols[picture] });
+const isCover = (picture?: Picture): picture is Cover => typeof picture === 'string' && picture.includes('/');
+const leading = (picture?: Picture): Record<string, string> => (picture === undefined ? {} : typeof picture === 'number' ? { 'leading-image': picsum(picture, 112) }
+  : isCover(picture) ? { 'leading-image': coverUrl(picture, 'small') } : { 'leading-icon': symbols[picture] });
 
 /** One destination's content, the element its choice shows (data/scenes/show-place.js). */
 export function placeContent(name: string, label: string, place: Place, hidden: boolean): string {
@@ -26,7 +31,7 @@ export function placeContent(name: string, label: string, place: Place, hidden: 
   const list = (rows: readonly Row[], lead: (row: Row) => Record<string, string>) => m('list', { 'aria-label': label, selection: 'none', ...rest },
     rows.map(row => m('list-item', { headline: row[0], 'supporting-text': row[1], ...(row[2] ? { 'trailing-text': row[2] } : {}), ...lead(row) })).join(''));
   if ('people' in place) return list(place.people, ([headline]) => ({ 'leading-avatar': headline.replace(/^To (the )?/, '').charAt(0).toUpperCase() }));
-  if ('cards' in place) return `<div class="property-covers${place.featured ? ' property-covers--featured' : ''}"${attributes}>${place.cards.map(([headline, text, , id]) => m('card', { variant: 'filled', ...(place.songs ? { clickable: true } : {}), headline, subhead: text }, `<img slot="media" src="${picsum(id as number, 320)}" alt="">`)).join('')}</div>`;
+  if ('cards' in place) return `<div class="property-covers${place.featured ? ' property-covers--featured' : ''}"${attributes}>${place.cards.map(([headline, text, , id]) => m('card', { variant: 'filled', ...(place.songs ? { clickable: true } : {}), headline, subhead: text }, `<img slot="media" src="${isCover(id) ? coverUrl(id) : picsum(id as number, 320)}" alt="">`)).join('')}</div>`;
   if ('photos' in place) return `<div class="property-days"${attributes}>${place.photos.map(([day, photos]) => `<p class="property-days__day">${escape(day)}</p><div class="property-saved__grid">${photos.map(([id, alt]) => `<img src="${picsum(id, 320)}" alt="${escape(alt)}" width="320" height="320">`).join('')}</div>`).join('')}</div>`;
   return list(place as readonly Row[], row => leading(row[3]));
 }

@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { handleRequest } from '../server';
 import { IMMUTABLE_CACHE } from '../src/server/assets';
+import { coverUrl, photoKeyOf } from '../src/shared/photo-urls';
 import { loadPhotoManifest, rewriteLocalPhotos } from '../src/server/photos';
 
 describe('local AVIF/WebP/JPEG photos', () => {
@@ -46,6 +47,15 @@ describe('local AVIF/WebP/JPEG photos', () => {
     expect(component).toContain(`leading-image="${drawn}"`);
     // Outside a component, and in a page's own template, the picture keeps its three formats.
     expect(page!.match(/<picture/g)).toHaveLength(2);
+  });
+
+  test('an album cover is served by the site too, small in a row and large on a card', () => {
+    const file = 'a469adfb-495e-4881-8405-a4572b924a7e', cover = (size: 'small' | 'large') => coverUrl(`GBR/1960/${file}.jpeg`, size);
+    const [row, card] = rewriteLocalPhotos(`<m-list-item leading-image="${cover('small')}"></m-list-item>|<img src="${cover('large')}" alt="">`).split('|');
+    expect(row).toMatch(new RegExp(`leading-image="/dist/photos/${file}-140x140\\.[a-f0-9]{10}\\.avif"`));
+    expect(card).toContain(`/dist/photos/${file}-400x400.`);
+    expect(row! + card!).not.toContain('radiooooo');
+    expect(photoKeyOf(`${cover('large')}?v=2`)).toBeNull();
   });
 
   test('no server-drawn component wraps its photos, on any page that shows them', async () => {
