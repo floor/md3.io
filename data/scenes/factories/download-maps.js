@@ -1,13 +1,19 @@
-export const parts = { list: 'm-list', progress: 'm-progress', title: '[data-task]', left: '[data-left]', pause: '[data-does="pause"]', skip: '[data-does="cancel"]' };
+export const parts = { map: '[data-map]', list: 'm-list', progress: 'm-progress', title: '[data-task]', left: '[data-left]', pause: '[data-does="pause"]', skip: '[data-does="cancel"]' };
 
-// One map comes down at a time, at the top; the others wait their turn in the list. The steps stand for your own download.
-export function downloadMaps({ list, progress, title, left, pause, skip }) {
-  const maps = list.getAllItems();
+// The map shows as it comes down; the city's other parts wait their turn in the list. The steps stand for your own download.
+export function downloadMaps({ map, list, progress, title, left, pause, skip }) {
+  const kept = list.getAllItems();
   let at = 0, value = progress.getValue(), timer = 0;
 
   const say = (state) => {
-    maps[at].supportingText = `${maps[at].size} MB · ${state}`;
+    kept[at].supportingText = `${kept[at].size} MB · ${state}`;
     list.refresh();
+  };
+  const show = () => {
+    const { size } = kept[at];
+    progress.setValue(value);
+    left.textContent = `${Math.round((size * value) / 100)} of ${size} MB`;
+    if (at === 0) map.style.setProperty('--here', `${value}%`);
   };
   const stop = () => {
     clearInterval(timer);
@@ -17,22 +23,21 @@ export function downloadMaps({ list, progress, title, left, pause, skip }) {
     say(state);
     at += 1;
     value = 0;
-    if (at < maps.length) return go();
+    if (at < kept.length) return go();
     stop();
-    title.textContent = 'All maps are here';
-    left.textContent = 'They open without a connection';
+    title.textContent = 'Rome is on this phone';
+    left.textContent = 'It opens without a connection';
     skip.element.hidden = pause.element.hidden = true;
   };
   const go = () => {
-    const { headline, size } = maps[at];
     stop();
     say('Downloading');
-    title.textContent = headline;
+    title.textContent = kept[at].headline;
     pause.setText('Pause');
+    show();
     timer = setInterval(() => {
       value = Math.min(100, value + 3);
-      progress.setValue(value);
-      left.textContent = `${Math.round((size * value) / 100)} of ${size} MB`;
+      show();
       if (value === 100) next('On this phone');
     }, 300);
   };

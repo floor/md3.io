@@ -47,8 +47,11 @@
   .property-note__body:has(> .property-note__figure > .playground-group > .playground--staged :is(.property-app--snack, .property-app--carousel, .property-app--wait, .property-app--menu, .property-app--tips, .property-app--fields, .property-app--places, .property-app--mailbox)) { grid-auto-rows: minmax(360px, auto); }
   /* The time picker's alert and the scroll fields' measurements: a row open, and those around it. */
   .property-note__body:has(> .property-note__figure > .playground-group .property-app--setting) { grid-auto-rows: minmax(420px, auto); }
-  /* The bowl, the checkout, the display, the player and the invitation, down to what a choice changes. */
-  .property-note__body:has(> .property-note__figure > .playground-group :is([data-bowl-app], [data-delivery-app], [data-display-app], [data-invite-app], .property-app--listen)) { grid-auto-rows: minmax(580px, auto); }
+  /* The bowl, the checkout, the display and the player, down to what a choice changes. */
+  .property-note__body:has(> .property-note__figure > .playground-group :is([data-bowl-app], [data-delivery-app], [data-display-app], .property-app--listen)) { grid-auto-rows: minmax(580px, auto); }
+  /* The walk, whole on its map; and a map kept for later, down to the list of its parts. */
+  .property-note__body:has(> .property-note__figure > .playground-group [data-walk-app]) { grid-auto-rows: minmax(560px, auto); }
+  .property-note__body:has(> .property-note__figure > .playground-group > .playground--staged [data-wait-app="maps"]) { grid-auto-rows: minmax(500px, auto); }
   /* The card's music home, to the top of its covers; its album, to the first song (the owner, 2026-12-28). */
   .property-note__body:has(> .property-note__figure > .playground-group [data-grow-app]) { grid-auto-rows: minmax(500px, auto); }
   /* The button group's call: the caller's face, its controls, and room under the phone (the owner, 2026-12-28). */
@@ -324,6 +327,11 @@
 .property-article-page { max-width: 720px; margin: 0 auto; padding: 24px; box-sizing: border-box; }
 .property-article-page img { display: block; width: 100%; height: auto; margin: 16px 0; border-radius: 16px; }
 .property-article-page p:not(.property-wait__title) { margin: 0 0 16px; font-size: 16px; line-height: 24px; color: var(--mtrl-sys-color-on-surface); }
+/* A map as it comes down: what is not here yet is faint. */
+.property-offline { position: relative; height: 176px; margin: 4px 16px 8px; overflow: hidden; border-radius: 28px; container: stage-window / inline-size; }
+.property-offline .property-town { --here: 72%; cursor: default; touch-action: auto; translate: -50% -38%; }
+.property-offline .property-town__map { mask-image: linear-gradient(90deg, #000 var(--here), rgb(0 0 0 / .25) calc(var(--here) + 1%)); }
+.property-offline .property-town__credit { bottom: 8px; }
 .property-task { padding: 8px 16px 16px; }
 .property-task:has(+ m-list) { padding-bottom: 0; }
 .property-task m-progress { display: block; width: 100%; margin-top: 16px; }
@@ -439,8 +447,6 @@
 .property-photo-view img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .property-app--over-toolbar > m-scaffold [slot="main"] { height: 100%; }
 .catalog-visual:is(.catalog-visual--timepicker, .catalog-visual--datepicker).playground .property-picker { zoom: 1; }
-.property-summary { margin: 0 -16px; }
-.property-summary m-list { display: block; }
 .property-divider m-list { display: block; }
 .property-app [data-for][hidden] { display: none; }
 /* An app without a device around it. */
@@ -1208,11 +1214,18 @@
 .property-duo img, .property-duo picture { display: block; }
 .property-duo__photo { width: calc(100% + 32px); max-width: none; height: auto; margin: 0 -16px 12px; aspect-ratio: 7 / 2; object-fit: cover; }
 /* What only a tablet has room for. */
-.property-duo > .property-duo__wide, .property-duo__wide, .property-duo--recipe > :is(img, picture) { display: none; }
+.property-duo > .property-duo__wide, .property-duo__wide { display: none; }
 .property-toggles { padding: 4px 16px; border-radius: 20px; background: var(--mtrl-sys-color-surface-container); }
 .property-extras { display: grid; margin-bottom: 16px; padding-inline-start: 32px; }
 .property-extras > div { display: flex; align-items: center; justify-content: space-between; font: 400 14px/20px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface-variant); }
 .property-extras m-checkbox { flex: 1; }
+/* What to listen to next, day by day (queueApp): its rows are as tall as a list's of two lines. */
+.property-queue__day, .md .property-queue__day { margin: 0; padding: 12px 16px 8px; font: 500 14px/20px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-queue__row { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 16px; padding: 8px 8px 8px 16px; }
+.property-queue__row img { display: block; width: 56px; height: 56px; object-fit: cover; border-radius: 12px; }
+.property-queue__row p, .md .property-queue__row p { margin: 0; font: 400 14px/20px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-queue__row p:first-child, .md .property-queue__row p:first-child { font-size: 16px; line-height: 24px; color: var(--mtrl-sys-color-on-surface); }
+.property-queue m-divider { display: block; }
 .property-serves { display: flex; align-items: center; gap: 8px; padding: 8px 0; font: 400 16px/24px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface); }
 .property-serves > span { flex: 1; }
 .property-duo--recipe > m-divider { display: block; }
@@ -1249,15 +1262,38 @@
 .property-listen__track > div { display: grid; font: 400 16px/24px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface-variant); }
 .property-listen__track strong { font-size: 24px; line-height: 32px; font-weight: 500; color: var(--mtrl-sys-color-on-surface); }
 .property-listen__controls { display: flex; align-items: center; justify-content: space-between; }
-.property-invite { display: grid; gap: 8px; margin-top: 16px; }
-.property-invite > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.property-duo .property-invite p, .md .property-duo .property-invite p { font-weight: 500; color: var(--mtrl-sys-color-on-surface); }
-.property-app--invite .property-duo > div:last-child > p + p { padding-top: 8px; }
+/* The split button's apps (src/server/walk-screens.ts): a product to buy, and a way on the town's map. */
+.property-shop__item { display: grid; justify-items: start; gap: 16px; padding: 8px 16px 24px; }
+.property-shop__item > :is(img, picture) { width: 100%; }
+.property-shop__item img { display: block; width: 100%; height: auto; aspect-ratio: 2; object-fit: cover; border-radius: 28px; }
+.property-shop__item p, .md .property-shop__item p { margin: 0; font: 400 16px/24px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-shop__name { display: flex; justify-content: space-between; gap: 16px; width: 100%; }
+.property-shop__item .property-shop__name p, .md .property-shop__item .property-shop__name p { font-size: 24px; line-height: 32px; color: var(--mtrl-sys-color-on-surface); }
+.property-walk { container: walk / inline-size; transform: translateZ(0); }
+.property-walk [slot="main"] { height: 100%; }
+.property-walk__map { position: relative; height: 100%; overflow: clip; container: stage-window / inline-size; }
+.property-walk .property-town { cursor: default; touch-action: auto; translate: -47% -17%; height: 118%; }
+.property-walk .property-town__marker { cursor: default; }
+.property-walk .property-town__credit { inset-block: 172px auto; }
+.property-walk__way { position: absolute; inset: 0; }
+.property-walk__way svg { display: block; width: 100%; height: 100%; }
+.property-walk__way path { stroke: var(--mtrl-sys-color-primary); }
+.property-walk__way circle { fill: var(--mtrl-sys-color-primary); stroke: var(--mtrl-sys-color-surface); }
+.property-walk m-card { position: absolute; z-index: 1; inset: 8px 16px auto; display: block; width: auto; }
+.property-walk__about p, .md .property-walk__about p { margin: 0; font: 400 16px/24px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-walk__about > div { display: flex; align-items: baseline; gap: 8px; }
+.property-walk__about [data-left], .md .property-walk__about [data-left] { font-size: 28px; line-height: 36px; color: var(--mtrl-sys-color-on-surface); }
+.property-walk__actions { display: flex; align-items: center; justify-content: space-between; min-height: 56px; margin-top: 16px; }
+.property-walk__actions[hidden] { display: none; }
+@container walk (min-width: 600px) {
+  .property-walk m-card { inset: 8px auto auto 16px; width: 360px; }
+  .property-walk .property-town__credit { inset-block: 8px auto; }
+}
 .property-trip__action { padding: 0 16px 24px; }
 @container duo (min-width: 700px) {
   .property-duo { grid-template-columns: 1fr 1fr; padding: 8px 24px 24px; }
   .property-duo__photo { width: 100%; margin-inline: 0; aspect-ratio: 1; border-radius: 28px; }
-  .property-duo > .property-duo__wide, .property-duo__wide, .property-duo--recipe > :is(img, picture) { display: block; }
+  .property-duo > .property-duo__wide, .property-duo__wide { display: block; }
   .property-duo > .property-duo__wide { grid-column: 1 / -1; }
   .property-duo--recipe > :is(img, picture) { grid-column: 1 / -1; }
   .property-duo--recipe .property-duo__photo { aspect-ratio: 5 / 2; }

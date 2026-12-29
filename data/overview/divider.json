@@ -3,19 +3,41 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "name": "order's dividers",
+    "name": "queue's dividers",
     "content": {
-      "template": "order-summary",
+      "template": "app",
+      "app": "queue",
       "elements": [
         {
-          "id": "items",
-          "variant": "middle-inset"
+          "id": "episodes",
+          "variant": "inset",
+          "insetStart": 88
         },
         {
-          "id": "total",
+          "id": "days",
           "variant": "full-width"
         }
       ]
+    },
+    "stage": {
+      "devices": [
+        "phone"
+      ],
+      "device": "phone",
+      "still": true,
+      "cameras": {
+        "phone": {
+          "zoom": 1,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.04
+          ]
+        }
+      }
     }
   },
   "glance": {
@@ -47,13 +69,13 @@
         "tablet"
       ],
       "device": "phone",
-      "height": 560,
+      "height": 480,
       "models": {
         "tablet": "ipad-mini"
       },
       "cameras": {
         "phone": {
-          "zoom": 1,
+          "zoom": 0.84,
           "margin": 20,
           "at": [
             0.5,

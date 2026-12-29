@@ -5,6 +5,7 @@
 // a progress indicator past that; one for a group, not one for each of its items, unless each is started on its own.
 import { symbols } from '../shared/icons';
 import { m } from '../shared/markup';
+import { townCredit, townMap } from './town-map';
 import { appBar, appScreen } from './app-screen';
 import { RECIPES } from './search-screens';
 
@@ -59,12 +60,12 @@ const photosApp = (progress: string) => app('photos', appScreen({ top: appBar('S
   + `<div class="property-task__actions">${button('Cancel', 'cancel') + button('Pause', 'pause', 'tonal')}</div>`
   + `<div class="property-task__photos">${PHOTOS.map(([id, alt]) => image(id, 320, 320, alt)).join('')}</div></div>` }));
 
-export const MAPS = [['Lisbon', 120], ['Rome', 96], ['Oslo', 64], ['Porto', 88], ['Vienna', 134], ['Ghent', 41]] as const;
-/** Maps kept for later: the one that comes down is at the top, the others wait their turn. */
-const mapsApp = (progress: string) => app('maps', appScreen({ top: appBar('Offline maps'), main: '<div class="property-task">'
-  + title('Lisbon', ' data-task') + line('86 of 120 MB', ' data-left') + progress
+const PARTS = [['Streets and squares', 64, 'layers'], ['Restaurants and cafés', 28, 'restaurant'], ['Museums and churches', 22, 'museum'], ['Directions on foot', 17, 'nearMe'], ['Photos', 41, 'photoLibrary']] as const;
+/** A city's map kept for later: its drawing shows as it comes down, and the city's other parts wait their turn. */
+const mapsApp = (progress: string) => app('maps', appScreen({ top: appBar('Rome, offline'), main: `<div class="property-offline"><div class="property-town" data-map aria-hidden="true">${townMap}</div>${townCredit}</div><div class="property-task">`
+  + title(PARTS[0][0], ' data-task') + line('46 of 64 MB', ' data-left') + progress
   + `<div class="property-task__actions">${button('Skip', 'cancel') + button('Pause', 'pause', 'tonal')}</div></div>`
-  + m('list', { 'aria-label': 'Maps', selection: 'none' }, MAPS.map(([city, size], index) => m('list-item', { value: city, headline: city, 'supporting-text': `${size} MB · ${index ? 'Waiting' : 'Downloading'}`, 'leading-icon': symbols.explore, 'data-size': String(size) })).join('')) }));
+  + m('list', { 'aria-label': 'What the map holds', selection: 'none' }, PARTS.map(([part, size, icon], index) => m('list-item', { value: part, headline: part, 'supporting-text': `${size} MB · ${index ? 'Waiting' : 'Downloading'}`, 'leading-icon': symbols[icon], 'data-size': String(size) })).join('')) }));
 
 const EPISODES = [['The quiet harbour', '32 min'], ['Letters from the north', '41 min'], ['A field guide to rain', '28 min'], ['The last ferry', '37 min'], ['How bread rises', '24 min'], ['The lighthouse keeper', '45 min'], ['Night trains', '39 min'], ['Mapping the reef', '33 min'], ['The orchard', '29 min'], ['Snow days', '36 min']] as const;
 /** Episodes downloaded one by one, each from its row: a circle around the button that stops it. The first is under way. */

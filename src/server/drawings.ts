@@ -8,7 +8,7 @@ import type { IconNamer } from '../shared/icon-code';
 import type { Element, Node } from './authored-html';
 
 const read = (file: string) => readFileSync(resolve(import.meta.dir, `../../assets/playground/${file}.svg`), 'utf8').trim().replace(/>\s+</g, '><');
-export const DRAWINGS = { 'rome-map': read('rome-map'), 'map-pin': read('map-pin') } as const;
+export const DRAWINGS = { 'rome-map': read('rome-map'), 'map-pin': read('map-pin'), 'rome-walk': read('rome-walk') } as const;
 
 // A drawing is known by its paths, however its markup is written.
 const known = new Map<string, { svg: string; file?: string }>();
