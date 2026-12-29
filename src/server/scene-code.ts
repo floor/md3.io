@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { authoredHtml, parse, registration, startsOf, unescape, VOID, type Element, type Node, type ScenePage } from './authored-html';
 import { treeCodes } from './tree-code';
+import { factoryCode } from './factory-code';
 import { symbolFile, symbols } from '../shared/icons';
 import { detailsOf, hoursOf, PLACES, ratingOf } from '../shared/town-places';
 
@@ -222,7 +223,7 @@ export function sceneCodes({ markup, html, vanilla, scrollTarget, draw }: Scene)
   const icons = [...new Set([...script.matchAll(/\b(\w+Icon)\b/g)].map(match => match[1]!))].map(name => ICONS.get(name)).filter(svg => svg !== undefined);
   const page: ScenePage = { css: `body { margin: 0; }\n${/ hidden[ >=]/.test(tree) || /\bhidden\b/.test(script) ? '[hidden] { display: none !important; }\n' : ''}${css}`, script, calls: startsOf(script), icons };
   return { ...treeCodes(tree, { page }), // Written out by hand around the factories, it is whole already.
-    vanilla: vanilla.includes('createScaffold(') ? withStyles(vanilla) : sceneVanilla(nodes, tree, ours, places, vanilla, page), html: authoredHtml(tree, '', page) };
+    vanilla: vanilla.includes('createScaffold(') ? withStyles(vanilla) : factoryCode({ nodes, css: page.css, scripts: names, iconOf: name => ICONS.get(name) }) ?? sceneVanilla(nodes, tree, ours, places, vanilla, page), html: authoredHtml(tree, '', page) };
 }
 
 /** Where the scene has each of the component's own elements: by what they say and their options, else in order. */

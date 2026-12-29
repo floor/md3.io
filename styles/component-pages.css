@@ -252,7 +252,7 @@
 .property-card__label, .md .property-card__label { margin: 12px 0 8px; font-size: 14px; line-height: 20px; color: var(--mtrl-sys-color-on-surface-variant); }
 .property-card--post { width: 400px; }
 .property-card--post img[slot="media"], .property-card--post picture[slot="media"] > img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; }
-.property-card__row { display: flex; align-items: center; gap: 4px; margin: 8px -8px 0; }
+.property-card .property-card__row { display: flex; align-items: center; gap: 4px; margin: 8px -8px 0; }
 .property-card__row > :last-child { margin-inline-start: auto; }
 .property-player__times { font-size: 14px; line-height: 20px; color: var(--mtrl-sys-color-on-surface-variant); }
 .property-player__times { display: flex; justify-content: space-between; margin-top: -8px; font-size: 12px; line-height: 16px; font-variant-numeric: tabular-nums; }
@@ -1300,7 +1300,7 @@
 .property-notes p, .md .property-notes p { margin: 0; font: 400 14px/20px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface-variant); }
 :is(.property-notes, .property-library) m-card::part(header-title) { font: 500 16px/24px Roboto, system-ui, sans-serif; letter-spacing: .15px; }
 .property-notes img { display: block; width: 100%; height: auto; }
-.property-notes__checks { display: grid; margin: -8px -8px -8px 0; }
+.property-notes .property-notes__checks { display: grid; margin: -8px -8px -8px 0; }
 /* The FAB menu's library, after M3's figure: plain covers, a name under each. */
 .property-library m-card::part(card) { background: none; }
 .property-library m-card::part(header) { padding: 8px 4px 12px; }
