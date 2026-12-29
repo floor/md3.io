@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { chmodSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, readlinkSync, rmdirSync, symlinkSync, utimesSync, writeFileSync } from 'node:fs';
+import { chmodSync, cpSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, readlinkSync, renameSync, rmdirSync, symlinkSync, utimesSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, test } from 'bun:test';
 import { createDeployFixture, installGuardFixture, installLiveDeployFixture, pinMaterial, readStubLog, revision, runGuard, runRemote, trashFixture, type DeployOptions } from './deploy-harness';
@@ -555,6 +555,103 @@ describe('pre-built deployments', () => {
       expect(readStubLog(fixture)).not.toContain('pm2 ');
     } finally { trashFixture(fixture); }
   });
+
+  test('next as a plain checkout belongs to its updater: every mode is refused, unless asked for by name', () => {
+    const fixture = createDeployFixture();
+    try {
+      const live = join(fixture.dir, 'md3.io-next'), releases = join(fixture.dir, 'md3.io-next-releases');
+      cpSync(fixture.site, live, { recursive: true });
+      const before = readdirSync(fixture.dir).sort(), head = revision(live);
+      const next = (args: string[], nextRelease?: string) => runRemote(fixture, { args, site: 'next', nextRelease, exerciseRelease: true });
+      for (const args of [['prebuild', fixture.siteOrigin], ['switch', fixture.siteOrigin], ['automatic', fixture.siteOrigin], ['rollback'], []]) {
+        const refused = next(args);
+        expect(refused.status).toBe(1);
+        expect(refused.stderr).toContain('next.md3.io is a plain checkout');
+        expect(refused.stderr).toContain('DEPLOY_NEXT_RELEASE=1');
+      }
+      // Nothing was built, locked, reloaded or written.
+      expect(readdirSync(fixture.dir).sort()).toEqual(before);
+      expect(revision(live)).toBe(head);
+      expect(readStubLog(fixture)).not.toMatch(/bun run build|bun install|pm2 /);
+      // Only the exact word counts.
+      const wrong = next(['prebuild', fixture.siteOrigin], 'yes');
+      expect(wrong.status).toBe(1);
+      expect(wrong.stderr).toContain('DEPLOY_NEXT_RELEASE must be 1');
+      expect(existsSync(releases)).toBe(false);
+      const named = next(['prebuild', fixture.siteOrigin], '1');
+      expect(named.stderr).toBe('');
+      expect(named.stdout).toContain(`Pre-built: ${fixture.siteOrigin}`);
+      expect(lstatSync(live).isSymbolicLink()).toBe(false);
+      // Once it is a managed release, deploys need no extra word.
+      renameSync(live, join(fixture.root, 'old-preview'));
+      symlinkSync(join(releases, fixture.siteOrigin), live);
+      expect(next(['prebuild', fixture.siteOrigin]).stdout).toContain('Already pre-built');
+    } finally { trashFixture(fixture); }
+  }, 30_000);
+
+  // The rename that exchanges two paths is Linux's.
+  test.skipIf(process.platform !== 'linux')('a managed preview returns to its updater, and the release it ran from stays whole', () => {
+    const fixture = createDeployFixture();
+    try {
+      const live = join(fixture.dir, 'md3.io-next'), releases = join(fixture.dir, 'md3.io-next-releases');
+      const release = join(releases, fixture.siteLocal), marker = join(releases, `.${fixture.siteLocal}.ready`);
+      cpSync(fixture.site, release, { recursive: true });
+      for (const path of ['dist', 'node_modules']) mkdirSync(join(release, path));
+      writeFileSync(join(release, 'dist/asset'), 'served\n');
+      symlinkSync(release, live);
+      const back = () => runRemote(fixture, { args: ['to-updater'], site: 'next' });
+      // Not a release this script made: refused, and the link stays.
+      const unknown = back();
+      expect(unknown.status).toBe(1);
+      expect(unknown.stderr).toContain('not a known release');
+      expect(readlinkSync(live)).toBe(release);
+
+      writeFileSync(marker, 'built\n');
+      const done = back();
+      expect(done.stderr).toBe('');
+      expect(done.status).toBe(0);
+      expect(lstatSync(live).isDirectory()).toBe(true);
+      for (const path of [live, release]) {
+        expect(revision(path)).toBe(fixture.siteLocal);
+        expect(readFileSync(join(path, 'dist/asset'), 'utf8')).toBe('served\n');
+      }
+      expect(readdirSync(releases).filter(name => name.startsWith('.plain'))).toEqual([]);
+      expect(readStubLog(fixture)).not.toContain('pm2 ');
+      expect(back().stdout).toContain('a plain checkout already');
+      expect(runRemote(fixture, { args: ['switch', fixture.siteLocal], site: 'next' }).stderr).toContain('next.md3.io is a plain checkout');
+    } finally { trashFixture(fixture); }
+  }, 30_000);
+
+  test('a switch that waited for the lock looks at the preview again', () => {
+    const fixture = createDeployFixture();
+    try {
+      const live = join(fixture.dir, 'md3.io-next'), release = join(fixture.dir, 'md3.io-next-releases', fixture.siteOrigin);
+      mkdirSync(release, { recursive: true });
+      symlinkSync(release, live);
+      // While it waits, the preview becomes a plain checkout.
+      for (const args of [['prebuild', fixture.siteOrigin], ['switch', fixture.siteOrigin]]) {
+        const refused = runRemote(fixture, { args, site: 'next', whileLocked: `rm "$live"; mkdir "$live"` });
+        expect(refused.status).toBe(1);
+        expect(refused.stderr).toContain('next.md3.io is a plain checkout');
+        rmdirSync(live);
+        symlinkSync(release, live);
+      }
+      expect(readStubLog(fixture)).not.toMatch(/bun run build|pm2 /);
+    } finally { trashFixture(fixture); }
+  }, 30_000);
+
+  test('what is meant for next leaves md3.io alone', () => {
+    const run = (site: string, args: string[], release?: string) => spawnSync('bash', ['scripts/deploy.sh', ...args], { encoding: 'utf8', env: { ...process.env, DRY_RUN: '1', DEPLOY_SITE: site, DEPLOY_NEXT_RELEASE: release } });
+    const sha = 'a'.repeat(40);
+    for (const release of [undefined, '1', 'yes', "'; echo x; '"]) {
+      const stable = run('stable', ['switch', sha], release);
+      expect(stable.status).toBe(0);
+      expect(stable.stdout).toContain("\nnext_release=''\n");
+    }
+    expect(run('next', ['switch', sha], '1').stdout).toContain("\nnext_release='1'\n");
+    expect(run('next', ['switch', sha], "'; echo x; '").status).toBe(1);
+    expect(run('stable', ['to-updater']).status).toBe(1);
+  }, 30_000);
 
   test('refuses to follow a preview lock symlink or change its target', () => {
     const fixture = createDeployFixture();
