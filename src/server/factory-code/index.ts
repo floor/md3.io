@@ -75,7 +75,7 @@ function written(scene: FactoryScene): string {
   const asElement = new Set<Element>();
   const used = new Set(['html', 'app']), names = new Map<Element, string>(), groups = new Map<Element, { name: string; members: Element[]; elements: boolean }>(), options = new Map<Element, [option: string, name: string][]>();
   // Where two scripts take the same one, it has the first's name; `given` is what each script is handed, by its own.
-  const given = new Map<Part, string>(), late: { name: string; members: Element[] }[] = [];
+  const given = new Map<Part, string>(), late: { name: string; members: Element[] }[] = [], asElements = new Map<Part, Element>();
   const unique = (base: string) => { let name = base; for (let n = 2; used.has(name); n++) name = `${base}${n}`; used.add(name); return name; };
   for (const { parts } of bound) for (const part of parts) {
     const { option, every, elements: found } = part, [only] = found, elementOnly = option === 'element';
@@ -87,13 +87,20 @@ function written(scene: FactoryScene): string {
     if (option && !elementOnly) options.set(only, [...options.get(only) ?? [], [option, name]]);
     else if (every) {
       const same = found.every(element => groups.get(element)?.members.length === found.length) && groups.get(only)!;
-      if (same) given.set(part, same.name);
+      if (elementOnly && RECIPES[only.tag]) asElements.set(part, only);
+      if (same) {
+        // One script takes the elements, another the components: the list is the components', by their name.
+        if (same.elements && !elementOnly && RECIPES[only.tag]) { const name = unique(part.name); for (const element of found) groups.set(element, { name, members: found, elements: false }); }
+        given.set(part, groups.get(only)!.name);
+      }
       else if (found.some(element => names.has(element) || groups.has(element))) late.push({ name, members: found });
       else for (const element of found) groups.set(element, { name, members: found, elements: elementOnly });
     } else if (names.has(only)) given.set(part, names.get(only)!);
     else if (groups.has(only)) given.set(part, `${groups.get(only)!.name}[${groups.get(only)!.members.indexOf(only)}]`);
     else { names.set(only, name); if (elementOnly) asElement.add(only); }
   }
+
+  for (const [part, first] of asElements) { const group = groups.get(first); if (group && !group.elements) given.set(part, `${group.name}.map(({ element }) => element)`); }
 
   // The classes an imported drawing has: a map's roads and names.
   const drawn = new Set<string>();
