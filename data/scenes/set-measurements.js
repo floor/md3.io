@@ -11,7 +11,7 @@ function setMeasurements(app, signal) {
   let metric = false, used = feet, weight = 138 * 0.45359237, height = 73 * 2.54;
   // A button's text itself is changed: one whose text is replaced while it is pressed is not clicked.
   const write = (button, text) => {
-    const words = button.firstChild;
+    const words = [...button.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.data.trim());
     if (words.data === text) return false;
     words.data = text;
     return true;

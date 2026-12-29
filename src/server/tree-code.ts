@@ -1,6 +1,6 @@
 // A screen's whole tree as code in every framework (the owner, 2026-12-24: "show the code, all the code"): the
 // authored markup a scaffold screen renders from (authored-html.ts), written as React, Solid, Vue and Svelte
-// components and as Vanilla code around the factory. The playground's generator (frameworks.ts) writes one
+// components, and in Vanilla from the factories. The playground's generator (frameworks.ts) writes one
 // component from its config; a screen is a tree of them and of plain elements, so it is written from the tree.
 //
 // Each framework as frameworks.ts writes it: React and Solid in JSX with camelCase props, Vue's `M` components with
@@ -10,7 +10,9 @@
 import { describe, elements } from 'material/elements';
 import { segmentedButtonElement } from 'material/components/segmented-button/element';
 import { createIconNamer, type IconNamer } from '../shared/icon-code';
-import { parse, phrase, unescape, VOID, type Element, type Node, type ScenePage } from './authored-html';
+import { drawingsIn } from './drawings';
+import { factoryCode } from './factory-code';
+import { oneLine, parse, phrase, unescape, VOID, type Element, type Node, type ScenePage } from './authored-html';
 
 type Framework = 'react' | 'solid' | 'vue' | 'svelte';
 const PREFIX = 'm-';
@@ -18,15 +20,13 @@ const PREFIX = 'm-';
 /** HTML's own attributes React spells its way. */
 const REACT_NAMES: Record<string, string> = { class: 'className', for: 'htmlFor', tabindex: 'tabIndex', contenteditable: 'contentEditable', spellcheck: 'spellCheck', autocomplete: 'autoComplete', maxlength: 'maxLength', readonly: 'readOnly', novalidate: 'noValidate' };
 const ENTRIES = new Map([['scaffold', 'scaffold'], ['segmented-button', 'segmented-button'], ['segment', 'segmented-button']]);
-/** The panes and bars the scaffold places; the factory takes them as options, not as slotted children. */
-const REGIONS = new Set(['top', 'bottom', 'leading', 'trailing', 'top-rail', 'bottom-rail']);
-const INLINE = new Set(['span', 'strong', 'em', 'b', 'i', 'small', 'a', 'code', 'br', 'abbr', 'time']);
+const INLINE = new Set(['span', 'strong', 'em', 'b', 'i', 'small', 'a', 'code', 'br', 'abbr', 'time', 'u', 's', 'mark', 'kbd', 'sub', 'sup']);
 
 const camel = (name: string) => name.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase());
 const pascal = (name: string) => camel(name).replace(/^./, c => c.toUpperCase());
 const isComponent = (tag: string) => tag.startsWith(PREFIX);
 const componentName = (tag: string, framework: Framework) => `${framework === 'vue' ? 'M' : ''}${pascal(tag.slice(PREFIX.length))}`;
-const quoteJs = (value: string) => `'${value.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
+const quoteJs = (value: string) => `'${value.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, '\\n')}'`;
 const isSvg = (value: string) => unescape(value).trimStart().startsWith('<svg');
 /** A scene keeps the hooks its script or its rules name (scene-code.ts leaves the others out). */
 let keepsHooks = false;
@@ -65,7 +65,7 @@ function attributes(element: Element, framework: Framework, icons: IconNamer): s
     }
     // JSX and Svelte read braces in a quoted value; Vue's attribute is HTML.
     if (framework !== 'vue' && /["{}]/.test(text)) return ` ${name}={${quoteJs(text)}}`;
-    return ` ${name}="${framework === 'vue' ? value : text}"`;
+    return ` ${name}="${oneLine(framework === 'vue' ? value : text)}"`;
   }).join('');
 }
 
@@ -78,26 +78,38 @@ const escapeText = (text: string, framework: Framework) => {
 
 function writeTree(nodes: readonly Node[], framework: Framework, icons: IconNamer, depth: number, used: Set<string>): string[] {
   const tagOf = (element: Element) => {
+    // Solid makes a template's content apart, where its components have no place: hidden, it waits as well.
+    if (framework === 'solid' && element.tag === 'template') return 'div hidden';
     if (!isComponent(element.tag)) return element.tag;
     used.add(element.tag);
     return componentName(element.tag, framework);
   };
-  const flat = (element: Element): boolean => element.children.every(child => typeof child === 'string' || (INLINE.has(child.tag) && flat(child)));
+  // An element that holds drawings only takes them from their files, each framework in its way.
+  const filled = (element: Element): string | null => {
+    const drawings = drawingsIn(element, icons);
+    if (!drawings) return null;
+    const open = `${element.tag}${attributes(element, framework, icons)}`;
+    return framework === 'react' ? `<${open} dangerouslySetInnerHTML={{ __html: ${drawings} }} />` : framework === 'solid' ? `<${open} innerHTML={${drawings}} />`
+      : framework === 'vue' ? `<${open} v-html="${drawings}"></${element.tag}>` : `<${open}>{@html ${drawings}}</${element.tag}>`;
+  };
+  const flat = (element: Element): boolean => element.children.every(child => typeof child === 'string' || (INLINE.has(child.tag) && (flat(child) || !!drawingsIn(child, icons))));
   const inline = (node: Node): string => {
     if (typeof node === 'string') return escapeText(node.trim(), framework);
+    const drawn = filled(node);
+    if (drawn) return drawn;
     const tag = tagOf(node);
     const attrs = attributes(node, framework, icons);
     const body = node.children.map((child, index) => typeof child === 'string' ? escapeText(phrase(child, index, node.children), framework) : inline(child)).join('');
     // JSX closes an empty element on itself; Vue and Svelte too for components, not for HTML's own.
     if (!body && (framework === 'react' || framework === 'solid' || isComponent(node.tag) || VOID.has(node.tag))) return `<${tag}${attrs} />`;
-    return `<${tag}${attrs}>${body}</${tag}>`;
+    return `<${tag}${attrs}>${body}</${tag.split(' ')[0]}>`;
   };
   const pad = '  '.repeat(depth);
   return nodes.flatMap(node => {
     if (typeof node === 'string') return [pad + escapeText(node.trim(), framework)];
-    if (VOID.has(node.tag) || flat(node)) return [pad + inline(node)];
+    if (VOID.has(node.tag) || flat(node) || drawingsIn(node, icons)) return [pad + inline(node)];
     const tag = tagOf(node);
-    return [`${pad}<${tag}${attributes(node, framework, icons)}>`, ...writeTree(node.children, framework, icons, depth + 1, used), `${pad}</${tag}>`];
+    return [`${pad}<${tag}${attributes(node, framework, icons)}>`, ...writeTree(node.children, framework, icons, depth + 1, used), `${pad}</${tag.split(' ')[0]}>`];
   });
 }
 
@@ -121,7 +133,7 @@ export interface TreeCodeOptions {
   page?: ScenePage;
 }
 
-/** The markup's tree in each framework, and in Vanilla around the factory when its root is a scaffold. */
+/** The markup's tree in each framework, and in Vanilla when its root is a scaffold. */
 export function treeCodes(markup: string, options: TreeCodeOptions = {}): Record<Framework | 'vanilla', string> {
   if (options.page) return pageCodes(parse(markup), options.page);
   const nodes = parse(markup);
@@ -173,7 +185,7 @@ function pageCodes(nodes: readonly Node[], { css, script, calls, icons: extra }:
     const { head, tree } = written(framework, css ? 3 : 2, '');
     const from = framework === 'react' ? "import { useEffect, useRef } from 'react';\n" : `import { ${stops ? 'onCleanup, ' : ''}onMount } from 'solid-js';\n`;
     const hooks = framework === 'react' ? `  const root = useRef(null);\n  useEffect(${start('root.current')}, []);\n`
-      : `  let root;\n  onMount(() => {\n${stops ? `    ${made}\n` : ''}${run('root', '    ')}${stops ? '    onCleanup(() => stop.abort());\n' : ''}  });\n`;
+      : `  let root;\n${stops ? `  ${made}\n` : ''}  // Solid mounts the app before its components: it starts once they are there.\n  onMount(() => queueMicrotask(() => {\n${run('root', '    ')}  }));\n${stops ? '  onCleanup(() => stop.abort());\n' : ''}`;
     const body = css ? `    <>\n${tree}\n      <style>{styles}</style>\n    </>` : tree;
     return `${script ? from : ''}${head}\nexport function Example() {\n${script ? hooks : ''}  return (\n${body}\n  );\n}\n`
       + (script ? `\n${script}\n` : '') + (css ? `\nconst styles = \`\n${indented(css.replace(/\\/g, '\\\\').replace(/`/g, '\\`'))}\n\`;\n` : '');
@@ -186,62 +198,9 @@ function pageCodes(nodes: readonly Node[], { css, script, calls, icons: extra }:
   };
 }
 
-/**
- * Vanilla: the scaffold from its factory, each pane and bar its own element built from its markup (the material
- * elements, registered once), and the icons set on them; the scaffold places them by its options.
- */
+/** Vanilla: the whole tree from the factories (factory-code), when its root is a scaffold; any other is its caller's. */
 function vanilla(nodes: readonly Node[], options: TreeCodeOptions): string {
   const root = nodes.find((node): node is Element => typeof node !== 'string' && node.tag === `${PREFIX}scaffold`);
-  if (!root) return '';
-  const icons = createIconNamer();
-  const settings: string[] = [];
-  const parts: { name: string; slot: string; element: Element }[] = [];
-  for (const [name, value] of own(root)) {
-    if (value === null) settings.push(`  ${camel(name)}: true,`);
-    else if (!name.endsWith('-label')) settings.push(`  ${camel(name)}: ${quoteJs(unescape(value))},`);
-  }
-  const labels = own(root).filter(([name, value]) => name.endsWith('-label') && value !== null)
-    .map(([name, value]) => `${camel(name.slice(0, -'-label'.length))}: ${quoteJs(unescape(value!))}`);
-  for (const child of root.children) {
-    if (typeof child === 'string') continue;
-    const slot = child.attrs.find(([name]) => name === 'slot')?.[1];
-    if (!slot) continue;
-    const base = REGIONS.has(slot) ? camel(child.tag.replace(PREFIX, '')) : camel(slot);
-    parts.push({ name: parts.some(part => part.name === base) ? `${base}${parts.length}` : base, slot, element: child });
-  }
-  // Each part's markup without its slot (the factory places it) and its icons, which are set after.
-  const iconLines: string[] = [];
-  const markupOf = (element: Element, depth: number, owner: string, top: boolean): string[] => {
-    const pad = '  '.repeat(depth);
-    const kept = own(element).filter(([name, value]) => !(top && name === 'slot') && !(value !== null && isSvg(value)));
-    for (const [name, value] of own(element)) {
-      if (value === null || !isSvg(value)) continue;
-      const key = ['value', 'aria-label', 'headline', 'slot', 'variant'].map(want => element.attrs.find(([n, v]) => n === want && v !== null)).find(Boolean);
-      const selector = `${element.tag}${key ? `[${key[0]}="${unescape(key[1]!).replace(/"/g, '\\"')}"]` : ''}`;
-      const target = top ? owner : `${owner}.querySelector(${quoteJs(selector)})`;
-      iconLines.push(`${target}.setAttribute('${name}', ${icons.name(unescape(value), name)});`);
-    }
-    const open = `<${element.tag}${kept.map(([name, value]) => value === null ? ` ${name}` : ` ${name}="${value}"`).join('')}>`;
-    const flat = element.children.every(child => typeof child === 'string' || INLINE.has(child.tag));
-    if (VOID.has(element.tag)) return [pad + open];
-    if (flat) return [`${pad}${open}${element.children.map((child, index) => typeof child === 'string' ? phrase(child, index, element.children) : inlineHtml(child)).join('')}</${element.tag}>`];
-    return [pad + open, ...element.children.flatMap(child => typeof child === 'string' ? [`${pad}  ${child.trim()}`] : markupOf(child, depth + 1, owner, false)), `${pad}</${element.tag}>`];
-  };
-  const blocks = parts.map(({ name, element }) => `const ${name} = html(\`\n${markupOf(element, 1, name, true).join('\n').replace(/`/g, '\\`').replace(/\$\{/g, '\\${')}\n\`);`);
-  const panes = parts.filter(part => !REGIONS.has(part.slot));
-  const regions = parts.filter(part => REGIONS.has(part.slot));
-  return "import { createScaffold } from 'material/components/scaffold';\n"
-    + "import { defineAll } from 'material/elements';\nimport 'material/elements/css';\nimport 'material/styles/base';\nimport 'material/styles/scaffold';\n"
-    + (icons.imports() || iconLines.length ? `\n${icons.imports()}${icons.declarations()}` : '')
-    + '\n// The panes hold material elements: register them once.\ndefineAll();\n\n'
-    + "const html = (markup) => {\n  const template = document.createElement('template');\n  template.innerHTML = markup.trim();\n  return template.content.firstElementChild;\n};\n\n"
-    + `${blocks.join('\n')}\n${iconLines.length ? `\n${iconLines.join('\n')}\n` : ''}`
-    + `\nconst scaffold = createScaffold({\n${settings.join('\n')}${settings.length ? '\n' : ''}  panes: { ${panes.map(part => part.slot === part.name ? part.name : `${part.slot}: ${part.name}`).join(', ')} },\n`
-    + (labels.length ? `  labels: { ${labels.join(', ')} },\n` : '')
-    + regions.map(part => `  ${camel(part.slot)}: ${part.name},\n`).join('')
-    + '});\ndocument.body.append(scaffold.element);\n'
-    + (options.note ? `\n// ${options.note}\n` : '');
+  const code = root && factoryCode({ nodes: [root], css: '', scripts: [], iconOf: () => undefined });
+  return code ? code + (options.note ? `\n// ${options.note}\n` : '') : '';
 }
-
-const inlineHtml = (element: Element): string =>
-  `<${element.tag}${own(element).map(([name, value]) => value === null ? ` ${name}` : ` ${name}="${value}"`).join('')}>${element.children.map((child, index) => typeof child === 'string' ? phrase(child, index, element.children) : inlineHtml(child)).join('')}${VOID.has(element.tag) ? '' : `</${element.tag}>`}`;

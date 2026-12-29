@@ -6,7 +6,9 @@ import 'material/elements/css/tabs';
 import createTabs from 'material/components/tabs';
 import { symbols } from '../../shared/icons';
 import { defineTabs } from 'material/elements';
+import { openAlbum } from '../../../data/scenes/open-album.js';
 import { glanceLists } from './glance';
+import { runScene } from './scene-app';
 import { surface } from './surface';
 
 const destinations = [['inbox', 'Inbox', symbols.inbox], ['favorites', 'Favorites', symbols.heart], ['sent', 'Sent', symbols.send]] as const;
@@ -24,5 +26,6 @@ export const define = (visual?: Element): void | (() => void) => {
   // A figure's scene may hold one.
   if (visual?.querySelector('m-list')) void import('./list').then(scene => scene.define());
   if (visual?.querySelector('m-app-bar')) void import('./app-bar').then(scene => scene.define());
-  return glanceLists(visual);
+  const stops = [glanceLists(visual), runScene(visual, 'data-library', openAlbum)];
+  return () => stops.forEach(stop => stop?.());
 };

@@ -3,7 +3,7 @@ function placeOrder(app, signal) {
   const form = app.querySelector('form'), status = app.querySelector('[role="status"]'), when = status.textContent;
   const wrong = { name: 'Enter your name', email: 'Enter an email, such as ada@example.com', street: 'Enter a street and a number', postcode: 'Enter 5 digits', city: 'Enter a city' };
   // A button's text itself is changed: one whose text is replaced while it is pressed is not clicked.
-  const text = form.querySelector('[type="submit"]').firstChild;
+  const text = [...form.querySelector('[type="submit"]').childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.data.trim());
   form.addEventListener('invalid', ({ target: field }) => {
     field.setAttribute('supporting-text', wrong[field.getAttribute('name')]);
     field.setAttribute('error', '');

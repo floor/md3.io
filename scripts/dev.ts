@@ -4,7 +4,7 @@
 //                              restart the server
 //   src/client, src/shared,
 //   icons change             → build md3.io, then restart the server
-//   examples, styles         → build md3.io, then restart the server
+//   examples, styles, data   → build md3.io, then restart the server
 //   server.ts, src/server,
 //   docs                     → restart the server
 //
@@ -193,7 +193,8 @@ const schedule = (from: Step) => {
 const on = (path: string, step: Step) => watch(path, { recursive: true }, () => schedule(step));
 if (mtrlSources) on(resolve(mtrlRoot, 'src'), 'mtrl');
 if (localMaterial) on(resolve(localMaterial, 'dist'), 'site');
-for (const dir of ['src/client', 'src/shared', 'icons', 'styles']) on(resolve(root, dir), 'site');
+// data/scenes is code the site runs; data/overview is what the pages and their playgrounds are made of.
+for (const dir of ['src/client', 'src/shared', 'icons', 'styles', 'data/scenes', 'data/overview']) on(resolve(root, dir), 'site');
 on(resolve(root, 'src/server'), 'server');
 on(resolve(root, 'server.ts'), 'server');
 on(resolve(root, 'docs'), 'server');

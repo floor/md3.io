@@ -52,31 +52,72 @@
   },
   "glance": {
     "label": "glance",
-    "name": "welcome screen's button group",
+    "name": "call's controls",
     "background": "none",
     "content": {
-      "template": "welcome",
+      "template": "call",
       "kind": "standard",
       "variant": "tonal",
-      "size": "l",
-      "selection": "none",
-      "ariaLabel": "Get started",
+      "size": "m",
+      "selection": "multi",
+      "ariaLabel": "Your call",
       "buttons": [
         {
-          "value": "access",
-          "icon": "accessibilityNew",
-          "ariaLabel": "Accessibility"
+          "value": "mic",
+          "icon": "mic",
+          "ariaLabel": "Microphone",
+          "selected": true
         },
         {
-          "value": "start",
-          "text": "Get started"
+          "value": "camera",
+          "icon": "videocamOff",
+          "selectedIcon": "videocam",
+          "ariaLabel": "Camera",
+          "selected": true
         },
         {
-          "value": "language",
-          "icon": "language",
-          "ariaLabel": "Language"
+          "value": "hand",
+          "icon": "frontHand",
+          "ariaLabel": "Raise your hand"
         }
       ]
+    },
+    "stage": {
+      "devices": [
+        "phone",
+        "tablet"
+      ],
+      "device": "phone",
+      "height": 460,
+      "models": {
+        "tablet": "ipad-mini"
+      },
+      "cameras": {
+        "phone": {
+          "zoom": 0.7,
+          "margin": 20,
+          "at": [
+            0.5,
+            1
+          ],
+          "on": [
+            0.5,
+            0.93
+          ]
+        },
+        "tablet": {
+          "zoom": 0.7,
+          "margin": 40,
+          "at": [
+            0.5,
+            1
+          ],
+          "on": [
+            0.5,
+            0.93
+          ]
+        }
+      }
     }
   },
   "groups": [

@@ -11,6 +11,7 @@ import { cpus } from 'node:os';
 import { resolve } from 'node:path';
 import sharp from 'sharp';
 import { carouselPlaces, picsum } from '../src/shared/carousel-places';
+import { photoKeyOf } from '../src/shared/photo-urls';
 import { collectPhotoSlots, photoSlotKey, type PhotoSlot } from '../src/server/photo-inventory';
 import { TRACKS } from '../src/server/tooltip-screens';
 
@@ -46,7 +47,7 @@ const shortHash = (bytes: Buffer | Uint8Array): string =>
 
 async function encodeAndWrite(
   source: Buffer,
-  id: number,
+  id: number | string,
   width: number,
   height: number,
   density: 1 | 2,
@@ -116,7 +117,7 @@ async function main() {
     .map(async dist => ({ photos: resolve(dist, 'photos'), slots: await encodedPhotos(dist) })));
 
   // Load each unique source JPEG once and hash it.
-  const sourceCache = new Map<number, { buf: Buffer; hash: string }>();
+  const sourceCache = new Map<number | string, { buf: Buffer; hash: string }>();
   const uniqueIds = [...new Set(slots.map(slot => slot.id))];
   for (const id of uniqueIds) {
     const file = resolve(sourceDir, `${id}.jpg`);
@@ -174,7 +175,7 @@ async function main() {
   await writeFile(manifestPath, JSON.stringify({ version: ENCODER_VERSION, slots: sortedSlots }, null, 2));
 
   // Compact client maps bundled into catalog.js (the photos its scripts change to) and preview.js (playground iframe only).
-  const catalogKeys = [...carouselPlaces.map(({ id }) => picsum(id)), ...TRACKS.map(({ cover }) => cover)].map(url => url.split('/id/')[1]!);
+  const catalogKeys = [...carouselPlaces.map(({ id }) => picsum(id)), ...TRACKS.map(({ cover }) => cover)].map(url => photoKeyOf(url)!);
   // Without its entry, a photo changed to would stay the one before.
   const absent = catalogKeys.filter(key => !sortedSlots[key]);
   if (absent.length) throw new Error(`No photo built for ${absent.join(', ')}`);

@@ -85,6 +85,12 @@ import menu from '../../icons/menu.svg' with { type: 'text' };
 import mic from '../../icons/mic.svg' with { type: 'text' };
 import redo from '../../icons/redo.svg' with { type: 'text' };
 import restaurant from '../../icons/restaurant.svg' with { type: 'text' };
+import localBar from '../../icons/local_bar.svg' with { type: 'text' };
+import hotel from '../../icons/hotel.svg' with { type: 'text' };
+import accountBalance from '../../icons/account_balance.svg' with { type: 'text' };
+import church from '../../icons/church.svg' with { type: 'text' };
+import museum from '../../icons/museum.svg' with { type: 'text' };
+import park from '../../icons/park.svg' with { type: 'text' };
 import search from '../../icons/search.svg' with { type: 'text' };
 import send from '../../icons/send.svg' with { type: 'text' };
 import snooze from '../../icons/snooze.svg' with { type: 'text' };
@@ -172,6 +178,7 @@ import libraryMusic from '../../icons/library_music.svg' with { type: 'text' };
 import person from '../../icons/person.svg' with { type: 'text' };
 import pets from '../../icons/pets.svg' with { type: 'text' };
 import playCircle from '../../icons/play_circle.svg' with { type: 'text' };
+import pauseCircle from '../../icons/pause_circle.svg' with { type: 'text' };
 import loop from '../../icons/loop.svg' with { type: 'text' };
 import radio from '../../icons/radio.svg' with { type: 'text' };
 import shoppingCart from '../../icons/shopping_cart.svg' with { type: 'text' };
@@ -254,6 +261,12 @@ export const symbols = {
   // The chips playground's named sets (src/shared/content/chips.ts).
   addAPhoto: trim(addAPhoto),
   restaurant: trim(restaurant),
+  localBar: trim(localBar),
+  hotel: trim(hotel),
+  accountBalance: trim(accountBalance),
+  church: trim(church),
+  museum: trim(museum),
+  park: trim(park),
   // The toolbar playground's action sets (src/shared/content/toolbar.ts).
   archive: trim(archive),
   arrowBack: trim(arrowBack),
@@ -357,6 +370,7 @@ export const symbols = {
   person: trim(person),
   pets: trim(pets),
   playCircle: trim(playCircle),
+  pauseCircle: trim(pauseCircle),
   loop: trim(loop),
   refresh: trim(refresh),
   radio: trim(radio),
@@ -445,6 +459,12 @@ const files: Record<keyof typeof symbols, string> = {
   // The chips playground's named sets (src/shared/content/chips.ts).
   addAPhoto: 'add_a_photo',
   restaurant: 'restaurant',
+  localBar: 'local_bar',
+  hotel: 'hotel',
+  accountBalance: 'account_balance',
+  church: 'church',
+  museum: 'museum',
+  park: 'park',
   // The toolbar playground's action sets (src/shared/content/toolbar.ts).
   archive: 'archive',
   arrowBack: 'arrow_back',
@@ -546,6 +566,7 @@ const files: Record<keyof typeof symbols, string> = {
   person: 'person',
   pets: 'pets',
   playCircle: 'play_circle',
+  pauseCircle: 'pause_circle',
   loop: 'loop',
   refresh: 'refresh',
   radio: 'radio',

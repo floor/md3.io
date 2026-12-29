@@ -1,9 +1,10 @@
-// Draws data/rome-map.json, the center of Rome under the bottom sheet's restaurants (src/server/town-map.ts), from
+// Draws assets/playground/rome-map.svg, the center of Rome under the examples' places (src/server/town-map.ts), from
 // OpenStreetMap: © OpenStreetMap contributors, under the Open Database License (openstreetmap.org/copyright), which the
 // map credits. The site never asks OpenStreetMap for anything: run this by hand to draw the map again.
 //   bun scripts/rome-map.ts [an Overpass answer saved before]
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { romeMapSvg } from './rome-map-svg';
 
 type Point = [number, number];
 interface Way { type: string; tags?: Record<string, string>; geometry?: { lat: number; lon: number }[]; members?: { type: string; role: string; geometry?: { lat: number; lon: number }[] }[] }
@@ -119,12 +120,12 @@ for (const [name, list] of named) {
 }
 
 const map = {
-  credit: '© OpenStreetMap contributors', license: 'Open Database License, openstreetmap.org/copyright', width: WIDTH, height: HEIGHT, center: CENTER, metersPerUnit: METERS,
+  width: WIDTH, height: HEIGHT,
   water: path(shapes(tags => tags.natural === 'water', 400), true),
   parks: path(shapes(tags => /^(park|garden)$/.test(tags.leisure ?? '') || tags.landuse === 'grass', 160, 1.3), true),
   squares: path(ways.filter(way => way.tags?.highway === 'pedestrian' && way.tags.area === 'yes').map(lineOf).filter(isRing).map(ring => simplify(crop(ring.slice(0, -1)), 1)).filter(ring => ring.length > 2 && area(ring) > 60), true),
   major: path(drawn(major)), middle: path(drawn(middle)), minor: path(drawn(minor, 12)), walks: path(drawn(walks, 14)), names,
 };
-const file = process.env.ROME_MAP_OUT ?? resolve(import.meta.dir, '../data/rome-map.json');
-writeFileSync(file, `${JSON.stringify(map, null, 1)}\n`);
+const file = process.env.ROME_MAP_OUT ?? resolve(import.meta.dir, '../assets/playground/rome-map.svg');
+writeFileSync(file, romeMapSvg(map));
 console.log(Object.entries(map).map(([key, value]) => `${key} ${typeof value === 'string' ? value.length : Array.isArray(value) ? value.length : value}`).join('\n'));

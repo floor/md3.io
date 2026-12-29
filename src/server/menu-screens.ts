@@ -3,6 +3,7 @@
 // choice does is in src/client/catalog/menu-app.ts. Where a menu opens follows
 // https://m3.material.io/components/menus/guidelines (read 2026-12-26): below what opens it, or above it at the bottom of
 // the screen.
+import { clock, trackOf } from '../shared/albums';
 import { symbols } from '../shared/icons';
 import { m } from '../shared/markup';
 import { appBar, appScreen } from './app-screen';
@@ -18,18 +19,17 @@ const photoApp = (menu: string) => app('photo', appScreen({
 }), menu);
 
 // Newest first: the order they were added in.
-const SONGS = [['Paper boats', 'Mara Lind', '3:42'], ['North of here', 'The Harbour Lights', '5:08'], ['Slow train', 'Ada and Sam', '2:57'], ['Cinnamon', 'Priya Nair', '4:16'], ['Window seat', 'The Harbour Lights', '3:20'],
-  ['August again', 'Tom Berg', '4:51'], ['Little machine', 'Ines Moreau', '2:38'], ['Evening ferry', 'Mara Lind', '6:02'], ['Kites', 'Dana Kim', '3:33'], ['Blue enamel', 'Omar Said', '4:04']] as const;
+const SONGS = ([['Time in a Bottle', "You Don't Mess Around with Jim"], ['Light My Fire', 'Ananda Shankar'], ["She's a Rainbow", 'Their Satanic Majesties Request'], ['Sunday Morning', 'The Velvet Underground & Nico'], ['Wangaratta Wahine', 'Wangaratta Wahine'], ['Baron Samedi', 'Sheet Music'], ['Check My Machine', 'McCartney II'], ['The Magnificent Seven', 'Sandinista!'], ['Do You Feel It?', 'Scraps'], ['Rainbow Chaser', 'Songs of Love and Praise']] as const).map(([song, album]) => trackOf(song, album));
 /** A playlist, in the order its menu gives it. */
 const songsApp = (menu: string) => app('songs', appScreen({ top: appBar('Road trip', undefined, [['filterList', 'Sort', { 'data-opens': true }]]),
-  main: m('list', { 'aria-label': 'Songs', selection: 'none' }, SONGS.map(([title, artist, length]) => m('list-item', { value: title, headline: title, 'supporting-text': artist, 'trailing-text': length, 'leading-icon': symbols.musicNote })).join('')) }), menu);
+  main: m('list', { 'aria-label': 'Songs', selection: 'none' }, SONGS.map(({ title, artist, length, small }) => m('list-item', { value: title, headline: title, 'supporting-text': artist, 'trailing-text': clock(length), 'leading-image': small })).join('')) }), menu);
 
 /** A chat: the menu of its add button opens upwards, and sends what is chosen. */
 const chatApp = (menu: string) => app('chat', appScreen({ top: appBar('Ada Vale'),
   main: `<div class="property-chat" role="log" aria-label="Messages" data-log>${['We are at the pier already!', 'Where did you park?'].map(text => `<p class="property-chat__line">${text}</p>`).join('')}<p class="property-chat__line property-chat__line--mine">Two minutes away</p><p class="property-chat__line">Send me where you are, I will come and meet you</p></div>`,
   bottom: `<div class="property-chat__answer property-chat__answer--add">${m('icon-button', { icon: symbols.add, variant: 'tonal', 'aria-label': 'Add to the message', 'data-opens': true })}${m('text-field', { variant: 'outlined', label: 'Message', 'data-answer': true })}${m('icon-button', { icon: symbols.send, 'aria-label': 'Send', 'data-send': true })}</div>` }), menu,
 `<template data-sends="photo"><img src="https://picsum.photos/id/1051/440/280" alt="A wooden jetty on a misty lake" width="220" height="140"></template>`
-  + ([['place', 'explore', 'The old pier, gate 2'], ['file', 'article', 'Boat tickets']] as const).map(([value, icon, text]) => `<template data-sends="${value}"><span class="property-chat__sent">${symbols[icon]}${text}</span></template>`).join(''));
+  + ([['place', 'explore', 'The old pier, gate 2'], ['file', 'article', 'Boat tickets']] as const).map(([value, icon, text]) => `<template data-sends="${value}"><span class="property-chat__sent"><span class="property-symbol">${symbols[icon]}</span>${text}</span></template>`).join(''));
 
 const FILES: readonly (readonly [string, string, Icon])[] = [['Plan for the garden', 'Edited yesterday', 'article'], ['Lake photos', '31 photos', 'photoLibrary'], ['Rental contract', 'Edited in May', 'article'], ['Receipts', '48 files', 'folder'],
   ['Packing list', 'Edited last week', 'article'], ['Travel', '12 files', 'folder'], ['Birthday photos', '64 photos', 'photoLibrary'], ['Reading list', 'Edited on Monday', 'article'], ['Bike manual', 'Added in March', 'article'], ['Insurance', '6 files', 'folder']];

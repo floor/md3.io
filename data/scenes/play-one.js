@@ -2,7 +2,7 @@
 function playOne(app, signal) {
   let playing;
   const set = (button, on) => {
-    button.setAttribute('icon', on ? pauseIcon : playArrowIcon);
+    button.setAttribute('icon', on ? pauseCircleIcon : playCircleIcon);
     button.setAttribute('aria-label', `${on ? 'Pause' : 'Play'} ${button.dataset.play}`);
   };
   app.addEventListener('click', (event) => {

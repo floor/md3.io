@@ -175,6 +175,8 @@ export type StageConfig = {
   cameras?: Partial<Record<DeviceKind, Camera>>;
   /** The stage's height in CSS pixels. */
   height?: number;
+  /** What a desktop's address bar says: `md3.io` otherwise. */
+  address?: string;
   /** The content opens material's tooltips or menus, which the browser's top layer holds: the device is scaled with
    * `zoom`, which they read, not with a transform (cameraStyle). */
   overlays?: boolean;

@@ -6,11 +6,12 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { authoredHtml, parse, registration, startsOf, unescape, VOID, type Element, type Node, type ScenePage } from './authored-html';
 import { treeCodes } from './tree-code';
+import { factoryCode } from './factory-code';
 import { symbolFile, symbols } from '../shared/icons';
 import { detailsOf, hoursOf, PLACES, ratingOf } from '../shared/town-places';
 
 const ROOT = resolve(import.meta.dir, '../..');
-const SHEETS = ['component-pages', 'catalog'];
+const SHEETS = ['component-pages', 'catalog', 'scaffold-screens'];
 const isElement = (node: Node): node is Element => typeof node !== 'string';
 const attr = (element: Element, name: string) => element.attrs.find(([key]) => key === name)?.[1] ?? null;
 const all = (nodes: readonly Node[]): Element[] => nodes.filter(isElement).flatMap(element => [element, ...all(element.children)]);
@@ -70,7 +71,7 @@ function matching(selector: string, named: Named, whole = true): string | null {
   for (const [, name] of plain.matchAll(/\.([\w-]+)/g)) if (!named.classes.has(name!)) return null;
   for (const [, name] of plain.matchAll(/\[([\w-]+)/g)) if (!named.attributes.has(name!)) return null;
   for (const [, name] of plain.replace(/\[[^\]]*\]|::part\([^)]*\)|::?[\w-]+/g, '').matchAll(TAG)) if (!named.tags.has(name!)) return null;
-  if (/^[>+~]/.test(kept) || (whole && !/property-/.test(selector))) return null;
+  if (/^[>+~]/.test(kept) || (whole && !/property-|\.scaffold-/.test(selector))) return null;
   return kept;
 }
 
@@ -123,12 +124,14 @@ const authored = (nodes: readonly Node[]): Node[] => nodes.flatMap((node): Node[
 const SCRIPTS: readonly [hook: RegExp, file: string][] = [
   [/ data-wait-app="booking"/, 'book-table'], [/ data-wait-app="tables"/, 'refresh-tables'], [/ data-wait-app="recipes"/, 'load-recipes'], [/ data-wait-app="albums"/, 'open-albums'],
   [/ data-wait-app="photos"/, 'upload-photos'], [/ data-wait-app="maps"/, 'download-maps'], [/ data-wait-app="article"/, 'load-article'], [/ data-wait-app="episodes"/, 'download-episodes'],
-  [/ data-tracks=/, 'play-tracks'], [/ data-tip-app="photos"/, 'group-photos'], [/ data-tip-app="(?!photos)/, 'name-buttons'], [/ data-next\b/, 'next-message'],
+  [/ data-tracks=/, 'play-tracks'], [/ data-mail=/, 'open-message'], [/ data-tip-app="photos"/, 'group-photos'], [/ data-tip-app="(?!photos)/, 'name-buttons'], [/ data-next\b/, 'next-message'],
   [/ data-reply[ >](?![\s\S]* data-next\b)(?![\s\S]*tooltip)/, 'read-mail'], [/ data-note[ >]/, 'format-note'],
-  [/ data-picker-days\b/, 'set-alarm'], [/ data-picker-nights\b/, 'choose-dates'], [/ data-event-app\b/, 'plan-event'], [/ data-select-app="booking"/, 'book-dinner'], [/ data-select-app="print"/, 'preview-print'], [/ data-text-app="signup"/, 'create-account'], [/ data-text-app="checkout"/, 'place-order'],
-  [/ data-places\b/, 'show-place'], [/ data-play="/, 'play-one'], [/ data-chat-app\b/, 'open-chat'], [/ data-news-app\b/, 'open-updates'],
-  [/ data-fab-additions\b/, 'add-items'], [/ data-fab-editor\b/, 'write-items'], [/<m-extended-fab[\s\S]* data-fab-|data-fab-[\s\S]*<m-extended-fab/, 'shrink-button'],
-  [/ data-settings-app\b/, 'open-setting'], [/ data-tasks\b/, 'count-tasks'], [/ data-parent\b/, 'check-all'], [/ data-counted\b/, 'count-checked'], [/ data-edited\b/, 'edit-photo'], [/ data-opens-dialog\b/, 'open-dialog'], [/ data-delete-app\b/, 'delete-for-good'],
+  [/ data-picker-days\b/, 'set-alarm'], [/ data-picker-nights\b/, 'choose-dates'], [/ data-event-app\b/, 'plan-event'], [/ data-select-app="booking"/, 'book-dinner'], [/ data-eats-app\b/, 'filter-places'], [/ data-switch-app\b/, 'switch-settings'], [/ data-parent\b/, 'check-all'], [/ data-bowl-app\b/, 'add-up'],
+  [/ data-delivery-app\b/, 'choose-delivery'], [/ data-recipe-app\b/, 'scale-recipe'], [/ data-display-app\b/, 'tune-display'], [/ data-request-app\b/, 'answer-request'],
+  [/ data-call-app\b/, 'join-call'], [/ data-invite-app\b/, 'answer-invite'], [/ data-grow-app\b/, 'grow-card'], [/ data-compose-app\b/, 'compose-message'], [/ data-notes-app\b/, 'write-note'], [/ data-library-app\b/, 'add-to-library'], [/ data-travel-app\b/, 'find-places'], [/ data-select-app="print"/, 'preview-print'], [/ data-text-app="signup"/, 'create-account'], [/ data-text-app="checkout"/, 'place-order'],
+  [/ data-places\b/, 'show-place'], [/ data-library=/, 'open-album'], [/ data-play="/, 'play-one'], [/ data-chat-app\b/, 'open-chat'], [/ data-news-app\b/, 'open-updates'],
+  [/ data-fab-additions\b/, 'add-items'], [/<m-extended-fab[\s\S]* data-fab-|data-fab-[\s\S]*<m-extended-fab/, 'shrink-button'],
+  [/ data-settings-app\b/, 'open-setting'], [/ data-tasks\b/, 'count-tasks'], [/ data-counted\b/, 'count-checked'], [/ data-edited\b/, 'edit-photo'], [/ data-opens-dialog\b/, 'open-dialog'], [/ data-delete-app\b/, 'delete-for-good'],
   [/ data-menu-app="photo"/, 'edit-in-menu'], [/ data-menu-app="songs"/, 'sort-songs'], [/ data-menu-app="chat"/, 'send-from-menu'], [/ data-menu-app="files"/, 'file-options'],
   [/ data-catalog-open=/, 'open-sheet'], [/ data-stays-filters\b/, 'filter-stays'], [/ data-photo-info\b/, 'caption-photo'], [/ data-mail-settings\b/, 'settle-mail'],
   [/ data-sheet-actions\b/, 'sheet-actions'], [/ data-sheet-people\b/, 'share-photo'], [/ data-map-filters\b/, 'pick-places'],
@@ -137,7 +140,7 @@ const SCRIPTS: readonly [hook: RegExp, file: string][] = [
   [/ data-search-none\b/, 'search-recipes'], [/ data-search-adaptive\b/, 'fit-search'], [/ data-search-opened\b/, 'open-search'], [/ data-start-scroll\b/, 'start-scrolled'], [/ data-show-all\b/, 'show-all'],
 ];
 const files = new Map<string, string>();
-const fileOf = (name: string) => files.get(name) ?? files.set(name, readFileSync(resolve(ROOT, `data/scenes/${name}.js`), 'utf8').trim()).get(name)!;
+const fileOf = (name: string) => files.get(name) ?? files.set(name, readFileSync(resolve(ROOT, `data/scenes/${name}.js`), 'utf8').trim().replace(/^export /gm, '')).get(name)!;
 /** The map's restaurants, as its script has them. */
 const placeList = () => `[\n${PLACES.map(place => `    ${JSON.stringify({ name: place.name, rating: ratingOf(place), hours: hoursOf(place), about: place.about, photos: place.photos.map(([id, alt]) => [`https://picsum.photos/id/${id}/320/240`, alt]), details: detailsOf(place).map(([headline, text]) => [headline, text]) })},`).join('\n')}\n  ]`;
 /** A script's icons (`pauseIcon`), by the constant it names them with. */
@@ -186,6 +189,8 @@ export function sceneCodes({ markup, html, vanilla, scrollTarget, draw }: Scene)
     place.attrs = place.attrs.filter(([name, value]) => siteOnly(name) || (value ?? '').includes('&lt;svg') || own.attrs.some(([key]) => key === name) || byScript(name) || ['anchor', 'for'].includes(name));
     for (const [name, value] of own.attrs) if (!siteOnly(name)) set(place, name, value);
   }
+  // A menu its script opens from each row has no opener to name.
+  for (const menu of elements.filter(element => element.tag === 'm-menu')) if (!elements.some(element => attr(element, 'id') === attr(menu, 'anchor'))) menu.attrs = menu.attrs.filter(([name]) => name !== 'anchor');
   const names = SCRIPTS.filter(([hook]) => hook.test(markup)).map(([, file]) => file);
   const script = names.map(fileOf).join('\n\n').replace('$PLACES', places.size && names.includes('pick-places') ? placeList() : '[]');
   // The classes and the hooks the script writes or looks for.
@@ -220,16 +225,18 @@ export function sceneCodes({ markup, html, vanilla, scrollTarget, draw }: Scene)
   const icons = [...new Set([...script.matchAll(/\b(\w+Icon)\b/g)].map(match => match[1]!))].map(name => ICONS.get(name)).filter(svg => svg !== undefined);
   const page: ScenePage = { css: `body { margin: 0; }\n${/ hidden[ >=]/.test(tree) || /\bhidden\b/.test(script) ? '[hidden] { display: none !important; }\n' : ''}${css}`, script, calls: startsOf(script), icons };
   return { ...treeCodes(tree, { page }), // Written out by hand around the factories, it is whole already.
-    vanilla: vanilla.includes('createScaffold(') ? withStyles(vanilla) : sceneVanilla(nodes, tree, ours, places, vanilla, page), html: authoredHtml(tree, '', page) };
+    vanilla: vanilla.includes('createScaffold(') ? withStyles(vanilla) : factoryCode({ nodes, css: page.css, scripts: names, data: { $PLACES: placeList() }, iconOf: name => ICONS.get(name) }) ?? sceneVanilla(nodes, tree, ours, places, vanilla, page), html: authoredHtml(tree, '', page) };
 }
 
-/** Where the scene has each of the component's own elements: by what they say, else in order. */
+/** Where the scene has each of the component's own elements: by what they say and their options, else in order. */
 function placesOf(ours: readonly Element[], inScene: readonly Element[]): Map<Element, number> {
   const places = new Map<Element, number>();
   const says = (element: Element) => attr(element, 'aria-label') ?? element.children.filter((child): child is string => typeof child === 'string').join('').trim();
   for (const [index, one] of ours.entries()) {
     const free = inScene.filter(element => element.tag === one.tag && !places.has(element));
-    const place = free.find(element => says(element) === says(one)) ?? free[0];
+    const named = free.filter(element => says(element) === says(one));
+    // Of several that say the same, or nothing, the one written with the same options.
+    const place = named.find(element => one.attrs.every(([name, value]) => attr(element, name) === value)) ?? named[0] ?? free[0];
     if (place) places.set(place, index);
   }
   return places;
@@ -238,10 +245,11 @@ function placesOf(ours: readonly Element[], inScene: readonly Element[]): Map<El
 /** The factories' own styles, which code written for one component leaves to its app. */
 const withStyles = (code: string) => code.replace(/^import 'material\/styles\//m, "import 'material/styles';\n$&");
 
-// What a factory calls the choice of one of its parts: tabs change, a bar, a rail or a drawer selects.
-const choice = (code: string, name: string): [string, string][] => {
+// What a factory calls the choice of one of its parts: tabs change, a bar, a rail or a drawer selects; a segmented button
+// gives a list, of one here.
+const choice = (code: string, name: string): [string, string, string?][] => {
   const made = new RegExp(`\\bconst ${name} = create(\\w+)\\(`).exec(code)?.[1] ?? '';
-  return made === 'Tabs' ? [[name, 'change']] : /^(NavigationBar|NavigationRail|(Navigation)?Drawer)$/.test(made) ? [[name, 'select']] : [];
+  return made === 'Tabs' ? [[name, 'change']] : made === 'SegmentedButton' ? [[name, 'change', '{ value: [value] }']] : /^(NavigationBar|NavigationRail|(Navigation)?Drawer)$/.test(made) ? [[name, 'select']] : [];
 };
 
 /** Vanilla: the scene from its markup, with the page's own component from its factory, put in its place. */
@@ -286,7 +294,7 @@ function sceneVanilla(nodes: readonly Node[], tree: string, ours: readonly Eleme
     + (rules ? `\ndocument.head.append(html(\`\n  <style>\n${indent(literal(rules), '    ')}\n  </style>\n\`));\n` : '')
     + `\ndocument.body.append(${name});\n`
     // A factory's choice goes to its own listeners: the app's script hears it as it hears an element's change.
-    + (factories && /app\.addEventListener\('change'/.test(script) ? `\n// The app hears a choice as it hears an element's change.\n${makes.flatMap(make => choice(generated, make)).map(([make, event]) => `${make}.on('${event}', ({ value }) => ${make}.element.dispatchEvent(new CustomEvent('change', { detail: { value }, bubbles: true })));\n`).join('')}` : '')
+    + (factories && /app\.addEventListener\('change'/.test(script) ? `\n// The app hears a choice as it hears an element's change.\n${makes.flatMap(make => choice(generated, make)).map(([make, event, chosen = '{ value }']) => `${make}.on('${event}', (${chosen}) => ${make}.element.dispatchEvent(new CustomEvent('change', { detail: { value }, bubbles: true })));\n`).join('')}` : '')
     + (script ? `\n${script}\n\n${calls.map(call => `${call}(${name});\n`).join('')}` : '');
 }
 
@@ -296,6 +304,6 @@ function authoredParts(tree: string, extra: readonly string[]): { markup: string
   const lines = script.replace(/\n<\/script>\n?$/, '').split('\n').map(line => line.replace(/^ {2}/, ''));
   const imports = lines.filter(line => line.includes('?raw') || /^const \w+ = "/.test(line)).join('\n');
   const root = /^const (\w+) = document\.querySelector/m.exec(lines.join('\n'))?.[1];
-  const icons = lines.filter(line => line.includes('.setAttribute(')).map(line => root ? line.replace(new RegExp(`\\b${root}\\.querySelector`), '$$ROOT.querySelector') : line).join('\n');
+  const icons = lines.filter(line => line.includes('.setAttribute(') || line.includes('.innerHTML = ')).map(line => root ? line.replace(new RegExp(`\\b${root}\\.querySelector`), '$$ROOT.querySelector') : line).join('\n');
   return { markup: markup.trimEnd(), imports, icons: icons && `${icons}\n` };
 }

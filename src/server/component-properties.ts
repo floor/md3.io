@@ -4,6 +4,7 @@
 // the catalog script upgrades as it scrolls into view (src/client/catalog.ts), as the
 // overview cards and the component heroes are. The sentences follow the component's API
 // table (docs/components/<slug>.md).
+import { clock, trackOf } from '../shared/albums';
 import { createHash } from 'node:crypto';
 import { renderScaffold } from 'material/components/scaffold/server';
 import { symbolFile, symbols } from '../shared/icons';
@@ -31,8 +32,12 @@ import { alarmApp, alarmsApp } from './alarm-screens';
 import { deleteApp } from './dialog-screens';
 import { PICKER_APPS, eventApp } from './picker-screens';
 import { SELECT_APPS } from './select-screens';
+import { eatsApp } from './chip-screens';
+import { albumsApp, callApp, inviteApp, listenApp, requestApp } from './action-screens';
+import { deliveryApp, displayApp, recipeApp, bowlApp, switchesApp } from './control-screens';
 import { TEXT_APPS } from './text-screens';
-import { appBar as smallBar, appScreen } from './app-screen';
+import { appBar as smallBar, appScreen, inSlot } from './app-screen';
+import { albumPage, placeContent, type Place } from './place-screens';
 import { MODELS, modelFor } from '../shared/device-stage';
 import { newsApp } from './badge-screens';
 import { badgedApp, type Chat } from './chat-screens';
@@ -41,7 +46,8 @@ import { listRows, type ListRow, type ListSpec } from './list-rows';
 import { phoneSettings } from './settings-screens';
 import { authoredHtml } from './authored-html';
 import { isScene, sceneCodes } from './scene-code';
-import { albumApp, composeApp, filesApp, notesApp, notesMenuApp, tripApp } from './fab-screens';
+import { albumApp, composeApp, filesApp, libraryApp, notesApp, tripApp } from './fab-screens';
+import { travelApp } from './travel-screens';
 import { messageApp, noteApp } from './message-screens';
 import { PHOTO_TOOLBAR, SNACKBAR_APPS } from './snackbar-screens';
 import { MENU_APPS } from './menu-screens';
@@ -131,18 +137,11 @@ const appBar = (type: string) => screen(m('app-bar', { type, headline: 'My libra
 // The top of a phone: an app bar over a list that scrolls under it. With `scrollTarget` the bar follows
 // that list (its scrolled state, and a medium or large bar compresses), as the app bar's document says.
 // A music library: each song with its album's cover.
-const covers = { 'Mirror lake': 1015, Glasshouse: 1060, 'Northern line': 1016, 'Open water': 1011, 'Slow tide': 1043, 'Paper streets': 1059, 'Winter garden': 1036, 'Field notes': 1039, 'Low light': 1018 } as const;
-const library: readonly [song: string, artist: string, album: keyof typeof covers, length: string][] = [
-  ['Honeydew', 'Waterhouse', 'Mirror lake', '3:25'], ['Paper boats', 'The Lindens', 'Glasshouse', '3:58'], ['Slow river', 'Ada Vale', 'Open water', '5:01'], ['Small hours', 'Waterhouse', 'Mirror lake', '3:39'],
-  ['Northbound', 'Ada Vale', 'Northern line', '3:46'], ['Glass garden', 'Marlow', 'Slow tide', '4:33'], ['First train', 'The Lindens', 'Paper streets', '2:58'], ['Lanterns', 'Waterhouse', 'Winter garden', '4:05'],
-  ['Half awake', 'Ada Vale', 'Field notes', '3:17'], ['Long way down', 'Marlow', 'Low light', '5:22'], ['Small maps', 'Waterhouse', 'Mirror lake', '3:52'], ['Harbour lights', 'The Lindens', 'Glasshouse', '4:44'],
-  ['Winter coat', 'Ada Vale', 'Northern line', '3:09'], ['Salt air', 'Marlow', 'Slow tide', '3:31'], ['Open window', 'The Lindens', 'Paper streets', '4:12'], ['Late bloom', 'Waterhouse', 'Winter garden', '3:48'],
-  ['High tide', 'Ada Vale', 'Open water', '4:20'], ['Quiet engine', 'Marlow', 'Low light', '3:55'], ['Greenhouse', 'The Lindens', 'Glasshouse', '3:12'], ['Letters home', 'Ada Vale', 'Field notes', '4:01'],
-];
+const library = ([['Imagine', 'Imagine'], ['Caboclo', 'Arthur Verocai'], ['Day by Day', "Mensah's African Rhythms"], ['Andromeda', 'Origin of Forms'], ['Rosinha', 'É Proibido Fumar'], ['Sahara', 'Indo Arabic Variations'], ['Helpless', 'Déjà Vu'], ['Grilos', 'Sonhos e Memórias'], ['The Waiter', 'Chinese Banquet'], ['Call Me', 'Goodnight Vienna'], ['Na Boca do Sol', 'Arthur Verocai'], ['Señorita', "Mensah's African Rhythms"], ['Jealous Guy', 'Imagine'], ['Lahore', 'Indo Arabic Variations'], ['Gurami', 'Origin of Forms'], ['O Calhambeque', 'É Proibido Fumar'], ['Carry On', 'Déjà Vu'], ['Sunglasses', 'Chinese Banquet'], ['Meu Mar', 'Sonhos e Memórias'], ['No No Song', 'Goodnight Vienna']] as const).map(([song, album]) => trackOf(song, album));
 /** The apps under a phone's app bar: its title, its buttons, and what scrolls under it. */
 const barApps = {
   library: { title: 'My library', leading: ['menu', 'Open navigation'], actions: [['search', 'Search'], ['moreVert', 'More options']],
-    content: () => m('list', { 'aria-label': 'My library', variant: 'segmented', tone: 'surface-container' }, library.map(([song, artist, album, length], index) => m('list-item', { headline: song, selected: index === 1, 'supporting-text': `${artist} · ${album}`, 'leading-image': `https://picsum.photos/id/${covers[album]}/112/112`, 'trailing-text': length })).join('')) },
+    content: () => m('list', { 'aria-label': 'My library', variant: 'segmented', tone: 'surface-container' }, library.map(({ title, artist, album, length, small }, index) => m('list-item', { headline: title, selected: index === 1, 'supporting-text': `${artist} · ${album}`, 'leading-image': small, 'trailing-text': clock(length) })).join('')) },
   article: { title: 'A week on the lake', leading: ['arrowBack', 'Back'], actions: [['bookmark', 'Save the article'], ['share', 'Share']],
     content: () => `<article class="property-article">${m('carousel', { variant: 'hero', 'item-width': 480, style: 'width: 427px; max-width: 100%', 'aria-label': 'Photos of the lake' },
       ([[1011, 'A canoe on the lake'], [873, 'The lake between its mountains'], [594, 'The boathouse at night'], [1015, 'The view from the ridge']] as const).map(([id, alt]) => m('carousel-item', { src: `https://picsum.photos/id/${id}/800/600`, alt })).join(''))}`
@@ -313,7 +312,7 @@ function carouselScreen(slug: string, settings: Record<string, unknown>, below: 
 }
 /** A screen's bar: its leading button, then its actions. */
 type ScreenBar = readonly [readonly [keyof typeof symbols, string], (readonly (readonly [keyof typeof symbols, string])[])?];
-const exploreBar: ScreenBar = [['menu', 'Open navigation'], [['search', 'Search']]], usageBar: ScreenBar = [['arrowBack', 'Back']], downloadsBar: ScreenBar = [['arrowBack', 'Library'], [['search', 'Search']]];
+const exploreBar: ScreenBar = [['menu', 'Open navigation'], [['search', 'Search']]], downloadsBar: ScreenBar = [['arrowBack', 'Library'], [['search', 'Search']]];
 /** The end of a screen's code: what it made, in the page of a scaffold, under its app bar if it has one. */
 const scaffoldCode = (title: string | undefined, [leading, actions = []]: ScreenBar, parts: string[]) => `${title ? `
 const bar = createAppBar({ title: ${quoted(title)}, scrollable: false });
@@ -441,6 +440,12 @@ const sheetElement = (slug: string, options: Record<string, unknown>, content: s
   const open = /^<m-[^>]*>/.exec(elementOf(slug, { ...options, content: '<p></p>' }).markup)![0];
   return `${open.slice(0, -1)} data-playground-surface="attribute">${content}</m-${slug}>`;
 };
+type AppItems = ReturnType<typeof elementsOf>;
+const written = (app: (elements: readonly string[]) => string) => (items: AppItems) => app(items.map(item => item.markup));
+const GLANCE_APPS = {
+  switches: written(switchesApp), bowl: bowlApp, delivery: written(deliveryApp), recipe: written(recipeApp), display: written(displayApp),
+  request: written(requestApp), listen: written(listenApp), invite: (items: AppItems) => inviteApp(items[0]!.markup), albums: albumsApp,
+};
 /** A template: what it shows, from its settings and the value's options, which the code is written from too. */
 const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>, options: Record<string, unknown>) => Made> = {
   // The component as it is, its options the settings: one, or several in a row.
@@ -555,135 +560,30 @@ showAll.on('click', () => {
   // An order's summary: what it adds up to, under a line.
   'order-summary': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-card property-card--form" data-playground-set>${m('card', { variant: 'outlined', headline: 'Order 2041', subhead: 'Arrives tomorrow' },
     `<div class="property-summary">${summaryRows([['Guji, whole beans', '€28'], ['Paper filters', '€6']])}${items[0]!.markup}${summaryRows([['Delivery', '€9']])}${items[1]!.markup}${summaryRows([['Total', '€43']])}</div>`)}</div>` }; },
-  // A phone's settings in two groups: insets within each, a full line between them.
-  'divided-settings': (slug, settings) => { const items = elementsOf(slug, settings), [inset, full] = items.map(item => item.markup); return { items, markup: `<div class="property-scene property-scene--divided" data-playground-set>${dividedRow('Wi-Fi', 'Home network', 'wifi')}${inset}${dividedRow('Bluetooth', 'Off', 'bluetooth')}${full}${dividedRow('Bedtime mode', 'From 22:00', 'bedtime')}</div>` }; },
-  // An app's destinations and their lists, the current one shown (src/client/catalog/glance.ts): a bar under them, a
-  // rail or a drawer beside them, tabs over them.
+  // An app's destinations and what each shows (place-screens.ts), the current one shown (src/client/catalog/glance.ts): a
+  // bar under them, a rail or a drawer beside them, tabs over them.
   places: (slug, settings) => {
-    const { lists, frame, title, ...options } = settings as { lists: Record<string, string[][]>; frame: 'bar' | 'side' | 'tabs'; title?: string };
+    const { lists, frame, title, inStage: __, ...options } = settings as { lists: Record<string, Place>; frame: 'bar' | 'side' | 'tabs'; title?: string; inStage?: boolean; items?: { id?: string; label?: string }[]; tabs?: { value: string; text: string }[] };
     const { markup, config } = elementOf(slug, options);
-    const shown = Object.entries(lists).map(([place, rows], at) => m('list', { 'aria-label': place, selection: 'none', 'data-for': place, ...(at ? { hidden: true } : {}) },
-      rows.map(([headline, supporting, trailing]) => m('list-item', { headline: headline!, 'supporting-text': supporting!, ...(trailing ? { 'trailing-text': trailing } : {}) })).join(''))).join('');
-    const content = `<div class="property-app__lists">${shown}</div>`;
+    const names = Object.fromEntries([...(options.items ?? []).map(({ id, label }) => [id, label]), ...(options.tabs ?? []).map(({ value, text }) => [value, text])]);
+    const shown = Object.entries(lists).map(([name, place], at) => placeContent(name, names[name] ?? name, place, at > 0)).join('');
     // Material's scaffold holds the screen (the owner, 2026-11-30: for small pieces of UI too), drawn on the server: a bar
-    // at its bottom, and in a device stage a rail or a drawer along its leading side, or tabs under its app bar.
-    const slot = frame === 'bar' ? 'bottom' : !settings.inStage ? undefined : frame === 'side' ? 'leading' : 'top';
-    const bar = (name?: string) => m('app-bar', { ...(name ? { slot: name } : {}), headline: title!, 'no-scroll': true }, m('icon-button', { slot: 'leading', icon: symbols.arrowBack, 'aria-label': 'Back' }));
-    if (slot) return { config, markup: `<div class="property-app property-app--scaffold" data-places>${renderScaffold({ layout: 'single-pane' }, `${frame === 'tabs' ? bar(slot) : ''}<div slot="main">${shown}</div>${markup.replace(`<m-${slug}`, `<m-${slug} slot="${slot}"`)}`, scaffoldStyles)}</div>` };
-    return { config, markup: `<div class="property-app property-app--${frame}" data-places>${frame === 'side' ? markup + content : bar() + markup + content}</div>` };
+    // at its bottom, a rail or a drawer along its leading side, or tabs under its app bar.
+    const album = albumPage(Object.values(lists));
+    const top = title ? smallBar(title, frame === 'tabs' ? ['arrowBack', 'Back'] : undefined, [['search', 'Search']]) : '';
+    return { config, markup: `<div class="property-app property-app--scaffold" data-places${album.data}>${appScreen({ top: frame === 'tabs' ? top + inSlot('top', markup) : top, main: shown, ...(frame === 'bar' ? { bottom: markup } : frame === 'side' ? { leading: markup } : {}) })}${album.page}</div>` };
   },
   // A music app's downloads, as M3's segmented button figure: a title, the choice of what to show, and the list.
-  // A phone's data usage, overall or today (as M3's figure): the amount used and its share of the limit, then the
-  // apps that used it; choosing Overall or Daily shows that period's (src/client/catalog/glance.ts).
-  'data-usage': (slug, settings) => {
-    type Period = { used: string; unit: string; of: string; value: number; apps: string[][] };
-    const { title, periods, ...options } = settings as { title: string; periods: Record<string, Period>; segments: { value: string; text?: string; selected?: boolean }[]; ariaLabel?: string };
-    const { markup, config } = elementOf(slug, options);
-    const selected = options.segments.find(segment => segment.selected)?.value;
-    const icon = (name: string) => symbols[name as keyof typeof symbols];
-    const shown = Object.entries(periods).map(([period, { used, unit, of, value, apps }]) => `<div class="property-usage" data-for="${period}"${period === selected ? '' : ' hidden'}>`
-      + `<p class="property-usage__amount"><strong>${escape(used)}</strong> ${escape(unit)}<span>${escape(of)}</span></p>`
-      + m('progress', { value, 'aria-label': `${used} ${unit} ${of}` })
-      + m('list', { variant: 'segmented', tone: 'surface-container', selection: 'none', 'aria-label': `Apps, ${period}` },
-        apps.map(([name, amount, symbol]) => m('list-item', { headline: name!, 'leading-icon': icon(symbol!), 'trailing-text': amount! })).join(''))
-      + '</div>').join('');
-    const q = (text: string) => `'${text.replace(/'/g, "\\'")}'`;
-    const vanilla = nameIcons(`import { createSegmentedButton } from 'material/components/segmented-button';
-import { createAppBar, createIconButton, createList, createProgress } from 'material';
-import createScaffold from 'material/components/scaffold';
-
-const period = createSegmentedButton({
-  ariaLabel: ${q(String(options.ariaLabel ?? title))},
-  segments: [
-${options.segments.map(segment => `    { value: ${q(segment.value)}, text: ${q(segment.text ?? segment.value)}${segment.selected ? ', selected: true' : ''} },`).join('\n')}
-  ],
-});
-
-// Each period: the amount used, its share of the limit, and the apps that used it.
-const usage = {
-${Object.entries(periods).map(([period, { used, unit, of, value, apps }]) => `  ${period}: {\n    used: ${q(`${used} ${unit}`)}, of: ${q(of)}, value: ${value},\n    apps: [\n${apps.map(([name, amount]) => `      { headline: ${q(name!)}, trailingText: ${q(amount!)} },`).join('\n')}\n    ],\n  },`).join('\n')}
-};
-const panels = Object.fromEntries(Object.entries(usage).map(([key, { used, of, value, apps }]) => {
-  const panel = document.createElement('div');
-  const amount = document.createElement('p');
-  amount.textContent = \`\${used} \${of}\`;
-  const share = createProgress({ value, ariaLabel: \`\${used} \${of}\` });
-  const list = createList({
-    variant: 'segmented',
-    tone: 'surface-container',
-    ariaLabel: \`Apps, \${key}\`,
-    items: apps.map(({ trailingText, ...app }) => ({ ...app, trailing: { type: 'text', content: trailingText } })),
-  });
-  panel.append(amount, share.element, list.element);
-  return [key, panel];
-}));
-
-// The chosen period shows; the other waits hidden.
-const show = key => { for (const [name, panel] of Object.entries(panels)) panel.hidden = name !== key; };
-period.on('change', ({ value }) => show(value[0]));
-show(${q(selected ?? Object.keys(periods)[0]!)});
-${scaffoldCode(title, usageBar, ['period.element', '...Object.values(panels)'])}`);
-    return { config, vanilla, markup: `<div class="property-app property-app--scaffold" data-places>${appScreen({ top: smallBar(title, ...usageBar), main: `<div class="property-choice">${markup}${shown}</div>` })}</div>` };
-  },
+  // The travel app on its map (travel-screens.ts).
+  travel: (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: travelApp(markup) }; },
   downloads: (slug, settings) => {
     // One material list per segment, the selected one shown; choosing another shows its own (src/client/catalog/glance.ts).
     const { title, lists, ...options } = settings as { title: string; lists: Record<string, string[][]>; segments: { value: string; text?: string; selected?: boolean }[]; ariaLabel?: string };
     const { markup, config } = elementOf(slug, options);
     const selected = options.segments.find(segment => segment.selected)?.value;
     const shown = Object.entries(lists).map(([kind, rows]) => m('list', { variant: 'segmented', tone: 'surface-container', selection: 'none', 'aria-label': kind, 'data-for': kind, ...(kind === selected ? {} : { hidden: true }) },
-      rows.map(([headline, supporting, image]) => m('list-item', { headline: headline!, 'supporting-text': supporting!, 'leading-image': image! }, m('icon-button', { slot: 'trailing', icon: symbols.playArrow, 'aria-label': `Play ${headline}`, 'data-play': headline }))).join(''))).join('');
-    // Its code is the whole screen: the title, the segmented button, a list per choice and the switch between them.
-    const q = (text: string) => `'${text.replace(/'/g, "\\'")}'`;
-    const vanilla = nameIcons(`import { createSegmentedButton } from 'material/components/segmented-button';
-import { createAppBar, createIconButton, createList } from 'material';
-import createScaffold from 'material/components/scaffold';
-
-const choice = createSegmentedButton({
-  ariaLabel: ${q(String(options.ariaLabel ?? title))},
-  segments: [
-${options.segments.map(segment => `    { value: ${q(segment.value)}, text: ${q(segment.text ?? segment.value)}${segment.selected ? ', selected: true' : ''} },`).join('\n')}
-  ],
-});
-
-const downloads = {
-${Object.entries(lists).map(([kind, rows]) => `  ${kind}: [\n${rows.map(([headline, supporting, image]) => `    { headline: ${q(headline!)}, supportingText: ${q(supporting!)}, cover: ${q(image!)} },`).join('\n')}\n  ],`).join('\n')}
-};
-
-// One segmented list per choice, its covers leading and a play button trailing; one plays at a time.
-const cover = src => Object.assign(document.createElement('img'), { src, alt: '' });
-const play = { icon: '${symbols.playArrow}', verb: 'Play' }, pause = { icon: '${symbols.pause}', verb: 'Pause' };
-let playing;
-const playButton = name => {
-  const button = createIconButton({ icon: play.icon, ariaLabel: \`Play \${name}\` });
-  const set = on => {
-    const { icon, verb } = on ? pause : play;
-    button.setIcon(icon).setAriaLabel(\`\${verb} \${name}\`);
-  };
-  button.on('click', () => {
-    const same = playing === set;
-    playing?.(false);
-    playing = same ? undefined : set;
-    playing?.(true);
-  });
-  return button.element;
-};
-const lists = Object.fromEntries(Object.entries(downloads).map(([kind, rows]) => [kind, createList({
-  variant: 'segmented',
-  tone: 'surface-container',
-  ariaLabel: kind,
-  items: rows.map(({ cover: src, ...row }) => ({
-    ...row,
-    leading: { type: 'image', content: cover(src) },
-    trailing: { type: 'control', content: playButton(row.headline) },
-  })),
-})]));
-
-// The chosen list shows; the others wait hidden.
-const show = kind => { for (const [key, list] of Object.entries(lists)) list.element.hidden = key !== kind; };
-choice.on('change', ({ value }) => show(value[0]));
-show(${q(selected ?? Object.keys(lists)[0]!)});
-${scaffoldCode(title, downloadsBar, ['choice.element', '...Object.values(lists).map(list => list.element)'])}`);
-    return { config, vanilla, markup: `<div class="property-app property-app--scaffold" data-places>${appScreen({ top: smallBar(title, ...downloadsBar), main: `<div class="property-choice">${markup}${shown}</div>` })}</div>` };
+      rows.map(([headline, supporting, image]) => m('list-item', { headline: headline!, 'supporting-text': supporting!, 'leading-image': image! }, m('icon-button', { slot: 'trailing', icon: symbols.playCircle, 'aria-label': `Play ${headline}`, 'data-play': headline }))).join(''))).join('');
+    return { config, markup: `<div class="property-app property-app--scaffold property-app--covers" data-places>${appScreen({ top: smallBar(title, ...downloadsBar), main: `<div class="property-choice">${markup}${shown}</div>` })}</div>` };
   },
   // The component in a plain window of a size of its own (`screen`).
   'in-screen': (slug, settings) => { const { markup, config } = elementOf(slug, { ...settings, screen: undefined }); return { config, markup: screen(markup, String(settings.screen)) }; },
@@ -778,8 +678,6 @@ ${scaffoldCode(title, downloadsBar, ['choice.element', '...Object.values(lists).
   // What to pack: a list to tick.
   'packing-card': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-card property-card--form" data-playground-set data-count="packed">${m('card', { variant: 'elevated', headline: 'Weekend at the lake', subhead: 'What to pack' },
     `<div class="property-checks">${items.map(item => item.markup).join('')}</div><p class="property-card__label" data-counted>${items.filter(item => item.config.checked).length} of ${items.length} packed</p>`)}</div>` }; },
-  // A pizza's toppings under a parent that stands for them (src/client/catalog/checkbox.ts).
-  toppings: (slug, settings) => { const items = elementsOf(slug, settings), [parent, ...children] = items.map(item => item.markup); return { items, markup: `<div class="property-scene property-scene--checks" data-playground-set><h3>Toppings</h3><p>Choose any, for a large pizza.</p><div class="property-checks">${parent!.replace('<m-checkbox', '<m-checkbox data-parent')}<div class="property-checks__group">${children.map(child => child.replace('<m-checkbox', '<m-checkbox data-child')).join('')}</div></div></div>` }; },
   // A form or a settings panel under its title; in a card when it names a photo.
   panel: (slug, settings) => { const items = elementsOf(slug, settings), body = items.map(item => item.markup).join(''), action = settings.action ? `<div class="property-scene__actions">${m('button', { variant: 'filled' }, String(settings.action))}</div>` : '';
     return { items, markup: settings.photo
@@ -787,8 +685,15 @@ ${scaffoldCode(title, downloadsBar, ['choice.element', '...Object.values(lists).
       : `<div class="property-scene property-scene--settings" data-playground-set><h3>${escape(String(settings.scene))}</h3>${body}${action}</div>` }; },
   // A message, its people as chips, and quick replies.
   message: (slug, settings) => { const [to, replies] = elementsOf(slug, settings); return { items: [to!, replies!], markup: `<div class="property-card property-card--form" data-playground-set>${m('card', { variant: 'elevated', headline: 'Saturday at the lake' }, `<p class="property-card__label">To</p>${to!.markup}<p class="property-message">Shall we leave at nine? I can drive, and bring the kayak.</p>${replies!.markup}`)}</div>` }; },
-  // Restaurants nearby: filters, the list, what to do next.
-  restaurants: (slug, settings) => { const [filters, actions] = elementsOf(slug, settings); return { items: [filters!, actions!], markup: `<div class="property-scene property-scene--chips" data-playground-set><h3>Restaurants nearby</h3>${filters!.markup}${m('list', { 'aria-label': 'Restaurants' }, m('list-item', { headline: 'Ristorante Lumen', 'supporting-text': 'Italian · 400 m', 'trailing-text': '4.6' }))}${actions!.markup}</div>` }; },
+  // The apps at a glance of the selection controls, the slider and the divider (control-screens.ts), and of the buttons and
+  // the card (action-screens.ts).
+  app: (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: GLANCE_APPS[settings.app as keyof typeof GLANCE_APPS](items) }; },
+  call: (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: callApp(markup) }; },
+  // A town's restaurants: filters over the list, and what to do with the one open (chip-screens.ts).
+  restaurants: (slug, settings) => {
+    const items = elementsOf(slug, settings), [filters, actions] = items, chips = filters!.config.chips as { value: string; selected?: boolean }[];
+    return { items, markup: eatsApp(filters!.markup, actions!.markup, chips.filter(chip => chip.selected).map(chip => chip.value)) };
+  },
   // A photo and its adjustments, shown on it as they move (src/client/catalog/slider.ts).
   'photo-editor': (slug, settings) => { const items = elementsOf(slug, settings); const [light, contrast, warmth] = items.map(item => Number(item.config.value)); return { items, markup: `<div class="property-card property-card--editor" data-playground-set>${m('card', { variant: 'elevated' }, `<div class="property-editor"><img src="https://picsum.photos/id/1018/480/480" width="200" height="200" alt="A mountain valley" data-edited style="filter: ${photoFilter(light!, contrast!, warmth!)}"><div class="property-scene--settings">${items.map(item => item.markup).join('')}</div></div>`)}</div>` }; },
   // A cup's size, chosen among three.
@@ -804,33 +709,19 @@ ${scaffoldCode(title, downloadsBar, ['choice.element', '...Object.values(lists).
   'trip-app': (slug, settings) => fabScreen(tripApp, slug, settings),
   'compose-app': (slug, settings) => fabScreen(composeApp, slug, settings),
   'files-app': (slug, settings) => fabScreen(filesApp, slug, settings),
-  'notes-menu-app': (slug, settings) => fabScreen(notesMenuApp, slug, settings),
+  'library-app': (slug, settings) => fabScreen(libraryApp, slug, settings),
   // A photo someone shared, and what to do with it; the last action at the end.
   'photo-post': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-card property-card--post" data-playground-set>${m('card', { variant: 'elevated', headline: 'Base camp', subhead: 'Ada Vale · 2 hours ago' },
     '<img slot="media" src="https://picsum.photos/id/1036/720/360" width="720" height="360" alt="Tents beside a stone wall in a snowy valley">'
     + `<div class="property-card__row">${items.map(item => item.markup).join('')}</div>`)}</div>` }; },
-  // A music player: its track, the heart beside it, the seek bar, then its controls (src/client/catalog/player.ts).
-  player: (slug, settings) => {
-    const items = elementsOf(slug, settings), [like, ...controls] = items;
-    const [track] = TRACKS;
-    return { items, markup: `<div class="property-player" data-playground-set data-tracks="${escape(JSON.stringify(TRACKS))}">${m('card', { variant: 'elevated' },
-      `<div class="property-player__body"><img data-player="cover" src="${track.cover}" width="160" height="160" alt="${track.alt}"><div class="property-player__side">`
-      + `<div class="property-player__track"><div><strong data-player="title">${track.title}</strong><span data-player="artist">${track.artist}</span></div>${like!.markup}</div>`
-      + `<div class="property-player__seek">${m('slider', { value: 72, min: 0, max: track.length, size: 'XS', 'aria-label': 'Position' })}<div class="property-player__times"><span data-player="time">1:12</span><span data-player="total">5:20</span></div></div>`
-      + `<div class="property-player__controls">${controls.map(item => item.markup).join('')}</div></div></div>`)}</div>` };
-  },
   // A bag of coffee to buy.
   'product-card': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-card property-card--concert" data-playground-set>${m('card', { variant: 'elevated', headline: 'Guji, whole beans', subhead: '250 g · €14' },
     '<img slot="media" src="https://picsum.photos/id/766/720/360" width="720" height="360" alt="Roasted coffee beans">'
     + `<div class="property-scene__actions">${items.map(item => item.markup).join('')}</div>`)}</div>` }; },
-  // A reply, ready to send.
-  'reply-card': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-scene" data-playground-set><h3>Reply to Ada</h3><p>Thanks, Saturday works. I will bring the basil.</p><div class="property-scene__actions">${items.map(item => item.markup).join('')}</div></div>` }; },
   // A coffee to order: each choice a group under its name.
   'coffee-card': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-card property-card--order" data-playground-set>${m('card', { variant: 'elevated', headline: 'Filter coffee', subhead: 'Ethiopia, Guji' },
     '<img slot="media" src="https://picsum.photos/id/1060/720/270" width="720" height="270" alt="Water poured from a kettle over a paper filter">'
     + items.map(item => `<p class="property-card__label">${String(item.config.ariaLabel)}</p>${item.markup}`).join(''))}</div>` }; },
-  // An app's welcome screen, its first step between accessibility and language (as M3's figure).
-  welcome: (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-welcome"><div class="property-welcome__screen"><p class="property-scene__hello">Welcome</p><div class="property-scene__row">${markup}</div><div class="property-phone__home" aria-hidden="true"><span></span></div></div></div>` }; },
   // A scroll field with its keyboard-input toggle beside it (src/client/catalog/scroll-fields.ts wires the pair).
   'scroll-toggle': (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-scroll-toggle" data-scroll-toggle-pair>${markup}${m('icon-button', { variant: 'standard', icon: symbols.keyboard, 'aria-label': 'Type a value', toggle: true, 'data-scroll-mode-toggle': '' })}</div>` }; },
   // A scroll field beside the days it repeats on: scroll fields alongside other controls.
@@ -840,8 +731,6 @@ ${scaffoldCode(title, downloadsBar, ['choice.element', '...Object.values(lists).
   'concert-card': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-card property-card--concert" data-playground-set>${m('card', { variant: 'elevated', headline: 'Waterhouse, live', subhead: 'Saturday 12 December, 20:00 · The Old Mill' },
     '<img slot="media" src="https://picsum.photos/id/452/720/360" width="720" height="360" alt="A crowd, arms raised, in front of a lit stage">'
     + items.map(item => item.markup.replace('<m-button', '<m-button slot="actions"')).join(''))}</div>` }; },
-  // An order's card: its actions, the quieter first.
-  'order-card': (slug, settings) => { const items = elementsOf(slug, settings); return { markup: `<div class="property-scene" data-playground-set><h3>Your order is on its way</h3><p>Order 2041 left the shop at 9:12 and arrives between 11:00 and 11:30.</p><div class="property-scene__actions">${items.map(item => item.markup).join('')}</div></div>`, items }; },
   // The alarm sound dialog, open in place, with the one option that shows the value.
   'alarm-dialog': (slug, settings) => { const made = alarmDialog(settings.option as Record<string, unknown>); return { markup: figureOf(slug, made.config, { sized: settings.sized === true }), ...made }; },
   // The dialog stays open in a figure that documents its parts. The separate keyboard example opens a real modal.
@@ -1105,8 +994,8 @@ export interface ExpressiveNote { points: string; /** An add-on's figure (addon-
 // shown; choosing a destination shows its list (src/client/catalog/navigation-bar.ts).
 const destinationsOfPhone = [{ value: 'home', label: 'Home', icon: symbols.home }, { value: 'music', label: 'Music', icon: symbols.libraryMusic }, { value: 'podcasts', label: 'Podcasts', icon: symbols.podcasts }];
 const shelves: Record<string, string[][]> = {
-  home: [['Morning mix', 'Made for you', '25 songs'], ['Focus', 'Instrumental, calm', '40 songs'], ['Recently played', 'Mirror lake and 11 more', '12 songs'], ['Road trip', 'Your playlist', '58 songs'], ['New releases', 'From artists you follow', '18 songs'], ['Late night', 'Slow and low', '31 songs']],
-  music: [['Mirror lake', 'Waterhouse', '2:44'], ['Honeydew', 'Waterhouse', '3:25'], ['Paper boats', 'The Lindens', '3:58'], ['Northern line', 'Ada Vale', '4:12'], ['Glasshouse', 'The Lindens', '3:07'], ['Slow river', 'Ada Vale', '5:01'], ['Small hours', 'Waterhouse', '3:39']],
+  home: [['Morning mix', 'Made for you', '25 songs'], ['Focus', 'Instrumental, calm', '40 songs'], ['Recently played', 'Imagine and 11 more', '12 songs'], ['Road trip', 'Your playlist', '58 songs'], ['New releases', 'From artists you follow', '18 songs'], ['Late night', 'Slow and low', '31 songs']],
+  music: [['Imagine', 'John Lennon', '3:04'], ['Caboclo', 'Arthur Verocai', '2:52'], ['Day by Day', 'E.T. Mensah', '2:45'], ['Andromeda', 'The Diasonics', '3:20'], ['Rosinha', 'Roberto Carlos', '2:45'], ['Sahara', 'Baligh Hamdi & Magid Khan', '4:56'], ['Helpless', 'Crosby, Stills, Nash & Young', '3:37']],
   podcasts: [['How cities grow', 'Urban Notes, episode 42', '38 min'], ['The kitchen table', 'Food Talk, episode 117', '52 min'], ['Night sky in winter', 'Look Up, episode 9', '27 min'], ['Learning to listen', 'Quiet Hours, episode 3', '44 min'], ['Small engines', 'Workshop, episode 71', '33 min']],
 };
 const labels: Record<string, string> = { home: 'Home', music: 'Music', podcasts: 'Podcasts' };
@@ -1134,7 +1023,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Full width between groups; inset between the items of one group.</li>'
       + '<li>Horizontal between rows, vertical between items in a row.</li>'
       + '<li>Decorative: it is hidden from assistive technology unless it separates real sections.</li></ul>',
-    caption: 'Settings in two groups: an inset divider within the first, a full-width one between them.', kind: 'divider',
+    caption: 'A recipe: inset dividers between its lines, a full-width one between its parts, a vertical one between its columns on a tablet.', kind: 'divider',
   },
   progress: {
     points: '<ul><li>How far a task has come, or that it goes on: an upload, a download, a page loading.</li>'
@@ -1206,28 +1095,28 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>For two to five options; a select for longer lists.</li>'
       + '<li>The whole row, label included, is the target; the arrow keys move the choice.</li>'
       + '<li>A real form value: <code>name</code>, <code>value</code>, <code>required</code>.</li></ul>',
-    caption: 'A checkout\'s delivery choice: one of three.', kind: 'radios',
+    caption: 'A checkout: one place and one delivery, each chosen from a few. The total and the day follow.', kind: 'radios',
   },
   chips: {
     points: '<ul><li>Compact elements for an action, a filter, an entry or a suggestion.</li>'
       + '<li>Four types: assist, filter, input and suggestion.</li>'
       + '<li>A group of filter chips allows one choice, or several.</li>'
       + '<li>Arrow keys move along a group; Delete removes an input chip.</li></ul>',
-    caption: 'Filters over a restaurant, and assist chips for what to do next.', kind: 'chips',
+    caption: 'Filters narrow a list of restaurants; open one, and assist chips book it, lead there or share it.', kind: 'chips',
   },
   slider: {
     points: '<ul><li>A value, or a range, picked along a track: volume, brightness, a price.</li>'
       + '<li>Standard, centred or range; five sizes, from XS to XL.</li>'
       + '<li>From size M, an icon inside the track; with a step, it snaps to set values.</li>'
       + '<li>The arrow keys move it, Page Up and Down by larger steps, Home and End to the ends.</li></ul>',
-    caption: 'A phone\'s volume and brightness, size M with their icons.', kind: 'slider',
+    caption: 'A display\'s settings, each seen as it moves: the light, the text\'s size in five steps, the warmth.', kind: 'slider',
   },
   switch: {
     points: '<ul><li>Turns one setting on or off, at once: no save button.</li>'
       + '<li>For a choice that applies immediately; a checkbox for one confirmed later, in a form.</li>'
-      + '<li>On, its handle shows a check, or an icon of your own; a line of supporting text says what it does.</li>'
+      + '<li>On, its handle shows a check; a line of supporting text says what it does.</li>'
       + '<li>A real form control: <code>name</code>, <code>value</code>, <code>required</code>.</li></ul>',
-    caption: 'A phone\'s settings: each switch takes effect as it is turned.', kind: 'switch',
+    caption: 'A phone\'s settings, each taking effect as it is turned: airplane mode turns the connections off, Dark theme turns the phone dark.', kind: 'switch',
   },
   'text-field': {
     points: '<ul><li>Text a person types: a name, an email, an amount, a search.</li>'
@@ -1249,7 +1138,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>The whole row, label included, is the target.</li>'
       + '<li>It joins a form like a native checkbox: <code>name</code>, <code>value</code>, <code>required</code>.</li></ul>',
     // A pizza order: All toppings checks or clears the four, and shows when some of them are chosen.
-    caption: 'A parent checkbox over four toppings: indeterminate while some are chosen.', kind: 'checkbox',
+    caption: 'A breakfast bowl\'s additions under their parent, indeterminate while some are chosen. The price follows.', kind: 'checkbox',
   },
   menu: {
     points: '<ul><li>A short list of actions or choices, opened from a button and closed once one is chosen.</li>'
@@ -1264,7 +1153,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Five variants by emphasis: filled for the one main action, then tonal, elevated, outlined and text.</li>'
       + '<li>A label, with an icon before or after it; five sizes, round or square.</li>'
       + '<li>A toggle button keeps its selected state.</li></ul>',
-    caption: 'One main action, filled; a second, quieter one, as text.', kind: 'button',
+    caption: 'One main action, filled; two quieter ones, tonal and text.', kind: 'button',
   },
   'icon-button': {
     points: '<ul><li>One action shown as an icon alone, where the icon says enough: play, skip, like.</li>'
@@ -1279,44 +1168,44 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Plain actions, or a choice: one at a time, or several.</li>'
       + '<li>One variant, size and shape for every button in it.</li></ul>',
     // As M3's figure: an app's welcome screen, its first step between accessibility and language.
-    caption: 'An app\'s welcome screen: Get started, between accessibility and language. Press one: it widens and its neighbours narrow.', kind: 'button-group',
+    caption: 'A call\'s controls, each on or off. Press one: it widens and its neighbours narrow.', kind: 'button-group',
   },
   // https://m3.material.io/components/segmented-buttons/overview and /guidelines (read 2026-12-03); its note:
   // "Segmented buttons are no longer recommended in the Material 3 expressive update".
   'segmented-button': {
-    advice: '<strong>Deprecated.</strong> M3 Expressive no longer recommends segmented buttons, and material 3.17 deprecates them: use the <a class="text-link" href="/components/button-group/">connected button group</a>, which does most of the same with the expressive look. <a class="text-link" href="https://m3.material.io/components/segmented-buttons/overview">M3\'s note</a>',
+    endNote: '<strong>Deprecated.</strong> M3 Expressive no longer recommends segmented buttons, and material 3.17 deprecates them: use the <a class="text-link" href="/components/button-group/">connected button group</a>, which does most of the same with the expressive look. <a class="text-link" href="https://m3.material.io/components/segmented-buttons/overview">M3\'s note</a>',
     points: '<ul><li>Two to five options side by side, to choose an option, switch views or sort.</li>'
       + '<li>Single-select keeps one chosen; multi-select allows any number, none included.</li>'
       + '<li>Text, or an icon beside it; a check mark shows what is selected.</li></ul>',
-    caption: 'A phone\'s data usage, for the month or for today: choosing a period shows its amount and the apps that used it.', kind: 'segmented-button',
+    caption: 'A travel app: the segmented button chooses restaurants or bars, in the list and on the map.', kind: 'segmented-button',
   },
   'split-button': {
     points: '<ul><li>One main action and a menu of related ones, in two halves.</li>'
       + '<li>The leading half does the action; the trailing half opens the menu.</li>'
       + '<li>Filled, tonal, outlined or elevated, shared by both halves.</li>'
       + '<li>Five sizes, from XS to XL.</li></ul>',
-    caption: 'Send now, or open the menu to schedule it.', kind: 'split-button',
+    caption: 'Yes, or open the menu to say how you will be there.', kind: 'split-button',
   },
   fab: {
     points: '<ul><li>The screen\'s most important action, always within reach.</li>'
       + '<li>Placed at the end of the screen, above the content.</li>'
       + '<li>A container colour, or the colour itself, in Expressive and baseline sizes.</li>'
       + '<li>An icon alone: give it an <code>aria-label</code>.</li></ul>',
-    caption: 'A notes app: the FAB adds a note.', kind: 'fab',
+    caption: 'A notes app: the FAB opens a sheet for a new note, which comes first under the pinned ones.', kind: 'fab',
   },
   'extended-fab': {
     points: '<ul><li>The screen\'s most important action, with its name beside the icon.</li>'
       + '<li>Clearer than a FAB when the icon alone could be read two ways.</li>'
       + '<li>Expressive and baseline sizes; the icon before the label or after it.</li>'
       + '<li>A container colour, or the colour itself.</li></ul>',
-    caption: 'A mail app: Compose, named so it cannot be mistaken.', kind: 'extended-fab',
+    caption: 'A mail app: Compose, above the navigation bar. Chat and Meet each name their own action.', kind: 'extended-fab',
   },
   'fab-menu': {
     points: '<ul><li>A FAB that opens a few related actions, two to six.</li>'
       + '<li>The FAB turns into a close button while the menu is open.</li>'
       + '<li>Primary, secondary or tertiary colours, in three sizes.</li>'
       + '<li>Each item an icon and a label.</li></ul>',
-    caption: 'A notes app: open the menu to choose what to create.', kind: 'fab-menu',
+    caption: 'A music library: the menu makes a playlist, a collection or a station, and it takes its place among the albums.', kind: 'fab-menu',
   },
 
   dialog: {
@@ -1362,14 +1251,14 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>The card puts its sections in M3\'s order: media, header, content, then actions.</li>'
       + '<li>Elevated, filled or outlined, by how much it should stand out.</li>'
       + '<li>The whole card can be one button when it leads to one place.</li></ul>',
-    caption: 'A card about one place: its photo, its name, and the one thing to do next.', kind: 'card',
+    caption: 'A music app: each card is one album. Press one, and its photo grows into the album’s page; Back returns it.', kind: 'card',
   },
   tabs: {
     points: '<ul><li>Related content at one level, a tab for each: choosing one shows its panel.</li>'
       + '<li>Primary, for a page\'s main destinations; secondary, within a section.</li>'
       + '<li>A label, an icon, or both: with both, the icon sits above the label and the row is 64dp tall.</li>'
       + '<li>A badge on any tab: a count or a short text, four characters at most.</li></ul>',
-    caption: 'A music library in three tabs: choose one to see its list.', kind: 'tabs',
+    caption: 'A music library in three tabs: albums, songs and artists. Press an album to open it.', kind: 'tabs',
   },
   toolbar: {
     points: '<ul><li>The actions of the current page, together in one bar.</li>'
@@ -1392,14 +1281,14 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>Dense items keep long lists compact, with a 48dp target kept.</li></ul>',
     caption: 'A drawer beside a mail app\'s boxes: choose one to see its messages.', kind: 'navigation-drawer',
     // M3's navigation drawer page, read 2026-11-26: the drawer is no longer recommended; the expanded rail replaces it.
-    advice: 'M3 Expressive no longer recommends the navigation drawer: an expanded <a class="text-link" href="/components/navigation-rail/">navigation rail</a> does most of the same and adapts better across window sizes. <a class="text-link" href="https://m3.material.io/components/navigation-drawer/overview">M3\'s note</a>',
+    endNote: 'M3 Expressive no longer recommends the navigation drawer: an expanded <a class="text-link" href="/components/navigation-rail/">navigation rail</a> does most of the same and adapts better across window sizes. <a class="text-link" href="https://m3.material.io/components/navigation-drawer/overview">M3\'s note</a>',
   },
   'navigation-bar': {
     points: '<ul><li>The app\'s main destinations, in a row along the bottom of the window: each a button, or a link when it has an <code>href</code>.</li>'
       + '<li>The icon above its label, or beside it: <code>itemLayout: \'auto\'</code> switches at 600px wide.</li>'
       + '<li>A badge on any destination: a count, a short text, or a dot.</li>'
       + '<li>It can hide as the page scrolls down, and come back on the way up.</li></ul>',
-    caption: 'Three destinations at the bottom of a music app: choose one to see its list.',
+    caption: 'Three destinations at the bottom of a music app: albums, songs and podcasts.',
   },
 };
 const expressiveNote = (slug: string): string => {
@@ -1602,6 +1491,6 @@ export function propertyOverview(slug: string, links: { playground: string; deve
   const note = expressiveNote(slug);
   const issues = knownIssues(slug);
   const endNote = NOTES[slug]?.endNote;
-  const end = endNote ? `<p role="note">${endNote}</p>` : '';
+  const end = endNote ? `<p class="property-end-note" role="note">${endNote}</p>` : '';
   return { html: withDays(`<div class="property-sections">${note}${html}${issues}${end}</div>`), toc: [...sections.map(section => ({ id: `property-${section.key}`, title: section.title })), ...(issues ? [{ id: 'property-known-issues', title: 'Known issues' }] : [])] };
 }

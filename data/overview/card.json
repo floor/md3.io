@@ -33,24 +33,119 @@
   "glance": {
     "label": "glance",
     "background": "none",
-    "name": "trip card",
+    "name": "music home",
     "content": {
-      "template": "field",
-      "variant": "elevated",
-      "header": {
-        "title": "Himalayan Peaks",
-        "subtitle": "From your saved places"
-      },
-      "media": {
-        "src": "https://picsum.photos/id/29/600/338",
-        "alt": "Snowy peaks of the Himalaya under a blue sky"
-      },
-      "buttons": [
+      "template": "app",
+      "app": "albums",
+      "elements": [
         {
-          "text": "Plan a trip",
-          "variant": "filled"
+          "id": "queen",
+          "variant": "elevated",
+          "clickable": true,
+          "header": {
+            "title": "Listen to Queen",
+            "subtitle": "From your recent favourites",
+            "headingLevel": 2
+          },
+          "media": {
+            "src": "https://picsum.photos/id/452/824/550",
+            "alt": "A crowd, arms raised, in front of a lit stage"
+          }
+        },
+        {
+          "id": "canyons",
+          "variant": "filled",
+          "clickable": true,
+          "header": {
+            "title": "Canyons",
+            "subtitle": "Young Gun Silver Fox",
+            "headingLevel": 2
+          },
+          "media": {
+            "src": "https://asset.radiooooo.com/cover/USA/2020/large/8da57c41-b1e7-4f3e-8af1-0d5a0e90fa20.jpg",
+            "alt": "The cover of Canyons"
+          }
+        },
+        {
+          "id": "mambo",
+          "variant": "filled",
+          "clickable": true,
+          "header": {
+            "title": "Mambo!",
+            "subtitle": "Yma Sumac",
+            "headingLevel": 2
+          },
+          "media": {
+            "src": "https://asset.radiooooo.com/cover/PER/1950/large/4c1e2e82-3bc3-44b7-8acb-949ba461632b.jpg",
+            "alt": "The cover of Mambo!"
+          }
+        },
+        {
+          "id": "electric-warrior",
+          "variant": "filled",
+          "clickable": true,
+          "header": {
+            "title": "Electric Warrior",
+            "subtitle": "T. Rex",
+            "headingLevel": 2
+          },
+          "media": {
+            "src": "https://asset.radiooooo.com/cover/GBR/1970/large/260ccf4b-27a7-4516-a490-c7e52be8ac12_1.jpg",
+            "alt": "The cover of Electric Warrior"
+          }
+        },
+        {
+          "id": "son-of-my-father",
+          "variant": "filled",
+          "clickable": true,
+          "header": {
+            "title": "Son of My Father",
+            "subtitle": "Giorgio Moroder",
+            "headingLevel": 2
+          },
+          "media": {
+            "src": "https://asset.radiooooo.com/cover/ITA/1970/large/ac0e67ab-5213-41fc-a74f-de30c95068ed.jpeg",
+            "alt": "The cover of Son of My Father"
+          }
         }
       ]
+    },
+    "stage": {
+      "devices": [
+        "phone",
+        "tablet"
+      ],
+      "device": "phone",
+      "height": 500,
+      "models": {
+        "tablet": "ipad-mini"
+      },
+      "cameras": {
+        "phone": {
+          "zoom": 1,
+          "margin": 20,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.064
+          ]
+        },
+        "tablet": {
+          "zoom": 1,
+          "margin": 40,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.064
+          ]
+        }
+      }
     }
   },
   "groups": [

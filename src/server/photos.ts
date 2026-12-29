@@ -1,9 +1,10 @@
-// Rewrite rendered preview photos from https://picsum.photos/id/<id>/<w>/<h> to
+// Rewrite rendered preview photos (src/shared/photo-urls.ts: Lorem Picsum's, and album covers) to
 // local content-hashed AVIF/WebP/JPEG variants built by scripts/build-photos.ts.
 // Copyable code blocks (<pre>, <script>, <style>) are left untouched so copied
-// snippets keep working picsum.photos URLs anywhere.
+// snippets keep working URLs anywhere.
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { hasPhoto, PHOTO_URLS, photoKeyOf } from '../shared/photo-urls';
 import type { PhotoManifest, PhotoManifestEntry } from '../../scripts/build-photos';
 
 const root = resolve(import.meta.dir, '../..');
@@ -22,13 +23,10 @@ export function loadPhotoManifest(): PhotoManifest | null {
 }
 
 const SKIP_BLOCKS = /(<pre\b[\s\S]*?<\/pre>|<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>)/gi;
-const PICSUM_EXACT = /^https:\/\/picsum\.photos\/id\/(\d+)\/(\d+)\/(\d+)$/;
-const PICSUM_INLINE = /https:\/\/picsum\.photos\/id\/(\d+)\/(\d+)\/(\d+)/g;
 
 function lookup(manifest: PhotoManifest, url: string): PhotoManifestEntry | null {
-  const match = PICSUM_EXACT.exec(url);
-  if (!match) return null;
-  return manifest.slots[`${match[1]}/${match[2]}/${match[3]}`] ?? null;
+  const key = photoKeyOf(url);
+  return key ? manifest.slots[key] ?? null : null;
 }
 
 /**
@@ -41,10 +39,10 @@ function lookup(manifest: PhotoManifest, url: string): PhotoManifestEntry | null
  * - An `<img>` a component drew itself, in its declarative shadow root, stays the plain
  *   `<img>` it is, with that same AVIF. The component's script draws the photo again: a
  *   `<picture>` around the first one moves it, and another format downloads it twice.
- * - `<pre>`, `<script>`, and `<style>` blocks are skipped so copyable code keeps picsum URLs.
+ * - `<pre>`, `<script>`, and `<style>` blocks are skipped so copyable code keeps the public URLs.
  */
 export function rewriteLocalPhotos(html: string, manifest = loadPhotoManifest()): string {
-  if (!manifest || !html.includes('picsum.photos/id/')) return html;
+  if (!manifest || !hasPhoto(html)) return html;
 
   let lcpAssigned = false;
   let carouselCount = 0;
@@ -52,7 +50,7 @@ export function rewriteLocalPhotos(html: string, manifest = loadPhotoManifest())
   const templates: boolean[] = [];
 
   const rewriteSegment = (segment: string): string => {
-    if (!segment.includes('picsum.photos/id/') && !segment.includes('template')) return segment;
+    if (!hasPhoto(segment) && !segment.includes('template')) return segment;
 
     // 1. Track <m-carousel> boundaries so below-the-fold carousels don't eagerly load slide 0.
     //    Rewrites <img ...>, <m-carousel ...>, <m-carousel-item ...>, and <m-list-item ...> in document order.
@@ -96,10 +94,10 @@ export function rewriteLocalPhotos(html: string, manifest = loadPhotoManifest())
             changed = true;
             return `leading-image="${entry.avif2}"`;
           });
-          if (attrs.includes('picsum.photos/id/')) {
-            attrs = attrs.replace(PICSUM_INLINE, (m, id: string, w: string, h: string) => {
-              const entry = manifest.slots[`${id}/${w}/${h}`];
-              if (!entry) return m;
+          if (hasPhoto(attrs)) {
+            attrs = attrs.replace(PHOTO_URLS, url => {
+              const entry = lookup(manifest, url);
+              if (!entry) return url;
               changed = true;
               return entry.avif2;
             });

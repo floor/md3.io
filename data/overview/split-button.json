@@ -34,28 +34,51 @@
   "glance": {
     "label": "glance",
     "background": "none",
-    "name": "reply's split button",
+    "name": "invitation's split button",
     "content": {
-      "template": "reply-card",
+      "template": "app",
+      "app": "invite",
       "elements": [
         {
-          "id": "send",
-          "text": "Send",
-          "icon": "send",
+          "id": "yes",
+          "text": "Yes",
+          "icon": "check",
           "variant": "filled",
-          "trailingLabel": "More send options",
+          "trailingLabel": "Ways to be there",
           "items": [
             {
-              "id": "schedule",
-              "text": "Schedule send"
+              "id": "room",
+              "text": "Yes, in the room"
             },
             {
-              "id": "draft",
-              "text": "Save as draft"
+              "id": "video",
+              "text": "Yes, on video"
             }
           ]
         }
       ]
+    },
+    "stage": {
+      "overlays": true,
+      "devices": [
+        "phone"
+      ],
+      "device": "phone",
+      "height": 600,
+      "cameras": {
+        "phone": {
+          "zoom": 1,
+          "margin": 20,
+          "at": [
+            0.5,
+            0.046
+          ],
+          "on": [
+            0.5,
+            0
+          ]
+        }
+      }
     }
   },
   "groups": [

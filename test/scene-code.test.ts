@@ -1,8 +1,9 @@
 // Every example's code is its whole scene's (the owner, 2026-12-26: "can we see the real code of the whole scene"): each
 // component its figure shows, the rules that place it, and what it does (src/server/scene-code.ts, data/scenes).
+import { authoredHtml } from '../src/server/authored-html';
 import { treeCodes } from '../src/server/tree-code';
 import { describe, expect, test } from 'bun:test';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { figuresOf, playgroundCodePayload, PLAYGROUND_PAGES } from '../src/server/component-properties';
 import { isScene } from '../src/server/scene-code';
@@ -35,12 +36,36 @@ describe("an example's code is its whole scene", () => {
   test("a rule for a component's part is in it", () => {
     const heating = scenes.filter(({ markup }) => markup.includes('data-fields-app="home"'));
     expect(heating.length).toBeGreaterThan(0);
-    for (const { codes } of heating) for (const code of Object.values(codes)) expect(code).toContain('m-list::part(trailing)');
+    for (const { codes } of heating) for (const [framework, code] of Object.entries(codes)) expect(code).toContain(framework === 'vanilla' ? '.mtrl-list .mtrl-list__trailing' : 'm-list::part(trailing)');
   });
 
   test('no word of the site is in it', () => {
     const ours = scenes.filter(({ codes }) => Object.values(codes).some(code => /property-|md3-catalog|data-playground|is-live|shadowrootmode/.test(code)));
     expect(ours.map(({ name }) => name)).toEqual([]);
+  });
+
+  test('its drawings and its icons come from their files, which are there to download', () => {
+    const inside = figures.filter(({ codes }) => Object.values(codes).some(code => /<svg|="[^"\n]*\n[^"]*"/.test(code)));
+    expect(inside.map(({ name }) => name)).toEqual([]);
+    const maps = scenes.filter(({ markup }) => markup.includes('class="property-town"'));
+    expect(maps.length).toBeGreaterThan(1);
+    for (const { name, codes } of maps) for (const code of Object.values(codes)) {
+      expect(code, name).toContain("import romeMap from './rome-map.svg?raw'; // https://md3.io/assets/playground/rome-map.svg\n");
+      for (const [, file] of code.matchAll(/ from '\.\/([\w/-]+\.svg)\?raw'/g)) expect(existsSync(resolve(ROOT, file!.startsWith('icons/') ? '' : 'assets/playground', file!)), file!).toBe(true);
+    }
+  });
+
+  test('an element of drawings only is filled as its framework does, one line for all that share them', () => {
+    const pin = '<span class="pin"><svg viewBox="0 0 28 36"><path d="M14 36C10 28 1 22 1 13.5a13 13 0 0 1 26 0C27 22 18 28 14 36Z"/></svg></span>';
+    const markup = `<div class="app"><div data-pins="bars">${pin}${pin}</div><p title="One\nTwo">Two bars</p></div>`;
+    const page = { css: '', script: '', calls: [], icons: [] };
+    const { react, solid, vue, svelte } = treeCodes(markup, { page });
+    expect(authoredHtml(markup, '', page)).toContain("for (const element of app.querySelectorAll('.pin')) element.innerHTML = mapPin;");
+    expect(react).toContain('<span className="pin" dangerouslySetInnerHTML={{ __html: mapPin }} />');
+    expect(solid).toContain('<span class="pin" innerHTML={mapPin} />');
+    expect(vue).toContain('<span class="pin" v-html="mapPin"></span>');
+    expect(svelte).toContain('<span class="pin">{@html mapPin}</span>');
+    expect(react).toContain('title="One&#10;Two"');
   });
 
   test('an app that does something has its script, and the script finds its parts', () => {
@@ -61,20 +86,45 @@ describe("an example's code is its whole scene", () => {
 
   test('every script is of a scene, and starts with a function on its element', () => {
     const all = scenes.map(({ html }) => scriptOf(html)).join('\n');
-    for (const file of readdirSync(SCENES)) {
-      const start = /^function (\w+)\(app(?:, signal)?\) \{$/m.exec(readFileSync(resolve(SCENES, file), 'utf8'))?.[1];
+    for (const file of readdirSync(SCENES).filter(name => name.endsWith('.js'))) {
+      const start = /^(?:export )?function (\w+)\(app(?:, signal)?\) \{$/m.exec(readFileSync(resolve(SCENES, file), 'utf8'))?.[1];
       expect(start, file).toBeDefined();
       expect(all.includes(`  ${start}(`), `${file} is of no scene`).toBe(true);
     }
   });
 
   test('all a script listens to ends with the signal its framework aborts', () => {
-    for (const file of readdirSync(SCENES)) {
+    for (const file of readdirSync(SCENES).filter(name => name.endsWith('.js'))) {
       const script = readFileSync(resolve(SCENES, file), 'utf8');
       const listens = script.match(/(?<!signal\?)\.addEventListener\(/g)?.length ?? 0, ends = script.match(/\bsignal \}\)/g)?.length ?? 0;
       expect(ends, file).toBe(listens);
       if (/setInterval|new \w+Observer/.test(script)) expect(script, file).toContain("signal?.addEventListener('abort'");
     }
+  });
+
+  test('Solid keeps what waits in a hidden element, and starts the script once its components are there', () => {
+    const waiting = scenes.filter(({ html }) => /<template[ >]/.test(html.split('<script')[0]!));
+    expect(waiting.length).toBeGreaterThan(4);
+    for (const { name, codes } of waiting) {
+      expect(codes.solid, name).not.toMatch(/<\/?template/);
+      expect(codes.solid, name).toMatch(/<div hidden[ >]/);
+      expect(codes.react, name).toMatch(/<template[ >]/);
+    }
+    for (const { name, codes } of scenes) if (codes.solid!.includes('onMount(')) expect(codes.solid, name).toContain('onMount(() => queueMicrotask(() => {');
+  });
+
+  test("a script finds a button's words by themselves: a framework may write marks of its own before them", () => {
+    for (const file of readdirSync(SCENES).filter(name => name.endsWith('.js'))) expect(readFileSync(resolve(SCENES, file), 'utf8'), file).not.toMatch(/\.firstChild\b/);
+  });
+
+  test('a menu names an opener the scene has, or none', () => {
+    const lost = scenes.filter(({ html }) => { const id = /<m-menu[^>]* anchor="([^"]+)"/.exec(html)?.[1]; return id && !html.includes(` id="${id}"`); });
+    expect(lost.map(({ name }) => name)).toEqual([]);
+  });
+
+  test("a sentence keeps the spaces around its marked words", () => {
+    const { codes } = scenes.find(({ html }) => html.includes('<u>Go before nine</u>'))!;
+    for (const code of Object.values(codes)) expect(code).toContain('Fish from the harbour on Saturday morning. <u>Go before nine</u>, it is gone by ten.');
   });
 
   test('photos decoded after their page is gone bring no album back', async () => {

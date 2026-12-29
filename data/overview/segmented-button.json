@@ -26,71 +26,71 @@
       "lists": {
         "songs": [
           [
-            "Harbor Lights",
-            "Mara Quinn · 3:42",
-            "https://picsum.photos/id/1025/112/112"
+            "No Surprises",
+            "Radiohead · 3:49",
+            "https://asset.radiooooo.com/cover/GBR/1990/small/f0196a53-8b46-4640-af3e-ca62adb3816d.jpeg"
           ],
           [
-            "Night Bus",
-            "The Lanterns · 4:15",
-            "https://picsum.photos/id/1062/112/112"
+            "Coconut",
+            "Harry Nilsson · 3:49",
+            "https://asset.radiooooo.com/cover/USA/1970/small/a016b07b-2dd9-4e32-bf95-7e30380c2fe3.jpeg"
           ],
           [
-            "Low Tide",
-            "Elio Park · 2:58",
-            "https://picsum.photos/id/1011/112/112"
+            "Billie Bossa Nova",
+            "Billie Eilish · 3:16",
+            "https://asset.radiooooo.com/cover/USA/2020/small/8cd9044d-27fe-4631-a58d-ebaad0044a0b.jpg"
           ],
           [
-            "Paper Planes",
-            "June Avery · 3:21",
-            "https://picsum.photos/id/1074/112/112"
+            "Pentecost Hotel",
+            "Nirvana · 3:08",
+            "https://asset.radiooooo.com/cover/GBR/1960/small/558cafd7-3272-4fbb-ab78-ff482d6854d6.jpg"
           ],
           [
-            "Green Valley",
-            "Marlow · 4:02",
-            "https://picsum.photos/id/1039/112/112"
+            "Cherish",
+            "Nina Simone · 3:21",
+            "https://asset.radiooooo.com/cover/USA/1960/small/27b02211-511c-403e-9e4f-71942cbc7c6a.jpg"
           ],
           [
-            "Fjord",
-            "Ada Vale · 5:01",
-            "https://picsum.photos/id/1015/112/112"
+            "Cannock Chase",
+            "Labi Siffre · 4:03",
+            "https://asset.radiooooo.com/cover/GBR/1970/small/bc90d241-05a2-4f69-9386-7fce734dddf2.jpg"
           ],
           [
-            "Red Rock Road",
-            "The Lindens · 3:37",
-            "https://picsum.photos/id/1016/112/112"
+            "Natural Blues",
+            "Moby · 3:02",
+            "https://asset.radiooooo.com/cover/USA/1990/small/0207d74a-6265-49eb-b44a-2b3e793767dc.jpg"
           ],
           [
-            "Early Pier",
-            "Waterhouse · 3:25",
-            "https://picsum.photos/id/1051/112/112"
+            "Intergalactic",
+            "Beastie Boys · 3:51",
+            "https://asset.radiooooo.com/cover/USA/1990/small/5b4e63fa-4881-4bce-ae81-c4e99fedbd35.jpeg"
           ]
         ],
         "albums": [
           [
-            "Coastlines",
-            "Mara Quinn · 12 songs, 46 min",
-            "https://picsum.photos/id/1043/112/112"
+            "Les Demoiselles de Rochefort",
+            "Michel Legrand · 1967",
+            "https://asset.radiooooo.com/cover/FRA/1960/small/71f8edcd-4829-4460-a1e6-5e4054a3a98a.jpg"
           ],
           [
-            "After Hours",
-            "The Lanterns · 9 songs, 38 min",
-            "https://picsum.photos/id/1060/112/112"
+            "Gift of the Tortoise",
+            "Ladysmith Black Mambazo · 1994",
+            "https://asset.radiooooo.com/cover/ZAF/1990/small/e49a6908-0eed-452a-9ada-37dfc2bbe6ec_1.jpg"
           ],
           [
-            "Slow Weather",
-            "Elio Park · 11 songs, 42 min",
-            "https://picsum.photos/id/1036/112/112"
+            "Urban Hymns",
+            "The Verve · 1997",
+            "https://asset.radiooooo.com/cover/GBR/1990/small/538a92a6-e5a0-4bb5-9fdb-a5f40cbfc901.jpeg"
           ],
           [
-            "North by Boat",
-            "Waterhouse · 10 songs, 41 min",
-            "https://picsum.photos/id/1050/112/112"
+            "Debut",
+            "Björk · 1993",
+            "https://asset.radiooooo.com/cover/ISL/1990/small/9451eb39-2734-42b1-bf4c-d61ea5d3ff03.jpg"
           ],
           [
-            "Small Hours",
-            "June Avery · 8 songs, 33 min",
-            "https://picsum.photos/id/1021/112/112"
+            "Goodbye Yellow Brick Road",
+            "Elton John · 1973",
+            "https://asset.radiooooo.com/cover/GBR/1970/small/e0c6e8d9-2b92-4042-9584-81e1f42337f8.jpeg"
           ]
         ],
         "podcasts": [
@@ -130,7 +130,7 @@
       "still": true,
       "cameras": {
         "phone": {
-          "zoom": 0.6,
+          "zoom": 0.9,
           "at": [
             0.5,
             0
@@ -145,118 +145,73 @@
   },
   "glance": {
     "label": "glance",
-    "name": "data usage",
+    "name": "travel app's places",
     "background": "none",
     "content": {
-      "template": "data-usage",
-      "title": "Data usage",
-      "ariaLabel": "Period",
+      "template": "travel",
+      "ariaLabel": "Dining",
       "segments": [
         {
-          "value": "overall",
-          "text": "Overall",
+          "value": "restaurants",
+          "text": "Restaurants",
           "selected": true
         },
         {
-          "value": "daily",
-          "text": "Daily"
+          "value": "bars",
+          "text": "Bars"
         }
-      ],
-      "periods": {
-        "overall": {
-          "used": "8.94",
-          "unit": "GB",
-          "of": "of 15 GB this month",
-          "value": 60,
-          "apps": [
-            [
-              "Video",
-              "3.42 GB",
-              "videocam"
-            ],
-            [
-              "Maps",
-              "1.52 GB",
-              "explore"
-            ],
-            [
-              "Music",
-              "1.24 GB",
-              "libraryMusic"
-            ],
-            [
-              "Browser",
-              "1.05 GB",
-              "language"
-            ],
-            [
-              "Photos",
-              "0.83 GB",
-              "photoLibrary"
-            ],
-            [
-              "Podcasts",
-              "0.56 GB",
-              "podcasts"
-            ],
-            [
-              "Mail",
-              "0.32 GB",
-              "mail"
-            ]
-          ]
-        },
-        "daily": {
-          "used": "412",
-          "unit": "MB",
-          "of": "of 500 MB a day",
-          "value": 82,
-          "apps": [
-            [
-              "Video",
-              "148 MB",
-              "videocam"
-            ],
-            [
-              "Maps",
-              "82 MB",
-              "explore"
-            ],
-            [
-              "Music",
-              "64 MB",
-              "libraryMusic"
-            ],
-            [
-              "Browser",
-              "46 MB",
-              "language"
-            ],
-            [
-              "Photos",
-              "38 MB",
-              "photoLibrary"
-            ],
-            [
-              "Podcasts",
-              "22 MB",
-              "podcasts"
-            ],
-            [
-              "Mail",
-              "12 MB",
-              "mail"
-            ]
-          ]
-        }
-      }
+      ]
     },
     "stage": {
       "devices": [
-        "phone"
+        "phone",
+        "tablet",
+        "desktop"
       ],
-      "device": "phone",
-      "height": 600
+      "device": "desktop",
+      "height": 340,
+      "address": "travelr.example",
+      "cameras": {
+        "phone": {
+          "zoom": 0.8,
+          "margin": 20,
+          "at": [
+            0.5,
+            0
+          ],
+          "on": [
+            0.5,
+            0.08
+          ]
+        },
+        "tablet": {
+          "zoom": 0.62,
+          "margin": 44,
+          "at": [
+            0,
+            0
+          ],
+          "on": [
+            0.09,
+            0.1
+          ]
+        },
+        "desktop": {
+          "zoom": 0.6,
+          "at": [
+            0,
+            0
+          ],
+          "on": [
+            0.09,
+            0.1
+          ]
+        }
+      },
+      "models": {
+        "tablet": "ipad-mini",
+        "desktop": "window-1024"
+      }
     }
   },
   "groups": [

@@ -44,13 +44,21 @@
   .property-note__figure > .playground-group > .playground--staged { padding-bottom: 0; }
   .property-note__figure > .playground-group > .playground--staged > .device-stage.device-stage { height: 100%; }
   /* The snackbar's, the bottom of its phone, and the carousel's, the top: its photos and their button (the owner, 2026-12-26). */
-  .property-note__body:has(> .property-note__figure > .playground-group > .playground--staged :is(.property-app--snack, .property-app--carousel, .property-app--wait, .property-app--menu, .property-app--tips, .property-app--fields, .property-app--places)) { grid-auto-rows: minmax(360px, auto); }
+  .property-note__body:has(> .property-note__figure > .playground-group > .playground--staged :is(.property-app--snack, .property-app--carousel, .property-app--wait, .property-app--menu, .property-app--tips, .property-app--fields, .property-app--places, .property-app--mailbox)) { grid-auto-rows: minmax(360px, auto); }
   /* The time picker's alert and the scroll fields' measurements: a row open, and those around it. */
   .property-note__body:has(> .property-note__figure > .playground-group .property-app--setting) { grid-auto-rows: minmax(420px, auto); }
+  /* The bowl, the checkout, the display, the player and the invitation, down to what a choice changes. */
+  .property-note__body:has(> .property-note__figure > .playground-group :is([data-bowl-app], [data-delivery-app], [data-display-app], [data-invite-app], .property-app--listen)) { grid-auto-rows: minmax(580px, auto); }
+  /* The card's music home, to the top of its covers; its album, to the first song (the owner, 2026-12-28). */
+  .property-note__body:has(> .property-note__figure > .playground-group [data-grow-app]) { grid-auto-rows: minmax(500px, auto); }
+  /* The button group's call: the caller's face, its controls, and room under the phone (the owner, 2026-12-28). */
+  .property-note__body:has(> .property-note__figure > .playground-group [data-call-app]) { grid-auto-rows: minmax(460px, auto); }
+  /* The FAB's notes, and the FAB menu's library: its three items open over the covers. */
+  .property-note__body:has(> .property-note__figure > .playground-group :is([data-notes-app], [data-library-app])) { grid-auto-rows: minmax(400px, auto); }
   /* The list's tasks, large enough to check. */
   .property-note__body:has(> .property-note__figure > .playground-group [data-tasks]) { grid-auto-rows: minmax(440px, auto); }
-  /* The segmented button's data usage: its amount and the apps below the period's choice. */
-  .property-note__body:has(> .property-note__figure .property-app--usage) { grid-auto-rows: minmax(420px, auto); }
+  /* The segmented button's travel app: its choice, and a few of the places it leaves. */
+  .property-note__body:has(> .property-note__figure > .playground-group [data-travel-app]) { grid-auto-rows: minmax(340px, auto); }
   .property-note__figure:has(> .playground-group) > figcaption { position: absolute; top: 100%; inset-inline-start: 0; inset-inline-end: 0; }
 }
 /* At a glance's tile, drawn on the block from the theme's tokens, so it follows the block's own mode. */
@@ -218,7 +226,7 @@
 .catalog-visual.property-note__stage:has(.property-phone--bleed) { height: 360px; }
 /* A note before At a glance, such as a component M3 no longer recommends. */
 .property-advice { margin: 0 0 8px; padding: 16px 20px; border-radius: 12px; background: var(--mtrl-sys-color-secondary-container); color: var(--mtrl-sys-color-on-secondary-container); }
-.property-advice a { font-size: inherit; }
+.property-advice a, .property-end-note a { font-size: inherit; }
 /* Unread messages: the sender and subject in bold, a dot by the time. */
 .property-phone__list li.is-unread strong { font-weight: 600; }
 .property-phone__list li.is-unread > span:first-child > span { color: var(--mtrl-sys-color-on-surface); font-weight: 500; }
@@ -240,26 +248,14 @@
 .property-card--order { width: 400px; }
 .property-card--order m-button-group:last-child { margin-bottom: 8px; }
 /* Zoomed to fit rather than narrowed. */
-.playground > .property-welcome { max-width: none; flex-shrink: 0; }
 .property-card--order img[slot="media"], .property-card--order picture[slot="media"] > img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 3; object-fit: cover; }
 .property-card__label, .md .property-card__label { margin: 12px 0 8px; font-size: 14px; line-height: 20px; color: var(--mtrl-sys-color-on-surface-variant); }
 .property-card--post { width: 400px; }
 .property-card--post img[slot="media"], .property-card--post picture[slot="media"] > img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; }
-.property-card__row { display: flex; align-items: center; gap: 4px; margin: 8px -8px 0; }
+.property-card .property-card__row { display: flex; align-items: center; gap: 4px; margin: 8px -8px 0; }
 .property-card__row > :last-child { margin-inline-start: auto; }
-.property-player { width: 480px; max-width: 100%; }
-.property-player__body { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 20px; }
-.property-player__body > picture { display: block; width: 100%; }
-.property-player__body > img, .property-player__body > picture > img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
-.property-player__side { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
-.property-player__track { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-.property-player__track > div { display: grid; min-width: 0; }
-.property-player__track strong { font-size: 20px; line-height: 28px; font-weight: 500; color: var(--mtrl-sys-color-on-surface); }
-.property-player__track span, .property-player__times { font-size: 14px; line-height: 20px; color: var(--mtrl-sys-color-on-surface-variant); }
-.property-player__seek m-slider { display: block; width: 100%; }
+.property-player__times { font-size: 14px; line-height: 20px; color: var(--mtrl-sys-color-on-surface-variant); }
 .property-player__times { display: flex; justify-content: space-between; margin-top: -8px; font-size: 12px; line-height: 16px; font-variant-numeric: tabular-nums; }
-.property-player__controls { display: flex; align-items: center; justify-content: center; gap: 8px; }
-@media (max-width: 599px) { .property-player { width: 288px; } .property-player__body { grid-template-columns: 1fr; gap: 12px; } .property-player__body > img, .property-player__body > picture > img { aspect-ratio: 2 / 1; } .property-player__side { gap: 8px; } }
 .property-card--form { width: 400px; }
 .property-card--form img[slot="media"], .property-card--form picture[slot="media"] > img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 3; object-fit: cover; }
 .property-card--form .property-scene__actions { margin-top: 16px; }
@@ -269,15 +265,6 @@
 .property-editor img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
 .property-editor m-slider { display: block; width: 100%; }
 @media (max-width: 599px) { .property-card--editor { width: 320px; } .property-editor { grid-template-columns: 1fr; gap: 12px; } .property-editor img { aspect-ratio: 2 / 1; } }
-.property-scene--chips m-list { margin: 0 -16px; }
-/* A panel at a glance is wide and low, as its tile. */
-@media (min-width: 900px) {
-  .property-note__figure .property-scene:is(.property-scene--settings, .property-scene--checks, .property-scene--chips) { width: 480px; }
-  .property-note__figure .property-scene--settings { gap: 4px; }
-  .property-note__figure .property-scene--settings .property-scene__actions { position: absolute; inset-inline-end: 24px; bottom: 24px; }
-  .property-note__figure .property-scene--checks > p { margin-bottom: 8px; }
-  .property-note__figure .property-checks__group { grid-template-columns: 1fr 1fr; }
-}
 /* Beside their numbers, at their own width. */
 .playground__set :is(.property-switch, .property-radios) { width: auto; }
 @media (max-width: 839px) { .playground__set .property-slider:not(.property-slider--vertical) { width: 220px; } }
@@ -291,9 +278,7 @@
 @media (min-width: 900px) {
   .property-note__figure .playground > .property-card { width: 440px; }
   .property-note__figure .playground > .property-card img[slot="media"], .property-note__figure .playground > .property-card picture[slot="media"] > img { aspect-ratio: 4 / 1; }
-  .property-note__figure .property-scene--divided { width: 420px; }
 }
-.playground .property-scene--divided { padding: 8px 0; overflow: hidden; }
 .property-form { display: grid; gap: 16px; padding-block: 8px; }
 .property-form > * { display: block; width: 100%; }
 .property-form--loading-indicator { justify-items: center; }
@@ -390,6 +375,31 @@
 .property-saved__grid[hidden] { display: none; }
 .property-saved__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); align-content: start; gap: 4px; padding: 4px; }
 .property-saved__grid img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 4px; }
+/* An app's destinations (src/server/place-screens.ts): album cards, and photos day by day. */
+.property-covers { display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); align-content: start; gap: 8px; padding: 8px 16px 16px; }
+.property-covers m-card { display: block; width: 100%; }
+.property-covers m-card img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+.property-covers--featured m-card:first-child { grid-column: 1 / -1; }
+.property-covers--featured m-card:first-child img { aspect-ratio: 3; }
+/* An album's page (data/scenes/open-album.js): its cover with what it is beside it, then its songs. */
+.property-album[hidden] { display: none; }
+.property-album { container: album / inline-size; position: absolute; inset: 0; z-index: 2; background: var(--mtrl-sys-color-surface); }
+.property-album > m-scaffold { display: block; height: 100%; background: none; --mtrl-sys-color-surface: transparent; --mtrl-scaffold-margin-leading: 0px; --mtrl-scaffold-margin-trailing: 0px; }
+.property-album__head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 16px; padding: 56px 16px 16px; }
+.property-album__cover { width: 168px; height: 168px; transform-origin: 0 0; }
+.property-album__cover img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 16px; }
+.property-album__about p, .md .property-album__about p { margin: 0 0 16px; font-size: 14px; line-height: 20px; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-album__about .property-album__title, .md .property-album__about .property-album__title { margin: 0; font-size: 24px; line-height: 32px; color: var(--mtrl-sys-color-on-surface); }
+/* Play stands out before it is pressed, as on the cards page. */
+.property-album__about m-icon-button { --mtrl-sys-color-surface-container: var(--mtrl-sys-color-primary-container); --mtrl-sys-color-on-surface-variant: var(--mtrl-sys-color-on-primary-container); }
+.property-album__back { position: absolute; inset-block-start: 4px; inset-inline-start: 4px; }
+@container album (min-width: 600px) {
+  .property-album__head { gap: 24px; padding: 64px 24px 24px; }
+  .property-album__cover { width: 280px; height: 280px; }
+}
+.property-days { padding-bottom: 16px; }
+.property-days__day, .md .property-days__day { margin: 0; padding: 12px 16px 8px; font-size: 14px; font-weight: 500; line-height: 20px; color: var(--mtrl-sys-color-on-surface); }
+.property-days .property-saved__grid { padding-block: 0; }
 .property-mail__message { max-width: 640px; padding-bottom: 8px; }
 .property-mail__message p, .property-note__text p { margin: 0; padding: 8px 16px; font-size: 16px; line-height: 24px; color: var(--mtrl-sys-color-on-surface); }
 .property-mail__message .property-mail__subject { padding-block: 4px 8px; font-size: 24px; line-height: 32px; }
@@ -431,15 +441,10 @@
 .catalog-visual:is(.catalog-visual--timepicker, .catalog-visual--datepicker).playground .property-picker { zoom: 1; }
 .property-summary { margin: 0 -16px; }
 .property-summary m-list { display: block; }
-.property-divider m-list, .property-scene--divided m-list { display: block; }
+.property-divider m-list { display: block; }
 .property-app [data-for][hidden] { display: none; }
 /* An app without a device around it. */
 .playground > .property-app { width: 400px; max-width: 100%; height: 320px; border-radius: 16px; }
-/* Short enough to stand at its size in At a glance, as tall as its points. */
-.property-app__lists { flex: 1; min-width: 0; min-height: 0; overflow-y: auto; scrollbar-width: none; }
-.property-app__lists > m-list { display: block; }
-.property-app--side, .property-app--tabs { display: flex; }
-.property-app--tabs { flex-direction: column; }
 /* A carousel under its app's bar (carouselScreen): as wide as the pane, its height the screen's setting, on the element. */
 .property-app--carousel m-carousel { display: block; max-width: 100%; }
 .property-app--no-bar > m-scaffold [slot="main"] { padding-top: 16px; }
@@ -450,14 +455,30 @@
 .property-choice { display: grid; gap: 16px; max-width: 640px; padding: 8px 16px 24px; }
 .property-choice > m-segmented-button { display: grid; }
 .property-choice > [hidden] { display: none; }
-.property-usage { display: flex; flex-direction: column; gap: 12px; padding-top: 8px; }
-.property-usage[hidden] { display: none; }
-.property-usage__amount { display: flex; align-items: baseline; gap: 4px; margin: 0; font: 400 16px/24px var(--font-sans); color: var(--mtrl-sys-color-on-surface); }
-.property-usage__amount > strong { font: 400 45px/52px var(--font-sans); }
-.property-usage__amount > span { margin-inline-start: 8px; color: var(--mtrl-sys-color-on-surface-variant); font-size: 14px; }
-.property-app--tabs > m-app-bar { position: relative; display: block; flex: none; height: 64px; }
-.property-app--tabs > m-tabs { flex: none; }
-.property-app--side > :is(m-navigation-rail, m-navigation-drawer) { flex: none; height: 100%; }
+/* The downloads, after M3's figure (https://m3.material.io/components/segmented-buttons/guidelines, read 2026-12-29): each
+   row a tile of its own, its cover as tall as the tile and flush with its edge (the owner, 2026-12-29). */
+.property-app--covers m-list { --mtrl-list-segmented-gap: 8px; --mtrl-list-item-shape: 16px; --mtrl-list-item-shape-hover: 16px; }
+.property-app--covers m-list::part(list) { padding: 0; }
+.property-app--covers m-list::part(item) { padding-block: 0; padding-inline-start: 0; }
+.property-app--covers m-list::part(leading) { width: 72px; height: 72px; border-radius: 16px; }
+/* The travel app (src/server/travel-screens.ts): what there is to choose from, and the town it is in. */
+.property-travel__list { box-sizing: border-box; height: 100%; padding: 16px 0 8px; overflow-y: auto; scrollbar-width: none; background: var(--mtrl-sys-color-surface); }
+.property-travel__list > [hidden], .property-travel__list m-list[hidden] { display: none; }
+.property-travel__list h2, .md .property-travel__list h2 { margin: 0; padding: 0; border: 0; font: 400 24px/32px var(--font-sans); text-align: center; color: var(--mtrl-sys-color-on-surface); }
+.property-travel__list p, .md .property-travel__list p { margin: 0 0 16px; font: 400 14px/20px var(--font-sans); text-align: center; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-travel__list m-segmented-button { display: grid; width: 280px; max-width: calc(100% - 32px); margin: 0 auto 8px; }
+.property-travel__list m-list::part(supporting) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; white-space: pre-line; }
+.property-travel { container: travel / inline-size; }
+.property-travel__map { position: relative; container-type: size; height: 100%; overflow: hidden; }
+@container travel (min-width: 700px) { .property-travel__map { height: calc(100% - 16px); margin-inline-end: 16px; border-radius: 24px; } }
+.property-travel__map > m-icon-button { position: absolute; top: 12px; inset-inline-start: 12px; }
+.property-travel__map > m-icon-button[hidden] { display: none; }
+/* `--at-x` and `--at-y`: the point of the town in the middle of the map, kept within its edges. */
+.property-travel .property-town {
+  --at-x: 44%; --at-y: 48%; left: 0; width: max(680px, 100cqw, 100cqh * 8 / 9); height: auto; touch-action: none;
+  translate: clamp(100cqw - 100%, 50cqw - var(--at-x), 0px) clamp(100cqh - 100%, 50cqh - var(--at-y), 0px);
+}
+.property-travel .property-town__credit { bottom: 8px; }
 /* A playground's rail is its own size, as its lists (the overview's card shrinks its rail). */
 .catalog-visual--navigation-rail.playground m-navigation-rail { zoom: 1; height: 100%; }
 /* Its drawers show all their destinations. */
@@ -469,18 +490,13 @@
 /* An app bar over what it follows (component-properties.ts, phoneTop): the content scrolls in the pane, and the phone's
    status bar takes the bar's color with it. */
 .property-app--barred [slot="main"], .property-app__scroller { height: 100%; }
-.property-app__scroller { overflow-y: auto; }
-.property-app__scroller > m-list { box-sizing: border-box; padding: 8px 16px 24px; }
+.property-app__scroller { box-sizing: border-box; overflow-y: auto; padding: 8px 16px 24px; }
 .device-stage__display:has(.property-app--barred.is-scrolled), .device-stage__display:has(.property-app--barred.is-scrolled) > .device-stage__bar { background: var(--mtrl-sys-color-surface-container); }
-.property-app--bar { display: flex; flex-direction: column; }
-.property-app--bar > m-list { flex: 1; min-height: 0; overflow: hidden; }
-.property-app--bar > m-navigation-bar { flex: none; }
 .property-app { position: relative; height: 100%; overflow: hidden; background: var(--mtrl-sys-color-surface); }
 /* The apps under a FAB (src/server/fab-screens.ts): the button over the app, 16dp from its edges, and room for it under
    what scrolls. */
 .property-app--fab > :is(m-fab, m-extended-fab, m-fab-menu) { position: absolute; inset-inline-end: 16px; bottom: 16px; z-index: 2; }
 .property-app--fab [slot="main"] { padding-bottom: 96px; }
-.property-app--fab [data-fab-editor] [slot="main"] { padding-bottom: 0; }
 .property-app__count, .md .property-app__count { margin: 0; padding: 4px 16px 8px; font-size: 14px; line-height: 20px; color: var(--mtrl-sys-color-on-surface-variant); }
 /* A conversation (src/server/chat-screens.ts): what was said on one side, the answers on the other. */
 .property-chat { display: grid; box-sizing: border-box; min-height: 100%; align-content: end; gap: 8px; max-width: 640px; padding: 8px 16px 24px; }
@@ -559,7 +575,7 @@
 .property-article > m-list, .property-article > m-divider { display: block; box-sizing: border-box; max-width: 640px; margin: 0 auto; }
 .property-article > m-list:not([variant]) { --mtrl-list-item-container-color: transparent; }
 .property-article > m-divider { margin-top: 32px; }
-.property-article > m-list[variant] { padding: 12px 16px 0; }
+.property-article > m-list[variant] { margin: 12px 16px 0; }
 .property-article > p { box-sizing: border-box; max-width: 640px; margin: 0 auto; padding: 12px 16px 0; }
 /* Its headings are the example's, not the page's: text, out of the page's outline. */
 .property-article > .property-article__heading { padding-top: 28px; font: 500 20px/28px Roboto, system-ui, sans-serif; letter-spacing: 0; }
@@ -616,33 +632,11 @@
 .property-scene--lists .property-phone__list { margin: 8px -24px -24px; max-height: 260px; overflow-y: auto; }
 .property-scene__row--start { justify-content: flex-start; margin-top: 4px; }
 .property-scene--lists { overflow: hidden; }
-/* The button group's welcome screen, and the call controls at two window widths. */
-.property-scene--welcome { padding: 32px 16px 40px; text-align: center; }
-.property-scene__hello, .md .property-scene__hello { margin: 0 0 24px; font-size: 56px; line-height: 1; font-weight: 700; color: var(--mtrl-sys-color-primary); }
+/* The call controls at two window widths. */
 .property-call { box-sizing: border-box; padding: 16px; border-radius: 24px; background: var(--mtrl-sys-color-surface); display: flex; justify-content: center; }
 .property-call--s { width: 300px; }
 .property-call--l { width: 560px; max-width: 100%; }
-.property-scene.property-scene--welcome { width: 440px; }
-.md .property-scene p.property-scene__hello, .property-scene p.property-scene__hello { margin: 0 0 24px; font-size: 56px; line-height: 1.1; font-weight: 700; color: var(--mtrl-sys-color-primary); }
-/* The welcome title in M3's display face, Google Sans (self-hosted), not the components' Roboto. */
-.property-scene p.property-scene__hello, .md .property-scene p.property-scene__hello { font-family: var(--font-sans); font-weight: 700; letter-spacing: -0.5px; }
-/* The button group's welcome, as M3's figure: the bottom of a phone, its title, and the group with
-   narrow tertiary-container icon buttons beside a wide filled tertiary action. The per-button colours
-   and widths are set through the group's CSS parts until material gives items their own (FLO-1593). */
-.catalog-visual.property-note__stage:has(.property-welcome) { height: auto; padding: 0 16px 48px; display: grid; place-items: start center; }
-.property-welcome { width: 420px; max-width: 100%; box-sizing: border-box; border: 8px solid color-mix(in srgb, var(--mtrl-sys-color-outline) 70%, transparent); border-top: 0; border-radius: 0 0 32px 32px; overflow: hidden; }
-.property-welcome__screen { padding: 16px 16px 12px; text-align: center; background: var(--mtrl-sys-color-surface-container); }
-.property-welcome .property-scene__hello, .md .property-welcome p.property-scene__hello { margin: 0 0 16px; font-family: var(--font-sans); font-size: 72px; line-height: 1.1; font-weight: 700; letter-spacing: -1px; color: var(--mtrl-sys-color-primary); }
-.property-welcome .property-scene__row { gap: 0; }
-/* The group at its own widths (a press moves them); the phone is as wide as they need. */
-.property-welcome:has(m-button-group) { width: 480px; }
-.property-welcome m-button-group { --mtrl-button-group-gap: 8px; }
-.property-welcome m-button-group::part(button) { background: var(--mtrl-sys-color-tertiary); color: var(--mtrl-sys-color-on-tertiary); font-size: 24px; }
-.property-welcome m-button-group::part(icon-button) { background: var(--mtrl-sys-color-tertiary-container); color: var(--mtrl-sys-color-on-tertiary-container); }
-.property-welcome m-button-group::part(button) { --mtrl-button-label-size: 22px; }
 
-.property-welcome .property-phone__home { display: flex; justify-content: center; padding-top: 24px; }
-.property-welcome .property-phone__home span { width: 108px; height: 4px; border-radius: 2px; background: var(--mtrl-sys-color-on-surface); }
 /* Google Sans Flex (SIL OFL 1.1, fonts/GoogleSansFlex-OFL.txt), one Latin instance from Google Fonts
    (weight 700, optical size 144, fully rounded), self-hosted: M3's rounded display face, for the button group's Welcome title. */
 @font-face {
@@ -651,7 +645,6 @@
   font-weight: 700;
   font-display: swap;
 }
-.property-welcome .property-scene__hello, .md .property-welcome p.property-scene__hello { font-family: "Google Sans Flex", var(--font-sans); letter-spacing: 0; }
 /* Menus open in place: each under its button, the stage tall enough for it. */
 .property-menu { min-height: 260px; }
 /* The apps with a menu (src/server/menu-screens.ts): it opens over the whole screen, and takes presses alone. */
@@ -671,6 +664,8 @@
 /* A photo fills its bubble, whose corners cut it. The server puts it in a <picture>. */
 .property-chat .property-chat__line:has(img) { padding: 0; overflow: hidden; }
 .property-chat__line img { display: block; width: 240px; max-width: 100%; height: auto; aspect-ratio: 11 / 7; object-fit: cover; }
+/* An icon beside a text, in an element of its own that the code fills; the icon is laid out with the text. */
+.property-symbol { display: contents; }
 .property-chat__sent { display: flex; align-items: center; gap: 8px; }
 .property-scene--photo { padding: 0; overflow: visible; }
 .property-scene--photo img { display: block; width: 100%; height: auto; border-radius: 28px 28px 0 0; }
@@ -680,11 +675,8 @@
 .catalog-visual.property-note__stage:has(.property-scene--photo) { padding-bottom: 180px; }
 .catalog-visual--menu.property-note__stage { height: auto; padding: 32px 16px; display: grid; place-items: center; }
 .catalog-visual--menu.property-stage .property-value { align-self: start; }
-/* The welcome screen's top is cut: it sticks to the block's top. */
-.property-note__figure > .playground-group > .playground:has(> .property-welcome) { padding-top: 0; align-items: flex-start; }
-/* The checkbox's glance: a parent over its group, indented as M3 nests them. */
+/* A list of checkboxes. */
 .property-checks { display: grid; gap: 4px; }
-.property-checks__group { display: grid; gap: 4px; padding-inline-start: 32px; }
 /* Fields: a field's width as M3's figures; the booking form's fields one under the other. */
 .property-field { width: 280px; max-width: 100%; }
 .property-field > * { display: block; width: 100%; }
@@ -707,8 +699,6 @@
 .property-radios { width: 280px; max-width: 100%; }
 .property-radios--row { width: auto; }
 .property-chips { max-width: 100%; }
-.property-scene--chips { display: grid; gap: 12px; }
-.property-scene--chips .property-phone__list { margin: 0 -24px; }
 /* Search: a bar at a phone's width; an open view's stage tall enough for its suggestions. */
 .property-search { width: 360px; max-width: 100%; }
 .property-search > * { display: block; width: 100%; }
@@ -754,8 +744,6 @@
 .property-sheet-label, .md .property-sheet-label { margin: 0 0 8px; font: 500 14px/20px Roboto, sans-serif; color: var(--mtrl-sys-color-on-surface); }
 /* Snackbar: a phone's width per figure; the glance, a mail app's bottom with its navigation bar. */
 .property-snackbar { width: 360px; max-width: 100%; }
-.catalog-visual--snackbar.property-note__stage:has(.property-welcome) { height: auto; padding: 0 16px 48px; display: grid; place-items: start center; }
-.property-welcome--snack { width: 400px; }
 .property-snack-screen { display: flex; flex-direction: column; height: 400px; background: var(--mtrl-sys-color-surface); }
 .property-snack-screen .property-phone__list { flex: 1; overflow-y: auto; margin: 0; }
 .property-snack-screen > md3-catalog-snackbar-figure { display: block; margin: 0 0 8px; }
@@ -789,7 +777,7 @@
   .property-now__mix :is(picture, img) { width: 180px; }
   .property-now__mix > div { display: grid; font-size: 16px; line-height: 24px; color: var(--mtrl-sys-color-on-surface-variant); }
   .property-now__mix strong { font-size: 45px; line-height: 52px; font-weight: 400; color: var(--mtrl-sys-color-on-surface); }
-  .property-now__bar { display: grid; grid-template-columns: 56px 136px minmax(0, 1fr) auto; align-items: center; column-gap: 16px; padding: 12px 16px; border-radius: 28px; background: var(--mtrl-sys-color-surface-container-high); }
+  .property-now__bar { display: grid; grid-template-columns: 56px 176px minmax(0, 1fr) auto; align-items: center; column-gap: 16px; padding: 12px 16px; border-radius: 28px; background: var(--mtrl-sys-color-surface-container-high); }
   .property-now__bar img { border-radius: 12px; }
   .property-now__track strong { font-size: 16px; line-height: 24px; }
   .property-now__track span { font-size: 14px; line-height: 20px; }
@@ -800,12 +788,6 @@
 .property-divider { width: 320px; max-width: 100%; background: var(--mtrl-sys-color-surface); border-radius: 16px; overflow: hidden; }
 .property-divider--row { display: flex; align-items: center; gap: 4px; width: auto; padding: 8px 12px; }
 .property-divider--row > m-divider { align-self: stretch; margin: 8px 4px; }
-.property-divider-row { display: flex; align-items: center; gap: 16px; min-height: 64px; padding: 0 16px; color: var(--mtrl-sys-color-on-surface); }
-.property-divider-row svg { width: 24px; height: 24px; flex: none; color: var(--mtrl-sys-color-on-surface-variant); }
-.property-divider-row > span { display: grid; font: 400 16px/24px Roboto, sans-serif; }
-.property-divider-row > span span { font-size: 14px; line-height: 20px; color: var(--mtrl-sys-color-on-surface-variant); }
-.property-scene--divided { padding: 24px 0 8px; }
-.property-scene--divided h3 { padding: 0 16px; }
 .property-divider-label, .md .property-divider-label { margin: 8px 16px 0; font: 500 14px/20px Roboto, sans-serif; color: var(--mtrl-sys-color-primary); }
 .property-scene p.property-divider-label, .md .property-scene p.property-divider-label { margin: 12px 16px 4px; }
 /* Add-ons' property stages (src/server/addon-properties.ts): a stepper takes a working
@@ -826,7 +808,8 @@
 .property-app--sheet .property-sheet-list { width: auto; margin: 0 -24px; --mtrl-list-item-container-color: transparent; }
 .property-map-page, .property-photo-page { position: absolute; inset: 0; }
 .property-map-page__chips { position: absolute; inset: 12px 16px auto; }
-.property-map-page { overflow: hidden; }
+/* Clipped, not scrolled: a pin focused out of view would move the page under the town, which slides to it. */
+.property-map-page { overflow: clip; }
 /* The town covers its window from the top, and slides to its sides; its colors are the theme's, water and green mixed in. */
 .property-town {
   --town-street: var(--mtrl-sys-color-surface-container-lowest); --town-ground: var(--mtrl-sys-color-surface-container);
@@ -836,7 +819,8 @@
 }
 [data-preview-mode="dark"] .property-town { --town-street: var(--mtrl-sys-color-surface-container-highest); --town-ground: var(--mtrl-sys-color-surface-container-low); --town-avenue: color-mix(in srgb, #ffc107 22%, var(--town-street)); }
 .property-town[data-dragging] { cursor: grabbing; transition: none; }
-.property-town__map { display: block; width: 100%; height: 100%; }
+.property-town__map, .property-town__map > svg { display: block; width: 100%; height: 100%; }
+.property-town__ground { fill: var(--town-ground); }
 .property-town__park { fill: color-mix(in srgb, #4caf50 30%, var(--town-ground)); }
 .property-town__water { fill: color-mix(in srgb, #2196f3 38%, var(--town-ground)); fill-rule: evenodd; }
 .property-town__square { fill: var(--town-street); }
@@ -906,7 +890,7 @@
 .property-side-content > .property-sheet-label, .md .property-side-content > .property-sheet-label { margin: 0; }
 .property-side-content > :not(:first-child).property-sheet-label { padding-top: 12px; }
 .property-side-content > m-divider { margin-top: 12px; }
-.property-side-content > m-list[selection="none"] { margin: 0 -16px; }
+.property-side-content > m-list:not([variant]) { margin: 0 -16px; }
 .property-app--photo-info [data-photo-caption] { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .property-stays__actions { display: flex; flex-wrap: wrap; gap: 8px; }
 /* A modal sheet's scrim covers the screen, the device's status bar too. */
@@ -1143,6 +1127,7 @@
 .property-booking__photo { display: block; width: 100%; height: auto; aspect-ratio: 5 / 2; object-fit: cover; }
 .property-booking { display: grid; gap: 16px; padding: 8px 16px 24px; }
 .property-booking__end { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-inline-start: 16px; }
+.property-booking__end > :last-child { flex: none; }
 .property-booking .property-booking__table { margin: 0; font: 400 14px/20px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface-variant); }
 .property-print { display: flex; flex-wrap: wrap; gap: 16px; padding: 8px 16px 24px; }
 .property-print > * { flex: 1 1 320px; min-width: 0; }
@@ -1193,3 +1178,151 @@
 .property-recipe__text { display: grid; gap: 16px; max-width: 640px; margin: 0 auto; padding: 32px 24px; font: 400 16px/24px Roboto, system-ui, sans-serif; }
 .property-recipe__title { font-size: 45px; line-height: 52px; }
 .property-recipe__heading { font-size: 22px; line-height: 28px; }
+/* The chips page's restaurants (src/server/chip-screens.ts): the filters over the list, and the place open with what to do. */
+.property-app--eats .property-eats__list { height: 100%; overflow-y: auto; scrollbar-width: none; background: var(--mtrl-sys-color-surface); }
+.property-eats__list > m-chips { display: block; padding: 4px 16px 0; }
+.property-app--eats .property-eats__count { margin: 0; padding: 12px 16px 4px; font: 500 14px/20px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-app--eats .property-eats__detail { position: relative; height: 100%; overflow-y: auto; scrollbar-width: none; background: var(--mtrl-sys-color-surface); }
+.property-eats__detail > m-icon-button { position: absolute; top: 12px; inset-inline-start: 12px; z-index: 1; }
+.property-eats__detail > [hidden] { display: none; }
+.property-eats__detail img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 2; object-fit: cover; }
+.property-eats__detail p, .md .property-eats__detail p { margin: 0; padding: 0 16px; font: 400 14px/20px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-eats__detail .property-eats__name, .md .property-eats__detail .property-eats__name { padding: 16px 16px 4px; font-size: 24px; line-height: 32px; color: var(--mtrl-sys-color-on-surface); }
+.property-eats__detail .property-eats__about, .md .property-eats__detail .property-eats__about { padding-top: 12px; font-size: 16px; line-height: 24px; color: var(--mtrl-sys-color-on-surface); }
+.property-eats__detail > m-chips { display: block; padding: 16px 16px 0; }
+.property-eats__detail .property-eats__done, .md .property-eats__detail .property-eats__done { min-height: 20px; padding-block: 12px 16px; }
+/* The apps of two parts (control-screens.ts, action-screens.ts): one above the other on a phone, side by side on a tablet. */
+.property-app--duo { container: duo / inline-size; }
+.property-duo { display: grid; align-items: start; gap: 8px 32px; padding: 0 16px 24px; }
+.property-duo > div { display: grid; align-content: start; min-width: 0; }
+.property-duo p, .md .property-duo p { margin: 0; font: 400 14px/20px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-duo .property-duo__label, .md .property-duo .property-duo__label { padding: 12px 0 8px; font-weight: 500; }
+.property-duo .property-duo__title, .md .property-duo .property-duo__title { font-size: 24px; line-height: 32px; color: var(--mtrl-sys-color-on-surface); }
+.property-duo .property-duo__said, .md .property-duo .property-duo__said { min-height: 20px; padding-top: 12px; text-align: center; }
+.property-duo .property-duo__line, .md .property-duo .property-duo__line { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; font-size: 16px; line-height: 24px; color: var(--mtrl-sys-color-on-surface); }
+.property-duo .property-duo__line--total, .md .property-duo .property-duo__line--total { padding-bottom: 16px; font-weight: 500; }
+.property-duo m-list { margin-inline: -16px; }
+.property-duo :is(m-switch, m-slider, m-radios) { display: block; width: 100%; }
+.property-duo > div > m-button { display: block; width: 100%; }
+.property-duo > div > m-button::part(button) { width: 100%; }
+.property-duo img, .property-duo picture { display: block; }
+.property-duo__photo { width: calc(100% + 32px); max-width: none; height: auto; margin: 0 -16px 12px; aspect-ratio: 7 / 2; object-fit: cover; }
+/* What only a tablet has room for. */
+.property-duo > .property-duo__wide, .property-duo__wide, .property-duo--recipe > :is(img, picture) { display: none; }
+.property-toggles { padding: 4px 16px; border-radius: 20px; background: var(--mtrl-sys-color-surface-container); }
+.property-extras { display: grid; margin-bottom: 16px; padding-inline-start: 32px; }
+.property-extras > div { display: flex; align-items: center; justify-content: space-between; font: 400 14px/20px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-extras m-checkbox { flex: 1; }
+.property-serves { display: flex; align-items: center; gap: 8px; padding: 8px 0; font: 400 16px/24px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface); }
+.property-serves > span { flex: 1; }
+.property-duo--recipe > m-divider { display: block; }
+.property-duo--recipe > m-divider[orientation="vertical"] { display: none; }
+.property-duo--recipe > m-divider:not([orientation]) { margin-inline: -16px; }
+.property-duo .property-step, .md .property-duo .property-step { display: grid; grid-template-columns: 48px 1fr; gap: 16px; padding: 10px 0; font-size: 16px; line-height: 24px; color: var(--mtrl-sys-color-on-surface); }
+.property-preview { display: grid; grid-template-columns: 112px 1fr; overflow: hidden; margin-bottom: 8px; border-radius: 20px; background: var(--mtrl-sys-color-surface-container); }
+.property-preview :is(img, picture) { width: 100%; height: 100%; object-fit: cover; }
+.property-preview > div { display: grid; align-content: start; gap: 4px; min-height: 132px; padding: 12px 16px; box-sizing: border-box; font: 400 16px/1.4 Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface); }
+.property-request { display: grid; justify-items: center; gap: 4px; padding-top: 8px; text-align: center; }
+.property-request > :is(img, picture) { width: 96px; height: 96px; }
+.property-request img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; }
+.property-request .property-request__sum, .md .property-request .property-request__sum { padding: 8px 0 12px; font-size: 45px; line-height: 52px; color: var(--mtrl-sys-color-on-surface); }
+.property-request__actions { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; }
+.property-request__actions[hidden] { display: none; }
+.property-request__actions p:focus { outline: none; }
+.property-app--call [slot="main"] { height: 100%; }
+.property-video { position: relative; height: 100%; }
+.property-video > :is(img, picture), .property-video > picture > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.property-video__top { position: absolute; inset: 0 0 auto; display: grid; padding: 12px 16px 48px; font: 400 14px/20px Roboto, system-ui, sans-serif; color: #fff; background: linear-gradient(rgb(0 0 0 / .55), transparent); }
+.property-video__top b { font-size: 22px; line-height: 28px; font-weight: 400; }
+.property-video__me { position: absolute; z-index: 1; inset-block-end: 136px; inset-inline-end: 16px; width: 96px; height: 128px; overflow: hidden; border-radius: 16px; background: var(--mtrl-sys-color-surface-container-high); }
+.property-video__me span { display: grid; place-items: center; height: 100%; font: 400 12px/16px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-video__me :is(span, .property-video__bar > *)[hidden] { display: none; }
+.property-video__me :is(img, picture) { display: block; width: 100%; height: 100%; object-fit: cover; }
+.property-video__bar { position: absolute; inset: auto 0 0; display: grid; justify-items: center; gap: 12px; padding: 48px 16px 32px; color: #fff; background: linear-gradient(transparent, rgb(0 0 0 / .6)); }
+.property-video__bar p, .md .property-video__bar p { min-height: 20px; margin: 0; font: 400 14px/20px Roboto, system-ui, sans-serif; color: #fff; }
+.property-video__bar > div { display: flex; align-items: center; gap: 8px; }
+.property-video__bar > [hidden] { display: none; }
+.property-video__bar m-icon-button { --mtrl-sys-color-primary: var(--mtrl-sys-color-error); --mtrl-sys-color-on-primary: var(--mtrl-sys-color-on-error); }
+.property-listen { display: grid; gap: 12px; padding: 12px 8px 0; }
+.property-duo .property-listen__cover { width: 208px; height: auto; margin: 0 auto; aspect-ratio: 1; object-fit: cover; border-radius: 28px; }
+.property-listen__track { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.property-listen__track > div { display: grid; font: 400 16px/24px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-listen__track strong { font-size: 24px; line-height: 32px; font-weight: 500; color: var(--mtrl-sys-color-on-surface); }
+.property-listen__controls { display: flex; align-items: center; justify-content: space-between; }
+.property-invite { display: grid; gap: 8px; margin-top: 16px; }
+.property-invite > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.property-duo .property-invite p, .md .property-duo .property-invite p { font-weight: 500; color: var(--mtrl-sys-color-on-surface); }
+.property-app--invite .property-duo > div:last-child > p + p { padding-top: 8px; }
+.property-trip__action { padding: 0 16px 24px; }
+@container duo (min-width: 700px) {
+  .property-duo { grid-template-columns: 1fr 1fr; padding: 8px 24px 24px; }
+  .property-duo__photo { width: 100%; margin-inline: 0; aspect-ratio: 1; border-radius: 28px; }
+  .property-duo > .property-duo__wide, .property-duo__wide, .property-duo--recipe > :is(img, picture) { display: block; }
+  .property-duo > .property-duo__wide { grid-column: 1 / -1; }
+  .property-duo--recipe > :is(img, picture) { grid-column: 1 / -1; }
+  .property-duo--recipe .property-duo__photo { aspect-ratio: 5 / 2; }
+  [data-bowl-app] .property-duo__photo { aspect-ratio: 4 / 5; }
+  .property-duo .property-listen__cover { width: 100%; }
+  .property-duo--recipe { grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: 0 24px; }
+  .property-duo--recipe > m-divider:not([orientation]) { display: none; }
+  .property-duo--recipe > m-divider[orientation="vertical"] { display: block; }
+}
+/* An app drawn to the screen's edges, under the status bar, which takes the colour of what it lies on. */
+.property-app--edge { --inset-top: env(safe-area-inset-top, 0px); }
+.device-stage__screen .property-app--edge { --inset-top: var(--bar, 0px); }
+.device-stage__display:has(.property-app--edge) > .device-stage__bar { position: absolute; z-index: 4; inset: 0 0 auto; background: none; pointer-events: none; transition: color 100ms linear; }
+.device-stage__display:has(.property-app--edge) .device-stage__screen { height: calc(var(--window-height) + var(--bar, 0px)); }
+/* The home is inert from the press that opens the album to the one that leaves it. */
+.device-stage__display:has(.property-app--edge > m-scaffold[inert]) > .device-stage__bar { color: #fff; transition: color 100ms linear 80ms; }
+.property-app--edge > m-scaffold { box-sizing: border-box; padding-top: var(--inset-top); }
+/* The music home, and the album its card grows into (data/scenes/grow-card.js). */
+.property-records { container: records / inline-size; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 4px 16px 24px; }
+.property-records m-card { display: block; width: 100%; }
+.property-records m-card img { display: block; width: 100%; height: auto; aspect-ratio: 21 / 8; object-fit: cover; border-radius: 12px; }
+.property-records__label, .md .property-records__label { margin: 8px 0 -4px; font: 400 16px/24px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface); }
+.property-records__row { display: grid; grid-auto-flow: column; grid-auto-columns: 148px; gap: 8px; margin-inline: -16px; padding-inline: 16px; overflow-x: auto; scrollbar-width: none; }
+.property-records__row m-card img { aspect-ratio: 1; }
+.property-records__page { position: absolute; inset: 0; z-index: 2; background: var(--mtrl-sys-color-surface); }
+.property-records__page[hidden], .property-record[hidden] { display: none; }
+.property-records__page > m-scaffold { display: block; height: 100%; background: none; --mtrl-sys-color-surface: transparent; --mtrl-scaffold-margin-leading: 0px; --mtrl-scaffold-margin-trailing: 0px; }
+.property-records__back { position: absolute; inset-block-start: 0; inset-inline: 0; padding: var(--inset-top) 4px 32px; background: linear-gradient(rgb(0 0 0 / .35), transparent); pointer-events: none; --mtrl-sys-color-on-surface-variant: #fff; }
+.property-records__back m-icon-button { pointer-events: auto; }
+.property-record img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; clip-path: inset(0 round 0 0 24px 24px); }
+.property-record__about { padding: 16px 0 24px; }
+.property-record__head { display: flex; align-items: center; gap: 8px; padding: 0 24px 8px; }
+.property-record m-list { margin-inline: 8px; }
+/* M3's figure keeps both light, whatever their state: the heart when liked, Play before it is pressed. */
+.property-record__head m-icon-button { --mtrl-sys-color-secondary: var(--mtrl-sys-color-secondary-container); --mtrl-sys-color-on-secondary: var(--mtrl-sys-color-on-secondary-container); }
+.property-record__head m-icon-button[data-listen] { --mtrl-sys-color-surface-container: var(--mtrl-sys-color-primary-container); --mtrl-sys-color-on-surface-variant: var(--mtrl-sys-color-on-primary-container); }
+.property-record__head m-icon-button[data-listen]::part(icon-button) { width: 128px; }
+.property-record__head p, .md .property-record__head p { flex: 1; text-wrap: balance; margin: 0; font: 400 24px/32px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface); }
+@container records (min-width: 600px) { .property-records__row { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* The extended FAB's mail app, after M3's figure: a message on three lines, its subject first; the button over the bar. */
+.property-app--mailbox [data-place][hidden], .property-write[hidden] { display: none; }
+.property-app--mailbox [data-place="mail"] m-list::part(supporting) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; white-space: pre-line; }
+.property-app--mailbox [data-place="mail"] m-list::part(supporting)::first-line { font-weight: 500; color: var(--mtrl-sys-color-on-surface); }
+.property-app--mailbox > m-extended-fab { bottom: 96px; }
+.property-app--fab.property-app--sheet > :is(m-fab, m-extended-fab, m-fab-menu) { transition: opacity 150ms linear; }
+.property-app--fab.property-app--sheet > :is(m-fab, m-extended-fab, m-fab-menu)[inert] { opacity: 0; }
+.property-app--mailbox [slot="main"] { padding-bottom: 88px; }
+.property-app--fab m-bottom-sheet { position: relative; z-index: 3; }
+/* The FAB's notes: pinned, then the others, in two columns. */
+.property-notes { padding: 0 16px; }
+.property-notes__label, .md .property-notes__label { margin: 0; padding: 8px 8px 12px; font: 500 14px/20px Roboto, system-ui, sans-serif; letter-spacing: .1px; color: var(--mtrl-sys-color-on-surface-variant); }
+.property-notes__columns + .property-notes__label { padding-top: 24px; }
+.property-notes__columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.property-notes__columns > div { display: grid; align-content: start; gap: 8px; }
+.property-notes p, .md .property-notes p { margin: 0; font: 400 14px/20px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface-variant); }
+:is(.property-notes, .property-library) m-card::part(header-title) { font: 500 16px/24px Roboto, system-ui, sans-serif; letter-spacing: .15px; }
+.property-notes img { display: block; width: 100%; height: auto; }
+.property-notes .property-notes__checks { display: grid; margin: -8px -8px -8px 0; }
+/* The FAB menu's library, after M3's figure: plain covers, a name under each. */
+.property-library m-card::part(card) { background: none; }
+.property-library m-card::part(header) { padding: 8px 4px 12px; }
+.property-library { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; padding: 4px 16px 0; }
+.property-library [slot="media"] { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.property-library div[slot="media"] { display: grid; place-items: center; background: var(--mtrl-sys-color-tertiary-container); color: var(--mtrl-sys-color-on-tertiary-container); }
+.property-library div[slot="media"] svg { width: 64px; height: 64px; }
+.property-write { display: grid; gap: 12px; }
+.property-write m-text-field { display: block; width: 100%; }
+.property-write p, .md .property-write p { margin: 0; font: 400 16px/24px Roboto, system-ui, sans-serif; color: var(--mtrl-sys-color-on-surface); }

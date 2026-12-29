@@ -38,36 +38,74 @@
   "glance": {
     "label": "glance",
     "background": "none",
-    "name": "toppings",
+    "name": "breakfast bowl's additions",
     "content": {
-      "template": "toppings",
+      "template": "app",
+      "app": "bowl",
       "elements": [
         {
           "id": "all",
-          "label": "All toppings",
+          "label": "Additions",
           "indeterminate": true
         },
         {
-          "id": "mushrooms",
-          "label": "Mushrooms",
+          "id": "blueberries",
+          "label": "Blueberries",
           "checked": true
         },
         {
-          "id": "olives",
-          "label": "Olives",
+          "id": "honey",
+          "label": "Honey",
           "checked": false
         },
         {
-          "id": "peppers",
-          "label": "Peppers",
+          "id": "almonds",
+          "label": "Almonds",
           "checked": true
         },
         {
-          "id": "basil",
-          "label": "Basil",
+          "id": "coconut",
+          "label": "Coconut",
           "checked": false
         }
       ]
+    },
+    "stage": {
+      "devices": [
+        "phone",
+        "tablet"
+      ],
+      "device": "phone",
+      "height": 600,
+      "models": {
+        "tablet": "ipad-mini"
+      },
+      "cameras": {
+        "phone": {
+          "zoom": 1,
+          "margin": 20,
+          "at": [
+            0.5,
+            0.046
+          ],
+          "on": [
+            0.5,
+            0
+          ]
+        },
+        "tablet": {
+          "zoom": 1,
+          "margin": 40,
+          "at": [
+            0.5,
+            0.045
+          ],
+          "on": [
+            0.5,
+            0
+          ]
+        }
+      }
     }
   },
   "groups": [

@@ -23,5 +23,5 @@ export const searchApp = (app: keyof typeof SEARCH_APPS, search: string, { divid
   const { name, none, rows } = SEARCH_APPS[app];
   return `<div class="property-app property-app--scaffold property-search-frame${divided ? ' property-search-frame--divided' : ''}"${opened ? ' data-search-opened' : ''}${adaptive ? ' data-search-adaptive' : ''}>`
     + `${appScreen({ top: `<div slot="top" class="property-search-frame__scrim" aria-hidden="true"></div><div slot="top" class="property-search-frame__bar">${search.replace('<m-search', '<m-search data-playground-surface="attribute"')}${divided ? m('divider', {}) : ''}</div>`,
-      main: `${m('list', { 'aria-label': name, selection: 'none' }, rows.join(''))}<p class="property-search-frame__none" data-search-none hidden>${symbols.search}${none}</p>` })}</div>`;
+      main: `${m('list', { 'aria-label': name, selection: 'none' }, rows.join(''))}<p class="property-search-frame__none" data-search-none hidden><span class="property-symbol">${symbols.search}</span>${none}</p>` })}</div>`;
 };

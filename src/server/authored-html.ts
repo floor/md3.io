@@ -2,6 +2,7 @@
 // the server renders from, indented, with each icon lifted out of its attribute into the script that sets it, as the
 // playground's HTML code does (`import editIcon from './icons/edit.svg?raw'`; src/shared/icon-code.ts).
 import { createIconNamer } from '../shared/icon-code';
+import { drawingsIn } from './drawings';
 
 export interface Element { tag: string; attrs: [string, string | null][]; children: Node[] }
 export type Node = Element | string;
@@ -44,12 +45,45 @@ export function registration(markup: string): { imports: string; calls: string }
 export const startsOf = (script: string) => [...script.matchAll(/^function (\w+)\(app(?:, signal)?\)/gm)].map(match => match[1]!);
 
 const quoted = (value: string) => value.replace(/"/g, '\\"');
+/** A value of several lines stays on one of the code's. */
+export const oneLine = (value: string) => value.replace(/\n/g, '&#10;');
 
 /** A text among its siblings on one line: its spaces stay where a word follows or comes before (a <b>warm</b> layer). */
 export const phrase = (text: string, index: number, siblings: readonly Node[]) => {
   const line = text.replace(/\s+/g, ' ');
   return `${index ? line : line.trimStart()}`.replace(index === siblings.length - 1 ? / $/ : /$^/, '');
 };
+
+/** The lines that fill the elements with their drawings: all a class finds, else all it finds within a part the markup names. */
+function fillLines(drawings: string, filled: readonly Element[], elements: readonly Element[], parents: ReadonlyMap<Element, Element>, rootOf: (element: Element) => string): string[] {
+  const attr = (element: Element, name: string) => element.attrs.find(([key]) => key === name)?.[1];
+  const base = (element: Element) => { const own = attr(element, 'class')?.split(' ')[0]; return own ? `.${own}` : element.tag; };
+  const within = (element: Element, part?: Element): boolean => !part || (parents.has(element) && (parents.get(element) === part || within(parents.get(element)!, part)));
+  const line = (root: string, selector: string, count: number) => count > 1
+    ? `  for (const element of ${root}.querySelectorAll('${selector}')) element.innerHTML = ${drawings};`
+    : `  ${root}.querySelector('${selector}').innerHTML = ${drawings};`;
+  const lines: string[] = [], left = new Set(filled);
+  for (const element of filled) {
+    if (!left.has(element)) continue;
+    // What a template holds is found in it alone.
+    const selector = base(element), root = rootOf(element);
+    const found = (part?: Element) => elements.filter(one => base(one) === selector && rootOf(one) === root && within(one, part));
+    // The whole scene, else the widest part around it with a hook, whose every such element has these drawings.
+    const around: (Element | undefined)[] = [];
+    for (let part = parents.get(element); part; part = parents.get(part)) around.unshift(part);
+    for (const part of [undefined, ...around]) {
+      const hook = part?.attrs.find(([name, value]) => name.startsWith('data-') && value);
+      if (part && !hook) continue;
+      const all = found(part);
+      if (!all.every(one => filled.includes(one))) continue;
+      lines.push(line(root, `${hook ? `[${hook[0]}="${quoted(unescape(hook[1]!))}"] ` : ''}${selector}`.replace(/'/g, "\\'"), all.length));
+      for (const one of all) left.delete(one);
+      break;
+    }
+    if (left.delete(element)) lines.push(`  ${root}.querySelectorAll('${selector}')[${found().indexOf(element)}].innerHTML = ${drawings};`);
+  }
+  return lines;
+}
 
 /** The authored markup, indented, its icons set by a module script; `note`, a comment on that script; `page`, a scene's rules and what it does (scene-code.ts). */
 export function authoredHtml(markup: string, note = '', page?: ScenePage): string {
@@ -64,6 +98,16 @@ export function authoredHtml(markup: string, note = '', page?: ScenePage): strin
       hold(node.children, node.tag === 'template' ? `.querySelector('template${hook ? `[${hook[0]}${hook[1] ? `="${hook[1]}"` : ''}]` : ''}').content` : template);
     }
   };
+  // An element that holds drawings only is written empty, and filled by the script.
+  const parents = new Map<Element, Element>(), fills = new Map<string, Element[]>();
+  const empty = (nodes: readonly Node[]) => {
+    for (const node of nodes) if (typeof node !== 'string') {
+      const drawings = drawingsIn(node, namer);
+      if (drawings) { fills.set(drawings, [...fills.get(drawings) ?? [], node]); node.children = []; continue; }
+      for (const child of node.children) if (typeof child !== 'string') parents.set(child, node);
+      empty(node.children);
+    }
+  };
   // Each icon once per selector and attribute: every element it matches takes it.
   const sets = new Map<string, { selector: string; template: string; name: string; icon: string; at: number[]; all: number }>();
   const elements: Element[] = [];
@@ -72,7 +116,7 @@ export function authoredHtml(markup: string, note = '', page?: ScenePage): strin
     const icons: [string, string][] = [];
     for (const [name, value] of element.attrs) {
       if (value !== null && unescape(value).trimStart().startsWith('<svg')) icons.push([name, value]);
-      else kept.push(value === null ? ` ${name}` : ` ${name}="${value}"`);
+      else kept.push(value === null ? ` ${name}` : ` ${name}="${oneLine(value)}"`);
     }
     if (icons.length) {
       // The element is found by what names it: its value, its label, its slot, else its variant.
@@ -92,7 +136,7 @@ export function authoredHtml(markup: string, note = '', page?: ScenePage): strin
   };
   const inline = (node: Node): string => typeof node === 'string' ? node.trim() : `${open(node)}${node.children.map((child, index) => typeof child === 'string' ? phrase(child, index, node.children) : inline(child)).join('')}${VOID.has(node.tag) ? '' : `</${node.tag}>`}`;
   // An element holding only text and inline tags (a paragraph, a heading) stays on one line.
-  const INLINE = new Set(['span', 'strong', 'em', 'b', 'i', 'small', 'a', 'code', 'br', 'abbr', 'time']);
+  const INLINE = new Set(['span', 'strong', 'em', 'b', 'i', 'small', 'a', 'code', 'br', 'abbr', 'time', 'u', 's', 'mark', 'kbd', 'sub', 'sup']);
   const flat = (element: Element): boolean => element.children.every(child => typeof child === 'string' || (INLINE.has(child.tag) && flat(child)));
   const print = (node: Node, depth: number): string[] => {
     const pad = '  '.repeat(depth);
@@ -101,6 +145,7 @@ export function authoredHtml(markup: string, note = '', page?: ScenePage): strin
     return [pad + open(node), ...node.children.flatMap(child => print(child, depth + 1)), `${pad}</${node.tag}>`];
   };
   const nodes = parse(markup);
+  empty(nodes);
   hold(nodes);
   const html = nodes.flatMap(node => print(node, 0)).join('\n');
   // The script finds its own root (a scaffold, a list) and names it so: a scaffold by its layout, so screens shown together each set theirs.
@@ -112,7 +157,7 @@ export function authoredHtml(markup: string, note = '', page?: ScenePage): strin
   const indented = (text: string) => text.replace(/^(?=.)/gm, '  ');
   const style = page?.css ? `\n<style>\n${indented(page.css)}\n</style>\n` : '';
   for (const icon of page?.icons ?? []) namer.name(icon, 'icon');
-  if (!sets.size && !page) return `${html}\n${style}`;
+  if (!sets.size && !fills.size && !page) return `${html}\n${style}`;
   const name = (own ?? root?.tag ?? 'm-scaffold').replace(/^m-/, '').replace(/[-_]+/g, '-').replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase());
   const lines = [...sets.values()].flatMap(({ selector, template, name: attribute, icon, at, all }) => {
     const from = `${name}${template}`;
@@ -121,8 +166,9 @@ export function authoredHtml(markup: string, note = '', page?: ScenePage): strin
       ? `  for (const element of ${from}.querySelectorAll('${selector}')) element.setAttribute('${attribute}', ${icon});`
       : `  ${from}.querySelector('${selector}').setAttribute('${attribute}', ${icon});`;
   });
+  for (const [drawings, filled] of fills) lines.push(...fillLines(drawings, filled, elements, parents, element => `${name}${held.get(element) ?? ''}`));
   const register = page && registration(markup);
-  const icons = `${register ? `${indented(register.imports)}\n` : ''}${sets.size || page?.icons.length ? `${namer.imports('  ')}${namer.declarations('  ')}\n` : ''}`;
+  const icons = `${register ? `${indented(register.imports)}\n` : ''}${sets.size || fills.size || page?.icons.length ? `${namer.imports('  ')}${namer.declarations('  ')}\n` : ''}`;
   const does = register ? `${lines.length ? '\n\n' : ''}  // Registered once the icons are set: a list takes its rows' buttons as they are.\n${indented(register.calls).trimEnd()}${page.script ? `\n\n${indented(page.script)}\n\n${page.calls.map(call => `  ${call}(${name});`).join('\n')}` : ''}` : '';
   return `${html}\n${style}\n<script type="module">\n${icons}${note ? `  // ${note}\n` : ''}  const ${name} = document.querySelector('${rootSelector.replace(/'/g, "\\'")}');\n${lines.join('\n')}${does}\n</script>\n`;
 }

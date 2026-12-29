@@ -24,23 +24,49 @@
   },
   "glance": {
     "label": "glance",
-    "name": "order's buttons",
+    "name": "request's buttons",
     "background": "none",
     "content": {
-      "template": "order-card",
+      "template": "app",
+      "app": "request",
       "elements": [
         {
-          "id": "details",
-          "text": "Details",
+          "id": "decline",
+          "text": "Decline",
           "variant": "text"
         },
         {
-          "id": "track",
-          "text": "Track order",
-          "variant": "filled",
-          "icon": "schedule"
+          "id": "later",
+          "text": "Later",
+          "variant": "tonal"
+        },
+        {
+          "id": "pay",
+          "text": "Pay €24.60",
+          "variant": "filled"
         }
       ]
+    },
+    "stage": {
+      "devices": [
+        "phone"
+      ],
+      "device": "phone",
+      "height": 520,
+      "cameras": {
+        "phone": {
+          "zoom": 1,
+          "margin": 20,
+          "at": [
+            0.5,
+            0.046
+          ],
+          "on": [
+            0.5,
+            0
+          ]
+        }
+      }
     }
   },
   "groups": [
