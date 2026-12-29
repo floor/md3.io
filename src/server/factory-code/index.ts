@@ -268,7 +268,7 @@ function written(scene: FactoryScene): string {
   return [
     imports.join('\n'), icons.imports().trimEnd() + (icons.declarations() ? `\n${icons.declarations().trimEnd()}` : ''), text.includes('html`') || css ? HELPER : '',
     `// The scene: its components, and the page they stand in.\n${together(made)}`,
-    css && `// Its styles.\ndocument.head.append(html\`\n  <style>\n${css.replace(/^(?=.)/gm, '    ').replace(/\\/g, '\\\\').replace(/`/g, '\\`')}\n  </style>\n\`);`,
+    css && `// Its styles.\ndocument.head.append(html\`\n  <style>\n${css.replace(/^(?=.)/gm, '    ').replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$\{/g, '\\${')}\n  </style>\n\`);`,
     [`document.body.append(${alone ? `${alone}.element` : 'app'});`, ...opening].join('\n'), ...does.flatMap(({ script, call: start }) => [script.code, start]),
   ].filter(Boolean).join('\n\n') + '\n';
 }

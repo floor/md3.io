@@ -192,7 +192,7 @@ export function sceneCodes({ markup, html, vanilla, scrollTarget, draw }: Scene)
   // A menu its script opens from each row has no opener to name.
   for (const menu of elements.filter(element => element.tag === 'm-menu')) if (!elements.some(element => attr(element, 'id') === attr(menu, 'anchor'))) menu.attrs = menu.attrs.filter(([name]) => name !== 'anchor');
   const names = SCRIPTS.filter(([hook]) => hook.test(markup)).map(([, file]) => file);
-  const script = names.map(fileOf).join('\n\n').replace('$PLACES', places.size && names.includes('pick-places') ? placeList() : '[]');
+  const script = names.map(fileOf).join('\n\n').replace('$PLACES', () => places.size && names.includes('pick-places') ? placeList() : '[]');
   // The classes and the hooks the script writes or looks for.
   const literals = [...script.matchAll(/'([^'\n]*)'|`([^`]*)`/g)].map(match => match[1]
     // What a template computes is code: only the words quoted in it are the scene's.

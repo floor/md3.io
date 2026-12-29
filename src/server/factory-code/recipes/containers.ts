@@ -1,5 +1,6 @@
 // What the scene stands in or on: the scaffold, its bars, a card, a toolbar, and what opens over them.
 import type { Element } from '../../authored-html';
+import { unescape } from '../../authored-html';
 import type { Options, Value } from '../values';
 import { attr, camel, has, isElement, NoFactoryYet, off, own, slotted, unslotted, wordsOf, type Recipe } from './shared';
 
@@ -30,7 +31,7 @@ const scaffold: Recipe = { factory: 'createScaffold', from: 'material/components
   const settings: Options = {}, labels: Options = {}, panes: Options = {}, regions: Options = {};
   for (const [name, raw] of element.attrs) {
     if (/^(slot|class|style|id|hidden|data-.*)$/.test(name)) continue;
-    const value = raw === null ? true : NUMBERS.has(name) ? Number(raw) : raw;
+    const value = raw === null ? true : NUMBERS.has(name) ? Number(raw) : unescape(raw);
     if (name.endsWith('-label') && name !== 'handle-label') labels[camel(name.slice(0, -6))] = value; else settings[camel(name)] = value;
   }
   // Two in the same place stand together: a bar with its tabs under it.
