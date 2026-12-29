@@ -40,6 +40,7 @@ export function openAlbum({ home, cards, library, page, cover, title, about, lis
     const album = library[cards.indexOf(card)];
     title.textContent = album.title;
     about.textContent = album.about;
+    list.element.setAttribute('aria-label', album.title);
     list.clearSelection();
     rows.splice(0, rows.length, ...album.songs.map(([headline, length], index) => ({ id: String(index), headline, trailing: { type: 'text', content: length } })));
     list.refresh();

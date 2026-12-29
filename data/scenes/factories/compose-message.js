@@ -54,5 +54,6 @@ export function composeMessage({ screen, bar, destinations, places, button, shee
     show(false);
     to.input.focus({ preventScroll: true });
   });
-  sheet.on('close', () => wait(false));
+  // Closed with Escape, or by a press beside it.
+  sheet.on('close', () => { if (screen.element.inert) write(false); });
 }

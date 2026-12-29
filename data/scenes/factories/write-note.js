@@ -48,5 +48,6 @@ export function writeNote({ scaffold, button, sheet, title, text, cancel, save, 
     } else if (body || title.getValue().trim()) add(headline, body);
     close();
   });
-  sheet.on('close', () => wait(false));
+  // Closed with Escape, or by a press beside it.
+  sheet.on('close', () => { if (scaffold.element.inert) close(); });
 }

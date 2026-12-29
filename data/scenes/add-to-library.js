@@ -20,11 +20,12 @@ export function addToLibrary(app, signal) {
     menu.focus({ preventScroll: true });
   };
   const create = () => {
-    const title = name.value.trim() || item.textContent.trim(), kind = item.textContent.trim().replace('New ', '');
+    const title = name.value.trim() || item.textContent.trim();
     const card = document.createElement('m-card'), cover = document.createElement('div');
     card.setAttribute('variant', 'filled');
     card.setAttribute('headline', title);
-    card.setAttribute('subhead', `Your ${kind}`);
+    card.setAttribute('subhead', `Your ${item.getAttribute('value')}`);
+    card.setAttribute('heading-level', '2');
     cover.slot = 'media';
     cover.innerHTML = item.getAttribute('icon');
     card.append(cover);
@@ -50,5 +51,6 @@ export function addToLibrary(app, signal) {
     event.preventDefault();
     create();
   }, { signal });
-  sheet.addEventListener('close', () => { screen.inert = menu.inert = false; }, { signal });
+  // Closed with Escape, or by a press beside it.
+  sheet.addEventListener('close', () => { if (screen.inert) close(); }, { signal });
 }
