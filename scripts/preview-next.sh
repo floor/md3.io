@@ -293,8 +293,19 @@ if [[ -n "$material_commit" ]]; then
   phase=material-source
   if ! install_source_material; then
     if [[ "$material_commit" = "$material_head" ]]; then
-      "$bun" "$version_tool" source-failed "$material_failure" "$material_commit" "$phase" "$dispatch_mtime" ||
+      fail_out=$("$bun" "$version_tool" source-failed "$material_failure" "$material_commit" "$phase" "$dispatch_mtime" 2>/dev/null) ||
         echo 'Could not record the failed material source build.' >&2
+      IFS=$'\t' read -r fail_count fail_alert <<<"${fail_out:-}"
+      if [[ "${fail_alert:-}" = alert ]]; then
+        alert_msg="next.md3.io preview build failed ${fail_count} times in a row for material ${material_commit:0:8} (phase: ${phase})."
+        if [[ -n "${PREVIEW_ALERT_CMD:-}" ]]; then
+          eval "$PREVIEW_ALERT_CMD" || true
+        elif command -v team1 >/dev/null 2>&1; then
+          team1 send orchestrator@md3-io "$alert_msg" >/dev/null 2>&1 || true
+        else
+          echo "ALERT: $alert_msg" >&2
+        fi
+      fi
     fi
     # Undo an unsuccessful install before trying the last known source or registry package.
     git -C "$stage" restore -- package.json bun.lock
