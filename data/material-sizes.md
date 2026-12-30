@@ -1,4 +1,4 @@
-<!-- material 3.23.22, copied from https://raw.githubusercontent.com/floor/material/v3.23.22/SIZES.md -->
+<!-- material 3.23.23, copied from https://raw.githubusercontent.com/floor/material/v3.23.23/SIZES.md -->
 # Component sizes
 
 Measured by `bun run size` (scripts/size.ts). Each row imports only that
@@ -10,7 +10,7 @@ loads on demand. `vs core` is the gzipped delta against the `core` kernel
 (`pipe`, `createBase`, `withElement`) that every component starts from. A
 scenario that carries another component's code fails the run, not this table.
 
-Measured at 02f3dc1ff on 2026-12-29. Regenerate with
+Measured at 78537fba4 on 2026-12-30. Regenerate with
 `bun run size --markdown > SIZES.md` on the release candidate.
 
 <!-- size-table -->
