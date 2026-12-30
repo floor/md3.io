@@ -372,7 +372,7 @@ async function main(): Promise<number> {
     site = origin ? null : Bun.spawn(['bun', import.meta.path, '--serve'], { cwd: root, env, stdin: 'ignore', stdout: 'pipe', stderr: 'inherit' });
     const base = (origin ?? `https://127.0.0.1:${site ? await listeningPort(site) : ''}`).replace(/\/$/, '');
     const localHttps = base.startsWith('https://127.0.0.1');
-    const siteGet = (path: string) => localHttps ? http2Get(base, path) : fetch(base + path);
+    const siteGet = (path: string) => localHttps ? http2Get(base, path) : fetch(base + path, { headers: { 'User-Agent': 'floor-check/lighthouse' } });
     const started = performance.now();
     let measured = '';
     try {
@@ -393,7 +393,9 @@ async function main(): Promise<number> {
       async function lighthouseRun(path: string, trace: boolean): Promise<Run> {
         const chrome = await chromeLauncher.launch({ chromePath, chromeFlags: ['--headless=new', '--no-sandbox', '--ignore-certificate-errors', '--allow-insecure-localhost', '--disable-quic'], logLevel: 'error' });
         try {
-          const result = await lighthouse(base + path, { port: chrome.port, output: 'json', logLevel: 'error', onlyCategories: ['performance'] });
+          const result = await lighthouse(base + path, { port: chrome.port, output: 'json', logLevel: 'error', onlyCategories: ['performance'],
+            // A published site counts its visits: this name lets it leave ours out.
+            ...(origin && { emulatedUserAgent: 'floor-check/lighthouse' }) });
           const lhr = result?.lhr;
           if (lhr && (lhr.configSettings.formFactor !== 'mobile' || lhr.configSettings.throttlingMethod !== 'simulate')) {
             throw new SettingsError(`Lighthouse ran ${lhr.configSettings.formFactor} / ${lhr.configSettings.throttlingMethod}; the budget requires mobile with simulated throttling`);

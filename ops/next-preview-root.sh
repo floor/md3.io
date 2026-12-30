@@ -114,8 +114,8 @@ preview_http
 preview_https
 production
 done=1
-public_next=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 https://next.md3.io/ || true)
-public_production=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 https://md3.io/ || true)
+public_next=$(curl -A floor-check/preview-setup -s -o /dev/null -w '%{http_code}' --max-time 10 https://next.md3.io/ || true)
+public_production=$(curl -A floor-check/preview-setup -s -o /dev/null -w '%{http_code}' --max-time 10 https://md3.io/ || true)
 echo "Public https://next.md3.io/: $public_next. Public https://md3.io/: $public_production."
 if [[ $public_next = 200 && $public_production = 200 ]]; then
   echo 'Done: https://next.md3.io/ is the preview.'
