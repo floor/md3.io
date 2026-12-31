@@ -32,12 +32,6 @@ export const listenApp = ([like, ...controls]: readonly string[]): string => {
     + `<div class="property-listen__controls">${controls.join('')}</div></div></div><div class="property-duo__wide">${label('Up next')}${m('list', { 'aria-label': 'Evening mix', selection: 'single', value: '0', 'data-queue': true }, TRACKS.map(({ title, artist, length, cover }, at) => m('list-item', { value: String(at), headline: title, 'supporting-text': artist, 'trailing-text': clock(length), 'leading-image': rowCover(cover), ...(at ? {} : { selected: true }) })).join(''))}`, ' property-app--listen');
 };
 
-const DETAILS = [['calendarToday', 'Thursday 14 January', '14:00 to 15:00'], ['nearMe', 'The Old Mill, room 3', 'Or on video, from anywhere'], ['groups', '6 guests', '3 going, 1 not, 2 have not answered']] as const;
-/** One answer, and the ways to give it (https://m3.material.io/components/split-button/guidelines). */
-export const inviteApp = (yes: string): string => duoApp('data-invite-app', appBar('Invitation', ['arrowBack', 'Back to the inbox'], [['moreVert', 'More options']]),
-  `<p class="property-duo__title">Design review</p>${m('list', { 'aria-label': 'Details', selection: 'none' }, DETAILS.map(([icon, headline, text]) => m('list-item', { headline, 'supporting-text': text, 'leading-icon': symbols[icon] })).join(''))}`,
-  `<p>Hi everyone, we look at the new checkout together and choose what ships first. Bring one thing you would remove.</p><p>Rosa</p><div class="property-invite"><p role="status" data-said>Going?</p><div>${yes}${m('button', { variant: 'tonal' }, 'No')}${m('button', { variant: 'tonal' }, 'Maybe')}</div></div>`, ' property-app--invite');
-
 /** The album a card opens, where the card's title is not its own. */
 const RECORDS: Record<string, string> = { 'Listen to Queen': 'A Night at the Opera' };
 type CardItem = { markup: string; config: Record<string, unknown> };

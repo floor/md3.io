@@ -14,9 +14,11 @@ export function openSetting({ screen, lists, switches, opened, bar, rows, back, 
   for (const list of lists) {
     list.on('select', (event) => {
       event.preventDefault();
+      const page = pageOf(event.item.id);
+      if (!page) return;
       opener = event.action;
       bar.setTitle(event.item.id);
-      rows.replaceChildren(pageOf(event.item.id));
+      rows.replaceChildren(page);
       show(true);
     });
   }

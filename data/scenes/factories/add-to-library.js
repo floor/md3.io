@@ -55,5 +55,6 @@ export function addToLibrary({ scaffold, menu, kinds, sheet, name, cancel, save,
     event.preventDefault();
     add();
   });
-  sheet.on('close', () => wait(false));
+  // Closed with Escape, or by a press beside it.
+  sheet.on('close', () => { if (scaffold.element.inert) close(); });
 }

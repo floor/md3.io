@@ -22,6 +22,7 @@ export function writeNote(app, signal) {
     const card = document.createElement('m-card'), below = [...column.children], tops = below.map((other) => other.offsetTop);
     card.setAttribute('variant', 'outlined');
     card.setAttribute('clickable', '');
+    card.setAttribute('heading-level', '3');
     card.append(document.createElement('p'));
     column.prepend(card);
     return () => {
@@ -48,5 +49,6 @@ export function writeNote(app, signal) {
     }
     close();
   }, { signal });
-  sheet.addEventListener('close', () => { screen.inert = button.inert = false; }, { signal });
+  // Closed with Escape, or by a press beside it.
+  sheet.addEventListener('close', () => { if (screen.inert) close(); }, { signal });
 }

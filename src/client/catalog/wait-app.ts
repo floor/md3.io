@@ -123,11 +123,14 @@ const maps = (app: App) => {
   const task = $(scene, '[data-task]'), left = $(scene, '[data-left]'), main = $(scene, '[data-does="pause"]'), skip = $(scene, '[data-does="cancel"]');
   const size = (row: Element) => Number(row.getAttribute('data-size')), says = (row: Element, what: string) => row.setAttribute('supporting-text', `${size(row)} MB · ${what}`);
   let at = 0;
+  // The drawing shows as far as its own part has come.
+  const drawing = $<HTMLElement>(scene, '[data-map]'), draw = (value: number) => { if (!at) drawing.style.setProperty('--here', `${value}%`); };
   const next = (from = 0) => {
     const row = rows[at];
+    draw(from);
     if (!row && skip.matches(':focus-within, :focus')) main.focus({ preventScroll: true });
     skip.hidden = !row;
-    if (!row) { text(task, 'All maps are here'); text(left, 'They open without a connection'); text(main, 'Update them'); return again(3600, restart); }
+    if (!row) { text(task, 'Rome is on this phone'); text(left, 'It opens without a connection'); text(main, 'Update'); return again(3600, restart); }
     says(row, 'Downloading');
     text(task, row.getAttribute('headline')!);
     text(main, 'Pause');
@@ -135,7 +138,7 @@ const maps = (app: App) => {
   };
   const download = transfer(app, progress, {
     step: () => 2 + Math.random() * 6,
-    moved: value => { const row = rows[at]; if (row) text(left, `${Math.round(size(row) * value / 100)} of ${size(row)} MB`); },
+    moved: value => { const row = rows[at]; draw(value); if (row) text(left, `${Math.round(size(row) * value / 100)} of ${size(row)} MB`); },
     done: () => { says(rows[at]!, 'On this phone'); at++; next(); },
   });
   const restart = () => { at = 0; for (const row of rows) says(row, 'Waiting'); next(); };
