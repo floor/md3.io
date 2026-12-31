@@ -72,8 +72,18 @@ export function releaseBuildOf(html: string): string | undefined {
 export function setProductionBuild(version: string | undefined): void {
   productionBuild = version && release.test(version) ? version : undefined;
 }
-/** The version a release shows: Stable the release production is built with, Preview the build next.md3.io runs (npm's tags until each is known). */
-export const releaseVersion = (id: string): string | undefined => id === 'next' ? previewNumber(previewBuild ?? versions.next, releaseVersion('latest'))
+/** The minor after a release: the one material's next branch prepares. */
+export function minorAfter(stable: string | undefined): string | undefined {
+  const [, major, minor] = semver.exec(stable ?? '') ?? [];
+  return major && `${major}.${Number(minor) + 1}.0`;
+}
+/**
+ * The version a release shows: Stable the release production is built with, Preview the build next.md3.io runs (npm's
+ * tags until each is known). A server that reads neither site has no build to name: its Preview is the minor after
+ * Stable, not npm's next tag, which stays behind the branch.
+ */
+export const releaseVersion = (id: string): string | undefined => id === 'next'
+  ? previewBuild || OTHER_ORIGIN ? previewNumber(previewBuild ?? versions.next, releaseVersion('latest')) : minorAfter(releaseVersion('latest'))
   : id === 'latest' ? ownRelease() ?? productionBuild ?? versions.latest : versions[id];
 
 /** The number a release switch writes out. The preview is its minor alone (the owner, 2026-12-21: "we just want 3.22 as simple as this"); the release toolbar's label names the full build. */
