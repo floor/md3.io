@@ -20,12 +20,13 @@ const line = (text: string, rest = '') => `<p class="property-wait__text"${rest}
 const refresh: [Icon, string, Record<string, unknown>] = ['refresh', 'Refresh', { 'data-does': 'start' }];
 const image = (id: number, width: number, height: number, alt: string) => `<img src="https://picsum.photos/id/${id}/${width}/${height}" alt="${alt}" width="${width}" height="${height}">`;
 
-/** A table looked for, then the times found: the wait has the middle of the screen, as its content will. */
-const bookingApp = (indicator: string) => app('booking', appScreen({ top: appBar('Book a table'), main: `<div class="property-wait">`
-  + state('wait', indicator + title('Finding a table') + line('Ristorante Lumen, four people') + button('Cancel', 'cancel'), true)
-  + state('done', title('Three tables for four') + line('Ristorante Lumen, tonight') + `<div class="property-wait__choice">${['19:15', '20:00', '21:30'].map(time => button(time, 'book', 'tonal')).join('')}</div>` + button('Look again', 'start'))
-  + state('booked', title('See you tonight') + line('Four people', ' data-booked') + button('Change the time', 'start', 'tonal'))
-  + state('off', title('No table yet') + line('Ristorante Lumen, four people') + button('Find a table', 'start', 'filled'))
+const FINDS = [[429, 'Red fruit in a white bowl', 'Raspberries', 'Rubus idaeus, at their best in July'], [766, 'Dark brown beans, close up', 'Coffee beans', 'The seeds of a red cherry, roasted'], [1080, 'Red fruit in green baskets', 'Strawberries', 'Fragaria × ananassa, at their best in June']] as const;
+/** A photo, and what is on it: the indicator over the photo, on its container, until the answer comes. */
+const lookApp = (indicator: string) => app('look', appScreen({ top: appBar('What is it?'), main: `<div class="property-look"><div class="property-look__view">`
+  + FINDS.map(([id, alt, name, about], index) => `<img src="https://picsum.photos/id/${id}/640/640" alt="${alt}" width="640" height="640" data-look="${name}" data-about="${about}"${index ? ' hidden' : ''}>`).join('')
+  + state('wait', indicator, true, ' class="property-look__over"') + '</div>'
+  + `<div role="status">${title('Looking at your photo', ' data-found')}${line('It takes a moment', ' data-says')}</div>`
+  + state('wait', button('Cancel', 'cancel', 'outlined'), true) + state('done', button('Another photo', 'other', 'tonal')) + state('off', button('Look it up', 'start', 'filled'))
   + '</div>' }));
 
 const TABLES = [['Ristorante Lumen', 'Italian, 400 m', '19:30', 835], ['The Old Mill', 'Grill, 1.2 km', '20:00', 292], ['Chez Mado', 'French, 650 m', 'Full', 999], ['Kaze', 'Japanese, 900 m', '19:15', 326], ['Green Fork', 'Vegetarian, 300 m', '20:45', 627], ['Taverna Eleni', 'Greek, 1.5 km', '19:00', 49], ['Casa Pilar', 'Tapas, 750 m', 'Full', 488], ['The Pantry', 'Bistro, 1 km', '20:15', 42], ['Saffron', 'Indian, 1.1 km', '19:45', 312], ['Harbour House', 'Seafood, 2 km', '21:00', 1050]] as const;
@@ -50,7 +51,7 @@ const ALBUMS: readonly (readonly [string, Icon, readonly (readonly [number, stri
 /** Albums on a tablet: the one opened loads in the middle of its page, larger as the page is. */
 const albumsApp = (indicator: string) => app('albums', appScreen({ top: appBar(ALBUMS[0]![0]),
   leading: m('navigation-rail', { value: ALBUMS[0]![0], 'aria-label': 'Albums', 'no-toggle': true, 'data-albums': true }, ALBUMS.map(([name, icon]) => m('navigation-rail-item', { value: name, icon: symbols[icon] }, name)).join('')),
-  main: `<div class="property-wait property-wait--page">${state('wait', indicator, true)}</div>`
+  main: `<div class="property-wait">${state('wait', indicator, true)}</div>`
     + ALBUMS.map(([name, , photos]) => `<div class="property-saved__grid" data-album="${name}" hidden>${photos.map(([id, alt]) => image(id, 320, 320, alt)).join('')}</div>`).join('') }));
 
 const PHOTOS = [[1011, 'A canoe on a turquoise lake'], [1015, 'A fjord seen from its cliff'], [1018, 'Green mountains under clouds'], [1043, 'A river under tall pines'], [1016, 'A red canyon at dusk'], [1036, 'Yellow tents in the snow']] as const;
@@ -79,4 +80,4 @@ const articleApp = (progress: string) => app('article', appScreen({ top: appBar(
   + `<article class="property-article-page" data-page hidden><p class="property-wait__title">A week on the lake</p>${image(1015, 960, 420, 'A fjord seen from its cliff')}`
   + '<p>We left the car where the road ends and carried the boats the last stretch. The water was so still that the first stroke of the paddle felt like a rude remark.</p><p>By noon the wind had found us. We stayed close to the shore, counted herons, and stopped where the trees come down to the stones.</p></article>' }));
 
-export const WAIT_APPS = { booking: bookingApp, tables: tablesApp, recipes: recipesApp, albums: albumsApp, photos: photosApp, maps: mapsApp, episodes: episodesApp, article: articleApp } satisfies Record<string, (indicator: string) => string>;
+export const WAIT_APPS = { look: lookApp, tables: tablesApp, recipes: recipesApp, albums: albumsApp, photos: photosApp, maps: mapsApp, episodes: episodesApp, article: articleApp } satisfies Record<string, (indicator: string) => string>;
