@@ -9,11 +9,6 @@
       "app": "queue",
       "elements": [
         {
-          "id": "episodes",
-          "variant": "inset",
-          "insetStart": 88
-        },
-        {
           "id": "days",
           "variant": "full-width"
         }

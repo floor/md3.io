@@ -53,10 +53,11 @@ const EPISODES = [
   ['Today', [[58, 'The lighthouse keeper', 'Slow mornings · 45 min'], [1015, 'A week on the lake', 'Field notes · 32 min'], [1060, 'Behind the bar', 'First cup · 24 min']]],
   ['Later this week', [[312, 'The honey season', 'Field notes · 28 min'], [999, 'A tart, slowly', 'Sunday table · 37 min']]],
 ] as const;
-/** What to listen to next: insets between the episodes of a day, from where their names start, and a full line between days. */
-export const queueApp = ([inset, full]: readonly string[]): string => `<div class="property-app property-app--scaffold property-queue" data-playground-set data-queue-app>${appScreen({ top: appBar('Up next', ['arrowBack', 'Back to the shows'], [['search', 'Search']]),
-  main: EPISODES.map(([day, episodes]) => `<section aria-label="${day}"><p class="property-queue__day" aria-hidden="true">${day}</p>${episodes.map(([photo, title, about]) => `<div class="property-queue__row">${image(photo, 112, 112, '')}<div><p>${title}</p><p>${about}</p></div>`
-    + `${m('icon-button', { icon: symbols.playCircle, 'aria-label': `Play ${title}`, 'data-play': title })}</div>`).join(inset)}</section>`).join(full) })}</div>`;
+/** What to listen to next: a list for each day, its own insets between the episodes, and a full line between days. */
+export const queueApp = ([full]: readonly string[]): string => `<div class="property-app property-app--scaffold property-queue" data-playground-set data-queue-app>${appScreen({ top: appBar('Up next', ['arrowBack', 'Back to the shows'], [['search', 'Search']]),
+  main: EPISODES.map(([day, episodes]) => `<p class="property-queue__day" aria-hidden="true">${day}</p>${m('list', { 'aria-label': day, selection: 'none' }, episodes.map(([photo, title, about]) =>
+    m('list-item', { headline: title, 'supporting-text': about, 'leading-image': `https://picsum.photos/id/${photo}/112/112` }, m('icon-button', { slot: 'trailing', icon: symbols.playCircle, 'aria-label': `Play ${title}`, 'data-play': title })))
+    .join(m('list-item', { kind: 'divider', inset: true })))}`).join(full) })}</div>`;
 
 /** Values that show as they move (https://m3.material.io/components/sliders/guidelines). */
 export const displayApp = ([brightness, size, warmth]: readonly string[]): string => duoApp('data-display-app', appBar('Display', ['arrowBack', 'Settings']),
