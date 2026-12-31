@@ -4,31 +4,10 @@
 import 'material/elements/css/ripple';
 import 'material/elements/css/segmented-button';
 import { defineSegmentedButton } from 'material/components/segmented-button/element';
-import { symbols } from '../../shared/icons';
 import { findPlaces } from '../../../data/scenes/find-places.js';
 import { glanceLists } from './glance';
+import { playOne } from './play-one';
 import { runScene } from './scene-app';
-
-// The downloads' play buttons: one plays at a time, and shows what stops it.
-const playOne = (visual?: Element): void | (() => void) => {
-  const app = visual?.querySelector('[data-places]');
-  if (!app) return;
-  let playing: Element | undefined;
-  const set = (button: Element, on: boolean) => {
-    button.setAttribute('icon', on ? symbols.pauseCircle : symbols.playCircle);
-    button.setAttribute('aria-label', `${on ? 'Pause' : 'Play'} ${button.getAttribute('data-play')}`);
-  };
-  // The list takes the buttons into its own root: the press is found on its path.
-  const press = (event: Event) => {
-    const button = event.composedPath().find((target): target is Element => target instanceof Element && target.hasAttribute('data-play'));
-    if (!button) return;
-    if (playing) set(playing, false);
-    playing = playing === button ? undefined : button;
-    if (playing) set(playing, true);
-  };
-  app.addEventListener('click', press);
-  return () => app.removeEventListener('click', press);
-};
 
 export const define = (visual?: Element): void | (() => void) => {
   defineSegmentedButton();

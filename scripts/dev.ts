@@ -2,6 +2,8 @@
 //
 //   material/src changes     → build material, link any new dist files, build md3.io, then
 //                              restart the server
+//   bun.lock changes         → install (a new material version), build md3.io, then restart
+//                              the server; the same at each start
 //   src/client, src/shared,
 //   icons change             → build md3.io, then restart the server
 //   examples, styles, data   → build md3.io, then restart the server
@@ -14,7 +16,7 @@
 // used to run under `bun --watch`, which restarted it in the middle of material's build --
 // material deletes dist and renames the new one in -- so it died on a missing module and,
 // its watched files gone, never came back.
-import { existsSync, lstatSync, readFileSync, readdirSync, realpathSync, renameSync, symlinkSync, unlinkSync, watch } from 'node:fs';
+import { existsSync, lstatSync, readFileSync, readdirSync, realpathSync, renameSync, symlinkSync, unlinkSync, watch, watchFile } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import type { Subprocess } from 'bun';
 
@@ -52,8 +54,8 @@ const mtrlRoot = dirname(realpathSync(resolve(root, 'node_modules/material/packa
 // material's sources are watched and built only when md3.io links a checkout the old way (file:../material).
 const mtrlSources = !localMaterial && mtrlRoot !== installed && existsSync(resolve(mtrlRoot, 'src'));
 
-type Step = 'mtrl' | 'link' | 'site' | 'server';
-const order: Step[] = ['mtrl', 'link', 'site', 'server'];
+type Step = 'mtrl' | 'link' | 'install' | 'site' | 'server';
+const order: Step[] = ['mtrl', 'link', 'install', 'site', 'server'];
 const pending = new Set<Step>();
 let running = false;
 let server: Subprocess | null = null;
@@ -160,6 +162,10 @@ const link = async () => {
   return !missing || build('material link', ['bun', 'install'], root);
 };
 
+// The packages bun.lock names. Not over a local material: its link stands where the npm copy would go. A failed install
+// stops the pass while a server runs; at the start, offline say, the site still comes up on the packages it has.
+const install = async () => !!localMaterial || await build('packages', ['bun', 'install', '--frozen-lockfile'], root) || !server;
+
 async function drain() {
   if (running) return;
   running = true;
@@ -169,6 +175,7 @@ async function drain() {
     pending.delete(step);
     const ok = step === 'mtrl' ? await build('material', ['bun', 'run', 'build'], mtrlRoot)
       : step === 'link' ? await link()
+      : step === 'install' ? await install()
       : step === 'site' ? await build('md3.io', ['bun', 'scripts/build.ts'], root)
       : await restart();
     // Nothing downstream of a failed build should pick up its result.
@@ -198,9 +205,11 @@ for (const dir of ['src/client', 'src/shared', 'icons', 'styles', 'data/scenes',
 on(resolve(root, 'src/server'), 'server');
 on(resolve(root, 'server.ts'), 'server');
 on(resolve(root, 'docs'), 'server');
+// By its times, not watch(): git and bun put a new bun.lock in the old one's place, and a watch stays on the old one.
+watchFile(resolve(root, 'bun.lock'), { interval: 2000 }, (now, before) => { if (now.mtimeMs && now.mtimeMs !== before.mtimeMs) schedule('install'); });
 console.log(`Watching ${localMaterial ? `${localMaterial}/dist` : mtrlSources ? `${mtrlRoot}/src` : 'npm\'s material (fixed)'}, src/client, src/shared, src/server, server.ts, styles, icons and docs. Live reload on port ${liveReloadPort}.`);
 
-schedule('site');
+schedule('install');
 
 for (const signal of ['SIGINT', 'SIGTERM'] as const) process.on(signal, () => {
   incoming?.kill();

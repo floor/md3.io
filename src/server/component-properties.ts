@@ -33,8 +33,8 @@ import { deleteApp } from './dialog-screens';
 import { PICKER_APPS, eventApp } from './picker-screens';
 import { SELECT_APPS } from './select-screens';
 import { eatsApp } from './chip-screens';
-import { albumsApp, callApp, inviteApp, listenApp, requestApp } from './action-screens';
-import { deliveryApp, displayApp, recipeApp, bowlApp, switchesApp } from './control-screens';
+import { albumsApp, callApp, listenApp, requestApp } from './action-screens';
+import { deliveryApp, displayApp, queueApp, recipeApp, bowlApp, switchesApp } from './control-screens';
 import { TEXT_APPS } from './text-screens';
 import { appBar as smallBar, appScreen, inSlot } from './app-screen';
 import { albumPage, placeContent, type Place } from './place-screens';
@@ -54,6 +54,7 @@ import { MENU_APPS } from './menu-screens';
 import { FORMATTING, TOOLTIP_APPS, TRACKS } from './tooltip-screens';
 import { alertWith, FIELDS_APPS } from './scroll-screens';
 import { WAIT_APPS } from './wait-screens';
+import { shopApp, walkApp } from './walk-screens';
 import { SEARCH_APPS, searchApp } from './search-screens';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -429,7 +430,6 @@ const elementOf = (slug: string, settings: Record<string, unknown>): { markup: s
   return { config, markup };
 };
 const dividedRow = (headline: string, supporting: string, icon: keyof typeof symbols) => m('list', { 'aria-label': headline }, m('list-item', { headline, 'supporting-text': supporting, 'leading-icon': symbols[icon] }));
-const summaryRows = (rows: [string, string][]) => m('list', { 'aria-label': 'Summary' }, rows.map(([headline, price]) => m('list-item', { headline, 'trailing-text': price })).join(''));
 const searchElement = (slug: string, settings: Record<string, unknown>) => elementOf(slug, { placeholder: 'Search mail', ariaLabel: 'Search mail', suggestions: ['Invoice from Lumen', 'Ada Vale', 'Trip to Lisbon'].map(text => ({ text, icon: 'schedule', group: 'Recent' })),
   ...settings, ...(settings.avatar ? { avatar: avatarImg, avatarLabel: 'Ada Vale\'s account' } : {}) });
 type ElementItem = Record<string, unknown> & { id: string };
@@ -443,8 +443,8 @@ const sheetElement = (slug: string, options: Record<string, unknown>, content: s
 type AppItems = ReturnType<typeof elementsOf>;
 const written = (app: (elements: readonly string[]) => string) => (items: AppItems) => app(items.map(item => item.markup));
 const GLANCE_APPS = {
-  switches: written(switchesApp), bowl: bowlApp, delivery: written(deliveryApp), recipe: written(recipeApp), display: written(displayApp),
-  request: written(requestApp), listen: written(listenApp), invite: (items: AppItems) => inviteApp(items[0]!.markup), albums: albumsApp,
+  switches: written(switchesApp), bowl: bowlApp, delivery: written(deliveryApp), recipe: written(recipeApp), queue: written(queueApp), display: written(displayApp),
+  request: written(requestApp), listen: written(listenApp), shop: (items: AppItems) => shopApp(items[0]!.markup), walk: (items: AppItems) => walkApp(items[0]!.markup), albums: albumsApp,
 };
 /** A template: what it shows, from its settings and the value's options, which the code is written from too. */
 const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>, options: Record<string, unknown>) => Made> = {
@@ -557,9 +557,6 @@ showAll.on('click', () => {
   between: (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: settings.orientation === 'vertical'
     ? `<div class="property-divider property-divider--row">${([['bold', 'Bold'], ['italic', 'Italic']] as const).map(([icon, label]) => m('icon-button', { icon: symbols[icon], 'aria-label': label })).join('')}${markup}${([['link', 'Link'], ['image', 'Image']] as const).map(([icon, label]) => m('icon-button', { icon: symbols[icon], 'aria-label': label })).join('')}</div>`
     : `<div class="property-divider">${dividedRow('Wi-Fi', 'Home network', 'wifi')}${markup}${dividedRow('Bluetooth', 'Off', 'bluetooth')}</div>` }; },
-  // An order's summary: what it adds up to, under a line.
-  'order-summary': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-card property-card--form" data-playground-set>${m('card', { variant: 'outlined', headline: 'Order 2041', subhead: 'Arrives tomorrow' },
-    `<div class="property-summary">${summaryRows([['Guji, whole beans', '€28'], ['Paper filters', '€6']])}${items[0]!.markup}${summaryRows([['Delivery', '€9']])}${items[1]!.markup}${summaryRows([['Total', '€43']])}</div>`)}</div>` }; },
   // An app's destinations and what each shows (place-screens.ts), the current one shown (src/client/catalog/glance.ts): a
   // bar under them, a rail or a drawer beside them, tabs over them.
   places: (slug, settings) => {
@@ -714,10 +711,6 @@ showAll.on('click', () => {
   'photo-post': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-card property-card--post" data-playground-set>${m('card', { variant: 'elevated', headline: 'Base camp', subhead: 'Ada Vale · 2 hours ago' },
     '<img slot="media" src="https://picsum.photos/id/1036/720/360" width="720" height="360" alt="Tents beside a stone wall in a snowy valley">'
     + `<div class="property-card__row">${items.map(item => item.markup).join('')}</div>`)}</div>` }; },
-  // A bag of coffee to buy.
-  'product-card': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-card property-card--concert" data-playground-set>${m('card', { variant: 'elevated', headline: 'Guji, whole beans', subhead: '250 g · €14' },
-    '<img slot="media" src="https://picsum.photos/id/766/720/360" width="720" height="360" alt="Roasted coffee beans">'
-    + `<div class="property-scene__actions">${items.map(item => item.markup).join('')}</div>`)}</div>` }; },
   // A coffee to order: each choice a group under its name.
   'coffee-card': (slug, settings) => { const items = elementsOf(slug, settings); return { items, markup: `<div class="property-card property-card--order" data-playground-set>${m('card', { variant: 'elevated', headline: 'Filter coffee', subhead: 'Ethiopia, Guji' },
     '<img slot="media" src="https://picsum.photos/id/1060/720/270" width="720" height="270" alt="Water poured from a kettle over a paper filter">'
@@ -1030,7 +1023,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>A line or a circle, flat or wavy, thin or thick.</li>'
       + '<li>With a value, from 0 to its maximum; indeterminate, when the end is not known.</li>'
       + '<li>The value can show as a percentage; its label for screen readers is <code>aria-label</code>.</li></ul>',
-    caption: 'Maps coming down one after the other. Pause one, or skip it.', kind: 'progress',
+    caption: 'A city kept for a trip: its map shows as it comes down. Pause it, or skip a part.', kind: 'progress',
   },
   'loading-indicator': {
     points: '<ul><li>A short wait, shown as a shape that changes: a screen loading, a list refreshing.</li>'
@@ -1184,7 +1177,7 @@ const NOTES: Partial<Record<string, ExpressiveNote>> = {
       + '<li>The leading half does the action; the trailing half opens the menu.</li>'
       + '<li>Filled, tonal, outlined or elevated, shared by both halves.</li>'
       + '<li>Five sizes, from XS to XL.</li></ul>',
-    caption: 'Yes, or open the menu to say how you will be there.', kind: 'split-button',
+    caption: 'A walk to dinner: Start sets off along the map, and the menu shows the way first or sets off later.', kind: 'split-button',
   },
   fab: {
     points: '<ul><li>The screen\'s most important action, always within reach.</li>'

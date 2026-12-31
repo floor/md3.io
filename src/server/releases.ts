@@ -18,7 +18,20 @@ const installed = (() => {
 // next tag (the owner, 2026-12-17: "the chip on md3.io should show the last merged"; "next.md3.io do not use npm tag
 // next"). Read from the md3-preview marker its pages carry (next-preview.ts); the preview site sets its own.
 let previewBuild: string | undefined;
-const PREVIEW_ORIGIN = process.env.MD3_PREVIEW_ORIGIN || 'https://next.md3.io';
+/**
+ * Where a site reads the other one's version. The two published sites share a server, so each asks the other there, on
+ * the port its ecosystem file names: through the public address, a read every two minutes counted as some 1,440 visits
+ * a day between them (the owner, 2026-12-30: "our own scripts must not be counted in md3.io's Cloudflare analytics").
+ * Any other server (a dev server, a test, a check) reads neither site, unless it names an address; npm's tags stand in.
+ */
+export function otherSiteOrigin(env: Record<string, string | undefined>): string | undefined {
+  const named = env.MD3_PREVIEW ? env.MD3_PRODUCTION_ORIGIN : env.MD3_PREVIEW_ORIGIN;
+  if (named) return named;
+  if (env.NODE_ENV !== 'production' || env.MD3_LIVE_RELOAD_PORT) return undefined;
+  if (env.MD3_PREVIEW) return env.PORT === '4301' ? 'http://127.0.0.1:4300' : undefined;
+  return env.PORT === '4300' ? 'http://127.0.0.1:4301' : undefined;
+}
+const OTHER_ORIGIN = otherSiteOrigin(process.env);
 /** The material build named by a preview page's marker, `<meta name="md3-preview" content="material <version>; next <sha>">`. */
 export function previewBuildOf(html: string): string | undefined {
   const version = /<meta name="md3-preview" content="material ([^;"]+);/.exec(html)?.[1];
@@ -48,7 +61,6 @@ export function previewNumber(build: string | undefined, stable: string | undefi
 // production reads the preview's build from the preview's pages. npm's latest stands in until it is known.
 const release = /^\d+\.\d+\.\d+$/;
 let productionBuild: string | undefined;
-const PRODUCTION_ORIGIN = process.env.MD3_PRODUCTION_ORIGIN || 'https://md3.io';
 /** The release this site is built with, when it is the production site: the one its pages name. */
 export const ownRelease = (): string | undefined => !process.env.MD3_PREVIEW && installed && release.test(installed) ? installed : undefined;
 /** The material release named by a production page's marker, `<meta name="md3-release" content="material <version>">` (base.eta). */
@@ -60,8 +72,22 @@ export function releaseBuildOf(html: string): string | undefined {
 export function setProductionBuild(version: string | undefined): void {
   productionBuild = version && release.test(version) ? version : undefined;
 }
+/** The minor after a release: the one material's next branch prepares. */
+export function minorAfter(stable: string | undefined): string | undefined {
+  const [, major, minor] = semver.exec(stable ?? '') ?? [];
+  return major && `${major}.${Number(minor) + 1}.0`;
+}
+/**
+ * The preview of a server that reads neither site, from npm's next tag: the tag stays behind the branch, so one that
+ * is still of Stable's minor names the minor after it. Without a tag there is no number.
+ */
+export function previewFromTag(tag: string | undefined, stable: string | undefined): string | undefined {
+  const [, major, minor] = semver.exec(tag ?? '') ?? [], after = minorAfter(stable);
+  return major && after && Bun.semver.order(`${major}.${minor}.0`, after) < 0 ? after : tag;
+}
 /** The version a release shows: Stable the release production is built with, Preview the build next.md3.io runs (npm's tags until each is known). */
-export const releaseVersion = (id: string): string | undefined => id === 'next' ? previewNumber(previewBuild ?? versions.next, releaseVersion('latest'))
+export const releaseVersion = (id: string): string | undefined => id === 'next'
+  ? previewBuild || OTHER_ORIGIN ? previewNumber(previewBuild ?? versions.next, releaseVersion('latest')) : previewFromTag(versions.next, releaseVersion('latest'))
   : id === 'latest' ? ownRelease() ?? productionBuild ?? versions.latest : versions[id];
 
 /** The number a release switch writes out. The preview is its minor alone (the owner, 2026-12-21: "we just want 3.22 as simple as this"); the release toolbar's label names the full build. */
@@ -69,10 +95,10 @@ export const switchVersion = (id: string, version: string | undefined): string |
 
 /** Reads the build next.md3.io runs. Not on the preview site itself, which knows it. */
 export async function refreshPreviewBuild(onChange?: () => void): Promise<void> {
-  if (process.env.MD3_PREVIEW) return;
+  if (process.env.MD3_PREVIEW || !OTHER_ORIGIN) return;
   try {
-    // A query of its own each time: the page, not a copy an edge cache kept.
-    const response = await fetch(`${PREVIEW_ORIGIN}/?build=${Date.now()}`, { signal: AbortSignal.timeout(8000), headers: { accept: 'text/html' } });
+    // A query of its own each time: the page, not a copy an edge cache kept, should the address named have one.
+    const response = await fetch(`${OTHER_ORIGIN}/?build=${Date.now()}`, { signal: AbortSignal.timeout(8000), headers: { accept: 'text/html' } });
     if (!response.ok) return;
     const version = previewBuildOf(await response.text());
     if (!version || version === previewBuild) return;
@@ -85,9 +111,9 @@ export async function refreshPreviewBuild(onChange?: () => void): Promise<void> 
 
 /** Reads the release md3.io production is built with. Only on the preview site: production knows its own. */
 export async function refreshProductionBuild(onChange?: () => void): Promise<void> {
-  if (!process.env.MD3_PREVIEW) return;
+  if (!process.env.MD3_PREVIEW || !OTHER_ORIGIN) return;
   try {
-    const response = await fetch(`${PRODUCTION_ORIGIN}/?release=${Date.now()}`, { signal: AbortSignal.timeout(8000), headers: { accept: 'text/html' } });
+    const response = await fetch(`${OTHER_ORIGIN}/?release=${Date.now()}`, { signal: AbortSignal.timeout(8000), headers: { accept: 'text/html' } });
     if (!response.ok) return;
     const version = releaseBuildOf(await response.text());
     if (!version || version === productionBuild) return;

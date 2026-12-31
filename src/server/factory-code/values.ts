@@ -152,7 +152,7 @@ export function write(value: Value): string {
   return group('{', entries(value as Options).map(option), '}', ' ');
 }
 
-const attribute = ([name, value]: [string, Value | null]) => value === null ? ` ${name}` : ` ${name}="${typeof value === 'string' ? inTemplate(value.replace(/"/g, '&quot;').replace(/\n/g, '&#10;')) : `\${${write(value)}}`}"`;
+const attribute = ([name, value]: [string, Value | null]) => value === null ? ` ${name}` : ` ${name}="${typeof value === 'string' ? inTemplate(value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/\n/g, '&#10;')) : `\${${write(value)}}`}"`;
 const flat = (value: Value): boolean => typeof value === 'string' || isCode(value) || (isMarkup(value) && INLINE.has(value.tag) && value.children.every(flat));
 const inline = (value: Value): string => typeof value === 'string' ? htmlText(value) : isMarkup(value) ? `${opened(value)}${value.children.map(inline).join('')}${closed(value)}` : `\${${write(value)}}`;
 const opened = ({ tag, attrs }: Markup) => `<${tag}${attrs.map(attribute).join('')}>`;

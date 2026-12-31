@@ -56,6 +56,7 @@ export function composeMessage(app, signal) {
     show(false);
     fields[0].focus({ preventScroll: true });
   }, { signal });
-  sheet.addEventListener('close', () => { screen.inert = button.inert = false; }, { signal });
+  // Closed with Escape, or by a press beside it.
+  sheet.addEventListener('close', () => { if (screen.inert) write(false); }, { signal });
   signal?.addEventListener('abort', () => clearTimeout(timer));
 }

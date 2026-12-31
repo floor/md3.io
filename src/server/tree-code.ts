@@ -188,7 +188,7 @@ function pageCodes(nodes: readonly Node[], { css, script, calls, icons: extra }:
       : `  let root;\n${stops ? `  ${made}\n` : ''}  // Solid mounts the app before its components: it starts once they are there.\n  onMount(() => queueMicrotask(() => {\n${run('root', '    ')}  }));\n${stops ? '  onCleanup(() => stop.abort());\n' : ''}`;
     const body = css ? `    <>\n${tree}\n      <style>{styles}</style>\n    </>` : tree;
     return `${script ? from : ''}${head}\nexport function Example() {\n${script ? hooks : ''}  return (\n${body}\n  );\n}\n`
-      + (script ? `\n${script}\n` : '') + (css ? `\nconst styles = \`\n${indented(css.replace(/\\/g, '\\\\').replace(/`/g, '\\`'))}\n\`;\n` : '');
+      + (script ? `\n${script}\n` : '') + (css ? `\nconst styles = \`\n${indented(css.replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$\{/g, '\\${'))}\n\`;\n` : '');
   };
   const vue = written('vue', 1, ''), svelte = written('svelte', 0, '  ');
   return {
