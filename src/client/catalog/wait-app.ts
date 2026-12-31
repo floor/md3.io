@@ -23,13 +23,22 @@ const drawn = (part: Element) => Promise.race([new Promise(done => setTimeout(do
 const show = (scene: HTMLElement, state: string) => { for (const part of scene.querySelectorAll<HTMLElement>('[data-state]')) part.hidden = part.dataset.state !== state; };
 const text = (element: Element, value: string) => { if (element.textContent !== value) element.textContent = value; };
 
-const booking = ({ scene, after, halt, again, on }: App) => {
-  const start = () => { show(scene, 'wait'); after(3600, () => { show(scene, 'done'); again(4200, start); }); };
-  on({
-    start,
-    cancel: () => { halt(); show(scene, 'off'); },
-    book: button => { halt(); text($(scene, '[data-booked]'), `Four people at ${button.textContent}`); show(scene, 'booked'); },
-  });
+const look = ({ scene, after, halt, again, on }: App) => {
+  const photos = [...scene.querySelectorAll<HTMLElement>('[data-look]')], found = $(scene, '[data-found]'), says = $(scene, '[data-says]');
+  let at = 0;
+  // A button goes with its state; the one that takes its place takes its focus.
+  const say = (state: string, name: string, about: string) => {
+    const held = scene.querySelector('[data-state]:focus-within');
+    text(found, name); text(says, about); show(scene, state);
+    if (held) scene.querySelector<HTMLElement>(`[data-state="${state}"] m-button`)?.focus({ preventScroll: true });
+  };
+  const start = () => {
+    photos.forEach((photo, index) => { photo.hidden = index !== at; });
+    say('wait', 'Looking at your photo', 'It takes a moment');
+    after(3200, () => { say('done', photos[at]!.dataset.look!, photos[at]!.dataset.about!); again(4200, other); }, $(scene, '.property-look__view'));
+  };
+  const other = () => { at = (at + 1) % photos.length; start(); };
+  on({ start, other, cancel: () => { halt(); say('off', 'Not looked up', 'Your photo is still here'); } });
   return start;
 };
 
@@ -209,7 +218,7 @@ const article = (app: App) => {
   return start;
 };
 
-const APPS: Record<string, (app: App) => () => void> = { booking, tables, recipes, albums, photos, maps, episodes, article };
+const APPS: Record<string, (app: App) => () => void> = { look, tables, recipes, albums, photos, maps, episodes, article };
 
 /** Brings the apps of a figure to life; returns its undo. */
 export const runWaitApp = (visual?: Element): void | (() => void) => {

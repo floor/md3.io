@@ -122,7 +122,7 @@ const authored = (nodes: readonly Node[]): Node[] => nodes.flatMap((node): Node[
 
 /** What a scene does, by the hook its markup has for it: the files of data/scenes, each a function on the scene's element. */
 const SCRIPTS: readonly [hook: RegExp, file: string][] = [
-  [/ data-wait-app="booking"/, 'book-table'], [/ data-wait-app="tables"/, 'refresh-tables'], [/ data-wait-app="recipes"/, 'load-recipes'], [/ data-wait-app="albums"/, 'open-albums'],
+  [/ data-wait-app="look"/, 'look-up'], [/ data-wait-app="tables"/, 'refresh-tables'], [/ data-wait-app="recipes"/, 'load-recipes'], [/ data-wait-app="albums"/, 'open-albums'],
   [/ data-wait-app="photos"/, 'upload-photos'], [/ data-wait-app="maps"/, 'download-maps'], [/ data-wait-app="article"/, 'load-article'], [/ data-wait-app="episodes"/, 'download-episodes'],
   [/ data-tracks=/, 'play-tracks'], [/ data-mail=/, 'open-message'], [/ data-tip-app="photos"/, 'group-photos'], [/ data-tip-app="(?!photos)/, 'name-buttons'], [/ data-next\b/, 'next-message'],
   [/ data-reply[ >](?![\s\S]* data-next\b)(?![\s\S]*tooltip)/, 'read-mail'], [/ data-note[ >]/, 'format-note'],

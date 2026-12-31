@@ -3,12 +3,13 @@
   "hero": {
     "label": "hero",
     "background": "none",
-    "name": "booking's wait",
+    "name": "photo search's wait",
     "content": {
       "template": "wait-app",
-      "app": "booking",
-      "size": 96,
-      "ariaLabel": "Finding a table"
+      "app": "look",
+      "contained": true,
+      "size": 120,
+      "ariaLabel": "Looking at your photo"
     },
     "stage": {
       "devices": [
@@ -18,15 +19,15 @@
       "still": true,
       "cameras": {
         "phone": {
-          "zoom": 0.64,
+          "zoom": 0.84,
           "margin": 40,
           "at": [
             0.5,
-            0.55
+            0
           ],
           "on": [
             0.5,
-            0.65
+            0.08
           ]
         }
       }
@@ -49,10 +50,10 @@
         "tablet"
       ],
       "device": "phone",
-      "height": 360,
+      "height": 500,
       "cameras": {
         "phone": {
-          "zoom": 1,
+          "zoom": 0.84,
           "margin": 20,
           "at": [
             0.5,
@@ -60,11 +61,11 @@
           ],
           "on": [
             0.5,
-            0.07
+            0.05
           ]
         },
         "tablet": {
-          "zoom": 1,
+          "zoom": 0.72,
           "margin": 20,
           "at": [
             0.5,
@@ -72,7 +73,7 @@
           ],
           "on": [
             0.5,
-            0.07
+            0.05
           ]
         }
       },
@@ -103,7 +104,7 @@
             ],
             "device": "tablet",
             "landscape": true,
-            "height": 400,
+            "height": 470,
             "cameras": {
               "tablet": {
                 "zoom": 0.5,
@@ -150,10 +151,10 @@
               "tablet"
             ],
             "device": "phone",
-            "height": 360,
+            "height": 440,
             "cameras": {
               "phone": {
-                "zoom": 1,
+                "zoom": 0.84,
                 "margin": 20,
                 "at": [
                   0.5,
@@ -216,6 +217,7 @@
       "title": "Type",
       "text": "It loops while the wait is open-ended, or shows a value from 0 to 1.",
       "set": true,
+      "pairs": true,
       "values": [
         {
           "label": "null",
@@ -227,6 +229,16 @@
           }
         },
         {
+          "label": "null-contained",
+          "name": "Indeterminate, contained",
+          "content": {
+            "template": "element",
+            "size": 72,
+            "ariaLabel": "Loading",
+            "contained": true
+          }
+        },
+        {
           "label": "fixed",
           "name": "Determinate, at 0.6",
           "content": {
@@ -234,6 +246,17 @@
             "size": 72,
             "ariaLabel": "Loading",
             "value": 0.6
+          }
+        },
+        {
+          "label": "fixed-contained",
+          "name": "Determinate, at 0.6, contained",
+          "content": {
+            "template": "element",
+            "size": 72,
+            "ariaLabel": "Loading",
+            "value": 0.6,
+            "contained": true
           }
         }
       ]
@@ -243,6 +266,7 @@
       "title": "Size",
       "text": "Its width and height, from 24 to 240 pixels: 48 by default.",
       "set": true,
+      "pairs": true,
       "values": [
         {
           "label": "small",
@@ -251,6 +275,16 @@
             "template": "element",
             "size": 24,
             "ariaLabel": "Loading"
+          }
+        },
+        {
+          "label": "small-contained",
+          "name": "24px, contained",
+          "content": {
+            "template": "element",
+            "size": 24,
+            "ariaLabel": "Loading",
+            "contained": true
           }
         },
         {
@@ -263,12 +297,32 @@
           }
         },
         {
+          "label": "medium-contained",
+          "name": "48px, contained",
+          "content": {
+            "template": "element",
+            "size": 48,
+            "ariaLabel": "Loading",
+            "contained": true
+          }
+        },
+        {
           "label": "large",
           "name": "96px",
           "content": {
             "template": "element",
             "size": 96,
             "ariaLabel": "Loading"
+          }
+        },
+        {
+          "label": "large-contained",
+          "name": "96px, contained",
+          "content": {
+            "template": "element",
+            "size": 96,
+            "ariaLabel": "Loading",
+            "contained": true
           }
         }
       ]

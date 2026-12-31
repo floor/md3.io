@@ -49,9 +49,9 @@
   .property-note__body:has(> .property-note__figure > .playground-group .property-app--setting) { grid-auto-rows: minmax(420px, auto); }
   /* The bowl, the checkout, the display and the player, down to what a choice changes. */
   .property-note__body:has(> .property-note__figure > .playground-group :is([data-bowl-app], [data-delivery-app], [data-display-app], .property-app--listen)) { grid-auto-rows: minmax(580px, auto); }
-  /* The walk, whole on its map; and a map kept for later, down to the list of its parts. */
+  /* The walk, whole on its map; a map kept for later, down to the list of its parts; and the tables read again. */
   .property-note__body:has(> .property-note__figure > .playground-group [data-walk-app]) { grid-auto-rows: minmax(560px, auto); }
-  .property-note__body:has(> .property-note__figure > .playground-group > .playground--staged [data-wait-app="maps"]) { grid-auto-rows: minmax(500px, auto); }
+  .property-note__body:has(> .property-note__figure > .playground-group > .playground--staged :is([data-wait-app="maps"], [data-wait-app="tables"])) { grid-auto-rows: minmax(500px, auto); }
   /* The card's music home, to the top of its covers; its album, to the first song (the owner, 2026-12-28). */
   .property-note__body:has(> .property-note__figure > .playground-group [data-grow-app]) { grid-auto-rows: minmax(500px, auto); }
   /* The button group's call: the caller's face, its controls, and room under the phone (the owner, 2026-12-28). */
@@ -310,15 +310,18 @@
 .property-wait { min-height: 100%; box-sizing: border-box; display: grid; place-items: center; padding: 24px 16px; text-align: center; }
 .property-app--wait [slot="main"]:has(> .property-wait) { height: 100%; }
 .property-wait > [data-state] { display: grid; justify-items: center; }
-.property-wait m-loading-indicator { margin-bottom: 24px; }
-.property-wait--page m-loading-indicator { margin: 0; }
 .property-app--wait [slot="main"]:has(> .property-saved__grid:not([hidden])) > .property-wait { display: none; }
 .property-app--wait .property-saved__grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
 .property-wait__title, .md .property-wait__title { margin: 0; font-size: 24px; line-height: 32px; color: var(--mtrl-sys-color-on-surface); }
 .property-wait__text, .md .property-wait__text { margin: 0; min-height: 24px; font-size: 16px; line-height: 24px; color: var(--mtrl-sys-color-on-surface-variant); }
 .property-wait__title + .property-wait__text { margin-top: 4px; }
 .property-wait__text + m-button { margin-top: 16px; }
-.property-wait__choice { display: flex; gap: 8px; margin: 24px 0 8px; }
+/* A photo looked at, and what is on it. */
+.property-look { display: grid; gap: 16px; padding: 8px 16px 24px; }
+.property-look__view { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 28px; }
+.property-look__view picture { display: contents; }
+.property-look__view img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.property-look__over { position: absolute; inset: 0; display: grid; place-items: center; }
 .property-wait__over { position: absolute; inset: 104px 0 auto; z-index: 2; display: grid; justify-items: center; pointer-events: none; }
 .property-wait__more { display: grid; justify-items: center; align-content: center; min-height: 112px; box-sizing: border-box; padding: 16px; }
 .property-wait__more .property-wait__text + m-button { margin-top: 4px; }
