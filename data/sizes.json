@@ -1,5 +1,5 @@
 {
-  "material": "3.23.24",
+  "material": "3.23.25",
   "measured": "2026-12-31",
   "gzip": 9,
   "core": {
@@ -33,9 +33,9 @@
     },
     "button-group": {
       "factory": {
-        "alone": 23250,
+        "alone": 23251,
         "lazy": 17733,
-        "added": 14665
+        "added": 14666
       },
       "element": {
         "alone": 31751,
@@ -45,9 +45,9 @@
     },
     "split-button": {
       "factory": {
-        "alone": 23228,
+        "alone": 23226,
         "lazy": 26823,
-        "added": 14596
+        "added": 14594
       },
       "element": {
         "alone": 47215,
@@ -129,21 +129,21 @@
     },
     "radios": {
       "factory": {
-        "alone": 10601,
+        "alone": 10613,
         "lazy": 0,
-        "added": 2334
+        "added": 2348
       },
       "element": {
-        "alone": 18910,
+        "alone": 18907,
         "lazy": 0,
-        "added": 4279
+        "added": 4280
       }
     },
     "chips": {
       "factory": {
-        "alone": 16826,
+        "alone": 16827,
         "lazy": 0,
-        "added": 7834
+        "added": 7835
       },
       "element": {
         "alone": 24636,
@@ -153,14 +153,14 @@
     },
     "slider": {
       "factory": {
-        "alone": 20366,
+        "alone": 20406,
         "lazy": 0,
-        "added": 11328
+        "added": 11369
       },
       "element": {
-        "alone": 28549,
+        "alone": 28597,
         "lazy": 0,
-        "added": 13328
+        "added": 13365
       }
     },
     "text-field": {
@@ -189,9 +189,9 @@
     },
     "search": {
       "factory": {
-        "alone": 18903,
+        "alone": 18904,
         "lazy": 0,
-        "added": 10493
+        "added": 10494
       },
       "element": {
         "alone": 26819,
@@ -218,7 +218,7 @@
         "added": 33232
       },
       "element": {
-        "alone": 49261,
+        "alone": 49262,
         "lazy": 0,
         "added": 34489
       }
@@ -273,21 +273,21 @@
     },
     "tabs": {
       "factory": {
-        "alone": 23522,
+        "alone": 23600,
         "lazy": 8771,
-        "added": 14703
+        "added": 14788
       },
       "element": {
-        "alone": 32099,
+        "alone": 32175,
         "lazy": 8851,
-        "added": 17872
+        "added": 17948
       }
     },
     "menu": {
       "factory": {
-        "alone": 28812,
+        "alone": 28811,
         "lazy": 2539,
-        "added": 19698
+        "added": 19697
       },
       "element": {
         "alone": 37185,
@@ -345,9 +345,9 @@
     },
     "carousel": {
       "factory": {
-        "alone": 30431,
+        "alone": 30432,
         "lazy": 0,
-        "added": 22181
+        "added": 22182
       },
       "element": {
         "alone": 37946,
@@ -405,9 +405,9 @@
     },
     "badge": {
       "factory": {
-        "alone": 10329,
+        "alone": 10328,
         "lazy": 0,
-        "added": 2380
+        "added": 2379
       },
       "element": {
         "alone": 17005,
@@ -417,9 +417,9 @@
     },
     "progress": {
       "factory": {
-        "alone": 17026,
+        "alone": 17028,
         "lazy": 0,
-        "added": 8148
+        "added": 8150
       },
       "element": {
         "alone": 23612,
@@ -429,9 +429,9 @@
     },
     "loading-indicator": {
       "factory": {
-        "alone": 14381,
+        "alone": 14380,
         "lazy": 0,
-        "added": 6095
+        "added": 6094
       },
       "element": {
         "alone": 20801,
@@ -441,9 +441,9 @@
     },
     "snackbar": {
       "factory": {
-        "alone": 22578,
+        "alone": 22579,
         "lazy": 15644,
-        "added": 13612
+        "added": 13613
       },
       "element": {
         "alone": 30184,
