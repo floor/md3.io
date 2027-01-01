@@ -15,12 +15,12 @@ import { DAY_CACHE, IMMUTABLE_CACHE, SHORT_CACHE, isImmutableAsset, isStockTheme
 import { rewriteLocalPhotos } from './src/server/photos';
 import { HtmlCache, htmlCacheKey, isCacheableHtmlResponse } from './src/server/html-cache';
 import { headerAttributes, headerPattern, headerSet, type HeaderPlace } from './src/server/header-sets';
-import { root, componentName, documentMeta, docHref, guideAt, movedDoc, movedGuide, docSlugs, guideGroups, isGuide, renderDocument, renderMarkdown, renderInstall, coreDrawer, coreOrder, coreOverview, designTokensPath, stylesMenu, stylesGuideGroups, coreOverviewGroups, startDrawer, stylesGuides, isStylesGuide, frameworkCards, frameworkGuides, frameworkGuideHref, frameworksPath, frameworkNavigationBoot } from './src/server/content';
+import { builderEntry, root, componentName, documentMeta, docHref, guideAt, movedDoc, movedGuide, docSlugs, guideGroups, isGuide, renderDocument, renderMarkdown, renderInstall, coreDrawer, coreOrder, coreOverview, designTokensPath, stylesMenu, stylesGuideGroups, coreOverviewGroups, startDrawer, stylesGuides, isStylesGuide, frameworkCards, frameworkGuides, frameworkGuideHref, frameworksPath, frameworkNavigationBoot } from './src/server/content';
 import { themes } from './src/shared/button';
 import { SCENE_WIDTH } from './src/shared/hero-scene';
 import { components, componentDeprecations, componentIcons, componentSlugs, isComponent } from './src/shared/components';
 import { addons, addonSlugs, addonsPublic, isAddon, isListedAddon, playgroundHref, retiredAddons, upcomingAddons } from './src/shared/addons';
-import { DEVICE_STAGE_SLUG, blogPublic, componentSpecsPublic, deviceStagePublic, isBlogPath, isHiddenComponent, isHiddenPath, playgroundPublic, stylesPublic, specsPublic } from './src/shared/visibility';
+import { BUILDER_PATH, DEVICE_STAGE_SLUG, blogPublic, builderPublic, componentSpecsPublic, deviceStagePublic, isBlogPath, isHiddenComponent, isHiddenPath, playgroundPublic, stylesPublic, specsPublic } from './src/shared/visibility';
 import { specsComponent, specsCoverage, specsCoverageRows, specsIndex, specsList, specsRows, specsSummary, specsVersions, loadMatrix } from './src/server/specs';
 import { handleSpecsApi } from './src/server/specs-api';
 import { isComposeShown } from './src/server/specs-tokens';
@@ -38,6 +38,8 @@ import { componentDrawerEntries, drawerItems, renderSectionDrawer } from './src/
 import { elementMeta } from './src/server/elements-meta';
 import { catalogCard, docCard, catalogTokens, catalogVisuals, upcomingCard } from './src/server/catalog';
 import { blogFeed, blogGroups, blogHref, blogPostAt, blogPosts, formatShortDate, renderPost } from './src/server/blog';
+import { LAYOUT_API, LAYOUT_CODE_API, LONGEST_LAYOUT, builderPage, layoutAnswer, layoutCodeAnswer } from './src/server/builder';
+import { readLayout } from './src/shared/builder';
 import { DEVICE_STAGE, deviceStageHero, deviceStageOverview, frameBody, frameContent } from './src/server/device-stage';
 import { PATTERN_GROUPS, patternsDrawer, patternsGroup, patternsOrder, patternsOverview, patternsSubgroup } from './src/server/patterns';
 import { blogArt } from './src/server/blog-art';
@@ -715,6 +717,16 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
       headers: { ...commonHeaders, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': cache, 'X-Robots-Tag': 'noindex' },
     });
   }
+  // The layout builder's figure and code, for the layout it asks with (src/server/builder.ts), where its page is shown.
+  if (builderPublic && (path === LAYOUT_API || path === LAYOUT_CODE_API)) {
+    const asked = url.searchParams.get('layout') ?? '';
+    let layout: ReturnType<typeof readLayout> = null;
+    if (asked.length <= LONGEST_LAYOUT) try { layout = readLayout(JSON.parse(asked)); } catch { /* Not a layout. */ }
+    const headers = { ...commonHeaders, 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' };
+    if (!layout) return new Response('Not a layout', { status: 400, headers });
+    const answer = path === LAYOUT_API ? layoutAnswer(layout) : layoutCodeAnswer(layout);
+    return new Response(request.method === 'HEAD' ? null : answer, { headers: { ...headers, 'Content-Type': 'application/json; charset=utf-8' } });
+  }
   // GET /api/search?q=…&limit=… — the site search dialog's results.
   if (path === '/api/search' || path === '/api/search/') {
     const q = url.searchParams.get('q') ?? '';
@@ -786,6 +798,10 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
       toc: tab === 'develop' ? document.developToc : headingsToc(document.accessibility).filter(({ level }) => level > 2).map(({ id, title }) => ({ id, title })),
     });
   }
+  // The layout builder, Layout's last page on next and in development (src/shared/visibility.ts).
+  else if (path === BUILDER_PATH && builderPublic) response = page(path, 'Builder — material', builderEntry.summary, 'document', {
+    title: 'Builder', html: `<header class="builder-page__head"><h1>Builder</h1><p>${builderEntry.summary}</p></header>${builderPage().html}`, toc: [], playground: null, css: 'builder', deviceStage: true,
+  });
   // The prototype's address (2026-12-24) went to the add-on's.
   else if (path === '/lab/device-stage/' && deviceStagePublic) response = new Response(null, { status: 301, headers: { ...commonHeaders, Location: deviceStageTabHref('overview') } });
   else if (path === '/preview/scroll-field/') {

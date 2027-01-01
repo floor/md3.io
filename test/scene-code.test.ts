@@ -7,6 +7,8 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { figuresOf, playgroundCodePayload, PLAYGROUND_PAGES } from '../src/server/component-properties';
 import { isScene } from '../src/server/scene-code';
+import { layoutCodes } from '../src/server/builder';
+import { ids, startOf } from '../src/shared/builder';
 
 const ROOT = resolve(import.meta.dir, '..'), SCENES = resolve(ROOT, 'data/scenes');
 const figures = PLAYGROUND_PAGES.flatMap(slug => figuresOf(slug).map(figure => ({ ...figure, name: `${slug} ${figure.at}` })));
@@ -85,7 +87,8 @@ describe("an example's code is its whole scene", () => {
   });
 
   test('every script is of a scene, and starts with a function on its element', () => {
-    const all = scenes.map(({ html }) => scriptOf(html)).join('\n');
+    // The layout builder's too: a list and a detail is one of its scaffolds.
+    const all = [...scenes.map(({ html }) => html), layoutCodes(startOf('list-detail', ids())).html!].map(scriptOf).join('\n');
     for (const file of readdirSync(SCENES).filter(name => name.endsWith('.js'))) {
       const start = /^(?:export )?function (\w+)\(app(?:, signal)?\) \{$/m.exec(readFileSync(resolve(SCENES, file), 'utf8'))?.[1];
       expect(start, file).toBeDefined();

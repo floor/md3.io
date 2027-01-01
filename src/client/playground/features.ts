@@ -380,14 +380,16 @@ function fetchLazyCode(url: string): Promise<LazyCode> {
  * until the value is back. One pre per framework: the site's framework shows (vanilla when it has no other).
  * Overview figures lazy-load their code payload on hover/focus prefetch or open.
  */
-export const withCodeView = (config: ResolvedPlaygroundConfig) => <T extends Parts>(component: T): T & { showCode(shown: boolean): void; isCodeShown(): boolean } => {
+export const withCodeView = (config: ResolvedPlaygroundConfig) => <T extends Parts>(component: T): T & { showCode(shown: boolean): void; isCodeShown(): boolean; renewCode(url: string): void } => {
   const { framework, appearance } = config;
   const block = component.element;
   const button = component.tools.code;
   const view = document.getElementById(button?.element.getAttribute('aria-controls') ?? '');
-  if (!view) return { ...component, showCode() {}, isCodeShown: () => false };
+  if (!view) return { ...component, showCode() {}, isCodeShown: () => false, renewCode() {} };
   const pres = [...view.querySelectorAll<HTMLPreElement>(':scope > pre[data-framework]')];
-  const codeUrl = view.dataset.codeUrl;
+  let codeUrl = view.dataset.codeUrl;
+  // A layout is edited in its panel (withBuilder), and its code follows: it is not edited here.
+  const editable = !block.classList.contains(C.IS_BUILDER);
   const developHref = view.dataset.developHref;
   let loaded = pres.length > 0 || !codeUrl;
   let destroyed = false;
@@ -447,6 +449,7 @@ export const withCodeView = (config: ResolvedPlaygroundConfig) => <T extends Par
     if (vanilla && 'markup' in vanilla) servedCalls.set(pre, vanilla.calls);
     applied.set(pre, markupOf(pre, text));
     offered.set(pre, text);
+    if (!editable) { pre.tabIndex = 0; pre.setAttribute('role', 'region'); pre.setAttribute('aria-label', `${pre.dataset.framework} code`); return; }
     pre.contentEditable = 'plaintext-only';
     pre.spellcheck = false;
     pre.setAttribute('aria-label', `${pre.dataset.framework} code, editable`);
@@ -501,8 +504,11 @@ export const withCodeView = (config: ResolvedPlaygroundConfig) => <T extends Par
     if (loaded || !codeUrl) return Promise.resolve();
     if (interactive) showLoading();
     if (!inFlight) {
-      inFlight = fetchLazyCode(codeUrl).then(({ items, metas }) => {
-        if (destroyed || loaded) return;
+      const url = codeUrl;
+      inFlight = fetchLazyCode(url).then(({ items, metas }) => {
+        // Another code took its place meanwhile (renewCode).
+        if (destroyed || loaded || url !== codeUrl) return;
+        for (const pre of pres.splice(0)) { pre.remove(); for (const known of [served, applied, offered, servedCalls]) known.delete(pre); }
         for (const item of items) {
           const pre = document.createElement('pre');
           pre.className = 'playground__source';
@@ -523,9 +529,10 @@ export const withCodeView = (config: ResolvedPlaygroundConfig) => <T extends Par
         clearStatus();
         showFramework();
       }).catch(() => {
-        if (!destroyed && isCodeShown()) showError();
+        if (!destroyed && isCodeShown() && url === codeUrl) showError();
       }).finally(() => {
         inFlight = null;
+        if (!destroyed && url !== codeUrl && isCodeShown()) void loadCode(false);
       });
     }
     return inFlight;
@@ -595,6 +602,12 @@ export const withCodeView = (config: ResolvedPlaygroundConfig) => <T extends Par
     button?.element.setAttribute('aria-label', shown ? 'Show the preview' : 'Show the code');
     component.emit?.('code', { shown });
   };
+  // What the figure shows has changed: its code is asked for when it is looked at, now if it is. The last one stays until then.
+  const renewCode = (url: string) => {
+    codeUrl = url;
+    loaded = false;
+    if (isCodeShown()) void loadCode(false);
+  };
   const onClick = () => showCode(!isCodeShown());
   const prefetch = () => { if (!loaded && codeUrl) void loadCode(false); };
   button?.element.addEventListener('click', onClick);
@@ -613,7 +626,21 @@ export const withCodeView = (config: ResolvedPlaygroundConfig) => <T extends Par
       button?.element.removeEventListener('focus', prefetch);
     },
   );
-  return { ...component, showCode, isCodeShown };
+  return { ...component, showCode, isCodeShown, renewCode };
+};
+
+/**
+ * The builder (render.ts, `builder`): the figure is a layout the reader builds, from the components over it and the panel
+ * beside it. Its module comes only with a block that has one.
+ */
+export const withBuilder = <T extends Parts & { renewCode(url: string): void }>(component: T): T => {
+  if (!component.element.classList.contains(C.IS_BUILDER)) return component;
+  let gone = false;
+  component.cleanups.push(() => { gone = true; });
+  void import('./builder').then(({ mountBuilder }) => {
+    if (!gone) component.cleanups.push(mountBuilder(component.element, { renewCode: component.renewCode }));
+  }).catch(error => console.error('Could not load the builder', error));
+  return component;
 };
 
 /**

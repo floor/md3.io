@@ -1,0 +1,73 @@
+/* A Playground's builder (index.ts): the components to add over its figure, the panel of the one chosen beside it, and the
+   figure, or its code, between them. All of its controls are material's. */
+.catalog-visual.property-stage.playground.playground--builder {
+  display: grid; grid-template: 'palette palette' auto 'figure panel' auto / minmax(0, 1fr) 320px; align-items: stretch; justify-content: stretch; gap: 0; overflow: clip;
+}
+.playground--builder > .playground__builder { visibility: visible; opacity: 1; text-align: start; color: var(--mtrl-sys-color-on-surface); font: 400 14px/20px Roboto, system-ui, sans-serif; }
+.playground--builder > .playground__builder--palette { grid-area: palette; display: grid; gap: 12px; padding: 16px; border-bottom: 1px solid var(--mtrl-sys-color-outline-variant); background: var(--mtrl-sys-color-surface-container-low); }
+.playground--builder > .playground__builder--panel { grid-area: panel; display: flex; flex-direction: column; min-width: 0; height: var(--builder-height, 680px); box-sizing: border-box; border-inline-start: 1px solid var(--mtrl-sys-color-outline-variant); background: var(--mtrl-sys-color-surface-container-low); }
+.playground--builder > .device-stage { grid-area: figure; min-width: 0; margin: 0; }
+.playground--builder > .device-stage:not(.device-stage--still) { height: var(--builder-height, 680px); }
+/* The corners' buttons, the code and the places are over the figure, in its area. */
+.playground--builder > :is(.playground__corner, .playground__code, .playground__builder-places) { grid-area: figure; }
+.playground--builder > .playground__code { z-index: 2; border-radius: 0; }
+.playground--builder > .playground__code > :is(.playground__source, .playground__status-message) { border-radius: 0; }
+.playground.playground--builder.playground--code > .playground__builder--palette { display: grid; }
+.playground.playground--builder.playground--code > .playground__builder--panel { display: flex; }
+
+.playground__builder-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.playground__builder-steps { display: flex; margin-inline-start: auto; }
+.playground__builder-scaffold { width: 220px; }
+.playground__builder-label { color: var(--mtrl-sys-color-on-surface-variant); font-size: 12px; line-height: 16px; }
+.playground__builder [data-add-part], .playground__builder [data-add-scaffold] { cursor: grab; }
+.playground--builder[data-builder-drags], .playground--builder[data-builder-drags] * { cursor: grabbing; -webkit-user-select: none; user-select: none; }
+
+.playground__builder-head { display: flex; align-items: center; gap: 4px; min-height: 56px; box-sizing: border-box; padding: 8px 16px; }
+.playground__builder-head > m-icon-button { margin-inline-start: -8px; }
+.playground__builder .playground__builder-title { margin: 0; color: var(--mtrl-sys-color-on-surface); font-size: 16px; line-height: 24px; font-weight: 500; }
+/* It takes the focus as the panel changes: seen by who uses a keyboard. */
+.playground__builder .playground__builder-title:focus-visible { outline: 2px solid var(--mtrl-sys-color-secondary); outline-offset: 4px; border-radius: 4px; }
+.playground__builder-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior-y: contain; scrollbar-width: thin; padding: 0 16px 16px; }
+.playground__builder-body > m-list { display: block; margin-inline: -16px; --mtrl-sys-color-surface: var(--mtrl-sys-color-surface-container-low); }
+.playground__builder-body > .playground__builder-row { margin-top: 24px; }
+.playground__builder .playground__builder-note { margin: 0 0 16px; color: var(--mtrl-sys-color-on-surface-variant); font-size: 12px; line-height: 16px; }
+.playground__builder .playground__builder-status { min-height: 16px; margin: 0; padding: 8px 16px; color: var(--mtrl-sys-color-on-surface-variant); font-size: 12px; line-height: 16px; }
+/* An option's name over its control: the panel is narrow. */
+.playground__builder-options { display: grid; gap: 16px; }
+.playground__builder-options > .ui-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; min-height: 0; padding: 0; }
+.playground__builder-options > .ui-row[hidden] { display: none; }
+/* A switch has its target's height around it already. */
+.playground__builder-options > .ui-row:has(> m-switch) { margin-block: -8px; }
+.playground__builder-options > .ui-row > :is(m-select, m-text-field, m-switch) { width: 100%; min-width: 0; --mtrl-sys-color-outline: var(--mtrl-sys-color-outline-variant); }
+.playground__builder-options .control-label { color: var(--mtrl-sys-color-on-surface-variant); font-size: 12px; line-height: 16px; font-weight: 400; }
+.playground__builder-options > .ui-row > m-switch .control-label { color: var(--mtrl-sys-color-on-surface); font-size: 14px; line-height: 20px; }
+
+/* The one chosen, in the app. */
+.playground--builder .device-stage__screen [data-chosen] { outline: 2px solid var(--mtrl-sys-color-primary); outline-offset: 2px; border-radius: 4px; }
+.playground--builder .device-stage__screen :is(m-app-bar, m-navigation-bar, m-navigation-rail)[data-chosen] { outline-offset: -2px; }
+/* A module's is over what it holds, whose own backgrounds would cover it. */
+.playground--builder .device-stage__screen m-scaffold[data-chosen] { position: relative; outline: none; }
+.playground--builder .device-stage__screen m-scaffold[data-chosen]::after { content: ''; position: absolute; inset: 0; z-index: 10; border: 2px solid var(--mtrl-sys-color-primary); border-radius: inherit; pointer-events: none; }
+
+/* The Builder page: its name in a line, then the tool, as wide as the page lets it. */
+.md > .builder-page__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding: 16px 0; }
+.md > .builder-page__head > h1 { margin: 0; font-size: 28px; line-height: 36px; font-weight: 400; }
+.md > .builder-page__head > p { margin: 0; color: var(--mtrl-sys-color-on-surface-variant); font-size: 14px; line-height: 20px; }
+.page-wrap > .document-layout:has(.builder-page__head) { width: 100%; max-width: 1600px; }
+.document-layout:has(.builder-page__head) > .md { max-width: none; }
+
+/* Where the one picked up can go. */
+.playground__builder-places { position: absolute; inset: 0; z-index: 4; overflow: hidden; pointer-events: none; }
+.playground__builder-place { position: absolute; display: grid; place-items: center; box-sizing: border-box; overflow: hidden; border: 2px dashed var(--mtrl-sys-color-primary); border-radius: 12px; pointer-events: auto; cursor: copy;
+  background: color-mix(in srgb, var(--mtrl-sys-color-primary-container) 55%, transparent); color: var(--mtrl-sys-color-on-primary-container); font: 500 12px/16px Roboto, system-ui, sans-serif; }
+.playground__builder-place[hidden], .playground__builder-line[hidden] { display: none; }
+.playground__builder-place[data-over] { border-style: solid; background: color-mix(in srgb, var(--mtrl-sys-color-primary-container) 85%, transparent); }
+.playground__builder-line { position: absolute; height: 4px; margin-top: -2px; border-radius: 2px; background: var(--mtrl-sys-color-primary); pointer-events: none; }
+.playground__builder-ghost { position: absolute; inset: 0 auto auto 0; z-index: 5; padding: 8px 16px; border-radius: 999px; background: var(--mtrl-sys-color-primary); color: var(--mtrl-sys-color-on-primary); font: 500 14px/20px Roboto, system-ui, sans-serif; pointer-events: none; }
+
+/* Under the figure where there is no room beside it. */
+@media (max-width: 1039px) {
+  .catalog-visual.property-stage.playground.playground--builder { grid-template: 'palette' auto 'figure' auto 'panel' auto / minmax(0, 1fr); }
+  .playground--builder > .playground__builder--panel { height: auto; border-inline-start: 0; border-top: 1px solid var(--mtrl-sys-color-outline-variant); }
+  .playground__builder-body { overflow-y: visible; }
+}

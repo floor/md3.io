@@ -391,7 +391,7 @@ export type Made = { markup: string; config?: Record<string, unknown>; vanilla?:
 /** An icon named in the JSON (`"icon": "edit"`) is its symbol's markup. */
 const withIcons = (options: Record<string, unknown>): Record<string, unknown> => Object.fromEntries(Object.entries(options).map(([key, value]) =>
   [key, (/icon(AtMin)?$/i.test(key) || key === 'avatar') && typeof value === 'string' ? symbols[value as keyof typeof symbols] ?? value : Array.isArray(value) ? value.map(item => item && typeof item === 'object' ? withIcons(item as Record<string, unknown>) : item as unknown)
-    : key === 'content' && options.type === 'icon' ? symbols[value as keyof typeof symbols] : value && typeof value === 'object' ? withIcons(value as Record<string, unknown>) : value]));
+    : key === 'content' && options.type === 'icon' ? symbols[value as keyof typeof symbols] ?? value : value && typeof value === 'object' ? withIcons(value as Record<string, unknown>) : value]));
 /** The code's icon constants (`editIcon`), as their markup. */
 const iconConstants = new Map(Object.values(symbols).map(svg => [`${(symbolFile(svg) ?? '').replace(/[-_]([a-z0-9])/g, (_, c: string) => c.toUpperCase())}Icon`, svg]));
 /**
@@ -399,7 +399,7 @@ const iconConstants = new Map(Object.values(symbols).map(svg => [`${(symbolFile(
  * figure is what the code shows), with what its script sets as attributes. Indeterminate, a property no attribute
  * carries, waits for the catalog's module (data-indeterminate).
  */
-const elementOf = (slug: string, settings: Record<string, unknown>): { markup: string; config: Record<string, unknown> } => {
+export const elementOf = (slug: string, settings: Record<string, unknown>): { markup: string; config: Record<string, unknown> } => {
   // The figure's own settings, not the component's options: its template, its place and whether a stage holds it.
   const { template: _, id: __, scene: ___, inStage: ____, ...options } = settings;
   const config = withIcons(options);
@@ -1402,9 +1402,9 @@ const optionCodes = (tools: PlaygroundTools | undefined, codes: (on: Record<stri
   return sets.flatMap(set => orderedCodes(codes(Object.fromEntries(set.map(attribute => [configKey(attribute), true]))))
     .map(code => ({ ...code, options: [...set].sort().join(' ') })));
 };
-const orderedCodes = (codes: Partial<Record<Framework, string>>) => FRAMEWORKS.flatMap(({ id }) =>
+export const orderedCodes = (codes: Partial<Record<Framework, string>>) => FRAMEWORKS.flatMap(({ id }) =>
   codes[id] ? [{ framework: id, html: highlightCode(codes[id]!, LANGUAGES[id] ?? 'javascript') }] : []);
-const FRAMEWORK_LOGOS = () => (frameworkLogos ??= FRAMEWORKS.map(framework => ({ id: framework.id, label: framework.label, logo: frameworkLogo(framework.id) })));
+export const FRAMEWORK_LOGOS = () => (frameworkLogos ??= FRAMEWORKS.map(framework => ({ id: framework.id, label: framework.label, logo: frameworkLogo(framework.id) })));
 
 export interface PlaygroundCodeItem { framework: string; html: string; options?: string }
 export interface PlaygroundCodePayload {

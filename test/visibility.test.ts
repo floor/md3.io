@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { resolve } from 'node:path';
+import { ids, startOf } from '../src/shared/builder';
 import { componentSpecsPublic, isComponentSpecsPath, isHiddenPath, isSpecsPath, specsPublic } from '../src/shared/visibility';
 
 async function withServer(extra: Record<string, string | undefined>, run: (origin: string) => Promise<void>): Promise<void> {
@@ -89,6 +90,20 @@ describe('component specs visibility', () => {
         expect(page.status).toBe(200);
         expect(await page.text()).not.toContain('<meta name="robots" content="noindex" />');
       }
+    });
+  }, 60_000);
+
+  test('the layout builder is on next, and nowhere on the stable server', async () => {
+    const layout = encodeURIComponent(JSON.stringify(startOf('list-detail', ids())));
+    const addresses = ['/core/layout/builder/', `/api/layout/?layout=${layout}`, `/api/layout-code/?layout=${layout}`];
+    await withServer({ MD3_PREVIEW: 'next', MD3_LIVE_RELOAD_PORT: undefined }, async origin => {
+      for (const address of addresses) expect((await fetch(origin + address)).status, address).toBe(200);
+      for (const asked of ['', '?layout=', '?layout=%7B', '?layout=null', `?layout=${'x'.repeat(13_000)}`]) expect((await fetch(`${origin}/api/layout/${asked}`)).status).toBe(400);
+      expect(await (await fetch(`${origin}/core/`)).text()).toContain('href="/core/layout/builder/"');
+    });
+    await withServer({ MD3_PREVIEW: undefined, MD3_LIVE_RELOAD_PORT: undefined }, async origin => {
+      for (const address of addresses) expect((await fetch(origin + address)).status, address).toBe(404);
+      for (const address of ['/core/', '/core/layout/', '/sitemap.xml', '/llms.txt', '/api/search?q=builder']) expect(await (await fetch(origin + address)).text(), address).not.toContain('layout/builder');
     });
   }, 60_000);
 
