@@ -82,6 +82,10 @@ describe('stylesheets', () => {
     return JSON.parse(pages) as string[];
   };
 
+  test('every tab of a component has the device stage its header stands in', () => {
+    for (const name of ['component-tab', 'specs-tab'] as const) expect(stylesheetBundles[name] as readonly string[], name).toContain('device-stage');
+  });
+
   test('the home page carries the pre-upgrade rules of its own elements, and no others', async () => {
     // A document's rules do not reach into shadow roots: only what stands in the page counts.
     let page = await html('/'), before = '';
