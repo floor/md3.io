@@ -200,8 +200,9 @@ const schedule = (from: Step) => {
 const on = (path: string, step: Step) => watch(path, { recursive: true }, () => schedule(step));
 if (mtrlSources) on(resolve(mtrlRoot, 'src'), 'mtrl');
 if (localMaterial) on(resolve(localMaterial, 'dist'), 'site');
-// data/scenes is code the site runs; data/overview is what the pages and their playgrounds are made of.
-for (const dir of ['src/client', 'src/shared', 'icons', 'styles', 'data/scenes', 'data/overview']) on(resolve(root, dir), 'site');
+// data/scenes is code the site runs; data/overview is what the pages and their playgrounds are made of; assets/playground,
+// what the examples show.
+for (const dir of ['src/client', 'src/shared', 'icons', 'styles', 'data/scenes', 'data/overview', 'assets/playground']) on(resolve(root, dir), 'site');
 on(resolve(root, 'src/server'), 'server');
 on(resolve(root, 'server.ts'), 'server');
 on(resolve(root, 'docs'), 'server');

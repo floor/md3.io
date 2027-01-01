@@ -37,8 +37,8 @@ export function collectPhotoSlots(): PhotoSlot[] {
     }
   }
 
-  // 2. All overview JSON files, client catalog scenes, and shared playground content modules.
-  const dirs = ['data/overview', 'src/client/catalog', 'src/shared/content'];
+  // 2. All overview JSON files, the data the examples import, client catalog scenes, and shared playground content modules.
+  const dirs = ['data/overview', 'assets/playground', 'src/client/catalog', 'src/shared/content'];
   for (const dir of dirs) {
     const fullDir = resolve(root, dir);
     for (const file of readdirSync(fullDir)) {

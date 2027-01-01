@@ -3,6 +3,7 @@
 // playground's HTML code does (`import editIcon from './icons/edit.svg?raw'`; src/shared/icon-code.ts).
 import { createIconNamer } from '../shared/icon-code';
 import { drawingsIn } from './drawings';
+import { eachOf, expression, isEach, isField } from './from-data';
 
 export interface Element { tag: string; attrs: [string, string | null][]; children: Node[] }
 export type Node = Element | string;
@@ -31,8 +32,8 @@ export function parse(markup: string): Node[] {
   return root.children;
 }
 
-/** What stands beside a scene's markup (scene-code.ts): its rules, what it does, the functions that start it, and the icons they set. */
-export interface ScenePage { css: string; script: string; calls: readonly string[]; icons: readonly string[] }
+/** What stands beside a scene's markup (scene-code.ts): its rules, what it does, the functions that start it, the icons they set, and the imports of its data. */
+export interface ScenePage { css: string; script: string; calls: readonly string[]; icons: readonly string[]; data?: readonly string[] }
 /** What registers a markup's elements: the scaffold and the segmented button have entries of their own. */
 export function registration(markup: string): { imports: string; calls: string } {
   const own = [['m-scaffold', 'defineScaffold', 'scaffold'], ['m-segmented-button', 'defineSegmentedButton', 'segmented-button']].filter(([tag]) => markup.includes(`<${tag}`));
@@ -145,6 +146,13 @@ export function authoredHtml(markup: string, note = '', page?: ScenePage): strin
     return [pad + open(node), ...node.children.flatMap(child => print(child, depth + 1)), `${pad}</${node.tag}>`];
   };
   const nodes = parse(markup);
+  // Rows from the data are made by the script, in the element they stand in: it is written empty.
+  const loops: [parent: Element, each: Element][] = [];
+  const unroll = (parent: Element) => {
+    for (const child of parent.children) if (typeof child !== 'string') { if (isEach(child)) loops.push([parent, child]); else unroll(child); }
+    parent.children = parent.children.filter(child => !isEach(child));
+  };
+  for (const node of nodes) if (typeof node !== 'string') unroll(node);
   empty(nodes);
   hold(nodes);
   const html = nodes.flatMap(node => print(node, 0)).join('\n');
@@ -166,9 +174,25 @@ export function authoredHtml(markup: string, note = '', page?: ScenePage): strin
       ? `  for (const element of ${from}.querySelectorAll('${selector}')) element.setAttribute('${attribute}', ${icon});`
       : `  ${from}.querySelector('${selector}').setAttribute('${attribute}', ${icon});`;
   });
+  for (const [parent, each] of loops) {
+    const { of, as, row } = eachOf(each), label = parent.attrs.find(([key]) => key === 'aria-label')?.[1], own = parent.attrs.find(([key]) => key === 'class')?.[1]?.split(' ')[0];
+    const made = (element: Element, called: string) => [`    const ${called} = document.createElement('${element.tag}');`,
+      ...element.attrs.map(([key, value]) => `    ${called}.setAttribute('${key}', ${isField(value ?? '') ? expression(unescape(value!)) : `'${unescape(value ?? '').replace(/'/g, "\\'")}'`});`)];
+    // What a row holds (a card's photo) is made beside it.
+    const held = row.children.map(child => {
+      if (typeof child === 'string' || child.children.length) throw new Error(`A row of ${of} holds more than elements of their own`);
+      const called = child.tag === 'img' ? 'photo' : child.tag.replace(/^m-/, '').replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase());
+      return { called, lines: made(child, called) };
+    });
+    if (new Set(held.map(({ called }) => called)).size < held.length) throw new Error(`A row of ${of} holds two of a kind`);
+    lines.unshift(`  ${name}.querySelector('${label ? `${parent.tag}[aria-label="${label}"]` : own ? `.${own}` : parent.tag}').append(...${of}.map((${as}) => {`,
+      ...made(row, 'row'), ...held.flatMap(child => child.lines), ...(held.length ? [`    row.append(${held.map(({ called }) => called).join(', ')});`] : []),
+      '    return row;', '  }));');
+  }
   for (const [drawings, filled] of fills) lines.push(...fillLines(drawings, filled, elements, parents, element => `${name}${held.get(element) ?? ''}`));
   const register = page && registration(markup);
-  const icons = `${register ? `${indented(register.imports)}\n` : ''}${sets.size || fills.size || page?.icons.length ? `${namer.imports('  ')}${namer.declarations('  ')}\n` : ''}`;
+  const data = page?.data?.length ? `${page.data.map(line => `  ${line}\n`).join('')}\n` : '';
+  const icons = `${register ? `${indented(register.imports)}\n` : ''}${data}${sets.size || fills.size || page?.icons.length ? `${namer.imports('  ')}${namer.declarations('  ')}\n` : ''}`;
   const does = register ? `${lines.length ? '\n\n' : ''}  // Registered once the icons are set: a list takes its rows' buttons as they are.\n${indented(register.calls).trimEnd()}${page.script ? `\n\n${indented(page.script)}\n\n${page.calls.map(call => `  ${call}(${name});`).join('\n')}` : ''}` : '';
   return `${html}\n${style}\n<script type="module">\n${icons}${note ? `  // ${note}\n` : ''}  const ${name} = document.querySelector('${rootSelector.replace(/'/g, "\\'")}');\n${lines.join('\n')}${does}\n</script>\n`;
 }

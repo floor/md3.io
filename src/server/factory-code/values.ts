@@ -1,5 +1,6 @@
 // What a factory's code is made of, as data: options, calls and markup, written as code the way a person would. Several
 // alike beside each other (a library's albums) become one list of what differs, and one `map` of what they share.
+import { expression, isField } from '../from-data';
 
 /** A name or an expression, written as it is; `list` when it stands for several. */
 export interface Code { kind: 'code'; code: string; list?: boolean }
@@ -139,7 +140,7 @@ const packed = (values: readonly Value[]) => {
 };
 
 export function write(value: Value): string {
-  if (typeof value === 'string') return text(value);
+  if (typeof value === 'string') return isField(value) ? expression(value) : text(value);
   if (typeof value !== 'object') return String(value);
   if (Array.isArray(value)) return counted(value) ?? packed(value) ?? (value.length === 1 && (isRepeated(value[0]!) || isList(value[0]!)) ? write(value[0]!) : group('[', value.map(item => isRepeated(item) || isList(item) ? `...${write(item)}` : write(item)), ']'));
   if (isCode(value)) return value.code;

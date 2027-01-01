@@ -14,7 +14,7 @@ import createTooltip from 'material/components/tooltip';
 import { observeSize } from 'material/core/breakpoints';
 import {
   KINDS, MODELS, SIZE_CLASSES, cameraFor, cameraView, deviceAttributes, deviceLabel, deviceOf, deviceSize, deviceSummary, isKind, isModel, keepInView, modelFor, modelsOf,
-  sizeClass, turns, viewStyle, zoomAround, type Device, type DeviceKind, type ModelId, type StageConfig, type View,
+  sizeClass, startsTurned, turns, viewStyle, zoomAround, type Device, type DeviceKind, type ModelId, type StageConfig, type View,
 } from '../../shared/device-stage';
 import { applyTheme } from '../theme/theme-sheets';
 
@@ -47,7 +47,7 @@ function mountStage(figure: HTMLElement): () => void {
   // The kind shown, the model chosen for each kind (kept as the reader switches kinds), and the turn.
   let kind: DeviceKind = isKind(config.device) ? config.device : 'phone';
   const chosen = Object.fromEntries((Object.keys(KINDS) as DeviceKind[]).map(id => [id, modelFor(id, config.models?.[id])])) as Record<DeviceKind, ModelId>;
-  let landscape = !!config.landscape;
+  let landscape = startsTurned(config, kind);
   let current: Device = deviceOf(chosen[kind], landscape);
   let view: View = { zoom: 1, x: 0, y: 0 };
   // What the view becomes when the stage's size changes: the camera's, until the reader fits the device (fitted again) or
@@ -66,7 +66,8 @@ function mountStage(figure: HTMLElement): () => void {
   if (group) listen(group, 'change', event => {
     const value = (event as CustomEvent<{ value?: unknown }>).detail?.value ?? group.value;
     const id = Array.isArray(value) ? value[0] : value;
-    if (isKind(id) && id !== kind) { kind = id; show(); }
+    // Where the stage says which kinds are sideways, each opens as it says; else the turn stays.
+    if (isKind(id) && id !== kind) { kind = id; if (Array.isArray(config.landscape)) landscape = startsTurned(config, kind); show(); }
   });
   // The model: material's dense menu of the kind's models, by maker, each with its size (a desktop's, its class).
   // Only a stage with a device has them, and only one with a phone or a tablet has the turn (the server's controls).

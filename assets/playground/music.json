@@ -1,0 +1,130 @@
+[
+  {
+    "id": "rubber-soul",
+    "title": "Rubber Soul",
+    "artist": "The Beatles",
+    "year": 1965,
+    "cover": "https://asset.radiooooo.com/cover/GBR/1960/large/82198f15-a6b6-40f5-8717-d7012e1613b0.jpg",
+    "songs": [{ "title": "Drive My Car", "length": 150 }, { "title": "Michelle", "length": 162 }, { "title": "In My Life", "length": 149 }]
+  },
+  {
+    "id": "os-mutantes",
+    "title": "Os Mutantes",
+    "artist": "Os Mutantes",
+    "year": 1968,
+    "cover": "https://asset.radiooooo.com/cover/BRA/1960/large/6ee236b8-50f9-4529-b1fe-47d42892e9ba.jpg",
+    "songs": [{ "title": "Panis et Circenses", "length": 218 }, { "title": "A Minha Menina", "length": 173 }]
+  },
+  {
+    "id": "hunky-dory",
+    "title": "Hunky Dory",
+    "artist": "David Bowie",
+    "year": 1971,
+    "cover": "https://asset.radiooooo.com/cover/GBR/1970/large/faf09ae2-03f0-46ae-bc0d-e74958247fed.jpg",
+    "songs": [{ "title": "Changes", "length": 218 }, { "title": "Life on Mars?", "length": 234 }]
+  },
+  {
+    "id": "super-biton",
+    "title": "Super Biton",
+    "artist": "Super Biton de Ségou",
+    "year": 1977,
+    "cover": "https://asset.radiooooo.com/cover/MLI/1970/large/744a2f40-b602-486b-910e-08a15428c3ff.jpeg",
+    "songs": [{ "title": "Nyeleni", "length": 536 }]
+  },
+  {
+    "id": "homework",
+    "title": "Homework",
+    "artist": "Daft Punk",
+    "year": 1997,
+    "cover": "https://asset.radiooooo.com/cover/FRA/1990/large/d94315f1-0eed-4052-b626-339dd52b0f5b.jpg",
+    "songs": [{ "title": "Around the World", "length": 429 }]
+  },
+  {
+    "id": "las-mosquitas",
+    "title": "Las Mosquitas",
+    "artist": "Las Mosquitas",
+    "year": 1965,
+    "cover": "https://asset.radiooooo.com/cover/ARG/1960/large/81fb14a7-5576-47a6-baa8-b9593d6fed60.jpg",
+    "songs": [{ "title": "Tembleque", "length": 138 }]
+  },
+  {
+    "id": "talkie-walkie",
+    "title": "Talkie Walkie",
+    "artist": "Air",
+    "year": 2004,
+    "cover": "https://asset.radiooooo.com/cover/FRA/2000/large/aa22421e-5d2e-4c93-aa31-01e866c35006.jpg",
+    "songs": [{ "title": "Alone in Kyoto", "length": 289 }]
+  },
+  {
+    "id": "room-on-fire",
+    "title": "Room on Fire",
+    "artist": "The Strokes",
+    "year": 2003,
+    "cover": "https://asset.radiooooo.com/cover/USA/2000/large/eee93631-6d0f-466a-a5aa-e6364b120702.jpg",
+    "songs": [{ "title": "12:51", "length": 153 }]
+  },
+  {
+    "id": "rules",
+    "title": "Rules",
+    "artist": "The Whitest Boy Alive",
+    "year": 2009,
+    "cover": "https://asset.radiooooo.com/cover/DEU/2000/large/4b65d8b9-50d6-4475-a224-e70806f1089b.jpeg",
+    "songs": [{ "title": "Courage", "length": 262 }]
+  },
+  {
+    "id": "cold-fact",
+    "title": "Cold Fact",
+    "artist": "Rodriguez",
+    "year": 1970,
+    "cover": "https://asset.radiooooo.com/cover/USA/1970/large/234ec7b9-ac8c-4145-9922-d3910753241d.jpeg",
+    "songs": [{ "title": "Sugar Man", "length": 229 }]
+  },
+  {
+    "id": "gal-costa",
+    "title": "Gal Costa",
+    "artist": "Gal Costa",
+    "year": 1969,
+    "cover": "https://asset.radiooooo.com/cover/BRA/1960/large/34603233-0dd2-4a92-ad2b-d2ee940558f2.jpg",
+    "songs": [{ "title": "Não Identificado", "length": 199 }]
+  },
+  {
+    "id": "step-in-the-arena",
+    "title": "Step in the Arena",
+    "artist": "Gang Starr",
+    "year": 1990,
+    "cover": "https://asset.radiooooo.com/cover/USA/1990/large/a025bab6-1a23-4e31-a440-cd5bd576c224.png",
+    "songs": [{ "title": "Check the Technique", "length": 233 }]
+  },
+  {
+    "id": "from-nubia-to-cairo",
+    "title": "From Nubia to Cairo",
+    "artist": "Ali Hassan Kuban",
+    "year": 1989,
+    "cover": "https://asset.radiooooo.com/cover/SDN/1980/large/dac3ede3-c9fe-4b6f-9c31-6efa0df3fc83.jpeg",
+    "songs": [{ "title": "Mabruk", "length": 392 }]
+  },
+  {
+    "id": "expreso-ritmico",
+    "title": "Expreso Rítmico",
+    "artist": "Ricardo Eddy Martínez",
+    "year": 1978,
+    "cover": "https://asset.radiooooo.com/cover/CUB/1970/large/4304981b-c31d-4872-8779-63687caa74c7_1.jpg",
+    "songs": [{ "title": "Este Tumbao", "length": 221 }]
+  },
+  {
+    "id": "previsao-do-tempo",
+    "title": "Previsão do Tempo",
+    "artist": "Marcos Valle",
+    "year": 1973,
+    "cover": "https://asset.radiooooo.com/cover/BRA/1970/large/2d721a70-fe63-4306-aa91-d8210c89ba58.jpg",
+    "songs": [{ "title": "Mentira", "length": 222 }]
+  },
+  {
+    "id": "sound-of-silver",
+    "title": "Sound of Silver",
+    "artist": "LCD Soundsystem",
+    "year": 2007,
+    "cover": "https://asset.radiooooo.com/cover/USA/2000/large/8f457d69-bf91-41cb-96c7-25410a9cc3c2.jpg",
+    "songs": [{ "title": "Someone Great", "length": 385 }]
+  }
+]

@@ -39,6 +39,8 @@ function lookup(manifest: PhotoManifest, url: string): PhotoManifestEntry | null
  * - An `<img>` a component drew itself, in its declarative shadow root, stays the plain
  *   `<img>` it is, with that same AVIF. The component's script draws the photo again: a
  *   `<picture>` around the first one moves it, and another format downloads it twice.
+ * - So does an `<img data-photo-changes>`, whose scene's script sets its `src`: a `<picture>`'s
+ *   sources would win over it, and the first photo would stay.
  * - `<pre>`, `<script>`, and `<style>` blocks are skipped so copyable code keeps the public URLs.
  */
 export function rewriteLocalPhotos(html: string, manifest = loadPhotoManifest()): string {
@@ -134,7 +136,7 @@ export function rewriteLocalPhotos(html: string, manifest = loadPhotoManifest())
           : ' loading="lazy" decoding="async"';
         lcpAssigned = true;
 
-        if (templates.at(-1)) return `<img${attrs} src="${entry.avif2}"${priority}>`;
+        if (templates.at(-1) || /\bdata-photo-changes\b/.test(attrs)) return `<img${attrs} src="${entry.avif2}"${priority}>`;
 
         return `<picture${slotAttr}>`
           + `<source type="image/avif" srcset="${entry.avif1} 1x, ${entry.avif2} 2x">`

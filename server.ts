@@ -481,8 +481,7 @@ function componentHeader(slug: string, current: ComponentTab): string {
     // its overview card (a demo app bar's headline is not a heading of this page).
     + `<div class="component-hero__visual"><div class="mtrl-pattern" aria-hidden="true"${componentArt(slug)} data-seed="${escapeHtml(slug)}"></div><h2 class="sr-only">Preview</h2>`
     // A page whose JSON declares a hero shows it as a playground (data/overview/<slug>.json).
-    // The scaffold's art is the waves alone: its Overview shows nine scaffolds (the owner, 2026-12-22).
-    + (slug === 'scaffold' ? '' : `<div class="component-hero__scene${hero ? ' component-hero__scene--playground' : ''}">${hero ?? (slug === 'scroll-fields' ? serverRender(fallbackHero) : fallbackHero).replaceAll('<h1 part="headline"', '<h1 part="headline" role="presentation"')}</div>${hero ? '' : heroSceneFitScript}`)
+    + `<div class="component-hero__scene${hero ? ' component-hero__scene--playground' : ''}">${hero ?? (slug === 'scroll-fields' ? serverRender(fallbackHero) : fallbackHero).replaceAll('<h1 part="headline"', '<h1 part="headline" role="presentation"')}</div>${hero ? '' : heroSceneFitScript}`
     + '</div></header>'
     + tabs;
 }
@@ -637,6 +636,8 @@ const previewStyles = (component: { styles: readonly string[]; previewStyles?: r
   styleClosure([...component.styles, ...(component.previewStyles ?? [])]);
 
 const mime: Record<string, string> = { '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.avif': 'image/avif', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8' };
+/** The data the examples import (src/server/from-data.ts), for the reader to download: the only JSON served as a file. */
+const isExampleData = (path: string) => /^\/assets\/playground\/[\w-]+\.json$/.test(path);
 /** The files browsers and link previews ask for at the root, from public/. scripts/brand-images.ts draws the icons. The share image is the adopted card, committed as is. */
 const rootFiles = new Set(['/favicon.ico', '/favicon.svg', '/apple-touch-icon.png', '/og-image.png']);
 /** First 8 hex digits of public/og-image.png, read once at startup. The meta URL carries it as ?v=. */
@@ -663,7 +664,8 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
   if (staticMatch && extname(path) && extname(path) !== '.md') {
     const base = resolve(root, staticMatch[1]!);
     const filePath = resolve(base, staticMatch[2]!);
-    if (!filePath.startsWith(base + sep) || !mime[extname(filePath)]) return new Response('Not found', { status: 404 });
+    const type = isExampleData(path) ? 'application/json; charset=utf-8' : mime[extname(filePath)];
+    if (!filePath.startsWith(base + sep) || !type) return new Response('Not found', { status: 404 });
     const file = Bun.file(filePath);
     if (!await file.exists()) return new Response('Not found', { status: 404 });
     // A content hash in the name (or a font, whose name is the file) is cached for a
@@ -671,11 +673,10 @@ async function routeRequest(request: Request, preview: boolean): Promise<Respons
     // styles) get one day. Remaining unhashed /dist/ and /styles/ aliases stay on short cache.
     const immutable = isImmutableAsset(path);
     const day = path === '/assets/brand/mark.svg'
-      || (path.startsWith('/assets/playground/') && extname(filePath) === '.svg')
+      || (path.startsWith('/assets/playground/') && extname(filePath) === '.svg') || isExampleData(path)
       || (path.startsWith('/dist/material/styles/') && extname(filePath) === '.css');
     const short = path.startsWith('/dist/') || staticMatch[1] === 'styles';
     const cache = immutable ? IMMUTABLE_CACHE : day ? DAY_CACHE : short ? SHORT_CACHE : 'no-cache';
-    const type = mime[extname(filePath)]!;
     // Hashed CSS already contains the bytes its name was hashed from. Stock purple
     // sheets also keep their published bytes at the stable URL.
     const body = request.method === 'HEAD' ? null : type === 'text/css' && !immutable && !isStockThemeSheet(assetPath) ? minifyCss(await file.text()) : file;

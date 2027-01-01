@@ -2,6 +2,7 @@
 import type { Element } from '../../authored-html';
 import { unescape } from '../../authored-html';
 import type { Options, Value } from '../values';
+import { COLLECTIONS } from './collections';
 import { attr, camel, has, isElement, NoFactoryYet, off, own, slotted, unslotted, wordsOf, type Recipe } from './shared';
 
 const card: Recipe = { factory: 'createCard', make(element, maker) {
@@ -28,21 +29,34 @@ const sheet = (factory: string): Recipe => ({ factory, make(element, maker) {
 const NUMBERS = new Set(['two-pane-min-width', 'fixed-pane-width', 'pane-width', 'extra-width']);
 const REGIONS = ['top', 'leading', 'top-rail', 'bottom-rail', 'trailing', 'bottom'];
 const scaffold: Recipe = { factory: 'createScaffold', from: 'material/components/scaffold', classless: true, make(element, maker) {
-  const settings: Options = {}, labels: Options = {}, panes: Options = {}, regions: Options = {};
+  const settings: Options = {}, labels: Options = {}, panes: Options = {}, regions: Options = {}, then: [string, Value][] = [];
   for (const [name, raw] of element.attrs) {
-    if (/^(slot|class|style|id|hidden|data-.*)$/.test(name)) continue;
+    if (/^(slot|class|style|id|hidden|data-.*)$/.test(name) || (name === 'navigation' && raw === 'auto')) continue;
+    if (name === 'pane-bars') { settings.paneBars = raw!.split(' '); continue; }
     const value = raw === null ? true : NUMBERS.has(name) ? Number(raw) : unescape(raw);
     if (name.endsWith('-label') && name !== 'handle-label') labels[camel(name.slice(0, -6))] = value; else settings[camel(name)] = value;
   }
   // Two in the same place stand together: a bar with its tabs under it.
   const slots = new Map<string, Element[]>();
   for (const child of element.children) if (isElement(child)) { const slot = attr(child, 'slot') ?? 'main'; slots.set(slot, [...slots.get(slot) ?? [], child]); }
+  // The bar and the rail of one list of destinations: material mounts the one its width asks for. A script that takes them
+  // has them both, as they are.
+  const [rail] = slots.get('leading') ?? [];
+  if (attr(element, 'navigation') === 'auto' && rail && ![rail, ...slots.get('bottom') ?? []].some(maker.isNamed)) {
+    maker.take('createAdaptiveNavigation', 'material/components/scaffold/navigation');
+    then.push(['createAdaptiveNavigation($, #);', COLLECTIONS['m-navigation-rail']!.make(rail, maker).options]);
+    slots.delete('leading');
+    slots.delete('bottom');
+  }
   for (const [slot, children] of slots) {
+    // A pane's own bar, above it or below it.
+    const bar = /^(\w+)-(top|bottom)$/.exec(slot);
+    if (bar) { then.push([`$.setPaneBar('${bar[1]}', '${bar[2]}', #);`, maker.one(children, camel(slot))]); continue; }
     // The scaffold places a bar that is its own child: under one of the page's, the bar is told.
     const attrs: [string, Value | null][] = children.some(child => child.tag === 'm-app-bar') ? [['style', '--mtrl-top-app-bar-position: relative']] : [];
     (REGIONS.includes(slot) ? regions : panes)[camel(slot)] = maker.one(children, camel(slot), attrs);
   }
-  return { options: { ...settings, ...regions, panes, ...(Object.keys(labels).length ? { labels } : {}) } };
+  return { options: { ...settings, ...regions, panes, ...(Object.keys(labels).length ? { labels } : {}) }, then };
 } };
 
 const appBar: Recipe = { factory: 'createTopAppBar', root: 'mtrl-top-app-bar', make(element, maker) {

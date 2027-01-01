@@ -13,7 +13,10 @@ export interface PlaygroundStageSpec {
   devices: DeviceKind[];
   device: DeviceKind;
   models?: Partial<Record<DeviceKind, ModelId>>;
-  landscape?: boolean;
+  /** Turned sideways first: every phone and tablet, or the kinds named (`["tablet"]`). */
+  landscape?: boolean | DeviceKind[];
+  /** The content opens material's tooltips or menus (device-stage.ts). */
+  overlays?: boolean;
   cameras?: Partial<Record<DeviceKind, Camera>>;
   height?: number;
   still?: boolean;
@@ -94,7 +97,9 @@ function checkStage(stage: unknown, at: string, errors: string[]) {
   else if (!(devices as unknown[]).includes(stage.device)) errors.push(`${at}.stage.device: one of its devices`);
   if (stage.models !== undefined && !(isRecord(stage.models) && Object.entries(stage.models).every(([kind, model]) => isKind(kind) && isModel(model)))) errors.push(`${at}.stage.models: a model by kind`);
   if (stage.height !== undefined && typeof stage.height !== 'number') errors.push(`${at}.stage.height: a number`);
-  for (const flag of ['landscape', 'still'] as const) if (stage[flag] !== undefined && typeof stage[flag] !== 'boolean') errors.push(`${at}.stage.${flag}: true or false`);
+  for (const flag of ['overlays', 'still'] as const) if (stage[flag] !== undefined && typeof stage[flag] !== 'boolean') errors.push(`${at}.stage.${flag}: true or false`);
+  const { landscape } = stage;
+  if (landscape !== undefined && typeof landscape !== 'boolean' && !(Array.isArray(landscape) && landscape.every(isKind))) errors.push(`${at}.stage.landscape: true, false or a list of kinds`);
 }
 
 function checkTools(tools: unknown, at: string, errors: string[]) {

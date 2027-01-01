@@ -1,17 +1,18 @@
 {
   "component": "scaffold",
+  "hero": {
+    "label": "hero",
+    "background": "none",
+    "name": "mail app on a phone",
+    "stage": { "devices": ["phone"], "device": "phone", "still": true, "cameras": { "phone": { "zoom": 0.72, "margin": 24, "at": [0.5, 0], "on": [0.5, 0.08] } } },
+    "content": { "template": "mail-app" }
+  },
   "glance": {
     "label": "glance",
     "background": "none",
-    "name": "mail app on a phone",
-    "content": {
-      "template": "scaffold-screen",
-      "device": "phone",
-      "layout": "list-detail",
-      "top": true,
-      "bottom": true,
-      "near": true
-    }
+    "name": "mail app",
+    "stage": { "devices": ["phone", "tablet", "desktop"], "device": "tablet", "landscape": ["tablet"], "height": 560, "cameras": { "tablet": { "zoom": 0.48, "at": [0, 0.5], "on": [0.05, 0.5] }, "phone": { "zoom": 0.8, "margin": 40, "at": [0.5, 0], "on": [0.5, 0.07] } } },
+    "content": { "template": "mail-app", "open": true }
   },
   "groups": [
     {
@@ -22,37 +23,20 @@
         {
           "label": "list-detail",
           "name": "List-detail",
-          "content": {
-            "template": "scaffold-screen",
-            "device": "tablet",
-            "layout": "list-detail",
-            "leading": true,
-            "wide": true
-          }
+          "stage": { "devices": ["phone", "tablet", "desktop"], "device": "tablet", "landscape": ["tablet"], "overlays": true, "height": 640 },
+          "content": { "template": "chat-app", "open": true }
         },
         {
           "label": "supporting-pane",
           "name": "Supporting pane",
-          "content": {
-            "template": "scaffold-screen",
-            "device": "tablet",
-            "layout": "supporting-pane",
-            "top": true,
-            "leading": true,
-            "wide": true
-          }
+          "stage": { "devices": ["phone", "tablet", "desktop"], "device": "tablet", "landscape": ["tablet"], "height": 640 },
+          "content": { "template": "way-app" }
         },
         {
           "label": "feed",
           "name": "Feed",
-          "content": {
-            "template": "scaffold-screen",
-            "device": "tablet",
-            "layout": "feed",
-            "top": true,
-            "leading": true,
-            "wide": true
-          }
+          "stage": { "devices": ["phone", "tablet", "desktop"], "device": "tablet", "landscape": ["tablet"], "height": 640 },
+          "content": { "template": "music-app" }
         }
       ],
       "plain": true
@@ -65,34 +49,26 @@
         {
           "label": "compact",
           "name": "Compact",
-          "content": {
-            "template": "scaffold-screen",
-            "device": "phone",
-            "layout": "list-detail",
-            "top": true,
-            "bottom": true
-          }
+          "stage": { "devices": ["phone", "tablet", "desktop"], "device": "phone", "height": 560, "models": { "tablet": "ipad-mini" } },
+          "content": { "template": "mail-app" }
         },
         {
           "label": "medium",
           "name": "Medium",
-          "content": {
-            "template": "scaffold-screen",
-            "device": "foldable",
-            "layout": "list-detail",
-            "top": true,
-            "leading": true
-          }
+          "stage": { "devices": ["phone", "tablet", "desktop"], "device": "tablet", "height": 560, "models": { "tablet": "ipad-mini" } },
+          "content": { "template": "mail-app" }
         },
         {
           "label": "expanded",
           "name": "Expanded",
-          "content": {
-            "template": "scaffold-screen",
-            "device": "tablet",
-            "layout": "list-detail",
-            "leading": true
-          }
+          "stage": { "devices": ["phone", "tablet", "desktop"], "device": "tablet", "landscape": ["tablet"], "height": 560, "models": { "tablet": "ipad-mini" }, "cameras": { "tablet": { "margin": 60 }, "desktop": { "margin": 60 } } },
+          "content": { "template": "mail-app", "open": true }
+        },
+        {
+          "label": "large",
+          "name": "Large",
+          "stage": { "devices": ["phone", "tablet", "desktop"], "device": "desktop", "height": 560, "models": { "tablet": "ipad-mini" }, "cameras": { "tablet": { "margin": 60 }, "desktop": { "margin": 60 } } },
+          "content": { "template": "mail-app", "open": true }
         }
       ]
     },
@@ -104,35 +80,20 @@
         {
           "label": "bars",
           "name": "Bars",
-          "content": {
-            "template": "scaffold-screen",
-            "device": "phone",
-            "layout": "feed",
-            "top": true,
-            "bottom": true
-          }
+          "stage": { "devices": ["phone", "tablet", "desktop"], "device": "phone", "height": 560 },
+          "content": { "template": "music-app" }
         },
         {
           "label": "rail",
           "name": "Rail",
-          "content": {
-            "template": "scaffold-screen",
-            "device": "tablet",
-            "layout": "feed",
-            "leading": true
-          }
+          "stage": { "devices": ["phone", "tablet", "desktop"], "device": "tablet", "height": 560 },
+          "content": { "template": "music-app" }
         },
         {
           "label": "expanded",
           "name": "Expanded rail",
-          "content": {
-            "template": "scaffold-screen",
-            "device": "tablet",
-            "layout": "feed",
-            "top": true,
-            "leading": true,
-            "expanded": true
-          }
+          "stage": { "devices": ["phone", "tablet", "desktop"], "device": "tablet", "landscape": ["tablet"], "height": 560, "cameras": { "tablet": { "margin": 60 }, "desktop": { "margin": 60 } } },
+          "content": { "template": "music-app" }
         }
       ]
     }
@@ -142,13 +103,7 @@
       "label": "hero",
       "background": "none",
       "name": "mail app on a phone",
-      "content": {
-        "template": "scaffold-screen",
-        "device": "phone",
-        "layout": "list-detail",
-        "top": true,
-        "bottom": true
-      }
+      "content": { "template": "scaffold-screen", "device": "phone", "layout": "list-detail", "top": true, "bottom": true }
     }
   }
 }

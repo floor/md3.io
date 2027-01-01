@@ -5,6 +5,7 @@
 import { createIconNamer } from '../../shared/icon-code';
 import { unescape, type Element, type Node } from '../authored-html';
 import { drawingsIn } from '../drawings';
+import { eachOf, isEach } from '../from-data';
 import { attr, camel, DECLARED, isElement, listItem, NoFactoryYet, passedOn, RECIPES, type Maker } from './recipes';
 import { factoryRules } from './rules';
 import { factoryScripts, matches, type Part } from './scripts';
@@ -36,6 +37,8 @@ export interface FactoryScene {
   /** A script's data, by the word that stands for it (`$PLACES`). */
   data?: Readonly<Record<string, string>>;
   iconOf: (name: string) => string | undefined;
+  /** The imports of the scene's data (from-data.ts). */
+  imports?: readonly string[];
 }
 
 /** The scene's code; null when a component or a script of it has no factory version yet. */
@@ -183,6 +186,16 @@ function written(scene: FactoryScene): string {
   /** Nodes as values, one each; what attaches itself to the page stands nowhere. */
   const values = (nodes: readonly Node[]): Value[] => nodes.flatMap((node): Value[] => {
     if (typeof node === 'string') return node.trim() ? [unescape(node).replace(/\s+/g, ' ')] : [];
+    // One for each entry of the data: a script that takes them all has them by its own name.
+    if (isEach(node)) {
+      const { of, as, row } = eachOf(node), one = RECIPES[row.tag] ? component(row) : markup(row), group = groups.get(row);
+      if (!isCall(one) && !isMarkup(one)) throw new NoFactoryYet(`a row of ${of} made on more than one line`);
+      const made = (each: Value) => `${of}.map((${as}) => ${write(each)})`;
+      if (!group) return [code(made(one), true)];
+      const components = isCall(one) && !group.elements;
+      declare(group.name, code(made(components ? { ...one, element: false } : one)));
+      return [code(components ? `${group.name}.map(({ element }) => element)` : group.name, true)];
+    }
     if (node.tag !== 'template') { const value = make(node); return floating.has(node) ? [] : [value]; }
     // A template holds what a script adds: rows as a list takes them, or elements.
     const name = names.get(node), group = groups.get(node);
@@ -198,6 +211,8 @@ function written(scene: FactoryScene): string {
     return [];
   });
   const maker: Maker = {
+    take,
+    isNamed: element => names.has(element) || groups.has(element),
     value: text => text.trimStart().startsWith('<svg') ? code(icons.name(text, 'icon')) : text,
     placed(nodes) {
       const all = values(nodes), own = nodes.filter(isElement), group = own[0] && groups.get(own[0]);
@@ -263,10 +278,11 @@ function written(scene: FactoryScene): string {
   const imports = [
     ...(main.length ? [`import { ${main.join(', ')} } from 'material';`] : []),
     ...others.map(([from, set]) => `import { ${[...set].join(', ')} } from '${from}';`),
-    "import 'material/styles';", ...others.map(([from]) => `import 'material/styles/${from.split('/').at(-1)}';`),
+    // A part of a component's entry (`scaffold/navigation`) is styled with it.
+    "import 'material/styles';", ...others.filter(([from]) => from.split('/').length === 3).map(([from]) => `import 'material/styles/${from.split('/').at(-1)}';`),
   ].map(line => line.length <= 120 ? line : line.replace('{ ', '{\n  ').replace(' }', ',\n}').replace(/, (?=create)/g, ',\n  '));
   return [
-    imports.join('\n'), icons.imports().trimEnd() + (icons.declarations() ? `\n${icons.declarations().trimEnd()}` : ''), text.includes('html`') || css ? HELPER : '',
+    imports.join('\n'), icons.imports().trimEnd() + (icons.declarations() ? `\n${icons.declarations().trimEnd()}` : ''), (scene.imports ?? []).join('\n'), text.includes('html`') || css ? HELPER : '',
     `// The scene: its components, and the page they stand in.\n${together(made)}`,
     css && `// Its styles.\ndocument.head.append(html\`\n  <style>\n${css.replace(/^(?=.)/gm, '    ').replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$\{/g, '\\${')}\n  </style>\n\`);`,
     [`document.body.append(${alone ? `${alone}.element` : 'app'});`, ...opening].join('\n'), ...does.flatMap(({ script, call: start }) => [script.code, start]),

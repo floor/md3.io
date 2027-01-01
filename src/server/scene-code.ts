@@ -7,6 +7,7 @@ import { resolve } from 'node:path';
 import { authoredHtml, parse, registration, startsOf, unescape, VOID, type Element, type Node, type ScenePage } from './authored-html';
 import { treeCodes } from './tree-code';
 import { factoryCode } from './factory-code';
+import { importsOf, withoutImports } from './from-data';
 import { symbolFile, symbols } from '../shared/icons';
 import { detailsOf, hoursOf, PLACES, ratingOf } from '../shared/town-places';
 
@@ -78,7 +79,7 @@ function matching(selector: string, named: Named, whole = true): string | null {
 /** Page-only declarations: a stage holds what is fixed in the scene, and the scene fills its screen. */
 const declarations = (body: string, head: string) => body.split(/;(?![^(]*\))/).map(line => line.trim()).filter(Boolean)
   .filter(line => !/^(transform:\s*translateZ\(0\)$|--mtrl-search-scrim-color)/.test(line))
-  .map(line => (/^\.property-app(--[\w-]+)?$/.test(head) && /^height:\s*100%$/.test(line) ? 'height: 100dvh' : line).replace(/var\(--font-sans\)/g, 'sans-serif'));
+  .map(line => (/^\.property-app(-window|--[\w-]+)?$/.test(head) && /^height:\s*100%$/.test(line) ? 'height: 100dvh' : line).replace(/var\(--font-sans\)/g, 'sans-serif'));
 
 function styleLines(rules: readonly Rule[], named: Named, pad = ''): string[] {
   return rules.flatMap(rule => {
@@ -124,7 +125,7 @@ const authored = (nodes: readonly Node[]): Node[] => nodes.flatMap((node): Node[
 const SCRIPTS: readonly [hook: RegExp, file: string][] = [
   [/ data-wait-app="look"/, 'look-up'], [/ data-wait-app="tables"/, 'refresh-tables'], [/ data-wait-app="recipes"/, 'load-recipes'], [/ data-wait-app="albums"/, 'open-albums'],
   [/ data-wait-app="photos"/, 'upload-photos'], [/ data-wait-app="maps"/, 'download-maps'], [/ data-wait-app="article"/, 'load-article'], [/ data-wait-app="episodes"/, 'download-episodes'],
-  [/ data-tracks=/, 'play-tracks'], [/ data-mail=/, 'open-message'], [/ data-tip-app="photos"/, 'group-photos'], [/ data-tip-app="(?!photos)/, 'name-buttons'], [/ data-next\b/, 'next-message'],
+  [/ data-tracks=/, 'play-tracks'], [/ data-inbox-app\b/, 'open-message'], [/ data-talk-app\b/, 'talk'], [/ data-music-app\b/, 'play-albums'], [/ data-way-app\b/, 'follow-way'], [/ data-tip-app="photos"/, 'group-photos'], [/ data-tip-app="(?!photos)/, 'name-buttons'], [/ data-next\b/, 'next-message'],
   [/ data-reply[ >](?![\s\S]* data-next\b)(?![\s\S]*tooltip)/, 'read-mail'], [/ data-note[ >]/, 'format-note'],
   [/ data-picker-days\b/, 'set-alarm'], [/ data-picker-nights\b/, 'choose-dates'], [/ data-event-app\b/, 'plan-event'], [/ data-select-app="booking"/, 'book-dinner'], [/ data-eats-app\b/, 'filter-places'], [/ data-switch-app\b/, 'switch-settings'], [/ data-parent\b/, 'check-all'], [/ data-bowl-app\b/, 'add-up'],
   [/ data-delivery-app\b/, 'choose-delivery'], [/ data-recipe-app\b/, 'scale-recipe'], [/ data-display-app\b/, 'tune-display'], [/ data-request-app\b/, 'answer-request'],
@@ -140,7 +141,8 @@ const SCRIPTS: readonly [hook: RegExp, file: string][] = [
   [/ data-search-none\b/, 'search-recipes'], [/ data-search-adaptive\b/, 'fit-search'], [/ data-search-opened\b/, 'open-search'], [/ data-start-scroll\b/, 'start-scrolled'], [/ data-show-all\b/, 'show-all'],
 ];
 const files = new Map<string, string>();
-const fileOf = (name: string) => files.get(name) ?? files.set(name, readFileSync(resolve(ROOT, `data/scenes/${name}.js`), 'utf8').trim().replace(/^export /gm, '')).get(name)!;
+const sourceOf = (name: string) => files.get(name) ?? files.set(name, readFileSync(resolve(ROOT, `data/scenes/${name}.js`), 'utf8').trim()).get(name)!;
+const fileOf = (name: string) => withoutImports(sourceOf(name)).replace(/^export /gm, '');
 /** The map's restaurants, as its script has them. */
 const placeList = () => `[\n${PLACES.map(place => `    ${JSON.stringify({ name: place.name, rating: ratingOf(place), hours: hoursOf(place), about: place.about, photos: place.photos.map(([id, alt]) => [`https://picsum.photos/id/${id}/320/240`, alt]), details: detailsOf(place).map(([headline, text]) => [headline, text]) })},`).join('\n')}\n  ]`;
 /** A script's icons (`pauseIcon`), by the constant it names them with. */
@@ -151,7 +153,9 @@ const literal = (text: string) => text.replace(/\\/g, '\\\\').replace(/`/g, '\\`
 
 /** Whether the figure shows more than the component's own code: another component, or words of its own. */
 export function isScene(markup: string, html: string, partsOnly = false): boolean {
-  const shown = all(authored(parse(markup))), known = all(parse(html.split('<script')[0]!));
+  // Rows the code makes from its data are not in its markup.
+  const fromData = /^ *import \w+ from '\.\/[\w-]+\.json'/m.test(html);
+  const shown = all(authored(parse(markup))).filter(({ tag }) => !(fromData && html.includes(`createElement('${tag}')`))), known = all(parse(html.split('<script')[0]!));
   const count = (elements: readonly Element[], tag: string) => elements.filter(element => element.tag === tag).length;
   // One a script draws is a scene when it has something around it.
   if (shown.some(element => element.tag.startsWith('md3-catalog-'))) return shown.some(element => element.tag.startsWith('m-'));
@@ -203,7 +207,7 @@ export function sceneCodes({ markup, html, vanilla, scrollTarget, draw }: Scene)
     return new RegExp(`${name}(?![\\w-])|dataset\\??\\.${key}\\b`).test(script) || (/dataset \}|\{ now/.test(script) && ['data-now', 'data-set'].includes(name));
   };
   const named: Named = {
-    classes: new Set([...elements.flatMap(element => (attr(element, 'class') ?? '').split(/\s+/)).filter(Boolean), ...[...written].flatMap(name => [name, `property-${name}`])]), tags: new Set(elements.map(element => element.tag)),
+    classes: new Set([...elements.flatMap(element => (attr(element, 'class') ?? '').split(/\s+/)).filter(Boolean), ...[...written].flatMap(name => [name, `property-${name}`])]), tags: new Set([...elements.map(element => element.tag), ...[...script.matchAll(/createElement\('([\w-]+)'\)/g)].map(([, tag]) => tag!)]),
     attributes: new Set([...STATES, ...elements.flatMap(element => element.attrs.map(([name]) => name)).filter(name => !name.startsWith('data-playground'))]),
   };
   const css = styleLines(siteRules(), named).join('\n').replace(/property-/g, '');
@@ -223,9 +227,10 @@ export function sceneCodes({ markup, html, vanilla, scrollTarget, draw }: Scene)
   }
   const tree = nodes.map(write).join('');
   const icons = [...new Set([...script.matchAll(/\b(\w+Icon)\b/g)].map(match => match[1]!))].map(name => ICONS.get(name)).filter(svg => svg !== undefined);
-  const page: ScenePage = { css: `body { margin: 0; }\n${/ hidden[ >=]/.test(tree) || /\bhidden\b/.test(script) ? '[hidden] { display: none !important; }\n' : ''}${css}`, script, calls: startsOf(script), icons };
+  const data = importsOf(markup, names.map(sourceOf));
+  const page: ScenePage = { data, css: `body { margin: 0; }\n${/ hidden[ >=]/.test(tree) || /\bhidden\b/.test(script) ? '[hidden] { display: none !important; }\n' : ''}${css}`, script, calls: startsOf(script), icons };
   return { ...treeCodes(tree, { page }), // Written out by hand around the factories, it is whole already.
-    vanilla: vanilla.includes('createScaffold(') ? withStyles(vanilla) : factoryCode({ nodes, css: page.css, scripts: names, data: { $PLACES: placeList() }, iconOf: name => ICONS.get(name) }) ?? sceneVanilla(nodes, tree, ours, places, vanilla, page), html: authoredHtml(tree, '', page) };
+    vanilla: vanilla.includes('createScaffold(') ? withStyles(vanilla) : factoryCode({ nodes, css: page.css, scripts: names, data: { $PLACES: placeList() }, imports: data, iconOf: name => ICONS.get(name) }) ?? sceneVanilla(nodes, tree, ours, places, vanilla, page), html: authoredHtml(tree, '', page) };
 }
 
 /** Where the scene has each of the component's own elements: by what they say and their options, else in order. */

@@ -1,0 +1,7 @@
+[
+  { "id": "1", "title": "Leave Campo de’ Fiori", "text": "Toward the river", "note": "240 m", "at": 0 },
+  { "id": "2", "title": "Left on Via Giulia", "text": "Along the old palaces", "note": "220 m", "at": 0.34 },
+  { "id": "3", "title": "Right over Ponte Sisto", "text": "Across the Tiber", "note": "110 m", "at": 0.65 },
+  { "id": "4", "title": "Cross Piazza Trilussa", "text": "Into Trastevere", "note": "130 m", "at": 0.81 },
+  { "id": "5", "title": "Osteria Ponte", "text": "Your table for two", "note": "19:30", "at": 1 }
+]

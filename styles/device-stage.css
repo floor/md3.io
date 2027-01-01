@@ -43,6 +43,8 @@
   border-radius: 0;
   background: var(--mtrl-sys-color-surface); color: var(--mtrl-sys-color-on-surface); font-family: Roboto, system-ui, sans-serif;
 }
+/* A menu of the app is closed until its script comes: its items are not the screen's text (fit.ts, firstFit). */
+.device-stage__screen m-menu:not(:defined) { display: none; }
 /* An app fills its window, with no device too, where a component sits in the stage's middle. */
 .device-stage__screen > m-scaffold { display: block; height: 100%; place-self: stretch; background: var(--mtrl-sys-color-surface); }
 /* No device: the content alone on the stage, as a playground shows a component; no frame, no bar, the stage's size,

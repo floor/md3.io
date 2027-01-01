@@ -58,6 +58,6 @@ test('no two components show the same album', () => {
     for (const { id, url } of photosIn(html)) if (url) shown.set(String(id), (shown.get(String(id)) ?? new Set()).add(slug));
   }
   expect(shown.size).toBeGreaterThan(80);
-  // The icon button and the tooltip show the same player.
-  expect([...new Set([...shown.values()].filter(({ size }) => size > 1).map(slugs => [...slugs].sort().join(' ')))]).toEqual(['icon-button tooltip']);
+  // The icon button and the tooltip show the same player; the navigation bar and the scaffold, the same music app.
+  expect([...new Set([...shown.values()].filter(({ size }) => size > 1).map(slugs => [...slugs].sort().join(' ')))].sort()).toEqual(['icon-button tooltip', 'navigation-bar scaffold']);
 }, 30_000);
