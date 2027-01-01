@@ -88,6 +88,9 @@ export interface PlaygroundValue {
    *  `settings`: its controls fold away, and a button in the bottom corner, under the mode's, opens them (the owner,
    *  2026-12-25); `still`: it has none. */
   staged?: 'settings' | 'still';
+  /** Its figure is a layout the reader builds (./builder): the components to add, over the figure, and the panel beside it
+   *  that edits the one chosen. Their markup is the page's (src/server/builder.ts). */
+  builder?: { palette: string; panel: string };
 }
 
 export interface PlaygroundsOptions {
@@ -153,7 +156,7 @@ export function renderPlayground(options: PlaygroundsOptions, value: PlaygroundV
     : value.codeUrl
       ? `<div class="playground__code" id="${codeId}" data-code-url="${escape(value.codeUrl)}"${value.developHref ? ` data-develop-href="${escape(value.developHref)}"` : ''} hidden>${menu}</div>`
       : '';
-  return `<div class="catalog-visual catalog-visual--${options.slug} property-stage playground${value.background === 'none' ? ' playground--no-background' : ''}${value.staged ? ' playground--staged' : ''}"${value.drawn ? ' data-playground-fitted' : ''}>${buttons}${value.figure}${value.drawn || !value.staged ? '' : FIRST_FIT_CALL}${view}${value.drawn || value.staged ? '' : FIRST_FIT_CALL}</div>`;
+  return `<div class="catalog-visual catalog-visual--${options.slug} property-stage playground${value.background === 'none' ? ' playground--no-background' : ''}${value.staged ? ' playground--staged' : ''}${value.builder ? ' playground--builder' : ''}"${value.drawn ? ' data-playground-fitted' : ''}>${buttons}${value.builder ? `<div class="playground__builder playground__builder--palette">${value.builder.palette}</div>` : ''}${value.figure}${value.drawn || !value.staged ? '' : FIRST_FIT_CALL}${value.builder ? `<div class="playground__builder playground__builder--panel">${value.builder.panel}</div>` : ''}${view}${value.drawn || value.staged ? '' : FIRST_FIT_CALL}</div>`;
 }
 
 export function renderPlaygrounds(options: PlaygroundsOptions): string {

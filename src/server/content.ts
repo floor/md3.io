@@ -17,7 +17,7 @@ import { frameworkLogo } from './framework-logos';
 import { FRAMEWORKS } from '../shared/frameworks';
 import { addons, addonsPublic, isAddon, retiredAddons } from '../shared/addons';
 import { components } from '../shared/components';
-import { isHiddenComponent, isHiddenPath, specsPublic } from '../shared/visibility';
+import { BUILDER_PATH, builderPublic, isHiddenComponent, isHiddenPath, specsPublic } from '../shared/visibility';
 import { withAccessibility } from './accessibility';
 
 export const root = resolve(import.meta.dir, '../..');
@@ -276,7 +276,10 @@ const designTokensRow = {
 };
 /** The three pages, for the search and the sitemap: they are drawn from data, not from a document. */
 export const designTokensPages = [designTokensRow.overview, ...designTokensRow.items];
-const coreMenu = guideMenu(CORE).flatMap(item => 'id' in item && item.id === 'frameworks' && specsPublic ? [item, designTokensRow] : [item]);
+/** The layout builder, Layout's last page where it is shown (src/shared/visibility.ts): drawn from data, not from a document. */
+export const builderEntry = tokenPage('builder', 'Builder', BUILDER_PATH, 'Build a layout from material\'s scaffold and components, see it on every device and copy its code.');
+const coreMenu = guideMenu(CORE).flatMap(item => 'id' in item && item.id === 'frameworks' && specsPublic ? [item, designTokensRow]
+  : 'id' in item && item.id === 'layout' && builderPublic ? [{ ...item, items: [...item.items, builderEntry] }] : [item]);
 export const coreDrawer = [coreOverview, ...coreMenu];
 export const coreOrder = [coreOverview, ...menuOrder(coreMenu)];
 /** Core's overview: a group per parent. */

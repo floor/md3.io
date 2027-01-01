@@ -27,8 +27,12 @@ const scenes: readonly [tag: string, load: () => Promise<{ define: () => unknown
   ['m-icon-button', () => import('./icon-button')],
   ['m-text-field', () => import('./text-field')],
   ['m-chips', () => import('./chips')],
+  ['m-toolbar', () => import('./toolbar')],
+  ['m-switch', () => import('./switch')],
   ['m-menu', menu],
 ];
+/** The modules of what a screen holds, their elements defined: a screen that changes asks again (playground/builder). */
+export const defineParts = (screen: ParentNode) => Promise.all(scenes.filter(([tag]) => screen.querySelector(tag)).map(([, load]) => load().then(scene => scene.define())));
 
 type Scaffold = HTMLElement & { visible?: readonly string[] };
 /** The apps, by what their screens have: their script, and what fades in when another is chosen beside the list. */
@@ -43,7 +47,7 @@ export const define = (visual?: Element): void | (() => void) => {
   defineScaffold();
   if (!visual) return;
   const stop = new AbortController(), { signal } = stop;
-  const loaded = Promise.all(scenes.filter(([tag]) => visual.querySelector(tag)).map(([, load]) => load().then(scene => scene.define())));
+  const loaded = defineParts(visual);
   // Once its components are there: their properties are theirs to take.
   void loaded.then(() => {
     if (signal.aborted) return;

@@ -11,7 +11,7 @@ export function fitFigure(block: HTMLElement): HTMLElement | null {
   const SIDE_ROOM = block.clientWidth < 400 ? 12 : 8;
   const value = block.querySelector<HTMLElement>(':scope > .property-value');
   // The figure's content, not its number: the number stays its size beside it.
-  const content = value ? value.querySelector<HTMLElement>(':scope > :not(figcaption)') : block.querySelector<HTMLElement>(':scope > :not(.playground__corner):not(.playground__code)');
+  const content = value ? value.querySelector<HTMLElement>(':scope > :not(figcaption)') : block.querySelector<HTMLElement>(':scope > :not(.playground__corner):not(.playground__code):not(.playground__builder)');
   if (!content) return null;
   // A device stage places its device itself, by its camera (src/shared/device-stage.ts): nothing to fit.
   if (content.classList.contains('device-stage')) return content;

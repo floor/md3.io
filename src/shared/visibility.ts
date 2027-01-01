@@ -49,6 +49,10 @@ const listedAddons: ReadonlySet<string> = new Set(['accordion', 'avatar', 'color
 // md3.io answers 404 and names it nowhere. On next it is reached by its address, as the Add-ons section is hidden.
 export const showsDeviceStage = (env: Record<string, string | undefined>): boolean => env.MD3_PREVIEW === 'next' || !!env.MD3_LIVE_RELOAD_PORT;
 export const deviceStagePublic = typeof process !== 'undefined' && showsDeviceStage(process.env);
+// The layout builder (the owner, 2027-01-01: a trial, "next.md3.io only"): Core's Builder page under `bun run dev` and on
+// next.md3.io; md3.io answers 404 and names it nowhere.
+export const builderPublic = deviceStagePublic;
+export const BUILDER_PATH = '/core/layout/builder/';
 export const DEVICE_STAGE_SLUG = 'device-stage';
 export const isListedAddon = (slug: string): boolean => listedAddons.has(slug) || (slug === DEVICE_STAGE_SLUG && deviceStagePublic);
 /** An add-on's page, any tab, whose add-on is not listed. */

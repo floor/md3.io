@@ -43,6 +43,8 @@ export const stylesheetBundles = {
   // With the device stage's sheet: a playground's figure can be a stage (src/client/playground/schema.ts, stage),
   // its mode and settings in material's toolbar.
   'component-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'component-pages', 'scaffold-screens', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'mtrl:toolbar', 'component:playground', 'mtrl:tooltip', 'device-stage'],
+  // The layout builder's page (src/server/builder.ts): a component tab's sheets, with the builder's.
+  builder: [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'component-pages', 'scaffold-screens', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'mtrl:toolbar', 'component:playground', 'mtrl:tooltip', 'device-stage', 'component:playground-builder'],
   // An add-on's Overview, Develop and Accessibility: a component tab's sheets, with the add-ons' own.
   'addon-tab': [...shell, 'site', 'component:navigation-tabs', 'search', 'roboto', 'preupgrade', 'catalog', 'component-pages', 'scaffold-screens', 'mtrl:button', 'mtrl:icon-button', 'mtrl:menu', 'mtrl:list', 'component:playground', 'addons:styles', 'mtrl:tooltip'],
   // A component's specs matrix: the component pages' layout, with the matrix's sheet.
@@ -96,6 +98,7 @@ const fileFor = (name: string) => name === 'preupgrade'
   : name === 'vlist' ? resolve(root, 'node_modules/vlist/dist/vlist.css')
   : name === 'addons:styles' ? resolve(root, 'node_modules/material-addons/dist/styles.css')
   : name === 'component:playground' ? resolve(root, 'src/client/playground', 'playground.css')
+  : name === 'component:playground-builder' ? resolve(root, 'src/client/playground/builder', 'builder.css')
   : name === 'component:navigation-tabs' ? resolve(root, 'src/client/site/navigation-tabs', 'navigation-tabs.css')
   : name === 'component:code-copy' ? resolve(root, 'src/client/site/code-copy', 'code-copy.css')
   : name.startsWith('component:') ? resolve(root, 'src/client/components', name.slice(10), `${name.slice(10)}.css`)

@@ -26,6 +26,16 @@
 .scaffold-comments__head .scaffold-heading { margin: 0; font-size: 22px; line-height: 28px; font-weight: 400; }
 .scaffold-comment { padding: 16px; margin-bottom: 8px; border-radius: 16px; background: var(--mtrl-sys-color-surface); }
 .scaffold-comment .scaffold-mail__from { margin-bottom: 12px; }
+/* A pane's components one under the other, a text among them, and a rail's (src/server/builder.ts). */
+.scaffold-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 16px; overflow-y: auto; scrollbar-width: none; }
+.scaffold-stack > :is(m-list, m-card, m-text-field, m-switch, m-chips) { align-self: stretch; }
+.scaffold-stack > m-list { margin-inline: -8px; }
+.scaffold-stack > [data-scaffold-back][hidden] { display: none; }
+.scaffold-text { align-self: stretch; }
+.scaffold-text p { margin: 0; color: var(--mtrl-sys-color-on-surface); font-size: 14px; line-height: 20px; }
+.scaffold-text .scaffold-title { margin: 0 0 8px; }
+.scaffold-rail { display: flex; justify-content: center; padding: 8px 16px; }
+.scaffold-rail > m-text-field { flex: 1; min-width: 0; }
 /* Chat (src/server/modules/chat.ts): the people, what was said, the last line at the bottom, and the answer. */
 .scaffold-people { padding: 0 8px; overflow-y: auto; scrollbar-width: none; }
 .scaffold-said { display: flex; flex-direction: column; padding: 16px 24px; overflow-y: auto; scrollbar-width: none; }
@@ -68,7 +78,11 @@
 /* An app in a window (src/server/modules/window.ts): a device stage's, or the reader's own, as its code has it. */
 .property-app-window { height: 100%; font: 400 14px/20px Roboto, system-ui, sans-serif; background: var(--mtrl-sys-color-surface-container); color: var(--mtrl-sys-color-on-surface); }
 .property-app-window > m-scaffold { display: block; box-sizing: border-box; height: 100%; padding-block-end: 16px; }
-@container stage-window (min-width: 600px) { .property-app-window :is(m-navigation-rail, m-app-bar) { --mtrl-sys-color-surface: var(--mtrl-sys-color-surface-container); } }
+@container stage-window (min-width: 600px) {
+  .property-app-window :is(m-navigation-rail, m-app-bar) { --mtrl-sys-color-surface: var(--mtrl-sys-color-surface-container); }
+  /* A pane's own scaffold: its bar is the pane's. */
+  .property-app-window .scaffold-pane m-app-bar { --mtrl-sys-color-surface: inherit; }
+}
 @container stage-window (max-width: 599.98px) {
   .device-stage__window > m-scaffold, .device-frame > m-scaffold { --mtrl-scaffold-margin-leading: 0px; --mtrl-scaffold-margin-trailing: 0px; }
   .property-app-window > m-scaffold { padding-block-end: 0; background: var(--mtrl-sys-color-surface); --mtrl-scaffold-margin-leading: 0px; --mtrl-scaffold-margin-trailing: 0px; }

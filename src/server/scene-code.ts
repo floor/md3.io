@@ -125,7 +125,7 @@ const authored = (nodes: readonly Node[]): Node[] => nodes.flatMap((node): Node[
 const SCRIPTS: readonly [hook: RegExp, file: string][] = [
   [/ data-wait-app="look"/, 'look-up'], [/ data-wait-app="tables"/, 'refresh-tables'], [/ data-wait-app="recipes"/, 'load-recipes'], [/ data-wait-app="albums"/, 'open-albums'],
   [/ data-wait-app="photos"/, 'upload-photos'], [/ data-wait-app="maps"/, 'download-maps'], [/ data-wait-app="article"/, 'load-article'], [/ data-wait-app="episodes"/, 'download-episodes'],
-  [/ data-tracks=/, 'play-tracks'], [/ data-inbox-app\b/, 'open-message'], [/ data-talk-app\b/, 'talk'], [/ data-music-app\b/, 'play-albums'], [/ data-way-app\b/, 'follow-way'], [/ data-tip-app="photos"/, 'group-photos'], [/ data-tip-app="(?!photos)/, 'name-buttons'], [/ data-next\b/, 'next-message'],
+  [/ data-tracks=/, 'play-tracks'], [/ data-pane-app\b/, 'open-pane'], [/ data-inbox-app\b/, 'open-message'], [/ data-talk-app\b/, 'talk'], [/ data-music-app\b/, 'play-albums'], [/ data-way-app\b/, 'follow-way'], [/ data-tip-app="photos"/, 'group-photos'], [/ data-tip-app="(?!photos)/, 'name-buttons'], [/ data-next\b/, 'next-message'],
   [/ data-reply[ >](?![\s\S]* data-next\b)(?![\s\S]*tooltip)/, 'read-mail'], [/ data-note[ >]/, 'format-note'],
   [/ data-picker-days\b/, 'set-alarm'], [/ data-picker-nights\b/, 'choose-dates'], [/ data-event-app\b/, 'plan-event'], [/ data-select-app="booking"/, 'book-dinner'], [/ data-eats-app\b/, 'filter-places'], [/ data-switch-app\b/, 'switch-settings'], [/ data-parent\b/, 'check-all'], [/ data-bowl-app\b/, 'add-up'],
   [/ data-delivery-app\b/, 'choose-delivery'], [/ data-recipe-app\b/, 'scale-recipe'], [/ data-display-app\b/, 'tune-display'], [/ data-request-app\b/, 'answer-request'],

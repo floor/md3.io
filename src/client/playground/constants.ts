@@ -32,6 +32,8 @@ export const PLAYGROUND_CLASSES = {
   SETTINGS_PANEL: 'data-playground-settings',
   /** A modal figure's drawn scrim: a press on it closes the element. */
   SCRIM: 'data-playground-scrim',
+  /** A block whose figure is a layout the reader builds (builder/). */
+  IS_BUILDER: 'playground--builder',
   IS_CODE: 'playground--code',
   COPY: 'playground__copy',
   REVEAL: 'playground__reveal',
