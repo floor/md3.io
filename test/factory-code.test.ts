@@ -4,6 +4,7 @@ import { existsSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import * as material from 'material';
 import { createScaffold } from 'material/components/scaffold';
+import { createAdaptiveNavigation } from 'material/components/scaffold/navigation';
 import { createScrollField } from 'material/components/scroll-field';
 import { createSegmentedButton } from 'material/components/segmented-button';
 import { figuresOf } from '../src/server/component-properties';
@@ -13,7 +14,7 @@ import { matches } from '../src/server/factory-code/scripts';
 import { code, gathered, write } from '../src/server/factory-code/values';
 
 const SCENES = resolve(import.meta.dir, '../data/scenes');
-const known = { ...material, createScaffold, createScrollField, createSegmentedButton } as Record<string, unknown>;
+const known = { ...material, createAdaptiveNavigation, createScaffold, createScrollField, createSegmentedButton } as Record<string, unknown>;
 
 /** Every example whose Vanilla code is a scene made with factories, by its page. */
 const pages = new Map(readdirSync(resolve(import.meta.dir, '../data/overview')).map(file => file.replace('.json', ''))

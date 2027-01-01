@@ -24,6 +24,11 @@ if (!materialOnly || !hasPhotoMaps) {
   const photos = Bun.spawnSync(['bun', resolve(root, 'scripts/build-photos.ts')], { cwd: root, stdout: 'inherit', stderr: 'inherit' });
   if (photos.exitCode !== 0) process.exit(1);
 }
+// What the examples show (assets/playground/*.json) names its photos by their public address, for whoever copies it; the
+// site's own scripts read the same file with the photos the site serves.
+const { PHOTO_URLS, photoKeyOf } = await import(resolve(root, 'src/shared/photo-urls.ts')) as typeof import('../src/shared/photo-urls');
+const localPhotos = JSON.parse(await readFile(resolve(outdir, 'photo-preview-map.json'), 'utf8')) as Record<string, string>;
+const withLocalPhotos = (text: string) => text.replace(PHOTO_URLS, url => localPhotos[photoKeyOf(url) ?? ''] ?? url);
 const options = { outdir, naming: { entry: '[name].[ext]', chunk: 'chunk-[hash].[ext]' }, target: 'browser', splitting: true, minify: true, sourcemap: 'external' } as const;
 // Every page script is bundled together, so material is there once: in separate groups each had its own copy, and a page
 // that used two of them loaded both and found its elements "already defined by another script".
@@ -39,6 +44,7 @@ for (const names of groups) {
       build.onResolve({ filter: /(?:^|\/)page-lifecycle$/ }, () => ({ path: '/dist/page-lifecycle.js', external: true }));
       build.onResolve({ filter: /(?:^|\/)photo-catalog-map$/ }, () => ({ path: resolve(outdir, 'photo-catalog-map.json') }));
       build.onResolve({ filter: /(?:^|\/)photo-preview-map$/ }, () => ({ path: resolve(outdir, 'photo-preview-map.json') }));
+      build.onLoad({ filter: /\/assets\/playground\/[\w-]+\.json$/ }, async ({ path }) => ({ contents: withLocalPhotos(await readFile(path, 'utf8')), loader: 'json' }));
       // Browser bundles cannot import node:fs: inline the installed optional add-on set
       // computed at build time, and swap optional-addon shims for real package entries when present.
       build.onResolve({ filter: /(?:^|\/)addon-availability$/ }, () => ({ path: 'addon-availability', namespace: 'optional-addons' }));

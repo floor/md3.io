@@ -1,0 +1,74 @@
+[
+  {
+    "id": "ada", "name": "Ada Vale", "time": "10:24",
+    "lines": [
+      { "text": "We are at the pier already!" },
+      { "text": "The lake this morning", "image": "https://picsum.photos/id/1011/440/280" },
+      { "text": "That light! Two minutes away", "mine": true },
+      { "text": "Where did you park?", "mine": true },
+      { "text": "Behind the boat house. Send me where you are, I will come and meet you" }
+    ],
+    "replies": ["Perfect, I see you!", "Sam has the coffee. Come quick, it is still hot"],
+    "photo": { "text": "A wooden jetty on a misty lake", "image": "https://picsum.photos/id/1051/440/280" }, "place": { "text": "The old pier, gate 2" }, "file": { "text": "Boat tickets.pdf" }
+  },
+  {
+    "id": "sam", "name": "Sam Holt", "time": "9:58",
+    "lines": [
+      { "text": "Did the train tickets arrive?" },
+      { "text": "Yes, four seats in coach C", "mine": true },
+      { "text": "You are the best. I will bring breakfast for the ride" }
+    ],
+    "replies": ["Noted. Croissants for four", "See you on the platform at eight"],
+    "photo": { "text": "Pines along the river", "image": "https://picsum.photos/id/1043/440/280" }, "place": { "text": "Central station, platform 9" }, "file": { "text": "Train tickets.pdf" }
+  },
+  {
+    "id": "lena", "name": "Lena Park", "time": "9:15",
+    "lines": [
+      { "text": "Book club is at mine on Thursday, at seven" },
+      { "text": "I am on the last chapter", "mine": true },
+      { "text": "Do not tell me how it ends!" }
+    ],
+    "replies": ["Lovely. I am making soup", "And bring something sweet"],
+    "photo": { "text": "A winter morning", "image": "https://picsum.photos/id/1036/440/280" }, "place": { "text": "12 Garden Street" }, "file": { "text": "Reading list.pdf" }
+  },
+  {
+    "id": "omar", "name": "Omar Said", "time": "Yesterday",
+    "lines": [
+      { "text": "The keys are with Rosa, in the blue envelope" },
+      { "text": "Thank you! I water the plants on Wednesday", "mine": true },
+      { "text": "The fern drinks more than the others" }
+    ],
+    "replies": ["You are saving my balcony", "I owe you a dinner"],
+    "photo": { "text": "Green hills under low clouds", "image": "https://picsum.photos/id/1018/440/280" }, "place": { "text": "Second floor, on the left" }, "file": { "text": "Plants, day by day.pdf" }
+  },
+  {
+    "id": "mia", "name": "Mia Torres", "time": "Yesterday",
+    "lines": [
+      { "text": "I found the photos of the fjord", "mine": true },
+      { "text": "This one goes on the wall", "image": "https://picsum.photos/id/1015/440/280", "mine": true },
+      { "text": "Print it large. Very large" }
+    ],
+    "replies": ["That is the one", "I know a good framer near the market"],
+    "photo": { "text": "A river between two cliffs", "image": "https://picsum.photos/id/1016/440/280" }, "place": { "text": "The frame shop, Mill Lane" }, "file": { "text": "Print sizes.pdf" }
+  },
+  {
+    "id": "tom", "name": "Tom Berg", "time": "Mon",
+    "lines": [
+      { "text": "Your bike is ready: new chain, new brake pads" },
+      { "text": "Great, I will come by after work", "mine": true },
+      { "text": "We are open until six" }
+    ],
+    "replies": ["See you then", "I pumped up the tires too"],
+    "photo": { "text": "A road above a fjord", "image": "https://picsum.photos/id/482/440/280" }, "place": { "text": "The bike shop, by the bridge" }, "file": { "text": "Repair, paid.pdf" }
+  },
+  {
+    "id": "priya", "name": "Priya Nair", "time": "Sun",
+    "lines": [
+      { "text": "Two tickets left for the concert, in the balcony" },
+      { "text": "Keep one for me!", "mine": true },
+      { "text": "Done. Doors at seven" }
+    ],
+    "replies": ["I will be at the bar on the left", "Wear good shoes, we are standing after all"],
+    "photo": { "text": "The skyline at dusk", "image": "https://picsum.photos/id/1067/440/280" }, "place": { "text": "The concert hall, east door" }, "file": { "text": "Concert ticket.pdf" }
+  }
+]

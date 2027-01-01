@@ -1,7 +1,7 @@
 // The device stage's server side (src/shared/device-stage.ts): the stage as first painted, and the documents its
 // windows load. A window is a document of its own at the device's size (/frame/<content>/), so its content meets a
 // real window: material's components follow its size class, as on a phone, a tablet or a desktop.
-import { KINDS, cameraFor, cameraStyle, deviceAttributes, deviceLabel, deviceOf, deviceStyle, deviceSummary, modelFor, turns, type Camera, type Device, type StageConfig } from '../shared/device-stage';
+import { KINDS, cameraFor, cameraStyle, deviceAttributes, deviceLabel, deviceOf, deviceStyle, deviceSummary, modelFor, startsTurned, turns, type Camera, type Device, type StageConfig } from '../shared/device-stage';
 import { symbols } from '../shared/icons';
 import { statusBar } from './catalog';
 import { scaffoldApp } from './scaffold-screens';
@@ -86,7 +86,7 @@ export type StageOptions = { frameDocument?: FrameDocument; markup?: string; mod
  * elements, as on a component page), or, with `window: true`, a real window whose document is written in (srcdoc).
  */
 export function deviceStage(config: StageConfig, options: StageOptions = {}): string {
-  const device = deviceOf(modelFor(config.device, config.models?.[config.device]), config.landscape);
+  const device = deviceOf(modelFor(config.device, config.models?.[config.device]), startsTurned(config, config.device));
   const label = deviceLabel(config.title, device);
   const content = options.markup === undefined ? frameContent(config.content) : null;
   if (options.markup === undefined && !content) throw new Error(`No device stage content named ${config.content}`);

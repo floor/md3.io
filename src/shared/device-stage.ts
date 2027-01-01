@@ -170,8 +170,8 @@ export type StageConfig = {
   device: DeviceKind;
   /** The model each kind shows first (the kind's own otherwise); the reader chooses another in the stage's menu. */
   models?: Partial<Record<DeviceKind, ModelId>>;
-  /** Phones and tablets turned sideways first; the reader turns them with the stage's button. */
-  landscape?: boolean;
+  /** Phones and tablets turned sideways first, or only the kinds named; the reader turns them with the stage's button. */
+  landscape?: boolean | readonly DeviceKind[];
   cameras?: Partial<Record<DeviceKind, Camera>>;
   /** The stage's height in CSS pixels. */
   height?: number;
@@ -217,6 +217,9 @@ export function cameraView(size: { width: number; height: number }, camera: Came
   return { zoom, x: camera?.least === undefined ? x : Math.max(EDGE, x), y: oy * stage.height - ay * size.height * zoom };
 }
 
+/** Whether a stage shows this kind sideways first. */
+export const startsTurned = ({ landscape = false }: Pick<StageConfig, 'landscape'>, kind: DeviceKind): boolean => typeof landscape === 'boolean' ? landscape : landscape.includes(kind);
+
 /**
  * The camera a stage gives a device. A camera is set for the stage's own orientation: a device the reader turned from
  * it is shown whole (fitted), within the camera's margin if it has one. No device is at its real size unless its
@@ -225,7 +228,7 @@ export function cameraView(size: { width: number; height: number }, camera: Came
 export const cameraFor = (config: Pick<StageConfig, 'cameras' | 'landscape'>, device: Device): Camera | undefined => {
   if (device.kind === 'none') return config.cameras?.none ?? { zoom: 1 };
   const own = config.cameras?.[device.kind];
-  if (!turns(device.kind) || device.landscape === !!config.landscape) return own;
+  if (!turns(device.kind) || device.landscape === startsTurned(config, device.kind)) return own;
   return own?.margin === undefined ? undefined : { margin: own.margin };
 };
 

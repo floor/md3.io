@@ -2,8 +2,9 @@
    component page's figures (component-pages.css) and in a device stage's real window (device-frame.css). */
 .scaffold-pane { box-sizing: border-box; height: 100%; overflow: hidden; border-radius: 24px; background: var(--mtrl-sys-color-surface); }
 .property-device--phone .scaffold-pane { border-radius: 0; }
-.scaffold-inbox { padding: 8px 0; overflow-y: auto; scrollbar-width: none; }
-.property-device--phone .scaffold-inbox { padding-top: 0; }
+/* material's list has 8px above and below its rows: 8px at their sides too, and a chosen row's corners follow the pane's. */
+.scaffold-inbox { padding: 0 8px; overflow-y: auto; scrollbar-width: none; }
+.property-device--phone .scaffold-inbox { padding: 0; }
 .scaffold-detail { padding: 8px 24px 24px; }
 .property-device--phone .scaffold-detail { padding-inline: 16px; }
 .scaffold-mail__bar { display: flex; align-items: center; gap: 4px; margin: 0 -12px 8px; }
@@ -15,6 +16,7 @@
 .scaffold-mail__from span { color: var(--mtrl-sys-color-on-surface-variant); font-size: 12px; line-height: 16px; }
 .scaffold-avatar { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--mtrl-sys-color-primary-container); color: var(--mtrl-sys-color-on-primary-container); font-size: 16px; font-weight: 500; }
 .scaffold-mail [data-mail-body] > p, .scaffold-doc p, .scaffold-comment > p { margin: 0 0 12px; font-size: 14px; line-height: 20px; }
+.scaffold-mail :is(.scaffold-title, .scaffold-mail__from p, [data-mail-body] > p) { color: var(--mtrl-sys-color-on-surface); }
 .scaffold-mail__actions { display: flex; gap: 8px; margin-top: 24px; }
 .scaffold-doc { padding: 24px 32px; overflow: hidden; }
 .scaffold-doc__meta { color: var(--mtrl-sys-color-on-surface-variant); }
@@ -24,6 +26,34 @@
 .scaffold-comments__head .scaffold-heading { margin: 0; font-size: 22px; line-height: 28px; font-weight: 400; }
 .scaffold-comment { padding: 16px; margin-bottom: 8px; border-radius: 16px; background: var(--mtrl-sys-color-surface); }
 .scaffold-comment .scaffold-mail__from { margin-bottom: 12px; }
+/* Chat (src/server/modules/chat.ts): the people, what was said, the last line at the bottom, and the answer. */
+.scaffold-people { padding: 0 8px; overflow-y: auto; scrollbar-width: none; }
+.scaffold-said { display: flex; flex-direction: column; padding: 16px 24px; overflow-y: auto; scrollbar-width: none; }
+.scaffold-talk { display: flex; flex-direction: column; gap: 24px; margin-top: auto; }
+.scaffold-talk .scaffold-talk__line { width: fit-content; max-width: 80%; box-sizing: border-box; margin: 0; padding: 10px 16px; border-radius: 20px; overflow: hidden; background: var(--mtrl-sys-color-surface-container-high); color: var(--mtrl-sys-color-on-surface); font-size: 16px; line-height: 24px; }
+.scaffold-talk .scaffold-talk__line--mine { align-self: flex-end; background: var(--mtrl-sys-color-primary-container); color: var(--mtrl-sys-color-on-primary-container); }
+.scaffold-talk .scaffold-talk__line:has(img) { padding: 0; }
+.scaffold-talk__line img { display: block; width: 220px; height: 140px; object-fit: cover; }
+.scaffold-talk__answer { display: flex; align-items: center; gap: 8px; padding: 8px 12px; }
+.scaffold-talk__answer > m-text-field { flex: 1; min-width: 0; }
+[data-talk-back][hidden] { display: none; }
+/* A walk (src/server/modules/walk.ts): the town covers its pane, the way in the middle of it. */
+.scaffold-way { position: relative; }
+.scaffold-way .property-town { --town-ground: var(--mtrl-sys-color-surface-container-highest); cursor: default; touch-action: auto; top: 50%; height: max(115%, 130cqi); translate: -47% -54%; }
+[data-preview-mode="dark"] .scaffold-way .property-town { --town-ground: var(--mtrl-sys-color-surface-container-lowest); }
+.scaffold-way .property-town__marker { cursor: default; }
+.scaffold-way .property-town__credit { bottom: 8px; }
+/* Music (src/server/modules/music.ts): the decades, a card for each album, and what is playing under them. */
+.scaffold-music { padding: 16px; overflow-y: auto; scrollbar-width: none; }
+.scaffold-music__albums { display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 8px; margin-top: 16px; }
+.scaffold-music__albums > m-card { display: block; width: 100%; }
+.scaffold-music__albums > m-card[hidden] { display: none; }
+.scaffold-music__albums img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+.scaffold-player { display: flex; align-items: center; gap: 12px; padding: 8px 12px; }
+.scaffold-player img { flex: none; border-radius: 8px; object-fit: cover; }
+.scaffold-player .scaffold-player__song { flex: 1; min-width: 0; margin: 0; color: var(--mtrl-sys-color-on-surface); font-size: 14px; line-height: 20px; }
+.scaffold-player__song > * { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.scaffold-player__song > span { color: var(--mtrl-sys-color-on-surface-variant); font-size: 12px; line-height: 16px; }
 .scaffold-feed { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); grid-auto-rows: min-content; gap: 12px; padding: 12px; overflow: hidden; }
 .scaffold-feed > :first-child { grid-column: span 2; }
 .scaffold-feed img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; }
@@ -34,15 +64,17 @@
 .scaffold-feed__line { margin: 0 4px 8px; font-size: 14px; line-height: 20px; color: var(--mtrl-sys-color-on-surface-variant); }
 /* A device stage's app, in its page or in a window of its own: in a compact window the one pane is the screen itself,
    from edge to edge (the owner, 2026-12-26). */
-.device-stage__window:has(> m-scaffold), .device-frame, .property-window { container: stage-window / inline-size; }
-/* The app alone in a window, as a playground's code has it (src/server/scaffold-screens.ts): no figure wears this. */
-.property-window { height: 100dvh; font: 400 14px/20px Roboto, system-ui, sans-serif; background: var(--mtrl-sys-color-surface-container); color: var(--mtrl-sys-color-on-surface); }
-.property-window > m-scaffold { display: block; box-sizing: border-box; height: 100%; padding-block-end: 16px; }
-@container stage-window (min-width: 600px) { .property-window :is(m-navigation-rail, m-app-bar) { --mtrl-sys-color-surface: var(--mtrl-sys-color-surface-container); } }
+.device-stage__window:has(> m-scaffold), .device-frame, .property-app-window { container: stage-window / inline-size; }
+/* An app in a window (src/server/modules/window.ts): a device stage's, or the reader's own, as its code has it. */
+.property-app-window { height: 100%; font: 400 14px/20px Roboto, system-ui, sans-serif; background: var(--mtrl-sys-color-surface-container); color: var(--mtrl-sys-color-on-surface); }
+.property-app-window > m-scaffold { display: block; box-sizing: border-box; height: 100%; padding-block-end: 16px; }
+@container stage-window (min-width: 600px) { .property-app-window :is(m-navigation-rail, m-app-bar) { --mtrl-sys-color-surface: var(--mtrl-sys-color-surface-container); } }
 @container stage-window (max-width: 599.98px) {
   .device-stage__window > m-scaffold, .device-frame > m-scaffold { --mtrl-scaffold-margin-leading: 0px; --mtrl-scaffold-margin-trailing: 0px; }
-  .property-window > m-scaffold { padding-block-end: 0; --mtrl-scaffold-margin-leading: 0px; --mtrl-scaffold-margin-trailing: 0px; }
-  :is(.device-stage__window, .device-frame, .property-window) .scaffold-pane { border-radius: 0; }
-  :is(.device-stage__window, .device-frame, .property-window) .scaffold-inbox { padding-top: 0; }
-  :is(.device-stage__window, .device-frame, .property-window) .scaffold-detail { padding-inline: 16px; }
+  .property-app-window > m-scaffold { padding-block-end: 0; background: var(--mtrl-sys-color-surface); --mtrl-scaffold-margin-leading: 0px; --mtrl-scaffold-margin-trailing: 0px; }
+  :is(.device-stage__window, .device-frame, .property-app-window) .scaffold-pane { border-radius: 0; }
+  :is(.device-stage__window, .device-frame, .property-app-window) :is(.scaffold-inbox, .scaffold-people) { padding: 0; }
+  :is(.device-stage__window, .device-frame, .property-app-window) :is(.scaffold-detail, .scaffold-said) { padding-inline: 16px; }
 }
+/* The status bar of a window with room for two panes is the window's own colour. */
+.device-stage__device:not(.device-stage__device--phone) .device-stage__display:has(.property-app-window), .device-stage__device:not(.device-stage__device--phone) .device-stage__display:has(.property-app-window) > .device-stage__bar { background: var(--mtrl-sys-color-surface-container); }

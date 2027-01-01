@@ -13,7 +13,7 @@ afterEach(() => {
 });
 
 /** A server-drawn playground: one custom element, its shadow sheets, and the page sheets in the head. */
-function page(options: { width: number; shadow: Link[] | null; head: Link[]; name?: string; photo?: boolean; shadowPhoto?: boolean; staged?: boolean }) {
+function page(options: { width: number; shadow: Link[] | null; head: Link[]; name?: string; photo?: boolean; shadowPhoto?: boolean; staged?: boolean; menu?: 'closed' | 'open' }) {
   const frames: FrameRequestCallback[] = [];
   const ready: (() => void)[] = [];
   const element = {
@@ -26,7 +26,7 @@ function page(options: { width: number; shadow: Link[] | null; head: Link[]; nam
     classList: { contains: (name: string) => name === 'playground--staged' && !!options.staged },
     isConnected: true,
     clientWidth: options.width,
-    querySelectorAll: () => [element],
+    querySelectorAll: () => [element, ...(options.menu ? [{ localName: 'm-menu', shadowRoot: null, hasAttribute: (name: string) => name === 'open' && options.menu === 'open' }] : [])],
     querySelector: (selector: string) => selector === 'img' && options.photo ? {} : null,
   };
   const doc = {
@@ -167,6 +167,19 @@ describe('first fit', () => {
     expect(dataset.playgroundFitted).toBe('');
     expect(fitted).toBe(0);
     expect(ready).toHaveLength(0);
+  });
+
+  test('a closed menu, which the server does not draw, does not hold back the app on a device stage', () => {
+    const sheet = { isConnected: true, sheet: {} };
+    const shown = (options: Partial<Parameters<typeof page>[0]>) => {
+      const { block, dataset } = page({ width: 0, name: 'm-scaffold', shadow: [sheet], head: [sheet], ...options });
+      firstFit(block as unknown as HTMLElement, () => {});
+      return dataset.playgroundFitted === '';
+    };
+    expect(shown({ staged: true, menu: 'closed' })).toBe(true);
+    // One that is open waits for its script, and so does a figure that is the menu's own, not an app's.
+    expect(shown({ staged: true, menu: 'open' })).toBe(false);
+    expect(shown({ width: 390, menu: 'closed' })).toBe(false);
   });
 
   test('fits a photo already in the frame while its catalog figure is still empty', () => {

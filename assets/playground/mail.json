@@ -1,0 +1,14 @@
+[
+  { "id": "brunch", "from": "Ali Connors", "subject": "Brunch this weekend?", "time": "10:12", "body": ["Are you free on Saturday? There is a new place by the river, and they keep a table for us until noon.", "Sam and Ada are in. Bring the camera: the light on the water is lovely in the morning."] },
+  { "id": "bbq", "from": "Trevor Hansen", "subject": "Summer BBQ", "time": "9:40", "body": ["We are planning the BBQ for the last Sunday of June, in the garden as last year.", "Could you bring the long table? I will sort out the grill and the drinks."] },
+  { "id": "lisbon", "from": "Sandra Adams", "subject": "The photos from Lisbon", "time": "Yesterday", "body": ["Here they are at last: the trams, the castle and that sunset in Alfama.", "The album is shared with all four of us, so add yours when you can."] },
+  { "id": "recipe", "from": "Britta Holt", "subject": "Recipe to try", "time": "Mon", "body": ["The lemon cake from Sunday: two eggs, a cup of yoghurt, and the zest of three lemons.", "Forty minutes in the oven, and let it cool before the glaze."] },
+  { "id": "gift", "from": "Jennifer Ray", "subject": "Birthday gift", "time": "Sun", "body": ["Shall we all chip in for the record player Sam keeps looking at?", "I can order it this week if everyone is in."] },
+  { "id": "tickets", "from": "Ian Rowe", "subject": "The train tickets", "time": "Sat", "body": ["Booked: the 8:15 on Friday, coach C, seats 41 to 44.", "The tickets are in the app, and I printed a copy just in case."] },
+  { "id": "books", "from": "Lena Park", "subject": "Book club on Thursday", "time": "Fri", "body": ["We meet at mine at seven. Finish the last three chapters if you can.", "I will make soup; bring something sweet."] },
+  { "id": "lake", "from": "Mia Torres", "subject": "Holiday photos", "time": "Thu", "body": ["The best of the lake, before I forget: the canoe, the fire, and Lee asleep in the boat.", "Take what you like, and send me yours."] },
+  { "id": "keys", "from": "Omar Said", "subject": "The spare keys", "time": "Thu", "body": ["They are with Rosa on the second floor, in the blue envelope.", "The plants need water on Wednesday, the fern a little more than the others."] },
+  { "id": "concert", "from": "Priya Nair", "subject": "Concert on the 12th", "time": "Wed", "body": ["I have two tickets left, in the balcony. Doors at seven.", "Tell me before Friday, or I will ask my sister."] },
+  { "id": "bike", "from": "Tom Berg", "subject": "Your bike is ready", "time": "Dec 15", "body": ["New chain, new brake pads, and the bell rings again.", "We are open until six, and on Saturday until noon."] },
+  { "id": "choir", "from": "Dana Kim", "subject": "Notes from the choir", "time": "Dec 14", "body": ["We start with the slow one next time, so warm up on the way.", "The new scores are in the folder, one for each voice."] }
+]

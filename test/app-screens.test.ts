@@ -9,6 +9,13 @@ describe('the apps in the device stages', () => {
       for (const place of places) expect(figures.find(({ at }) => at === place)?.markup, `${slug} ${place}`).toContain('<m-scaffold');
     });
   }
+  test('an app that opens large has its rail expanded from the first paint; its code leaves that to the scaffold', () => {
+    const figures = figuresOf('scaffold'), rail = /<m-navigation-rail[^>]* expanded(?=[\s>=])/;
+    const expanded = (place: string) => rail.test(figures.find(({ at }) => at === place)!.markup);
+    for (const place of ['glance', 'layout/list-detail', 'layout/supporting-pane', 'layout/feed', 'breakpoint/large', 'region/expanded']) expect(expanded(place), place).toBe(true);
+    for (const place of ['hero', 'breakpoint/compact', 'breakpoint/medium', 'breakpoint/expanded', 'region/bars', 'region/rail']) expect(expanded(place), place).toBe(false);
+    for (const { at, html } of figures) expect(rail.test(html), `${at}'s code`).toBe(false);
+  });
   test('a docked toolbar is in the bottom slot, a floating one over the screen', () => {
     const markup = (place: string) => figuresOf('toolbar').find(({ at }) => at === place)!.markup;
     expect(markup('variant/docked')).toMatch(/<m-toolbar[^>]* slot="bottom"/);

@@ -997,7 +997,7 @@
 .property-device__screen > .catalog-frame__status { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 500; }
 .property-device__screen > .catalog-frame__status .status-icons { height: 12px; width: auto; }
 /* A scaffold screen's caption is for screen readers only: the figure has no label column, and its screen is centred. */
-.catalog-visual--scaffold .property-value:not(:has(> figcaption > :not(.sr-only))) { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+.catalog-visual--scaffold:not(.playground--staged) .property-value:not(:has(> figcaption > :not(.sr-only))) { grid-template-columns: minmax(0, 1fr); justify-items: center; }
 /* Without scripts nothing fits a figure to its stage (fit.ts), and the stage's width depends on the rail, the section's
    list and the page's outline: each scaffold screen (tablet 1040px, foldable 700px; a phone, 360px, always fits) takes
    the largest step its stage holds, measured by the stage itself. Below 500px a screen's number goes above it. */

@@ -2,7 +2,8 @@
 import { elements } from 'material/elements';
 import { segmentedButtonElement } from 'material/components/segmented-button/element';
 import { unescape, type Element, type Node } from '../../authored-html';
-import { gathered, type Code, type Options, type Value } from '../values';
+import { eachOf, isEach } from '../../from-data';
+import { code, gathered, write, type Code, type Options, type Value } from '../values';
 
 interface Attribute { type?: string; config?: string }
 const SPECS = new Map([...Object.values(elements), segmentedButtonElement].map(({ spec }) => [`m-${spec.name}`, spec as unknown as { attributes: Record<string, Attribute> }]));
@@ -17,6 +18,10 @@ export interface Maker {
   one: (nodes: readonly Node[], name: string, attrs?: [string, Value | null][]) => Value;
   /** The element with this id, made before; none when the scene has no such id (a script names it at each press). */
   byId: (id: string) => Code | undefined;
+  /** Whether a script of the scene takes this element by a name of its own. */
+  isNamed: (element: Element) => boolean;
+  /** A factory's name to import, beside the one the recipe makes. */
+  take: (name: string, from: string) => void;
   /** A row's own facts (`data-price="2"`), those the scene's scripts read. */
   facts: (element: Element) => Options;
 }
@@ -80,8 +85,15 @@ export const first = (options: Options, ...names: string[]): Options => ({ ...Ob
 
 /** One whose attributes are all its options, with its words where it has them. */
 export const plain = (factory: string, words?: string, renamed?: Record<string, string>): Recipe => ({ factory, make: (element, maker) => ({ options: { ...(words && wordsOf(element) ? { [words]: wordsOf(element) } : {}), ...own(element, maker, renamed) } }) });
+/** Rows from the data: the list's items are its entries, each as one row says. */
+const rowsOf = (element: Element, make: (item: Element, index: number) => Options): Value[] | undefined => {
+  const each = element.children.find(isEach);
+  if (!each) return undefined;
+  const { of, as, row } = eachOf(each);
+  return [code(`${of}.map((${as}) => (${write(make(row, 0))}))`, true)];
+};
 /** An element's declared children as its factory's list. */
-export const items = (element: Element, tag: string, make: (item: Element, index: number) => Options) => gathered(element.children.filter((child): child is Element => isElement(child) && child.tag === tag).map(make));
+export const items = (element: Element, tag: string, make: (item: Element, index: number) => Options) => rowsOf(element, make) ?? gathered(element.children.filter((child): child is Element => isElement(child) && child.tag === tag).map(make));
 /** Whether an item says so. */
 export const flag = (item: Element, name: string, option = name): Options => has(item, name) ? { [option]: true } : {};
 export const icon = (item: Element, maker: Maker, name = 'icon', option = 'icon'): Options => attr(item, name) ? { [option]: maker.value(attr(item, name)!), ...flag(item, `${name}-directional`, `${option}Directional`) } : {};

@@ -49,6 +49,17 @@ describe('local AVIF/WebP/JPEG photos', () => {
     expect(page!.match(/<picture/g)).toHaveLength(2);
   });
 
+  test('a photo a script changes is a plain <img>, or its first picture would stay', async () => {
+    const html = await (await handleRequest(new Request('http://localhost/core/layout/scaffold/'))).text();
+    const covers = [...html.matchAll(/<(?:source|picture)\b[^>]*>\s*(<img\b[^>]*data-player-cover[^>]*>)|(<img\b[^>]*data-player-cover[^>]*>)/g)];
+    expect(covers.length).toBeGreaterThan(3);
+    for (const [, wrapped, plain] of covers) {
+      expect(wrapped).toBeUndefined();
+      expect(plain).toMatch(/ src="\/dist\/photos\/[^"]+\.avif"/);
+      expect(plain).not.toContain('srcset');
+    }
+  });
+
   test('an album cover is served by the site too, small in a row and large on a card', () => {
     const file = 'a469adfb-495e-4881-8405-a4572b924a7e', cover = (size: 'small' | 'large') => coverUrl(`GBR/1960/${file}.jpeg`, size);
     const [row, card] = rewriteLocalPhotos(`<m-list-item leading-image="${cover('small')}"></m-list-item>|<img src="${cover('large')}" alt="">`).split('|');

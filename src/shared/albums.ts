@@ -1,10 +1,13 @@
 // The records the music examples show, each with its own cover (./photo-urls.ts) and the length of its songs, in seconds.
 // An album is in one example only, so no two pages show the same shelf (test/place-screens.test.ts).
+import music from '../../assets/playground/music.json';
 import { coverUrl } from './photo-urls';
 
 interface Album { artist: string; year: number; cover: string; songs?: Record<string, number> }
 
 const ALBUMS: Record<string, Album> = {
+  // The music app's own (src/server/modules/music.ts), from its data; its covers are whole addresses there.
+  ...Object.fromEntries(music.map(({ title, artist, year, cover, songs }) => [title, { artist, year, cover: cover.replace(/^.*\/cover\/|large\//g, ''), songs: Object.fromEntries(songs.map(song => [song.title, song.length])) }])),
   'Abbey Road': { artist: 'The Beatles', year: 1969, cover: 'GBR/1960/a469adfb-495e-4881-8405-a4572b924a7e.jpeg', songs: { 'Come Together': 255, Something: 179, "Octopus's Garden": 168, 'Here Comes the Sun': 191 } },
   Plantasia: { artist: 'Mort Garson', year: 1976, cover: 'CAN/1970/18f2742e-e816-405d-9ed0-26e77422bfa0.jpg', songs: { 'Symphony for a Spider Plant': 161, "Baby's Tears Blues": 181, 'Ode to an African Violet': 238, 'Rhapsody in Green': 205 } },
   'At Last!': { artist: 'Etta James', year: 1960, cover: 'USA/1960/af18561f-1660-459e-aac2-f4587545c142.jpg', songs: { 'A Sunday Kind of Love': 194, 'I Just Want to Make Love to You': 185, 'At Last': 178, 'Stormy Weather': 187 } },
@@ -21,22 +24,6 @@ const ALBUMS: Record<string, Album> = {
   'Tom Tom Club': { artist: 'Tom Tom Club', year: 1981, cover: 'USA/1980/cddacfaf-2e3e-43b3-987a-0e3417fca7f8.jpeg', songs: { 'Wordy Rappinghood': 387, 'Genius of Love': 334, 'As Above, So Below': 323, 'Under the Boardwalk': 346 } },
   'Solo Piano': { artist: 'Gonzales', year: 2004, cover: 'CAN/2000/e68c9b4a-33c9-49df-8978-fdbc9387db10.jpeg', songs: { Manifesto: 188, Oregano: 84, Basmati: 90, 'Salon Salloon': 125 } },
   'Moon Safari': { artist: 'Air', year: 1998, cover: 'FRA/1990/95515412-aa85-4671-8aba-b6d08fd2694a.jpg', songs: { "La femme d'argent": 429, 'Sexy Boy': 298, Remember: 154, 'Kelly Watch the Stars': 225 } },
-  'Rubber Soul': { artist: 'The Beatles', year: 1965, cover: 'GBR/1960/82198f15-a6b6-40f5-8717-d7012e1613b0.jpg', songs: { 'Drive My Car': 150, Michelle: 162, 'In My Life': 149 } },
-  'Os Mutantes': { artist: 'Os Mutantes', year: 1968, cover: 'BRA/1960/6ee236b8-50f9-4529-b1fe-47d42892e9ba.jpg', songs: { 'Panis et Circenses': 218, 'A Minha Menina': 173 } },
-  'Hunky Dory': { artist: 'David Bowie', year: 1971, cover: 'GBR/1970/faf09ae2-03f0-46ae-bc0d-e74958247fed.jpg', songs: { Changes: 218, 'Life on Mars?': 234 } },
-  'Super Biton': { artist: 'Super Biton de Ségou', year: 1977, cover: 'MLI/1970/744a2f40-b602-486b-910e-08a15428c3ff.jpeg', songs: { Nyeleni: 536 } },
-  Homework: { artist: 'Daft Punk', year: 1997, cover: 'FRA/1990/d94315f1-0eed-4052-b626-339dd52b0f5b.jpg', songs: { 'Around the World': 429 } },
-  'Las Mosquitas': { artist: 'Las Mosquitas', year: 1965, cover: 'ARG/1960/81fb14a7-5576-47a6-baa8-b9593d6fed60.jpg', songs: { Tembleque: 138 } },
-  'Talkie Walkie': { artist: 'Air', year: 2004, cover: 'FRA/2000/aa22421e-5d2e-4c93-aa31-01e866c35006.jpg', songs: { 'Alone in Kyoto': 289 } },
-  'Room on Fire': { artist: 'The Strokes', year: 2003, cover: 'USA/2000/eee93631-6d0f-466a-a5aa-e6364b120702.jpg', songs: { '12:51': 153 } },
-  Rules: { artist: 'The Whitest Boy Alive', year: 2009, cover: 'DEU/2000/4b65d8b9-50d6-4475-a224-e70806f1089b.jpeg', songs: { Courage: 262 } },
-  'Cold Fact': { artist: 'Rodriguez', year: 1970, cover: 'USA/1970/234ec7b9-ac8c-4145-9922-d3910753241d.jpeg', songs: { 'Sugar Man': 229 } },
-  'Gal Costa': { artist: 'Gal Costa', year: 1969, cover: 'BRA/1960/34603233-0dd2-4a92-ad2b-d2ee940558f2.jpg', songs: { 'Não Identificado': 199 } },
-  'Step in the Arena': { artist: 'Gang Starr', year: 1990, cover: 'USA/1990/a025bab6-1a23-4e31-a440-cd5bd576c224.png', songs: { 'Check the Technique': 233 } },
-  'From Nubia to Cairo': { artist: 'Ali Hassan Kuban', year: 1989, cover: 'SDN/1980/dac3ede3-c9fe-4b6f-9c31-6efa0df3fc83.jpeg', songs: { Mabruk: 392 } },
-  'Expreso Rítmico': { artist: 'Ricardo Eddy Martínez', year: 1978, cover: 'CUB/1970/4304981b-c31d-4872-8779-63687caa74c7_1.jpg', songs: { 'Este Tumbao': 221 } },
-  'Previsão do Tempo': { artist: 'Marcos Valle', year: 1973, cover: 'BRA/1970/2d721a70-fe63-4306-aa91-d8210c89ba58.jpg', songs: { Mentira: 222 } },
-  'Sound of Silver': { artist: 'LCD Soundsystem', year: 2007, cover: 'USA/2000/8f457d69-bf91-41cb-96c7-25410a9cc3c2.jpg', songs: { 'Someone Great': 385 } },
   America: { artist: 'America', year: 1971, cover: 'USA/1970/567f0d31-66e0-4b08-9ba2-348990fd24b2_1.jpg' },
   'Björk': { artist: 'Björk', year: 1977, cover: 'ISL/1970/8af2c49f-f51b-483d-b433-818ec325da44.jpeg' },
   Cantar: { artist: 'Gal Costa', year: 1974, cover: 'BRA/1970/637cbe9f-65ac-4405-b833-b02f430086a7.jpg' },

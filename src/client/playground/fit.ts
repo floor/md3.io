@@ -47,7 +47,10 @@ export function fitFigure(block: HTMLElement): HTMLElement | null {
  * their stylesheets have loaded. Any other figure waits for the playground's script (features.ts, withFit).
  */
 export function firstFit(block: HTMLElement, fit: (block: HTMLElement) => unknown): void {
-  const components = [...block.querySelectorAll('*')].filter(node => node.localName.includes('-') && !/-(item|option|suggestion)$|^m-(radio|chip|tab|segment)$/.test(node.localName));
+  const staged = block.classList.contains('playground--staged');
+  // A closed menu has nothing to show: it does not hold back the app it opens over (device-stage.css hides its items).
+  const closedMenu = (node: Element) => staged && node.localName === 'm-menu' && !node.hasAttribute('open');
+  const components = [...block.querySelectorAll('*')].filter(node => node.localName.includes('-') && !/-(item|option|suggestion)$|^m-(radio|chip|tab|segment)$/.test(node.localName) && !closedMenu(node));
   if (block.dataset.playgroundRenderer || !components.length) return;
   const undrawn = components.filter(node => !node.shadowRoot);
   // A catalog figure is drawn by its script and does not size a photo already in the frame. Any other undrawn
@@ -56,7 +59,6 @@ export function firstFit(block: HTMLElement, fit: (block: HTMLElement) => unknow
   // A drawn component's photos are in its shadow root (a carousel's slides): they are in the frame as well.
   const photo = !!block.querySelector('img') || components.some(node => !!node.shadowRoot?.querySelector('img'));
   // A device stage's screen shows without what its script draws over it (a snackbar, a dialog).
-  const staged = block.classList.contains('playground--staged');
   const photoReady = (photo || staged) && undrawn.every(node => node.localName.startsWith('md3-catalog-'));
   if (undrawn.length && !photoReady) return;
   // A scaffold the server drew is whole: its panes are laid out by its stylesheet, and no script measures it again.

@@ -27,6 +27,11 @@ import { renderPlaygrounds, type PlaygroundTools } from '../client/playground/re
 import { validatePlaygroundPage, type PlaygroundPageSpec, type PlaygroundStageSpec, type PlaygroundValueSpec } from '../client/playground/schema';
 import { deviceStage } from './device-stage';
 import { scaffoldScreen, type ScaffoldScreen } from './scaffold-screens';
+import { chatApp } from './modules/chat';
+import { mailApp } from './modules/mail';
+import { musicApp } from './modules/music';
+import { walkApp as wayApp } from './modules/walk';
+import type { AppSettings } from './modules/window';
 import { INFO_CODE, SETTINGS_CODE, infoApp, settingsApp, mapApp, PHOTO_CODE, photoApp, PLACE_CODE, SHARE_CODE, shareApp, SONG_CODE, songApp, staysApp, staysCode } from './sheet-screens';
 import { alarmApp, alarmsApp } from './alarm-screens';
 import { deleteApp } from './dialog-screens';
@@ -38,7 +43,7 @@ import { deliveryApp, displayApp, queueApp, recipeApp, bowlApp, switchesApp } fr
 import { TEXT_APPS } from './text-screens';
 import { appBar as smallBar, appScreen, inSlot } from './app-screen';
 import { albumPage, placeContent, type Place } from './place-screens';
-import { MODELS, modelFor } from '../shared/device-stage';
+import { MODELS, deviceOf, modelFor, startsTurned } from '../shared/device-stage';
 import { newsApp } from './badge-screens';
 import { badgedApp, type Chat } from './chat-screens';
 import { taskList } from './task-screens';
@@ -447,7 +452,7 @@ const GLANCE_APPS = {
   request: written(requestApp), listen: written(listenApp), shop: (items: AppItems) => shopApp(items[0]!.markup), walk: (items: AppItems) => walkApp(items[0]!.markup), albums: albumsApp,
 };
 /** A template: what it shows, from its settings and the value's options, which the code is written from too. */
-const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>, options: Record<string, unknown>) => Made> = {
+const TEMPLATES: Record<string, (slug: string, settings: Record<string, unknown>, options: Record<string, unknown>, width?: number) => Made> = {
   // The component as it is, its options the settings: one, or several in a row.
   element: (slug, settings) => elementOf(slug, settings),
   // A live <m-scroll-field> element for the Scroll fields Accessibility tab figures.
@@ -648,6 +653,11 @@ showAll.on('click', () => {
   'delete-screen': (_, { template: __, inStage: ___, ...settings }) => { const config = { ...settings, open: true }; return { config, markup: deleteApp(figureOf('dialog', config, { in: 'alarm' })) }; },
   'new-alarm-screen': () => { const made = newAlarmDialog(); return { markup: alarmsApp(figureOf('dialog', made.config, { in: 'alarm' })), ...made }; },
   'scaffold-screen': (_, settings) => scaffoldScreen(settings as ScaffoldScreen),
+  // Whole apps, in a window of any size (modules/): the page says which navigation, and whether the first item is open.
+  'mail-app': (_, settings, __, width) => mailApp({ ...settings, width } as AppSettings),
+  'chat-app': (_, settings, __, width) => chatApp({ ...settings, width } as AppSettings),
+  'music-app': (_, settings, __, width) => musicApp({ ...settings, width } as AppSettings),
+  'way-app': (_, settings, __, width) => wayApp({ ...settings, width } as AppSettings),
   // A control at its width.
   field: (slug, settings) => { const { markup, config } = elementOf(slug, settings); return { config, markup: `<div class="property-${slug}${settings.direction === 'horizontal' ? ` property-${slug}--row` : settings.orientation === 'vertical' ? ` property-${slug}--vertical` : ''}">${markup}</div>` }; },
   // Connected fields in a group (<m-text-field-group>).
@@ -775,9 +785,11 @@ function makeValue(slug: string, value: PlaygroundValueSpec, stage = value.stage
   if (!template) throw new Error(`data/overview/${slug}.json: no template ${value.content.template}`);
   // In a device stage, a template that draws a device draws its screen alone.
   const content = stage ? { ...value.content, inStage: true } : value.content;
-  const made = template(slug, content, value.config ?? {});
+  // The width its content opens at, which the server knows here as no app's own server does.
+  const width = stage && deviceOf(modelFor(stage.device, stage.models?.[stage.device]), startsTurned(stage, stage.device)).width;
+  const made = template(slug, content, value.config ?? {}, width);
   if (!value.preview) return made;
-  const shown = template(slug, { ...content, ...value.preview.set }, { ...value.config, ...value.preview.set });
+  const shown = template(slug, { ...content, ...value.preview.set }, { ...value.config, ...value.preview.set }, width);
   return { ...made, markup: shown.markup };
 }
 /** A value's figure: its content alone, or in a device stage, which draws the device around it and
@@ -1002,6 +1014,14 @@ const tablet = (navigation: string, content = lists(), bleed = false) => `<div c
 // button kept so it collapses and expands; the screen runs off the stage's right and bottom edges.
 const NOTES: Partial<Record<string, ExpressiveNote>> = {
   ...ADDON_NOTES,
+  // docs/components/scaffold.md.
+  scaffold: {
+    points: '<ul><li>One frame for a whole screen: bars at the top and the bottom, rails at the sides, and panes for the content.</li>'
+      + '<li>It reads its own width, not the window\'s, and shows one pane or two.</li>'
+      + '<li>The destinations move with it: a navigation bar on a phone, a rail on a tablet, an expanded rail on a desktop.</li>'
+      + '<li>List-detail, supporting pane, feed and split-pane are ready; layouts of your own are a few rules.</li></ul>',
+    caption: 'One mail app: change the device, and its bar becomes a rail, its message opens beside the list.',
+  },
   // https://m3.material.io/components/scroll-fields/overview (read 2026-12-14)
   'scroll-fields': {
     points: '<ul><li>Two input modes: vertical scroll and direct keyboard text input.</li>'

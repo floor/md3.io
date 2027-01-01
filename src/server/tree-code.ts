@@ -11,6 +11,7 @@ import { describe, elements } from 'material/elements';
 import { segmentedButtonElement } from 'material/components/segmented-button/element';
 import { createIconNamer, type IconNamer } from '../shared/icon-code';
 import { drawingsIn } from './drawings';
+import { eachOf, expression, isEach, isField } from './from-data';
 import { factoryCode } from './factory-code';
 import { oneLine, parse, phrase, unescape, VOID, type Element, type Node, type ScenePage } from './authored-html';
 
@@ -51,6 +52,7 @@ function attributes(element: Element, framework: Framework, icons: IconNamer): s
     // React warns of a text it wrote that the reader edits, which is what the scene is for.
     if (framework === 'react' && raw === 'contenteditable') return value === 'false' ? ' contentEditable={false}' : ' contentEditable suppressContentEditableWarning';
     if (value === null) return ` ${name}`;
+    if (isField(value)) return framework === 'vue' ? ` :${name}="${expression(value)}"` : ` ${name}={${expression(unescape(value))}}`;
     if (isSvg(value)) {
       const icon = icons.name(unescape(value), raw);
       return framework === 'vue' ? ` :${name}="${icon}"` : ` ${name}={${icon}}`;
@@ -105,7 +107,17 @@ function writeTree(nodes: readonly Node[], framework: Framework, icons: IconName
     return `<${tag}${attrs}>${body}</${tag.split(' ')[0]}>`;
   };
   const pad = '  '.repeat(depth);
+  // A row for each entry of the data, as the framework repeats one.
+  const each = (node: Element): string[] => {
+    const { of, as, row } = eachOf(node);
+    const rows = (by: number, mark = '') => writeTree([row], framework, icons, depth + by, used).map((line, at) => at || !mark ? line : line.replace(/^(\s*<[\w-]+)/, (_, open: string) => `${open} ${mark}`));
+    if (framework === 'vue') return rows(0, `v-for="${as} in ${of}" :key="${as}.id"`);
+    if (framework === 'svelte') return [`${pad}{#each ${of} as ${as} (${as}.id)}`, ...rows(1), `${pad}{/each}`];
+    if (framework === 'solid') return [`${pad}<For each={${of}}>`, `${pad}  {(${as}) => (`, ...rows(2), `${pad}  )}`, `${pad}</For>`];
+    return [`${pad}{${of}.map((${as}) => (`, ...rows(1, `key={${as}.id}`), `${pad}))}`];
+  };
   return nodes.flatMap(node => {
+    if (isEach(node)) return each(node);
     if (typeof node === 'string') return [pad + escapeText(node.trim(), framework)];
     if (VOID.has(node.tag) || flat(node) || drawingsIn(node, icons)) return [pad + inline(node)];
     const tag = tagOf(node);
@@ -165,7 +177,7 @@ export function treeCodes(markup: string, options: TreeCodeOptions = {}): Record
  * A scene: its tree, its rules, and its script run on its root once it is there. React and Solid hold the rules in a
  * `<style>` of their own; Vue and Svelte in the component's, not scoped, as they reach into material's components.
  */
-function pageCodes(nodes: readonly Node[], { css, script, calls, icons: extra }: ScenePage): Record<Framework | 'vanilla', string> {
+function pageCodes(nodes: readonly Node[], { css, script, calls, icons: extra, data = [] }: ScenePage): Record<Framework | 'vanilla', string> {
   const indented = (text: string, pad = '  ') => text.replace(/^(?=.)/gm, pad);
   const written = (framework: Framework, depth: number, indent: string) => {
     const icons = createIconNamer(), used = new Set<string>();
@@ -174,7 +186,7 @@ function pageCodes(nodes: readonly Node[], { css, script, calls, icons: extra }:
     const tree = writeTree(nodes, framework, icons, depth, used).join('\n');
     keepsHooks = false;
     for (const icon of extra) icons.name(icon, 'icon');
-    const head = `${imports(used, framework, indent)}${icons.imports(indent) ? `\n${icons.imports(indent)}` : ''}${icons.declarations(indent) ? `\n${icons.declarations(indent)}` : ''}`;
+    const head = `${imports(used, framework, indent)}${icons.imports(indent) ? `\n${icons.imports(indent)}` : ''}${icons.declarations(indent) ? `\n${icons.declarations(indent)}` : ''}${data.length ? `\n${data.map(line => `${indent}${line}\n`).join('')}` : ''}`;
     return { head, tree: script ? tree.replace(/^(\s*<[\w-]+)/, (_, open: string) => open + root) : tree };
   };
   // What the scene listens to and has running ends with the signal, as its component goes (or React mounts it twice).
@@ -183,7 +195,7 @@ function pageCodes(nodes: readonly Node[], { css, script, calls, icons: extra }:
   const start = (root: string) => `() => {\n${stops ? `    ${made}\n` : ''}${run(root, '    ')}${stops ? '    return () => stop.abort();\n' : ''}  }`;
   const jsx = (framework: 'react' | 'solid') => {
     const { head, tree } = written(framework, css ? 3 : 2, '');
-    const from = framework === 'react' ? "import { useEffect, useRef } from 'react';\n" : `import { ${stops ? 'onCleanup, ' : ''}onMount } from 'solid-js';\n`;
+    const from = framework === 'react' ? "import { useEffect, useRef } from 'react';\n" : `import { ${tree.includes('<For ') ? 'For, ' : ''}${stops ? 'onCleanup, ' : ''}onMount } from 'solid-js';\n`;
     const hooks = framework === 'react' ? `  const root = useRef(null);\n  useEffect(${start('root.current')}, []);\n`
       : `  let root;\n${stops ? `  ${made}\n` : ''}  // Solid mounts the app before its components: it starts once they are there.\n  onMount(() => queueMicrotask(() => {\n${run('root', '    ')}  }));\n${stops ? '  onCleanup(() => stop.abort());\n' : ''}`;
     const body = css ? `    <>\n${tree}\n      <style>{styles}</style>\n    </>` : tree;
