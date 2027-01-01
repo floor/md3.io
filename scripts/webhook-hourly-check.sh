@@ -7,7 +7,7 @@ set -uo pipefail
 status=0
 
 if [[ -x /home/floor/md3.io-next/scripts/preview-next.sh ]] || [[ -f /home/floor/md3.io-next/scripts/preview-next.sh ]]; then
-  /bin/bash /home/floor/md3.io-next/scripts/preview-next.sh || status=1
+  PREVIEW_HOURLY_RETRY=1 /bin/bash /home/floor/md3.io-next/scripts/preview-next.sh || status=1
 fi
 
 # The installed guard survives a rollback to scripts that do not know holds.
