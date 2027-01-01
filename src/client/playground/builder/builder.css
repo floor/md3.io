@@ -24,7 +24,9 @@
 
 .playground__builder-head { display: flex; align-items: center; gap: 4px; min-height: 56px; box-sizing: border-box; padding: 8px 16px; }
 .playground__builder-head > m-icon-button { margin-inline-start: -8px; }
-.playground__builder .playground__builder-title { margin: 0; color: var(--mtrl-sys-color-on-surface); font-size: 16px; line-height: 24px; font-weight: 500; outline: none; }
+.playground__builder .playground__builder-title { margin: 0; color: var(--mtrl-sys-color-on-surface); font-size: 16px; line-height: 24px; font-weight: 500; }
+/* It takes the focus as the panel changes: seen by who uses a keyboard. */
+.playground__builder .playground__builder-title:focus-visible { outline: 2px solid var(--mtrl-sys-color-secondary); outline-offset: 4px; border-radius: 4px; }
 .playground__builder-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior-y: contain; scrollbar-width: thin; padding: 0 16px 16px; }
 .playground__builder-body > m-list { display: block; margin-inline: -16px; --mtrl-sys-color-surface: var(--mtrl-sys-color-surface-container-low); }
 .playground__builder-body > .playground__builder-row { margin-top: 24px; }

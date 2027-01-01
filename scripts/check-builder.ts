@@ -33,6 +33,8 @@ try {
   // The app's own element: it must stay the same one through every change that is not another scaffold.
   await page.locator('.property-app-window > m-scaffold').evaluate(node => { (node as HTMLElement & { same?: boolean }).same = true; });
   const same = () => page.locator('.property-app-window > m-scaffold').evaluate(node => !!(node as HTMLElement & { same?: boolean }).same);
+  const first = () => page.locator('.property-app-window > m-scaffold').evaluate(node => node.firstElementChild?.localName);
+  const firstDrawn = await first();
   expect('the detail starts with', await held(detail), ['div', 'm-button']);
 
   // A press, then its place in the figure.
@@ -102,6 +104,16 @@ try {
   await shot('form');
   expect('the same app with another module', await same(), true);
 
+  // With the keyboard alone: a component, its place in the panel's list, and the focus on what is now edited, seen.
+  await page.locator('[data-add-part="switch"] button').focus();
+  await page.keyboard.press('Enter');
+  await until('a place asked for', async () => await title() === 'Place the switch');
+  await page.locator('[data-builder-list]').getByRole('button', { name: 'List', exact: true }).first().focus();
+  await page.keyboard.press('Enter');
+  await until('a switch in the list', async () => (await held(list)).includes('m-switch'));
+  await until('the switch chosen', async () => await title() === 'Switch');
+  expect('the focus on the title, seen', await page.locator('[data-builder-title]').evaluate(node => document.activeElement === node && getComputedStyle(node).outlineStyle === 'solid'), true);
+
   // The navigation taken out, then put back: its bar or its rail, whichever the width asks for.
   await page.locator('.device-stage__screen m-navigation-rail').click({ position: { x: 20, y: 400 } });
   await until('the navigation chosen', async () => await title() === 'Navigation');
@@ -113,6 +125,7 @@ try {
   // It opens to its labels beside their icons, as the one before it.
   await until('the rail expanded', async () => await page.locator('.device-stage__screen m-navigation-rail').evaluate(node => (node as HTMLElement).offsetWidth) >= 220);
   expect('one navigation at a time', await page.locator('.device-stage__screen m-navigation-bar').isVisible(), false);
+  expect('the scaffold\'s own rules stay first', await first(), firstDrawn);
   await page.waitForTimeout(600);
   await shot('navigation');
 } catch (error) {

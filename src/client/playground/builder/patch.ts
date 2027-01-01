@@ -17,6 +17,8 @@ export function patch(before: Element, after: Element, live: Element): void {
   const names = [...after.children].map(nameOf);
   let navigation = false;
   for (const [name] of was) if (!names.includes(name)) { there.get(name)?.remove(); navigation ||= name.startsWith('m-navigation'); }
+  // What the drawn scaffold has besides (its page's rules, its first child) is neither's: it stays where it is.
+  const ours = (from: Element | null) => { while (from && !was.has(nameOf(from)) && !names.includes(nameOf(from))) from = from.nextElementSibling; return from; };
   let last: Element | null = null;
   for (const child of after.children) {
     const name = nameOf(child), old = was.get(name);
@@ -28,7 +30,7 @@ export function patch(before: Element, after: Element, live: Element): void {
       patch(old, child, now);
       if (!now.isConnected) now = (mark ? mark.nextElementSibling : live.firstElementChild)!;
     } else now = copy(child);
-    const place: Element | null = last ? last.nextElementSibling : live.firstElementChild;
+    const place: Element | null = ours(last ? last.nextElementSibling : live.firstElementChild);
     if (place !== now) live.insertBefore(now, place);
     last = now;
   }

@@ -508,7 +508,7 @@ export const withCodeView = (config: ResolvedPlaygroundConfig) => <T extends Par
       inFlight = fetchLazyCode(url).then(({ items, metas }) => {
         // Another code took its place meanwhile (renewCode).
         if (destroyed || loaded || url !== codeUrl) return;
-        for (const pre of pres.splice(0)) pre.remove();
+        for (const pre of pres.splice(0)) { pre.remove(); for (const known of [served, applied, offered, servedCalls]) known.delete(pre); }
         for (const item of items) {
           const pre = document.createElement('pre');
           pre.className = 'playground__source';
