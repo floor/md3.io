@@ -1,6 +1,7 @@
 export const parts = { cards: 'm-card*', decades: 'm-chips', cover: '[data-player-cover]', title: '[data-player-song]', artist: '[data-player-artist]', play: '[data-player-play]', next: '[data-player-next]' };
 
 // An album pressed plays from its first song, and Next goes on from there. A decade chosen leaves its albums in the feed.
+// The Play button is a toggle: on its change, start or pause your own audio element.
 export function playAlbums({ cards, decades, cover, title, artist, play, next }) {
   let album = albums[0], at = 0;
   const show = () => {

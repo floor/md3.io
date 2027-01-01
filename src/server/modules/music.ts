@@ -5,8 +5,8 @@ import { escape, m } from '../../shared/markup';
 import { MUSIC, type Album, type Rows } from '../from-data';
 import { navigationOf, windowApp, type AppNavigation, type AppSettings } from './window';
 
-/** The albums, a card each: pressed, one plays. */
-export const albumCards = (rows: Rows) => rows(MUSIC, field => m('card', { variant: 'filled', clickable: true, headline: field('title'), subhead: field('artist') }, `<img slot="media" src="${field('cover')}" alt="">`));
+/** The albums, a card each, titled under the app bar's own title: pressed, one plays. */
+export const albumCards = (rows: Rows) => rows(MUSIC, field => m('card', { variant: 'filled', clickable: true, headline: field('title'), subhead: field('artist'), 'heading-level': 2 }, `<img slot="media" src="${field('cover')}" alt="">`));
 
 const decadeOf = ({ year }: Album) => `${String(year).slice(0, 3)}0s`;
 /** The decades the albums are from, one chosen at a time, or none for them all. */

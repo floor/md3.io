@@ -1,6 +1,7 @@
 import albums from '../../assets/playground/music.json';
 
 // An album pressed plays from its first song, and Next goes on from there. A decade chosen leaves its albums in the feed.
+// The Play button is a toggle: on its change, start or pause your own audio element.
 export function playAlbums(app, signal) {
   const cards = [...app.querySelectorAll('m-card')], play = app.querySelector('[data-player-play]');
   let album = albums[0], at = 0;

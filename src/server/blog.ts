@@ -96,7 +96,8 @@ export function renderPost(post: BlogPost, overviewOf: (slug: string) => string 
     const [, slug, key, caption] = match;
     const overview = overviewOf(slug!);
     // One section, or several in a row (`card header-icon,link`), or some of a section's values (`text-field connected:stacked+row`).
-    const stage = overview ? key!.split(',').map(part => overviewSection(overview, part)).join('') : '';
+    // An app's own title is no heading of the post (catalogCard, and src/client/catalog/app-bar.ts once it is upgraded).
+    const stage = overview ? key!.split(',').map(part => overviewSection(overview, part)).join('').replaceAll('<h1 part="headline"', '<h1 part="headline" role="presentation"') : '';
     const text = part.replace(PLAYGROUND, '');
     return `<div class="blog-feature"><div class="blog-feature__text">${text}</div><figure class="blog-feature__figure">${stage}<figcaption>${escapeXml(caption!)}</figcaption></figure></div>\n`;
   });
