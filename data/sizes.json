@@ -1,5 +1,5 @@
 {
-  "material": "3.23.27",
+  "material": "3.23.28",
   "measured": "2027-01-01",
   "gzip": 9,
   "core": {
@@ -81,9 +81,9 @@
     },
     "fab-menu": {
       "factory": {
-        "alone": 25649,
+        "alone": 25650,
         "lazy": 17924,
-        "added": 16495
+        "added": 16496
       },
       "element": {
         "alone": 32572,
@@ -141,9 +141,9 @@
     },
     "chips": {
       "factory": {
-        "alone": 16827,
+        "alone": 16826,
         "lazy": 0,
-        "added": 7835
+        "added": 7834
       },
       "element": {
         "alone": 24651,
@@ -369,9 +369,9 @@
     },
     "dialog": {
       "factory": {
-        "alone": 26169,
+        "alone": 26170,
         "lazy": 15642,
-        "added": 17019
+        "added": 17020
       },
       "element": {
         "alone": 35375,
@@ -381,9 +381,9 @@
     },
     "bottom-sheet": {
       "factory": {
-        "alone": 15406,
+        "alone": 15405,
         "lazy": 0,
-        "added": 6759
+        "added": 6758
       },
       "element": {
         "alone": 22912,
