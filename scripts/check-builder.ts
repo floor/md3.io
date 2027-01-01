@@ -4,7 +4,7 @@
 import { chromium, type Page } from 'playwright';
 
 const running = process.env.CHECK_URL;
-if (!running) process.env.MD3_PREVIEW ??= 'next';
+if (!running) process.env.MD3_BUILDER = '1';
 const server = running ? null : Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: (await import('../server')).handleRequest });
 const base = running ?? server!.url.toString();
 const problems: string[] = [];

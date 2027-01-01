@@ -93,15 +93,15 @@ describe('component specs visibility', () => {
     });
   }, 60_000);
 
-  test('the layout builder is on next, and nowhere on the stable server', async () => {
+  test('the layout builder is under bun run dev, and nowhere on next or the stable server', async () => {
     const layout = encodeURIComponent(JSON.stringify(startOf('list-detail', ids())));
     const addresses = ['/core/layout/builder/', `/api/layout/?layout=${layout}`, `/api/layout-code/?layout=${layout}`];
-    await withServer({ MD3_PREVIEW: 'next', MD3_LIVE_RELOAD_PORT: undefined }, async origin => {
+    await withServer({ MD3_PREVIEW: undefined, MD3_LIVE_RELOAD_PORT: '4301' }, async origin => {
       for (const address of addresses) expect((await fetch(origin + address)).status, address).toBe(200);
       for (const asked of ['', '?layout=', '?layout=%7B', '?layout=null', `?layout=${'x'.repeat(13_000)}`]) expect((await fetch(`${origin}/api/layout/${asked}`)).status).toBe(400);
       expect(await (await fetch(`${origin}/core/`)).text()).toContain('href="/core/layout/builder/"');
     });
-    await withServer({ MD3_PREVIEW: undefined, MD3_LIVE_RELOAD_PORT: undefined }, async origin => {
+    for (const site of ['next', undefined]) await withServer({ MD3_PREVIEW: site, MD3_LIVE_RELOAD_PORT: undefined, MD3_BUILDER: undefined }, async origin => {
       for (const address of addresses) expect((await fetch(origin + address)).status, address).toBe(404);
       for (const address of ['/core/', '/core/layout/', '/sitemap.xml', '/llms.txt', '/api/search?q=builder']) expect(await (await fetch(origin + address)).text(), address).not.toContain('layout/builder');
     });
