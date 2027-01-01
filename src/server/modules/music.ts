@@ -14,7 +14,7 @@ export const albumDecades = () => m('chips', { selection: 'single', 'aria-label'
 
 /** What is playing: its cover, its song, and its buttons; in the code the script writes it. */
 export const albumPlayer = (album?: Album) => `<img ${album ? `src="${album.cover}" data-photo-changes ` : ''}alt="" width="48" height="48" data-player-cover>`
-  + `<p class="scaffold-player__song"><strong data-player-song>${escape(album?.songs[0]!.title ?? '')}</strong><span data-player-album>${album ? escape(`${album.artist} · ${album.title}`) : ''}</span></p>`
+  + `<p class="scaffold-player__song"><strong data-player-song>${escape(album?.songs[0]!.title ?? '')}</strong><span data-player-artist>${escape(album?.artist ?? '')}</span></p>`
   + m('icon-button', { variant: 'filled', toggle: true, icon: symbols.playArrow, 'selected-icon': symbols.pauseFill, 'aria-label': 'Play', 'data-player-play': true })
   + m('icon-button', { icon: symbols.skipNext, 'aria-label': 'Next song', 'data-player-next': true });
 

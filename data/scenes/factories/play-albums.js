@@ -1,12 +1,12 @@
-export const parts = { cards: 'm-card*', decades: 'm-chips', cover: '[data-player-cover]', title: '[data-player-song]', about: '[data-player-album]', play: '[data-player-play]', next: '[data-player-next]' };
+export const parts = { cards: 'm-card*', decades: 'm-chips', cover: '[data-player-cover]', title: '[data-player-song]', artist: '[data-player-artist]', play: '[data-player-play]', next: '[data-player-next]' };
 
 // An album pressed plays from its first song, and Next goes on from there. A decade chosen leaves its albums in the feed.
-export function playAlbums({ cards, decades, cover, title, about, play, next }) {
+export function playAlbums({ cards, decades, cover, title, artist, play, next }) {
   let album = albums[0], at = 0;
   const show = () => {
     cover.src = album.cover;
     title.textContent = album.songs[at].title;
-    about.textContent = `${album.artist} · ${album.title}`;
+    artist.textContent = album.artist;
   };
   const start = (from, song = 0) => {
     album = from;

@@ -7,7 +7,7 @@ export function playAlbums(app, signal) {
   const show = () => {
     app.querySelector('[data-player-cover]').src = album.cover;
     app.querySelector('[data-player-song]').textContent = album.songs[at].title;
-    app.querySelector('[data-player-album]').textContent = `${album.artist} · ${album.title}`;
+    app.querySelector('[data-player-artist]').textContent = album.artist;
   };
   const start = (next, song = 0) => {
     album = next;
